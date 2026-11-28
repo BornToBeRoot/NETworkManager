@@ -68,7 +68,12 @@ public static class GlobalStaticConfiguration
     public static bool Profile_TagsMatchAny => true;
     public static double Profile_WidthCollapsed => 40; // px
     public static double Profile_MaxWidthExpanded => 500; // px
-    public static int Profile_EncryptionKeySize => 256;
+
+    /// <summary>
+    ///     AES key size and PBKDF2 iterations of encrypted profile files. Used to decrypt existing files too: changing
+    ///     them makes these files unreadable.
+    /// </summary>
+    public static int Profile_EncryptionKeySize => 256; // bits
     public static int Profile_EncryptionIterations => 1000000;
 
     // File dialog filters
@@ -108,11 +113,11 @@ public static class GlobalStaticConfiguration
     public static bool Status_ShowWindowOnNetworkChange => true;
     public static int Status_WindowCloseTime => 10; // s
 
-    // Hotkeys
-    public static int HotKey_ShowWindowKey => 79;
-    public static int HotKey_ShowWindowModifier => 3;
-    public static int HotKey_RunCommandKey => 80;
-    public static int HotKey_RunCommandModifier => 3;
+    // Hotkeys (key = System.Windows.Forms.Keys, modifier = sum of Alt 1, Ctrl 2, Shift 4, Win 8)
+    public static int HotKey_ShowWindowKey => 79; // O
+    public static int HotKey_ShowWindowModifier => 3; // Ctrl + Alt
+    public static int HotKey_RunCommandKey => 80; // P
+    public static int HotKey_RunCommandModifier => 3; // Ctrl + Alt
 
     // Run command
     public static int RunCommand_HistoryEntries => 20;
@@ -325,7 +330,7 @@ public static class GlobalStaticConfiguration
     public static bool RemoteDesktop_UseCurrentViewSize => true;
     public static int RemoteDesktop_ScreenWidth => 1280;
     public static int RemoteDesktop_ScreenHeight => 768;
-    public static int RemoteDesktop_ColorDepth => 32;
+    public static int RemoteDesktop_ColorDepth => 32; // bits
     public static int RemoteDesktop_Port => 3389;
     public static bool RemoteDesktop_ViewOnly => false;
     public static bool RemoteDesktop_GatewayServerBypassLocalAddresses => true;
@@ -342,7 +347,7 @@ public static class GlobalStaticConfiguration
     public static KeyboardHookMode RemoteDesktop_KeyboardHookMode => KeyboardHookMode.OnTheRemoteComputer;
     public static bool RemoteDesktop_RedirectClipboard => true;
     public static bool RemoteDesktop_EnableCredSspSupport => true;
-    public static uint RemoteDesktop_AuthenticationLevel => 2;
+    public static uint RemoteDesktop_AuthenticationLevel => 2; // Warn if server authentication fails
 
     public static NetworkConnectionType RemoteDesktop_NetworkConnectionType =>
         NetworkConnectionType.DetectAutomatically;
