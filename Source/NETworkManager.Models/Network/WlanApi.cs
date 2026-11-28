@@ -337,9 +337,13 @@ public static class WlanApi
     ///     read again (<see cref="WlanCurrentConnection.PrimaryFrequencyMHz" /> and
     ///     <see cref="WlanCurrentConnection.Channel" /> are 0 / default, the caller keeps its values).
     /// </param>
+    /// <param name="knownChannel">
+    ///     Channel of the previous call: the BSS list is read again if the access point changed its channel (e.g. a DFS
+    ///     radar switch, same BSSID). 0 if unknown.
+    /// </param>
     /// <returns>Status and the connection (<c>null</c> if not <see cref="WlanConnectionStatus.Connected" />).</returns>
     public static (WlanConnectionStatus Status, WlanCurrentConnection Connection) GetCurrentConnection(
-        string knownBssid = null)
+        string knownBssid = null, int knownChannel = 0)
     {
         var clientHandle = IntPtr.Zero;
 
@@ -413,8 +417,10 @@ public static class WlanApi
                     var primaryFrequencyMHz = 0;
                     WlanBssChannel channel = default;
 
+                    // Another access point, or the same one on another channel
                     var isBssListRead =
-                        !string.Equals(attributes.Bssid, knownBssid, StringComparison.OrdinalIgnoreCase);
+                        !string.Equals(attributes.Bssid, knownBssid, StringComparison.OrdinalIgnoreCase) ||
+                        (channelNumber > 0 && knownChannel > 0 && channelNumber != knownChannel);
 
                     if (isBssListRead)
                         TryGetBssChannel(clientHandle, info.InterfaceGuid, attributes.Bssid, out primaryFrequencyMHz,

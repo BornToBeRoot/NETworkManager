@@ -182,6 +182,18 @@ public class WiFiConnectionTests
     }
 
     [Fact]
+    public void CreateConnectionInfo_SameAccessPointOnAnotherChannel_UsesTheNewChannel()
+    {
+        var previous = WiFi.CreateConnectionInfo(Connection(5260, 52, new WlanApi.WlanBssChannel(80, 5290)), null);
+
+        // DFS radar switch to channel 36 (same BSSID), the BSS list was not read
+        var info = WiFi.CreateConnectionInfo(Connection(0, 36, default, isBssListRead: false), previous);
+
+        Assert.Equal(36, info.Channel);
+        Assert.Equal(WiFiRadio.GHz5, info.Radio);
+    }
+
+    [Fact]
     public void CreateConnectionInfo_SameAccessPointNotInTheBssList_KeepsTheReadTime()
     {
         var previous = WiFi.CreateConnectionInfo(Connection(0, 149, default), null);

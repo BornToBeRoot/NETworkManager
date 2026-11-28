@@ -203,7 +203,7 @@ public static class WiFi
             ? previous.Bssid?.ToLowerInvariant()
             : null;
 
-        var (status, connection) = WlanApi.GetCurrentConnection(knownBssid);
+        var (status, connection) = WlanApi.GetCurrentConnection(knownBssid, previous?.Channel ?? 0);
 
         if (status != WlanApi.WlanConnectionStatus.Connected)
             return (status switch
@@ -238,9 +238,10 @@ public static class WiFi
         bool isChannelBandwidthEstimated;
         DateTime channelReadTime;
 
-        // Same access point and the BSS list was not read: band and channel of the previous read
+        // Same access point on the same channel and the BSS list was not read: band and channel of the previous read
         if (previous != null && !connection.IsBssListRead &&
-            string.Equals(previous.Bssid, bssid, StringComparison.OrdinalIgnoreCase))
+            string.Equals(previous.Bssid, bssid, StringComparison.OrdinalIgnoreCase) &&
+            (connection.ChannelNumber <= 0 || previous.Channel <= 0 || connection.ChannelNumber == previous.Channel))
         {
             frequencyInMegahertz = previous.ChannelFrequencyInMegahertz;
             radio = previous.Radio;
