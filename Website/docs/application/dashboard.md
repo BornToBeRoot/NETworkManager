@@ -51,6 +51,8 @@ The **WiFi** widget shows the WiFi connection of your computer, next to the netw
 - **Channel**: the channel with the band and the channel width, e.g. `36 (5 GHz, 80 MHz)`. A width with `~` is estimated (it could not be read from the beacon of the access point), like in the [WiFi](wifi.md) tool.
 - **Link speed**: the receive / transmit rate negotiated with the access point (not the measured throughput, see the [Speed Test](#speed-test)).
 
+If the widget is wide enough (in its own row, or next to the network connection in a wide window), the channel and the link speed are shown in a second column.
+
 | Dot | Signal strength | Meaning |
 |-----|-----------------|---------|
 | Green | -67 dBm or better | Good, also for voice and video calls |

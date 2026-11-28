@@ -9,7 +9,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
-             mc:Ignorable="d"
+             mc:Ignorable="d" x:Name="UserControlWiFi"
              d:DataContext="{d:DesignInstance viewModels:WiFiWidgetViewModel}">
     <UserControl.Resources>
         <!-- Open the WiFi tool, copy the value. One menu per value (the text of the clicked value is copied) -->
@@ -108,11 +108,12 @@
                     </Rectangle>
                 </Button>
             </Grid>
-            <!-- Connected: one row per value, the label column has the same width in all rows. The bottom margin of
-                 the last row replaces 5 of the 10 -->
-            <StackPanel Grid.Row="1" Margin="10,10,10,5" Grid.IsSharedSizeScope="True">
-                <StackPanel.Style>
-                    <Style TargetType="{x:Type StackPanel}">
+            <!-- Connected: one row per value, the label column has the same width in all rows. Wide (own row or 1/3 of a
+                 wide window, see IsWide): channel and link speed in a second column, otherwise below. The bottom
+                 margin of the last row replaces 5 of the 10 -->
+            <Grid Grid.Row="1" Margin="10,10,10,5" Grid.IsSharedSizeScope="True">
+                <Grid.Style>
+                    <Style TargetType="{x:Type Grid}">
                         <Setter Property="Visibility" Value="Collapsed" />
                         <Style.Triggers>
                             <DataTrigger Binding="{Binding State}" Value="{x:Static network:WiFiConnectionState.Connected}">
@@ -120,99 +121,138 @@
                             </DataTrigger>
                         </Style.Triggers>
                     </Style>
-                </StackPanel.Style>
-                <Grid Style="{StaticResource WiFiRow}">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" SharedSizeGroup="Label" />
-                        <ColumnDefinition Width="10" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Style="{StaticResource WiFiLabelTextBlock}" Text="{x:Static localization:Strings.Network}" />
-                    <TextBox Grid.Column="2" Style="{StaticResource WiFiValueTextBox}"
-                             Text="{Binding Info.Ssid, Mode=OneWay}">
-                        <!-- Details of the connection -->
-                        <TextBox.ToolTip>
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="10" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                </Grid.RowDefinitions>
-                                <TextBlock Grid.Column="0" Grid.Row="0" Text="{x:Static localization:Strings.SSID}" />
-                                <TextBlock Grid.Column="2" Grid.Row="0" Text="{Binding Info.Ssid}" />
-                                <TextBlock Grid.Column="0" Grid.Row="1" Text="{x:Static localization:Strings.PhyKind}" />
-                                <TextBlock Grid.Column="2" Grid.Row="1" Text="{Binding Info.PhyKind}" />
-                                <TextBlock Grid.Column="0" Grid.Row="2" Text="{x:Static localization:Strings.Authentication}" />
-                                <TextBlock Grid.Column="2" Grid.Row="2" Text="{Binding Info.NetworkAuthenticationType}" />
-                                <TextBlock Grid.Column="0" Grid.Row="3" Text="{x:Static localization:Strings.Interface}" />
-                                <TextBlock Grid.Column="2" Grid.Row="3" Text="{Binding Info.AdapterDescription}" />
-                            </Grid>
-                        </TextBox.ToolTip>
-                    </TextBox>
-                </Grid>
-                <Grid Style="{StaticResource WiFiRow}">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" SharedSizeGroup="Label" />
-                        <ColumnDefinition Width="10" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Style="{StaticResource WiFiLabelTextBlock}" Text="{x:Static localization:Strings.BSSID}" />
-                    <TextBox Grid.Column="2" Style="{StaticResource WiFiValueTextBox}"
-                             FontFamily="{StaticResource Fonts.Family.Mono}"
-                             Text="{Binding Info.Bssid, Mode=OneWay}" />
-                </Grid>
-                <Grid Style="{StaticResource WiFiRow}">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" SharedSizeGroup="Label" />
-                        <ColumnDefinition Width="10" />
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Style="{StaticResource WiFiLabelTextBlock}" Text="{x:Static localization:Strings.SignalStrength}" />
-                    <!-- Good from -67 dBm, fair from -75 dBm, weak below (WiFi.GetSignalStrength) -->
-                    <Ellipse Grid.Column="2" Style="{StaticResource StatusDot}" Tag="{Binding SignalStatusLevel}" />
-                    <TextBox Grid.Column="3" Style="{StaticResource WiFiValueTextBox}"
-                             Text="{Binding Signal, Mode=OneWay}" />
-                </Grid>
-                <Grid Style="{StaticResource WiFiRow}">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" SharedSizeGroup="Label" />
-                        <ColumnDefinition Width="10" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Style="{StaticResource WiFiLabelTextBlock}" Text="{x:Static localization:Strings.Channel}" />
-                    <TextBox Grid.Column="2" Text="{Binding Channel, Mode=OneWay}">
-                        <TextBox.Style>
-                            <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource WiFiValueTextBox}">
-                                <Style.Triggers>
-                                    <!-- "~80 MHz": why the width is estimated -->
-                                    <DataTrigger Binding="{Binding Info.IsChannelBandwidthEstimated}" Value="True">
-                                        <Setter Property="ToolTip"
-                                                Value="{x:Static localization:Strings.ChannelWidthEstimatedToolTip}" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TextBox.Style>
-                    </TextBox>
-                </Grid>
-                <Grid Style="{StaticResource WiFiRow}">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" SharedSizeGroup="Label" />
-                        <ColumnDefinition Width="10" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Style="{StaticResource WiFiLabelTextBlock}" Text="{x:Static localization:Strings.LinkSpeed}" />
-                    <TextBox Grid.Column="2" Style="{StaticResource WiFiValueTextBox}"
-                             Text="{Binding LinkSpeed, Mode=OneWay}"
-                             ToolTip="{x:Static localization:Strings.LinkSpeedToolTip}" />
-                </Grid>
-            </StackPanel>
+                </Grid.Style>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <!-- Network, BSSID, signal -->
+                <StackPanel Grid.Row="0" Grid.Column="0">
+                    <StackPanel.Style>
+                        <Style TargetType="{x:Type StackPanel}">
+                            <Setter Property="Grid.ColumnSpan" Value="3" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsWide, ElementName=UserControlWiFi}" Value="True">
+                                    <Setter Property="Grid.ColumnSpan" Value="1" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+                    <Grid Style="{StaticResource WiFiRow}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="Label" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource WiFiLabelTextBlock}" Text="{x:Static localization:Strings.Network}" />
+                        <TextBox Grid.Column="2" Style="{StaticResource WiFiValueTextBox}"
+                                 Text="{Binding Info.Ssid, Mode=OneWay}">
+                            <!-- Details of the connection -->
+                            <TextBox.ToolTip>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Grid.Column="0" Grid.Row="0" Text="{x:Static localization:Strings.SSID}" />
+                                    <TextBlock Grid.Column="2" Grid.Row="0" Text="{Binding Info.Ssid}" />
+                                    <TextBlock Grid.Column="0" Grid.Row="1" Text="{x:Static localization:Strings.PhyKind}" />
+                                    <TextBlock Grid.Column="2" Grid.Row="1" Text="{Binding Info.PhyKind}" />
+                                    <TextBlock Grid.Column="0" Grid.Row="2" Text="{x:Static localization:Strings.Authentication}" />
+                                    <TextBlock Grid.Column="2" Grid.Row="2" Text="{Binding Info.NetworkAuthenticationType}" />
+                                    <TextBlock Grid.Column="0" Grid.Row="3" Text="{x:Static localization:Strings.Interface}" />
+                                    <TextBlock Grid.Column="2" Grid.Row="3" Text="{Binding Info.AdapterDescription}" />
+                                </Grid>
+                            </TextBox.ToolTip>
+                        </TextBox>
+                    </Grid>
+                    <Grid Style="{StaticResource WiFiRow}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="Label" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource WiFiLabelTextBlock}" Text="{x:Static localization:Strings.BSSID}" />
+                        <TextBox Grid.Column="2" Style="{StaticResource WiFiValueTextBox}"
+                                 FontFamily="{StaticResource Fonts.Family.Mono}"
+                                 Text="{Binding Info.Bssid, Mode=OneWay}" />
+                    </Grid>
+                    <Grid Style="{StaticResource WiFiRow}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="Label" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource WiFiLabelTextBlock}" Text="{x:Static localization:Strings.SignalStrength}" />
+                        <!-- Good from -67 dBm, fair from -75 dBm, weak below (WiFi.GetSignalStrength) -->
+                        <Ellipse Grid.Column="2" Style="{StaticResource StatusDot}" Tag="{Binding SignalStatusLevel}" />
+                        <TextBox Grid.Column="3" Style="{StaticResource WiFiValueTextBox}"
+                                 Text="{Binding Signal, Mode=OneWay}" />
+                    </Grid>
+                </StackPanel>
+                <!-- Channel, link speed -->
+                <StackPanel>
+                    <StackPanel.Style>
+                        <Style TargetType="{x:Type StackPanel}">
+                            <Setter Property="Grid.Row" Value="1" />
+                            <Setter Property="Grid.Column" Value="0" />
+                            <Setter Property="Grid.ColumnSpan" Value="3" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsWide, ElementName=UserControlWiFi}" Value="True">
+                                    <Setter Property="Grid.Row" Value="0" />
+                                    <Setter Property="Grid.Column" Value="2" />
+                                    <Setter Property="Grid.ColumnSpan" Value="1" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+                    <Grid Style="{StaticResource WiFiRow}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="Label" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource WiFiLabelTextBlock}" Text="{x:Static localization:Strings.Channel}" />
+                        <TextBox Grid.Column="2" Text="{Binding Channel, Mode=OneWay}">
+                            <TextBox.Style>
+                                <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource WiFiValueTextBox}">
+                                    <Style.Triggers>
+                                        <!-- "~80 MHz": why the width is estimated -->
+                                        <DataTrigger Binding="{Binding Info.IsChannelBandwidthEstimated}" Value="True">
+                                            <Setter Property="ToolTip"
+                                                    Value="{x:Static localization:Strings.ChannelWidthEstimatedToolTip}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBox.Style>
+                        </TextBox>
+                    </Grid>
+                    <Grid Style="{StaticResource WiFiRow}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="Label" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource WiFiLabelTextBlock}" Text="{x:Static localization:Strings.LinkSpeed}" />
+                        <TextBox Grid.Column="2" Style="{StaticResource WiFiValueTextBox}"
+                                 Text="{Binding LinkSpeed, Mode=OneWay}"
+                                 ToolTip="{x:Static localization:Strings.LinkSpeedToolTip}" />
+                    </Grid>
+                </StackPanel>
+            </Grid>
             <!-- Not connected (e.g. a cable), no adapter, or the connection could not be read (error, see the log) -->
             <icons:EmptyStateMessage Grid.Row="1" Margin="10" HorizontalAlignment="Center">
                 <icons:EmptyStateMessage.Style>
