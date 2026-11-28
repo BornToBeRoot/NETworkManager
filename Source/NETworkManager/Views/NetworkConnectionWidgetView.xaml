@@ -179,7 +179,7 @@
             <ColumnDefinition Width="1*" />
             <ColumnDefinition Width="1*" />
         </Grid.ColumnDefinitions>
-        <!-- Fills the height of its row: next to the WiFi widget (dashboard) the cards have the same height -->
+        <!-- Fills the height of its row: next to the latency widget (dashboard) the cards have the same height -->
         <Grid.RowDefinitions>
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
