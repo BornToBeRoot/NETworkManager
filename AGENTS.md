@@ -667,8 +667,8 @@ values in `Fonts.Family.Mono`, states with `StatusDot`); values open in other to
   The network connection + WiFi row uses `NetworkConnectionMinWidth` 780 for the first widget (three parts with IP
   addresses) and switches on its own (~1175 px). These are not `MinWidth`s of the widgets: in their own row they get
   the window width.
-- Widgets side by side have the same height: the content controls stretch (`VerticalContentAlignment`), so the root
-  of a widget must fill it (a `Border`, or a `Grid` with a `*` row - not `Auto`).
+- Widgets side by side have the same height: the row stretches both content controls, so the root of a widget must
+  fill its height (a `Border`, or a `Grid` with a `*` row - not `Auto`).
 - The layout is arranged again only when the rows change between side by side and stacked (`SizeChanged` of the
   widgets panel compares `IsSideBySide`), and after setting changes (`ApplyWidgetSettings` in `OnViewVisible`).
 - A widget whose content depends on its place is told by the dashboard (e.g. `LatencyWidgetView
