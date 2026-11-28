@@ -53,6 +53,7 @@ Release date: **xx.xx.2026**
 
 **WiFi**
 
+- **Signal strength** with a status dot (green from -67 dBm, yellow from -75 dBm, red below), like the WiFi widget of the dashboard. New column **Link speed** (receive / transmit rate) for the connected access point. See [Columns](../application/wifi.md#columns). [#XXXX](https://github.com/BornToBeRoot/NETworkManager/pull/XXXX)
 - **Network connections...** button next to **Refresh** when no WiFi adapter was found (e.g. to enable a disabled adapter), like in **Network Interface**. [daa27ab](https://github.com/BornToBeRoot/NETworkManager/commit/daa27ab438be4680ceb5b264b4a53d6e8ab4570b)
 
 **LLDP / CDP Capture**

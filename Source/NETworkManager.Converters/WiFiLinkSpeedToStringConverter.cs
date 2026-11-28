@@ -6,8 +6,8 @@ using NETworkManager.Models.Network;
 namespace NETworkManager.Converters;
 
 /// <summary>
-///     Link speed (receive / transmit rate) of a WiFi connection (<see cref="WiFiConnectionInfo" />) as text, e.g.
-///     "1201 / 864.8 Mbit/s".
+///     Link speed (receive / transmit rate) of a WiFi connection as text, e.g. "1201 / 864.8 Mbit/s". Value: a
+///     <see cref="WiFiConnectionInfo" /> or a <see cref="WiFiNetworkInfo" /> (empty if it is not connected).
 /// </summary>
 public sealed class WiFiLinkSpeedToStringConverter : IValueConverter
 {
@@ -15,6 +15,8 @@ public sealed class WiFiLinkSpeedToStringConverter : IValueConverter
     {
         return value switch
         {
+            WiFiNetworkInfo { IsConnected: true, ReceiveRate: > 0 } info => Format(info.ReceiveRate, info.TransmitRate),
+            WiFiNetworkInfo => string.Empty,
             WiFiConnectionInfo info => Format(info.ReceiveRate, info.TransmitRate),
             _ => "-/-"
         };

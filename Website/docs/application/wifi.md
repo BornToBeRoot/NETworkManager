@@ -56,11 +56,12 @@ A refresh (manual, automatic or after connecting) keeps the networks and the sel
 | **Since last scan** | Change since the previous scan, see [Changes since the last scan](#changes-since-the-last-scan) (only if the networks are compared with one)                               |
 | **SSID**            | Name of the network, `Hidden Network` for a hidden network                                                                                                                   |
 | **Connected**       | The selected adapter is connected to this access point                                                                                                                      |
+| **Link speed**      | Receive / transmit rate of the connection, negotiated with the access point (only for the connected access point, not the measured throughput)                                |
 | **Security**        | Authentication, e.g. `WPA2 Personal (PSK)`, `WPA3 Personal (SAE)`, `WPA2 Enterprise`, `OWE`, `Open`                                                                          |
 | **Frequency**       | Frequency of the primary channel (e.g. `5.18 GHz`)                                                                                                                           |
 | **Channel**         | Primary channel (where the access point sends its beacons, e.g. `36`)                                                                                                        |
 | **Channel width**   | Channel width (`20`, `40`, `80`, `160` or `320 MHz`), read from the beacon of the access point. If it can't be read, it is estimated from the band and the WiFi standard and shown as `~80 MHz` (the tooltip explains it) |
-| **Signal strength** | Received signal strength (RSSI) in dBm                                                                                                                                       |
+| **Signal strength** | Received signal strength (RSSI) in dBm, with a dot: green from -67 dBm (good, also for voice and video calls), yellow from -75 dBm (usable), red below (weak), like the [WiFi widget](dashboard.md#wifi) of the dashboard |
 | **Authentication**  | Authentication type as reported by Windows (e.g. `RsnaPsk`)                                                                                                                  |
 | **Encryption**      | Encryption type as reported by Windows (e.g. `Ccmp`)                                                                                                                         |
 | **BSSID**           | MAC address of the access point (e.g. `AA:BB:CC:DD:EE:FF`)                                                                                                                   |

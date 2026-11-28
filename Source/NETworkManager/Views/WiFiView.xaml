@@ -30,6 +30,8 @@
         <converters:TimeSpanToMillisecondConverter x:Key="TimeSpanToMillisecondConverter" />
         <converters:TimeSpanToStringConverter x:Key="TimeSpanToStringConverter" />
         <converters:WiFiChannelBandwidthToStringConverter x:Key="WiFiChannelBandwidthToStringConverter" />
+        <converters:WiFiLinkSpeedToStringConverter x:Key="WiFiLinkSpeedToStringConverter" />
+        <converters:WiFiRssiToStatusLevelConverter x:Key="WiFiRssiToStatusLevelConverter" />
         <converters:WiFiNetworkChangeToStringConverter x:Key="WiFiNetworkChangeToStringConverter" />
         <converters:WiFiChannelCenterFrequencyToFrequencyStringConverter
             x:Key="WiFiChannelCenterFrequencyToFrequencyStringConverter" />
@@ -400,6 +402,11 @@
                                                               Command="{Binding Path=CopyDataToClipboardCommand}"
                                                               CommandParameter="{Binding Path=SelectedNetwork.IsConnected}"
                                                               Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                                                    <MenuItem Header="{x:Static Member=localization:Strings.LinkSpeed}"
+                                                              Command="{Binding Path=CopyDataToClipboardCommand}"
+                                                              CommandParameter="{Binding Path=SelectedNetwork, Converter={StaticResource ResourceKey=WiFiLinkSpeedToStringConverter}}"
+                                                              Visibility="{Binding Path=SelectedNetwork.IsConnected, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
+                                                              Style="{StaticResource ResourceKey=CopyMenuItem}" />
                                                     <MenuItem Header="{x:Static Member=localization:Strings.Security}"
                                                               Command="{Binding Path=CopyDataToClipboardCommand}"
                                                               CommandParameter="{Binding Path=SelectedNetwork.NetworkAuthenticationType}"
@@ -753,6 +760,26 @@
                                                 Binding="{Binding Path=(network:WiFiNetworkInfo.IsConnected)}"
                                                 SortMemberPath="IsConnected"
                                                 MinWidth="100" />
+                                            <!-- Receive / transmit rate, only for the connected access point -->
+                                            <DataGridTextColumn
+                                                Header="{x:Static Member=localization:Strings.LinkSpeed}"
+                                                Binding="{Binding Path=., Converter={StaticResource ResourceKey=WiFiLinkSpeedToStringConverter}}"
+                                                SortMemberPath="ReceiveRate"
+                                                MinWidth="120">
+                                                <DataGridTextColumn.ElementStyle>
+                                                    <Style TargetType="{x:Type TextBlock}">
+                                                        <Setter Property="ToolTip"
+                                                                Value="{x:Static Member=localization:Strings.LinkSpeedToolTip}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger
+                                                                Binding="{Binding Path=(network:WiFiNetworkInfo.IsConnected)}"
+                                                                Value="False">
+                                                                <Setter Property="ToolTip" Value="{x:Null}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </DataGridTextColumn.ElementStyle>
+                                            </DataGridTextColumn>
                                             <DataGridTextColumn
                                                 Header="{x:Static Member=localization:Strings.Security}"
                                                 Binding="{Binding Path=(network:WiFiNetworkInfo.NetworkAuthenticationType)}"
@@ -786,11 +813,24 @@
                                                     </Style>
                                                 </DataGridTextColumn.ElementStyle>
                                             </DataGridTextColumn>
-                                            <DataGridTextColumn
+                                            <!-- Dot: good from -67 dBm, fair from -75 dBm, weak below (like the dashboard) -->
+                                            <DataGridTemplateColumn
                                                 Header="{x:Static Member=localization:Strings.SignalStrength}"
-                                                Binding="{Binding Path=(network:WiFiNetworkInfo.AvailableNetwork).NetworkRssiInDecibelMilliwatts, Converter={StaticResource ResourceKey=WiFiNetworkRssiInDecibelMilliwattsToSignalStrengthStringConverter}}"
+                                                ClipboardContentBinding="{Binding Path=(network:WiFiNetworkInfo.AvailableNetwork).NetworkRssiInDecibelMilliwatts, Converter={StaticResource ResourceKey=WiFiNetworkRssiInDecibelMilliwattsToSignalStrengthStringConverter}}"
                                                 SortMemberPath="AvailableNetwork.NetworkRssiInDecibelMilliwatts"
-                                                MinWidth="120" />
+                                                MinWidth="120">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate DataType="{x:Type network:WiFiNetworkInfo}">
+                                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                            <Ellipse Style="{StaticResource StatusDot}"
+                                                                     Tag="{Binding Path=(network:WiFiNetworkInfo.AvailableNetwork).NetworkRssiInDecibelMilliwatts, Converter={StaticResource ResourceKey=WiFiRssiToStatusLevelConverter}}" />
+                                                            <TextBlock
+                                                                Text="{Binding Path=(network:WiFiNetworkInfo.AvailableNetwork).NetworkRssiInDecibelMilliwatts, Converter={StaticResource ResourceKey=WiFiNetworkRssiInDecibelMilliwattsToSignalStrengthStringConverter}}"
+                                                                VerticalAlignment="Center" />
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
                                             <DataGridTextColumn
                                                 Header="{x:Static Member=localization:Strings.Authentication}"
                                                 Binding="{Binding Path=(network:WiFiNetworkInfo.AvailableNetwork).SecuritySettings.NetworkAuthenticationType}"

@@ -235,19 +235,20 @@ public static class WlanApi
     }
 
     /// <summary>
-    ///     Reads the BSSID of the connected access point and the channels (width and center) of all access points
-    ///     visible to the given Wi-Fi interface, with one client handle.
+    ///     Reads the connection (BSSID, link speed) of the connected access point and the channels (width and center)
+    ///     of all access points visible to the given Wi-Fi interface, with one client handle.
     /// </summary>
     /// <param name="interfaceGuid">GUID of the Wi-Fi interface (<c>NetworkAdapter.NetworkAdapterId</c>).</param>
     /// <returns>
-    ///     The BSSID of the connected access point (lowercase, colon-separated, e.g. <c>aa:bb:cc:dd:ee:ff</c>; null if
-    ///     not connected or not read) and a (possibly empty) map of BSSID to its channel. BSSIDs whose width could not
-    ///     be parsed are omitted.
+    ///     The connection of the interface (its BSSID is lowercase, colon-separated, e.g. <c>aa:bb:cc:dd:ee:ff</c>; null
+    ///     if not connected or not read) and a (possibly empty) map of BSSID to its channel. BSSIDs whose width could
+    ///     not be parsed are omitted.
     /// </returns>
-    public static (string ConnectedBssid, Dictionary<string, WlanBssChannel> Channels) GetBssInfo(Guid interfaceGuid)
+    public static (WlanConnectionAttributes Connection, Dictionary<string, WlanBssChannel> Channels) GetBssInfo(
+        Guid interfaceGuid)
     {
         var channels = new Dictionary<string, WlanBssChannel>(StringComparer.OrdinalIgnoreCase);
-        string connectedBssid = null;
+        WlanConnectionAttributes connection = null;
 
         var clientHandle = IntPtr.Zero;
 
@@ -261,7 +262,7 @@ public static class WlanApi
                 return (null, channels);
             }
 
-            connectedBssid = GetConnectedBssid(clientHandle, interfaceGuid);
+            connection = GetConnection(clientHandle, interfaceGuid);
 
             // The WinRT NetworkAdapterId normally matches the native WLAN interface GUID. If it does
             // not (driver/OS specifics), fall back to enumerating all WLAN interfaces and merging
@@ -280,21 +281,21 @@ public static class WlanApi
                 WlanCloseHandle(clientHandle, IntPtr.Zero);
         }
 
-        return (connectedBssid, channels);
+        return (connection, channels);
     }
 
     /// <summary>
-    ///     Returns the BSSID of the access point the given Wi-Fi interface is connected to.
+    ///     Returns the connection (BSSID, link speed) of the given Wi-Fi interface.
     /// </summary>
     /// <param name="clientHandle">Open client handle.</param>
     /// <param name="interfaceGuid">GUID of the Wi-Fi interface.</param>
-    /// <returns>The BSSID, or null if the interface is not connected or it could not be read.</returns>
-    private static string GetConnectedBssid(IntPtr clientHandle, Guid interfaceGuid)
+    /// <returns>The connection, or null if the interface is not connected or it could not be read.</returns>
+    private static WlanConnectionAttributes GetConnection(IntPtr clientHandle, Guid interfaceGuid)
     {
         try
         {
             // Fails if the interface is not connected
-            return QueryConnectionAttributes(clientHandle, interfaceGuid, out _)?.Bssid;
+            return QueryConnectionAttributes(clientHandle, interfaceGuid, out _);
         }
         catch (Exception ex)
         {

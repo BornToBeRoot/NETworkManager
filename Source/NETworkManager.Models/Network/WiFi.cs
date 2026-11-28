@@ -115,7 +115,8 @@ public static class WiFi
         // BSSID of the network this adapter is connected to (null if not connected or not read). The WinRT API does
         // not expose the channel bandwidth (and its center), so it is read from the native BSS list (wlanapi.dll)
         // and matched by BSSID below. Failures yield an empty map and we fall back to a heuristic per network.
-        var (bssid, channels) = WlanApi.GetBssInfo(adapterId);
+        var (connection, channels) = WlanApi.GetBssInfo(adapterId);
+        var bssid = connection?.Bssid;
 
         var wifiNetworkInfos = new List<WiFiNetworkInfo>();
 
@@ -126,6 +127,8 @@ public static class WiFi
             var (channelBandwidth, channelBandwidthCenterFrequencyInGigahertz, isChannelBandwidthEstimated) =
                 GetChannelBandwidth(channels, availableNetwork.Bssid, radio, availableNetwork.PhyKind,
                     channelFrequencyInGigahertz);
+
+            var isConnected = availableNetwork.Bssid.Equals(bssid, StringComparison.OrdinalIgnoreCase);
 
             var wifiNetworkInfo = new WiFiNetworkInfo
             {
@@ -138,7 +141,10 @@ public static class WiFi
                 ChannelBandwidthCenterFrequencyInGigahertz = channelBandwidthCenterFrequencyInGigahertz,
                 IsChannelBandwidthEstimated = isChannelBandwidthEstimated,
                 IsHidden = string.IsNullOrEmpty(availableNetwork.Ssid),
-                IsConnected = availableNetwork.Bssid.Equals(bssid, StringComparison.OrdinalIgnoreCase),
+                IsConnected = isConnected,
+                // Link speed of the connection (only known for the connected access point)
+                ReceiveRate = isConnected ? connection.ReceiveRateKbps / 1000.0 : 0,
+                TransmitRate = isConnected ? connection.TransmitRateKbps / 1000.0 : 0,
                 NetworkAuthenticationType = GetHumanReadableNetworkAuthenticationType(availableNetwork.SecuritySettings.NetworkAuthenticationType),
                 Vendor = OUILookup.LookupByMacAddress(availableNetwork.Bssid).FirstOrDefault()?.Vendor ?? "-/-",
                 PhyKind = GetHumanReadablePhyKind(availableNetwork.PhyKind)
