@@ -84,7 +84,7 @@ public class WiFiWidgetViewModel : ViewModelBase
     } = WiFiConnectionState.NotConnected;
 
     /// <summary>
-    /// Gets the current connection, <c>null</c> if not connected.
+    /// Gets the current connection, <c>null</c> if not connected. Only changed if a value changed (record).
     /// </summary>
     public WiFiConnectionInfo Info
     {

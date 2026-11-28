@@ -2,9 +2,10 @@
 
 /// <summary>
 ///     Current connection of a Wi-Fi adapter (dashboard), read without a scan (see
-///     <see cref="WiFi.GetCurrentConnection" />).
+///     <see cref="WiFi.GetCurrentConnection" />). A record: two reads with the same values are equal, so the widget
+///     only updates its values if something changed (a selection in a value stays).
 /// </summary>
-public class WiFiConnectionInfo
+public record WiFiConnectionInfo
 {
     /// <summary>
     ///     Description of the adapter (e.g. "Intel(R) Wi-Fi 6E AX211 160MHz").
