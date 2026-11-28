@@ -36,6 +36,9 @@ public static class WlanApi
     // The interface is not in the state for the query, e.g. it disconnected since it was enumerated.
     private const uint ErrorInvalidState = 5023;
 
+    // A device attached to the system is not functioning (used for an unexpected exception).
+    private const uint ErrorGenFailure = 31;
+
     // WLAN_INTERFACE_STATE wlan_interface_state_connected.
     private const uint WlanInterfaceStateConnected = 1;
 
@@ -271,7 +274,7 @@ public static class WlanApi
             // not (driver/OS specifics), fall back to enumerating all WLAN interfaces and merging
             // their BSS lists (matching is done by BSSID, so mixing interfaces is harmless).
             if (!TryQueryBssList(clientHandle, interfaceGuid, channels))
-                foreach (var info in EnumerateInterfaces(clientHandle))
+                foreach (var info in EnumerateInterfaces(clientHandle, out _))
                     TryQueryBssList(clientHandle, info.InterfaceGuid, channels);
         }
         catch (Exception ex)
@@ -335,7 +338,17 @@ public static class WlanApi
                 return (WlanConnectionStatus.NoInterface, null);
             }
 
-            var interfaces = EnumerateInterfaces(clientHandle);
+            var interfaces = EnumerateInterfaces(clientHandle, out var enumerateError);
+
+            // Only "no interface" if the enumeration worked
+            switch (enumerateError)
+            {
+                case ErrorAccessDenied:
+                    return (WlanConnectionStatus.AccessDenied, null);
+                case not ErrorSuccess:
+                    Log.Warn($"WlanEnumInterfaces failed with error code {enumerateError}.");
+                    return (WlanConnectionStatus.Error, null);
+            }
 
             if (interfaces.Count == 0)
                 return (WlanConnectionStatus.NoInterface, null);
@@ -633,7 +646,11 @@ public static class WlanApi
     /// <summary>
     ///     Returns all WLAN interfaces known to the native Wi-Fi service (GUID, description and state).
     /// </summary>
-    private static List<(Guid InterfaceGuid, string Description, uint State)> EnumerateInterfaces(IntPtr clientHandle)
+    /// <param name="clientHandle">Open client handle.</param>
+    /// <param name="error">Error code of the enumeration (<c>ERROR_SUCCESS</c> also for an empty list; an unexpected
+    ///     exception is logged and returned as <c>ERROR_GEN_FAILURE</c>).</param>
+    private static List<(Guid InterfaceGuid, string Description, uint State)> EnumerateInterfaces(IntPtr clientHandle,
+        out uint error)
     {
         var interfaces = new List<(Guid InterfaceGuid, string Description, uint State)>();
 
@@ -641,7 +658,9 @@ public static class WlanApi
 
         try
         {
-            if (WlanEnumInterfaces(clientHandle, IntPtr.Zero, out listPtr) != ErrorSuccess || listPtr == IntPtr.Zero)
+            error = WlanEnumInterfaces(clientHandle, IntPtr.Zero, out listPtr);
+
+            if (error != ErrorSuccess || listPtr == IntPtr.Zero)
                 return interfaces;
 
             // WLAN_INTERFACE_INFO_LIST: DWORD dwNumberOfItems; DWORD dwIndex; WLAN_INTERFACE_INFO[] entries.
@@ -658,6 +677,8 @@ public static class WlanApi
         catch (Exception ex)
         {
             Log.Error("Error while enumerating Wi-Fi interfaces via wlanapi.dll.", ex);
+
+            error = ErrorGenFailure;
         }
         finally
         {
