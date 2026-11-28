@@ -5889,4 +5889,7 @@ URL: http://ip-api.com/</value>
   <data name="LinkSpeedToolTip" xml:space="preserve">
     <value>Receive / transmit rate of the connection to the access point (negotiated by the WiFi adapter, not the measured throughput).</value>
   </data>
+  <data name="WiFiConnectionCouldNotBeReadMessage" xml:space="preserve">
+    <value>The WiFi connection could not be read. See log file for more details.</value>
+  </data>
 </root>

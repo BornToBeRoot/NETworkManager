@@ -209,11 +209,12 @@
                              ToolTip="{x:Static localization:Strings.LinkSpeedToolTip}" />
                 </Grid>
             </StackPanel>
-            <!-- Not connected (e.g. a cable), no adapter, or an error -->
-            <icons:EmptyStateMessage Grid.Row="1" Margin="10" HorizontalAlignment="Center" Icon="WifiOff">
+            <!-- Not connected (e.g. a cable), no adapter, or the connection could not be read (error, see the log) -->
+            <icons:EmptyStateMessage Grid.Row="1" Margin="10" HorizontalAlignment="Center">
                 <icons:EmptyStateMessage.Style>
                     <Style TargetType="{x:Type icons:EmptyStateMessage}" BasedOn="{StaticResource DefaultEmptyStateMessage}">
                         <Setter Property="Visibility" Value="Collapsed" />
+                        <Setter Property="Icon" Value="WifiOff" />
                         <Style.Triggers>
                             <MultiDataTrigger>
                                 <MultiDataTrigger.Conditions>
@@ -229,7 +230,8 @@
                             </DataTrigger>
                             <DataTrigger Binding="{Binding State}" Value="{x:Static network:WiFiConnectionState.Error}">
                                 <Setter Property="Visibility" Value="Visible" />
-                                <Setter Property="Text" Value="{x:Static localization:Strings.NotConnectedToAWiFiNetwork}" />
+                                <Setter Property="Icon" Value="TriangleAlert" />
+                                <Setter Property="Text" Value="{x:Static localization:Strings.WiFiConnectionCouldNotBeReadMessage}" />
                             </DataTrigger>
                         </Style.Triggers>
                     </Style>
