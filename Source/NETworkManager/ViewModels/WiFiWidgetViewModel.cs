@@ -88,12 +88,18 @@ public class WiFiWidgetViewModel : ViewModelBase
             if (value == field)
                 return;
 
+            var hasChanged = (value == null) != (field == null);
+
             field = value;
             OnPropertyChanged();
             OnPropertyChanged(nameof(Signal));
             OnPropertyChanged(nameof(SignalStatusLevel));
             OnPropertyChanged(nameof(Channel));
             OnPropertyChanged(nameof(LinkSpeed));
+
+            // Copy all: the commands are only queried again after an input, the values are read in the background
+            if (hasChanged)
+                CommandManager.InvalidateRequerySuggested();
         }
     }
 
