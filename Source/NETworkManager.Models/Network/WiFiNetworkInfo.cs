@@ -67,12 +67,12 @@ public class WiFiNetworkInfo
     /// <summary>
     ///     Receive rate (link speed) in Mbit/s of the connection to this access point, 0 if it is not connected.
     /// </summary>
-    public double ReceiveRate { get; init; }
+    public double ReceiveRate { get; set; }
 
     /// <summary>
     ///     Transmit rate (link speed) in Mbit/s of the connection to this access point, 0 if it is not connected.
     /// </summary>
-    public double TransmitRate { get; init; }
+    public double TransmitRate { get; set; }
 
     /// <summary>
     ///     Indicates if the link speed is known: connected and the rates could be read.

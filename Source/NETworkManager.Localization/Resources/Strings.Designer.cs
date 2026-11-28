@@ -16812,8 +16812,8 @@ namespace NETworkManager.Localization.Resources {
         
         /// <summary>
         ///   Looks up a localized string similar to Starting with Windows 11 24H2, you’ll need to allow access to the Wi-Fi adapter.
-
-Open Windows Settings &gt; Privacy &amp; security &gt; Location and enable access for Desktop Apps / NETworkManager. The widget shows the connection a few seconds later, a restart is not needed..
+        ///
+        ///Open Windows Settings &gt; Privacy &amp; security &gt; Location and enable access for Desktop Apps / NETworkManager. The widget shows the connection a few seconds later, a restart is not needed..
         /// </summary>
         public static string WiFiWidgetAccessNotAvailableMessage {
             get {
