@@ -41,8 +41,9 @@ public class WiFiWidgetViewModel : ViewModelBase
     private string _lastSsid;
 
     /// <summary>
-    /// Number of reads that keep the last connection while the adapter is (re)connecting (roaming takes well below a
-    /// second, a longer reconnect is shown as not connected).
+    /// Number of reads that keep the last connection while the adapter is (re)connecting: up to about 6 s (3 reads every
+    /// 2 s) the last values stay, no "not connected" and no gap in the chart for a short roam or re-authentication
+    /// (usually below a second, so mostly one read); a longer reconnect is shown as not connected.
     /// </summary>
     private const int MaxConnectingReads = 3;
 
