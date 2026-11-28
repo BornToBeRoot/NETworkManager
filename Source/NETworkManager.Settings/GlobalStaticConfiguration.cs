@@ -8,6 +8,7 @@ using NETworkManager.Models.PuTTY;
 using NETworkManager.Models.RDAP;
 using NETworkManager.Models.RemoteDesktop;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.ActiveDirectory;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -17,35 +18,44 @@ using System.Linq;
 
 namespace NETworkManager.Settings;
 
+/// <summary>
+///     Default values of the settings and constants of the application.
+///     A default usually has the name of its <see cref="SettingsInfo" /> property and is only used for new settings
+///     (saved values are kept). Members are grouped by feature, constants of a feature follow its defaults.
+/// </summary>
 public static class GlobalStaticConfiguration
 {
-    #region Global settings
+    #region Constants
 
-    // Application config
-    public static int ApplicationUIRefreshInterval => 2500;
-
-    public static int ApplicationUIDelayInterval => 1000;
+    // Application
+    public static int ApplicationUIRefreshInterval => 2500; // ms
+    public static int ApplicationUIDelayInterval => 1000; // ms
 
     // Type to search (average type speed --> 187 chars/min)
     public static TimeSpan SearchDispatcherTimerTimeSpan => new(0, 0, 0, 0, 750);
 
-    // Network config
-    public static int NetworkChangeDetectionDelay => 5000;
+    // Network
+    public static int NetworkChangeDetectionDelay => 5000; // ms
 
     // Delay before applying DNS server settings change.
     public static TimeSpan NetworkConfigApplyDispatcherTimerTimeSpan => new(0, 0, 0, 2, 500);
 
-    // Notification config
-    // Minimum interval (ms) between two notification sounds, so a burst of near-simultaneous
-    // status changes collapses into a single sound instead of an overlapping cacophony.
-    public static int NotificationSoundThrottle => 3000;
+    // Notifications
+    /// <summary>
+    ///     Minimum time between two notification sounds, so a burst of status changes plays a single sound.
+    /// </summary>
+    public static int NotificationSoundThrottle => 3000; // ms
 
-    // Tolerance for comparing two doubles (e.g. a resized panel width/height against a
-    // known constant) that are expected to be "close enough" rather than bit-for-bit equal.
+    /// <summary>
+    ///     Tolerance for comparing two doubles (e.g. a resized panel width) that only need to be "close enough".
+    /// </summary>
     public static double FloatPointFix => 1.0;
 
-    // ICMP config: maximum buffer of a ping (.NET's Ping throws for more than 65500 bytes)
-    public static int ICMPBufferMaximum => 65500;
+    // ICMP
+    /// <summary>
+    ///     Maximum buffer of a ping (.NET's Ping throws for more than 65500 bytes).
+    /// </summary>
+    public static int ICMPBufferMaximum => 65500; // bytes
 
     /// <summary>
     ///     Limits the buffer size of a ping from the settings to the limits of the input (1 to
@@ -55,37 +65,36 @@ public static class GlobalStaticConfiguration
     /// <returns>Buffer size in bytes within the limits.</returns>
     public static int LimitICMPBuffer(int size) => Math.Clamp(size, 1, ICMPBufferMaximum);
 
-    // Profile config
+    // Profiles
     public static bool Profile_TagsMatchAny => true;
-    public static bool Profile_ExpandProfileView => true;
-    public static double Profile_WidthCollapsed => 40;
-    public static double Profile_DefaultWidthExpanded => 250;
-    public static double Profile_MaxWidthExpanded => 500;
-    public static int Profile_EncryptionKeySize => 256;
+    public static double Profile_WidthCollapsed => 40; // px
+    public static double Profile_MaxWidthExpanded => 500; // px
+
+    /// <summary>
+    ///     AES key size and PBKDF2 iterations of encrypted profile files. Used to decrypt existing files too: changing
+    ///     them makes these files unreadable.
+    /// </summary>
+    public static int Profile_EncryptionKeySize => 256; // bits
     public static int Profile_EncryptionIterations => 1000000;
 
-    // Window
-    public static int Window_MaxTabWidth => 300;
-
-    // Filter for file dialog
+    // File dialog filters
     public static string ApplicationFileExtensionFilter => "Application (*.exe)|*.exe";
     public static string PuTTYPrivateKeyFileExtensionFilter => "PuTTY Private Key Files (*.ppk)|*.ppk";
-    public static string ZipFileExtensionFilter => "ZIP Archive (*.zip)|*.zip";
-    public static string XmlFileExtensionFilter => "XML-File (*.xml)|*.xml";
     public static string CsvFileExtensionFilter => "CSV-File (*.csv)|*.csv";
 
     #endregion
 
-    #region Default settings
+    #region Defaults (by feature)
 
-    // Settings: General
-    public static int General_BackgroundJobInterval => 5;
+    // General
+    public static int General_BackgroundJobInterval => 5; // min
     public static int General_HistoryListEntries => 10;
 
-    // Settings: Window
+    // Window
     public static bool SplashScreen_Enabled => true;
+    public static int Window_MaxTabWidth => 300; // px
 
-    // Settings: Appearance
+    // Appearance
     public static string Appearance_Theme => "Dark";
     // Mint (additional accent, see ThemeVariants): calmer than Lime, better contrast on light backgrounds. Only for new
     // installations, the accent is saved in the settings.
@@ -95,62 +104,65 @@ public static class GlobalStaticConfiguration
     // Medium for new installations (subtle, static); saved in the settings
     public static AccentGlowIntensity Appearance_AccentGlowIntensity => AccentGlowIntensity.Medium;
 
-    // Settings: Network
+    // Network
     public static bool Network_AddDNSSuffix => true;
     public static bool Network_ResolveHostnamePreferIPv4 => true;
 
-    // Settings: Status
+    // Status
     public static bool Status_ShowWindowOnNetworkChange => true;
-    public static int Status_WindowCloseTime => 10;
+    public static int Status_WindowCloseTime => 10; // s
 
-    // Settings: HotKey
-    public static int HotKey_ShowWindowKey => 79;
-    public static int HotKey_ShowWindowModifier => 3;
-    public static int HotKey_RunCommandKey => 80;
-    public static int HotKey_RunCommandModifier => 3;
+    // Hotkeys (key = System.Windows.Forms.Keys, modifier = sum of Alt 1, Ctrl 2, Shift 4, Win 8)
+    public static int HotKey_ShowWindowKey => 79; // O
+    public static int HotKey_ShowWindowModifier => 3; // Ctrl + Alt
+    public static int HotKey_RunCommandKey => 80; // P
+    public static int HotKey_RunCommandModifier => 3; // Ctrl + Alt
 
-    // Settings: Run command
+    // Run command
     public static int RunCommand_HistoryEntries => 20;
     public static bool RunCommand_ShowKeyHints => true;
 
-    // Settings: Update
+    // Update
     public static bool Update_CheckForUpdatesAtStartup => true;
     public static bool Update_CheckForPreReleases => false;
 
-    // Settings: Profiles
+    // Profiles
+    public static bool Profile_ExpandProfileView => true;
+    public static double Profile_DefaultWidthExpanded => 250; // px
     public static bool Profiles_IsDailyBackupEnabled => true;
     public static int Profiles_MaximumNumberOfBackups => 10;
 
-    // Profiles: AD computer import
+    // Profiles (Active Directory import), the port depends on UseSsl
+    public static bool Profiles_ImportActiveDirectoryUseSsl => true;
     public static int Profiles_ImportActiveDirectoryPort_Ldap => 389;
     public static int Profiles_ImportActiveDirectoryPort_Ldaps => 636;
-    public static bool Profiles_ImportActiveDirectoryUseSsl => true;
     public static bool Profiles_ImportActiveDirectoryExcludeDisabledAccounts => true;
 
-    // Settings: Settings
+    public static ActiveDirectoryAuthenticationMode Profiles_ImportActiveDirectoryAuthMode =>
+        ActiveDirectoryAuthenticationMode.CurrentUser;
+
+    // Settings
     public static bool Settings_IsDailyBackupEnabled => true;
     public static int Settings_MaximumNumberOfBackups => 10;
 
-    // Application: Dashboard
+    // Dashboard
     public static string Dashboard_PublicIPv4Address => "1.1.1.1";
     public static string Dashboard_PublicIPv6Address => "2606:4700:4700::1111";
     public static bool Dashboard_PingPublicIPAddress => true;
-    public static bool Dashboard_CheckPublicIPAddress => false;
-    public static string Dashboard_PublicIPv4AddressAPI => "https://api.ipify.org";
-    public static string Dashboard_PublicIPv6AddressAPI => "https://api6.ipify.org";
-    public static bool Dashboard_CheckIPApiIPGeolocation => false;
-    public static bool Dashboard_CheckIPApiDNSResolver => false;
-    public static bool Dashboard_CheckLatency => false;
+    public static bool Dashboard_CheckPublicIPAddress => false; // Opt-in: sends the IP address to a web service
+    public static bool Dashboard_CheckIPApiIPGeolocation => false; // Opt-in: sends the IP address to ip-api.com
+    public static bool Dashboard_CheckIPApiDNSResolver => false; // Opt-in: sends the IP address to ip-api.com
+    public static bool Dashboard_CheckLatency => false; // Opt-in: pings continuously
     public static LatencyPosition Dashboard_LatencyPosition => LatencyPosition.NextToSpeedTest;
-    public static int Dashboard_LatencyInterval => 2;
+    public static int Dashboard_LatencyInterval => 2; // s
     public static bool Dashboard_LatencyPingGateway => true;
+
     public static List<LatencyTargetInfo> Dashboard_LatencyTargets =>
     [
         new("Cloudflare", "1.1.1.1"),
         new("Google", "8.8.8.8"),
         new("Quad9", "9.9.9.9")
     ];
-    public static int Dashboard_LatencyMaxTargets => 5;
 
     public static bool Dashboard_ShowNetworkConnectionWidget => true;
     public static bool Dashboard_ShowLatencyWidget => true;
@@ -158,9 +170,18 @@ public static class GlobalStaticConfiguration
     public static bool Dashboard_ShowIPGeolocationWidget => true;
     public static bool Dashboard_ShowDNSResolverWidget => true;
 
+    // Dashboard (constants)
+    public static string Dashboard_PublicIPv4AddressAPI => "https://api.ipify.org";
+    public static string Dashboard_PublicIPv6AddressAPI => "https://api6.ipify.org";
+
+    // Ping of the gateway and the public IP address (also the targets of the latency widget)
+    public static int Dashboard_PingTimeout => 2000; // ms
+    public static int Dashboard_PingAttempts => 2;
+    public static int Dashboard_PingBuffer => 32; // bytes
+
     /// <summary>
-    ///     Minimum time between two network connection checks when switching back to the dashboard (the public IP address
-    ///     may have changed, but no requests on every switch). A refresh and a network change always check.
+    ///     Minimum time between two checks when switching back to the dashboard. A refresh and a network change always
+    ///     check.
     /// </summary>
     public static TimeSpan Dashboard_RecheckInterval => TimeSpan.FromSeconds(60);
 
@@ -169,59 +190,58 @@ public static class GlobalStaticConfiguration
     /// </summary>
     public static TimeSpan Dashboard_LatencyWindow => TimeSpan.FromSeconds(60);
 
-    // Ping of the gateway and the public IP address (also the targets of the latency widget)
-    public static int Dashboard_PingTimeout => 2000;
-    public static int Dashboard_PingAttempts => 2;
-    public static int Dashboard_PingBuffer => 32;
+    /// <summary>
+    ///     Maximum number of latency targets without the gateway (a status widget, not a Ping Monitor).
+    /// </summary>
+    public static int Dashboard_LatencyMaxTargets => 5;
 
-    // Application: Network Interface
+    // Network Interface
     public static ExportFileType NetworkInterface_ExportFileType => ExportFileType.Csv;
-    public static int NetworkInterface_BandwidthChartTime => 60;
+    public static int NetworkInterface_BandwidthChartTime => 60; // s
 
-    // Application: WiFi
+    // WiFi
     public static bool WiFi_Show2dot4GHzNetworks => true;
     public static bool WiFi_Show5GHzNetworks => true;
     public static bool WiFi_Show6GHzNetworks => true;
-
 
     public static AutoRefreshTimeInfo WiFi_AutoRefreshTime =>
         AutoRefreshTime.GetDefaults.First(x => x.Value == 30 && x.TimeUnit == TimeUnit.Second);
 
     public static bool WiFi_ShowNotificationPopup => true;
     public static bool WiFi_NotificationSound => false;
-    public static int WiFi_NotificationCloseTime => 10;
+    public static int WiFi_NotificationCloseTime => 10; // s
 
     public static ExportFileType WiFi_ExportFileType => ExportFileType.Csv;
 
-    // Application: IP Scanner    
+    // IP Scanner
     public static bool IPScanner_ICMPEnabled => true;
     public static int IPScanner_ICMPAttempts => 2;
-    public static int IPScanner_ICMPTimeout => 2000;
-    public static int IPScanner_ICMPBuffer => 32;
+    public static int IPScanner_ICMPTimeout => 2000; // ms
+    public static int IPScanner_ICMPBuffer => 32; // bytes
     public static bool IPScanner_OSGuessEnabled => true;
     public static bool IPScanner_ResolveHostname => true;
     public static bool IPScanner_PortScanEnabled => true;
     public static string IPScanner_PortScanPorts => "21; 22; 23; 53; 80; 135; 139; 389; 443; 445; 554; 631; 636; 3389; 5900; 5985; 7000; 8009; 8080; 8443; 9100; 62078";
-    public static int IPScanner_PortScanTimeout => 2000;
+    public static int IPScanner_PortScanTimeout => 2000; // ms
     public static int IPScanner_PortScanAttempts => 1;
     public static int IPScanner_MaxHostThreads => 128;
     public static int IPScanner_MaxPortThreads => 16;
     public static int IPScanner_MaxWindowsThreads => 16;
     public static bool IPScanner_NetBIOSEnabled => true;
-    public static int IPScanner_NetBIOSTimeout => 2000;
+    public static int IPScanner_NetBIOSTimeout => 2000; // ms
     public static bool IPScanner_ARPEnabled => true;
     public static bool IPScanner_ResolveMACAddress => true;
     public static bool IPScanner_MDNSEnabled => false;
-    public static int IPScanner_MDNSTimeout => 2000;
+    public static int IPScanner_MDNSTimeout => 2000; // ms
     public static bool IPScanner_WebPageEnabled => false;
     public static string IPScanner_WebPagePorts => "443; 80; 8443; 8080";
-    public static int IPScanner_WebPageTimeout => 2000;
+    public static int IPScanner_WebPageTimeout => 2000; // ms
     public static bool IPScanner_SNMPEnabled => false;
     public static SNMPVersion IPScanner_SNMPVersion => SNMPVersion.V2C;
     public static string IPScanner_SNMPCommunity => "public";
-    public static int IPScanner_SNMPTimeout => 2000;
+    public static int IPScanner_SNMPTimeout => 2000; // ms
     public static bool IPScanner_WindowsEnabled => false;
-    public static int IPScanner_WindowsTimeout => 5000;
+    public static int IPScanner_WindowsTimeout => 5000; // ms
     public static int IPScanner_WindowsMaxLogonFailures => 2;
     public static bool IPScanner_ExpandHostView => false;
 
@@ -230,80 +250,92 @@ public static class GlobalStaticConfiguration
 
     public static bool IPScanner_ShowNotificationPopup => true;
     public static bool IPScanner_NotificationSound => false;
-    public static int IPScanner_NotificationCloseTime => 10;
+    public static int IPScanner_NotificationCloseTime => 10; // s
     public static ExportFileType IPScanner_ExportFileType => ExportFileType.Csv;
-    // Larger scans need a confirmation, even larger ones are refused (every IP address / port is kept in memory)
+
+    // IP Scanner (constants)
+    /// <summary>
+    ///     Larger scans need a confirmation, even larger ones are refused (every IP address is kept in memory).
+    /// </summary>
     public static long IPScanner_ConfirmHostCount => 65536;
     public static long IPScanner_MaxHostCount => 16777216;
 
-    // Application: Port Scanner 
+    // Port Scanner
     public static bool PortScanner_AutoAdjustThreads => true;
     public static int PortScanner_MaxHostThreads => 4;
     public static int PortScanner_MaxPortThreads => 128;
-
-    // Max. connections at the same time if the threads are set manually (host threads x port threads): half of the
-    // local (ephemeral) ports of Windows (16,384), like the maximum of the IP Scanner (256 x 32)
-    public static int PortScanner_MaxConnections => 8192;
-    public static int PortScanner_Timeout => 2000;
+    public static bool PortScanner_ResolveHostname => true;
+    public static int PortScanner_Timeout => 2000; // ms
 
     public static AutoRefreshTimeInfo PortScanner_AutoRefreshTime =>
         AutoRefreshTime.GetScanDefaults.First(x => x.Value == 5 && x.TimeUnit == TimeUnit.Minute);
 
     public static bool PortScanner_ShowNotificationPopup => true;
     public static bool PortScanner_NotificationSound => false;
-    public static int PortScanner_NotificationCloseTime => 10;
+    public static int PortScanner_NotificationCloseTime => 10; // s
     public static int PortScanner_Attempts => 1;
     public static bool PortScanner_PingHostsBeforeScan => false;
     public static int PortScanner_ICMPAttempts => 2;
-    public static int PortScanner_ICMPTimeout => 2000;
-    public static int PortScanner_ICMPBuffer => 32;
+    public static int PortScanner_ICMPTimeout => 2000; // ms
+    public static int PortScanner_ICMPBuffer => 32; // bytes
     public static ExportFileType PortScanner_ExportFileType => ExportFileType.Csv;
-    // Larger scans (hosts x ports) need a confirmation, even larger ones are refused
+
+    // Port Scanner (constants)
+    /// <summary>
+    ///     Maximum connections at the same time (host threads x port threads) if the threads are set manually: half of
+    ///     the local (ephemeral) ports of Windows (16,384), like the maximum of the IP Scanner (256 x 32).
+    /// </summary>
+    public static int PortScanner_MaxConnections => 8192;
+
+    /// <summary>
+    ///     Larger scans (hosts x ports) need a confirmation, even larger ones are refused.
+    /// </summary>
     public static long PortScanner_ConfirmPortCount => 65536;
     public static long PortScanner_MaxPortCount => 16777216;
 
-    // Application: Ping Monitor
-    public static int PingMonitor_Buffer => 32;
+    // Ping Monitor
+    public static int PingMonitor_Buffer => 32; // bytes
     public static bool PingMonitor_DontFragment => true;
-    public static int PingMonitor_Timeout => 4000;
+    public static int PingMonitor_Timeout => 4000; // ms
     public static int PingMonitor_TTL => 64;
-    public static int PingMonitor_WaitTime => 1000;
+    public static int PingMonitor_WaitTime => 1000; // ms
     public static bool PingMonitor_ExpandHostView => false;
-    public static int PingMonitor_ChartTime => 120;
+    public static int PingMonitor_ChartTime => 120; // s
     public static ExportFileType PingMonitor_ExportFileType => ExportFileType.Csv;
 
-    // Application: Ping Monitor (notifications)
+    // Ping Monitor (notifications)
     public static bool PingMonitor_ShowNotificationPopup => true;
     public static bool PingMonitor_NotificationSound => false;
     public static int PingMonitor_NotificationSuccessThreshold => 1;
     public static int PingMonitor_NotificationFailureThreshold => 3;
-    public static int PingMonitor_NotificationCloseTime => 10;
+    public static int PingMonitor_NotificationCloseTime => 10; // s
 
-    // Application: Traceroute
+    // Traceroute
     public static int Traceroute_MaximumHops => 30;
-    public static int Traceroute_Timeout => 4000;
-    public static int Traceroute_Buffer => 32;
+    public static int Traceroute_Timeout => 4000; // ms
+    public static int Traceroute_Buffer => 32; // bytes
     public static bool Traceroute_ResolveHostname => true;
     public static bool Traceroute_CheckIPApiIPGeolocation => false;
     public static bool Traceroute_ShowMap => true;
     public static bool Traceroute_ExpandMapView => true;
-    public static double Traceroute_MapHeight => 300;
+    public static double Traceroute_MapHeight => 300; // px
     public static ExportFileType Traceroute_ExportFileType => ExportFileType.Csv;
 
-    // Application: DNS Lookup
+    // DNS Lookup
     public static QueryClass DNSLookup_QueryClass => QueryClass.IN;
     public static QueryType DNSLookup_QueryType => QueryType.ANY;
+    public static bool DNSLookup_AddDNSSuffix => true;
+    public static bool DNSLookup_Recursion => true;
     public static bool DNSLookup_UseTCPOnly => false;
     public static int DNSLookup_Retries => 3;
-    public static int DNSLookup_Timeout => 2;
+    public static int DNSLookup_Timeout => 2; // s
     public static ExportFileType DNSLookup_ExportFileType => ExportFileType.Csv;
 
-    // Application: Remote Desktop
+    // Remote Desktop
     public static bool RemoteDesktop_UseCurrentViewSize => true;
     public static int RemoteDesktop_ScreenWidth => 1280;
     public static int RemoteDesktop_ScreenHeight => 768;
-
-    public static int RemoteDesktop_ColorDepth => 32;
+    public static int RemoteDesktop_ColorDepth => 32; // bits
     public static int RemoteDesktop_Port => 3389;
     public static bool RemoteDesktop_ViewOnly => false;
     public static bool RemoteDesktop_GatewayServerBypassLocalAddresses => true;
@@ -320,16 +352,16 @@ public static class GlobalStaticConfiguration
     public static KeyboardHookMode RemoteDesktop_KeyboardHookMode => KeyboardHookMode.OnTheRemoteComputer;
     public static bool RemoteDesktop_RedirectClipboard => true;
     public static bool RemoteDesktop_EnableCredSspSupport => true;
-    public static uint RemoteDesktop_AuthenticationLevel => 2;
+    public static uint RemoteDesktop_AuthenticationLevel => 2; // Warn if server authentication fails
 
     public static NetworkConnectionType RemoteDesktop_NetworkConnectionType =>
         NetworkConnectionType.DetectAutomatically;
 
-    // Application: PowerShell
+    // PowerShell
     public static string PowerShell_Command => "Set-Location ~";
     public static ExecutionPolicy PowerShell_ExecutionPolicy => ExecutionPolicy.RemoteSigned;
 
-    // Application: PuTTY
+    // PuTTY
     public static ConnectionMode PuTTY_DefaultConnectionMode => ConnectionMode.SSH;
     public static string PuTTY_DefaultProfile => "NETworkManager";
     public static LogMode PuTTY_LogMode => LogMode.SessionLog;
@@ -346,23 +378,22 @@ public static class GlobalStaticConfiguration
     public static int PuTTY_RloginPort => 513;
     public static int PuTTY_RawPort => 23;
 
-    // Application: TigerVNC
+    // TigerVNC
     public static int TigerVNC_DefaultVNCPort => 5900;
 
-    // Application: WebConsole
+    // WebConsole
     public static bool WebConsole_ShowAddressBar => true;
-
     public static bool WebConsole_IsStatusBarEnabled => true;
-
     public static bool WebConsole_IsPasswordSaveEnabled => true;
 
+    // WebConsole (constants)
     public static string WebConsole_Cache =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             AssemblyManager.Current.Name, "WebConsole_Cache");
 
-    // Application: SNMP
+    // SNMP
     public static WalkMode SNMP_WalkMode => WalkMode.WithinSubtree;
-    public static int SNMP_Timeout => 60000;
+    public static int SNMP_Timeout => 60000; // ms
     public static SNMPMode SNMP_Mode => SNMPMode.Walk;
     public static SNMPVersion SNMP_Version => SNMPVersion.V2C;
     public static SNMPV3Security SNMP_Security => SNMPV3Security.AuthPriv;
@@ -370,73 +401,74 @@ public static class GlobalStaticConfiguration
     public static SNMPV3PrivacyProvider SNMP_PrivacyProvider => SNMPV3PrivacyProvider.AES;
     public static ExportFileType SNMP_ExportFileType => ExportFileType.Csv;
 
-    // Application: SNTP Lookup
-    public static int SNTPLookup_Timeout => 4000;
+    // SNTP Lookup
+    public static int SNTPLookup_Timeout => 4000; // ms
     public static ExportFileType SNTPLookup_ExportFileType => ExportFileType.Csv;
 
-    // Application: Hosts File Editor
+    // Hosts File Editor
     public static ExportFileType HostsFileEditor_ExportFileType => ExportFileType.Csv;
 
-    // Application: Firewall
+    // Firewall
     public static ExportFileType Firewall_ExportFileType => ExportFileType.Csv;
     public static bool Firewall_ShowAllRules => false;
 
-    // Application: LLDP / CDP Capture
+    // LLDP / CDP Capture
     public static LLDPCDPProtocol LLDPCDPCapture_Protocol => LLDPCDPProtocol.LldpCdp;
-    public static int LLDPCDPCapture_Duration => 60;
+    public static int LLDPCDPCapture_Duration => 60; // s
     public static ExportFileType LLDPCDPCapture_ExportFileType => ExportFileType.Csv;
 
-    // Application: mDNS Discovery
+    // mDNS Discovery
     public static string MDNSDiscovery_ServiceType => "*";
-    public static int MDNSDiscovery_Duration => 10;
+    public static int MDNSDiscovery_Duration => 10; // s
     public static string MDNSDiscovery_InterfaceId => string.Empty;
     public static ExportFileType MDNSDiscovery_ExportFileType => ExportFileType.Csv;
     public static string MDNSDiscovery_ExportFilePath => string.Empty;
 
-    // Application: Wake on LAN
+    // Wake on LAN
     public static int WakeOnLAN_Port => 9;
 
-    // Application: Subnet Calculator
+    // Subnet Calculator
     public static ExportFileType SubnetCalculator_Subnetting_ExportFileType => ExportFileType.Csv;
 
-    // Application: Bit Calculator
+    // Bit Calculator
     public static BitCaluclatorUnit BitCalculator_Unit => BitCaluclatorUnit.Bytes;
     public static BitCaluclatorNotation BitCalculator_Notation => BitCaluclatorNotation.Binary;
     public static ExportFileType BitCalculator_ExportFileType => ExportFileType.Csv;
 
-    // Application: Lookup
+    // Lookup
     public static ExportFileType Lookup_OUI_ExportFileType => ExportFileType.Csv;
     public static ExportFileType Lookup_Port_ExportFileType => ExportFileType.Csv;
 
-    // Application: RDAP
+    // RDAP
     public static RDAPQueryType RDAP_QueryType => RDAPQueryType.Auto;
     public static bool RDAP_FollowReferral => true;
-    public static int RDAP_Timeout => 10000;
+    public static int RDAP_Timeout => 10000; // ms
     public static ExportFileType RDAP_ExportFileType => ExportFileType.Json;
 
+    // RDAP (constants)
     public static string RDAP_CachePath =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             AssemblyManager.Current.Name, "RDAP_Cache");
 
-    // Application: Whois
+    // Whois
     public static ExportFileType Whois_ExportFileType => ExportFileType.Txt;
 
-    // Application: IP Geolocation
+    // IP Geolocation
     public static ExportFileType IPGeolocation_ExportFileType => ExportFileType.Csv;
 
-    // Application: Connections
+    // Connections
     public static ExportFileType Connections_ExportFileType => ExportFileType.Csv;
 
     public static AutoRefreshTimeInfo Connections_AutoRefreshTime =>
         AutoRefreshTime.GetDefaults.First(x => x.Value == 30 && x.TimeUnit == TimeUnit.Second);
 
-    // Application: Listeners
+    // Listeners
     public static ExportFileType Listeners_ExportFileType => ExportFileType.Csv;
 
     public static AutoRefreshTimeInfo Listeners_AutoRefreshTime =>
         AutoRefreshTime.GetDefaults.First(x => x.Value == 30 && x.TimeUnit == TimeUnit.Second);
 
-    // Application: Neighbor Table
+    // Neighbor Table
     public static ExportFileType NeighborTable_ExportFileType => ExportFileType.Csv;
 
     public static AutoRefreshTimeInfo NeighborTable_AutoRefreshTime =>

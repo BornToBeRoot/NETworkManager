@@ -812,7 +812,7 @@ public class SettingsInfo : INotifyPropertyChanged
             field = value;
             OnPropertyChanged();
         }
-    } = ActiveDirectoryAuthenticationMode.CurrentUser;
+    } = GlobalStaticConfiguration.Profiles_ImportActiveDirectoryAuthMode;
 
     public string Profiles_ImportActiveDirectoryAdditionalFilter
     {
@@ -2004,7 +2004,7 @@ public class SettingsInfo : INotifyPropertyChanged
             field = value;
             OnPropertyChanged();
         }
-    } = true;
+    } = GlobalStaticConfiguration.PortScanner_ResolveHostname;
 
     public bool PortScanner_ShowAllResults
     {
@@ -2685,7 +2685,7 @@ public class SettingsInfo : INotifyPropertyChanged
             field = value;
             OnPropertyChanged();
         }
-    } = true;
+    } = GlobalStaticConfiguration.DNSLookup_AddDNSSuffix;
 
     public bool DNSLookup_UseCustomDNSSuffix
     {
@@ -2724,7 +2724,7 @@ public class SettingsInfo : INotifyPropertyChanged
             field = value;
             OnPropertyChanged();
         }
-    } = true;
+    } = GlobalStaticConfiguration.DNSLookup_Recursion;
 
     public bool DNSLookup_UseCache
     {
