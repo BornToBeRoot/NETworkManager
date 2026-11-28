@@ -5758,123 +5758,123 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>最終テスト : {0}</value>
   </data>
   <data name="IPGeolocationWidgetDisabledMessage" xml:space="preserve">
-    <value>Show the location and the internet provider of your public IP address with ip-api.com.
-ip-api.com receives your IP address (http, not encrypted).</value>
+    <value>ip-api.com でパブリック IP アドレスの位置情報とインターネットプロバイダーを表示します。
+ip-api.com はあなたの IP アドレスを受信します (http、暗号化なし)。</value>
   </data>
   <data name="DNSResolverWidgetDisabledMessage" xml:space="preserve">
-    <value>Show the DNS server that resolves your requests with edns.ip-api.com.
-ip-api.com receives your IP address and the IP address of your DNS server.</value>
+    <value>edns.ip-api.com でリクエストを解決する DNS サーバーを表示します。
+ip-api.com はあなたの IP アドレスと DNS サーバーの IP アドレスを受信します。</value>
   </data>
   <data name="XXXHasNoIPGeolocationForXXXReasonXXX" xml:space="preserve">
-    <value>{0} has no IP geolocation for "{1}" ({2}).</value>
+    <value>{0} には「{1}」の IP 位置情報がありません ({2})。</value>
   </data>
   <data name="ShowWidget" xml:space="preserve">
-    <value>Show widget</value>
+    <value>ウィジェットを表示</value>
   </data>
   <data name="HelpMessage_ShowNetworkConnectionWidget" xml:space="preserve">
-    <value>Shows the widget on the dashboard. A hidden widget doesn't check anything, but the status window still checks the network connection (e.g. on a network change, see Settings &gt; Status).</value>
+    <value>ダッシュボードにウィジェットを表示します。非表示のウィジェットは何もチェックしませんが、ステータスウィンドウは引き続きネットワーク接続をチェックします (例 : ネットワーク変更時、設定 &gt; ステータスを参照)。</value>
   </data>
   <data name="HelpMessage_ShowIPApiWidget" xml:space="preserve">
-    <value>Shows the widget on the dashboard. It only sends a request to ip-api.com if the check is enabled (below, in the welcome dialog or with the "Enable" button of the widget), otherwise it shows what it would request. A hidden widget sends no request.</value>
+    <value>ダッシュボードにウィジェットを表示します。チェックが有効な場合 (下記、ウェルカムダイアログ、またはウィジェットの「有効化」ボタン) にのみ ip-api.com へリクエストを送信し、それ以外の場合はリクエスト内容を表示します。非表示のウィジェットはリクエストを送信しません。</value>
   </data>
   <data name="NetworkConnectionWidgetAndStatusWindowUseTheseSettingsMessage" xml:space="preserve">
-    <value>The network connection widget and the status window use these settings to check the internet, also while the widget is hidden.</value>
+    <value>ネットワーク接続ウィジェットとステータスウィンドウは、ウィジェットが非表示の間も、これらの設定を使用してインターネットをチェックします。</value>
   </data>
   <data name="IntervalInSeconds" xml:space="preserve">
-    <value>Interval (seconds)</value>
+    <value>間隔 (秒)</value>
   </data>
   <data name="Position" xml:space="preserve">
-    <value>Position</value>
+    <value>位置</value>
   </data>
   <data name="CheckLatency" xml:space="preserve">
-    <value>Check latency</value>
+    <value>レイテンシをチェック</value>
   </data>
   <data name="HelpMessage_CheckLatency" xml:space="preserve">
-    <value>Pings the default gateway and the targets every few seconds, only while the dashboard is shown (not in the background, not while the window is minimized or in the tray). The targets receive a ping (ICMP echo request).</value>
+    <value>ダッシュボードが表示されている間のみ、数秒ごとにデフォルトゲートウェイとターゲットに ping を送信します (バックグラウンド、ウィンドウ最小化中、トレイ常駐中は行いません)。ターゲットは ping (ICMP エコー要求) を受信します。</value>
   </data>
   <data name="HelpMessage_ShowLatencyWidget" xml:space="preserve">
-    <value>Shows the widget on the dashboard. It only pings the default gateway and the targets if the check is enabled (below, in the welcome dialog or with the "Enable" button of the widget), otherwise it shows what it would ping. A hidden widget sends nothing.</value>
+    <value>ダッシュボードにウィジェットを表示します。チェックが有効な場合 (下記、ウェルカムダイアログ、またはウィジェットの「有効化」ボタン) にのみデフォルトゲートウェイとターゲットに ping を送信し、それ以外の場合は ping 内容を表示します。非表示のウィジェットは何も送信しません。</value>
   </data>
   <data name="LatencyWidgetDisabledMessage" xml:space="preserve">
-    <value>Show the latency to your router and to targets on the internet or in your network (e.g. Cloudflare, Google and Quad9), updated live while the dashboard is shown.
-The targets receive a ping (ICMP echo request) every few seconds.</value>
+    <value>ルーター、およびインターネット上またはネットワーク内のターゲット (例 : Cloudflare、Google、Quad9) へのレイテンシを表示します。ダッシュボード表示中はライブで更新されます。
+ターゲットは数秒ごとに ping (ICMP エコー要求) を受信します。</value>
   </data>
   <data name="HelpMessage_LatencyInterval" xml:space="preserve">
-    <value>Time between the reply (or timeout) of a ping and the next ping of the target.</value>
+    <value>ping の応答 (またはタイムアウト) から、そのターゲットへの次の ping までの時間。</value>
   </data>
   <data name="NoLatencyTargetsConfiguredMessage" xml:space="preserve">
-    <value>No targets configured.</value>
+    <value>ターゲットが設定されていません。</value>
   </data>
   <data name="LatencyPosition_NextToSpeedTest" xml:space="preserve">
-    <value>Next to the speed test</value>
+    <value>速度テストの隣</value>
   </data>
   <data name="LatencyPosition_OwnRow" xml:space="preserve">
-    <value>Own row</value>
+    <value>独立した行</value>
   </data>
   <data name="HelpMessage_LatencyPosition" xml:space="preserve">
-    <value>Next to the speed test: on the right of the speed test (1/3 of the width), the targets one below the other. In a narrow window or without the speed test, the widget gets its own row below the speed test.
+    <value>速度テストの隣 : 速度テストの右側 (幅の 1/3) に、ターゲットを縦に並べて表示します。狭いウィンドウの場合、または速度テストがない場合は、ウィジェットは速度テストの下に独立した行として表示されます。
 
-Own row: below the network connection, the targets side by side.</value>
+独立した行 : ネットワーク接続の下に、ターゲットを横に並べて表示します。</value>
   </data>
   <data name="Targets" xml:space="preserve">
-    <value>Targets</value>
+    <value>ターゲット</value>
   </data>
   <data name="AddTarget" xml:space="preserve">
-    <value>Add target</value>
+    <value>ターゲットを追加</value>
   </data>
   <data name="EditTarget" xml:space="preserve">
-    <value>Edit target</value>
+    <value>ターゲットを編集</value>
   </data>
   <data name="DeleteTarget" xml:space="preserve">
-    <value>Delete target</value>
+    <value>ターゲットを削除</value>
   </data>
   <data name="DeleteTargetMessage" xml:space="preserve">
-    <value>The selected target is permanently deleted:
+    <value>選択したターゲットは完全に削除されます :
 
 {0}</value>
   </data>
   <data name="HelpMessage_WelcomeCheckLatency" xml:space="preserve">
-    <value>Pings the default gateway and the targets of the latency widget every few seconds while the dashboard is shown. The targets receive a ping (ICMP echo request).
+    <value>ダッシュボードの表示中、数秒ごとにデフォルトゲートウェイとレイテンシウィジェットのターゲットに ping を送信します。ターゲットは ping (ICMP エコー要求) を受信します。
 
-Default targets: Cloudflare (1.1.1.1), Google (8.8.8.8) and Quad9 (9.9.9.9), can be changed in the settings.</value>
+デフォルトのターゲット : Cloudflare (1.1.1.1)、Google (8.8.8.8)、Quad9 (9.9.9.9)。設定で変更できます。</value>
   </data>
   <data name="LatencyTargetLimitReachedMessage" xml:space="preserve">
-    <value>The maximum of {0} targets is reached. Delete a target to add another one.</value>
+    <value>ターゲットの最大数 {0} に達しました。追加するにはターゲットを削除してください。</value>
   </data>
   <data name="PingDefaultGateway" xml:space="preserve">
-    <value>Ping default gateway</value>
+    <value>デフォルトゲートウェイに ping</value>
   </data>
   <data name="HelpMessage_LatencyGateway" xml:space="preserve">
-    <value>Pings the default gateway (router) of the network adapter that is used for the internet, in the first line in front of the targets. If only the targets fail, the problem is the internet connection, not your network. It is detected again when the pings start, e.g. after a network change (VPN, another Wi-Fi).</value>
+    <value>インターネットに使用されるネットワークアダプターのデフォルトゲートウェイ (ルーター) に、ターゲットの前の先頭行で ping を送信します。ターゲットのみが失敗する場合、問題はあなたのネットワークではなくインターネット接続にあります。ping の開始時 (ネットワーク変更後、VPN、別の Wi-Fi など) に再検出されます。</value>
   </data>
   <data name="HelpMessage_LatencyTargets" xml:space="preserve">
-    <value>Up to 5 targets: IP addresses or host names on the internet or in your network (e.g. a server). In an internal or air-gapped network, replace the default targets on the internet with your own hosts.</value>
+    <value>最大 5つのターゲット : インターネット上またはネットワーク内 (例 : サーバー) の IP アドレスまたはホスト名。内部ネットワークやエアギャップネットワークでは、インターネット上のデフォルトターゲットを独自のホストに置き換えてください。</value>
   </data>
   <data name="PingPublicIPAddress" xml:space="preserve">
-    <value>Ping public IP address</value>
+    <value>パブリック IP アドレスに ping</value>
   </data>
   <data name="HelpMessage_PingPublicIPAddress" xml:space="preserve">
-    <value>Pings a public IP address with every check of the network connection (dashboard and status window) to see if the internet is reachable. The target receives a ping (ICMP echo request).
+    <value>ネットワーク接続のチェック (ダッシュボードとステータスウィンドウ) のたびに、パブリック IP アドレスに ping を送信してインターネットに到達可能か確認します。ターゲットは ping (ICMP エコー要求) を受信します。
 
-Default: Cloudflare (1.1.1.1 and 2606:4700:4700::1111), can be changed in the settings.
+デフォルト : Cloudflare (1.1.1.1 および 2606:4700:4700::1111)。設定で変更できます。
 
-If the ping and the public IP address check are disabled, only the internet connectivity reported by Windows is used.</value>
+ping とパブリック IP アドレスのチェックが無効な場合、Windows が報告するインターネット接続のみが使用されます。</value>
   </data>
   <data name="ConnectionCheckReason_InternetAccessReportedByWindowsOnly" xml:space="preserve">
-    <value>Windows reports internet access. The ping and the public IP address check are disabled in the settings.</value>
+    <value>Windows がインターネットアクセスを報告しています。ping とパブリック IP アドレスのチェックは設定で無効になっています。</value>
   </data>
   <data name="ConnectionCheckReason_NoInternetAccessReportedByWindows" xml:space="preserve">
-    <value>Windows reports no internet access. The ping and the public IP address check are disabled in the settings.</value>
+    <value>Windows はインターネットアクセスがないと報告しています。ping とパブリック IP アドレスのチェックは設定で無効になっています。</value>
   </data>
   <data name="ConnectionCheckReason_InternetCheckDisabled" xml:space="preserve">
-    <value>Not checked: the ping and the public IP address check are disabled in the settings.</value>
+    <value>チェックしていません : ping とパブリック IP アドレスのチェックは設定で無効になっています。</value>
   </data>
   <data name="HelpMessage_WelcomeCheckIPGeolocation" xml:space="preserve">
-    <value>Requests the location and the internet provider of your public IP address (dashboard) and of the hops of a trace (traceroute) from ip-api.com. ip-api.com receives these IP addresses (http, not encrypted).
+    <value>パブリック IP アドレス (ダッシュボード) およびトレース (traceroute) のホップの位置情報とインターネットプロバイダーを ip-api.com から要求します。ip-api.com はこれらの IP アドレスを受信します (http、暗号化なし)。
 
 URL: http://ip-api.com/</value>
   </data>
   <data name="StatusWindowUsesDashboardSettingsMessage" xml:space="preserve">
-    <value>The status window checks the network connection with the settings of Dashboard &gt; Network connection (ping and public IP address).</value>
+    <value>ステータスウィンドウは、ダッシュボード &gt; ネットワーク接続の設定 (ping とパブリック IP アドレス) でネットワーク接続をチェックします。</value>
   </data>
 </root>
