@@ -19,16 +19,15 @@ namespace NETworkManager.Settings;
 
 /// <summary>
 ///     Default values of the settings and constants of the application.
-///     A default has the name of its <see cref="SettingsInfo" /> property and is only used for new settings
-///     (saved values are kept). Members are grouped by feature.
+///     A default usually has the name of its <see cref="SettingsInfo" /> property and is only used for new settings
+///     (saved values are kept). Members are grouped by feature, constants of a feature follow its defaults.
 /// </summary>
 public static class GlobalStaticConfiguration
 {
-    #region Global settings
+    #region Constants
 
     // Application
     public static int ApplicationUIRefreshInterval => 2500; // ms
-
     public static int ApplicationUIDelayInterval => 1000; // ms
 
     // Type to search (average type speed --> 187 chars/min)
@@ -41,15 +40,20 @@ public static class GlobalStaticConfiguration
     public static TimeSpan NetworkConfigApplyDispatcherTimerTimeSpan => new(0, 0, 0, 2, 500);
 
     // Notifications
-    // Minimum interval (ms) between two notification sounds, so a burst of near-simultaneous
-    // status changes collapses into a single sound instead of an overlapping cacophony.
-    public static int NotificationSoundThrottle => 3000;
+    /// <summary>
+    ///     Minimum time between two notification sounds, so a burst of status changes plays a single sound.
+    /// </summary>
+    public static int NotificationSoundThrottle => 3000; // ms
 
-    // Tolerance for comparing two doubles (e.g. a resized panel width/height against a
-    // known constant) that are expected to be "close enough" rather than bit-for-bit equal.
+    /// <summary>
+    ///     Tolerance for comparing two doubles (e.g. a resized panel width) that only need to be "close enough".
+    /// </summary>
     public static double FloatPointFix => 1.0;
 
-    // ICMP config: maximum buffer of a ping (.NET's Ping throws for more than 65500 bytes)
+    // ICMP
+    /// <summary>
+    ///     Maximum buffer of a ping (.NET's Ping throws for more than 65500 bytes).
+    /// </summary>
     public static int ICMPBufferMaximum => 65500; // bytes
 
     /// <summary>
@@ -62,15 +66,10 @@ public static class GlobalStaticConfiguration
 
     // Profiles
     public static bool Profile_TagsMatchAny => true;
-    public static bool Profile_ExpandProfileView => true;
     public static double Profile_WidthCollapsed => 40; // px
-    public static double Profile_DefaultWidthExpanded => 250; // px
     public static double Profile_MaxWidthExpanded => 500; // px
     public static int Profile_EncryptionKeySize => 256;
     public static int Profile_EncryptionIterations => 1000000;
-
-    // Window
-    public static int Window_MaxTabWidth => 300; // px
 
     // File dialog filters
     public static string ApplicationFileExtensionFilter => "Application (*.exe)|*.exe";
@@ -81,7 +80,7 @@ public static class GlobalStaticConfiguration
 
     #endregion
 
-    #region Default settings
+    #region Defaults (by feature)
 
     // General
     public static int General_BackgroundJobInterval => 5; // min
@@ -89,6 +88,7 @@ public static class GlobalStaticConfiguration
 
     // Window
     public static bool SplashScreen_Enabled => true;
+    public static int Window_MaxTabWidth => 300; // px
 
     // Appearance
     public static string Appearance_Theme => "Dark";
@@ -123,13 +123,15 @@ public static class GlobalStaticConfiguration
     public static bool Update_CheckForPreReleases => false;
 
     // Profiles
+    public static bool Profile_ExpandProfileView => true;
+    public static double Profile_DefaultWidthExpanded => 250; // px
     public static bool Profiles_IsDailyBackupEnabled => true;
     public static int Profiles_MaximumNumberOfBackups => 10;
 
-    // Profiles (Active Directory import)
+    // Profiles (Active Directory import), the port depends on UseSsl
+    public static bool Profiles_ImportActiveDirectoryUseSsl => true;
     public static int Profiles_ImportActiveDirectoryPort_Ldap => 389;
     public static int Profiles_ImportActiveDirectoryPort_Ldaps => 636;
-    public static bool Profiles_ImportActiveDirectoryUseSsl => true;
     public static bool Profiles_ImportActiveDirectoryExcludeDisabledAccounts => true;
 
     // Settings
@@ -140,22 +142,20 @@ public static class GlobalStaticConfiguration
     public static string Dashboard_PublicIPv4Address => "1.1.1.1";
     public static string Dashboard_PublicIPv6Address => "2606:4700:4700::1111";
     public static bool Dashboard_PingPublicIPAddress => true;
-    public static bool Dashboard_CheckPublicIPAddress => false;
-    public static string Dashboard_PublicIPv4AddressAPI => "https://api.ipify.org";
-    public static string Dashboard_PublicIPv6AddressAPI => "https://api6.ipify.org";
-    public static bool Dashboard_CheckIPApiIPGeolocation => false;
-    public static bool Dashboard_CheckIPApiDNSResolver => false;
-    public static bool Dashboard_CheckLatency => false;
+    public static bool Dashboard_CheckPublicIPAddress => false; // Opt-in: sends the IP address to a web service
+    public static bool Dashboard_CheckIPApiIPGeolocation => false; // Opt-in: sends the IP address to ip-api.com
+    public static bool Dashboard_CheckIPApiDNSResolver => false; // Opt-in: sends the IP address to ip-api.com
+    public static bool Dashboard_CheckLatency => false; // Opt-in: pings continuously
     public static LatencyPosition Dashboard_LatencyPosition => LatencyPosition.NextToSpeedTest;
     public static int Dashboard_LatencyInterval => 2; // s
     public static bool Dashboard_LatencyPingGateway => true;
+
     public static List<LatencyTargetInfo> Dashboard_LatencyTargets =>
     [
         new("Cloudflare", "1.1.1.1"),
         new("Google", "8.8.8.8"),
         new("Quad9", "9.9.9.9")
     ];
-    public static int Dashboard_LatencyMaxTargets => 5;
 
     public static bool Dashboard_ShowNetworkConnectionWidget => true;
     public static bool Dashboard_ShowLatencyWidget => true;
@@ -163,9 +163,18 @@ public static class GlobalStaticConfiguration
     public static bool Dashboard_ShowIPGeolocationWidget => true;
     public static bool Dashboard_ShowDNSResolverWidget => true;
 
+    // Dashboard (constants)
+    public static string Dashboard_PublicIPv4AddressAPI => "https://api.ipify.org";
+    public static string Dashboard_PublicIPv6AddressAPI => "https://api6.ipify.org";
+
+    // Ping of the gateway and the public IP address (also the targets of the latency widget)
+    public static int Dashboard_PingTimeout => 2000; // ms
+    public static int Dashboard_PingAttempts => 2;
+    public static int Dashboard_PingBuffer => 32; // bytes
+
     /// <summary>
-    ///     Minimum time between two network connection checks when switching back to the dashboard (the public IP address
-    ///     may have changed, but no requests on every switch). A refresh and a network change always check.
+    ///     Minimum time between two checks when switching back to the dashboard. A refresh and a network change always
+    ///     check.
     /// </summary>
     public static TimeSpan Dashboard_RecheckInterval => TimeSpan.FromSeconds(60);
 
@@ -174,10 +183,10 @@ public static class GlobalStaticConfiguration
     /// </summary>
     public static TimeSpan Dashboard_LatencyWindow => TimeSpan.FromSeconds(60);
 
-    // Ping of the gateway and the public IP address (also the targets of the latency widget)
-    public static int Dashboard_PingTimeout => 2000; // ms
-    public static int Dashboard_PingAttempts => 2;
-    public static int Dashboard_PingBuffer => 32; // bytes
+    /// <summary>
+    ///     Maximum number of latency targets without the gateway (a status widget, not a Ping Monitor).
+    /// </summary>
+    public static int Dashboard_LatencyMaxTargets => 5;
 
     // Network Interface
     public static ExportFileType NetworkInterface_ExportFileType => ExportFileType.Csv;
@@ -236,7 +245,11 @@ public static class GlobalStaticConfiguration
     public static bool IPScanner_NotificationSound => false;
     public static int IPScanner_NotificationCloseTime => 10; // s
     public static ExportFileType IPScanner_ExportFileType => ExportFileType.Csv;
-    // Larger scans need a confirmation, even larger ones are refused (every IP address / port is kept in memory)
+
+    // IP Scanner (constants)
+    /// <summary>
+    ///     Larger scans need a confirmation, even larger ones are refused (every IP address is kept in memory).
+    /// </summary>
     public static long IPScanner_ConfirmHostCount => 65536;
     public static long IPScanner_MaxHostCount => 16777216;
 
@@ -244,10 +257,6 @@ public static class GlobalStaticConfiguration
     public static bool PortScanner_AutoAdjustThreads => true;
     public static int PortScanner_MaxHostThreads => 4;
     public static int PortScanner_MaxPortThreads => 128;
-
-    // Max. connections at the same time if the threads are set manually (host threads x port threads): half of the
-    // local (ephemeral) ports of Windows (16,384), like the maximum of the IP Scanner (256 x 32)
-    public static int PortScanner_MaxConnections => 8192;
     public static int PortScanner_Timeout => 2000; // ms
 
     public static AutoRefreshTimeInfo PortScanner_AutoRefreshTime =>
@@ -262,7 +271,17 @@ public static class GlobalStaticConfiguration
     public static int PortScanner_ICMPTimeout => 2000; // ms
     public static int PortScanner_ICMPBuffer => 32; // bytes
     public static ExportFileType PortScanner_ExportFileType => ExportFileType.Csv;
-    // Larger scans (hosts x ports) need a confirmation, even larger ones are refused
+
+    // Port Scanner (constants)
+    /// <summary>
+    ///     Maximum connections at the same time (host threads x port threads) if the threads are set manually: half of
+    ///     the local (ephemeral) ports of Windows (16,384), like the maximum of the IP Scanner (256 x 32).
+    /// </summary>
+    public static int PortScanner_MaxConnections => 8192;
+
+    /// <summary>
+    ///     Larger scans (hosts x ports) need a confirmation, even larger ones are refused.
+    /// </summary>
     public static long PortScanner_ConfirmPortCount => 65536;
     public static long PortScanner_MaxPortCount => 16777216;
 
@@ -357,6 +376,7 @@ public static class GlobalStaticConfiguration
     public static bool WebConsole_IsStatusBarEnabled => true;
     public static bool WebConsole_IsPasswordSaveEnabled => true;
 
+    // WebConsole (constants)
     public static string WebConsole_Cache =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             AssemblyManager.Current.Name, "WebConsole_Cache");
@@ -415,6 +435,7 @@ public static class GlobalStaticConfiguration
     public static int RDAP_Timeout => 10000; // ms
     public static ExportFileType RDAP_ExportFileType => ExportFileType.Json;
 
+    // RDAP (constants)
     public static string RDAP_CachePath =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             AssemblyManager.Current.Name, "RDAP_Cache");
