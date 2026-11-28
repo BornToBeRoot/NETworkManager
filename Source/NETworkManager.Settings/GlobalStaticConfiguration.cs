@@ -79,8 +79,6 @@ public static class GlobalStaticConfiguration
     // File dialog filters
     public static string ApplicationFileExtensionFilter => "Application (*.exe)|*.exe";
     public static string PuTTYPrivateKeyFileExtensionFilter => "PuTTY Private Key Files (*.ppk)|*.ppk";
-    public static string ZipFileExtensionFilter => "ZIP Archive (*.zip)|*.zip";
-    public static string XmlFileExtensionFilter => "XML-File (*.xml)|*.xml";
     public static string CsvFileExtensionFilter => "CSV-File (*.csv)|*.csv";
 
     #endregion
