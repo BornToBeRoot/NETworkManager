@@ -8,6 +8,7 @@ using NETworkManager.Models.PuTTY;
 using NETworkManager.Models.RDAP;
 using NETworkManager.Models.RemoteDesktop;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.ActiveDirectory;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -137,6 +138,9 @@ public static class GlobalStaticConfiguration
     public static int Profiles_ImportActiveDirectoryPort_Ldaps => 636;
     public static bool Profiles_ImportActiveDirectoryExcludeDisabledAccounts => true;
 
+    public static ActiveDirectoryAuthenticationMode Profiles_ImportActiveDirectoryAuthMode =>
+        ActiveDirectoryAuthenticationMode.CurrentUser;
+
     // Settings
     public static bool Settings_IsDailyBackupEnabled => true;
     public static int Settings_MaximumNumberOfBackups => 10;
@@ -260,6 +264,7 @@ public static class GlobalStaticConfiguration
     public static bool PortScanner_AutoAdjustThreads => true;
     public static int PortScanner_MaxHostThreads => 4;
     public static int PortScanner_MaxPortThreads => 128;
+    public static bool PortScanner_ResolveHostname => true;
     public static int PortScanner_Timeout => 2000; // ms
 
     public static AutoRefreshTimeInfo PortScanner_AutoRefreshTime =>
@@ -319,6 +324,8 @@ public static class GlobalStaticConfiguration
     // DNS Lookup
     public static QueryClass DNSLookup_QueryClass => QueryClass.IN;
     public static QueryType DNSLookup_QueryType => QueryType.ANY;
+    public static bool DNSLookup_AddDNSSuffix => true;
+    public static bool DNSLookup_Recursion => true;
     public static bool DNSLookup_UseTCPOnly => false;
     public static int DNSLookup_Retries => 3;
     public static int DNSLookup_Timeout => 2; // s
