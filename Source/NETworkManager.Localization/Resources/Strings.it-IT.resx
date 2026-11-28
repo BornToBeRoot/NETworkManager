@@ -2108,11 +2108,11 @@ Il tuo supporto aiuta il progetto a continuare e a crescere.</value>
 URL: https://api.github.com/</value>
   </data>
   <data name="HelpMessage_CheckPublicIPAddress" xml:space="preserve">
-    <value>L'indirizzo IP pubblico è determinato tramite ipify.org.
+    <value>Requests your public IP address with every check of the network connection (dashboard and status window) to show it and to see if the internet is reachable. The service receives your IP address.
 
-URL: https://api.ipify.org e https://api6.ipify.org
+Default: ipify.org (https://api.ipify.org and https://api6.ipify.org), can be changed in the settings.
 
-Se disabilitato, la connessione internet è controllata solo con un ping dell'indirizzo IP pubblico e della connettività internet segnalata da Windows.</value>
+If the ping and the public IP address check are disabled, only the internet connectivity reported by Windows is used.</value>
   </data>
   <data name="Privacy" xml:space="preserve">
     <value>Privacy</value>
@@ -3116,10 +3116,10 @@ Per archiviare le credenziali in modo sicuro abilita la crittografia del file de
     <value>Inserisci un indirizzo IPv6 valido!</value>
   </data>
   <data name="HelpMessage_PublicIPv4Address" xml:space="preserve">
-    <value>Indirizzo IPv4 pubblico (non quello del computer) verso  cui viene eseguito il ping per verificare la connessione internet. Il percorso verso di esso viene usato per rilevare l'indirizzo IPv4 locale (della scheda di rete usata per internet).</value>
+    <value>Public IPv4 address (not the one of your computer) that is pinged to check the internet connection (if enabled). The route to it is used to detect the local IPv4 address (of the network adapter that is used for the internet), nothing is sent for this.</value>
   </data>
   <data name="HelpMessage_PublicIPv6Address" xml:space="preserve">
-    <value>Indirizzo IPv6 pubblico (non quello del computer) verso cui viene eseguito il ping per verificare la connessione internet. Il percorso verso di esso viene usato per rilevare l'indirizzo IPv6 locale (della scheda di rete usata per internet).</value>
+    <value>Public IPv6 address (not the one of your computer) that is pinged to check the internet connection (if enabled). The route to it is used to detect the local IPv6 address (of the network adapter that is used for the internet), nothing is sent for this.</value>
   </data>
   <data name="PublicIPv4Address" xml:space="preserve">
     <value>Indirizzo IPv4 pubblico</value>
@@ -3810,19 +3810,17 @@ Disponibile solo se la modalità è "SSH", "Telnet" o "Rlogin".</value>
     <value>Visualizza mappa</value>
   </data>
   <data name="HelpMessage_CheckDNSResolver" xml:space="preserve">
-    <value>Il risolutore DNS viene determinato tramite ip-api.com.
+    <value>Requests the DNS server that resolves your requests from edns.ip-api.com with every check. ip-api.com receives your IP address and the IP address of your DNS server.
 
 URL: https://edns.ip-api.com/</value>
   </data>
   <data name="HelpMessage_CheckIPGeolocation" xml:space="preserve">
-    <value>La geolocalizzazione IP viene determinata tramite ip-api.com.
+    <value>Requests the location and the internet provider of your public IP address from ip-api.com with every check. ip-api.com receives your IP address (http, not encrypted).
 
 URL: http://ip-api.com/</value>
   </data>
   <data name="WelcomePrivacyMessage" xml:space="preserve">
-    <value>Per fornire funzionalità aggiuntive, vengono utilizzati servizi di terze parti che non sono gestiti da me. 
-Puoi deselezionarli di seguito. 
-Nessun dato viene inviato ll'autore in nessun momento.</value>
+    <value>Some features use third-party services. You can turn them off below. NETworkManager doesn't collect any data, nothing is sent to the developers.</value>
   </data>
   <data name="CheckingDNSResolverDots" xml:space="preserve">
     <value>Verifica risolutore DNS...</value>
@@ -5832,10 +5830,10 @@ Vuoi avviare la scansione?</value>
     <value>Windows segnala un accesso limitato a internet (ad esempio un hotspot / captive portal che richiede un accesso).</value>
   </data>
   <data name="ConnectionCheckReason_InternetAccessReportedByWindows" xml:space="preserve">
-    <value>Nessuna risposta al ping e nessun indirizzo IP pubblico dall'API, ma Windows segnala l'accesso a internet. ICMP e l'API possono essere bloccati da un firewall o raggiungibili solo tramite un proxy.</value>
+    <value>The ping or the public IP address check failed, but Windows reports internet access. ICMP or the API may be blocked by a firewall or only reachable via a proxy.</value>
   </data>
   <data name="ConnectionCheckReason_InternetNotReachable" xml:space="preserve">
-    <value>Internet non è raggiungibile (nessuna risposta al ping dell'indirizzo IP pubblico e nessuna risposta dall'API dell'indirizzo IP pubblico).</value>
+    <value>The internet is not reachable (no reply to the ping of the public IP address, no answer from the public IP address API if enabled).</value>
   </data>
   <data name="ConnectionCheckReason_PublicIPAddressCheckDisabled" xml:space="preserve">
     <value>L'indirizzo IP pubblico non è richiesto (è disabilitato nelle impostazioni).</value>
@@ -5870,12 +5868,109 @@ ip-api.com riceve l'indirizzo IP del computer e l'indirizzo IP del server DNS.</
     <value>Visualizza widget</value>
   </data>
   <data name="HelpMessage_ShowNetworkConnectionWidget" xml:space="preserve">
-    <value>Visualizza il widget nel pannello. La finestra di stato visualizza sempre la connessione di rete.</value>
+    <value>Shows the widget on the dashboard. A hidden widget doesn't check anything, but the status window still checks the network connection (e.g. on a network change, see Settings &gt; Status).</value>
   </data>
   <data name="HelpMessage_ShowIPApiWidget" xml:space="preserve">
     <value>Visualizza il widget nel pannello. Invia una richiesta a ip-api.com solo se il check è abilitato (sotto, nella finestra di benvenuto o con il pulsante 'Abilita' del widget), altrimenti visualizza cosa richiederebbe. Un widget nascosto non invia alcuna richiesta.</value>
   </data>
   <data name="NetworkConnectionWidgetAndStatusWindowUseTheseSettingsMessage" xml:space="preserve">
-    <value>Il widget della connessione di rete e la finestra di stato usano queste impostazioni per controllare internet.</value>
+    <value>The network connection widget and the status window use these settings to check the internet, also while the widget is hidden.</value>
+  </data>
+  <data name="IntervalInSeconds" xml:space="preserve">
+    <value>Interval (seconds)</value>
+  </data>
+  <data name="Position" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="CheckLatency" xml:space="preserve">
+    <value>Check latency</value>
+  </data>
+  <data name="HelpMessage_CheckLatency" xml:space="preserve">
+    <value>Pings the default gateway and the targets every few seconds, only while the dashboard is shown (not in the background, not while the window is minimized or in the tray). The targets receive a ping (ICMP echo request).</value>
+  </data>
+  <data name="HelpMessage_ShowLatencyWidget" xml:space="preserve">
+    <value>Shows the widget on the dashboard. It only pings the default gateway and the targets if the check is enabled (below, in the welcome dialog or with the "Enable" button of the widget), otherwise it shows what it would ping. A hidden widget sends nothing.</value>
+  </data>
+  <data name="LatencyWidgetDisabledMessage" xml:space="preserve">
+    <value>Show the latency to your router and to targets on the internet or in your network (e.g. Cloudflare, Google and Quad9), updated live while the dashboard is shown.
+The targets receive a ping (ICMP echo request) every few seconds.</value>
+  </data>
+  <data name="HelpMessage_LatencyInterval" xml:space="preserve">
+    <value>Time between the reply (or timeout) of a ping and the next ping of the target.</value>
+  </data>
+  <data name="NoLatencyTargetsConfiguredMessage" xml:space="preserve">
+    <value>No targets configured.</value>
+  </data>
+  <data name="LatencyPosition_NextToSpeedTest" xml:space="preserve">
+    <value>Next to the speed test</value>
+  </data>
+  <data name="LatencyPosition_OwnRow" xml:space="preserve">
+    <value>Own row</value>
+  </data>
+  <data name="HelpMessage_LatencyPosition" xml:space="preserve">
+    <value>Next to the speed test: on the right of the speed test (1/3 of the width), the targets one below the other. In a narrow window or without the speed test, the widget gets its own row below the speed test.
+
+Own row: below the network connection, the targets side by side.</value>
+  </data>
+  <data name="Targets" xml:space="preserve">
+    <value>Targets</value>
+  </data>
+  <data name="AddTarget" xml:space="preserve">
+    <value>Add target</value>
+  </data>
+  <data name="EditTarget" xml:space="preserve">
+    <value>Edit target</value>
+  </data>
+  <data name="DeleteTarget" xml:space="preserve">
+    <value>Delete target</value>
+  </data>
+  <data name="DeleteTargetMessage" xml:space="preserve">
+    <value>The selected target is permanently deleted:
+
+{0}</value>
+  </data>
+  <data name="HelpMessage_WelcomeCheckLatency" xml:space="preserve">
+    <value>Pings the default gateway and the targets of the latency widget every few seconds while the dashboard is shown. The targets receive a ping (ICMP echo request).
+
+Default targets: Cloudflare (1.1.1.1), Google (8.8.8.8) and Quad9 (9.9.9.9), can be changed in the settings.</value>
+  </data>
+  <data name="LatencyTargetLimitReachedMessage" xml:space="preserve">
+    <value>The maximum of {0} targets is reached. Delete a target to add another one.</value>
+  </data>
+  <data name="PingDefaultGateway" xml:space="preserve">
+    <value>Ping default gateway</value>
+  </data>
+  <data name="HelpMessage_LatencyGateway" xml:space="preserve">
+    <value>Pings the default gateway (router) of the network adapter that is used for the internet, in the first line in front of the targets. If only the targets fail, the problem is the internet connection, not your network. It is detected again when the pings start, e.g. after a network change (VPN, another Wi-Fi).</value>
+  </data>
+  <data name="HelpMessage_LatencyTargets" xml:space="preserve">
+    <value>Up to 5 targets: IP addresses or host names on the internet or in your network (e.g. a server). In an internal or air-gapped network, replace the default targets on the internet with your own hosts.</value>
+  </data>
+  <data name="PingPublicIPAddress" xml:space="preserve">
+    <value>Ping public IP address</value>
+  </data>
+  <data name="HelpMessage_PingPublicIPAddress" xml:space="preserve">
+    <value>Pings a public IP address with every check of the network connection (dashboard and status window) to see if the internet is reachable. The target receives a ping (ICMP echo request).
+
+Default: Cloudflare (1.1.1.1 and 2606:4700:4700::1111), can be changed in the settings.
+
+If the ping and the public IP address check are disabled, only the internet connectivity reported by Windows is used.</value>
+  </data>
+  <data name="ConnectionCheckReason_InternetAccessReportedByWindowsOnly" xml:space="preserve">
+    <value>Windows reports internet access. The ping and the public IP address check are disabled in the settings.</value>
+  </data>
+  <data name="ConnectionCheckReason_NoInternetAccessReportedByWindows" xml:space="preserve">
+    <value>Windows reports no internet access. The ping and the public IP address check are disabled in the settings.</value>
+  </data>
+  <data name="ConnectionCheckReason_InternetCheckDisabled" xml:space="preserve">
+    <value>Not checked: the ping and the public IP address check are disabled in the settings.</value>
+  </data>
+  <data name="HelpMessage_WelcomeCheckIPGeolocation" xml:space="preserve">
+    <value>Requests the location and the internet provider of your public IP address (dashboard) and of the hops of a trace (traceroute) from ip-api.com. ip-api.com receives these IP addresses (http, not encrypted).
+
+URL: http://ip-api.com/</value>
+  </data>
+  <data name="StatusWindowUsesDashboardSettingsMessage" xml:space="preserve">
+    <value>The status window checks the network connection with the settings of Dashboard &gt; Network connection (ping and public IP address).</value>
   </data>
 </root>
