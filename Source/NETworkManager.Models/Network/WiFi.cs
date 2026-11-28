@@ -173,6 +173,17 @@ public static class WiFi
     public const int SignalStrengthFairThreshold = -75;
 
     /// <summary>
+    ///     Lowest plausible signal strength in dBm (below the noise floor of WiFi adapters), see
+    ///     <see cref="CreateConnectionInfo" />.
+    /// </summary>
+    private const int MinRssi = -120;
+
+    /// <summary>
+    ///     Highest plausible signal strength in dBm (a received signal is always below 0 dBm = 1 mW).
+    /// </summary>
+    private const int MaxRssi = -1;
+
+    /// <summary>
     ///     Reads the current connection of the first connected Wi-Fi adapter without a scan (native WLAN API, fast
     ///     enough to be called every few seconds). Blocking: call it from a background thread.
     /// </summary>
@@ -257,7 +268,10 @@ public static class WiFi
             AdapterDescription = connection.InterfaceDescription,
             Ssid = string.IsNullOrEmpty(attributes.Ssid) ? attributes.ProfileName : attributes.Ssid,
             Bssid = bssid,
-            Rssi = connection.Rssi ?? ConvertSignalQualityToRssi((int)attributes.SignalQuality),
+            // Some drivers report 0 (or another value outside of the range of a WiFi signal) instead of no value
+            Rssi = connection.Rssi is >= MinRssi and <= MaxRssi
+                ? connection.Rssi.Value
+                : ConvertSignalQualityToRssi((int)attributes.SignalQuality),
             SignalQuality = (int)attributes.SignalQuality,
             Radio = radio,
             Channel = channel,

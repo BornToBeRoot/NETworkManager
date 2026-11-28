@@ -195,4 +195,23 @@ public class WiFiConnectionTests
 
         Assert.Equal(-54, info.Rssi); // 92 % -> -54 dBm
     }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(5)]
+    [InlineData(-121)]
+    public void CreateConnectionInfo_ImplausibleRssi_UsesTheSignalQuality(int rssi)
+    {
+        var info = WiFi.CreateConnectionInfo(Connection(5180, 36, default, rssi: rssi), null);
+
+        Assert.Equal(-54, info.Rssi); // 92 % -> -54 dBm
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(-120)]
+    public void CreateConnectionInfo_PlausibleRssi_IsUsed(int rssi)
+    {
+        Assert.Equal(rssi, WiFi.CreateConnectionInfo(Connection(5180, 36, default, rssi: rssi), null).Rssi);
+    }
 }
