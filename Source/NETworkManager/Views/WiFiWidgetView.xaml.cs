@@ -5,12 +5,6 @@ namespace NETworkManager.Views;
 
 public partial class WiFiWidgetView
 {
-    /// <summary>
-    ///     From this width the values are shown in two columns (channel and link speed next to network, BSSID and
-    ///     signal): its own row, or 1/3 of a wide window next to the network connection.
-    /// </summary>
-    private const double WideWidth = 620;
-
     public static readonly DependencyProperty IsWideProperty = DependencyProperty.Register(nameof(IsWide),
         typeof(bool), typeof(WiFiWidgetView), new PropertyMetadata(false));
 
@@ -24,12 +18,13 @@ public partial class WiFiWidgetView
         SizeChanged += (_, e) =>
         {
             if (e.WidthChanged)
-                IsWide = e.NewSize.Width >= WideWidth;
+                IsWide = e.NewSize.Width >= DashboardView.TwoColumnsMinWidth;
         };
     }
 
     /// <summary>
-    ///     The values are shown in two columns (the widget is wide enough), see <see cref="WideWidth" />.
+    ///     The values are shown in two columns (channel and link speed next to network, BSSID and signal): the widget
+    ///     is wide enough, see <see cref="DashboardView.TwoColumnsMinWidth" />.
     /// </summary>
     public bool IsWide
     {

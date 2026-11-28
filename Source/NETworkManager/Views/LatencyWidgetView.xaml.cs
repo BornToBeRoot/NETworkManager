@@ -11,12 +11,6 @@ public partial class LatencyWidgetView
     private const double CompactWidth = 500;
 
     /// <summary>
-    ///     From this width the targets are shown in two columns next to another widget (1/3 of a big screen), if there
-    ///     are more than <see cref="MaxTargetsInOneColumn" />.
-    /// </summary>
-    private const double TwoColumnsWidth = 600;
-
-    /// <summary>
     ///     Up to this number of targets they are always one below the other next to another widget.
     /// </summary>
     private const int MaxTargetsInOneColumn = 3;
@@ -85,7 +79,7 @@ public partial class LatencyWidgetView
         IsCompact = _isNextToOtherWidget || ActualWidth < CompactWidth;
 
         // Narrow (own row): always one column
-        CompactColumns = _isNextToOtherWidget && ActualWidth >= TwoColumnsWidth &&
+        CompactColumns = _isNextToOtherWidget && ActualWidth >= DashboardView.TwoColumnsMinWidth &&
                          _viewModel.Targets.Count > MaxTargetsInOneColumn
             ? 2
             : 1;

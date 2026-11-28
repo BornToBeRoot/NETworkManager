@@ -33,27 +33,25 @@ public partial class DashboardView
     private bool _isOutdated;
 
     // Width the widgets of a row need to be shown side by side (2/3 + 1/3, see ArrangeRow). Otherwise the widgets of
-    // the row are shown one below the other with the full width. Both rows (speed test / latency, IP geolocation / DNS
-    // resolver) use the same width, so they switch together (from about 905 px) and the speed test and the IP
-    // geolocation always have the same width. Not a MinWidth of the widget: in its own row it gets the window width.
-    private const double FirstWidgetMinWidth = 600; // Speed test: three columns, IP geolocation: location and network
+    // the row are shown one below the other with the full width. All rows (network connection / WiFi, speed test /
+    // latency, IP geolocation / DNS resolver) use the same widths, so they switch together (from about 1085 px) and
+    // the widgets of the rows always have the same widths. Not a MinWidth of the widget: in its own row it gets the
+    // window width.
+    private const double FirstWidgetMinWidth = 720; // Network connection: three parts with IP addresses
     private const double SecondWidgetMinWidth = 280; // Latency: dot, name, value and a short chart per line; WiFi
 
-    // The network connection has three parts (computer, router, internet) with IP addresses: next to the WiFi widget
-    // only from a dashboard width of about 1175 px (2/3 = 780), its row switches on its own
-    private const double NetworkConnectionMinWidth = 780;
+    /// <summary>
+    ///     Width from which a widget shows its values in two columns (WiFi: channel and link speed next to the other
+    ///     values, latency next to the speed test: the targets), the same for all widgets: its own row, or 1/3 of a big
+    ///     screen.
+    /// </summary>
+    public const double TwoColumnsMinWidth = 620;
 
     /// <summary>
     ///     The rows are shown side by side at the current width: the layout is only arranged again when this changes,
     ///     not on every resize.
     /// </summary>
     private bool _isSideBySide;
-
-    /// <summary>
-    ///     The network connection and the WiFi widget are shown side by side at the current width, see
-    ///     <see cref="_isSideBySide" />.
-    /// </summary>
-    private bool _isNetworkConnectionSideBySide;
 
     /// <summary>
     ///     Start of the last check, see <see cref="GlobalStaticConfiguration.Dashboard_RecheckInterval" />.
@@ -72,9 +70,7 @@ public partial class DashboardView
         // Side by side or one below the other: only when a row changes, not on every resize
         StackPanelWidgets.SizeChanged += (_, e) =>
         {
-            if (e.WidthChanged && (IsSideBySide(e.NewSize.Width, FirstWidgetMinWidth) != _isSideBySide ||
-                                   IsSideBySide(e.NewSize.Width, NetworkConnectionMinWidth) !=
-                                   _isNetworkConnectionSideBySide))
+            if (e.WidthChanged && IsSideBySide(e.NewSize.Width) != _isSideBySide)
                 ApplyLayout();
         };
 
@@ -212,13 +208,12 @@ public partial class DashboardView
     {
         var settings = SettingsManager.Current;
 
-        _isSideBySide = IsSideBySide(StackPanelWidgets.ActualWidth, FirstWidgetMinWidth);
-        _isNetworkConnectionSideBySide = IsSideBySide(StackPanelWidgets.ActualWidth, NetworkConnectionMinWidth);
+        _isSideBySide = IsSideBySide(StackPanelWidgets.ActualWidth);
 
         // Network connection (2/3) and WiFi (1/3) side by side if the dashboard is wide enough, otherwise the WiFi
         // widget below the network connection
         ArrangeRow(GridNetworkConnectionWiFi, ContentControlNetworkConnection, ContentControlWiFi,
-            _isNetworkConnectionSideBySide);
+            _isSideBySide);
 
         // Next to the speed test (right, 1/3) if the dashboard is wide enough, otherwise its own row below the speed
         // test. Own row: above the speed test (below the network connection).
@@ -252,12 +247,11 @@ public partial class DashboardView
     ///     one in 1/3 of the width (columns <c>* 10 * 10 *</c> of the row).
     /// </summary>
     /// <param name="width">Width of the dashboard (the widgets).</param>
-    /// <param name="firstWidgetMinWidth">Width the first widget of the row needs.</param>
-    private static bool IsSideBySide(double width, double firstWidgetMinWidth)
+    private static bool IsSideBySide(double width)
     {
         var column = (width - 20) / 3;
 
-        return 2 * column + 10 >= firstWidgetMinWidth && column >= SecondWidgetMinWidth;
+        return 2 * column + 10 >= FirstWidgetMinWidth && column >= SecondWidgetMinWidth;
     }
 
     /// <summary>
