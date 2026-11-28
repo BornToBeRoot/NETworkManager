@@ -271,8 +271,10 @@ public class WiFiWidgetViewModel : ViewModelBase
                 }
                 catch (Exception ex) when (ex is not OperationCanceledException)
                 {
-                    // The task is not awaited by anyone: an error state, read again after the interval
-                    Log.Error("WiFi: reading the current connection failed.", ex);
+                    // The task is not awaited by anyone: an error state, read again after the interval (logged once while
+                    // it fails, not every 2 s)
+                    if (State != WiFiConnectionState.Error)
+                        Log.Error("WiFi: reading the current connection failed.", ex);
                     (state, info) = (WiFiConnectionState.Error, null);
                 }
 

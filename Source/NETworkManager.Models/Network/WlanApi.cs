@@ -361,7 +361,7 @@ public static class WlanApi
                 case ErrorAccessDenied:
                     return (WlanConnectionStatus.AccessDenied, null);
                 default:
-                    Log.Warn($"WlanOpenHandle failed with error code {ret}.");
+                    LogConnectionError($"WlanOpenHandle failed with error code {ret}.");
                     return (WlanConnectionStatus.Error, null);
             }
 
@@ -373,7 +373,7 @@ public static class WlanApi
                 case ErrorAccessDenied:
                     return (WlanConnectionStatus.AccessDenied, null);
                 case not ErrorSuccess:
-                    Log.Warn($"WlanEnumInterfaces failed with error code {enumerateError}.");
+                    LogConnectionError($"WlanEnumInterfaces failed with error code {enumerateError}.");
                     return (WlanConnectionStatus.Error, null);
             }
 
@@ -402,8 +402,8 @@ public static class WlanApi
                             // Another error, or the structure is too small (ErrorSuccess): not "not connected"
                             default:
                                 failed = true;
-                                Log.Warn($"Reading the connection of the Wi-Fi interface {info.InterfaceGuid} failed " +
-                                         $"with error code {error}.");
+                                LogConnectionError($"Reading the connection of the Wi-Fi interface " +
+                                                   $"{info.InterfaceGuid} failed with error code {error}.");
                                 break;
                         }
 
@@ -426,6 +426,8 @@ public static class WlanApi
                         TryGetBssChannel(clientHandle, info.InterfaceGuid, attributes.Bssid, out primaryFrequencyMHz,
                             out channel);
 
+                    _lastConnectionError = null;
+
                     return (WlanConnectionStatus.Connected,
                         new WlanCurrentConnection(info.InterfaceGuid, info.Description, attributes, rssi,
                             primaryFrequencyMHz, channelNumber, channel, isBssListRead));
@@ -434,7 +436,8 @@ public static class WlanApi
                 {
                     // Another connected interface can still be shown
                     failed = true;
-                    Log.Error($"Error while reading the connection of the Wi-Fi interface {info.InterfaceGuid}.", ex);
+                    LogConnectionError($"Error while reading the connection of the Wi-Fi interface {info.InterfaceGuid}.",
+                        ex);
                 }
             }
 
@@ -455,7 +458,7 @@ public static class WlanApi
         }
         catch (Exception ex)
         {
-            Log.Error("Error while reading the current Wi-Fi connection via wlanapi.dll.", ex);
+            LogConnectionError("Error while reading the current Wi-Fi connection via wlanapi.dll.", ex);
 
             return (WlanConnectionStatus.Error, null);
         }
@@ -464,6 +467,30 @@ public static class WlanApi
             if (clientHandle != IntPtr.Zero)
                 WlanCloseHandle(clientHandle, IntPtr.Zero);
         }
+    }
+
+    /// <summary>
+    ///     Last error of <see cref="GetCurrentConnection" /> that was logged (<c>null</c> after a connection was read).
+    /// </summary>
+    private static string _lastConnectionError;
+
+    /// <summary>
+    ///     Logs an error of <see cref="GetCurrentConnection" /> once: it is called every few seconds (dashboard), the
+    ///     same error again is not logged until a connection was read.
+    /// </summary>
+    private static void LogConnectionError(string message, Exception ex = null)
+    {
+        var key = ex == null ? message : $"{message} {ex.GetType().FullName}: {ex.Message}";
+
+        if (key == _lastConnectionError)
+            return;
+
+        _lastConnectionError = key;
+
+        if (ex == null)
+            Log.Warn(message);
+        else
+            Log.Error(message, ex);
     }
 
     /// <summary>
