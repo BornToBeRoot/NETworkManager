@@ -119,18 +119,7 @@ public partial class LiveChartsWiFiSignalTooltip : IChartTooltip, INotifyPropert
         if (chart.View is not FrameworkElement view)
             return;
 
-        if (!ReferenceEquals(_popup.PlacementTarget, view))
-        {
-            // Closed when the chart is hidden while the mouse is over it (another tool, widget hidden, minimized): the
-            // chart gets no mouse leave then
-            view.IsVisibleChanged += (_, e) =>
-            {
-                if (e.NewValue is false)
-                    _popup.IsOpen = false;
-            };
-
-            _popup.PlacementTarget = view;
-        }
+        SetView(view);
 
         _popup.HorizontalOffset = Mouse.GetPosition(view).X + 8;
         _popup.VerticalOffset = view.ActualHeight + 4;
@@ -140,6 +129,36 @@ public partial class LiveChartsWiFiSignalTooltip : IChartTooltip, INotifyPropert
     public void Hide(Chart chart)
     {
         _popup.IsOpen = false;
+    }
+
+    /// <summary>
+    /// Chart view the popup is shown for (closed when it is hidden, see <see cref="View_IsVisibleChanged" />).
+    /// </summary>
+    private FrameworkElement _view;
+
+    /// <summary>
+    /// Follows the chart view: closes the popup when the view is hidden while the mouse is over it (another tool,
+    /// widget hidden, minimized), the chart gets no mouse leave then. Only one view at a time (no handlers left on
+    /// earlier views).
+    /// </summary>
+    private void SetView(FrameworkElement view)
+    {
+        if (ReferenceEquals(_view, view))
+            return;
+
+        if (_view != null)
+            _view.IsVisibleChanged -= View_IsVisibleChanged;
+
+        _view = view;
+        _view.IsVisibleChanged += View_IsVisibleChanged;
+
+        _popup.PlacementTarget = view;
+    }
+
+    private void View_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        if (e.NewValue is false)
+            _popup.IsOpen = false;
     }
 
     protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
