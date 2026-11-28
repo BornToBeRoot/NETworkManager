@@ -414,8 +414,8 @@ public static class ScreenshotData
     #region Latency
 
     /// <summary>
-    /// Creates the pings of the last minute of a latency target (like the default targets: the gateway, Cloudflare,
-    /// Google and Quad9): a reply every 2 seconds with a few milliseconds of variation, ending now.
+    /// Creates the pings of the last minute of a latency target (like the default targets: the gateway, Cloudflare and
+    /// Google): a reply every 2 seconds with a few milliseconds of variation, ending now.
     /// </summary>
     /// <param name="index">Index of the target in the list (without the gateway), each has its own latency.</param>
     /// <param name="isGateway">The default gateway: mostly below 1 ms (shown as "&lt;1 ms"), some 1 ms replies.</param>

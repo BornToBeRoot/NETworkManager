@@ -5796,7 +5796,7 @@ ip-api.com receives your IP address and the IP address of your DNS server.</valu
     <value>Shows the widget on the dashboard. It only pings the default gateway and the targets if the check is enabled (below, in the welcome dialog or with the "Enable" button of the widget), otherwise it shows what it would ping. A hidden widget sends nothing.</value>
   </data>
   <data name="LatencyWidgetDisabledMessage" xml:space="preserve">
-    <value>Show the latency to your router and to targets on the internet or in your network (e.g. Cloudflare, Google and Quad9), updated live while the dashboard is shown.
+    <value>Show the latency to your router and to targets on the internet or in your network (e.g. Cloudflare and Google), updated live while the dashboard is shown.
 The targets receive a ping (ICMP echo request) every few seconds.</value>
   </data>
   <data name="HelpMessage_LatencyInterval" xml:space="preserve">
@@ -5836,7 +5836,7 @@ Own row: below the network connection, the targets side by side.</value>
   <data name="HelpMessage_WelcomeCheckLatency" xml:space="preserve">
     <value>Pings the default gateway and the targets of the latency widget every few seconds while the dashboard is shown. The targets receive a ping (ICMP echo request).
 
-Default targets: Cloudflare (1.1.1.1), Google (8.8.8.8) and Quad9 (9.9.9.9), can be changed in the settings.</value>
+Default targets: Cloudflare (1.1.1.1) and Google (8.8.8.8), can be changed in the settings.</value>
   </data>
   <data name="LatencyTargetLimitReachedMessage" xml:space="preserve">
     <value>The maximum of {0} targets is reached. Delete a target to add another one.</value>

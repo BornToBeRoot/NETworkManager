@@ -160,8 +160,7 @@ public static class GlobalStaticConfiguration
     public static List<LatencyTargetInfo> Dashboard_LatencyTargets =>
     [
         new("Cloudflare", "1.1.1.1"),
-        new("Google", "8.8.8.8"),
-        new("Quad9", "9.9.9.9")
+        new("Google", "8.8.8.8")
     ];
 
     public static bool Dashboard_ShowNetworkConnectionWidget => true;

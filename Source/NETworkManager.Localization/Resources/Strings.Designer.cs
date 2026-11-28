@@ -6912,7 +6912,7 @@ namespace NETworkManager.Localization.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Pings the default gateway and the targets of the latency widget every few seconds while the dashboard is shown. The targets receive a ping (ICMP echo request).
         ///
-        ///Default targets: Cloudflare (1.1.1.1), Google (8.8.8.8) and Quad9 (9.9.9.9), can be changed in the settings..
+        ///Default targets: Cloudflare (1.1.1.1) and Google (8.8.8.8), can be changed in the settings..
         /// </summary>
         public static string HelpMessage_WelcomeCheckLatency {
             get {
@@ -7975,7 +7975,7 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Show the latency to your router and to targets on the internet or in your network (e.g. Cloudflare, Google and Quad9), updated live while the dashboard is shown.
+        ///   Looks up a localized string similar to Show the latency to your router and to targets on the internet or in your network (e.g. Cloudflare and Google), updated live while the dashboard is shown.
         ///The targets receive a ping (ICMP echo request) every few seconds..
         /// </summary>
         public static string LatencyWidgetDisabledMessage {

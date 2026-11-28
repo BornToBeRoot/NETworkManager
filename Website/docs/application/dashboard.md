@@ -92,7 +92,7 @@ On a fast connection (1 Gbit/s) a test transfers up to about 1 GB download and 3
 
 ## Latency
 
-The **Latency** widget pings the default gateway (router) and up to five targets and shows the round-trip time of the last ping and a chart of the last 60 seconds for each one. The default targets are the public DNS resolvers of Cloudflare (`1.1.1.1`), Google (`8.8.8.8`) and Quad9 (`9.9.9.9`), which answer pings reliably and are close to every user (anycast). If only the internet targets fail, the problem is the internet connection, not your network. The [targets](#targets) can be changed, e.g. to your own servers (without any target the widget shows **Configure**, which opens the settings).
+The **Latency** widget pings the default gateway (router) and up to five targets and shows the round-trip time of the last ping and a chart of the last 60 seconds for each one. The default targets are the public DNS resolvers of Cloudflare (`1.1.1.1`) and Google (`8.8.8.8`), which answer pings reliably and are close to every user (anycast). If only the internet targets fail, the problem is the internet connection, not your network. The [targets](#targets) can be changed, e.g. to your own servers (without any target the widget shows **Configure**, which opens the settings).
 
 Each target is pinged on its own every 2 seconds ([interval](#interval-seconds), timeout 2 seconds). The pings only run while the dashboard is shown, not in the background; a pause is a gap in the chart and doesn't count as lost pings. After a network change the charts start again, and host names and the default gateway are resolved again.
 
@@ -309,7 +309,6 @@ Up to five targets of the widget (in addition to the [default gateway](#ping-def
 |------|------|
 | `Cloudflare` | `1.1.1.1` |
 | `Google` | `8.8.8.8` |
-| `Quad9` | `9.9.9.9` |
 
 Use IP addresses if possible, they still work when the DNS server doesn't. For an internal or air-gapped network, see [Internal and air-gapped networks](#internal-and-air-gapped-networks).
 
