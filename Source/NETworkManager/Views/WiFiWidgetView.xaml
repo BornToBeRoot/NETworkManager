@@ -74,7 +74,7 @@
                 </StackPanel>
                 <!-- Signal quality (0 - 100 %) of the last minute, a gap while not connected -->
                 <lvc:CartesianChart Grid.Column="1" Height="24" MaxWidth="300" Margin="20,0,10,0"
-                                    ToolTip="{x:Static localization:Strings.SignalStrength}"
+                                    ToolTip="{x:Static localization:Strings.SignalQualityOfTheLastMinute}"
                                     Background="Transparent"
                                     Series="{Binding Series}"
                                     XAxes="{Binding XAxes}"

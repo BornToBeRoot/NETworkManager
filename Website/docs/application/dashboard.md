@@ -47,7 +47,7 @@ The **WiFi** widget shows the WiFi connection of your computer, next to the netw
 
 - **Network**: the name (SSID) of the network, hover over it to see the WiFi standard (e.g. 802.11ax), the authentication (e.g. WPA3 Personal) and the WiFi adapter.
 - **BSSID**: the MAC address of the access point you are connected to (changes when you roam to another access point).
-- **Signal strength**: in dBm and as signal quality in percent (as reported by Windows), with a dot that rates it (see below). The chart in the header shows the signal quality of the last 60 seconds.
+- **Signal strength**: in dBm and as signal quality in percent (as reported by Windows), with a dot that rates it (see below). The chart in the header shows the signal quality (0 - 100 %) of the last 60 seconds.
 - **Channel**: the channel with the band and the channel width, e.g. `36 (5 GHz, 80 MHz)`. A width with `~` is estimated (it could not be read from the beacon of the access point), like in the [WiFi](wifi.md) tool.
 - **Link speed**: the receive / transmit rate negotiated with the access point (not the measured throughput, see the [Speed Test](#speed-test)).
 

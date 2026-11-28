@@ -14588,6 +14588,24 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Signal quality.
+        /// </summary>
+        public static string SignalQuality {
+            get {
+                return ResourceManager.GetString("SignalQuality", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Signal quality of the last minute (0 - 100 %).
+        /// </summary>
+        public static string SignalQualityOfTheLastMinute {
+            get {
+                return ResourceManager.GetString("SignalQualityOfTheLastMinute", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Signal strength.
         /// </summary>
         public static string SignalStrength {

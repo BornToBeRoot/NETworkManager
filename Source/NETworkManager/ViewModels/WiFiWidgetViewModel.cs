@@ -48,7 +48,7 @@ public class WiFiWidgetViewModel : ViewModelBase
     /// Chart of the signal quality (0 - 100 %, a gap while not connected).
     /// </summary>
     private readonly LiveTimeChart _chart =
-        new(Strings.SignalStrength, GlobalStaticConfiguration.Dashboard_WiFiWindow, 0, 100);
+        new(Strings.SignalQuality, GlobalStaticConfiguration.Dashboard_WiFiWindow, 0, 100);
 
     /// <summary>
     /// Gets a value indicating whether the connection was read at least once (no "not connected" before the first
