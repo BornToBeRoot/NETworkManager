@@ -236,7 +236,7 @@ Show or hide the **Latency** widget on the dashboard.
 
 Where the widget is shown on the dashboard:
 
-- **Next to the network connection**: to the right of the network connection (1/3 of the width), the targets one below the other. If the dashboard is narrower than about 1000 pixels (or the network connection is hidden), the widget gets its own row below the network connection.
+- **Next to the network connection**: to the right of the network connection (1/3 of the width), the targets one below the other. If the dashboard is narrower than about 1000 pixels, the widget gets its own row below the network connection; if the network connection is hidden, it spans the row.
 - **Own row**: below the network connection, the targets side by side.
 
 The targets are shown one below the other whenever the widget is narrower than about 500 pixels.
@@ -316,7 +316,7 @@ Show or hide the **WiFi** widget on the dashboard. A hidden widget doesn't read 
 
 Where the widget is shown on the dashboard:
 
-- **Next to the speed test**: to the right of the speed test (1/3 of the width). If the dashboard is narrower than about 1000 pixels (or the speed test is hidden), the widget gets its own row below the speed test.
+- **Next to the speed test**: to the right of the speed test (1/3 of the width). If the dashboard is narrower than about 1000 pixels, the widget gets its own row below the speed test; if the speed test is hidden, it spans the row.
 - **Own row**: above the speed test.
 
 **Type:** `NETworkManager.Models.Network.DashboardWidgetPosition`

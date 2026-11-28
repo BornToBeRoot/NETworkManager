@@ -6548,7 +6548,7 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Next to the network connection: on the right of the network connection (1/3 of the width), the targets one below the other. In a narrow window or without the network connection, the widget gets its own row below the network connection.
+        ///   Looks up a localized string similar to Next to the network connection: on the right of the network connection (1/3 of the width), the targets one below the other. In a narrow window, the widget gets its own row below the network connection; without the network connection, it spans the row.
         ///
         ///Own row: below the network connection, the targets side by side..
         /// </summary>
@@ -6930,7 +6930,7 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Next to the speed test: on the right of the speed test (1/3 of the width). In a narrow window or without the speed test, the widget gets its own row below the speed test.
+        ///   Looks up a localized string similar to Next to the speed test: on the right of the speed test (1/3 of the width). In a narrow window, the widget gets its own row below the speed test; without the speed test, it spans the row.
         ///
         ///Own row: above the speed test..
         /// </summary>
