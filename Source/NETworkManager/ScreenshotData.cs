@@ -366,6 +366,47 @@ public static class ScreenshotData
 
     #endregion
 
+    #region WiFi
+
+    /// <summary>
+    /// Creates the connection of the WiFi widget: a home network on 5 GHz (WiFi 6) with a good signal. The BSSID is
+    /// locally administered (02-...), so it doesn't belong to a real vendor.
+    /// </summary>
+    public static WiFiConnectionInfo CreateWiFiConnection()
+    {
+        return new WiFiConnectionInfo
+        {
+            AdapterDescription = "Example Wi-Fi 6 Wireless Adapter",
+            Ssid = "Home-WiFi",
+            Bssid = "02:00:5E:10:00:01",
+            Rssi = -54,
+            SignalQuality = 92,
+            Radio = WiFiRadio.GHz5,
+            Channel = 36,
+            ChannelFrequencyInMegahertz = 5180,
+            ChannelBandwidth = 80,
+            PhyKind = "802.11ax",
+            NetworkAuthenticationType = "WPA3 Personal (SAE)",
+            ReceiveRate = 1201,
+            TransmitRate = 1201
+        };
+    }
+
+    /// <summary>
+    /// Creates the signal quality of the last minute of the WiFi widget (one value every 2 seconds, ending now): around
+    /// 92 % (-54 dBm) with a small variation.
+    /// </summary>
+    public static IEnumerable<(DateTime Timestamp, double SignalQuality)> CreateWiFiSignalSamples()
+    {
+        var now = DateTime.UtcNow; // like the widget (time window in UTC)
+
+        for (var i = 30; i >= 0; i--)
+            yield return (now.AddSeconds(-i * 2),
+                Math.Round(90 + 2 * Math.Sin(i * 0.7) + 1.5 * Math.Cos(i * 1.9)));
+    }
+
+    #endregion
+
     #region Latency
 
     /// <summary>

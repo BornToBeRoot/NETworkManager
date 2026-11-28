@@ -165,6 +165,7 @@ public static class GlobalStaticConfiguration
     ];
 
     public static bool Dashboard_ShowNetworkConnectionWidget => true;
+    public static bool Dashboard_ShowWiFiWidget => true;
     public static bool Dashboard_ShowLatencyWidget => true;
     public static bool Dashboard_ShowSpeedTestWidget => true;
     public static bool Dashboard_ShowIPGeolocationWidget => true;
@@ -184,6 +185,17 @@ public static class GlobalStaticConfiguration
     ///     check.
     /// </summary>
     public static TimeSpan Dashboard_RecheckInterval => TimeSpan.FromSeconds(60);
+
+    /// <summary>
+    ///     Interval in which the WiFi widget reads the current connection (no scan, see
+    ///     <c>WiFi.GetCurrentConnection</c>).
+    /// </summary>
+    public static TimeSpan Dashboard_WiFiInterval => TimeSpan.FromSeconds(2);
+
+    /// <summary>
+    ///     Time window of the signal chart of the WiFi widget.
+    /// </summary>
+    public static TimeSpan Dashboard_WiFiWindow => TimeSpan.FromSeconds(60);
 
     /// <summary>
     ///     Time window of the chart and the statistics of the latency widget.

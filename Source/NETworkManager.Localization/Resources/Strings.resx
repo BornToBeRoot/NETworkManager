@@ -5877,4 +5877,16 @@ URL: http://ip-api.com/</value>
   <data name="StatusWindowUsesDashboardSettingsMessage" xml:space="preserve">
     <value>The status window checks the network connection with the settings of Dashboard &gt; Network connection (ping and public IP address).</value>
   </data>
+  <data name="LinkSpeed" xml:space="preserve">
+    <value>Link speed</value>
+  </data>
+  <data name="NotConnectedToAWiFiNetwork" xml:space="preserve">
+    <value>Not connected to a WiFi network</value>
+  </data>
+  <data name="HelpMessage_ShowWiFiWidget" xml:space="preserve">
+    <value>Shows the widget on the dashboard. It reads the current WiFi connection of this computer every 2 seconds while the dashboard is shown (no scan, nothing is sent). A hidden widget reads nothing.</value>
+  </data>
+  <data name="LinkSpeedToolTip" xml:space="preserve">
+    <value>Receive / transmit rate of the connection to the access point (negotiated by the WiFi adapter, not the measured throughput).</value>
+  </data>
 </root>

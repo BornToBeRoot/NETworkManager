@@ -187,6 +187,18 @@
                 </Binding>
             </TextBox.Text>
         </TextBox>
+        <TextBlock Text="{x:Static localization:Strings.WiFi}" Style="{StaticResource HeaderTextBlock}" />
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+            <mah:ToggleSwitch IsOn="{Binding ShowWiFiWidget}"
+                              Header="{x:Static localization:Strings.ShowWidget}" />
+            <Rectangle Width="24" Height="24" VerticalAlignment="Top"
+                       ToolTip="{x:Static localization:Strings.HelpMessage_ShowWiFiWidget}"
+                       Style="{StaticResource HelpImageRectangle}" Margin="10,0,0,0">
+                <Rectangle.Resources>
+                    <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
+                </Rectangle.Resources>
+            </Rectangle>
+        </StackPanel>
         <TextBlock Text="{x:Static localization:Strings.SpeedTest}" Style="{StaticResource HeaderTextBlock}" />
         <mah:ToggleSwitch Header="{x:Static localization:Strings.ShowWidget}"
                           IsOn="{Binding ShowSpeedTestWidget}" Margin="0,0,0,20" />

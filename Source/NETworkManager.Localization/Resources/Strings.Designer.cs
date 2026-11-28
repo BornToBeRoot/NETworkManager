@@ -6872,6 +6872,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Shows the widget on the dashboard. It reads the current WiFi connection of this computer every 2 seconds while the dashboard is shown (no scan, nothing is sent). A hidden widget reads nothing..
+        /// </summary>
+        public static string HelpMessage_ShowWiFiWidget {
+            get {
+                return ResourceManager.GetString("HelpMessage_ShowWiFiWidget", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Tags help you organize profiles/Profiles by topics/projects. Multiple tags can be used with &quot;;&quot; be separated. Search by tags with &quot;tag=xxx&quot;..
         /// </summary>
         public static string HelpMessage_Tags {
@@ -8251,6 +8260,24 @@ namespace NETworkManager.Localization.Resources {
         public static string Lime {
             get {
                 return ResourceManager.GetString("Lime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Link speed.
+        /// </summary>
+        public static string LinkSpeed {
+            get {
+                return ResourceManager.GetString("LinkSpeed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Receive / transmit rate of the connection to the access point (negotiated by the WiFi adapter, not the measured throughput)..
+        /// </summary>
+        public static string LinkSpeedToolTip {
+            get {
+                return ResourceManager.GetString("LinkSpeedToolTip", resourceCulture);
             }
         }
         
@@ -9809,6 +9836,15 @@ namespace NETworkManager.Localization.Resources {
         public static string NotChanged {
             get {
                 return ResourceManager.GetString("NotChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not connected to a WiFi network.
+        /// </summary>
+        public static string NotConnectedToAWiFiNetwork {
+            get {
+                return ResourceManager.GetString("NotConnectedToAWiFiNetwork", resourceCulture);
             }
         }
         

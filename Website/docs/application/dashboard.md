@@ -6,7 +6,7 @@ keywords: [NETworkManager, dashboard, network status, network connection, networ
 
 # Dashboard
 
-The **Dashboard** shows the status of your computer's network connection at a glance: the connection to the router and the internet, the speed and latency of the connection, the location of your public IP address and the DNS resolver in use.
+The **Dashboard** shows the status of your computer's network connection at a glance: the connection to the router and the internet, the WiFi connection, the speed and latency of the connection, the location of your public IP address and the DNS resolver in use.
 
 ![Dashboard](../img/dashboard.png)
 
@@ -17,7 +17,7 @@ The [Network connection](#network-connection), [IP geolocation](#ip-geolocation)
 - when you switch back to the dashboard or show the window again (tray / taskbar), if the last check is at least 60 seconds old or a setting of the check has changed, so switching between the tools doesn't send a request each time,
 - with **F5** or the refresh button of the widget.
 
-The [Latency](#latency) widget pings live while the dashboard is shown, the [Speed Test](#speed-test) only runs when you start it.
+The [WiFi](#wifi) and [Latency](#latency) widgets are updated live while the dashboard is shown, the [Speed Test](#speed-test) only runs when you start it.
 
 Checks that send your IP address to a web service or run continuously (IP geolocation, DNS resolver, latency) are disabled by default. The widget then shows what it would do and an **Enable** button; they can also be enabled in the welcome dialog or in the [settings](#settings). A hidden widget doesn't check anything.
 
@@ -40,6 +40,32 @@ The icon in front of each value shows the result, hover over it to see the reaso
 | Gray | Information, e.g. no IPv6 connection (the IPv6 checks are skipped) or no DNS name (PTR record), which many networks don't have |
 
 Right-click a value to open it in another tool (e.g. an IP address in the **Ping Monitor**, **Traceroute** or **DNS Lookup**, the gateway in the **Web Console**, the public IP address in **RDAP** or **IP Geolocation**) or to **Copy** it. **Copy all** copies all values with the reasons as text (e.g. for a support request).
+
+## WiFi
+
+The **WiFi** widget shows the WiFi connection of your computer, next to the network connection (in a narrow window below it):
+
+- **Network**: the name (SSID) of the network, hover over it to see the WiFi standard (e.g. 802.11ax), the authentication (e.g. WPA3 Personal) and the WiFi adapter.
+- **BSSID**: the MAC address of the access point you are connected to (changes when you roam to another access point).
+- **Signal strength**: in dBm and as signal quality in percent (as reported by Windows), with a dot that rates it (see below). The chart in the header shows the signal quality of the last 60 seconds.
+- **Channel**: the channel with the band and the channel width, e.g. `36 (5 GHz, 80 MHz)`. A width with `~` is estimated (it could not be read from the beacon of the access point), like in the [WiFi](wifi.md) tool.
+- **Link speed**: the receive / transmit rate negotiated with the access point (not the measured throughput, see the [Speed Test](#speed-test)).
+
+| Dot | Signal strength | Meaning |
+|-----|-----------------|---------|
+| Green | -67 dBm or better | Good, also for voice and video calls |
+| Yellow | -68 to -75 dBm | Usable, but calls or high rates may suffer |
+| Red | below -75 dBm | Weak: slow, lost packets or disconnects; move closer to the access point |
+
+The connection is read every 2 seconds while the dashboard is shown (not in the background or in the tray), from the information Windows already has: no scan, and nothing is sent. A pause is a gap in the chart; after a network change the chart starts again. Without a WiFi connection (e.g. a cable) or without a WiFi adapter the widget shows it; you can hide the widget in the [settings](#settings-wifi).
+
+Right-click a value to open the [WiFi](wifi.md) tool (scan the networks and channels around you) or to **Copy** it. **Copy all** copies all values as text.
+
+:::note
+
+Starting with Windows 11 24H2, you must allow access to the Wi-Fi adapter: open `Windows Settings > Privacy & security > Location` and enable access for Desktop Apps / NETworkManager. **Open settings** in the widget opens these settings; the widget shows the connection a few seconds after the access was allowed.
+
+:::
 
 ## Speed Test
 
@@ -194,6 +220,16 @@ Override the default IPv6 address API to resolve the public IP address. The API 
 | [`https://api6.ipify.org`](https://api6.ipify.org/) | Plain text |
 | [`https://api64.ipify.org?format=json`](https://api64.ipify.org?format=json) | JSON `{"ip":"xxxx:xx:xxx::xx"}` (IPv6 if available, otherwise IPv4 - then the answer is not accepted) |
 
+### WiFi {#settings-wifi}
+
+#### Show widget {#show-wifi-widget}
+
+Show or hide the **WiFi** widget on the dashboard. A hidden widget doesn't read the WiFi connection.
+
+**Type:** `Boolean`
+
+**Default:** `Enabled`
+
 ### Speed Test {#settings-speed-test}
 
 #### Show widget {#show-speed-test-widget}
@@ -322,5 +358,6 @@ Enables or disables the detection of the DNS resolver in use via [`ip-api.com`](
 - The local IP address is detected by the route to the [Public IPv4 address](#public-ipv4-address) / [Public IPv6 address](#public-ipv6-address) (no packet is sent), otherwise from the first active network interface. With several network adapters (e.g. LAN and VPN), set an address that is routed via the adapter you want to see.
 - The internet is shown as reachable if the [Public IPv4 address](#public-ipv4-address) / [Public IPv6 address](#public-ipv6-address) replies to the ping or the public IP address could be requested from `api.ipify.org` / `api6.ipify.org` (or the [custom API](#use-custom-ipv4-address-api)). If both are blocked (e.g. by a firewall, or websites are only reachable via a proxy), the internet is shown as a warning if Windows reports internet access (IPv4), otherwise as not reachable; use another public IP address / API. The IP geolocation and the DNS resolver are requested from `ip-api.com` (45 requests per minute, a request fails after 10 seconds without a response).
 - Without IPv6 connectivity (or no IPv6 from the internet provider), the IPv6 checks are shown as information (gray) and skipped, the IPv4 checks are not affected.
+- The [WiFi](#wifi) widget shows the first connected WiFi adapter (with several WiFi adapters connected at the same time, the other ones are not shown). The band and the channel width are read from the result of the last scan of Windows; right after connecting they may be missing until Windows scanned (e.g. open the [WiFi](wifi.md) tool).
 - The [Latency](#latency) widget uses ICMP (ping). A firewall, a VPN or a network that blocks ICMP shows the targets as timed out (red) although websites work; the network connection shows the internet as reachable via the public IP address API in that case.
 - The [Speed Test](#speed-test) measures the connection to the nearest Cloudflare server; a VPN, a proxy or other traffic at the same time lowers the result. A request fails after 15 seconds without a response or data. Like the official library, a failed request is skipped (shown as a warning after the test) and a rate limited request (HTTP 429) is repeated up to three times. If the requests of a size keep failing (e.g. a proxy rejects large uploads), the larger sizes of the direction are skipped. The test ends with an error if no request succeeds (e.g. a proxy blocks `speed.cloudflare.com`) or the server stops answering.

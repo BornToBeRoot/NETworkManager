@@ -237,6 +237,25 @@ public class DashboardSettingsViewModel : ViewModelBase
     }
 
     /// <summary>
+    /// Gets or sets a value indicating whether the WiFi widget is shown on the dashboard.
+    /// </summary>
+    public bool ShowWiFiWidget
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.Dashboard_ShowWiFiWidget = value;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
     /// Gets or sets a value indicating whether the latency widget is shown on the dashboard.
     /// </summary>
     public bool ShowLatencyWidget
@@ -594,6 +613,7 @@ public class DashboardSettingsViewModel : ViewModelBase
         CheckIPApiIPGeolocationEnabled = SettingsManager.Current.Dashboard_CheckIPApiIPGeolocation;
         CheckIPApiDNSResolverEnabled = SettingsManager.Current.Dashboard_CheckIPApiDNSResolver;
         ShowNetworkConnectionWidget = SettingsManager.Current.Dashboard_ShowNetworkConnectionWidget;
+        ShowWiFiWidget = SettingsManager.Current.Dashboard_ShowWiFiWidget;
         ShowLatencyWidget = SettingsManager.Current.Dashboard_ShowLatencyWidget;
         CheckLatencyEnabled = SettingsManager.Current.Dashboard_CheckLatency;
         LatencyPosition = SettingsManager.Current.Dashboard_LatencyPosition;

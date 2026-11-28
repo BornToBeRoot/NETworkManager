@@ -21,7 +21,17 @@ public sealed class WiFiChannelBandwidthToStringConverter : IValueConverter
     /// </summary>
     public static string Format(WiFiNetworkInfo info)
     {
-        return $"{(info.IsChannelBandwidthEstimated ? "~" : string.Empty)}{info.ChannelBandwidth} MHz";
+        return Format(info.ChannelBandwidth, info.IsChannelBandwidthEstimated);
+    }
+
+    /// <summary>
+    ///     Gets a channel width as text (e.g. "80 MHz", "~80 MHz" if estimated).
+    /// </summary>
+    /// <param name="channelBandwidth">Channel width in MHz.</param>
+    /// <param name="isEstimated">The width is estimated from the band and the WiFi standard.</param>
+    public static string Format(int channelBandwidth, bool isEstimated)
+    {
+        return $"{(isEstimated ? "~" : string.Empty)}{channelBandwidth} MHz";
     }
 
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)

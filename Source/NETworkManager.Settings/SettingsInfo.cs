@@ -1155,6 +1155,19 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = GlobalStaticConfiguration.Dashboard_ShowNetworkConnectionWidget;
 
+    public bool Dashboard_ShowWiFiWidget
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.Dashboard_ShowWiFiWidget;
+
     public bool Dashboard_ShowLatencyWidget
     {
         get;
