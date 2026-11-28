@@ -622,7 +622,7 @@ WebView2) can't be animated, clipped or put in transparent windows.
 
 ### Dashboard widgets
 
-The dashboard (`Views/DashboardView.xaml(.cs)`) hosts the widgets: network connection, latency, speed test,
+The dashboard (`Views/DashboardView.xaml(.cs)`) hosts the widgets: network connection, WiFi, latency, speed test,
 IP geolocation, DNS resolver. Each widget is `<Name>WidgetView` + `<Name>WidgetViewModel` in a `CardBorder`.
 
 **Look**: header with a 32 px Lucide icon + title (`MessageTextBlock`) and icon buttons on the right (Copy all, Refresh
@@ -648,10 +648,12 @@ values in `Fonts.Family.Mono`, states with `StatusDot`); values open in other to
   check is at least `Dashboard_RecheckInterval` (60 s) old. "Shown again" = another tool / the settings were shown, or
   the window is restored from minimized / the tray - not maximize / restore down. A check requested while one runs
   is queued (`_recheckPending`) and dropped if the widget was hidden meanwhile.
-- *Live widgets* (latency) only run while the widget is shown and enabled, the dashboard is the selected view
-  and the main window is shown (`OnViewHide`, `OnMainWindowHidden` from `MainWindow` on minimize / tray). They keep
-  the values of their time window (60 s, `Dashboard_LatencyWindow`) across pauses (a gap in the chart, not
-  counted as lost) and start empty after a network change or when their check is disabled.
+- *Live widgets* (latency, WiFi) only run while the widget is shown and enabled, the dashboard is the selected view
+  and the main window is shown (`UpdateLiveWidgets`; `OnViewHide`, `OnMainWindowHidden` from `MainWindow` on
+  minimize / tray). They keep the values of their time window (60 s, `Dashboard_LatencyWindow` /
+  `Dashboard_WiFiWindow`, chart: `LiveTimeChart`) across pauses (a gap in the chart, not counted as lost) and start
+  empty after a network change or when their check is disabled. The WiFi widget has no check setting (local data
+  only, no scan: `WiFi.GetCurrentConnection`).
 - The speed test only runs when started; hiding it cancels a running test.
 
 **Sizes / layout**:
@@ -662,7 +664,11 @@ values in `Fonts.Family.Mono`, states with `StatusDot`); values open in other to
 - Side by side only if both fit: `IsSideBySide` checks first ≥ 2/3 (`FirstWidgetMinWidth` 600: speed test, IP
   geolocation) and second ≥ 1/3 (`SecondWidgetMinWidth` 280: latency, DNS resolver) of the row. Both rows use the
   same widths and switch together (~905 px), so the speed test and the IP geolocation always have the same width.
-  These are not `MinWidth`s of the widgets: in their own row they get the window width.
+  The network connection + WiFi row uses `NetworkConnectionMinWidth` 780 for the first widget (three parts with IP
+  addresses) and switches on its own (~1175 px). These are not `MinWidth`s of the widgets: in their own row they get
+  the window width.
+- Widgets side by side have the same height: the content controls stretch (`VerticalContentAlignment`), so the root
+  of a widget must fill it (a `Border`, or a `Grid` with a `*` row - not `Auto`).
 - The layout is arranged again only when the rows change between side by side and stacked (`SizeChanged` of the
   widgets panel compares `IsSideBySide`), and after setting changes (`ApplyWidgetSettings` in `OnViewVisible`).
 - A widget whose content depends on its place is told by the dashboard (e.g. `LatencyWidgetView

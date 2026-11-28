@@ -40,7 +40,7 @@ public partial class DashboardView
     private const double SecondWidgetMinWidth = 280; // Latency: dot, name, value and a short chart per line; WiFi
 
     // The network connection has three parts (computer, router, internet) with IP addresses: next to the WiFi widget
-    // only from about 1190 px, its row switches on its own
+    // only from a dashboard width of about 1175 px (2/3 = 780), its row switches on its own
     private const double NetworkConnectionMinWidth = 780;
 
     /// <summary>
