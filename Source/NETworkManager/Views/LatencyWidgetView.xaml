@@ -108,7 +108,7 @@
                     </Rectangle>
                 </Button>
             </Grid>
-            <!-- Targets side by side (wide, own row) or one below the other (narrow, next to the speed test), see
+            <!-- Targets side by side (wide, own row) or one below the other (narrow, next to the network connection), see
                  IsCompact; check enabled -->
             <Grid Grid.Row="1" Margin="10"
                   Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Dashboard_CheckLatency, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">

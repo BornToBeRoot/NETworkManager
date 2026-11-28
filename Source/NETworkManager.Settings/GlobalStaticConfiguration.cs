@@ -153,7 +153,7 @@ public static class GlobalStaticConfiguration
     public static bool Dashboard_CheckIPApiIPGeolocation => false; // Opt-in: sends the IP address to ip-api.com
     public static bool Dashboard_CheckIPApiDNSResolver => false; // Opt-in: sends the IP address to ip-api.com
     public static bool Dashboard_CheckLatency => false; // Opt-in: pings continuously
-    public static LatencyPosition Dashboard_LatencyPosition => LatencyPosition.NextToSpeedTest;
+    public static DashboardWidgetPosition Dashboard_LatencyWidgetPosition => DashboardWidgetPosition.NextToOtherWidget;
     public static int Dashboard_LatencyInterval => 2; // s
     public static bool Dashboard_LatencyPingGateway => true;
 
@@ -165,6 +165,7 @@ public static class GlobalStaticConfiguration
 
     public static bool Dashboard_ShowNetworkConnectionWidget => true;
     public static bool Dashboard_ShowWiFiWidget => true;
+    public static DashboardWidgetPosition Dashboard_WiFiWidgetPosition => DashboardWidgetPosition.NextToOtherWidget;
     public static bool Dashboard_ShowLatencyWidget => true;
     public static bool Dashboard_ShowSpeedTestWidget => true;
     public static bool Dashboard_ShowIPGeolocationWidget => true;

@@ -5805,17 +5805,6 @@ The targets receive a ping (ICMP echo request) every few seconds.</value>
   <data name="NoLatencyTargetsConfiguredMessage" xml:space="preserve">
     <value>No targets configured.</value>
   </data>
-  <data name="LatencyPosition_NextToSpeedTest" xml:space="preserve">
-    <value>Next to the speed test</value>
-  </data>
-  <data name="LatencyPosition_OwnRow" xml:space="preserve">
-    <value>Own row</value>
-  </data>
-  <data name="HelpMessage_LatencyPosition" xml:space="preserve">
-    <value>Next to the speed test: on the right of the speed test (1/3 of the width), the targets one below the other. In a narrow window or without the speed test, the widget gets its own row below the speed test.
-
-Own row: below the network connection, the targets side by side.</value>
-  </data>
   <data name="Targets" xml:space="preserve">
     <value>Targets</value>
   </data>
@@ -5903,5 +5892,24 @@ URL: http://ip-api.com/</value>
   </data>
   <data name="WiFiSignalStrength_Weak" xml:space="preserve">
     <value>Weak</value>
+  </data>
+  <data name="NextToTheNetworkConnection" xml:space="preserve">
+    <value>Next to the network connection</value>
+  </data>
+  <data name="NextToTheSpeedTest" xml:space="preserve">
+    <value>Next to the speed test</value>
+  </data>
+  <data name="OwnRow" xml:space="preserve">
+    <value>Own row</value>
+  </data>
+  <data name="HelpMessage_LatencyPosition" xml:space="preserve">
+    <value>Next to the network connection: on the right of the network connection (1/3 of the width), the targets one below the other. In a narrow window or without the network connection, the widget gets its own row below the network connection.
+
+Own row: below the network connection, the targets side by side.</value>
+  </data>
+  <data name="HelpMessage_WiFiPosition" xml:space="preserve">
+    <value>Next to the speed test: on the right of the speed test (1/3 of the width). In a narrow window or without the speed test, the widget gets its own row below the speed test.
+
+Own row: above the speed test.</value>
   </data>
 </root>

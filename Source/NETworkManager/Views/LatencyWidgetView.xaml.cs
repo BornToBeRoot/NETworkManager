@@ -64,7 +64,7 @@ public partial class LatencyWidgetView
     }
 
     /// <summary>
-    ///     Called by the dashboard when the widget is placed next to another widget (the speed test) or in its own row.
+    ///     Called by the dashboard when the widget is placed next to another widget (the network connection) or in its own row.
     /// </summary>
     /// <param name="isNextToOtherWidget">The widget is shown next to another widget.</param>
     public void SetNextToOtherWidget(bool isNextToOtherWidget)

@@ -33,8 +33,8 @@ public partial class DashboardView
     private bool _isOutdated;
 
     // Width the widgets of a row need to be shown side by side (2/3 + 1/3, see ArrangeRow). Otherwise the widgets of
-    // the row are shown one below the other with the full width. All rows (network connection / WiFi, speed test /
-    // latency, IP geolocation / DNS resolver) use the same widths, so they switch together (from about 995 px) and
+    // the row are shown one below the other with the full width. All rows (network connection / latency, speed test /
+    // WiFi, IP geolocation / DNS resolver) use the same widths, so they switch together (from about 995 px) and
     // the widgets of the rows always have the same widths. Not a MinWidth of the widget: in its own row it gets the
     // window width.
     private const double FirstWidgetMinWidth = 660; // Network connection: three parts with IP addresses
@@ -42,7 +42,7 @@ public partial class DashboardView
 
     /// <summary>
     ///     Width from which a widget shows its values in two columns (WiFi: channel and link speed next to the other
-    ///     values, latency next to the speed test: the targets), the same for all widgets: its own row, or 1/3 of a big
+    ///     values, latency next to the network connection: the targets), the same for all widgets: its own row, or 1/3 of a big
     ///     screen.
     /// </summary>
     public const double TwoColumnsMinWidth = 560;
@@ -210,21 +210,22 @@ public partial class DashboardView
 
         _isSideBySide = IsSideBySide(StackPanelWidgets.ActualWidth);
 
-        // Network connection (2/3) and WiFi (1/3) side by side if the dashboard is wide enough, otherwise the WiFi
-        // widget below the network connection
-        ArrangeRow(GridNetworkConnectionWiFi, ContentControlNetworkConnection, ContentControlWiFi,
-            _isSideBySide);
+        // Latency next to the network connection (right, 1/3) if the dashboard is wide enough, otherwise its own row
+        // below the network connection; also with the position "own row"
+        var isLatencyNextToOtherWidget = ArrangeRow(GridNetworkConnectionLatency, ContentControlNetworkConnection,
+            ContentControlLatency,
+            settings.Dashboard_LatencyWidgetPosition == DashboardWidgetPosition.NextToOtherWidget && _isSideBySide);
 
-        // Next to the speed test (right, 1/3) if the dashboard is wide enough, otherwise its own row below the speed
-        // test. Own row: above the speed test (below the network connection).
-        var isNextToSpeedTest = settings.Dashboard_LatencyPosition == LatencyPosition.OwnRow
-            ? ArrangeRow(GridSpeedTestLatency, ContentControlLatency, ContentControlSpeedTest, false)
-            : ArrangeRow(GridSpeedTestLatency, ContentControlSpeedTest, ContentControlLatency,
-                _isSideBySide);
+        // Next to the network connection the targets are always one below the other (not decided by the width of the
+        // widget: 1/3 of a maximized window is wide enough for them side by side)
+        _latencyWidgetView?.SetNextToOtherWidget(isLatencyNextToOtherWidget);
 
-        // Next to the speed test the targets are always one below the other (not decided by the width of the widget:
-        // 1/3 of a maximized window is wide enough for them side by side)
-        _latencyWidgetView?.SetNextToOtherWidget(isNextToSpeedTest);
+        // WiFi next to the speed test (right, 1/3) if the dashboard is wide enough, otherwise its own row below the
+        // speed test. Own row: above the speed test (the live values before the test that only runs when started).
+        if (settings.Dashboard_WiFiWidgetPosition == DashboardWidgetPosition.OwnRow)
+            ArrangeRow(GridSpeedTestWiFi, ContentControlWiFi, ContentControlSpeedTest, false);
+        else
+            ArrangeRow(GridSpeedTestWiFi, ContentControlSpeedTest, ContentControlWiFi, _isSideBySide);
 
         // IP geolocation (2/3) and DNS resolver (1/3) side by side if the dashboard is wide enough (the DNS resolver
         // is too narrow otherwise), the remaining one spans the row
@@ -232,7 +233,7 @@ public partial class DashboardView
 
         // Gap of 10 between the visible widgets (not below the last one, the scroll viewer has a margin of 10)
         var visibleWidgets = new FrameworkElement[]
-                { GridNetworkConnectionWiFi, GridSpeedTestLatency, GridIPApi }
+                { GridNetworkConnectionLatency, GridSpeedTestWiFi, GridIPApi }
             .Where(x => x.Visibility == Visibility.Visible)
             .ToList();
 

@@ -622,7 +622,7 @@ WebView2) can't be animated, clipped or put in transparent windows.
 
 ### Dashboard widgets
 
-The dashboard (`Views/DashboardView.xaml(.cs)`) hosts the widgets: network connection, WiFi, latency, speed test,
+The dashboard (`Views/DashboardView.xaml(.cs)`) hosts the widgets: network connection, latency, speed test, WiFi,
 IP geolocation, DNS resolver. Each widget is `<Name>WidgetView` + `<Name>WidgetViewModel` in a `CardBorder`.
 
 **Look**: header with a 32 px Lucide icon + title (`MessageTextBlock`) and icon buttons on the right (Copy all, Refresh
@@ -665,16 +665,19 @@ values in `Fonts.Family.Mono`, states with `StatusDot`); values open in other to
   speed test, IP geolocation) and second ≥ 1/3 (`SecondWidgetMinWidth` 280: WiFi, latency, DNS resolver) of the row.
   All rows use the same widths and switch together (~995 px), so the widgets of the rows always have the same
   widths. These are not `MinWidth`s of the widgets: in their own row they get the window width.
-- Two columns inside a widget (WiFi values, latency targets next to the speed test) from the same width for all
+- Two columns inside a widget (WiFi values, latency targets next to the network connection) from the same width for all
   widgets: `DashboardView.TwoColumnsMinWidth` 560 (own row, or 1/3 of a big screen).
 - Widgets side by side have the same height: the row stretches both content controls, so the root of a widget must
   fill its height (a `Border`, or a `Grid` with a `*` row - not `Auto`).
 - The layout is arranged again only when the rows change between side by side and stacked (`SizeChanged` of the
   widgets panel compares `IsSideBySide`), and after setting changes (`ApplyWidgetSettings` in `OnViewVisible`).
 - A widget whose content depends on its place is told by the dashboard (e.g. `LatencyWidgetView
-  .SetNextToOtherWidget`: targets one below the other next to the speed test), not only by its own width (1/3 of a
+  .SetNextToOtherWidget`: targets one below the other next to the network connection), not only by its own width (1/3 of a
   maximized window is wide); its own width only decides in its own row (`IsCompact` below 500 px).
-- Position settings per widget (e.g. `Dashboard_LatencyPosition`: next to the speed test / own row) instead
+- Rows: network connection + latency, speed test + WiFi, IP geolocation + DNS resolver (the 1/3 widgets have about
+  the height of the 2/3 widget next to them with the default settings).
+- Position settings per widget (`DashboardWidgetPosition`: `Dashboard_LatencyWidgetPosition` next to the network
+  connection / own row below it, `Dashboard_WiFiWidgetPosition` next to the speed test / own row above it) instead
   of a free layout. Next to another widget = right (1/3), like the DNS resolver next to the IP geolocation.
 
 **New widget**: settings (`Show`, opt-in `Check` if it contacts a third party, defaults in

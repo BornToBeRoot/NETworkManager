@@ -15,10 +15,11 @@
                      widgets leave no gap), see the settings Dashboard_Show*Widget -->
                 <ScrollViewer HorizontalScrollBarVisibility="Disabled" Margin="10">
                     <StackPanel x:Name="StackPanelWidgets">
-                        <!-- Network connection (2/3) and WiFi (1/3) side by side, or one below the other (narrow
-                             window, the network connection has three parts), set in the code-behind. Same height
-                             side by side (stretched) -->
-                        <Grid x:Name="GridNetworkConnectionWiFi">
+                        <!-- Network connection (2/3) and latency (1/3) side by side (both three lines with the
+                             default targets), or one below the other: narrow window, network connection hidden or
+                             position "own row" (latency below the network connection), set in the code-behind. Same
+                             height side by side (stretched) -->
+                        <Grid x:Name="GridNetworkConnectionLatency">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="10" />
@@ -31,12 +32,12 @@
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
                             <ContentControl x:Name="ContentControlNetworkConnection" VerticalContentAlignment="Stretch" />
-                            <ContentControl x:Name="ContentControlWiFi" VerticalContentAlignment="Stretch" />
+                            <ContentControl x:Name="ContentControlLatency" VerticalContentAlignment="Stretch" />
                         </Grid>
-                        <!-- Speed test (2/3) and latency (1/3) side by side, or one below the other: narrow
-                             window or speed test hidden (latency below the speed test) or position "own row"
-                             (latency above the speed test), set in the code-behind -->
-                        <Grid x:Name="GridSpeedTestLatency">
+                        <!-- Speed test (2/3) and WiFi (1/3) side by side (the link speed next to the measured speed),
+                             or one below the other: narrow window or speed test hidden (WiFi below the speed test) or
+                             position "own row" (WiFi above the speed test), set in the code-behind -->
+                        <Grid x:Name="GridSpeedTestWiFi">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="10" />
@@ -48,8 +49,8 @@
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
-                            <ContentControl x:Name="ContentControlSpeedTest" />
-                            <ContentControl x:Name="ContentControlLatency" />
+                            <ContentControl x:Name="ContentControlSpeedTest" VerticalContentAlignment="Stretch" />
+                            <ContentControl x:Name="ContentControlWiFi" VerticalContentAlignment="Stretch" />
                         </Grid>
                         <!-- IP geolocation (2/3) and DNS resolver (1/3) side by side, the remaining one spans the row;
                              one below the other in a narrow window, set in the code-behind -->

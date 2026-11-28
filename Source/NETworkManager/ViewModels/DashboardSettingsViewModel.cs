@@ -275,14 +275,14 @@ public class DashboardSettingsViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Gets the positions of the latency widget.
+    /// Gets the positions of the latency and the WiFi widget.
     /// </summary>
-    public IEnumerable<LatencyPosition> LatencyPositions => Enum.GetValues<LatencyPosition>();
+    public IEnumerable<DashboardWidgetPosition> WidgetPositions => Enum.GetValues<DashboardWidgetPosition>();
 
     /// <summary>
-    /// Gets or sets the position of the latency widget (next to the speed test or own row).
+    /// Gets or sets the position of the latency widget (next to the network connection or own row).
     /// </summary>
-    public LatencyPosition LatencyPosition
+    public DashboardWidgetPosition LatencyPosition
     {
         get;
         set
@@ -291,7 +291,26 @@ public class DashboardSettingsViewModel : ViewModelBase
                 return;
 
             if (!_isLoading)
-                SettingsManager.Current.Dashboard_LatencyPosition = value;
+                SettingsManager.Current.Dashboard_LatencyWidgetPosition = value;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets the position of the WiFi widget (next to the speed test or own row).
+    /// </summary>
+    public DashboardWidgetPosition WiFiPosition
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.Dashboard_WiFiWidgetPosition = value;
 
             field = value;
             OnPropertyChanged();
@@ -616,7 +635,8 @@ public class DashboardSettingsViewModel : ViewModelBase
         ShowWiFiWidget = SettingsManager.Current.Dashboard_ShowWiFiWidget;
         ShowLatencyWidget = SettingsManager.Current.Dashboard_ShowLatencyWidget;
         CheckLatencyEnabled = SettingsManager.Current.Dashboard_CheckLatency;
-        LatencyPosition = SettingsManager.Current.Dashboard_LatencyPosition;
+        LatencyPosition = SettingsManager.Current.Dashboard_LatencyWidgetPosition;
+        WiFiPosition = SettingsManager.Current.Dashboard_WiFiWidgetPosition;
         LatencyInterval = SettingsManager.Current.Dashboard_LatencyInterval;
         LatencyPingGateway = SettingsManager.Current.Dashboard_LatencyPingGateway;
         ShowSpeedTestWidget = SettingsManager.Current.Dashboard_ShowSpeedTestWidget;

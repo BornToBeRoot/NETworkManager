@@ -6548,7 +6548,7 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Next to the speed test: on the right of the speed test (1/3 of the width), the targets one below the other. In a narrow window or without the speed test, the widget gets its own row below the speed test.
+        ///   Looks up a localized string similar to Next to the network connection: on the right of the network connection (1/3 of the width), the targets one below the other. In a narrow window or without the network connection, the widget gets its own row below the network connection.
         ///
         ///Own row: below the network connection, the targets side by side..
         /// </summary>
@@ -6926,6 +6926,17 @@ namespace NETworkManager.Localization.Resources {
         public static string HelpMessage_WiFiChangesNotification {
             get {
                 return ResourceManager.GetString("HelpMessage_WiFiChangesNotification", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Next to the speed test: on the right of the speed test (1/3 of the width). In a narrow window or without the speed test, the widget gets its own row below the speed test.
+        ///
+        ///Own row: above the speed test..
+        /// </summary>
+        public static string HelpMessage_WiFiPosition {
+            get {
+                return ResourceManager.GetString("HelpMessage_WiFiPosition", resourceCulture);
             }
         }
         
@@ -7944,24 +7955,6 @@ namespace NETworkManager.Localization.Resources {
         public static string Latency {
             get {
                 return ResourceManager.GetString("Latency", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Next to the speed test.
-        /// </summary>
-        public static string LatencyPosition_NextToSpeedTest {
-            get {
-                return ResourceManager.GetString("LatencyPosition_NextToSpeedTest", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Own row.
-        /// </summary>
-        public static string LatencyPosition_OwnRow {
-            get {
-                return ResourceManager.GetString("LatencyPosition_OwnRow", resourceCulture);
             }
         }
         
@@ -9686,6 +9679,24 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Next to the network connection.
+        /// </summary>
+        public static string NextToTheNetworkConnection {
+            get {
+                return ResourceManager.GetString("NextToTheNetworkConnection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Next to the speed test.
+        /// </summary>
+        public static string NextToTheSpeedTest {
+            get {
+                return ResourceManager.GetString("NextToTheSpeedTest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No.
         /// </summary>
         public static string No {
@@ -10385,6 +10396,15 @@ namespace NETworkManager.Localization.Resources {
         public static string OverwriteQuestion {
             get {
                 return ResourceManager.GetString("OverwriteQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Own row.
+        /// </summary>
+        public static string OwnRow {
+            get {
+                return ResourceManager.GetString("OwnRow", resourceCulture);
             }
         }
         

@@ -41,33 +41,26 @@ The icon in front of each value shows the result, hover over it to see the reaso
 
 Right-click a value to open it in another tool (e.g. an IP address in the **Ping Monitor**, **Traceroute** or **DNS Lookup**, the gateway in the **Web Console**, the public IP address in **RDAP** or **IP Geolocation**) or to **Copy** it. **Copy all** copies all values with the reasons as text (e.g. for a support request).
 
-## WiFi
+## Latency
 
-The **WiFi** widget shows the WiFi connection of your computer, next to the network connection (in a narrow window below it):
+The **Latency** widget pings the default gateway (router) and up to five targets and shows the round-trip time of the last ping and a chart of the last 60 seconds for each one. The default targets are the public DNS resolvers of Cloudflare (`1.1.1.1`) and Google (`8.8.8.8`), which answer pings reliably and are close to every user (anycast). If only the internet targets fail, the problem is the internet connection, not your network. The [targets](#targets) can be changed, e.g. to your own servers (without any target the widget shows **Configure**, which opens the settings).
 
-- **Network**: the name (SSID) of the network, hover over it to see the WiFi standard (e.g. 802.11ax), the authentication (e.g. WPA3 Personal) and the WiFi adapter.
-- **BSSID**: the MAC address of the access point you are connected to (changes when you roam to another access point).
-- **Signal strength**: in dBm and as signal quality in percent (as reported by Windows), with a dot that rates it (see below). The chart in the header shows the signal quality (0 - 100 %) of the last 60 seconds; hover over it to see the time, the signal strength and its rating of a read.
-- **Channel**: the channel with the band and the channel width, e.g. `36 (5 GHz, 80 MHz)`. A width with `~` is estimated (it could not be read from the beacon of the access point), like in the [WiFi](wifi.md) tool.
-- **Link speed**: the receive / transmit rate negotiated with the access point (not the measured throughput, see the [Speed Test](#speed-test)).
+Each target is pinged on its own every 2 seconds ([interval](#interval-seconds), timeout 2 seconds). The pings only run while the dashboard is shown, not in the background; a pause is a gap in the chart and doesn't count as lost pings. After a network change the charts start again, and host names and the default gateway are resolved again.
 
-If the widget is wide enough (in its own row, or next to the network connection in a wide window), the channel and the link speed are shown in a second column.
+| Dot | Meaning |
+|-----|---------|
+| Green | The last ping was answered |
+| Yellow | The last ping was answered, but a ping was lost in the last minute |
+| Red | The last ping was not answered or the host name could not be resolved |
+| Gray | Not pinged yet or no default gateway found (e.g. a VPN) |
 
-| Dot | Signal strength | Meaning |
-|-----|-----------------|---------|
-| Green | -67 dBm or better | Good, also for voice and video calls |
-| Yellow | -68 to -75 dBm | Usable, but calls or high rates may suffer |
-| Red | below -75 dBm | Weak: slow, lost packets or disconnects; move closer to the access point |
+Hover over a target to see its IP address and the minimum / average / maximum round-trip time and packet loss of the last minute. Right-click a target to open it in the **Ping Monitor**, **Traceroute** or **DNS Lookup** or to **Copy** it; **Copy all** copies the values of all targets.
 
-The connection is read every 2 seconds while the dashboard is shown (not in the background or in the tray), from the information Windows already has: no scan, and nothing is sent. A pause or a short disconnect is a gap in the chart; the chart starts again when you connect to another WiFi network (not when you roam to another access point of the same network or a VPN connects). Without a WiFi connection (e.g. a cable) or without a WiFi adapter the widget shows it; you can hide the widget in the [settings](#settings-wifi).
+By default the widget is shown next to the network connection, in a narrow window below it, see [Position](#latency-position). Next to the network connection the targets are one below the other; on a big screen (widget at least 560 px wide, like the two columns of the [WiFi](#wifi) widget) more than three targets are shown in two columns.
 
-Right-click a value to open the [WiFi](wifi.md) tool (scan the networks and channels around you) or to **Copy** it. **Copy all** copies all values as text.
+### Internal and air-gapped networks
 
-:::note
-
-Starting with Windows 11 24H2, you must allow access to the Wi-Fi adapter: open `Windows Settings > Privacy & security > Location` and enable access for Desktop Apps / NETworkManager. **Open settings** in the widget opens these settings; the widget shows the connection a few seconds after the access was allowed.
-
-:::
+A target can be any IP address or host name, also in your own network. Without internet access (e.g. an internal or air-gapped network, a lab) the default targets time out, so replace them with your own hosts in the [settings](#targets), e.g. a domain controller, a DNS server or a server at another site (WAN / VPN link). Internal and internet targets can be mixed.
 
 ## Speed Test
 
@@ -90,26 +83,33 @@ On a fast connection (1 Gbit/s) a test transfers up to about 1 GB download and 3
 
 :::
 
-## Latency
+## WiFi
 
-The **Latency** widget pings the default gateway (router) and up to five targets and shows the round-trip time of the last ping and a chart of the last 60 seconds for each one. The default targets are the public DNS resolvers of Cloudflare (`1.1.1.1`) and Google (`8.8.8.8`), which answer pings reliably and are close to every user (anycast). If only the internet targets fail, the problem is the internet connection, not your network. The [targets](#targets) can be changed, e.g. to your own servers (without any target the widget shows **Configure**, which opens the settings).
+The **WiFi** widget shows the WiFi connection of your computer, next to the speed test (in a narrow window below it, see [Position](#wifi-position)), so the link speed is next to the measured speed:
 
-Each target is pinged on its own every 2 seconds ([interval](#interval-seconds), timeout 2 seconds). The pings only run while the dashboard is shown, not in the background; a pause is a gap in the chart and doesn't count as lost pings. After a network change the charts start again, and host names and the default gateway are resolved again.
+- **Network**: the name (SSID) of the network, hover over it to see the WiFi standard (e.g. 802.11ax), the authentication (e.g. WPA3 Personal) and the WiFi adapter.
+- **BSSID**: the MAC address of the access point you are connected to (changes when you roam to another access point).
+- **Signal strength**: in dBm and as signal quality in percent (as reported by Windows), with a dot that rates it (see below). The chart in the header shows the signal quality (0 - 100 %) of the last 60 seconds; hover over it to see the time, the signal strength and its rating of a read.
+- **Channel**: the channel with the band and the channel width, e.g. `36 (5 GHz, 80 MHz)`. A width with `~` is estimated (it could not be read from the beacon of the access point), like in the [WiFi](wifi.md) tool.
+- **Link speed**: the receive / transmit rate negotiated with the access point (not the measured throughput, see the [Speed Test](#speed-test)).
 
-| Dot | Meaning |
-|-----|---------|
-| Green | The last ping was answered |
-| Yellow | The last ping was answered, but a ping was lost in the last minute |
-| Red | The last ping was not answered or the host name could not be resolved |
-| Gray | Not pinged yet or no default gateway found (e.g. a VPN) |
+If the widget is wide enough (in its own row, or next to the speed test in a wide window), the channel and the link speed are shown in a second column.
 
-Hover over a target to see its IP address and the minimum / average / maximum round-trip time and packet loss of the last minute. Right-click a target to open it in the **Ping Monitor**, **Traceroute** or **DNS Lookup** or to **Copy** it; **Copy all** copies the values of all targets.
+| Dot | Signal strength | Meaning |
+|-----|-----------------|---------|
+| Green | -67 dBm or better | Good, also for voice and video calls |
+| Yellow | -68 to -75 dBm | Usable, but calls or high rates may suffer |
+| Red | below -75 dBm | Weak: slow, lost packets or disconnects; move closer to the access point |
 
-By default the widget is shown next to the speed test, in a narrow window below it, see [Position](#position). Next to the speed test the targets are one below the other; on a big screen (widget at least 560 px wide, like the two columns of the [WiFi](#wifi) widget) more than three targets are shown in two columns.
+The connection is read every 2 seconds while the dashboard is shown (not in the background or in the tray), from the information Windows already has: no scan, and nothing is sent. A pause or a short disconnect is a gap in the chart; the chart starts again when you connect to another WiFi network (not when you roam to another access point of the same network or a VPN connects). Without a WiFi connection (e.g. a cable) or without a WiFi adapter the widget shows it; you can hide the widget in the [settings](#settings-wifi).
 
-### Internal and air-gapped networks
+Right-click a value to open the [WiFi](wifi.md) tool (scan the networks and channels around you) or to **Copy** it. **Copy all** copies all values as text.
 
-A target can be any IP address or host name, also in your own network. Without internet access (e.g. an internal or air-gapped network, a lab) the default targets time out, so replace them with your own hosts in the [settings](#targets), e.g. a domain controller, a DNS server or a server at another site (WAN / VPN link). Internal and internet targets can be mixed.
+:::note
+
+Starting with Windows 11 24H2, you must allow access to the Wi-Fi adapter: open `Windows Settings > Privacy & security > Location` and enable access for Desktop Apps / NETworkManager. **Open settings** in the widget opens these settings; the widget shows the connection a few seconds after the access was allowed.
+
+:::
 
 ## IP geolocation
 
@@ -222,26 +222,6 @@ Override the default IPv6 address API to resolve the public IP address. The API 
 | [`https://api6.ipify.org`](https://api6.ipify.org/) | Plain text |
 | [`https://api64.ipify.org?format=json`](https://api64.ipify.org?format=json) | JSON `{"ip":"xxxx:xx:xxx::xx"}` (IPv6 if available, otherwise IPv4 - then the answer is not accepted) |
 
-### WiFi {#settings-wifi}
-
-#### Show widget {#show-wifi-widget}
-
-Show or hide the **WiFi** widget on the dashboard. A hidden widget doesn't read the WiFi connection.
-
-**Type:** `Boolean`
-
-**Default:** `Enabled`
-
-### Speed Test {#settings-speed-test}
-
-#### Show widget {#show-speed-test-widget}
-
-Show or hide the **Speed Test** widget on the dashboard. A speed test that is running when the widget is hidden is canceled.
-
-**Type:** `Boolean`
-
-**Default:** `Enabled`
-
 ### Latency {#settings-latency}
 
 #### Show widget {#show-latency-widget}
@@ -252,22 +232,22 @@ Show or hide the **Latency** widget on the dashboard.
 
 **Default:** `Enabled`
 
-#### Position
+#### Position {#latency-position}
 
 Where the widget is shown on the dashboard:
 
-- **Next to the speed test**: to the right of the speed test (1/3 of the width), the targets one below the other. If the dashboard is narrower than about 900 pixels (or the speed test is hidden), the widget gets its own row below the speed test.
+- **Next to the network connection**: to the right of the network connection (1/3 of the width), the targets one below the other. If the dashboard is narrower than about 1000 pixels (or the network connection is hidden), the widget gets its own row below the network connection.
 - **Own row**: below the network connection, the targets side by side.
 
 The targets are shown one below the other whenever the widget is narrower than about 500 pixels.
 
-**Type:** `NETworkManager.Models.Network.LatencyPosition`
+**Type:** `NETworkManager.Models.Network.DashboardWidgetPosition`
 
-**Default:** `NextToSpeedTest`
+**Default:** `NextToOtherWidget`
 
 **Possible values:**
 
-- `NextToSpeedTest`
+- `NextToOtherWidget`
 - `OwnRow`
 
 #### Check latency
@@ -311,6 +291,42 @@ Up to five targets of the widget (in addition to the [default gateway](#ping-def
 | `Google` | `8.8.8.8` |
 
 Use IP addresses if possible, they still work when the DNS server doesn't. For an internal or air-gapped network, see [Internal and air-gapped networks](#internal-and-air-gapped-networks).
+
+### Speed Test {#settings-speed-test}
+
+#### Show widget {#show-speed-test-widget}
+
+Show or hide the **Speed Test** widget on the dashboard. A speed test that is running when the widget is hidden is canceled.
+
+**Type:** `Boolean`
+
+**Default:** `Enabled`
+
+### WiFi {#settings-wifi}
+
+#### Show widget {#show-wifi-widget}
+
+Show or hide the **WiFi** widget on the dashboard. A hidden widget doesn't read the WiFi connection.
+
+**Type:** `Boolean`
+
+**Default:** `Enabled`
+
+#### Position {#wifi-position}
+
+Where the widget is shown on the dashboard:
+
+- **Next to the speed test**: to the right of the speed test (1/3 of the width). If the dashboard is narrower than about 1000 pixels (or the speed test is hidden), the widget gets its own row below the speed test.
+- **Own row**: above the speed test.
+
+**Type:** `NETworkManager.Models.Network.DashboardWidgetPosition`
+
+**Default:** `NextToOtherWidget`
+
+**Possible values:**
+
+- `NextToOtherWidget`
+- `OwnRow`
 
 ### IP geolocation {#settings-ip-geolocation}
 

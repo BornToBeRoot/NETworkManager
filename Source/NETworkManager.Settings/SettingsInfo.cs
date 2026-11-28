@@ -1089,7 +1089,9 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = GlobalStaticConfiguration.Dashboard_CheckLatency;
 
-    public LatencyPosition Dashboard_LatencyPosition
+    // Not "Dashboard_LatencyPosition" (pre-release, next to the speed test): a saved old value must not fail the
+    // settings file, the old key is ignored
+    public DashboardWidgetPosition Dashboard_LatencyWidgetPosition
     {
         get;
         set
@@ -1100,7 +1102,7 @@ public class SettingsInfo : INotifyPropertyChanged
             field = value;
             OnPropertyChanged();
         }
-    } = GlobalStaticConfiguration.Dashboard_LatencyPosition;
+    } = GlobalStaticConfiguration.Dashboard_LatencyWidgetPosition;
 
     public int Dashboard_LatencyInterval
     {
@@ -1167,6 +1169,19 @@ public class SettingsInfo : INotifyPropertyChanged
             OnPropertyChanged();
         }
     } = GlobalStaticConfiguration.Dashboard_ShowWiFiWidget;
+
+    public DashboardWidgetPosition Dashboard_WiFiWidgetPosition
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.Dashboard_WiFiWidgetPosition;
 
     public bool Dashboard_ShowLatencyWidget
     {
