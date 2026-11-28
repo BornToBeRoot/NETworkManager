@@ -155,6 +155,143 @@ public static class WiFi
     }
 
     /// <summary>
+    ///     Signal strength in dBm from which a connection is rated <see cref="WiFiSignalStrength.Good" /> (-67 dBm, the
+    ///     common minimum for voice and video calls).
+    /// </summary>
+    public const int SignalStrengthGoodThreshold = -67;
+
+    /// <summary>
+    ///     Signal strength in dBm from which a connection is rated <see cref="WiFiSignalStrength.Fair" /> (-75 dBm),
+    ///     below it is <see cref="WiFiSignalStrength.Weak" />.
+    /// </summary>
+    public const int SignalStrengthFairThreshold = -75;
+
+    /// <summary>
+    ///     Reads the current connection of the first connected Wi-Fi adapter without a scan (native WLAN API, fast
+    ///     enough to be called every few seconds). Blocking: call it from a background thread.
+    /// </summary>
+    /// <param name="previous">
+    ///     Result of the previous call: if the adapter is still connected to the same access point, its band and
+    ///     channel are kept (the BSS list is only read again after roaming).
+    /// </param>
+    /// <returns>State and the connection (<c>null</c> if not <see cref="WiFiConnectionState.Connected" />).</returns>
+    public static (WiFiConnectionState State, WiFiConnectionInfo Info) GetCurrentConnection(
+        WiFiConnectionInfo previous = null)
+    {
+        // The native BSSID is lowercase (aa:bb:...), the BSSID of the info is in the default format
+        var knownBssid = previous is { ChannelFrequencyInMegahertz: > 0 } ? previous.Bssid?.ToLowerInvariant() : null;
+
+        var (status, connection) = WlanApi.GetCurrentConnection(knownBssid);
+
+        if (status != WlanApi.WlanConnectionStatus.Connected)
+            return (status switch
+            {
+                WlanApi.WlanConnectionStatus.NotConnected => WiFiConnectionState.NotConnected,
+                WlanApi.WlanConnectionStatus.NoInterface => WiFiConnectionState.NoAdapter,
+                WlanApi.WlanConnectionStatus.AccessDenied => WiFiConnectionState.AccessDenied,
+                _ => WiFiConnectionState.Error
+            }, null);
+
+        return (WiFiConnectionState.Connected, CreateConnectionInfo(connection, previous));
+    }
+
+    /// <summary>
+    ///     Creates the <see cref="WiFiConnectionInfo" /> from the native values of the connection.
+    /// </summary>
+    /// <param name="connection">Current connection of the interface.</param>
+    /// <param name="previous">Previous info, or <c>null</c>. Its band and channel are kept if the BSS list was not
+    ///     read (same access point, see <see cref="WlanApi.GetCurrentConnection" />).</param>
+    public static WiFiConnectionInfo CreateConnectionInfo(WlanApi.WlanCurrentConnection connection,
+        WiFiConnectionInfo previous)
+    {
+        var attributes = connection.Attributes;
+        var phyKind = (WiFiPhyKind)attributes.PhyType;
+        var bssid = MACAddressHelper.GetDefaultFormat(attributes.Bssid);
+
+        // Another access point (roaming) or the BSS list was read: the new values
+        if (previous == null || connection.PrimaryFrequencyMHz > 0 || previous.ChannelFrequencyInMegahertz <= 0 ||
+            !string.Equals(previous.Bssid, bssid, StringComparison.OrdinalIgnoreCase))
+            previous = null;
+
+        var frequencyInMegahertz = previous?.ChannelFrequencyInMegahertz ?? connection.PrimaryFrequencyMHz;
+        var radio = previous?.Radio ?? GetWiFiRadioFromChannelFrequency(frequencyInMegahertz / 1000.0);
+
+        int channel;
+        int channelBandwidth;
+        bool isChannelBandwidthEstimated;
+
+        if (previous != null)
+        {
+            channel = previous.Channel;
+            channelBandwidth = previous.ChannelBandwidth;
+            isChannelBandwidthEstimated = previous.IsChannelBandwidthEstimated;
+        }
+        else
+        {
+            // Not in the BSS list (no scan since the connection): the channel number of the connection, no band
+            channel = frequencyInMegahertz > 0
+                ? GetChannelFromChannelFrequency(frequencyInMegahertz / 1000.0)
+                : connection.ChannelNumber;
+
+            if (channel <= 0)
+                channel = connection.ChannelNumber;
+
+            // Like the networks of the WiFi tool: from the beacon, otherwise estimated (only with a known band)
+            isChannelBandwidthEstimated = connection.Channel.BandwidthMHz <= 0;
+            channelBandwidth = !isChannelBandwidthEstimated
+                ? connection.Channel.BandwidthMHz
+                : radio == WiFiRadio.Unknown
+                    ? 0
+                    : GetHeuristicChannelBandwidth(radio, phyKind);
+        }
+
+        return new WiFiConnectionInfo
+        {
+            AdapterDescription = connection.InterfaceDescription,
+            Ssid = string.IsNullOrEmpty(attributes.Ssid) ? attributes.ProfileName : attributes.Ssid,
+            Bssid = bssid,
+            Rssi = connection.Rssi ?? ConvertSignalQualityToRssi((int)attributes.SignalQuality),
+            SignalQuality = (int)attributes.SignalQuality,
+            Radio = radio,
+            Channel = channel,
+            ChannelFrequencyInMegahertz = frequencyInMegahertz,
+            ChannelBandwidth = channelBandwidth,
+            IsChannelBandwidthEstimated = isChannelBandwidthEstimated,
+            PhyKind = GetHumanReadablePhyKind(phyKind),
+            NetworkAuthenticationType =
+                GetHumanReadableNetworkAuthenticationType(WlanApi.ToNetworkAuthenticationType(attributes.AuthAlgorithm)),
+            ReceiveRate = attributes.ReceiveRateKbps / 1000.0,
+            TransmitRate = attributes.TransmitRateKbps / 1000.0
+        };
+    }
+
+    /// <summary>
+    ///     Rates the signal strength of a connection.
+    /// </summary>
+    /// <param name="rssi">Signal strength in dBm (e.g. -54).</param>
+    /// <returns>Good from -67 dBm, fair from -75 dBm, weak below.</returns>
+    public static WiFiSignalStrength GetSignalStrength(int rssi)
+    {
+        return rssi switch
+        {
+            >= SignalStrengthGoodThreshold => WiFiSignalStrength.Good,
+            >= SignalStrengthFairThreshold => WiFiSignalStrength.Fair,
+            _ => WiFiSignalStrength.Weak
+        };
+    }
+
+    /// <summary>
+    ///     Converts the signal quality of Windows to dBm (linear between -100 dBm = 0 % and -50 dBm = 100 %), used if
+    ///     the RSSI could not be read.
+    /// </summary>
+    /// <param name="signalQuality">Signal quality in percent (0 - 100).</param>
+    /// <returns>Signal strength in dBm (-100 to -50).</returns>
+    public static int ConvertSignalQualityToRssi(int signalQuality)
+    {
+        return Math.Clamp(signalQuality, 0, 100) / 2 - 100;
+    }
+
+    /// <summary>
     ///     Connect to a Wi-Fi network with Pre-shared key, EAP or no security.
     /// </summary>
     /// <param name="adapter">Wi-Fi adapter which should be used for the connection.</param>
