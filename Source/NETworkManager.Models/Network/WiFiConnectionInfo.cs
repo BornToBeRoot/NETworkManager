@@ -44,6 +44,12 @@ public record WiFiConnectionInfo
     public int Channel { get; init; }
 
     /// <summary>
+    ///     Channel number reported by the connection (live, not from the last scan), 0 if unknown. Compared with the
+    ///     next read to detect a channel change of the access point (see <see cref="WiFi.CreateConnectionInfo" />).
+    /// </summary>
+    public int ConnectionChannelNumber { get; init; }
+
+    /// <summary>
     ///     Frequency of the primary channel in MHz (e.g. 5180), 0 if unknown.
     /// </summary>
     public int ChannelFrequencyInMegahertz { get; init; }

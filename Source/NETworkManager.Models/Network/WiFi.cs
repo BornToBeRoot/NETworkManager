@@ -203,7 +203,7 @@ public static class WiFi
             ? previous.Bssid?.ToLowerInvariant()
             : null;
 
-        var (status, connection) = WlanApi.GetCurrentConnection(knownBssid, previous?.Channel ?? 0);
+        var (status, connection) = WlanApi.GetCurrentConnection(knownBssid, previous?.ConnectionChannelNumber ?? 0);
 
         if (status != WlanApi.WlanConnectionStatus.Connected)
             return (status switch
@@ -238,10 +238,17 @@ public static class WiFi
         bool isChannelBandwidthEstimated;
         DateTime channelReadTime;
 
+        var isSameAccessPoint = previous != null &&
+                                string.Equals(previous.Bssid, bssid, StringComparison.OrdinalIgnoreCase);
+
+        // The live channel number changed since the previous read (compared raw: a driver may number differently than
+        // the channel of the frequency, e.g. the center of a wide channel)
+        var hasChannelChanged = isSameAccessPoint && previous.ConnectionChannelNumber > 0 &&
+                                connection.ChannelNumber > 0 &&
+                                previous.ConnectionChannelNumber != connection.ChannelNumber;
+
         // Same access point on the same channel and the BSS list was not read: band and channel of the previous read
-        if (previous != null && !connection.IsBssListRead &&
-            string.Equals(previous.Bssid, bssid, StringComparison.OrdinalIgnoreCase) &&
-            (connection.ChannelNumber <= 0 || previous.Channel <= 0 || connection.ChannelNumber == previous.Channel))
+        if (isSameAccessPoint && !connection.IsBssListRead && !hasChannelChanged)
         {
             frequencyInMegahertz = previous.ChannelFrequencyInMegahertz;
             radio = previous.Radio;
@@ -254,6 +261,16 @@ public static class WiFi
         {
             frequencyInMegahertz = connection.PrimaryFrequencyMHz;
             channelReadTime = DateTime.UtcNow;
+
+            // The access point changed its channel (e.g. a DFS radar switch), but the BSS list (last scan) still has
+            // the old one: the live channel number, the band if unambiguous, an estimated width. The frequency stays
+            // unknown, so the BSS list is read again after the retry interval (exact once Windows scanned)
+            var isBssListOutdated = hasChannelChanged && frequencyInMegahertz > 0 &&
+                                    GetChannelFromChannelFrequency(frequencyInMegahertz / 1000.0) !=
+                                    connection.ChannelNumber;
+
+            if (isBssListOutdated)
+                frequencyInMegahertz = 0;
 
             if (frequencyInMegahertz > 0)
             {
@@ -271,7 +288,7 @@ public static class WiFi
             }
 
             // Like the networks of the WiFi tool: from the beacon, otherwise estimated (only with a known band)
-            isChannelBandwidthEstimated = connection.Channel.BandwidthMHz <= 0;
+            isChannelBandwidthEstimated = isBssListOutdated || connection.Channel.BandwidthMHz <= 0;
             channelBandwidth = !isChannelBandwidthEstimated
                 ? connection.Channel.BandwidthMHz
                 : radio == WiFiRadio.Unknown
@@ -295,6 +312,7 @@ public static class WiFi
             ChannelBandwidth = channelBandwidth,
             IsChannelBandwidthEstimated = isChannelBandwidthEstimated,
             ChannelReadTime = channelReadTime,
+            ConnectionChannelNumber = connection.ChannelNumber,
             PhyKind = GetHumanReadablePhyKind(phyKind),
             NetworkAuthenticationType =
                 GetHumanReadableNetworkAuthenticationType(WlanApi.ToNetworkAuthenticationType(attributes.AuthAlgorithm)),

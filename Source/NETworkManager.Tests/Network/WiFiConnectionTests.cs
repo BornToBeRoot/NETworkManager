@@ -194,6 +194,33 @@ public class WiFiConnectionTests
     }
 
     [Fact]
+    public void CreateConnectionInfo_ChannelChangeWithAnOutdatedBssList_UsesTheLiveChannel()
+    {
+        var previous = WiFi.CreateConnectionInfo(Connection(5260, 52, new WlanApi.WlanBssChannel(80, 5290)), null);
+
+        // Moved to channel 100, the BSS list (last scan) still has 5260 MHz (channel 52)
+        var info = WiFi.CreateConnectionInfo(Connection(5260, 100, new WlanApi.WlanBssChannel(80, 5290)), previous);
+
+        Assert.Equal(100, info.Channel);
+        Assert.Equal(WiFiRadio.GHz5, info.Radio);
+        Assert.True(info.IsChannelBandwidthEstimated);
+        Assert.Equal(0, info.ChannelFrequencyInMegahertz); // read again after the retry interval
+    }
+
+    [Fact]
+    public void CreateConnectionInfo_DriverNumbersTheCenterChannel_KeepsTheChannelOfTheBssList()
+    {
+        // The driver reports 42 (center of 80 MHz), the BSS list the primary channel 36
+        var previous = WiFi.CreateConnectionInfo(Connection(5180, 42, new WlanApi.WlanBssChannel(80, 5210)), null);
+        var info = WiFi.CreateConnectionInfo(Connection(0, 42, default, isBssListRead: false), previous);
+
+        Assert.Equal(36, previous.Channel);
+        Assert.Equal(36, info.Channel);
+        Assert.Equal(80, info.ChannelBandwidth);
+        Assert.False(info.IsChannelBandwidthEstimated);
+    }
+
+    [Fact]
     public void CreateConnectionInfo_SameAccessPointNotInTheBssList_KeepsTheReadTime()
     {
         var previous = WiFi.CreateConnectionInfo(Connection(0, 149, default), null);
