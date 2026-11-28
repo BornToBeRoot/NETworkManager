@@ -4,6 +4,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls.Primitives;
+using System.Windows.Input;
 using LiveChartsCore;
 using LiveChartsCore.Kernel;
 using LiveChartsCore.Kernel.Sketches;
@@ -26,11 +27,14 @@ public partial class LiveChartsWiFiSignalTooltip : IChartTooltip, INotifyPropert
     {
         InitializeComponent();
         DataContext = this;
+        // Below the chart at the mouse position, not at the mouse point: the chart is only 24 px high, a popup over it
+        // takes the mouse, the chart closes the tooltip (mouse leave) and opens it again on the next move
         _popup = new Popup
         {
             AllowsTransparency = true,
-            Placement = PlacementMode.MousePoint,
+            Placement = PlacementMode.Relative,
             StaysOpen = true,
+            IsHitTestVisible = false,
             Child = this
         };
     }
@@ -112,7 +116,24 @@ public partial class LiveChartsWiFiSignalTooltip : IChartTooltip, INotifyPropert
         };
         StatusLevel = WiFiRssiToStatusLevelConverter.ToStatusLevel(point.Rssi);
 
-        _popup.PlacementTarget = chart.View as FrameworkElement;
+        if (chart.View is not FrameworkElement view)
+            return;
+
+        if (!ReferenceEquals(_popup.PlacementTarget, view))
+        {
+            // Closed when the chart is hidden while the mouse is over it (another tool, widget hidden, minimized): the
+            // chart gets no mouse leave then
+            view.IsVisibleChanged += (_, e) =>
+            {
+                if (e.NewValue is false)
+                    _popup.IsOpen = false;
+            };
+
+            _popup.PlacementTarget = view;
+        }
+
+        _popup.HorizontalOffset = Mouse.GetPosition(view).X + 8;
+        _popup.VerticalOffset = view.ActualHeight + 4;
         _popup.IsOpen = true;
     }
 

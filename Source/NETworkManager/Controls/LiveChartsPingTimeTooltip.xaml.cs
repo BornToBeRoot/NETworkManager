@@ -68,7 +68,19 @@ public partial class LiveChartsPingTimeTooltip : IChartTooltip, INotifyPropertyC
                 point.Context.Series.Name ?? string.Empty));
         }
 
-        _popup.PlacementTarget = chart.View as FrameworkElement;
+        if (chart.View is FrameworkElement view && !ReferenceEquals(_popup.PlacementTarget, view))
+        {
+            // Closed when the chart is hidden while the mouse is over it (another tool, minimized): the chart gets no
+            // mouse leave then
+            view.IsVisibleChanged += (_, e) =>
+            {
+                if (e.NewValue is false)
+                    _popup.IsOpen = false;
+            };
+
+            _popup.PlacementTarget = view;
+        }
+
         _popup.IsOpen = true;
     }
 

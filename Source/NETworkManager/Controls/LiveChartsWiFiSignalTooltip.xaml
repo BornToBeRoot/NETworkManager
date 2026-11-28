@@ -8,7 +8,8 @@
     <Border Background="{DynamicResource MahApps.Brushes.Window.Background}"
             BorderBrush="{DynamicResource Brushes.Surface.Border}"
             BorderThickness="1"
-            CornerRadius="{StaticResource CornerRadius.Control}">
+            CornerRadius="{StaticResource CornerRadius.Control}"
+            IsHitTestVisible="False">
         <Grid Margin="10">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
