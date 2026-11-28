@@ -33,6 +33,9 @@ public static class WlanApi
     // The caller has no access to the Wi-Fi interface, e.g. the location permission is not granted (Windows 11 24H2+).
     private const uint ErrorAccessDenied = 5;
 
+    // The interface is not in the state for the query, e.g. it disconnected since it was enumerated.
+    private const uint ErrorInvalidState = 5023;
+
     // WLAN_INTERFACE_STATE wlan_interface_state_connected.
     private const uint WlanInterfaceStateConnected = 1;
 
@@ -338,6 +341,7 @@ public static class WlanApi
                 return (WlanConnectionStatus.NoInterface, null);
 
             var accessDenied = false;
+            var failed = false;
 
             foreach (var info in interfaces.Where(x => x.State == WlanInterfaceStateConnected))
             {
@@ -345,7 +349,22 @@ public static class WlanApi
 
                 if (attributes == null)
                 {
-                    accessDenied |= error == ErrorAccessDenied;
+                    switch (error)
+                    {
+                        case ErrorAccessDenied:
+                            accessDenied = true;
+                            break;
+                        // Disconnected meanwhile
+                        case ErrorInvalidState:
+                            break;
+                        // Another error, or the structure is too small (ErrorSuccess): not "not connected"
+                        default:
+                            failed = true;
+                            Log.Warn($"Reading the connection of the Wi-Fi interface {info.InterfaceGuid} failed " +
+                                     $"with error code {error}.");
+                            break;
+                    }
+
                     continue;
                 }
 
@@ -364,7 +383,10 @@ public static class WlanApi
                         primaryFrequencyMHz, channelNumber, channel));
             }
 
-            return (accessDenied ? WlanConnectionStatus.AccessDenied : WlanConnectionStatus.NotConnected, null);
+            if (accessDenied)
+                return (WlanConnectionStatus.AccessDenied, null);
+
+            return (failed ? WlanConnectionStatus.Error : WlanConnectionStatus.NotConnected, null);
         }
         catch (Exception ex)
         {
