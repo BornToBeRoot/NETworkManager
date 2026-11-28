@@ -653,7 +653,7 @@ values in `Fonts.Family.Mono`, states with `StatusDot`); values open in other to
   minimize / tray). They keep the values of their time window (60 s, `Dashboard_LatencyWindow` /
   `Dashboard_WiFiWindow`, chart: `LiveTimeChart`) across pauses (a gap in the chart, not counted as lost) and start
   empty after a network change or when their check is disabled. The WiFi widget has no check setting (local data
-  only, no scan: `WiFi.GetCurrentConnection`).
+  only, no scan: `WiFi.GetCurrentConnection`) and keeps its chart across network changes until another SSID connects.
 - The speed test only runs when started; hiding it cancels a running test.
 
 **Sizes / layout**:

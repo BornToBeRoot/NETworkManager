@@ -52,12 +52,4 @@ public partial class WiFiWidgetView
     {
         _viewModel.Stop();
     }
-
-    /// <summary>
-    ///     Starts again if it runs and removes the signal chart (e.g. after a network change).
-    /// </summary>
-    public void Restart()
-    {
-        _viewModel.Restart();
-    }
 }

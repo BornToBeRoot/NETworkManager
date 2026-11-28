@@ -59,7 +59,7 @@ If the widget is wide enough (in its own row, or next to the network connection 
 | Yellow | -68 to -75 dBm | Usable, but calls or high rates may suffer |
 | Red | below -75 dBm | Weak: slow, lost packets or disconnects; move closer to the access point |
 
-The connection is read every 2 seconds while the dashboard is shown (not in the background or in the tray), from the information Windows already has: no scan, and nothing is sent. A pause is a gap in the chart; after a network change the chart starts again. Without a WiFi connection (e.g. a cable) or without a WiFi adapter the widget shows it; you can hide the widget in the [settings](#settings-wifi).
+The connection is read every 2 seconds while the dashboard is shown (not in the background or in the tray), from the information Windows already has: no scan, and nothing is sent. A pause or a short disconnect is a gap in the chart; the chart starts again when you connect to another WiFi network (not when you roam to another access point of the same network or a VPN connects). Without a WiFi connection (e.g. a cable) or without a WiFi adapter the widget shows it; you can hide the widget in the [settings](#settings-wifi).
 
 Right-click a value to open the [WiFi](wifi.md) tool (scan the networks and channels around you) or to **Copy** it. **Copy all** copies all values as text.
 

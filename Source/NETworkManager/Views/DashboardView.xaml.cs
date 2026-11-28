@@ -145,8 +145,7 @@ public partial class DashboardView
         // starts fresh anyway when the dashboard is shown again
         _latencyWidgetView?.Restart();
 
-        // Another network or access point: the signal chart starts fresh
-        _wiFiWidgetView?.Restart();
+        // The WiFi widget keeps its signal chart (e.g. a VPN connects), it starts fresh with another WiFi network
     }
 
     /// <summary>

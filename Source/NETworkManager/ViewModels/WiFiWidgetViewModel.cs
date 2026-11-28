@@ -34,9 +34,11 @@ public class WiFiWidgetViewModel : ViewModelBase
     private CancellationTokenSource _cancellationTokenSource;
 
     /// <summary>
-    /// The network changed while the widget didn't run: the next start removes the chart of the last minute.
+    /// SSID of the last read with a connection (kept while not connected): the chart is removed when the adapter
+    /// connects to another network, not on every network change (e.g. a VPN) and not when it roams to another access
+    /// point of the same network (the signal before and after is of interest).
     /// </summary>
-    private bool _isHistoryOutdated;
+    private string _lastSsid;
 
     /// <summary>
     /// Number of reads that keep the last connection while the adapter is (re)connecting (roaming takes well below a
@@ -205,15 +207,6 @@ public class WiFiWidgetViewModel : ViewModelBase
     /// </summary>
     public void Start()
     {
-        Start(true);
-    }
-
-    /// <summary>
-    /// Starts reading the connection.
-    /// </summary>
-    /// <param name="keepHistory">Keep the chart of the last minute.</param>
-    private void Start(bool keepHistory)
-    {
         if (IsRunning)
             return;
 
@@ -234,10 +227,7 @@ public class WiFiWidgetViewModel : ViewModelBase
 
         _cancellationTokenSource = new CancellationTokenSource();
 
-        keepHistory &= !_isHistoryOutdated;
-        _isHistoryOutdated = false;
-
-        _ = RunAsync(keepHistory, _cancellationTokenSource.Token);
+        _ = RunAsync(_cancellationTokenSource.Token);
     }
 
     /// <summary>
@@ -254,33 +244,14 @@ public class WiFiWidgetViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Starts again if it runs and removes the chart (e.g. after a network change: another network or access
-    /// point). If it doesn't run, the next start removes it.
-    /// </summary>
-    public void Restart()
-    {
-        if (!IsRunning)
-        {
-            _isHistoryOutdated = true;
-            return;
-        }
-
-        Stop();
-        Start(false);
-    }
-
-    /// <summary>
     /// Reads the connection until the token is canceled.
     /// </summary>
-    private async Task RunAsync(bool keepHistory, CancellationToken cancellationToken)
+    private async Task RunAsync(CancellationToken cancellationToken)
     {
-        if (keepHistory)
-            _chart.Resume();
-        else
-            _chart.Clear();
+        _chart.Resume();
 
-        // Band and channel of the same access point are kept (no BSS list), not across a network change
-        var previous = keepHistory ? Info : null;
+        // Band and channel of the same access point are kept (no BSS list, see WiFi.CreateConnectionInfo)
+        var previous = Info;
 
         // Reads in a row while the adapter is (re)connecting
         var connectingReads = 0;
@@ -330,6 +301,15 @@ public class WiFiWidgetViewModel : ViewModelBase
                 Info = info;
                 State = state;
                 IsLoaded = true;
+
+                // Another network: the chart starts fresh
+                if (info != null)
+                {
+                    if (_lastSsid != null && _lastSsid != info.Ssid)
+                        _chart.Clear();
+
+                    _lastSsid = info.Ssid;
+                }
 
                 // A gap while not connected; the signal strength for the tooltip
                 if (info == null)
