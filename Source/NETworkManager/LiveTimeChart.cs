@@ -10,7 +10,9 @@ namespace NETworkManager;
 
 /// <summary>
 /// Small line chart of live values in a time window up to now (e.g. the latency of the last minute in the dashboard):
-/// one series without axes, labels or tooltips, a gap for a missing value and after a pause, colors of the theme.
+/// one series without axes or labels, a gap for a missing value and after a pause, colors of the theme. A tooltip is
+/// up to the view (e.g. the WiFi signal: <see cref="Controls.LiveChartsWiFiSignalTooltip" /> reads the
+/// <see cref="WiFiSignalPoint" />s added with <see cref="Add(LiveChartsCore.Defaults.DateTimePoint)" />).
 /// The times are UTC: a clock change (daylight saving time, NTP correction) doesn't move the time window.
 /// </summary>
 public class LiveTimeChart
