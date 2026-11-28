@@ -109,6 +109,8 @@ const config = {
         id: "pre-release-2026-11-22-0",
         content:
           '🚀 Try the new features before the release! <a href="/NETworkManager/download#pre-release">Download the pre-release</a> and see <a href="/NETworkManager/docs/changelog/next-release">what\'s new</a>.',
+        backgroundColor: "#2b3137",
+        textColor: "#ffffff",
         isCloseable: true,
       },
       metadata: [
