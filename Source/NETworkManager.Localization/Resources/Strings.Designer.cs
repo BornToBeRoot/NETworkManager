@@ -14597,15 +14597,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Signal quality of the last minute (0 - 100 %).
-        /// </summary>
-        public static string SignalQualityOfTheLastMinute {
-            get {
-                return ResourceManager.GetString("SignalQualityOfTheLastMinute", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Signal strength.
         /// </summary>
         public static string SignalStrength {
@@ -16769,6 +16760,33 @@ namespace NETworkManager.Localization.Resources {
         public static string WiFiNetworkChange_Changed {
             get {
                 return ResourceManager.GetString("WiFiNetworkChange_Changed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fair.
+        /// </summary>
+        public static string WiFiSignalStrength_Fair {
+            get {
+                return ResourceManager.GetString("WiFiSignalStrength_Fair", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Good.
+        /// </summary>
+        public static string WiFiSignalStrength_Good {
+            get {
+                return ResourceManager.GetString("WiFiSignalStrength_Good", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Weak.
+        /// </summary>
+        public static string WiFiSignalStrength_Weak {
+            get {
+                return ResourceManager.GetString("WiFiSignalStrength_Weak", resourceCulture);
             }
         }
         

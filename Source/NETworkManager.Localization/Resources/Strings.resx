@@ -5892,10 +5892,16 @@ URL: http://ip-api.com/</value>
   <data name="WiFiConnectionCouldNotBeReadMessage" xml:space="preserve">
     <value>The WiFi connection could not be read. See log file for more details.</value>
   </data>
-  <data name="SignalQualityOfTheLastMinute" xml:space="preserve">
-    <value>Signal quality of the last minute (0 - 100 %)</value>
-  </data>
   <data name="SignalQuality" xml:space="preserve">
     <value>Signal quality</value>
+  </data>
+  <data name="WiFiSignalStrength_Good" xml:space="preserve">
+    <value>Good</value>
+  </data>
+  <data name="WiFiSignalStrength_Fair" xml:space="preserve">
+    <value>Fair</value>
+  </data>
+  <data name="WiFiSignalStrength_Weak" xml:space="preserve">
+    <value>Weak</value>
   </data>
 </root>

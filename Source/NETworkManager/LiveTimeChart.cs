@@ -83,10 +83,20 @@ public class LiveTimeChart
     /// <param name="value">Value, <c>null</c> for a gap (e.g. a lost ping).</param>
     public void Add(DateTime timestamp, double? value)
     {
-        _values.Add(new DateTimePoint(timestamp, value));
+        Add(new DateTimePoint(timestamp, value));
+    }
 
-        Trim(timestamp);
-        UpdateXAxis(timestamp);
+    /// <summary>
+    /// Adds a point (e.g. with more values for a tooltip, see <see cref="WiFiSignalPoint" />) and moves the time window
+    /// to its time.
+    /// </summary>
+    /// <param name="point">Point, its time in UTC.</param>
+    public void Add(DateTimePoint point)
+    {
+        _values.Add(point);
+
+        Trim(point.DateTime);
+        UpdateXAxis(point.DateTime);
     }
 
     /// <summary>

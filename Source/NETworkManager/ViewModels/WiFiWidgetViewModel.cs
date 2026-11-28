@@ -222,8 +222,8 @@ public class WiFiWidgetViewModel : ViewModelBase
         {
             _chart.Clear();
 
-            foreach (var (timestamp, signalQuality) in ScreenshotData.CreateWiFiSignalSamples())
-                _chart.Add(timestamp, signalQuality);
+            foreach (var point in ScreenshotData.CreateWiFiSignalSamples())
+                _chart.Add(point);
 
             Info = ScreenshotData.CreateWiFiConnection();
             State = WiFiConnectionState.Connected;
@@ -331,8 +331,11 @@ public class WiFiWidgetViewModel : ViewModelBase
                 State = state;
                 IsLoaded = true;
 
-                // A gap while not connected
-                _chart.Add(DateTime.UtcNow, info?.SignalQuality);
+                // A gap while not connected; the signal strength for the tooltip
+                if (info == null)
+                    _chart.Add(DateTime.UtcNow, null);
+                else
+                    _chart.Add(new WiFiSignalPoint(DateTime.UtcNow, info.SignalQuality, info.Rssi));
 
                 await Task.Delay(GlobalStaticConfiguration.Dashboard_WiFiInterval, cancellationToken);
             }

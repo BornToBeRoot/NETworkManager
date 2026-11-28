@@ -396,13 +396,17 @@ public static class ScreenshotData
     /// Creates the signal quality of the last minute of the WiFi widget (one value every 2 seconds, ending now): around
     /// 92 % (-54 dBm) with a small variation.
     /// </summary>
-    public static IEnumerable<(DateTime Timestamp, double SignalQuality)> CreateWiFiSignalSamples()
+    public static IEnumerable<WiFiSignalPoint> CreateWiFiSignalSamples()
     {
         var now = DateTime.UtcNow; // like the widget (time window in UTC)
 
         for (var i = 30; i >= 0; i--)
-            yield return (now.AddSeconds(-i * 2),
-                Math.Round(90 + 2 * Math.Sin(i * 0.7) + 1.5 * Math.Cos(i * 1.9)));
+        {
+            var signalQuality = (int)Math.Round(90 + 2 * Math.Sin(i * 0.7) + 1.5 * Math.Cos(i * 1.9));
+
+            yield return new WiFiSignalPoint(now.AddSeconds(-i * 2), signalQuality,
+                WiFi.ConvertSignalQualityToRssi(signalQuality));
+        }
     }
 
     #endregion

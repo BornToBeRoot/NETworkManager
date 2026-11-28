@@ -4,6 +4,7 @@
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
              xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+             xmlns:controls="clr-namespace:NETworkManager.Controls"
              xmlns:network="clr-namespace:NETworkManager.Models.Network;assembly=NETworkManager.Models"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -72,17 +73,20 @@
                     <TextBlock Text="{x:Static localization:Strings.WiFi}"
                                Style="{StaticResource MessageTextBlock}" Margin="10,0,0,0" />
                 </StackPanel>
-                <!-- Signal quality (0 - 100 %) of the last minute, a gap while not connected -->
+                <!-- Signal quality (0 - 100 %) of the last minute, a gap while not connected. Hover: time, signal
+                     strength and its rating -->
                 <lvc:CartesianChart Grid.Column="1" Height="24" MaxWidth="300" Margin="20,0,10,0"
-                                    ToolTip="{x:Static localization:Strings.SignalQualityOfTheLastMinute}"
                                     Background="Transparent"
                                     Series="{Binding Series}"
                                     XAxes="{Binding XAxes}"
                                     YAxes="{Binding YAxes}"
                                     DrawMarginFrame="{x:Null}"
-                                    TooltipPosition="Hidden"
                                     AnimationsSpeed="00:00:00"
-                                    RenderOptions.BitmapScalingMode="NearestNeighbor" />
+                                    RenderOptions.BitmapScalingMode="NearestNeighbor">
+                    <lvc:CartesianChart.Tooltip>
+                        <controls:LiveChartsWiFiSignalTooltip />
+                    </lvc:CartesianChart.Tooltip>
+                </lvc:CartesianChart>
                 <Button Grid.Column="2" Command="{Binding CopyAllCommand}"
                         Style="{StaticResource CleanButton}"
                         ToolTip="{x:Static localization:Strings.CopyAll}"
