@@ -23,7 +23,8 @@
                 <Ellipse Style="{StaticResource StatusDot}" Tag="{Binding StatusLevel}" />
                 <TextBlock Text="{Binding Value}" Style="{StaticResource DefaultTextBlock}"
                            VerticalAlignment="Center" Foreground="{DynamicResource MahApps.Brushes.Gray3}" />
-                <TextBlock Text="{Binding Rating}" Style="{StaticResource AccentTextBlock}"
+                <!-- The dot carries the status, the text in the normal color -->
+                <TextBlock Text="{Binding Rating}" Style="{StaticResource DefaultTextBlock}"
                            VerticalAlignment="Center" Margin="10,0,0,0" />
             </StackPanel>
         </Grid>

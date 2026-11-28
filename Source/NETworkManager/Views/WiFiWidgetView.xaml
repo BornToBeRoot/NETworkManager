@@ -39,7 +39,8 @@
                 </MenuItem.Icon>
             </MenuItem>
         </ContextMenu>
-        <!-- Value of a row (bold, selectable like the network connection), the full value as tooltip if it is cut off -->
+        <!-- Value of a row (bold, selectable like the network connection), the full value as tooltip (like the network
+             connection: for a value cut off in a narrow widget) -->
         <Style x:Key="WiFiValueTextBox" TargetType="{x:Type TextBox}" BasedOn="{StaticResource TextBlockAsTextBox}">
             <Setter Property="TextWrapping" Value="NoWrap" />
             <Setter Property="VerticalAlignment" Value="Center" />
