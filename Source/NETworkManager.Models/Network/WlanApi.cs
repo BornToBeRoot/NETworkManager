@@ -371,44 +371,55 @@ public static class WlanApi
 
             foreach (var info in interfaces.Where(x => x.State == WlanInterfaceStateConnected))
             {
-                var attributes = QueryConnectionAttributes(clientHandle, info.InterfaceGuid, out var error);
-
-                if (attributes == null)
+                try
                 {
-                    switch (error)
+                    var attributes = QueryConnectionAttributes(clientHandle, info.InterfaceGuid, out var error);
+
+                    if (attributes == null)
                     {
-                        case ErrorAccessDenied:
-                            accessDenied = true;
-                            break;
-                        // Disconnected meanwhile
-                        case ErrorInvalidState:
-                            break;
-                        // Another error, or the structure is too small (ErrorSuccess): not "not connected"
-                        default:
-                            failed = true;
-                            Log.Warn($"Reading the connection of the Wi-Fi interface {info.InterfaceGuid} failed " +
-                                     $"with error code {error}.");
-                            break;
+                        switch (error)
+                        {
+                            case ErrorAccessDenied:
+                                accessDenied = true;
+                                break;
+                            // Disconnected meanwhile
+                            case ErrorInvalidState:
+                                break;
+                            // Another error, or the structure is too small (ErrorSuccess): not "not connected"
+                            default:
+                                failed = true;
+                                Log.Warn($"Reading the connection of the Wi-Fi interface {info.InterfaceGuid} failed " +
+                                         $"with error code {error}.");
+                                break;
+                        }
+
+                        continue;
                     }
 
-                    continue;
+                    var rssi = QueryInt32(clientHandle, info.InterfaceGuid, WlanIntfOpcodeRssi);
+                    var channelNumber =
+                        QueryInt32(clientHandle, info.InterfaceGuid, WlanIntfOpcodeChannelNumber) ?? 0;
+
+                    var primaryFrequencyMHz = 0;
+                    WlanBssChannel channel = default;
+
+                    var isBssListRead =
+                        !string.Equals(attributes.Bssid, knownBssid, StringComparison.OrdinalIgnoreCase);
+
+                    if (isBssListRead)
+                        TryGetBssChannel(clientHandle, info.InterfaceGuid, attributes.Bssid, out primaryFrequencyMHz,
+                            out channel);
+
+                    return (WlanConnectionStatus.Connected,
+                        new WlanCurrentConnection(info.InterfaceGuid, info.Description, attributes, rssi,
+                            primaryFrequencyMHz, channelNumber, channel, isBssListRead));
                 }
-
-                var rssi = QueryInt32(clientHandle, info.InterfaceGuid, WlanIntfOpcodeRssi);
-                var channelNumber = QueryInt32(clientHandle, info.InterfaceGuid, WlanIntfOpcodeChannelNumber) ?? 0;
-
-                var primaryFrequencyMHz = 0;
-                WlanBssChannel channel = default;
-
-                var isBssListRead = !string.Equals(attributes.Bssid, knownBssid, StringComparison.OrdinalIgnoreCase);
-
-                if (isBssListRead)
-                    TryGetBssChannel(clientHandle, info.InterfaceGuid, attributes.Bssid, out primaryFrequencyMHz,
-                        out channel);
-
-                return (WlanConnectionStatus.Connected,
-                    new WlanCurrentConnection(info.InterfaceGuid, info.Description, attributes, rssi,
-                        primaryFrequencyMHz, channelNumber, channel, isBssListRead));
+                catch (Exception ex)
+                {
+                    // Another connected interface can still be shown
+                    failed = true;
+                    Log.Error($"Error while reading the connection of the Wi-Fi interface {info.InterfaceGuid}.", ex);
+                }
             }
 
             if (accessDenied)
