@@ -405,7 +405,7 @@
                                                     <MenuItem Header="{x:Static Member=localization:Strings.LinkSpeed}"
                                                               Command="{Binding Path=CopyDataToClipboardCommand}"
                                                               CommandParameter="{Binding Path=SelectedNetwork, Converter={StaticResource ResourceKey=WiFiLinkSpeedToStringConverter}}"
-                                                              Visibility="{Binding Path=SelectedNetwork.IsConnected, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
+                                                              Visibility="{Binding Path=SelectedNetwork.HasLinkSpeed, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
                                                               Style="{StaticResource ResourceKey=CopyMenuItem}" />
                                                     <MenuItem Header="{x:Static Member=localization:Strings.Security}"
                                                               Command="{Binding Path=CopyDataToClipboardCommand}"
@@ -772,7 +772,7 @@
                                                                 Value="{x:Static Member=localization:Strings.LinkSpeedToolTip}" />
                                                         <Style.Triggers>
                                                             <DataTrigger
-                                                                Binding="{Binding Path=(network:WiFiNetworkInfo.IsConnected)}"
+                                                                Binding="{Binding Path=(network:WiFiNetworkInfo.HasLinkSpeed)}"
                                                                 Value="False">
                                                                 <Setter Property="ToolTip" Value="{x:Null}" />
                                                             </DataTrigger>

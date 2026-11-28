@@ -75,6 +75,11 @@ public class WiFiNetworkInfo
     public double TransmitRate { get; init; }
 
     /// <summary>
+    ///     Indicates if the link speed is known: connected and the rates could be read.
+    /// </summary>
+    public bool HasLinkSpeed => IsConnected && ReceiveRate > 0;
+
+    /// <summary>
     /// Human-readable network authentication type.
     /// </summary>
     public string NetworkAuthenticationType { get; set; }

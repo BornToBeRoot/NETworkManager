@@ -15,7 +15,7 @@ public sealed class WiFiLinkSpeedToStringConverter : IValueConverter
     {
         return value switch
         {
-            WiFiNetworkInfo { IsConnected: true, ReceiveRate: > 0 } info => Format(info.ReceiveRate, info.TransmitRate),
+            WiFiNetworkInfo { HasLinkSpeed: true } info => Format(info.ReceiveRate, info.TransmitRate),
             WiFiNetworkInfo => string.Empty,
             WiFiConnectionInfo info => Format(info.ReceiveRate, info.TransmitRate),
             _ => "-/-"
