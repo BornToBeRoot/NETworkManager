@@ -295,7 +295,7 @@
                     </Style>
                 </StackPanel.Style>
                 <icons:EmptyStateMessage Icon="ShieldOff"
-                                         Text="{x:Static localization:Strings.WiFiAccessNotAvailableMessage}"
+                                         Text="{x:Static localization:Strings.WiFiWidgetAccessNotAvailableMessage}"
                                          Margin="0,0,0,10" />
                 <Button Command="{Binding OpenLocationSettingsCommand}" HorizontalAlignment="Center">
                     <Button.Resources>
