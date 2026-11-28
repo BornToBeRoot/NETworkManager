@@ -5,6 +5,8 @@
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
              xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
              xmlns:controls="clr-namespace:NETworkManager.Controls"
+             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.Converters"
+             xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:network="clr-namespace:NETworkManager.Models.Network;assembly=NETworkManager.Models"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -12,6 +14,8 @@
              mc:Ignorable="d" x:Name="UserControlWiFi"
              d:DataContext="{d:DesignInstance viewModels:WiFiWidgetViewModel}">
     <UserControl.Resources>
+        <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
+        <converters:BooleanReverseConverter x:Key="BooleanReverseConverter" />
         <!-- Open the WiFi tool, copy the value. One menu per value (the text of the clicked value is copied) -->
         <ContextMenu x:Key="ValueContextMenu" x:Shared="False" MinWidth="150">
             <MenuItem Header="{x:Static localization:Strings.WiFi}" Command="{Binding OpenWiFiCommand}">
@@ -253,6 +257,14 @@
                     </Grid>
                 </StackPanel>
             </Grid>
+            <!-- Before the first read -->
+            <StackPanel Grid.Row="1" Margin="10" Orientation="Horizontal" HorizontalAlignment="Center"
+                        Visibility="{Binding IsLoaded, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}">
+                <mah:ProgressRing Style="{StaticResource ProgressRingSmall}" IsActive="{Binding IsLoaded, Converter={StaticResource BooleanReverseConverter}}"
+                                  Margin="0,0,10,0" />
+                <TextBlock Text="{x:Static localization:Strings.SearchingWiFiAdaptersDots}"
+                           Style="{StaticResource MessageTextBlock}" />
+            </StackPanel>
             <!-- Not connected (e.g. a cable), no adapter, or the connection could not be read (error, see the log) -->
             <icons:EmptyStateMessage Grid.Row="1" Margin="10" HorizontalAlignment="Center">
                 <icons:EmptyStateMessage.Style>
