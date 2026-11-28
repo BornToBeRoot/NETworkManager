@@ -41,9 +41,10 @@ public class WiFiWidgetViewModel : ViewModelBase
     private string _lastSsid;
 
     /// <summary>
-    /// Number of reads that keep the last connection while the adapter is (re)connecting: up to about 6 s (3 reads every
-    /// 2 s) the last values stay, no "not connected" and no gap in the chart for a short roam or re-authentication
-    /// (usually below a second, so mostly one read); a longer reconnect is shown as not connected.
+    /// Number of reads that keep the last connection while the adapter is (re)connecting or a read failed: up to about
+    /// 6 s (3 reads every 2 s) the last values stay, no message and no gap in the chart for a short roam,
+    /// re-authentication (usually below a second, so mostly one read) or a single failed read; longer is shown as not
+    /// connected / the error.
     /// </summary>
     private const int MaxConnectingReads = 3;
 
@@ -254,8 +255,11 @@ public class WiFiWidgetViewModel : ViewModelBase
         // Band and channel of the same access point are kept (no BSS list, see WiFi.CreateConnectionInfo)
         var previous = Info;
 
-        // Reads in a row while the adapter is (re)connecting
-        var connectingReads = 0;
+        // Reads in a row while the adapter is (re)connecting or a read failed
+        var graceReads = 0;
+
+        // An error while showing a read is logged once per run
+        var isApplyErrorLogged = false;
 
         try
         {
@@ -282,43 +286,42 @@ public class WiFiWidgetViewModel : ViewModelBase
                 if (cancellationToken.IsCancellationRequested)
                     return;
 
-                // Roaming / re-authentication: keep the last connection for a few reads (no "not connected" and no
-                // gap for a moment), then show it as not connected
-                if (state == WiFiConnectionState.Connecting)
+                // Roaming / re-authentication or a single failed read (e.g. a driver hiccup): keep the last
+                // connection for a few reads (no message and no gap for a moment), then show it as not connected /
+                // the error
+                if (state is WiFiConnectionState.Connecting or WiFiConnectionState.Error)
                 {
-                    if (Info != null && ++connectingReads <= MaxConnectingReads)
+                    if (Info != null && ++graceReads <= MaxConnectingReads)
                     {
                         await Task.Delay(GlobalStaticConfiguration.Dashboard_WiFiInterval, cancellationToken);
                         continue;
                     }
 
-                    state = WiFiConnectionState.NotConnected;
+                    if (state == WiFiConnectionState.Connecting)
+                        state = WiFiConnectionState.NotConnected;
                 }
                 else
                 {
-                    connectingReads = 0;
+                    graceReads = 0;
+                }
+
+                // An unexpected error (e.g. of a binding) must not end the loop: the widget would freeze while it
+                // counts as running (the task is not awaited by anyone)
+                try
+                {
+                    Apply(state, info);
+                }
+                catch (Exception ex) when (!isApplyErrorLogged)
+                {
+                    isApplyErrorLogged = true;
+                    Log.Error("WiFi: showing the current connection failed.", ex);
+                }
+                catch (Exception)
+                {
+                    // Logged before
                 }
 
                 previous = info;
-
-                Info = info;
-                State = state;
-                IsLoaded = true;
-
-                // Another network: the chart starts fresh
-                if (info != null)
-                {
-                    if (_lastSsid != null && _lastSsid != info.Ssid)
-                        _chart.Clear();
-
-                    _lastSsid = info.Ssid;
-                }
-
-                // A gap while not connected; the signal strength for the tooltip
-                if (info == null)
-                    _chart.Add(DateTime.UtcNow, null);
-                else
-                    _chart.Add(new WiFiSignalPoint(DateTime.UtcNow, info.SignalQuality, info.Rssi));
 
                 await Task.Delay(GlobalStaticConfiguration.Dashboard_WiFiInterval, cancellationToken);
             }
@@ -327,6 +330,32 @@ public class WiFiWidgetViewModel : ViewModelBase
         {
             // Stopped
         }
+    }
+
+    /// <summary>
+    /// Shows a read: the values, the state and the point of the chart.
+    /// </summary>
+    private void Apply(WiFiConnectionState state, WiFiConnectionInfo info)
+    {
+
+        Info = info;
+        State = state;
+        IsLoaded = true;
+
+        // Another network: the chart starts fresh
+        if (info != null)
+        {
+            if (_lastSsid != null && _lastSsid != info.Ssid)
+                _chart.Clear();
+
+            _lastSsid = info.Ssid;
+        }
+
+        // A gap while not connected; the signal strength for the tooltip
+        if (info == null)
+            _chart.Add(DateTime.UtcNow, null);
+        else
+            _chart.Add(new WiFiSignalPoint(DateTime.UtcNow, info.SignalQuality, info.Rssi));
     }
 
     /// <summary>
