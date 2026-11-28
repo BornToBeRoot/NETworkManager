@@ -36,6 +36,9 @@ public static class WlanApi
     // The interface is not in the state for the query, e.g. it disconnected since it was enumerated.
     private const uint ErrorInvalidState = 5023;
 
+    // The service has not been started (WLAN AutoConfig).
+    private const uint ErrorServiceNotActive = 1062;
+
     // A device attached to the system is not functioning (used for an unexpected exception).
     private const uint ErrorGenFailure = 31;
 
@@ -344,11 +347,18 @@ public static class WlanApi
         {
             var ret = WlanOpenHandle(WlanApiVersion2, IntPtr.Zero, out _, out clientHandle);
 
-            if (ret != ErrorSuccess)
+            switch (ret)
             {
-                // E.g. the WLAN AutoConfig service is not running (no Wi-Fi adapter on a desktop computer)
-                Log.Debug($"WlanOpenHandle failed with error code {ret}.");
-                return (WlanConnectionStatus.NoInterface, null);
+                case ErrorSuccess:
+                    break;
+                // The WLAN AutoConfig service is not running (e.g. a desktop computer without a Wi-Fi adapter)
+                case ErrorServiceNotActive:
+                    return (WlanConnectionStatus.NoInterface, null);
+                case ErrorAccessDenied:
+                    return (WlanConnectionStatus.AccessDenied, null);
+                default:
+                    Log.Warn($"WlanOpenHandle failed with error code {ret}.");
+                    return (WlanConnectionStatus.Error, null);
             }
 
             var interfaces = EnumerateInterfaces(clientHandle, out var enumerateError);
@@ -431,6 +441,11 @@ public static class WlanApi
             return (interfaces.Any(x => x.State is >= WlanInterfaceStateAssociating and <= WlanInterfaceStateAuthenticating)
                 ? WlanConnectionStatus.Connecting
                 : WlanConnectionStatus.NotConnected, null);
+        }
+        catch (DllNotFoundException)
+        {
+            // Windows Server without the Wireless LAN Service feature: no Wi-Fi
+            return (WlanConnectionStatus.NoInterface, null);
         }
         catch (Exception ex)
         {
