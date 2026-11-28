@@ -103,6 +103,14 @@ const config = {
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
       image: "img/social-card.png",
+      // Pre-release announcement - change the id with every new pre-release (shows the bar again for users who
+      // closed it), remove the block when the release is published.
+      announcementBar: {
+        id: "pre-release-2026-11-22-0",
+        content:
+          '🚀 Try the new features before the release! <a href="/NETworkManager/download#pre-release">Download the pre-release</a> and see <a href="/NETworkManager/docs/changelog/next-release">what\'s new</a>.',
+        isCloseable: true,
+      },
       metadata: [
         {
           name: "keywords",
