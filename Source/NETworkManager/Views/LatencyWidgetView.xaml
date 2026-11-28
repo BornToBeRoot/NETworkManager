@@ -129,12 +129,15 @@
                             </Setter>
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding IsCompact, ElementName=UserControlLatency}" Value="True">
-                                    <!-- The gap below the last row is part of the margin of 10 -->
-                                    <Setter Property="Margin" Value="0,0,0,-5" />
+                                    <!-- The gap below the last row is part of the margin of 10; the gap of 10 right of
+                                         every target (between two columns) ends outside -->
+                                    <Setter Property="Margin" Value="0,0,-10,-5" />
                                     <Setter Property="ItemsPanel">
                                         <Setter.Value>
                                             <ItemsPanelTemplate>
-                                                <UniformGrid Columns="1" />
+                                                <!-- One below the other, two columns next to another widget on a big
+                                                     screen (CompactColumns) -->
+                                                <UniformGrid Columns="{Binding CompactColumns, ElementName=UserControlLatency}" />
                                             </ItemsPanelTemplate>
                                         </Setter.Value>
                                     </Setter>
@@ -160,7 +163,7 @@
                                             <!-- Narrow: one below the other, no dividers; rows like the network
                                                  connection (height 26, gap 5) -->
                                             <DataTrigger Binding="{Binding IsCompact, ElementName=UserControlLatency}" Value="True">
-                                                <Setter Property="Padding" Value="0,0,0,5" />
+                                                <Setter Property="Padding" Value="0,0,10,5" />
                                                 <Setter Property="BorderThickness" Value="0" />
                                             </DataTrigger>
                                         </Style.Triggers>

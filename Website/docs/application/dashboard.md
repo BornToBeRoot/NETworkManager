@@ -105,7 +105,7 @@ Each target is pinged on its own every 2 seconds ([interval](#interval-seconds),
 
 Hover over a target to see its IP address and the minimum / average / maximum round-trip time and packet loss of the last minute. Right-click a target to open it in the **Ping Monitor**, **Traceroute** or **DNS Lookup** or to **Copy** it; **Copy all** copies the values of all targets.
 
-By default the widget is shown next to the speed test, in a narrow window below it, see [Position](#position).
+By default the widget is shown next to the speed test, in a narrow window below it, see [Position](#position). Next to the speed test the targets are one below the other; on a big screen (widget at least 600 px wide) more than three targets are shown in two columns.
 
 ### Internal and air-gapped networks
 
