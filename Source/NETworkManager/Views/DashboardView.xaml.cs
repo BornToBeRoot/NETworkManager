@@ -34,10 +34,10 @@ public partial class DashboardView
 
     // Width the widgets of a row need to be shown side by side (2/3 + 1/3, see ArrangeRow). Otherwise the widgets of
     // the row are shown one below the other with the full width. All rows (network connection / WiFi, speed test /
-    // latency, IP geolocation / DNS resolver) use the same widths, so they switch together (from about 1085 px) and
+    // latency, IP geolocation / DNS resolver) use the same widths, so they switch together (from about 995 px) and
     // the widgets of the rows always have the same widths. Not a MinWidth of the widget: in its own row it gets the
     // window width.
-    private const double FirstWidgetMinWidth = 720; // Network connection: three parts with IP addresses
+    private const double FirstWidgetMinWidth = 660; // Network connection: three parts with IP addresses
     private const double SecondWidgetMinWidth = 280; // Latency: dot, name, value and a short chart per line; WiFi
 
     /// <summary>
@@ -45,7 +45,7 @@ public partial class DashboardView
     ///     values, latency next to the speed test: the targets), the same for all widgets: its own row, or 1/3 of a big
     ///     screen.
     /// </summary>
-    public const double TwoColumnsMinWidth = 620;
+    public const double TwoColumnsMinWidth = 560;
 
     /// <summary>
     ///     The rows are shown side by side at the current width: the layout is only arranged again when this changes,

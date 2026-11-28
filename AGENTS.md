@@ -661,12 +661,12 @@ values in `Fonts.Family.Mono`, states with `StatusDot`); values open in other to
   that can hold two widgets is a `Grid` with the columns `* 10 * 10 *` and two rows: `ArrangeRow(row, first, second,
   sideBySide)` puts them side by side (first 2/3, second 1/3) or one below the other with the full width (gap 10); a
   hidden widget leaves no space, the other one spans the row.
-- Side by side only if both fit: `IsSideBySide` checks first ≥ 2/3 (`FirstWidgetMinWidth` 720: network connection,
+- Side by side only if both fit: `IsSideBySide` checks first ≥ 2/3 (`FirstWidgetMinWidth` 660: network connection,
   speed test, IP geolocation) and second ≥ 1/3 (`SecondWidgetMinWidth` 280: WiFi, latency, DNS resolver) of the row.
-  All rows use the same widths and switch together (~1085 px), so the widgets of the rows always have the same
+  All rows use the same widths and switch together (~995 px), so the widgets of the rows always have the same
   widths. These are not `MinWidth`s of the widgets: in their own row they get the window width.
 - Two columns inside a widget (WiFi values, latency targets next to the speed test) from the same width for all
-  widgets: `DashboardView.TwoColumnsMinWidth` 620 (own row, or 1/3 of a big screen).
+  widgets: `DashboardView.TwoColumnsMinWidth` 560 (own row, or 1/3 of a big screen).
 - Widgets side by side have the same height: the row stretches both content controls, so the root of a widget must
   fill its height (a `Border`, or a `Grid` with a `*` row - not `Auto`).
 - The layout is arranged again only when the rows change between side by side and stacked (`SizeChanged` of the
