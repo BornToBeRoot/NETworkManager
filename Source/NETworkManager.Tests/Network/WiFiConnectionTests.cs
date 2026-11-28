@@ -208,6 +208,97 @@ public class WiFiConnectionTests
     }
 
     [Fact]
+    public void CreateConnectionInfo_RetryWithTheSameOutdatedBssList_KeepsTheLiveChannel()
+    {
+        var before = WiFi.CreateConnectionInfo(Connection(5260, 52, new WlanApi.WlanBssChannel(80, 5290)), null);
+        var outdated = WiFi.CreateConnectionInfo(Connection(5260, 100, new WlanApi.WlanBssChannel(80, 5290)), before);
+
+        // Retry interval: the BSS list is read again, Windows has not scanned yet (still 5260 MHz, channel 52)
+        var info = WiFi.CreateConnectionInfo(Connection(5260, 100, new WlanApi.WlanBssChannel(80, 5290)), outdated);
+
+        Assert.Equal(100, info.Channel);
+        Assert.True(info.IsChannelBandwidthEstimated);
+        Assert.Equal(0, info.ChannelFrequencyInMegahertz); // read again after the retry interval
+        Assert.Equal(5260, info.OutdatedChannelFrequencyInMegahertz);
+    }
+
+    [Fact]
+    public void CreateConnectionInfo_RetryAfterAScan_UsesTheChannelOfTheBssList()
+    {
+        var before = WiFi.CreateConnectionInfo(Connection(5260, 52, new WlanApi.WlanBssChannel(80, 5290)), null);
+        var outdated = WiFi.CreateConnectionInfo(Connection(5260, 100, new WlanApi.WlanBssChannel(80, 5290)), before);
+
+        // Windows scanned meanwhile: the BSS list has the new channel
+        var info = WiFi.CreateConnectionInfo(Connection(5500, 100, new WlanApi.WlanBssChannel(80, 5530)), outdated);
+
+        Assert.Equal(100, info.Channel);
+        Assert.Equal(80, info.ChannelBandwidth);
+        Assert.False(info.IsChannelBandwidthEstimated);
+        Assert.Equal(5500, info.ChannelFrequencyInMegahertz);
+        Assert.Equal(0, info.OutdatedChannelFrequencyInMegahertz);
+    }
+
+    [Fact]
+    public void CreateConnectionInfo_DriverNumbersTheCenterChannelAfterAChannelChange_UsesTheUpdatedBssList()
+    {
+        // The driver reports the center channel (58, then 106), the BSS list was updated to the primary channel 100
+        var before = WiFi.CreateConnectionInfo(Connection(5260, 58, new WlanApi.WlanBssChannel(80, 5290)), null);
+        var info = WiFi.CreateConnectionInfo(Connection(5500, 106, new WlanApi.WlanBssChannel(80, 5530)), before);
+
+        Assert.Equal(100, info.Channel);
+        Assert.False(info.IsChannelBandwidthEstimated);
+        Assert.Equal(5500, info.ChannelFrequencyInMegahertz);
+    }
+
+    [Fact]
+    public void CreateConnectionInfo_DriverNumbersTheCenterChannelAfterAWidthChange_UsesTheBssListAfterAScan()
+    {
+        // The driver reports the center channel: 42 (36 with 80 MHz), then 50 (36 with 160 MHz)
+        var before = WiFi.CreateConnectionInfo(Connection(5180, 42, new WlanApi.WlanBssChannel(80, 5210)), null);
+
+        // No scan yet: the BSS list still has 80 MHz (center 42), the live channel 50 doesn't match it
+        var outdated = WiFi.CreateConnectionInfo(Connection(5180, 50, new WlanApi.WlanBssChannel(80, 5210)), before);
+
+        // Retry after the scan: same primary frequency, the new center matches the live channel
+        var info = WiFi.CreateConnectionInfo(Connection(5180, 50, new WlanApi.WlanBssChannel(160, 5250)), outdated);
+
+        Assert.Equal(0, outdated.ChannelFrequencyInMegahertz);
+        Assert.Equal(36, info.Channel);
+        Assert.Equal(160, info.ChannelBandwidth);
+        Assert.False(info.IsChannelBandwidthEstimated);
+        Assert.Equal(5180, info.ChannelFrequencyInMegahertz);
+        Assert.Equal(0, info.OutdatedChannelFrequencyInMegahertz);
+    }
+
+    [Fact]
+    public void CreateConnectionInfo_DriverNumbersTheCenterChannelAndSwitchesBack_UsesTheBssList()
+    {
+        // 36 with 80 MHz (driver: 42), DFS switch to 100 (driver: 106) without a scan, then back to 36
+        var before = WiFi.CreateConnectionInfo(Connection(5180, 42, new WlanApi.WlanBssChannel(80, 5210)), null);
+        var outdated = WiFi.CreateConnectionInfo(Connection(5180, 106, new WlanApi.WlanBssChannel(80, 5210)), before);
+        var info = WiFi.CreateConnectionInfo(Connection(5180, 42, new WlanApi.WlanBssChannel(80, 5210)), outdated);
+
+        Assert.Equal(106, outdated.Channel);
+        Assert.Equal(36, info.Channel);
+        Assert.Equal(80, info.ChannelBandwidth);
+        Assert.False(info.IsChannelBandwidthEstimated);
+    }
+
+    [Fact]
+    public void CreateConnectionInfo_RetryWithoutTheLiveChannel_UsesTheBssList()
+    {
+        var before = WiFi.CreateConnectionInfo(Connection(5260, 52, new WlanApi.WlanBssChannel(80, 5290)), null);
+        var outdated = WiFi.CreateConnectionInfo(Connection(5260, 100, new WlanApi.WlanBssChannel(80, 5290)), before);
+
+        // The channel number could not be read (0): it can't contradict the BSS list
+        var info = WiFi.CreateConnectionInfo(Connection(5260, 0, new WlanApi.WlanBssChannel(80, 5290)), outdated);
+
+        Assert.Equal(52, info.Channel);
+        Assert.Equal(5260, info.ChannelFrequencyInMegahertz);
+        Assert.False(info.IsChannelBandwidthEstimated);
+    }
+
+    [Fact]
     public void CreateConnectionInfo_DriverNumbersTheCenterChannel_KeepsTheChannelOfTheBssList()
     {
         // The driver reports 42 (center of 80 MHz), the BSS list the primary channel 36

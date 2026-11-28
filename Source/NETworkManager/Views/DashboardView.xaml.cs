@@ -220,12 +220,12 @@ public partial class DashboardView
         // widget: 1/3 of a maximized window is wide enough for them side by side)
         _latencyWidgetView?.SetNextToOtherWidget(isLatencyNextToOtherWidget);
 
-        // WiFi next to the speed test (right, 1/3) if the dashboard is wide enough, otherwise its own row below the
-        // speed test. Own row: above the speed test (the live values before the test that only runs when started).
-        if (settings.Dashboard_WiFiWidgetPosition == DashboardWidgetPosition.OwnRow)
-            ArrangeRow(GridSpeedTestWiFi, ContentControlWiFi, ContentControlSpeedTest, false);
+        // WiFi next to the speed test (right, 1/3) if the dashboard is wide enough, otherwise its own row above the
+        // speed test (the live values before the test that only runs when started), like the position "own row"
+        if (settings.Dashboard_WiFiWidgetPosition == DashboardWidgetPosition.NextToOtherWidget && _isSideBySide)
+            ArrangeRow(GridSpeedTestWiFi, ContentControlSpeedTest, ContentControlWiFi, true);
         else
-            ArrangeRow(GridSpeedTestWiFi, ContentControlSpeedTest, ContentControlWiFi, _isSideBySide);
+            ArrangeRow(GridSpeedTestWiFi, ContentControlWiFi, ContentControlSpeedTest, false);
 
         // IP geolocation (2/3) and DNS resolver (1/3) side by side if the dashboard is wide enough (the DNS resolver
         // is too narrow otherwise), the remaining one spans the row

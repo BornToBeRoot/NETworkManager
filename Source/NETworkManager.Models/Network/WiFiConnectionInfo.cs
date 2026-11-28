@@ -72,6 +72,13 @@ public record WiFiConnectionInfo
     public System.DateTime ChannelReadTime { get; init; }
 
     /// <summary>
+    ///     Frequency in MHz of the old channel that the BSS list still had after the access point changed its channel
+    ///     (no scan since), 0 if the BSS list was up to date. A later read of the BSS list with this frequency is still
+    ///     outdated, see <see cref="WiFi.CreateConnectionInfo" />.
+    /// </summary>
+    public int OutdatedChannelFrequencyInMegahertz { get; init; }
+
+    /// <summary>
     ///     Human-readable PHY kind like "802.11ax".
     /// </summary>
     public string PhyKind { get; init; }

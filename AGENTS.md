@@ -678,7 +678,7 @@ values in `Fonts.Family.Mono`, states with `StatusDot`); values open in other to
 - Rows: network connection + latency, speed test + WiFi, IP geolocation + DNS resolver (the 1/3 widgets have about
   the height of the 2/3 widget next to them with the default settings).
 - Position settings per widget (`DashboardWidgetPosition`: `Dashboard_LatencyWidgetPosition` next to the network
-  connection / own row below it, `Dashboard_WiFiWidgetPosition` next to the speed test / own row above it) instead
+  connection / own row below it, `Dashboard_WiFiWidgetPosition` next to the speed test / own row above it, also in a narrow window) instead
   of a free layout. Next to another widget = right (1/3), like the DNS resolver next to the IP geolocation.
 
 **New widget**: settings (`Show`, opt-in `Check` if it contacts a third party, defaults in

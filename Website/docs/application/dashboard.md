@@ -19,7 +19,7 @@ The [Network connection](#network-connection), [IP geolocation](#ip-geolocation)
 
 The [WiFi](#wifi) and [Latency](#latency) widgets are updated live while the dashboard is shown, the [Speed Test](#speed-test) only runs when you start it.
 
-Checks that send your IP address to a web service or ping continuously (IP geolocation, DNS resolver, latency) are disabled by default; the [WiFi](#wifi) widget reads only local information (nothing is sent) and is shown by default. The widget then shows what it would do and an **Enable** button; they can also be enabled in the welcome dialog or in the [settings](#settings). A hidden widget doesn't check anything.
+Checks that send your IP address to a web service or ping continuously (IP geolocation, DNS resolver, latency) are disabled by default: these widgets then show what they would do and an **Enable** button, the checks can also be enabled in the welcome dialog or in the [settings](#settings). The [WiFi](#wifi) widget reads only local information (nothing is sent) and runs by default. A hidden widget doesn't check anything.
 
 ## Network connection
 
@@ -85,7 +85,7 @@ On a fast connection (1 Gbit/s) a test transfers up to about 1 GB download and 3
 
 ## WiFi
 
-The **WiFi** widget shows the WiFi connection of your computer, next to the speed test (in a narrow window below it, see [Position](#wifi-position)), so the link speed is next to the measured speed:
+The **WiFi** widget shows the WiFi connection of your computer, next to the speed test (in a narrow window above it, see [Position](#wifi-position)), so the link speed is next to the measured speed:
 
 - **Network**: the name (SSID) of the network, hover over it to see the WiFi standard (e.g. 802.11ax), the authentication (e.g. WPA3 Personal) and the WiFi adapter.
 - **BSSID**: the MAC address of the access point you are connected to (changes when you roam to another access point).
@@ -316,7 +316,7 @@ Show or hide the **WiFi** widget on the dashboard. A hidden widget doesn't read 
 
 Where the widget is shown on the dashboard:
 
-- **Next to the speed test**: to the right of the speed test (1/3 of the width). If the dashboard is narrower than about 1000 pixels, the widget gets its own row below the speed test; if the speed test is hidden, it spans the row.
+- **Next to the speed test**: to the right of the speed test (1/3 of the width). If the dashboard is narrower than about 1000 pixels, the widget gets its own row above the speed test; if the speed test is hidden, it spans the row.
 - **Own row**: above the speed test.
 
 **Type:** `NETworkManager.Models.Network.DashboardWidgetPosition`

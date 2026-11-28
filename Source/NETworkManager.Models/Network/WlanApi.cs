@@ -471,6 +471,8 @@ public static class WlanApi
 
     /// <summary>
     ///     Last error of <see cref="GetCurrentConnection" /> that was logged (<c>null</c> after a connection was read).
+    ///     Best effort without a lock: only the dashboard calls it every few seconds, two calls at the same time (the
+    ///     widget stopped and started again during a read) may log an error twice.
     /// </summary>
     private static string _lastConnectionError;
 

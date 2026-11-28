@@ -258,8 +258,15 @@ public class WiFiWidgetViewModel : ViewModelBase
         // Reads in a row while the adapter is (re)connecting or a read failed
         var graceReads = 0;
 
+        // The last connection is only kept for a connection read in this run, not for the values from before the
+        // pause (they may be minutes old)
+        var hasReadInThisRun = false;
+
         // An error while showing a read is logged once per run
         var isApplyErrorLogged = false;
+
+        // A failed read is logged once while it fails (also during the grace reads, the state stays connected)
+        var isReadErrorLogged = false;
 
         try
         {
@@ -272,13 +279,16 @@ public class WiFiWidgetViewModel : ViewModelBase
                 {
                     // Native calls: not on the UI thread
                     (state, info) = await Task.Run(() => WiFi.GetCurrentConnection(previous), cancellationToken);
+                    isReadErrorLogged = false;
                 }
                 catch (Exception ex) when (ex is not OperationCanceledException)
                 {
                     // The task is not awaited by anyone: an error state, read again after the interval (logged once while
                     // it fails, not every 2 s)
-                    if (State != WiFiConnectionState.Error)
+                    if (!isReadErrorLogged)
                         Log.Error("WiFi: reading the current connection failed.", ex);
+
+                    isReadErrorLogged = true;
                     (state, info) = (WiFiConnectionState.Error, null);
                 }
 
@@ -291,7 +301,7 @@ public class WiFiWidgetViewModel : ViewModelBase
                 // the error
                 if (state is WiFiConnectionState.Connecting or WiFiConnectionState.Error)
                 {
-                    if (Info != null && ++graceReads <= MaxConnectingReads)
+                    if (hasReadInThisRun && Info != null && ++graceReads <= MaxConnectingReads)
                     {
                         await Task.Delay(GlobalStaticConfiguration.Dashboard_WiFiInterval, cancellationToken);
                         continue;
@@ -321,6 +331,7 @@ public class WiFiWidgetViewModel : ViewModelBase
                     // Logged before
                 }
 
+                hasReadInThisRun = true;
                 previous = info;
 
                 await Task.Delay(GlobalStaticConfiguration.Dashboard_WiFiInterval, cancellationToken);

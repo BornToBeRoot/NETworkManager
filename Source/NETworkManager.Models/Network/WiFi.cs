@@ -237,6 +237,7 @@ public static class WiFi
         int channelBandwidth;
         bool isChannelBandwidthEstimated;
         DateTime channelReadTime;
+        int outdatedFrequencyInMegahertz;
 
         var isSameAccessPoint = previous != null &&
                                 string.Equals(previous.Bssid, bssid, StringComparison.OrdinalIgnoreCase);
@@ -256,18 +257,39 @@ public static class WiFi
             channelBandwidth = previous.ChannelBandwidth;
             isChannelBandwidthEstimated = previous.IsChannelBandwidthEstimated;
             channelReadTime = previous.ChannelReadTime;
+            outdatedFrequencyInMegahertz = previous.OutdatedChannelFrequencyInMegahertz;
         }
         else
         {
             frequencyInMegahertz = connection.PrimaryFrequencyMHz;
             channelReadTime = DateTime.UtcNow;
 
+            // Frequency of the old channel that an outdated BSS list (no scan since the channel change) still has: the
+            // frequency before the change, or the one already found outdated by an earlier read (retry)
+            var staleFrequencyInMegahertz = !isSameAccessPoint
+                ? 0
+                : hasChannelChanged && previous.ChannelFrequencyInMegahertz > 0
+                    ? previous.ChannelFrequencyInMegahertz
+                    : previous.OutdatedChannelFrequencyInMegahertz;
+
             // The access point changed its channel (e.g. a DFS radar switch), but the BSS list (last scan) still has
             // the old one: the live channel number, the band if unambiguous, an estimated width. The frequency stays
-            // unknown, so the BSS list is read again after the retry interval (exact once Windows scanned)
-            var isBssListOutdated = hasChannelChanged && frequencyInMegahertz > 0 &&
+            // unknown, so the BSS list is read again after the retry interval, and it stays outdated as long as the
+            // list has the old frequency and the live channel is neither its primary nor its center channel (some
+            // drivers number the center of a wide channel, e.g. 42 for 36 with 80 MHz). Exact once Windows scanned,
+            // also if only the width changed (same primary channel, new center) or the access point switched back
+            var centerFrequencyInMegahertz = connection.Channel.CenterFrequencyMHz;
+
+            // An unknown live channel (0, the query failed) can't contradict the BSS list
+            var isBssListOutdated = frequencyInMegahertz > 0 && connection.ChannelNumber > 0 &&
+                                    frequencyInMegahertz == staleFrequencyInMegahertz &&
                                     GetChannelFromChannelFrequency(frequencyInMegahertz / 1000.0) !=
-                                    connection.ChannelNumber;
+                                    connection.ChannelNumber &&
+                                    (centerFrequencyInMegahertz <= 0 ||
+                                     GetChannelFromChannelFrequency(centerFrequencyInMegahertz / 1000.0) !=
+                                     connection.ChannelNumber);
+
+            outdatedFrequencyInMegahertz = isBssListOutdated ? frequencyInMegahertz : 0;
 
             if (isBssListOutdated)
                 frequencyInMegahertz = 0;
@@ -312,6 +334,7 @@ public static class WiFi
             ChannelBandwidth = channelBandwidth,
             IsChannelBandwidthEstimated = isChannelBandwidthEstimated,
             ChannelReadTime = channelReadTime,
+            OutdatedChannelFrequencyInMegahertz = outdatedFrequencyInMegahertz,
             ConnectionChannelNumber = connection.ChannelNumber,
             PhyKind = GetHumanReadablePhyKind(phyKind),
             NetworkAuthenticationType =

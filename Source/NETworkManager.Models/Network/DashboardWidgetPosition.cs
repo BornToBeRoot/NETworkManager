@@ -7,8 +7,8 @@ namespace NETworkManager.Models.Network;
 public enum DashboardWidgetPosition
 {
     /// <summary>
-    ///     Right next to the other widget (1/3 of the width). In a narrow window (or without the other widget) it gets
-    ///     its own row below the other widget.
+    ///     Right next to the other widget (1/3 of the width). In a narrow window it gets its own row like
+    ///     <see cref="OwnRow" />, without the other widget it spans the row.
     /// </summary>
     NextToOtherWidget,
 

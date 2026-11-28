@@ -6930,7 +6930,7 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Next to the speed test: on the right of the speed test (1/3 of the width). In a narrow window, the widget gets its own row below the speed test; without the speed test, it spans the row.
+        ///   Looks up a localized string similar to Next to the speed test: on the right of the speed test (1/3 of the width). In a narrow window, the widget gets its own row above the speed test; without the speed test, it spans the row.
         ///
         ///Own row: above the speed test..
         /// </summary>
