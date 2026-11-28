@@ -42,6 +42,11 @@ public static class WlanApi
     // WLAN_INTERFACE_STATE wlan_interface_state_connected.
     private const uint WlanInterfaceStateConnected = 1;
 
+    // WLAN_INTERFACE_STATE wlan_interface_state_associating (5), _discovering (6) and _authenticating (7): the
+    // interface (re)connects, e.g. while it roams to another access point.
+    private const uint WlanInterfaceStateAssociating = 5;
+    private const uint WlanInterfaceStateAuthenticating = 7;
+
     // WLAN_INTF_OPCODE wlan_intf_opcode_current_connection: WLAN_CONNECTION_ATTRIBUTES of the interface.
     private const uint WlanIntfOpcodeCurrentConnection = 7;
 
@@ -128,6 +133,12 @@ public static class WlanApi
         ///     There are Wi-Fi interfaces, but none is connected.
         /// </summary>
         NotConnected,
+
+        /// <summary>
+        ///     No interface is connected, but one is (re)connecting (associating, discovering, authenticating), e.g.
+        ///     while it roams to another access point.
+        /// </summary>
+        Connecting,
 
         /// <summary>
         ///     There is no Wi-Fi interface (or the WLAN service is not running).
@@ -399,7 +410,12 @@ public static class WlanApi
             if (accessDenied)
                 return (WlanConnectionStatus.AccessDenied, null);
 
-            return (failed ? WlanConnectionStatus.Error : WlanConnectionStatus.NotConnected, null);
+            if (failed)
+                return (WlanConnectionStatus.Error, null);
+
+            return (interfaces.Any(x => x.State is >= WlanInterfaceStateAssociating and <= WlanInterfaceStateAuthenticating)
+                ? WlanConnectionStatus.Connecting
+                : WlanConnectionStatus.NotConnected, null);
         }
         catch (Exception ex)
         {

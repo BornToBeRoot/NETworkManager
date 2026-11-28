@@ -39,6 +39,12 @@ public class WiFiWidgetViewModel : ViewModelBase
     private bool _isHistoryOutdated;
 
     /// <summary>
+    /// Number of reads that keep the last connection while the adapter is (re)connecting (roaming takes well below a
+    /// second, a longer reconnect is shown as not connected).
+    /// </summary>
+    private const int MaxConnectingReads = 3;
+
+    /// <summary>
     /// Chart of the signal quality (0 - 100 %, a gap while not connected).
     /// </summary>
     private readonly LiveTimeChart _chart =
@@ -276,6 +282,9 @@ public class WiFiWidgetViewModel : ViewModelBase
         // Band and channel of the same access point are kept (no BSS list), not across a network change
         var previous = keepHistory ? Info : null;
 
+        // Reads in a row while the adapter is (re)connecting
+        var connectingReads = 0;
+
         try
         {
             while (!cancellationToken.IsCancellationRequested)
@@ -298,6 +307,23 @@ public class WiFiWidgetViewModel : ViewModelBase
                 // Stopped meanwhile: a new run may already show its values
                 if (cancellationToken.IsCancellationRequested)
                     return;
+
+                // Roaming / re-authentication: keep the last connection for a few reads (no "not connected" and no
+                // gap for a moment), then show it as not connected
+                if (state == WiFiConnectionState.Connecting)
+                {
+                    if (Info != null && ++connectingReads <= MaxConnectingReads)
+                    {
+                        await Task.Delay(GlobalStaticConfiguration.Dashboard_WiFiInterval, cancellationToken);
+                        continue;
+                    }
+
+                    state = WiFiConnectionState.NotConnected;
+                }
+                else
+                {
+                    connectingReads = 0;
+                }
 
                 previous = info;
 

@@ -16,6 +16,11 @@ public enum WiFiConnectionState
     NotConnected,
 
     /// <summary>
+    ///     A Wi-Fi adapter is (re)connecting, e.g. while it roams to another access point.
+    /// </summary>
+    Connecting,
+
+    /// <summary>
     ///     There is no Wi-Fi adapter.
     /// </summary>
     NoAdapter,

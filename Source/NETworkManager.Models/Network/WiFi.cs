@@ -193,6 +193,7 @@ public static class WiFi
             return (status switch
             {
                 WlanApi.WlanConnectionStatus.NotConnected => WiFiConnectionState.NotConnected,
+                WlanApi.WlanConnectionStatus.Connecting => WiFiConnectionState.Connecting,
                 WlanApi.WlanConnectionStatus.NoInterface => WiFiConnectionState.NoAdapter,
                 WlanApi.WlanConnectionStatus.AccessDenied => WiFiConnectionState.AccessDenied,
                 _ => WiFiConnectionState.Error
