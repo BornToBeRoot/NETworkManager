@@ -19,7 +19,7 @@ The [Network connection](#network-connection), [IP geolocation](#ip-geolocation)
 
 The [WiFi](#wifi) and [Latency](#latency) widgets are updated live while the dashboard is shown, the [Speed Test](#speed-test) only runs when you start it.
 
-Checks that send your IP address to a web service or run continuously (IP geolocation, DNS resolver, latency) are disabled by default. The widget then shows what it would do and an **Enable** button; they can also be enabled in the welcome dialog or in the [settings](#settings). A hidden widget doesn't check anything.
+Checks that send your IP address to a web service or ping continuously (IP geolocation, DNS resolver, latency) are disabled by default; the [WiFi](#wifi) widget reads only local information (nothing is sent) and is shown by default. The widget then shows what it would do and an **Enable** button; they can also be enabled in the welcome dialog or in the [settings](#settings). A hidden widget doesn't check anything.
 
 ## Network connection
 
@@ -56,7 +56,7 @@ Each target is pinged on its own every 2 seconds ([interval](#interval-seconds),
 
 Hover over a target to see its IP address and the minimum / average / maximum round-trip time and packet loss of the last minute. Right-click a target to open it in the **Ping Monitor**, **Traceroute** or **DNS Lookup** or to **Copy** it; **Copy all** copies the values of all targets.
 
-By default the widget is shown next to the network connection, in a narrow window below it, see [Position](#latency-position). Next to the network connection the targets are one below the other; on a big screen (widget at least 560 px wide, like the two columns of the [WiFi](#wifi) widget) more than three targets are shown in two columns.
+By default the widget is shown next to the network connection, in a narrow window below it, see [Position](#latency-position). Next to the network connection the targets are one below the other; on a big screen (widget at least 560 px wide, like the two columns of the [WiFi](#wifi) widget) more than three lines (the gateway included) are shown in two columns.
 
 ### Internal and air-gapped networks
 

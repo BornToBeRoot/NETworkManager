@@ -11,7 +11,8 @@ public partial class LatencyWidgetView
     private const double CompactWidth = 500;
 
     /// <summary>
-    ///     Up to this number of targets they are always one below the other next to another widget.
+    ///     Up to this number of lines (targets, the gateway included) they are always one below the other next to
+    ///     another widget.
     /// </summary>
     private const int MaxTargetsInOneColumn = 3;
 
