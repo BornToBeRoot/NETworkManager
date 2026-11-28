@@ -195,8 +195,13 @@ public static class WiFi
     public static (WiFiConnectionState State, WiFiConnectionInfo Info) GetCurrentConnection(
         WiFiConnectionInfo previous = null)
     {
-        // The native BSSID is lowercase (aa:bb:...), the BSSID of the info is in the default format
-        var knownBssid = previous is { ChannelFrequencyInMegahertz: > 0 } ? previous.Bssid?.ToLowerInvariant() : null;
+        // The BSS list (band, channel width) is only read again after roaming, or at most every 30 s while the access
+        // point is not in it (no scan of Windows since the connection). The native BSSID is lowercase (aa:bb:...), the
+        // BSSID of the info is in the default format
+        var knownBssid = previous != null && (previous.ChannelFrequencyInMegahertz > 0 ||
+                                              DateTime.UtcNow - previous.ChannelReadTime < ChannelReadRetryInterval)
+            ? previous.Bssid?.ToLowerInvariant()
+            : null;
 
         var (status, connection) = WlanApi.GetCurrentConnection(knownBssid);
 
@@ -226,33 +231,43 @@ public static class WiFi
         var phyKind = (WiFiPhyKind)attributes.PhyType;
         var bssid = MACAddressHelper.GetDefaultFormat(attributes.Bssid);
 
-        // Another access point (roaming) or the BSS list was read: the new values
-        if (previous == null || connection.PrimaryFrequencyMHz > 0 || previous.ChannelFrequencyInMegahertz <= 0 ||
-            !string.Equals(previous.Bssid, bssid, StringComparison.OrdinalIgnoreCase))
-            previous = null;
-
-        var frequencyInMegahertz = previous?.ChannelFrequencyInMegahertz ?? connection.PrimaryFrequencyMHz;
-        var radio = previous?.Radio ?? GetWiFiRadioFromChannelFrequency(frequencyInMegahertz / 1000.0);
-
+        int frequencyInMegahertz;
+        WiFiRadio radio;
         int channel;
         int channelBandwidth;
         bool isChannelBandwidthEstimated;
+        DateTime channelReadTime;
 
-        if (previous != null)
+        // Same access point and the BSS list was not read: band and channel of the previous read
+        if (previous != null && !connection.IsBssListRead &&
+            string.Equals(previous.Bssid, bssid, StringComparison.OrdinalIgnoreCase))
         {
+            frequencyInMegahertz = previous.ChannelFrequencyInMegahertz;
+            radio = previous.Radio;
             channel = previous.Channel;
             channelBandwidth = previous.ChannelBandwidth;
             isChannelBandwidthEstimated = previous.IsChannelBandwidthEstimated;
+            channelReadTime = previous.ChannelReadTime;
         }
         else
         {
-            // Not in the BSS list (no scan since the connection): the channel number of the connection, no band
-            channel = frequencyInMegahertz > 0
-                ? GetChannelFromChannelFrequency(frequencyInMegahertz / 1000.0)
-                : connection.ChannelNumber;
+            frequencyInMegahertz = connection.PrimaryFrequencyMHz;
+            channelReadTime = DateTime.UtcNow;
 
-            if (channel <= 0)
+            if (frequencyInMegahertz > 0)
+            {
+                radio = GetWiFiRadioFromChannelFrequency(frequencyInMegahertz / 1000.0);
+                channel = GetChannelFromChannelFrequency(frequencyInMegahertz / 1000.0);
+
+                if (channel <= 0)
+                    channel = connection.ChannelNumber;
+            }
+            else
+            {
+                // Not in the BSS list: the channel number of the connection, the band if it is unambiguous
                 channel = connection.ChannelNumber;
+                radio = GetWiFiRadioFromChannel(channel, phyKind);
+            }
 
             // Like the networks of the WiFi tool: from the beacon, otherwise estimated (only with a known band)
             isChannelBandwidthEstimated = connection.Channel.BandwidthMHz <= 0;
@@ -278,12 +293,43 @@ public static class WiFi
             ChannelFrequencyInMegahertz = frequencyInMegahertz,
             ChannelBandwidth = channelBandwidth,
             IsChannelBandwidthEstimated = isChannelBandwidthEstimated,
+            ChannelReadTime = channelReadTime,
             PhyKind = GetHumanReadablePhyKind(phyKind),
             NetworkAuthenticationType =
                 GetHumanReadableNetworkAuthenticationType(WlanApi.ToNetworkAuthenticationType(attributes.AuthAlgorithm)),
             ReceiveRate = attributes.ReceiveRateKbps / 1000.0,
             TransmitRate = attributes.TransmitRateKbps / 1000.0
         };
+    }
+
+    /// <summary>
+    ///     Interval in which the BSS list is read again while the connected access point is not in it, see
+    ///     <see cref="GetCurrentConnection" />.
+    /// </summary>
+    private static readonly TimeSpan ChannelReadRetryInterval = TimeSpan.FromSeconds(30);
+
+    /// <summary>
+    ///     Gets the band of a channel number if it is unambiguous: the 6 GHz channels (1, 5, 9, ... 233, and 2) overlap
+    ///     with the 2.4 GHz and 5 GHz channel numbers, but 6 GHz needs WiFi 6E or newer (802.11ax / be).
+    /// </summary>
+    /// <param name="channel">Channel number, e.g. 36.</param>
+    /// <param name="phyKind">WiFi standard of the connection.</param>
+    /// <returns>The band, <see cref="WiFiRadio.Unknown" /> if it is ambiguous or not a channel.</returns>
+    public static WiFiRadio GetWiFiRadioFromChannel(int channel, WiFiPhyKind phyKind)
+    {
+        var is2Dot4GHzChannel = channel is >= 1 and <= 14;
+        // 32 - 144 every 4 channels, 149 - 177 every 4 channels (UNII-3 / UNII-4)
+        var is5GHzChannel = channel is >= 32 and <= 144 && channel % 4 == 0 ||
+                            channel is >= 149 and <= 177 && (channel - 149) % 4 == 0;
+        var is6GHzChannel = channel == 2 || (channel is >= 1 and <= 233 && (channel - 1) % 4 == 0);
+
+        if (is6GHzChannel && phyKind is WiFiPhyKind.HE or WiFiPhyKind.Eht or WiFiPhyKind.Unknown)
+            return is2Dot4GHzChannel || is5GHzChannel ? WiFiRadio.Unknown : WiFiRadio.GHz6;
+
+        if (is2Dot4GHzChannel)
+            return WiFiRadio.GHz2dot4;
+
+        return is5GHzChannel ? WiFiRadio.GHz5 : WiFiRadio.Unknown;
     }
 
     /// <summary>

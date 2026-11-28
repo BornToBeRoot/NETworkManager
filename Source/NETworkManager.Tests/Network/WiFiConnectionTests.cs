@@ -118,11 +118,12 @@ public class WiFiConnectionTests
     }
 
     private static WlanApi.WlanCurrentConnection Connection(int primaryFrequencyMHz, int channelNumber,
-        WlanApi.WlanBssChannel channel, uint phyType = 10, string ssid = "Home-WiFi", int? rssi = -54)
+        WlanApi.WlanBssChannel channel, uint phyType = 10, string ssid = "Home-WiFi", int? rssi = -54,
+        bool isBssListRead = true)
     {
         return new WlanApi.WlanCurrentConnection(Guid.Empty, "Example Wi-Fi 6 Wireless Adapter",
             new WlanApi.WlanConnectionAttributes("Home-WiFi", ssid, "02:00:5e:10:00:01", phyType, 92, 1_201_000,
-                864_800, 7), rssi, primaryFrequencyMHz, channelNumber, channel);
+                864_800, 7), rssi, primaryFrequencyMHz, channelNumber, channel, isBssListRead);
     }
 
     [Fact]
@@ -171,13 +172,54 @@ public class WiFiConnectionTests
         var previous = WiFi.CreateConnectionInfo(Connection(5955, 1, new WlanApi.WlanBssChannel(160, 6025)), null);
 
         // The BSS list is not read again: no frequency and channel, a new signal strength
-        var info = WiFi.CreateConnectionInfo(Connection(0, 1, default, rssi: -70), previous);
+        var info = WiFi.CreateConnectionInfo(Connection(0, 1, default, rssi: -70, isBssListRead: false), previous);
 
         Assert.Equal(WiFiRadio.GHz6, info.Radio);
         Assert.Equal(1, info.Channel);
         Assert.Equal(160, info.ChannelBandwidth);
         Assert.Equal(5955, info.ChannelFrequencyInMegahertz);
         Assert.Equal(-70, info.Rssi);
+    }
+
+    [Fact]
+    public void CreateConnectionInfo_SameAccessPointNotInTheBssList_KeepsTheReadTime()
+    {
+        var previous = WiFi.CreateConnectionInfo(Connection(0, 149, default), null);
+
+        var info = WiFi.CreateConnectionInfo(Connection(0, 149, default, isBssListRead: false), previous);
+
+        Assert.Equal(previous.ChannelReadTime, info.ChannelReadTime);
+        Assert.Equal(149, info.Channel);
+    }
+
+    [Fact]
+    public void CreateConnectionInfo_NotInTheBssList_UsesTheBandOfAnUnambiguousChannel()
+    {
+        var info = WiFi.CreateConnectionInfo(Connection(0, 36, default), null);
+
+        Assert.Equal(WiFiRadio.GHz5, info.Radio);
+        Assert.Equal(36, info.Channel);
+        Assert.Equal(80, info.ChannelBandwidth); // 802.11ax on 5 GHz
+        Assert.True(info.IsChannelBandwidthEstimated);
+    }
+
+    [Theory]
+    [InlineData(6, WiFiPhyKind.HE, WiFiRadio.GHz2dot4)]
+    [InlineData(1, WiFiPhyKind.HT, WiFiRadio.GHz2dot4)]
+    [InlineData(1, WiFiPhyKind.HE, WiFiRadio.Unknown)] // also 6 GHz channel 1
+    [InlineData(36, WiFiPhyKind.HE, WiFiRadio.GHz5)]
+    [InlineData(149, WiFiPhyKind.Vht, WiFiRadio.GHz5)]
+    [InlineData(149, WiFiPhyKind.HE, WiFiRadio.Unknown)] // also 6 GHz channel 149
+    [InlineData(197, WiFiPhyKind.HE, WiFiRadio.GHz6)]
+    [InlineData(37, WiFiPhyKind.HE, WiFiRadio.GHz6)] // not a 5 GHz channel
+    [InlineData(37, WiFiPhyKind.Vht, WiFiRadio.Unknown)]
+    [InlineData(165, WiFiPhyKind.Vht, WiFiRadio.GHz5)]
+    [InlineData(2, WiFiPhyKind.Eht, WiFiRadio.Unknown)] // 6 GHz channel 2 or 2.4 GHz channel 2
+    [InlineData(197, WiFiPhyKind.Vht, WiFiRadio.Unknown)]
+    [InlineData(0, WiFiPhyKind.HE, WiFiRadio.Unknown)]
+    public void GetWiFiRadioFromChannel_OnlyUnambiguous(int channel, WiFiPhyKind phyKind, WiFiRadio expected)
+    {
+        Assert.Equal(expected, WiFi.GetWiFiRadioFromChannel(channel, phyKind));
     }
 
     [Fact]

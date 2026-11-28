@@ -60,6 +60,12 @@ public record WiFiConnectionInfo
     public bool IsChannelBandwidthEstimated { get; init; }
 
     /// <summary>
+    ///     Time (UTC) when the band and the channel were read from the BSS list, see
+    ///     <see cref="WiFi.GetCurrentConnection" />.
+    /// </summary>
+    public System.DateTime ChannelReadTime { get; init; }
+
+    /// <summary>
     ///     Human-readable PHY kind like "802.11ax".
     /// </summary>
     public string PhyKind { get; init; }

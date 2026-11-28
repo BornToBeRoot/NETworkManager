@@ -115,9 +115,11 @@ public static class WlanApi
     /// <param name="PrimaryFrequencyMHz">Frequency of the primary channel in MHz (from the BSS list), 0 if unknown.</param>
     /// <param name="ChannelNumber">Channel number of the connection, 0 if unknown.</param>
     /// <param name="Channel">Width and center of the channel, width 0 if unknown.</param>
+    /// <param name="IsBssListRead">The BSS list was read (another access point than the known one): a frequency of 0
+    ///     means that the access point is not in it (no scan of Windows since the connection).</param>
     public sealed record WlanCurrentConnection(Guid InterfaceGuid, string InterfaceDescription,
         WlanConnectionAttributes Attributes, int? Rssi, int PrimaryFrequencyMHz, int ChannelNumber,
-        WlanBssChannel Channel);
+        WlanBssChannel Channel, bool IsBssListRead);
 
     /// <summary>
     ///     Result of <see cref="GetCurrentConnection" />.
@@ -398,13 +400,15 @@ public static class WlanApi
                 var primaryFrequencyMHz = 0;
                 WlanBssChannel channel = default;
 
-                if (!string.Equals(attributes.Bssid, knownBssid, StringComparison.OrdinalIgnoreCase))
+                var isBssListRead = !string.Equals(attributes.Bssid, knownBssid, StringComparison.OrdinalIgnoreCase);
+
+                if (isBssListRead)
                     TryGetBssChannel(clientHandle, info.InterfaceGuid, attributes.Bssid, out primaryFrequencyMHz,
                         out channel);
 
                 return (WlanConnectionStatus.Connected,
                     new WlanCurrentConnection(info.InterfaceGuid, info.Description, attributes, rssi,
-                        primaryFrequencyMHz, channelNumber, channel));
+                        primaryFrequencyMHz, channelNumber, channel, isBssListRead));
             }
 
             if (accessDenied)
