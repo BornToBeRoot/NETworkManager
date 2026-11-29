@@ -14,8 +14,8 @@ namespace NETworkManager.Utilities.WPF;
 /// <remarks>
 /// WPF removes <c>WS_EX_LAYERED</c> from a top-level window without <see cref="Window.AllowsTransparency" /> in
 /// <c>WM_STYLECHANGING</c> (<c>HwndTarget</c>: "prevents an external program from making us system-layered"), also when
-/// it updates its render settings later. A hook of the window (called before the one of WPF) keeps the style while the
-/// window should be transparent.
+/// it updates its render settings later. A hook of the window (called before the one of WPF) keeps the style; it is only
+/// added while the window is transparent. Disabled (0) on a window that was never transparent changes nothing.
 /// </remarks>
 public static class WindowTransparencyHelper
 {
@@ -50,14 +50,7 @@ public static class WindowTransparencyHelper
     private static extern bool RedrawWindow(IntPtr hWnd, IntPtr lprcUpdate, IntPtr hrgnUpdate, uint flags);
 
     /// <summary>
-    /// Transparency of the window in percent that the hook keeps (0 = WPF may remove the layered style again).
-    /// </summary>
-    private static readonly DependencyProperty TransparencyProperty =
-        DependencyProperty.RegisterAttached("Transparency", typeof(int), typeof(WindowTransparencyHelper),
-            new PropertyMetadata(0));
-
-    /// <summary>
-    /// Hook of the window, added once.
+    /// Hook of the window, only set while the window is transparent.
     /// </summary>
     private static readonly DependencyProperty HookProperty =
         DependencyProperty.RegisterAttached("Hook", typeof(HwndSourceHook), typeof(WindowTransparencyHelper),
@@ -77,44 +70,43 @@ public static class WindowTransparencyHelper
     }
 
     /// <summary>
-    /// Makes the window transparent (<paramref name="transparency" /> in percent) or opaque again (0). Does nothing
-    /// before the window has a handle (call it in / after SourceInitialized).
+    /// Makes the window transparent (<paramref name="transparency" /> in percent) or opaque again (0). With 0 on a window
+    /// that was never transparent, nothing is changed (no hook, no style). Does nothing before the window has a handle
+    /// (call it in / after SourceInitialized).
     /// </summary>
     /// <param name="window">Window to change.</param>
-    /// <param name="transparency">Transparency in percent (0 = opaque, removes the layered style again).</param>
+    /// <param name="transparency">Transparency in percent (0 = opaque, removes the hook and the layered style again).</param>
     public static void Apply(Window window, int transparency)
     {
+        transparency = Math.Clamp(transparency, 0, 100);
+
+        // The hook is only added while the window is transparent, so it also marks a window changed here
+        var hook = (HwndSourceHook)window.GetValue(HookProperty);
+
+        // Disabled and never enabled: don't touch the window (same behavior as without this option)
+        if (transparency == 0 && hook == null)
+            return;
+
         var handle = new WindowInteropHelper(window).Handle;
 
         if (handle == IntPtr.Zero)
             return;
 
-        transparency = Math.Clamp(transparency, 0, 100);
+        var source = HwndSource.FromHwnd(handle);
 
-        // The hook keeps the layered style as long as this value is > 0, so set it before the style is changed
-        window.SetValue(TransparencyProperty, transparency);
-
-        if (transparency > 0 && window.GetValue(HookProperty) == null)
-        {
-            var source = HwndSource.FromHwnd(handle);
-
-            if (source == null)
-                return;
-
-            HwndSourceHook hook = (IntPtr _, int msg, IntPtr wParam, IntPtr lParam, ref bool handled) =>
-                WndProc(window, msg, wParam, lParam, ref handled);
-
-            source.AddHook(hook);
-            window.SetValue(HookProperty, hook);
-        }
+        if (source == null)
+            return;
 
         var exStyle = GetWindowLongPtr(handle, GWL_EXSTYLE).ToInt64();
         var isLayered = (exStyle & WS_EX_LAYERED) != 0;
 
         if (transparency == 0)
         {
-            // Opaque: remove the layered style again, so a disabled option has no side effects (WPF only allows it
-            // with the hook, so it was set here)
+            // Opaque again: remove the hook first, then the layered style (WPF only allows it with the hook, so it was
+            // set here), so the window is the same as before
+            source.RemoveHook(hook);
+            window.ClearValue(HookProperty);
+
             if (!isLayered)
                 return;
 
@@ -126,19 +118,26 @@ public static class WindowTransparencyHelper
             return;
         }
 
+        // Add the hook before the style is changed, so WPF doesn't remove the layered style again
+        if (hook == null)
+        {
+            hook = WndProc;
+            source.AddHook(hook);
+            window.SetValue(HookProperty, hook);
+        }
+
         if (!isLayered)
             SetWindowLongPtr(handle, GWL_EXSTYLE, new IntPtr(exStyle | WS_EX_LAYERED));
 
         SetLayeredWindowAttributes(handle, 0, GetAlpha(transparency), LWA_ALPHA);
     }
 
-    private static IntPtr WndProc(Window window, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
+    private static IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
     {
-        // Keep the layered style while the window should be transparent. Handled, so WPF (HwndTarget) doesn't remove
-        // it again. STYLESTRUCT: styleOld (offset 0), styleNew (offset 4).
-        // wParam unchecked like WPF: ToInt32() throws on 64-bit if the value doesn't fit
-        if (msg != WM_STYLECHANGING || unchecked((int)wParam.ToInt64()) != GWL_EXSTYLE ||
-            (int)window.GetValue(TransparencyProperty) == 0)
+        // Keep the layered style (the hook is only added while the window is transparent). Handled, so WPF
+        // (HwndTarget) doesn't remove it again. STYLESTRUCT: styleOld (offset 0), styleNew (offset 4). wParam unchecked
+        // like WPF: ToInt32() throws on 64-bit if the value doesn't fit.
+        if (msg != WM_STYLECHANGING || unchecked((int)wParam.ToInt64()) != GWL_EXSTYLE)
             return IntPtr.Zero;
 
         var styleNew = Marshal.ReadInt32(lParam, 4);
