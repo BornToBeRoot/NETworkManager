@@ -40,6 +40,9 @@ public partial class PingMonitorView : IPingMonitorHostStatus
     /// <inheritdoc />
     public bool IsRunning => _viewModel.IsRunning;
 
+    /// <inheritdoc />
+    public bool IsPending => _viewModel.IsPending;
+
     public void Start()
     {
         _viewModel.Start();
@@ -65,6 +68,19 @@ public partial class PingMonitorView : IPingMonitorHostStatus
     private void Dispatcher_ShutdownStarted(object sender, EventArgs e)
     {
         Stop();
+    }
+
+    /// <summary>
+    /// The time of the last status change gets the date after midnight, also for a paused host (no pings).
+    /// </summary>
+    private void StatusIcon_ToolTipOpening(object sender, ToolTipEventArgs e)
+    {
+        _viewModel.RefreshStatusTimeText();
+    }
+
+    private void Expander_ContextMenuOpening(object sender, ContextMenuEventArgs e)
+    {
+        _viewModel.RefreshStatusTimeText();
     }
 
     /// <summary>

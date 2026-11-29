@@ -119,7 +119,7 @@ public class IPScannerHostViewModel : ProfileHostViewModelBase
     /// </summary>
     private bool ScanProfile_CanExecute(object obj)
     {
-        return !IsSearching && SelectedProfile != null;
+        return !IsProfileSearching && SelectedProfile != null;
     }
 
     /// <summary>

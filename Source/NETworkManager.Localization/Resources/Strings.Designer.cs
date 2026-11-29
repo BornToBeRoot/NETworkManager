@@ -430,6 +430,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Actions.
+        /// </summary>
+        public static string Actions {
+            get {
+                return ResourceManager.GetString("Actions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Active connections.
         /// </summary>
         public static string ActiveConnections {
@@ -2293,6 +2302,17 @@ namespace NETworkManager.Localization.Resources {
         public static string CloseAll {
             get {
                 return ResourceManager.GetString("CloseAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} hosts will be stopped and removed.
+        ///
+        ///Do you want to close all hosts?.
+        /// </summary>
+        public static string CloseAllHostsMessage {
+            get {
+                return ResourceManager.GetString("CloseAllHostsMessage", resourceCulture);
             }
         }
         
@@ -6586,7 +6606,7 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Number of consecutive failed pings (timeouts) required before a &quot;Host is down&quot; notification is shown. Higher values reduce noise from flapping hosts..
+        ///   Looks up a localized string similar to Number of consecutive failed pings (timeouts) required before a host is shown as down (status icon, group counters) and a &quot;Host is down&quot; notification is shown. Higher values reduce noise from flapping hosts..
         /// </summary>
         public static string HelpMessage_NotificationFailureThreshold {
             get {
@@ -6595,7 +6615,7 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Number of consecutive successful pings required before a &quot;Host is up&quot; notification is shown. Higher values reduce noise from flapping hosts..
+        ///   Looks up a localized string similar to Number of consecutive successful pings required before a host is shown as up (status icon, group counters) and a &quot;Host is up&quot; notification is shown. Higher values reduce noise from flapping hosts..
         /// </summary>
         public static string HelpMessage_NotificationSuccessThreshold {
             get {
@@ -6654,6 +6674,15 @@ namespace NETworkManager.Localization.Resources {
         public static string HelpMessage_PingHostsBeforeScan {
             get {
                 return ResourceManager.GetString("HelpMessage_PingHostsBeforeScan", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pings older than this are removed from the history of a host (export, chart when returning to live mode). The counters (received, lost, packet loss) include all pings since the host was started..
+        /// </summary>
+        public static string HelpMessage_PingMonitorHistoryHours {
+            get {
+                return ResourceManager.GetString("HelpMessage_PingMonitorHistoryHours", resourceCulture);
             }
         }
         
@@ -7000,6 +7029,15 @@ namespace NETworkManager.Localization.Resources {
         public static string History {
             get {
                 return ResourceManager.GetString("History", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to History (hours).
+        /// </summary>
+        public static string HistoryInHours {
+            get {
+                return ResourceManager.GetString("HistoryInHours", resourceCulture);
             }
         }
         
@@ -9175,6 +9213,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Monitored hosts.
+        /// </summary>
+        public static string MonitoredHosts {
+            get {
+                return ResourceManager.GetString("MonitoredHosts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Move.
         /// </summary>
         public static string Move {
@@ -10508,6 +10555,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Pause all.
+        /// </summary>
+        public static string PauseAll {
+            get {
+                return ResourceManager.GetString("PauseAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Paused.
         /// </summary>
         public static string Paused {
@@ -10652,11 +10708,31 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} hosts will be added. Each host is pinged continuously and has its own chart, this needs a lot of resources.
+        ///
+        ///Do you want to add the hosts?.
+        /// </summary>
+        public static string PingMonitorManyHostsMessage {
+            get {
+                return ResourceManager.GetString("PingMonitorManyHostsMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Notification.
         /// </summary>
         public static string PingMonitorNotification {
             get {
                 return ResourceManager.GetString("PingMonitorNotification", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} hosts cannot be monitored at once (maximum {1}). Split the input into smaller ranges..
+        /// </summary>
+        public static string PingMonitorTooManyHostsMessage {
+            get {
+                return ResourceManager.GetString("PingMonitorTooManyHostsMessage", resourceCulture);
             }
         }
         
@@ -13340,6 +13416,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Resume all.
+        /// </summary>
+        public static string ResumeAll {
+            get {
+                return ResourceManager.GetString("ResumeAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Retries.
         /// </summary>
         public static string Retries {
@@ -15572,6 +15657,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The following hosts are already monitored in this group:.
+        /// </summary>
+        public static string TheFollowingHostsAreAlreadyMonitoredInThisGroup {
+            get {
+                return ResourceManager.GetString("TheFollowingHostsAreAlreadyMonitoredInThisGroup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The following parameters are available:.
         /// </summary>
         public static string TheFollowingParametersAreAvailable {
@@ -17007,6 +17101,15 @@ namespace NETworkManager.Localization.Resources {
         public static string XGone {
             get {
                 return ResourceManager.GetString("XGone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Hosts.
+        /// </summary>
+        public static string XHosts {
+            get {
+                return ResourceManager.GetString("XHosts", resourceCulture);
             }
         }
         

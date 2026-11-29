@@ -2363,6 +2363,22 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = GlobalStaticConfiguration.PingMonitor_ChartTime;
 
+    /// <summary>
+    ///     Hours the pings of a host are kept in the history (export, chart after "Live").
+    /// </summary>
+    public int PingMonitor_HistoryHours
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.PingMonitor_HistoryHours;
+
     public bool PingMonitor_ShowNotificationPopup
     {
         get;

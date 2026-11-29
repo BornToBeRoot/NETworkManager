@@ -31,6 +31,89 @@
              popup, outside the normal DataContext-inheritance chain) can still reach the
              PingMonitorHostViewModel's Start/Pause/CloseGroupCommand. -->
         <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />
+        <!-- Actions of a group: via the ⋮ button and right-click on the group header (Tag = group name).
+             Not shared, every group header gets its own menu. -->
+        <ContextMenu x:Key="GroupContextMenu" x:Shared="False" Style="{StaticResource ResourceKey=DefaultContextMenu}">
+            <MenuItem Header="{x:Static Member=localization:Strings.StartGroup}"
+                      Command="{Binding Path=Data.StartGroupCommand, Source={StaticResource ResourceKey=BindingProxy}}"
+                      CommandParameter="{Binding Path=PlacementTarget.Tag, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type TypeName=ContextMenu}}}">
+                <MenuItem.Icon>
+                    <Rectangle Width="16" Height="16"
+                               Fill="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}">
+                        <Rectangle.OpacityMask>
+                            <VisualBrush Stretch="Uniform"
+                                         Visual="{icons:Lucide Kind=Play}" />
+                        </Rectangle.OpacityMask>
+                    </Rectangle>
+                </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem Header="{x:Static Member=localization:Strings.PauseGroup}"
+                      Command="{Binding Path=Data.PauseGroupCommand, Source={StaticResource ResourceKey=BindingProxy}}"
+                      CommandParameter="{Binding Path=PlacementTarget.Tag, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type TypeName=ContextMenu}}}">
+                <MenuItem.Icon>
+                    <Rectangle Width="16" Height="16"
+                               Fill="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}">
+                        <Rectangle.OpacityMask>
+                            <VisualBrush Stretch="Uniform"
+                                         Visual="{icons:Lucide Kind=Pause}" />
+                        </Rectangle.OpacityMask>
+                    </Rectangle>
+                </MenuItem.Icon>
+            </MenuItem>
+            <Separator />
+            <MenuItem Header="{x:Static Member=localization:Strings.ExpandAll}"
+                      Command="{Binding Path=Data.ExpandGroupCommand, Source={StaticResource ResourceKey=BindingProxy}}"
+                      CommandParameter="{Binding Path=PlacementTarget.Tag, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type TypeName=ContextMenu}}}">
+                <MenuItem.Icon>
+                    <Rectangle Width="16" Height="16"
+                               Fill="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}">
+                        <Rectangle.OpacityMask>
+                            <VisualBrush Stretch="Uniform"
+                                         Visual="{icons:Lucide Kind=ListChevronsUpDown}" />
+                        </Rectangle.OpacityMask>
+                    </Rectangle>
+                </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem Header="{x:Static Member=localization:Strings.CollapseAll}"
+                      Command="{Binding Path=Data.CollapseGroupCommand, Source={StaticResource ResourceKey=BindingProxy}}"
+                      CommandParameter="{Binding Path=PlacementTarget.Tag, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type TypeName=ContextMenu}}}">
+                <MenuItem.Icon>
+                    <Rectangle Width="16" Height="16"
+                               Fill="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}">
+                        <Rectangle.OpacityMask>
+                            <VisualBrush Stretch="Uniform"
+                                         Visual="{icons:Lucide Kind=ListChevronsDownUp}" />
+                        </Rectangle.OpacityMask>
+                    </Rectangle>
+                </MenuItem.Icon>
+            </MenuItem>
+            <Separator />
+            <MenuItem Header="{x:Static Member=localization:Strings.CloseGroup}"
+                      Command="{Binding Path=Data.CloseGroupCommand, Source={StaticResource ResourceKey=BindingProxy}}"
+                      CommandParameter="{Binding Path=PlacementTarget.Tag, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type TypeName=ContextMenu}}}">
+                <MenuItem.Icon>
+                    <Rectangle Width="16" Height="16"
+                               Fill="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}">
+                        <Rectangle.OpacityMask>
+                            <VisualBrush Stretch="Fill"
+                                         Visual="{icons:Lucide Kind=X}" />
+                        </Rectangle.OpacityMask>
+                    </Rectangle>
+                </MenuItem.Icon>
+            </MenuItem>
+        </ContextMenu>
+        <Style x:Key="ToolbarIconRectangle" TargetType="{x:Type TypeName=Rectangle}">
+            <Setter Property="Width" Value="16" />
+            <Setter Property="Height" Value="16" />
+            <Setter Property="Fill" Value="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}" />
+            <Style.Triggers>
+                <DataTrigger
+                    Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type TypeName=Button}}, Path=IsMouseOver}"
+                    Value="True">
+                    <Setter Property="Fill" Value="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
         <DataTemplate x:Key="PingMonitorProfileItemTemplate" DataType="{x:Type profiles:ProfileInfo}">
             <Grid Background="Transparent">
                 <Grid.ToolTip>
@@ -77,6 +160,7 @@
                     <TabItem Grid.Row="0" Header="{x:Static Member=localization:Strings.PingMonitor}">
                         <Grid Margin="10">
                             <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="*" />
@@ -200,7 +284,153 @@
                                            Visibility="{Binding Path=IsStatusMessageDisplayed, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
                                            Margin="0,10,0,0" />
                             </Grid>
-                            <ScrollViewer Grid.Column="0" Grid.Row="2"
+                            <!-- Header of the monitored hosts like the result header of the other tools: status filter and search on the
+                                 right, actions for all hosts in the menu (same pattern as the groups), summary of all hosts below -->
+                            <Grid Grid.Row="2" Margin="0,0,0,10"
+                                  Visibility="{Binding Path=Hosts.Count, Converter={StaticResource ResourceKey=IntNotZeroToVisibilityCollapsedConverter}}">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Grid.Row="0"
+                                           Style="{StaticResource ResourceKey=HeaderTextBlock}"
+                                           Text="{x:Static Member=localization:Strings.MonitoredHosts}"
+                                           VerticalAlignment="Center"
+                                           Margin="0" />
+                                <StackPanel Grid.Column="2" Grid.Row="0"
+                                            Orientation="Horizontal"
+                                            VerticalAlignment="Center">
+                                    <CheckBox Content="{x:Static Member=localization:Strings.Up}"
+                                              IsChecked="{Binding Path=ShowUp}"
+                                              Margin="0,0,10,0" />
+                                    <CheckBox Content="{x:Static Member=localization:Strings.Down}"
+                                              IsChecked="{Binding Path=ShowDown}"
+                                              Margin="0,0,10,0" />
+                                    <CheckBox Content="{x:Static Member=localization:Strings.Paused}"
+                                              IsChecked="{Binding Path=ShowPaused}"
+                                              Margin="0,0,10,0" />
+                                    <TextBox Width="250"
+                                             Margin="10,0,0,0"
+                                             Text="{Binding Path=HostsSearch, UpdateSourceTrigger=PropertyChanged}"
+                                             wpfHelpers:SearchTextBoxHelper.EnterCommand="{Binding Path=ApplyHostsSearchCommand}"
+                                             Style="{StaticResource ResourceKey=SearchTextBox}" />
+                                    <Button Margin="10,0,0,0"
+                                            Click="ActionsButton_Click"
+                                            Style="{StaticResource ResourceKey=CleanButton}"
+                                            ToolTip="{x:Static Member=localization:Strings.Actions}">
+                                        <Rectangle Style="{StaticResource ResourceKey=ToolbarIconRectangle}">
+                                            <Rectangle.OpacityMask>
+                                                <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=EllipsisVertical}" />
+                                            </Rectangle.OpacityMask>
+                                        </Rectangle>
+                                        <Button.ContextMenu>
+                                            <ContextMenu Style="{StaticResource ResourceKey=DefaultContextMenu}">
+                                            <MenuItem Header="{x:Static Member=localization:Strings.ResumeAll}"
+                                                      Command="{Binding Path=Data.ResumeAllCommand, Source={StaticResource ResourceKey=BindingProxy}}">
+                                                <MenuItem.Icon>
+                                                    <Rectangle Width="16" Height="16"
+                                                               Fill="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}">
+                                                        <Rectangle.OpacityMask>
+                                                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Play}" />
+                                                        </Rectangle.OpacityMask>
+                                                    </Rectangle>
+                                                </MenuItem.Icon>
+                                            </MenuItem>
+                                            <MenuItem Header="{x:Static Member=localization:Strings.PauseAll}"
+                                                      Command="{Binding Path=Data.PauseAllCommand, Source={StaticResource ResourceKey=BindingProxy}}">
+                                                <MenuItem.Icon>
+                                                    <Rectangle Width="16" Height="16"
+                                                               Fill="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}">
+                                                        <Rectangle.OpacityMask>
+                                                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Pause}" />
+                                                        </Rectangle.OpacityMask>
+                                                    </Rectangle>
+                                                </MenuItem.Icon>
+                                            </MenuItem>
+                                            <Separator />
+                                            <MenuItem Header="{x:Static Member=localization:Strings.ExpandAll}"
+                                                      Command="{Binding Path=Data.ExpandAllCommand, Source={StaticResource ResourceKey=BindingProxy}}">
+                                                <MenuItem.Icon>
+                                                    <Rectangle Width="16" Height="16"
+                                                               Fill="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}">
+                                                        <Rectangle.OpacityMask>
+                                                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=ListChevronsUpDown}" />
+                                                        </Rectangle.OpacityMask>
+                                                    </Rectangle>
+                                                </MenuItem.Icon>
+                                            </MenuItem>
+                                            <MenuItem Header="{x:Static Member=localization:Strings.CollapseAll}"
+                                                      Command="{Binding Path=Data.CollapseAllCommand, Source={StaticResource ResourceKey=BindingProxy}}">
+                                                <MenuItem.Icon>
+                                                    <Rectangle Width="16" Height="16"
+                                                               Fill="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}">
+                                                        <Rectangle.OpacityMask>
+                                                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=ListChevronsDownUp}" />
+                                                        </Rectangle.OpacityMask>
+                                                    </Rectangle>
+                                                </MenuItem.Icon>
+                                            </MenuItem>
+                                            <Separator />
+                                            <MenuItem Header="{x:Static Member=localization:Strings.CloseAll}"
+                                                      Command="{Binding Path=Data.CloseAllCommand, Source={StaticResource ResourceKey=BindingProxy}}">
+                                                <MenuItem.Icon>
+                                                    <Rectangle Width="16" Height="16"
+                                                               Fill="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}">
+                                                        <Rectangle.OpacityMask>
+                                                            <VisualBrush Stretch="Fill" Visual="{icons:Lucide Kind=X}" />
+                                                        </Rectangle.OpacityMask>
+                                                    </Rectangle>
+                                                </MenuItem.Icon>
+                                            </MenuItem>
+                                            </ContextMenu>
+                                        </Button.ContextMenu>
+                                    </Button>
+                                </StackPanel>
+                                <!-- Summary of all hosts (also the ones hidden by the filter), same pattern as the groups -->
+                                <StackPanel Grid.Column="0" Grid.ColumnSpan="3" Grid.Row="1"
+                                            Orientation="Horizontal"
+                                            Margin="0,10,0,0">
+                                    <TextBlock Style="{StaticResource ResourceKey=DefaultTextBlock}"
+                                               Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}"
+                                               Text="{Binding Path=HostsTotal, StringFormat={x:Static Member=localization:Strings.XHosts}}" />
+                                    <TextBlock Text="·"
+                                               Style="{StaticResource ResourceKey=DefaultTextBlock}"
+                                               Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}"
+                                               Margin="6,0,6,0" />
+                                    <Ellipse Style="{StaticResource ResourceKey=StatusDot}"
+                                             Tag="{x:Static Member=icons:StatusLevel.Success}"
+                                             Margin="0,0,5,0" />
+                                    <TextBlock Style="{StaticResource ResourceKey=DefaultTextBlock}"
+                                               Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}"
+                                               Text="{Binding Path=HostsUp, StringFormat={x:Static Member=localization:Strings.XUp}}" />
+                                    <TextBlock Text="·"
+                                               Style="{StaticResource ResourceKey=DefaultTextBlock}"
+                                               Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}"
+                                               Margin="6,0,6,0" />
+                                    <Ellipse Style="{StaticResource ResourceKey=StatusDot}"
+                                             Tag="{x:Static Member=icons:StatusLevel.Error}"
+                                             Margin="0,0,5,0" />
+                                    <TextBlock Style="{StaticResource ResourceKey=DefaultTextBlock}"
+                                               Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}"
+                                               Text="{Binding Path=HostsDown, StringFormat={x:Static Member=localization:Strings.XDown}}" />
+                                    <TextBlock Text="·"
+                                               Style="{StaticResource ResourceKey=DefaultTextBlock}"
+                                               Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}"
+                                               Margin="6,0,6,0" />
+                                    <Ellipse Style="{StaticResource ResourceKey=StatusDot}"
+                                             Tag="{x:Static Member=icons:StatusLevel.None}"
+                                             Margin="0,0,5,0" />
+                                    <TextBlock Style="{StaticResource ResourceKey=DefaultTextBlock}"
+                                               Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}"
+                                               Text="{Binding Path=HostsPaused, StringFormat={x:Static Member=localization:Strings.XPaused}}" />
+                                </StackPanel>
+                            </Grid>
+                            <ScrollViewer Grid.Column="0" Grid.Row="3"
                                           HorizontalScrollBarVisibility="Auto">
                                 <ItemsControl ItemsSource="{Binding Path=HostsView}"
                                               Visibility="{Binding Path=Hosts.Count, Converter={StaticResource ResourceKey=IntNotZeroToVisibilityCollapsedConverter}}"
@@ -213,9 +443,14 @@
                                                         <Setter.Value>
                                                             <ControlTemplate>
                                                                 <Expander IsExpanded="True"
+                                                                          Tag="{Binding Path=(CollectionViewGroup.Name)}"
+                                                                          Loaded="GroupExpander_Loaded"
+                                                                          Expanded="GroupExpander_Expanded"
+                                                                          Collapsed="GroupExpander_Collapsed"
                                                                           Style="{StaticResource ResourceKey=SectionExpander}">
                                                                     <Expander.Header>
-                                                                        <Grid>
+                                                                        <Grid Tag="{Binding Path=(CollectionViewGroup.Name)}"
+                                                                              ContextMenu="{StaticResource ResourceKey=GroupContextMenu}">
                                                                             <Grid.ColumnDefinitions>
                                                                                 <ColumnDefinition Width="*" />
                                                                                 <ColumnDefinition Width="10" />
@@ -231,82 +466,94 @@
                                                                                        Style="{StaticResource ResourceKey=DefaultTextBlock}"
                                                                                        FontSize="16" FontWeight="SemiBold"
                                                                                        VerticalAlignment="Center" />
+                                                                            <!-- Same pattern as the summary of all hosts: hosts, up, down, paused (all hosts of the group, also the
+                                                                                 ones hidden by the filter) -->
                                                                             <StackPanel Grid.Column="2" Grid.Row="0"
-                                                                                    Orientation="Horizontal"
-                                                                                    VerticalAlignment="Center">
-                                                                                <TextBlock
-                                                                                    Style="{StaticResource ResourceKey=DefaultTextBlock}"
-                                                                                    Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}">
+                                                                                        Orientation="Horizontal"
+                                                                                        VerticalAlignment="Center">
+                                                                                <TextBlock Style="{StaticResource ResourceKey=DefaultTextBlock}"
+                                                                                           Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}">
                                                                                     <TextBlock.Text>
-                                                                                        <MultiBinding
-                                                                                            Converter="{StaticResource ResourceKey=PingMonitorGroupSummaryConverter}"
-                                                                                            ConverterParameter="Up">
+                                                                                        <MultiBinding Converter="{StaticResource ResourceKey=PingMonitorGroupSummaryConverter}"
+                                                                                                      ConverterParameter="Hosts">
                                                                                             <Binding />
-                                                                                            <Binding
-                                                                                                Path="DataContext.HostsChangeVersion"
-                                                                                                RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type TypeName=ItemsControl}}" />
-                                                                                            <Binding
-                                                                                                Source="{x:Static Member=localization:Strings.XUp}" />
+                                                                                            <Binding Path="DataContext.HostsChangeVersion"
+                                                                                                     RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type TypeName=ItemsControl}}" />
+                                                                                            <Binding Source="{x:Static Member=localization:Strings.XHosts}" />
+                                                                                            <Binding Path="DataContext.Hosts"
+                                                                                                     RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type TypeName=ItemsControl}}" />
                                                                                         </MultiBinding>
                                                                                     </TextBlock.Text>
                                                                                 </TextBlock>
                                                                                 <TextBlock Text="·"
-                                                                                        Style="{StaticResource ResourceKey=DefaultTextBlock}"
-                                                                                        Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}"
-                                                                                        Margin="6,0,6,0" />
-                                                                                <TextBlock
-                                                                                    Style="{StaticResource ResourceKey=DefaultTextBlock}"
-                                                                                    Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}">
+                                                                                           Style="{StaticResource ResourceKey=DefaultTextBlock}"
+                                                                                           Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}"
+                                                                                           Margin="6,0,6,0" />
+                                                                                <Ellipse Style="{StaticResource ResourceKey=StatusDot}"
+                                                                                         Tag="{x:Static Member=icons:StatusLevel.Success}"
+                                                                                         Margin="0,0,5,0" />
+                                                                                <TextBlock Style="{StaticResource ResourceKey=DefaultTextBlock}"
+                                                                                           Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}">
                                                                                     <TextBlock.Text>
-                                                                                        <MultiBinding
-                                                                                            Converter="{StaticResource ResourceKey=PingMonitorGroupSummaryConverter}"
-                                                                                            ConverterParameter="Down">
+                                                                                        <MultiBinding Converter="{StaticResource ResourceKey=PingMonitorGroupSummaryConverter}"
+                                                                                                      ConverterParameter="Up">
                                                                                             <Binding />
-                                                                                            <Binding
-                                                                                                Path="DataContext.HostsChangeVersion"
-                                                                                                RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type TypeName=ItemsControl}}" />
-                                                                                            <Binding
-                                                                                                Source="{x:Static Member=localization:Strings.XDown}" />
+                                                                                            <Binding Path="DataContext.HostsChangeVersion"
+                                                                                                     RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type TypeName=ItemsControl}}" />
+                                                                                            <Binding Source="{x:Static Member=localization:Strings.XUp}" />
+                                                                                            <Binding Path="DataContext.Hosts"
+                                                                                                     RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type TypeName=ItemsControl}}" />
                                                                                         </MultiBinding>
                                                                                     </TextBlock.Text>
                                                                                 </TextBlock>
                                                                                 <TextBlock Text="·"
-                                                                                        Style="{StaticResource ResourceKey=DefaultTextBlock}"
-                                                                                        Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}"
-                                                                                        Margin="6,0,6,0"
-                                                                                        Visibility="{Binding ElementName=PausedText, Path=Visibility}" />
-                                                                                <TextBlock x:Name="PausedText"
-                                                                                        Style="{StaticResource ResourceKey=DefaultTextBlock}"
-                                                                                        Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}">
+                                                                                           Style="{StaticResource ResourceKey=DefaultTextBlock}"
+                                                                                           Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}"
+                                                                                           Margin="6,0,6,0" />
+                                                                                <Ellipse Style="{StaticResource ResourceKey=StatusDot}"
+                                                                                         Tag="{x:Static Member=icons:StatusLevel.Error}"
+                                                                                         Margin="0,0,5,0" />
+                                                                                <TextBlock Style="{StaticResource ResourceKey=DefaultTextBlock}"
+                                                                                           Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}">
                                                                                     <TextBlock.Text>
-                                                                                        <MultiBinding
-                                                                                            Converter="{StaticResource ResourceKey=PingMonitorGroupSummaryConverter}"
-                                                                                            ConverterParameter="Paused">
+                                                                                        <MultiBinding Converter="{StaticResource ResourceKey=PingMonitorGroupSummaryConverter}"
+                                                                                                      ConverterParameter="Down">
                                                                                             <Binding />
-                                                                                            <Binding
-                                                                                                Path="DataContext.HostsChangeVersion"
-                                                                                                RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type TypeName=ItemsControl}}" />
-                                                                                            <Binding
-                                                                                                Source="{x:Static Member=localization:Strings.XPaused}" />
+                                                                                            <Binding Path="DataContext.HostsChangeVersion"
+                                                                                                     RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type TypeName=ItemsControl}}" />
+                                                                                            <Binding Source="{x:Static Member=localization:Strings.XDown}" />
+                                                                                            <Binding Path="DataContext.Hosts"
+                                                                                                     RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type TypeName=ItemsControl}}" />
                                                                                         </MultiBinding>
                                                                                     </TextBlock.Text>
-                                                                                    <TextBlock.Visibility>
-                                                                                        <MultiBinding
-                                                                                            Converter="{StaticResource ResourceKey=PingMonitorGroupSummaryConverter}"
-                                                                                            ConverterParameter="PausedVisibility">
+                                                                                </TextBlock>
+                                                                                <TextBlock Text="·"
+                                                                                           Style="{StaticResource ResourceKey=DefaultTextBlock}"
+                                                                                           Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}"
+                                                                                           Margin="6,0,6,0" />
+                                                                                <Ellipse Style="{StaticResource ResourceKey=StatusDot}"
+                                                                                         Tag="{x:Static Member=icons:StatusLevel.None}"
+                                                                                         Margin="0,0,5,0" />
+                                                                                <TextBlock Style="{StaticResource ResourceKey=DefaultTextBlock}"
+                                                                                           Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}">
+                                                                                    <TextBlock.Text>
+                                                                                        <MultiBinding Converter="{StaticResource ResourceKey=PingMonitorGroupSummaryConverter}"
+                                                                                                      ConverterParameter="Paused">
                                                                                             <Binding />
-                                                                                            <Binding
-                                                                                                Path="DataContext.HostsChangeVersion"
-                                                                                                RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type TypeName=ItemsControl}}" />
+                                                                                            <Binding Path="DataContext.HostsChangeVersion"
+                                                                                                     RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type TypeName=ItemsControl}}" />
+                                                                                            <Binding Source="{x:Static Member=localization:Strings.XPaused}" />
+                                                                                            <Binding Path="DataContext.Hosts"
+                                                                                                     RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type TypeName=ItemsControl}}" />
                                                                                         </MultiBinding>
-                                                                                    </TextBlock.Visibility>
+                                                                                    </TextBlock.Text>
                                                                                 </TextBlock>
                                                                             </StackPanel>
                                                                             <Button x:Name="GroupActionsButton"
                                                                                     Grid.Column="4" Grid.Row="0"
                                                                                     HorizontalAlignment="Right"
                                                                                     Tag="{Binding Path=(CollectionViewGroup.Name)}"
-                                                                                    Click="GroupActionsButton_Click"
+                                                                                    Click="ActionsButton_Click"
                                                                                     Style="{StaticResource ResourceKey=CleanButton}"
                                                                                     ToolTip="{x:Static Member=localization:Strings.GroupActions}">
                                                                                 <Rectangle Width="16" Height="16">
@@ -331,48 +578,7 @@
                                                                                     </Rectangle.Style>
                                                                                 </Rectangle>
                                                                                 <Button.ContextMenu>
-                                                                                    <ContextMenu Style="{StaticResource ResourceKey=DefaultContextMenu}">
-                                                                                        <MenuItem Header="{x:Static Member=localization:Strings.StartGroup}"
-                                                                                                  Command="{Binding Path=Data.StartGroupCommand, Source={StaticResource ResourceKey=BindingProxy}}"
-                                                                                                  CommandParameter="{Binding Path=PlacementTarget.Tag, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type TypeName=ContextMenu}}}">
-                                                                                            <MenuItem.Icon>
-                                                                                                <Rectangle Width="16" Height="16"
-                                                                                                           Fill="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}">
-                                                                                                    <Rectangle.OpacityMask>
-                                                                                                        <VisualBrush Stretch="Uniform"
-                                                                                                                Visual="{icons:Lucide Kind=Play}" />
-                                                                                                    </Rectangle.OpacityMask>
-                                                                                                </Rectangle>
-                                                                                            </MenuItem.Icon>
-                                                                                        </MenuItem>
-                                                                                        <MenuItem Header="{x:Static Member=localization:Strings.PauseGroup}"
-                                                                                                  Command="{Binding Path=Data.PauseGroupCommand, Source={StaticResource ResourceKey=BindingProxy}}"
-                                                                                                  CommandParameter="{Binding Path=PlacementTarget.Tag, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type TypeName=ContextMenu}}}">
-                                                                                            <MenuItem.Icon>
-                                                                                                <Rectangle Width="16" Height="16"
-                                                                                                           Fill="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}">
-                                                                                                    <Rectangle.OpacityMask>
-                                                                                                        <VisualBrush Stretch="Uniform"
-                                                                                                                Visual="{icons:Lucide Kind=Pause}" />
-                                                                                                    </Rectangle.OpacityMask>
-                                                                                                </Rectangle>
-                                                                                            </MenuItem.Icon>
-                                                                                        </MenuItem>
-                                                                                        <Separator />
-                                                                                        <MenuItem Header="{x:Static Member=localization:Strings.CloseGroup}"
-                                                                                                  Command="{Binding Path=Data.CloseGroupCommand, Source={StaticResource ResourceKey=BindingProxy}}"
-                                                                                                  CommandParameter="{Binding Path=PlacementTarget.Tag, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type TypeName=ContextMenu}}}">
-                                                                                            <MenuItem.Icon>
-                                                                                                <Rectangle Width="16" Height="16"
-                                                                                                           Fill="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}">
-                                                                                                    <Rectangle.OpacityMask>
-                                                                                                        <VisualBrush Stretch="Fill"
-                                                                                                                Visual="{icons:Lucide Kind=X}" />
-                                                                                                    </Rectangle.OpacityMask>
-                                                                                                </Rectangle>
-                                                                                            </MenuItem.Icon>
-                                                                                        </MenuItem>
-                                                                                    </ContextMenu>
+                                                                                    <StaticResource ResourceKey="GroupContextMenu" />
                                                                                 </Button.ContextMenu>
                                                                             </Button>
                                                                         </Grid>
@@ -393,16 +599,59 @@
                                     </ItemsControl.ItemsPanel>
                                 </ItemsControl>
                             </ScrollViewer>
-                            <TextBlock Grid.Column="0" Grid.Row="2"
-                                       Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}"
-                                       Text="{x:Static Member=localization:Strings.AddAHostToMonitor}"
-                                       Visibility="{Binding Path=Hosts.Count, Converter={StaticResource ResourceKey=IntZeroToVisibilityCollapsedConverter}}"
-                                       Style="{StaticResource ResourceKey=HeaderTextBlock}"
-                                       VerticalAlignment="Center"
-                                       HorizontalAlignment="Center"
-                                       TextWrapping="Wrap"
-                                       TextAlignment="Center"
-                                       Margin="10,0" />
+                            <!-- No host matches the search / status filter: click to clear the filter (like the profiles) -->
+                            <Button Grid.Column="0" Grid.Row="3"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Focusable="False"
+                                    Command="{Binding Path=ClearHostsFilterCommand}"
+                                    Style="{StaticResource ResourceKey=CleanButton}"
+                                    ToolTip="{x:Static Member=localization:Strings.ClearFilter}"
+                                    Visibility="{Binding Path=IsNothingFound, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Rectangle Grid.Column="0" Width="20" Height="20">
+                                        <Rectangle.OpacityMask>
+                                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=FunnelX}" />
+                                        </Rectangle.OpacityMask>
+                                        <Rectangle.Style>
+                                            <Style TargetType="{x:Type TypeName=Rectangle}">
+                                                <Setter Property="Fill" Value="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger
+                                                        Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type TypeName=Button}}, Path=IsMouseOver}"
+                                                        Value="True">
+                                                        <Setter Property="Fill" Value="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Rectangle.Style>
+                                    </Rectangle>
+                                    <TextBlock Grid.Column="1"
+                                               Text="{x:Static Member=localization:Strings.NothingFound}">
+                                        <TextBlock.Style>
+                                            <Style TargetType="{x:Type TypeName=TextBlock}"
+                                                   BasedOn="{StaticResource ResourceKey=MessageTextBlock}">
+                                                <Style.Triggers>
+                                                    <DataTrigger
+                                                        Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type TypeName=Button}}, Path=IsMouseOver}"
+                                                        Value="True">
+                                                        <Setter Property="Foreground" Value="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Grid>
+                            </Button>
+                            <icons:EmptyStateMessage Grid.Column="0" Grid.Row="3"
+                                                     Icon="Radar"
+                                                     Text="{x:Static Member=localization:Strings.AddAHostToMonitor}"
+                                                     Style="{StaticResource DefaultEmptyStateMessage}"
+                                                     Visibility="{Binding Path=Hosts.Count, Converter={StaticResource ResourceKey=IntZeroToVisibilityCollapsedConverter}}" />
                         </Grid>
                     </TabItem>
                 </TabControl>

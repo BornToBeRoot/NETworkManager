@@ -1,3 +1,4 @@
+using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Settings;
 using System;
@@ -74,6 +75,40 @@ public static class NotificationManager
         IReadOnlyList<NotificationLine> summary, int maxLines = 3)
     {
         return lines.Count <= maxLines ? lines : summary;
+    }
+
+    /// <summary>
+    ///     Gets the lines of a notification with at most <paramref name="maxLines" /> lines: the first changes one per
+    ///     line, the remaining changes as one line per status, e.g. "(+47 more) · Down". Unlike
+    ///     <see cref="FormatChanges" />, the first changes are always shown (e.g. which hosts are down).
+    /// </summary>
+    /// <param name="lines">One line per change, the most important first (e.g. the hosts that are down).</param>
+    /// <param name="maxLines">Maximum number of lines (at least one line per status of the remaining changes).</param>
+    /// <returns>Lines of the notification.</returns>
+    public static IReadOnlyList<NotificationLine> LimitLines(IReadOnlyList<NotificationLine> lines, int maxLines = 6)
+    {
+        if (lines.Count <= maxLines)
+            return lines;
+
+        // Statuses of the changes that don't fit: as many changes as possible, one line per status for the rest
+        var shown = maxLines;
+
+        while (shown > 0)
+        {
+            var moreLines = lines.Skip(shown).Select(x => (x.Status, x.StatusKind)).Distinct().Count();
+
+            if (shown + moreLines <= maxLines)
+                break;
+
+            shown--;
+        }
+
+        var more = lines.Skip(shown)
+            .GroupBy(x => (x.Status, x.StatusKind))
+            .Select(x => new NotificationLine(string.Format(Strings.PlusXMore, x.Count()), x.Key.Status,
+                x.Key.StatusKind));
+
+        return [.. lines.Take(shown), .. more];
     }
 
     /// <summary>

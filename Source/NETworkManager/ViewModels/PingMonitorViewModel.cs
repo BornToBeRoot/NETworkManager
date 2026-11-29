@@ -66,8 +66,8 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     private static readonly ILog Log = LogManager.GetLogger(typeof(PingMonitorViewModel));
 
     private CancellationTokenSource _cancellationTokenSource;
+    private HostMonitor _hostMonitor;
     private int _maxPingValues;
-    private int _sessionId;
     private bool _updatingAxisFromCode;
 
     public readonly Guid HostId;
@@ -75,12 +75,17 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
 
     private List<PingInfo> _pingInfoList = [];
 
-    // Notification threshold tracking. The status transition (and notification) only fires once
-    // the configured number of consecutive successes/failures is reached, to avoid noise from
-    // flapping hosts. The initial state is established silently (no notification).
-    private int _consecutiveSuccesses;
-    private int _consecutiveFailures;
-    private bool _initialStateEstablished;
+    // Status (up / down) with the notification thresholds, see PingMonitorStatusTracker
+    private readonly PingMonitorStatusTracker _statusTracker = new();
+
+    // Minimum / average / maximum / jitter of all replies since the start
+    private readonly LatencyAccumulator _latency = new();
+
+    // Day on which StatusTimeText was last updated: after midnight it gets the date (long running monitor)
+    private DateTime _statusTimeTextDate;
+
+    // Wait time of the running pings (settings apply when the host is started)
+    private int _waitTime = SettingsManager.Current.PingMonitor_WaitTime;
 
     /// <summary>
     /// Gets the title of the monitor, typically "Hostname # IP".
@@ -103,13 +108,13 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     /// otherwise the IP address as a fallback. Without a trailing dot (single-label name from DNS like
     /// "gateway." or a hostname entered with a dot).
     /// </summary>
-    private string NotificationHostDisplay =>
+    public string NotificationHostDisplay =>
         DNSClientHelper.SanitizeHostname(Hostname) is { Length: > 0 } hostname ? hostname : IPAddress.ToString();
 
     /// <summary>
     /// IP address in the line of a notification ("10.0.0.1 · Up"), null if the title already is the IP address.
     /// </summary>
-    private string NotificationIPAddress =>
+    public string NotificationIPAddress =>
         NotificationHostDisplay == IPAddress.ToString() ? null : IPAddress.ToString();
 
     /// <summary>
@@ -193,6 +198,23 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     }
 
     /// <summary>
+    /// Gets a value indicating whether the status of the host is not established yet (after the start, until the
+    /// success / failure threshold is reached): shown neither as up nor as down.
+    /// </summary>
+    public bool IsPending
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = true;
+
+    /// <summary>
     /// Gets the time of the last status update.
     /// </summary>
     public DateTime StatusTime
@@ -204,15 +226,22 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
                 return;
 
             field = value;
+            _statusTimeTextDate = DateTime.Today;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(StatusTimeText));
             OnPropertyChanged(nameof(StatusTimeToolTip));
         }
     }
 
     /// <summary>
-    /// Gets the tooltip text for the connectivity icon, e.g. "Last status change: 14:32:05".
+    /// Gets the time of the last status change, with the date if it is not today (long running monitor).
     /// </summary>
-    public string StatusTimeToolTip => $"{Strings.StatusChange}: {StatusTime:HH:mm:ss}";
+    public string StatusTimeText => DateTimeHelper.DateTimeToTimeOrDateTimeString(StatusTime, DateTime.Now);
+
+    /// <summary>
+    /// Gets the tooltip text for the connectivity icon, e.g. "Status change: 14:32:05".
+    /// </summary>
+    public string StatusTimeToolTip => $"{Strings.StatusChange}: {StatusTimeText}";
 
     /// <summary>
     /// Gets or sets the total number of ping packets transmitted.
@@ -279,12 +308,12 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     }
 
     /// <summary>
-    /// Gets or sets the round-trip time in milliseconds of the last ping.
+    /// Gets the round-trip time of the last ping, e.g. "4 ms", "<1 ms", or "-/-" without a reply.
     /// </summary>
-    public long TimeMs
+    public string TimeText
     {
         get;
-        set
+        private set
         {
             if (value == field)
                 return;
@@ -292,7 +321,52 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
             field = value;
             OnPropertyChanged();
         }
+    } = "-/-";
+
+    /// <summary>
+    /// Gets the lowest round-trip time since the start, e.g. "4 ms", "-/-" without a reply.
+    /// </summary>
+    public string MinimumTimeText => LatencyStatistics.FormatTime(_latency.Minimum);
+
+    /// <summary>
+    /// Gets the average round-trip time since the start, e.g. "12 ms", "-/-" without a reply.
+    /// </summary>
+    public string AverageTimeText => LatencyStatistics.FormatTime(_latency.Average);
+
+    /// <summary>
+    /// Gets the highest round-trip time since the start, e.g. "40 ms", "-/-" without a reply.
+    /// </summary>
+    public string MaximumTimeText => LatencyStatistics.FormatTime(_latency.Maximum);
+
+    /// <summary>
+    /// Gets the jitter (average difference of consecutive round-trip times) since the start, "-/-" with less than two
+    /// replies.
+    /// </summary>
+    public string JitterText => LatencyStatistics.FormatTime(_latency.Jitter);
+
+    /// <summary>
+    /// Gets the tooltip of the counters: minimum, average, maximum and jitter since the start.
+    /// </summary>
+    public string StatisticsToolTip =>
+        $"{Strings.Minimum}: {MinimumTimeText}{Environment.NewLine}{Strings.AverageTime}: {AverageTimeText}{Environment.NewLine}{Strings.Maximum}: {MaximumTimeText}{Environment.NewLine}{Strings.Jitter}: {JitterText}";
+
+    /// <summary>
+    /// Raises the change notifications of the statistics (after a reply or a reset).
+    /// </summary>
+    private void OnStatisticsChanged()
+    {
+        OnPropertyChanged(nameof(MinimumTimeText));
+        OnPropertyChanged(nameof(AverageTimeText));
+        OnPropertyChanged(nameof(MaximumTimeText));
+        OnPropertyChanged(nameof(JitterText));
+        OnPropertyChanged(nameof(StatisticsToolTip));
     }
+
+    /// <summary>
+    /// Occurs when the host went up or down (after the thresholds; not for the initial status). The Ping Monitor shows
+    /// one notification for the changes of all hosts within a short time.
+    /// </summary>
+    public event EventHandler StatusChanged;
 
     private ObservableCollection<LvlChartsDefaultInfo> _pingValues;
 
@@ -404,7 +478,8 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     }
 
     /// <summary>
-    /// Gets the error message if an error occurs.
+    /// Gets the error message of the last ping, if it failed with an error (e.g. no network). Cleared by the next ping
+    /// without an error.
     /// </summary>
     public string ErrorMessage
     {
@@ -420,7 +495,7 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether the error message is displayed.
+    /// Gets or sets a value indicating whether the error message is displayed (instead of the status icon).
     /// </summary>
     public bool IsErrorMessageDisplayed
     {
@@ -482,6 +557,24 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     }
 
     /// <summary>
+    /// Gets the command to open the host in another application (e.g. Port Scanner, Remote Desktop).
+    /// </summary>
+    public ICommand RedirectDataToApplicationCommand => new RelayCommand(RedirectDataToApplicationAction);
+
+    private void RedirectDataToApplicationAction(object name)
+    {
+        if (name is not ApplicationName applicationName)
+            return;
+
+        // The hostname (without a trailing dot from DNS), otherwise the IP address
+        var host = DNSClientHelper.SanitizeHostname(Hostname) is { Length: > 0 } hostname
+            ? hostname
+            : IPAddress.ToString();
+
+        NavigationManager.Open(new ApplicationRequest(applicationName) { Target = host });
+    }
+
+    /// <summary>
     /// Gets the command to export the ping monitoring results of this host.
     /// </summary>
     public ICommand ExportCommand => new RelayCommand(_ => ExportAction());
@@ -523,11 +616,14 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     /// </summary>
     public void Start()
     {
+        // The previous run must have ended (Stopped) - otherwise two loops would update this host
+        if (IsRunning)
+            return;
+
         IsErrorMessageDisplayed = false;
+        ErrorMessage = null;
         IsRunning = true;
         IsLiveMode = true;
-
-        _sessionId++;
 
         // Reset history
         _pingInfoList = [];
@@ -538,14 +634,18 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         Received = 0;
         Lost = 0;
         PacketLoss = 0;
+        TimeText = "-/-";
+        _latency.Reset();
+        OnStatisticsChanged();
 
-        // Reset notification threshold tracking so the initial state is re-established silently.
-        // IsReachable is cleared too, so a prior run's state can't linger and show a stale (e.g.
-        // green "up") icon during the first few pings before the new initial state is established.
-        _consecutiveSuccesses = 0;
-        _consecutiveFailures = 0;
-        _initialStateEstablished = false;
+        // The status is established again (silently, pending until then). IsReachable is cleared too, so the state of
+        // the previous run can't linger.
+        _statusTracker.Reset();
+        IsPending = true;
         IsReachable = false;
+
+        // Settings of the ping apply when the host is (re)started
+        _waitTime = SettingsManager.Current.PingMonitor_WaitTime;
 
         // Reset chart
         _sessionStartTime = DateTime.Now;
@@ -556,21 +656,21 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
 
         UpdateMaxPingValues();
 
-        var ping = new Ping
+        var probe = new ICMPHostMonitorProbe(IPAddress, SettingsManager.Current.PingMonitor_Timeout,
+            GlobalStaticConfiguration.LimitICMPBuffer(SettingsManager.Current.PingMonitor_Buffer),
+            SettingsManager.Current.PingMonitor_TTL, SettingsManager.Current.PingMonitor_DontFragment);
+
+        // The known hostname (typed, from DNS or resolved before) is kept, the PTR record is only resolved without one
+        _hostMonitor = new HostMonitor(IPAddress, Hostname, probe)
         {
-            Timeout = SettingsManager.Current.PingMonitor_Timeout,
-            BufferSize = GlobalStaticConfiguration.LimitICMPBuffer(SettingsManager.Current.PingMonitor_Buffer),
-            TTL = SettingsManager.Current.PingMonitor_TTL,
-            DontFragment = SettingsManager.Current.PingMonitor_DontFragment,
-            WaitTime = SettingsManager.Current.PingMonitor_WaitTime
+            WaitTime = _waitTime
         };
 
-        ping.PingReceived += Ping_PingReceived;
-        ping.PingException += Ping_PingException;
-        ping.HostnameResolved += Ping_HostnameResolved;
-        ping.UserHasCanceled += Ping_UserHasCanceled;
+        _hostMonitor.PingReceived += HostMonitor_PingReceived;
+        _hostMonitor.HostnameResolved += HostMonitor_HostnameResolved;
+        _hostMonitor.Stopped += HostMonitor_Stopped;
 
-        ping.SendAsync(IPAddress, _cancellationTokenSource.Token);
+        _hostMonitor.Start(_cancellationTokenSource.Token);
     }
 
     /// <summary>
@@ -582,6 +682,11 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
             return;
 
         _cancellationTokenSource?.Cancel();
+
+        // Paused right away (the button switches, Resume works at once); the last events of the stopping monitor are
+        // ignored (sender is no longer _hostMonitor)
+        _hostMonitor = null;
+        IsRunning = false;
     }
 
     private DateTime _sessionStartTime;
@@ -662,147 +767,146 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     #region Events
 
     /// <summary>
-    /// Handles the PingReceived event. Updates statistics and the chart.
+    /// Handles the PingReceived event (thread pool thread): the ping is processed on the UI thread, where every state of
+    /// this host is changed (statistics, status, history, chart), so nothing is changed concurrently.
     /// </summary>
-    /// <param name="sender">The source of the event.</param>
+    /// <param name="sender">The host monitor that sent the ping.</param>
     /// <param name="e">The <see cref="PingReceivedArgs"/> instance containing the event data.</param>
-    private void Ping_PingReceived(object sender, PingReceivedArgs e)
+    private void HostMonitor_PingReceived(object sender, PingReceivedArgs e)
     {
-        // Calculate statistics
-        Transmitted++;
-
-        LvlChartsDefaultInfo timeInfo;
-
-        var successThreshold = SettingsManager.Current.PingMonitor_NotificationSuccessThreshold;
-        var failureThreshold = SettingsManager.Current.PingMonitor_NotificationFailureThreshold;
-
-        if (e.Args.Status == IPStatus.Success)
-        {
-            _consecutiveSuccesses++;
-            _consecutiveFailures = 0;
-
-            if (!_initialStateEstablished)
-            {
-                if (_consecutiveSuccesses >= successThreshold)
-                {
-                    _initialStateEstablished = true;
-                    StatusTime = DateTime.Now;
-                    IsReachable = true;
-                    // No notification — this is the initial state being established.
-                }
-            }
-            else if (!IsReachable && _consecutiveSuccesses >= successThreshold)
-            {
-                StatusTime = DateTime.Now;
-                IsReachable = true;
-
-                NotificationManager.Show(new NotificationInfo(ApplicationName.PingMonitor, NotificationStatus.Up,
-                        NotificationHostDisplay, [new NotificationLine(NotificationIPAddress, Strings.Up, NotificationStatus.Up)],
-                        SettingsManager.Current.PingMonitor_NotificationCloseTime),
-                    SettingsManager.Current.PingMonitor_ShowNotificationPopup,
-                    SettingsManager.Current.PingMonitor_NotificationSound);
-            }
-
-            Received++;
-
-            timeInfo = new LvlChartsDefaultInfo(e.Args.Timestamp, e.Args.Time);
-        }
-        else
-        {
-            _consecutiveFailures++;
-            _consecutiveSuccesses = 0;
-
-            if (!_initialStateEstablished)
-            {
-                if (_consecutiveFailures >= failureThreshold)
-                {
-                    _initialStateEstablished = true;
-                    StatusTime = DateTime.Now;
-                    IsReachable = false;
-                    // No notification or sound — initial state.
-                }
-            }
-            else if (IsReachable && _consecutiveFailures >= failureThreshold)
-            {
-                StatusTime = DateTime.Now;
-                IsReachable = false;
-
-                NotificationManager.Show(new NotificationInfo(ApplicationName.PingMonitor, NotificationStatus.Down,
-                        NotificationHostDisplay, [new NotificationLine(NotificationIPAddress, Strings.Down, NotificationStatus.Down)],
-                        SettingsManager.Current.PingMonitor_NotificationCloseTime),
-                    SettingsManager.Current.PingMonitor_ShowNotificationPopup,
-                    SettingsManager.Current.PingMonitor_NotificationSound);
-            }
-
-            Lost++;
-
-            timeInfo = new LvlChartsDefaultInfo(e.Args.Timestamp, double.NaN);
-        }
-
-        PacketLoss = Math.Round((double)Lost / Transmitted * 100, 2);
-        TimeMs = e.Args.Time;
-
         // Null exception may occur when the application is closing
-        var capturedSession = _sessionId;
         Application.Current?.Dispatcher.BeginInvoke(DispatcherPriority.Normal, () =>
         {
-            if (_sessionId != capturedSession)
+            // A late ping of a previous run (or of a closed host)
+            if (!ReferenceEquals(sender, _hostMonitor))
                 return;
 
-            // Add to history - on the UI thread, like every other access to it (export, GoLiveAction)
-            _pingInfoList.Add(e.Args);
-
-            // While the user is inspecting the chart (zoomed/panned, i.e. not live), keep
-            // the chart frozen: ignore new samples here so the view does not move and the
-            // buffer does not grow. The sample is still recorded in the history above and
-            // becomes visible again when the user returns to live mode (see GoLiveAction).
-            if (!IsLiveMode)
-                return;
-
-            _pingValues.Add(timeInfo);
-            if (_pingValues.Count > _maxPingValues)
-                _pingValues.RemoveAt(0);
-
-            UpdateXAxisWindow(timeInfo.DateTime);
-            UpdateYAxis();
+            OnPingReceived(e);
         });
     }
 
     /// <summary>
-    /// Handles the UserHasCanceled event. Stops the monitoring.
+    /// Shows the time of the last status change with the date once a day passed (long running monitor). Called for
+    /// every ping and by the view when the tooltip / context menu opens (a paused host gets no pings).
     /// </summary>
-    /// <param name="sender">The source of the event.</param>
+    public void RefreshStatusTimeText()
+    {
+        if (_statusTimeTextDate == DateTime.Today)
+            return;
+
+        _statusTimeTextDate = DateTime.Today;
+        OnPropertyChanged(nameof(StatusTimeText));
+        OnPropertyChanged(nameof(StatusTimeToolTip));
+    }
+
+    /// <summary>
+    /// Updates statistics, status, history and the chart with a ping. Runs on the UI thread.
+    /// </summary>
+    /// <param name="e">The <see cref="PingReceivedArgs"/> instance containing the event data.</param>
+    private void OnPingReceived(PingReceivedArgs e)
+    {
+        RefreshStatusTimeText();
+
+        // Calculate statistics
+        Transmitted++;
+
+        var success = e.Args.Status == IPStatus.Success;
+
+        if (success)
+        {
+            Received++;
+
+            _latency.Add(e.Args.Time);
+            OnStatisticsChanged();
+        }
+        else
+        {
+            Lost++;
+        }
+
+        var change = _statusTracker.Add(success, SettingsManager.Current.PingMonitor_NotificationSuccessThreshold,
+            SettingsManager.Current.PingMonitor_NotificationFailureThreshold);
+
+        if (change != PingMonitorStatusChange.None)
+        {
+            StatusTime = DateTime.Now;
+            IsReachable = _statusTracker.IsReachable;
+            IsPending = false;
+        }
+
+        // The initial status is established silently, only later changes are notified (combined by the Ping Monitor)
+        if (change is PingMonitorStatusChange.Up or PingMonitorStatusChange.Down)
+            StatusChanged?.Invoke(this, EventArgs.Empty);
+
+        var timeInfo = new LvlChartsDefaultInfo(e.Args.Timestamp, success ? e.Args.Time : double.NaN);
+
+        PacketLoss = Math.Round((double)Lost / Transmitted * 100, 2);
+        TimeText = Ping.TimeToString(e.Args.Status, e.Args.Time);
+
+        // A ping that failed with an error (e.g. no network) is counted as lost, the host keeps being pinged. The error
+        // is shown (status icon tooltip) until a ping works again.
+        ErrorMessage = e.ErrorMessage;
+        IsErrorMessageDisplayed = e.ErrorMessage != null;
+
+        // Add to history, limited by age (PingMonitor_HistoryHours)
+        _pingInfoList.Add(e.Args);
+        PingMonitorHistory.Trim(_pingInfoList, DateTime.Now,
+            TimeSpan.FromHours(SettingsManager.Current.PingMonitor_HistoryHours));
+
+        // While the user is inspecting the chart (zoomed/panned, i.e. not live), keep
+        // the chart frozen: ignore new samples here so the view does not move and the
+        // buffer does not grow. The sample is still recorded in the history above and
+        // becomes visible again when the user returns to live mode (see GoLiveAction).
+        if (!IsLiveMode)
+            return;
+
+        _pingValues.Add(timeInfo);
+        if (_pingValues.Count > _maxPingValues)
+            _pingValues.RemoveAt(0);
+
+        UpdateXAxisWindow(timeInfo.DateTime);
+        UpdateYAxis();
+    }
+
+    /// <summary>
+    /// Handles the Stopped event of the host monitor (paused, closed or an unexpected error).
+    /// </summary>
+    /// <param name="sender">The host monitor that stopped.</param>
     /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-    private void Ping_UserHasCanceled(object sender, EventArgs e)
+    private void HostMonitor_Stopped(object sender, EventArgs e)
     {
-        IsRunning = false;
+        // After the pings of this run (same priority, processed in order)
+        Application.Current?.Dispatcher.BeginInvoke(DispatcherPriority.Normal, () =>
+        {
+            if (!ReferenceEquals(sender, _hostMonitor))
+                return;
+
+            IsRunning = false;
+
+            // Stopped by an unexpected error (not paused / closed): show why instead of a silent "paused"
+            if (sender is HostMonitor { StopErrorMessage: { } errorMessage })
+            {
+                ErrorMessage = errorMessage;
+                IsErrorMessageDisplayed = true;
+            }
+        });
     }
 
     /// <summary>
-    /// Handles the HostnameResolved event. Updates the hostname and title if necessary.
+    /// Handles the HostnameResolved event (only raised without a known hostname). Updates the hostname and title.
     /// </summary>
-    /// <param name="sender">The source of the event.</param>
+    /// <param name="sender">The host monitor that resolved the hostname.</param>
     /// <param name="e">The <see cref="HostnameArgs"/> instance containing the event data.</param>
-    private void Ping_HostnameResolved(object sender, HostnameArgs e)
+    private void HostMonitor_HostnameResolved(object sender, HostnameArgs e)
     {
-        // Update title if name was not set in the constructor
-        if (string.IsNullOrEmpty(Hostname))
+        Application.Current?.Dispatcher.BeginInvoke(DispatcherPriority.Normal, () =>
+        {
+            if (!ReferenceEquals(sender, _hostMonitor))
+                return;
+
             Title = $"{DNSClientHelper.SanitizeHostname(e.Hostname)} # {IPAddress}";
-
-        Hostname = e.Hostname;
-    }
-
-    /// <summary>
-    /// Handles the PingException event. Stops the monitoring and displays the error.
-    /// </summary>
-    /// <param name="sender">The source of the event.</param>
-    /// <param name="e">The <see cref="PingExceptionArgs"/> instance containing the event data.</param>
-    private void Ping_PingException(object sender, PingExceptionArgs e)
-    {
-        IsRunning = false;
-
-        ErrorMessage = e.Message;
-        IsErrorMessageDisplayed = true;
+            Hostname = e.Hostname;
+        });
     }
 
     /// <summary>
@@ -811,6 +915,9 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     /// </summary>
     public void Cleanup()
     {
+        // Late events of the (stopped) monitor are ignored
+        _hostMonitor = null;
+
         SettingsManager.Current.PropertyChanged -= SettingsManager_PropertyChanged;
         AppearanceManager.ThemeResourcesChanged -= AppearanceManager_ThemeResourcesChanged;
     }
@@ -841,9 +948,6 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
                 if (IsRunning && IsLiveMode)
                     UpdateXAxisWindow(DateTime.Now);
                 break;
-            case nameof(SettingsInfo.PingMonitor_WaitTime):
-                UpdateMaxPingValues();
-                break;
         }
     }
 
@@ -855,8 +959,8 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
 
     private void UpdateMaxPingValues()
     {
-        var visibleValues = (double)SettingsManager.Current.PingMonitor_ChartTime * 1000 /
-                            SettingsManager.Current.PingMonitor_WaitTime;
+        // With the wait time of the running pings (a changed setting applies when the host is started again)
+        var visibleValues = (double)SettingsManager.Current.PingMonitor_ChartTime * 1000 / _waitTime;
 
         _maxPingValues = (int)Math.Ceiling(visibleValues * PingValuesHeadroom);
     }

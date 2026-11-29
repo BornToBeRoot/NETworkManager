@@ -19,6 +19,7 @@
         <PackageReference Include="xunit.v3" Version="4.0.3" />
     </ItemGroup>
     <ItemGroup>
+        <ProjectReference Include="..\NETworkManager.Converters\NETworkManager.Converters.csproj" />
         <ProjectReference Include="..\NETworkManager.Models\NETworkManager.Models.csproj" />
         <ProjectReference Include="..\NETworkManager.Profiles\NETworkManager.Profiles.csproj" />
         <ProjectReference Include="..\NETworkManager.Utilities.WPF\NETworkManager.Utilities.WPF.csproj" />

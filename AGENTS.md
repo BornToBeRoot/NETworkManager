@@ -367,6 +367,9 @@ The website is deployed to GitHub Pages at: https://borntoberoot.net/NETworkMana
 - **`Source/NETworkManager.sln`**: Main Visual Studio solution
 - **`Source/GlobalAssemblyInfo.cs`**: Shared assembly version info
 - **`Source/global.json`**: .NET SDK version specification (also used by AppVeyor)
+- **`Source/Directory.Build.props`**: Properties for all projects (CS0108 / CS0114 - a member hiding an inherited one - are
+  errors: WPF binds by name, a hiding property of a view model silently replaces e.g. `ProfileSearch` of
+  `ProfileHostViewModelBase`)
 - **`Source/.editorconfig`**: C# code style configuration
 - **`appveyor.yml`**: AppVeyor CI/CD configuration
 - **`.github/workflows/codeql.yml`**: CodeQL security analysis workflow

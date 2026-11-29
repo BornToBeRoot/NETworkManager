@@ -85,7 +85,7 @@
                             </Rectangle>
                         </ToggleButton>
                         <TextBox x:Name="TextBoxSearch" Grid.Column="2" Grid.Row="0" VerticalAlignment="Center"
-                                 Text="{Binding Path=Search, UpdateSourceTrigger=PropertyChanged}"
+                                 Text="{Binding Path=ProfileSearch, UpdateSourceTrigger=PropertyChanged}"
                                  Style="{StaticResource ResourceKey=SearchTextBox}">
                             <TextBox.InputBindings>
                                 <KeyBinding Command="{Binding ElementName=This, Path=RunProfileCommand}" Key="Enter" />
@@ -252,7 +252,7 @@
                         </Button>
                     </Grid>
                     <ListBox Grid.Column="0" Grid.Row="2" ItemsSource="{Binding Path=Profiles}"
-                             Visibility="{Binding Path=IsSearching, Converter={StaticResource ResourceKey=BooleanReverseToVisibilityCollapsedConverter}}"
+                             Visibility="{Binding Path=IsProfileSearching, Converter={StaticResource ResourceKey=BooleanReverseToVisibilityCollapsedConverter}}"
                              SelectedItem="{Binding Path=SelectedProfile}"
                              ItemTemplate="{Binding ElementName=This, Path=ProfileItemTemplate}"
                              Style="{StaticResource ResourceKey=ProfileListBox}"
@@ -441,7 +441,7 @@
                             </Style>
                         </ListBox.ItemContainerStyle>
                     </ListBox>
-                    <mah:ProgressRing Style="{StaticResource ProgressRingLarge}" Grid.Row="2" IsActive="{Binding Path=IsSearching}" />
+                    <mah:ProgressRing Style="{StaticResource ProgressRingLarge}" Grid.Row="2" IsActive="{Binding Path=IsProfileSearching}" />
                     <Grid Grid.Row="2" VerticalAlignment="Center">
                         <Grid.Style>
                             <Style TargetType="{x:Type TypeName=Grid}">
@@ -450,7 +450,7 @@
                                     <MultiDataTrigger>
                                         <MultiDataTrigger.Conditions>
                                             <Condition Binding="{Binding Path=Profiles.Count}" Value="0" />
-                                            <Condition Binding="{Binding Path=IsSearching}" Value="False" />
+                                            <Condition Binding="{Binding Path=IsProfileSearching}" Value="False" />
                                         </MultiDataTrigger.Conditions>
                                         <MultiDataTrigger.Setters>
                                             <Setter Property="Visibility" Value="Visible" />

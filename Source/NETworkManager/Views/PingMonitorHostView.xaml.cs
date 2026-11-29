@@ -33,15 +33,39 @@ public partial class PingMonitorHostView : IApplicationRequestHandler
     }
 
     /// <summary>
-    ///     Opens the group actions context menu on a normal click (not just right-click), so it
+    ///     Opens the actions context menu (all hosts / group) on a normal click (not just right-click), so it
     ///     works the same way for mouse, touch and keyboard activation. PlacementTarget is set
     ///     explicitly since it isn't populated automatically when opening the menu this way, and
     ///     the menu items rely on it to reach the group name (see Button.Tag in the XAML).
     /// </summary>
-    private void GroupActionsButton_Click(object sender, RoutedEventArgs e)
+    private void ActionsButton_Click(object sender, RoutedEventArgs e)
     {
         var button = (Button)sender;
         button.ContextMenu.PlacementTarget = button;
         button.ContextMenu.IsOpen = true;
     }
+
+    /// <summary>
+    ///     Restores the state of a group (expanded / collapsed by the user): the group containers are created again when
+    ///     the hosts are filtered.
+    /// </summary>
+    private void GroupExpander_Loaded(object sender, RoutedEventArgs e)
+    {
+        if (sender is Expander { Tag: { } group } expander)
+            expander.IsExpanded = _viewModel.IsGroupExpanded(group.ToString());
+    }
+
+    private void GroupExpander_Expanded(object sender, RoutedEventArgs e)
+    {
+        // Only the group itself, not the expander of a host inside it (routed event)
+        if (ReferenceEquals(e.OriginalSource, sender) && sender is Expander { Tag: { } group })
+            _viewModel.SetGroupExpanded(group.ToString(), true);
+    }
+
+    private void GroupExpander_Collapsed(object sender, RoutedEventArgs e)
+    {
+        if (ReferenceEquals(e.OriginalSource, sender) && sender is Expander { Tag: { } group })
+            _viewModel.SetGroupExpanded(group.ToString(), false);
+    }
+
 }

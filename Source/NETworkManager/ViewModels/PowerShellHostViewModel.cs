@@ -226,7 +226,7 @@ public class PowerShellHostViewModel : ProfileHostViewModelBase
 
     private bool ConnectProfile_CanExecute(object obj)
     {
-        return !IsSearching && SelectedProfile != null;
+        return !IsProfileSearching && SelectedProfile != null;
     }
 
     private void ConnectProfileAction()
@@ -255,7 +255,7 @@ public class PowerShellHostViewModel : ProfileHostViewModelBase
 
     private void ClearSearchAction()
     {
-        Search = string.Empty;
+        ProfileSearch = string.Empty;
     }
 
     public ICommand OpenSettingsCommand => new RelayCommand(_ => OpenSettingsAction());

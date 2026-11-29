@@ -313,9 +313,28 @@ public static class GlobalStaticConfiguration
     public static int PingMonitor_WaitTime => 1000; // ms
     public static bool PingMonitor_ExpandHostView => false;
     public static int PingMonitor_ChartTime => 120; // s
+    public static int PingMonitor_HistoryHours => 12; // h (a workday)
     public static ExportFileType PingMonitor_ExportFileType => ExportFileType.Csv;
 
+    /// <summary>
+    ///     Every host is pinged continuously and has its own chart: ask before adding many hosts at once and refuse
+    ///     even more (e.g. a /16 subnet).
+    /// </summary>
+    public static long PingMonitor_ConfirmHostCount => 256;
+    public static long PingMonitor_MaxHostCount => 4096;
+
+    /// <summary>
+    ///     Inputs with more hosts (before the exclusions, e.g. 10.0.0.0/8) are refused before they are resolved; up to
+    ///     this size (a /16) the exclusions can bring the input below <see cref="PingMonitor_MaxHostCount" />.
+    /// </summary>
+    public static long PingMonitor_MaxInputHostCount => 65536;
+
     // Ping Monitor (notifications)
+    /// <summary>
+    ///     Status changes of the hosts within this time are shown as one notification (e.g. an uplink outage).
+    /// </summary>
+    public static TimeSpan PingMonitor_NotificationDelay => TimeSpan.FromSeconds(1);
+
     public static bool PingMonitor_ShowNotificationPopup => true;
     public static bool PingMonitor_NotificationSound => false;
     public static int PingMonitor_NotificationSuccessThreshold => 1;
