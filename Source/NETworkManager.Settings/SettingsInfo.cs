@@ -2322,7 +2322,7 @@ public class SettingsInfo : INotifyPropertyChanged
             field = value;
             OnPropertyChanged();
         }
-    } = [.. NETworkManager.Models.Network.PingMonitorPortProfile.GetDefaultList()];
+    } = [];
 
     /// <summary>
     ///     Port input of the last TCP hosts (a port or a port profile), the default of the next input - also without a

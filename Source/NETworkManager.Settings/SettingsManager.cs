@@ -973,6 +973,15 @@ public static class SettingsManager
             Log.Info($"Add \"{profile.Name}\" to \"MDNSDiscovery_ServiceTypeProfiles\"...");
             Current.MDNSDiscovery_ServiceTypeProfiles.Add(profile);
         }
+
+        // Ping Monitor - Add the missing default port profiles (TCP checks). Added here and on the first start (not by the
+        // initializer of the setting), so their IDs are saved once and profiles / groups can refer to them.
+        foreach (var portProfile in PingMonitorPortProfile.GetDefaultList().Where(portProfile =>
+                     PingMonitorPortProfile.FindByName(Current.PingMonitor_PortProfiles, portProfile.Name) == null))
+        {
+            Log.Info($"Add \"{portProfile.Name}\" to \"PingMonitor_PortProfiles\"...");
+            Current.PingMonitor_PortProfiles.Add(portProfile);
+        }
     }
     #endregion
 }

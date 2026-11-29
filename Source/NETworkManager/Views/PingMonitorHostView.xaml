@@ -231,7 +231,6 @@
                                         <ComboBox x:Name="ComboBoxPort" Width="150" Margin="0,0,10,0"
                                                   IsReadOnly="{Binding Path=IsRunning}"
                                                   controls:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
-                                                  controls:ComboBoxPasteBehavior.ConvertMultilineToSemicolon="True"
                                                   ItemsSource="{Binding PortSuggestions}"
                                                   TextSearch.TextPath="Text"
                                                   ItemTemplate="{StaticResource InputSuggestionTemplate}"

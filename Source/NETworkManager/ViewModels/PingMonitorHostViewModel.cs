@@ -815,10 +815,14 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         if (method is { } profileMethod)
             Method = profileMethod;
 
-        if (port != null)
-            Port = port;
+        // TCP without a port (port profile not found and no saved port): the port has to be entered (validation)
+        if (method == HostMonitorMethod.TCP)
+            Port = port ?? string.Empty;
 
-        _portWarning = portProfileNotFound ? (Host, Port, Strings.PingMonitorPortProfileOfProfileNotFoundMessage) : null;
+        // The saved port is used: say so
+        _portWarning = portProfileNotFound && port != null
+            ? (Host, Port, Strings.PingMonitorPortProfileOfProfileNotFoundMessage)
+            : null;
 
         if (start)
             _ = Start();

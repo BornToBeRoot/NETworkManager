@@ -141,7 +141,7 @@ public class PingMonitorPortProfileViewModel : ViewModelBase
 
     private void Validate()
     {
-        InfoChanged = _info.Name != Name ||
+        InfoChanged = _info.Name != Name?.Trim() ||
                       _info.Port.ToString(CultureInfo.InvariantCulture) != Port?.Trim();
     }
 }

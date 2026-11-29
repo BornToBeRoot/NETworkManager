@@ -480,6 +480,10 @@ public class PingMonitorSettingsViewModel : ViewModelBase
 
                 SettingsManager.Current.PingMonitor_PortProfiles.Remove(portProfile);
                 SettingsManager.Current.PingMonitor_PortProfiles.Add(editedPortProfile);
+
+                // Profiles and groups refer to the ID; the last port and the host history save the name
+                if (!string.Equals(portProfile.Name, editedPortProfile.Name, StringComparison.OrdinalIgnoreCase))
+                    RenamePortProfileInHistory(portProfile.Name, editedPortProfile.Name);
             }, _ =>
             {
                 childWindow.IsOpen = false;
@@ -494,6 +498,28 @@ public class PingMonitorSettingsViewModel : ViewModelBase
         ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
+    }
+
+    /// <summary>
+    /// Replaces the old name of a renamed port profile in the last port and in the host history of the Ping Monitor
+    /// (they save the name as entered).
+    /// </summary>
+    private static void RenamePortProfileInHistory(string oldName, string newName)
+    {
+        if (string.Equals(SettingsManager.Current.PingMonitor_LastPort?.Trim(), oldName?.Trim(),
+                StringComparison.OrdinalIgnoreCase))
+            SettingsManager.Current.PingMonitor_LastPort = newName;
+
+        var entries = SettingsManager.Current.PingMonitor_HostHistoryOptions;
+
+        for (var i = 0; i < entries.Count; i++)
+        {
+            if (!string.Equals(entries[i].Port?.Trim(), oldName?.Trim(), StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            // Replaced (not changed in place), so the settings are saved
+            entries[i] = new PingMonitorHostHistoryInfo(entries[i].Host, entries[i].Method, newName);
+        }
     }
 
     /// <summary>
