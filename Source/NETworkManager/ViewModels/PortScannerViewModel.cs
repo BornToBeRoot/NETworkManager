@@ -943,7 +943,7 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
         IsStatusMessageDisplayed = true;
     }
 
-/// <summary>
+    /// <summary>
     /// Sets the ports a host of the history was last scanned with (the host was selected from the history). A host
     /// without saved ports keeps the current ports.
     /// </summary>
@@ -958,7 +958,7 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
             Ports = ports;
     }
 
-        private async Task Start(bool isRepeat = false)
+    private async Task Start(bool isRepeat = false)
     {
         // Port profiles in the input (e.g. "Webserver; 8080") are replaced by their ports. The input is validated, but
         // a port profile may have been renamed or deleted since.

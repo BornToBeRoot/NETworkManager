@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using NETworkManager.Utilities.WPF;
 using NETworkManager.ViewModels;
 
 namespace NETworkManager.Views;
@@ -12,6 +13,13 @@ public partial class PingMonitorHostView : IApplicationRequestHandler
     {
         InitializeComponent();
         DataContext = _viewModel;
+
+        // A host picked from the history gets the options it was last used with (not a typed host)
+        ComboBoxPickHelper.OnItemPicked(ComboBoxHost, item =>
+        {
+            if (item is string host)
+                _viewModel.ApplyHostHistory(host);
+        });
     }
 
     public void Open(ApplicationRequest request)
@@ -66,15 +74,5 @@ public partial class PingMonitorHostView : IApplicationRequestHandler
     {
         if (ReferenceEquals(e.OriginalSource, sender) && sender is Expander { Tag: { } group })
             _viewModel.SetGroupExpanded(group.ToString(), false);
-    }
-
-    /// <summary>
-    ///     A host picked from the open history list gets the options it was last used with (a typed host that matches an
-    ///     entry of the history is not changed).
-    /// </summary>
-    private void ComboBoxHost_SelectionChanged(object sender, SelectionChangedEventArgs e)
-    {
-        if (sender is ComboBox { IsDropDownOpen: true } && e.AddedItems is [string host])
-            _viewModel.ApplyHostHistory(host);
     }
 }

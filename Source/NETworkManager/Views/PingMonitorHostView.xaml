@@ -200,7 +200,7 @@
                                                Style="{DynamicResource ResourceKey=DefaultTextBlock}"
                                                VerticalAlignment="Center" />
                                     <ComboBox Grid.Column="1" Grid.Row="0" Margin="10,0"
-                                              x:Name="ComboBoxHost" SelectionChanged="ComboBoxHost_SelectionChanged"
+                                              x:Name="ComboBoxHost"
                                               ItemsSource="{Binding Path=HostHistoryView}"
                                               mah:TextBoxHelper.Watermark="{x:Static Member=localization:StaticStrings.ExampleHostRange}" FontFamily="{StaticResource Fonts.Family.Mono}"
                                               IsReadOnly="{Binding Path=IsRunning}"
@@ -256,7 +256,9 @@
                                                    Style="{DynamicResource ResourceKey=DefaultTextBlock}" VerticalAlignment="Center" Margin="0,0,10,0" />
                                         <ComboBox Width="100" Margin="0,0,10,0" ItemsSource="{Binding Path=HostMonitorMethods}"
                                                   SelectedItem="{Binding Path=Method}"
-                                                  IsEnabled="{Binding Path=IsRunning, Converter={StaticResource ResourceKey=BooleanReverseConverter}}" />
+                                                  IsReadOnly="{Binding Path=IsRunning}"
+                                                  controls:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
+                                                  Style="{StaticResource DefaultComboBox}" />
                                     </StackPanel>
                                     <Button Grid.Column="4" Grid.Row="0"
                                             Command="{Binding Path=PingCommand}"

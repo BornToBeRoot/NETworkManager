@@ -298,7 +298,22 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
             field = value;
             OnPropertyChanged();
         }
-    } = SettingsManager.Current.PingMonitor_PortHistory.FirstOrDefault() ?? GlobalStaticConfiguration.PingMonitor_Port;
+    } = GetLastPort();
+
+    /// <summary>
+    ///     Gets the port the last TCP hosts were added with (also a port profile, which is not added to the port history),
+    ///     otherwise the newest port of the history, otherwise the default (443).
+    /// </summary>
+    private static string GetLastPort()
+    {
+        var lastPort = SettingsManager.Current.PingMonitor_HostHistoryOptions
+            .FirstOrDefault(x => x.Method == HostMonitorMethod.TCP && !string.IsNullOrWhiteSpace(x.Port))?.Port;
+
+        if (PingMonitorPortProfile.TryResolvePort(lastPort, SettingsManager.Current.PingMonitor_PortProfiles, out _))
+            return lastPort;
+
+        return SettingsManager.Current.PingMonitor_PortHistory.FirstOrDefault() ?? GlobalStaticConfiguration.PingMonitor_Port;
+    }
 
     /// <summary>
     ///     Warning for the next start: the port profile of the profile was not found, its saved port is used. Only shown
@@ -826,7 +841,9 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
 
         Method = options.Method;
 
-        if (options.Method == HostMonitorMethod.TCP && !string.IsNullOrWhiteSpace(options.Port))
+        // A port profile that was renamed or deleted since keeps the current port
+        if (options.Method == HostMonitorMethod.TCP &&
+            PingMonitorPortProfile.TryResolvePort(options.Port, SettingsManager.Current.PingMonitor_PortProfiles, out _))
             Port = options.Port;
     }
 
