@@ -301,18 +301,16 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     } = GetLastPort();
 
     /// <summary>
-    ///     Gets the port the last TCP hosts were added with (also a port profile, which is not added to the port history),
-    ///     otherwise the newest port of the history, otherwise the default (443).
+    ///     Gets the port the last TCP hosts were added with (also a port profile and without a history), the default
+    ///     (443) if it no longer resolves (e.g. a deleted port profile).
     /// </summary>
     private static string GetLastPort()
     {
-        var lastPort = SettingsManager.Current.PingMonitor_HostHistoryOptions
-            .FirstOrDefault(x => x.Method == HostMonitorMethod.TCP && !string.IsNullOrWhiteSpace(x.Port))?.Port;
+        var lastPort = SettingsManager.Current.PingMonitor_LastPort;
 
-        if (PingMonitorPortProfile.TryResolvePort(lastPort, SettingsManager.Current.PingMonitor_PortProfiles, out _))
-            return lastPort;
-
-        return SettingsManager.Current.PingMonitor_PortHistory.FirstOrDefault() ?? GlobalStaticConfiguration.PingMonitor_Port;
+        return PingMonitorPortProfile.TryResolvePort(lastPort, SettingsManager.Current.PingMonitor_PortProfiles, out _)
+            ? lastPort
+            : GlobalStaticConfiguration.PingMonitor_Port;
     }
 
     /// <summary>
@@ -1040,10 +1038,19 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         // like the ports of the Port Scanner)
         SettingsManager.Current.PingMonitor_Method = method;
 
-        if (method == HostMonitorMethod.TCP &&
-            PingMonitorPortProfile.FindByName(SettingsManager.Current.PingMonitor_PortProfiles, portInput) == null)
-            ListHelper.Modify(SettingsManager.Current.PingMonitor_PortHistory, portInput.Trim(),
-                SettingsManager.Current.General_HistoryListEntries);
+        if (method == HostMonitorMethod.TCP)
+        {
+            // A port as number ("443/tcp" -> "443", one entry per port), a port profile as entered
+            var portEntry = PingMonitorPortProfile.TryParsePort(portInput, out var parsedPort)
+                ? parsedPort.ToString(CultureInfo.InvariantCulture)
+                : portInput.Trim();
+
+            SettingsManager.Current.PingMonitor_LastPort = portEntry;
+
+            if (PingMonitorPortProfile.FindByName(SettingsManager.Current.PingMonitor_PortProfiles, portEntry) == null)
+                ListHelper.Modify(SettingsManager.Current.PingMonitor_PortHistory, portEntry,
+                    SettingsManager.Current.General_HistoryListEntries);
+        }
 
         if (alreadyMonitored.Count > 0)
             AddStatusMessage(

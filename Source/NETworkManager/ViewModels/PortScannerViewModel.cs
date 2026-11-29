@@ -950,11 +950,13 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
     /// <param name="host">Host as in the history.</param>
     public void ApplyHostHistory(string host)
     {
-        if (IsRunning)
+        if (IsRunning || IsCanceling)
             return;
 
+        // Ports with a port profile that was renamed or deleted since keep the current ports
         if (HostHistoryOptions.Find(SettingsManager.Current.PortScanner_HostHistoryOptions, host) is
-            { Ports: { Length: > 0 } ports })
+                { Ports: { Length: > 0 } ports } &&
+            PortProfile.TryResolvePorts(ports, SettingsManager.Current.PortScanner_PortProfiles, out _))
             Ports = ports;
     }
 

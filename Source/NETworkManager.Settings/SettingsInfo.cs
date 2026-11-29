@@ -2325,6 +2325,23 @@ public class SettingsInfo : INotifyPropertyChanged
     } = [.. NETworkManager.Models.Network.PingMonitorPortProfile.GetDefaultList()];
 
     /// <summary>
+    ///     Port input of the last TCP hosts (a port or a port profile), the default of the next input - also without a
+    ///     history (a port profile is not added to the port history).
+    /// </summary>
+    public string PingMonitor_LastPort
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.PingMonitor_Port;
+
+    /// <summary>
     ///     History of the port input of the TCP checks (ports and port profiles of the Ping Monitor).
     /// </summary>
     public ObservableCollection<string> PingMonitor_PortHistory
