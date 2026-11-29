@@ -5796,25 +5796,14 @@ ip-api.com はあなたの IP アドレスと DNS サーバーの IP アドレ�
     <value>ダッシュボードにウィジェットを表示します。チェックが有効な場合 (下記、ウェルカムダイアログ、またはウィジェットの「有効化」ボタン) にのみデフォルトゲートウェイとターゲットに ping を送信し、それ以外の場合は ping 内容を表示します。非表示のウィジェットは何も送信しません。</value>
   </data>
   <data name="LatencyWidgetDisabledMessage" xml:space="preserve">
-    <value>ルーター、およびインターネット上またはネットワーク内のターゲット (例 : Cloudflare、Google、Quad9) へのレイテンシを表示します。ダッシュボード表示中はライブで更新されます。
-ターゲットは数秒ごとに ping (ICMP エコー要求) を受信します。</value>
+    <value>Show the latency to your router and to targets on the internet or in your network (e.g. Cloudflare and Google), updated live while the dashboard is shown.
+The targets receive a ping (ICMP echo request) every few seconds.</value>
   </data>
   <data name="HelpMessage_LatencyInterval" xml:space="preserve">
     <value>ping の応答 (またはタイムアウト) から、そのターゲットへの次の ping までの時間。</value>
   </data>
   <data name="NoLatencyTargetsConfiguredMessage" xml:space="preserve">
     <value>ターゲットが設定されていません。</value>
-  </data>
-  <data name="LatencyPosition_NextToSpeedTest" xml:space="preserve">
-    <value>速度テストの隣</value>
-  </data>
-  <data name="LatencyPosition_OwnRow" xml:space="preserve">
-    <value>独立した行</value>
-  </data>
-  <data name="HelpMessage_LatencyPosition" xml:space="preserve">
-    <value>速度テストの隣 : 速度テストの右側 (幅の 1/3) に、ターゲットを縦に並べて表示します。狭いウィンドウの場合、または速度テストがない場合は、ウィジェットは速度テストの下に独立した行として表示されます。
-
-独立した行 : ネットワーク接続の下に、ターゲットを横に並べて表示します。</value>
   </data>
   <data name="Targets" xml:space="preserve">
     <value>ターゲット</value>
@@ -5834,9 +5823,9 @@ ip-api.com はあなたの IP アドレスと DNS サーバーの IP アドレ�
 {0}</value>
   </data>
   <data name="HelpMessage_WelcomeCheckLatency" xml:space="preserve">
-    <value>ダッシュボードの表示中、数秒ごとにデフォルトゲートウェイとレイテンシウィジェットのターゲットに ping を送信します。ターゲットは ping (ICMP エコー要求) を受信します。
+    <value>Pings the default gateway and the targets of the latency widget every few seconds while the dashboard is shown. The targets receive a ping (ICMP echo request).
 
-デフォルトのターゲット : Cloudflare (1.1.1.1)、Google (8.8.8.8)、Quad9 (9.9.9.9)。設定で変更できます。</value>
+Default targets: Cloudflare (1.1.1.1) and Google (8.8.8.8), can be changed in the settings.</value>
   </data>
   <data name="LatencyTargetLimitReachedMessage" xml:space="preserve">
     <value>ターゲットの最大数 {0} に達しました。追加するにはターゲットを削除してください。</value>
@@ -5876,5 +5865,56 @@ URL: http://ip-api.com/</value>
   </data>
   <data name="StatusWindowUsesDashboardSettingsMessage" xml:space="preserve">
     <value>ステータスウィンドウは、ダッシュボード &gt; ネットワーク接続の設定 (ping とパブリック IP アドレス) でネットワーク接続をチェックします。</value>
+  </data>
+  <data name="LinkSpeed" xml:space="preserve">
+    <value>Link speed</value>
+  </data>
+  <data name="NotConnectedToAWiFiNetwork" xml:space="preserve">
+    <value>Not connected to a WiFi network</value>
+  </data>
+  <data name="HelpMessage_ShowWiFiWidget" xml:space="preserve">
+    <value>Shows the widget on the dashboard. It reads the current WiFi connection of this computer every 2 seconds while the dashboard is shown (no scan, nothing is sent). A hidden widget reads nothing.</value>
+  </data>
+  <data name="LinkSpeedToolTip" xml:space="preserve">
+    <value>Receive / transmit rate of the connection to the access point (negotiated by the WiFi adapter, not the measured throughput).</value>
+  </data>
+  <data name="WiFiConnectionCouldNotBeReadMessage" xml:space="preserve">
+    <value>The WiFi connection could not be read. See log file for more details.</value>
+  </data>
+  <data name="SignalQuality" xml:space="preserve">
+    <value>Signal quality</value>
+  </data>
+  <data name="WiFiSignalStrength_Good" xml:space="preserve">
+    <value>Good</value>
+  </data>
+  <data name="WiFiSignalStrength_Fair" xml:space="preserve">
+    <value>Fair</value>
+  </data>
+  <data name="WiFiSignalStrength_Weak" xml:space="preserve">
+    <value>Weak</value>
+  </data>
+  <data name="NextToTheNetworkConnection" xml:space="preserve">
+    <value>Next to the network connection</value>
+  </data>
+  <data name="NextToTheSpeedTest" xml:space="preserve">
+    <value>Next to the speed test</value>
+  </data>
+  <data name="OwnRow" xml:space="preserve">
+    <value>Own row</value>
+  </data>
+  <data name="HelpMessage_LatencyPosition" xml:space="preserve">
+    <value>Next to the network connection: on the right of the network connection (1/3 of the width), the targets one below the other. In a narrow window, the widget gets its own row below the network connection; without the network connection, it spans the row.
+
+Own row: below the network connection, the targets side by side.</value>
+  </data>
+  <data name="HelpMessage_WiFiPosition" xml:space="preserve">
+    <value>Next to the speed test: on the right of the speed test (1/3 of the width). In a narrow window, the widget gets its own row above the speed test; without the speed test, it spans the row.
+
+Own row: above the speed test.</value>
+  </data>
+  <data name="WiFiWidgetAccessNotAvailableMessage" xml:space="preserve">
+    <value>Starting with Windows 11 24H2, you’ll need to allow access to the Wi-Fi adapter.
+
+Open Windows Settings &gt; Privacy &amp; security &gt; Location and enable access for Desktop Apps / NETworkManager. The widget shows the connection a few seconds later, a restart is not needed.</value>
   </data>
 </root>
