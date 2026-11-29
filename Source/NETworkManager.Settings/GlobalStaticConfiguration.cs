@@ -313,7 +313,7 @@ public static class GlobalStaticConfiguration
     public static int PingMonitor_WaitTime => 1000; // ms
     public static bool PingMonitor_ExpandHostView => false;
     public static int PingMonitor_ChartTime => 120; // s
-    public static int PingMonitor_HistoryHours => 24; // h
+    public static int PingMonitor_HistoryHours => 12; // h (a workday)
     public static ExportFileType PingMonitor_ExportFileType => ExportFileType.Csv;
 
     /// <summary>

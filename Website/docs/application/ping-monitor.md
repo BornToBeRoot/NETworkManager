@@ -231,7 +231,7 @@ Hours the pings of a host are kept in its history (export, chart when returning 
 
 **Type:** `Integer` [Min `1`, Max `168`]
 
-**Default:** `24`
+**Default:** `12`
 
 ### Show notification popup on status change
 
