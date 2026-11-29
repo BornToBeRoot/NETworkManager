@@ -146,7 +146,7 @@ public class LatencyWidgetViewModel : ViewModelBase
         // Sample values instead of real pings
         if (ScreenshotData.IsEnabled)
         {
-            // Index in the list (without the gateway): Cloudflare, Google and Quad9 keep their sample latencies
+            // Index in the list (without the gateway): Cloudflare and Google keep their sample latencies
             var index = 0;
 
             foreach (var target in Targets)

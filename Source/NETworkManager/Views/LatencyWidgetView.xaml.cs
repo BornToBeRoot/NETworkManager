@@ -11,12 +11,21 @@ public partial class LatencyWidgetView
     private const double CompactWidth = 500;
 
     /// <summary>
+    ///     Up to this number of lines (targets, the gateway included) they are always one below the other next to
+    ///     another widget.
+    /// </summary>
+    private const int MaxTargetsInOneColumn = 3;
+
+    /// <summary>
     ///     The widget is shown next to another widget (1/3 of the width), see <see cref="SetNextToOtherWidget" />.
     /// </summary>
     private bool _isNextToOtherWidget;
 
     public static readonly DependencyProperty IsCompactProperty = DependencyProperty.Register(nameof(IsCompact),
         typeof(bool), typeof(LatencyWidgetView), new PropertyMetadata(false));
+
+    public static readonly DependencyProperty CompactColumnsProperty = DependencyProperty.Register(
+        nameof(CompactColumns), typeof(int), typeof(LatencyWidgetView), new PropertyMetadata(1));
 
     private readonly LatencyWidgetViewModel _viewModel = new();
 
@@ -30,6 +39,9 @@ public partial class LatencyWidgetView
             if (e.WidthChanged)
                 UpdateIsCompact();
         };
+
+        // Two columns depend on the number of targets
+        _viewModel.Targets.CollectionChanged += (_, _) => UpdateIsCompact();
     }
 
     /// <summary>
@@ -43,7 +55,17 @@ public partial class LatencyWidgetView
     }
 
     /// <summary>
-    ///     Called by the dashboard when the widget is placed next to another widget (the speed test) or in its own row.
+    ///     Number of columns of the targets while they are one below the other (<see cref="IsCompact" />): 2 next to
+    ///     another widget on a big screen with more than 3 targets, otherwise 1.
+    /// </summary>
+    public int CompactColumns
+    {
+        get => (int)GetValue(CompactColumnsProperty);
+        private set => SetValue(CompactColumnsProperty, value);
+    }
+
+    /// <summary>
+    ///     Called by the dashboard when the widget is placed next to another widget (the network connection) or in its own row.
     /// </summary>
     /// <param name="isNextToOtherWidget">The widget is shown next to another widget.</param>
     public void SetNextToOtherWidget(bool isNextToOtherWidget)
@@ -56,6 +78,12 @@ public partial class LatencyWidgetView
     private void UpdateIsCompact()
     {
         IsCompact = _isNextToOtherWidget || ActualWidth < CompactWidth;
+
+        // Narrow (own row): always one column
+        CompactColumns = _isNextToOtherWidget && ActualWidth >= DashboardView.TwoColumnsMinWidth &&
+                         _viewModel.Targets.Count > MaxTargetsInOneColumn
+            ? 2
+            : 1;
     }
 
     /// <summary>

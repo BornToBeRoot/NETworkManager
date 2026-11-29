@@ -68,13 +68,45 @@ public partial class LiveChartsPingTimeTooltip : IChartTooltip, INotifyPropertyC
                 point.Context.Series.Name ?? string.Empty));
         }
 
-        _popup.PlacementTarget = chart.View as FrameworkElement;
+        if (chart.View is FrameworkElement view)
+            SetView(view);
+
         _popup.IsOpen = true;
     }
 
     public void Hide(Chart chart)
     {
         _popup.IsOpen = false;
+    }
+
+    /// <summary>
+    /// Chart view the popup is shown for (closed when it is hidden, see <see cref="View_IsVisibleChanged" />).
+    /// </summary>
+    private FrameworkElement _view;
+
+    /// <summary>
+    /// Follows the chart view: closes the popup when the view is hidden while the mouse is over it (another tool,
+    /// widget hidden, minimized), the chart gets no mouse leave then. Only one view at a time (no handlers left on
+    /// earlier views).
+    /// </summary>
+    private void SetView(FrameworkElement view)
+    {
+        if (ReferenceEquals(_view, view))
+            return;
+
+        if (_view != null)
+            _view.IsVisibleChanged -= View_IsVisibleChanged;
+
+        _view = view;
+        _view.IsVisibleChanged += View_IsVisibleChanged;
+
+        _popup.PlacementTarget = view;
+    }
+
+    private void View_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        if (e.NewValue is false)
+            _popup.IsOpen = false;
     }
 
     protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)

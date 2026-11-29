@@ -179,8 +179,9 @@
             <ColumnDefinition Width="1*" />
             <ColumnDefinition Width="1*" />
         </Grid.ColumnDefinitions>
+        <!-- Fills the height of its row: next to the latency widget (dashboard) the cards have the same height -->
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <!-- One card in three parts (computer, router, internet): rounded on the outside -->
         <Border Grid.Column="0" Style="{StaticResource CardBorder}" BorderThickness="1,1,0,1" CornerRadius="8,0,0,8">

@@ -1,13 +1,17 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.InteropServices;
+using System.Text;
+using Windows.Networking.Connectivity;
 using log4net;
 
 namespace NETworkManager.Models.Network;
 
 /// <summary>
 ///     Native Wi-Fi (<c>wlanapi.dll</c>) interop used to determine the channel bandwidth
-///     (20 / 40 / 80 / 160 / 320 MHz) and its center frequency of nearby access points.
+///     (20 / 40 / 80 / 160 / 320 MHz) and its center frequency of nearby access points, and to read the current
+///     connection of a Wi-Fi interface without a scan (see <see cref="GetCurrentConnection" />).
 ///     <para>
 ///     The Windows Runtime Wi-Fi API (<see cref="Windows.Devices.WiFi.WiFiAvailableNetwork" />) does
 ///     not expose the channel width, its frequency is the one of the primary 20 MHz channel (where
@@ -26,12 +30,53 @@ public static class WlanApi
     private const uint WlanApiVersion2 = 0x00000002;
     private const uint ErrorSuccess = 0;
 
+    // The caller has no access to the Wi-Fi interface, e.g. the location permission is not granted (Windows 11 24H2+).
+    private const uint ErrorAccessDenied = 5;
+
+    // The interface is not in the state for the query, e.g. it disconnected since it was enumerated.
+    private const uint ErrorInvalidState = 5023;
+
+    // The service has not been started (WLAN AutoConfig).
+    private const uint ErrorServiceNotActive = 1062;
+
+    // A device attached to the system is not functioning (used for an unexpected exception).
+    private const uint ErrorGenFailure = 31;
+
+    // WLAN_INTERFACE_STATE wlan_interface_state_connected.
+    private const uint WlanInterfaceStateConnected = 1;
+
+    // WLAN_INTERFACE_STATE wlan_interface_state_associating (5), _discovering (6) and _authenticating (7): the
+    // interface (re)connects, e.g. while it roams to another access point.
+    private const uint WlanInterfaceStateAssociating = 5;
+    private const uint WlanInterfaceStateAuthenticating = 7;
+
     // WLAN_INTF_OPCODE wlan_intf_opcode_current_connection: WLAN_CONNECTION_ATTRIBUTES of the interface.
     private const uint WlanIntfOpcodeCurrentConnection = 7;
 
-    // Offset of WLAN_ASSOCIATION_ATTRIBUTES.dot11Bssid in WLAN_CONNECTION_ATTRIBUTES: isState (4), wlanConnectionMode
-    // (4), strProfileName (WCHAR[256] = 512), dot11Ssid (4 + 32), dot11BssType (4).
-    private const int ConnectionAttributesBssidOffset = 4 + 4 + 512 + 36 + 4;
+    // WLAN_INTF_OPCODE wlan_intf_opcode_channel_number: channel of the current connection (ULONG).
+    private const uint WlanIntfOpcodeChannelNumber = 8;
+
+    // WLAN_INTF_OPCODE wlan_intf_opcode_rssi: received signal strength of the current connection in dBm (LONG).
+    private const uint WlanIntfOpcodeRssi = 0x10000102;
+
+    // Offsets in WLAN_CONNECTION_ATTRIBUTES (no pointers, the same on x64 and ARM64): isState (4), wlanConnectionMode
+    // (4), strProfileName (WCHAR[256] = 512), then WLAN_ASSOCIATION_ATTRIBUTES: dot11Ssid (4 + 32), dot11BssType (4),
+    // dot11Bssid (6 + 2 padding), dot11PhyType (4), uDot11PhyIndex (4), wlanSignalQuality (4), ulRxRate (4),
+    // ulTxRate (4), then WLAN_SECURITY_ATTRIBUTES: bSecurityEnabled (4), bOneXEnabled (4), dot11AuthAlgorithm (4),
+    // dot11CipherAlgorithm (4).
+    private const int ConnectionAttributesProfileNameOffset = 8;
+    private const int ConnectionAttributesSsidOffset = 4 + 4 + 512;
+    private const int ConnectionAttributesBssidOffset = ConnectionAttributesSsidOffset + 36 + 4;
+    private const int ConnectionAttributesPhyTypeOffset = ConnectionAttributesBssidOffset + 8;
+    private const int ConnectionAttributesSignalQualityOffset = ConnectionAttributesPhyTypeOffset + 8;
+    private const int ConnectionAttributesRxRateOffset = ConnectionAttributesSignalQualityOffset + 4;
+    private const int ConnectionAttributesTxRateOffset = ConnectionAttributesRxRateOffset + 4;
+    private const int ConnectionAttributesAuthAlgorithmOffset = ConnectionAttributesTxRateOffset + 4 + 8;
+
+    /// <summary>
+    ///     Size of <c>WLAN_CONNECTION_ATTRIBUTES</c> in bytes.
+    /// </summary>
+    public const int ConnectionAttributesSize = ConnectionAttributesAuthAlgorithmOffset + 8;
 
     // 802.11 information element identifiers.
     private const byte EidHtOperation = 61;
@@ -48,6 +93,73 @@ public static class WlanApi
     ///     Center frequency of the whole channel in MHz (e.g. 5210 for 80 MHz on the channels 36 - 48), 0 if unknown.
     /// </param>
     public readonly record struct WlanBssChannel(int BandwidthMHz, int CenterFrequencyMHz);
+
+    /// <summary>
+    ///     Values of the native <c>WLAN_CONNECTION_ATTRIBUTES</c> of a connected interface.
+    /// </summary>
+    /// <param name="ProfileName">Name of the profile (usually the SSID).</param>
+    /// <param name="Ssid">SSID (UTF-8), empty for a hidden network.</param>
+    /// <param name="Bssid">BSSID of the access point (lowercase, colon-separated).</param>
+    /// <param name="PhyType"><c>DOT11_PHY_TYPE</c>, the same values as <see cref="Windows.Devices.WiFi.WiFiPhyKind" />.</param>
+    /// <param name="SignalQuality">Signal quality in percent (0 = -100 dBm or less, 100 = -50 dBm or more).</param>
+    /// <param name="ReceiveRateKbps">Receive rate in kbit/s.</param>
+    /// <param name="TransmitRateKbps">Transmit rate in kbit/s.</param>
+    /// <param name="AuthAlgorithm"><c>DOT11_AUTH_ALGORITHM</c>, see <see cref="ToNetworkAuthenticationType" />.</param>
+    public sealed record WlanConnectionAttributes(string ProfileName, string Ssid, string Bssid, uint PhyType,
+        uint SignalQuality, uint ReceiveRateKbps, uint TransmitRateKbps, uint AuthAlgorithm);
+
+    /// <summary>
+    ///     Current connection of a Wi-Fi interface, see <see cref="GetCurrentConnection" />.
+    /// </summary>
+    /// <param name="InterfaceGuid">GUID of the interface.</param>
+    /// <param name="InterfaceDescription">Description of the interface (adapter name).</param>
+    /// <param name="Attributes">Values of the connection.</param>
+    /// <param name="Rssi">Received signal strength in dBm, <c>null</c> if it could not be read.</param>
+    /// <param name="PrimaryFrequencyMHz">Frequency of the primary channel in MHz (from the BSS list), 0 if unknown.</param>
+    /// <param name="ChannelNumber">Channel number of the connection, 0 if unknown.</param>
+    /// <param name="Channel">Width and center of the channel, width 0 if unknown.</param>
+    /// <param name="IsBssListRead">The BSS list was read (another access point than the known one): a frequency of 0
+    ///     means that the access point is not in it (no scan of Windows since the connection).</param>
+    public sealed record WlanCurrentConnection(Guid InterfaceGuid, string InterfaceDescription,
+        WlanConnectionAttributes Attributes, int? Rssi, int PrimaryFrequencyMHz, int ChannelNumber,
+        WlanBssChannel Channel, bool IsBssListRead);
+
+    /// <summary>
+    ///     Result of <see cref="GetCurrentConnection" />.
+    /// </summary>
+    public enum WlanConnectionStatus
+    {
+        /// <summary>
+        ///     A Wi-Fi interface is connected.
+        /// </summary>
+        Connected,
+
+        /// <summary>
+        ///     There are Wi-Fi interfaces, but none is connected.
+        /// </summary>
+        NotConnected,
+
+        /// <summary>
+        ///     No interface is connected, but one is (re)connecting (associating, discovering, authenticating), e.g.
+        ///     while it roams to another access point.
+        /// </summary>
+        Connecting,
+
+        /// <summary>
+        ///     There is no Wi-Fi interface (or the WLAN service is not running).
+        /// </summary>
+        NoInterface,
+
+        /// <summary>
+        ///     The access is denied (location permission, Windows 11 24H2+).
+        /// </summary>
+        AccessDenied,
+
+        /// <summary>
+        ///     Unexpected error (logged).
+        /// </summary>
+        Error
+    }
 
     private enum DOT11_BSS_TYPE
     {
@@ -145,19 +257,20 @@ public static class WlanApi
     }
 
     /// <summary>
-    ///     Reads the BSSID of the connected access point and the channels (width and center) of all access points
-    ///     visible to the given Wi-Fi interface, with one client handle.
+    ///     Reads the connection (BSSID, link speed) of the connected access point and the channels (width and center)
+    ///     of all access points visible to the given Wi-Fi interface, with one client handle.
     /// </summary>
     /// <param name="interfaceGuid">GUID of the Wi-Fi interface (<c>NetworkAdapter.NetworkAdapterId</c>).</param>
     /// <returns>
-    ///     The BSSID of the connected access point (lowercase, colon-separated, e.g. <c>aa:bb:cc:dd:ee:ff</c>; null if
-    ///     not connected or not read) and a (possibly empty) map of BSSID to its channel. BSSIDs whose width could not
-    ///     be parsed are omitted.
+    ///     The connection of the interface (its BSSID is lowercase, colon-separated, e.g. <c>aa:bb:cc:dd:ee:ff</c>; null
+    ///     if not connected or not read) and a (possibly empty) map of BSSID to its channel. BSSIDs whose width could
+    ///     not be parsed are omitted.
     /// </returns>
-    public static (string ConnectedBssid, Dictionary<string, WlanBssChannel> Channels) GetBssInfo(Guid interfaceGuid)
+    public static (WlanConnectionAttributes Connection, Dictionary<string, WlanBssChannel> Channels) GetBssInfo(
+        Guid interfaceGuid)
     {
         var channels = new Dictionary<string, WlanBssChannel>(StringComparer.OrdinalIgnoreCase);
-        string connectedBssid = null;
+        WlanConnectionAttributes connection = null;
 
         var clientHandle = IntPtr.Zero;
 
@@ -171,14 +284,14 @@ public static class WlanApi
                 return (null, channels);
             }
 
-            connectedBssid = GetConnectedBssid(clientHandle, interfaceGuid);
+            connection = GetConnection(clientHandle, interfaceGuid);
 
             // The WinRT NetworkAdapterId normally matches the native WLAN interface GUID. If it does
             // not (driver/OS specifics), fall back to enumerating all WLAN interfaces and merging
             // their BSS lists (matching is done by BSSID, so mixing interfaces is harmless).
             if (!TryQueryBssList(clientHandle, interfaceGuid, channels))
-                foreach (var guid in EnumerateInterfaces(clientHandle))
-                    TryQueryBssList(clientHandle, guid, channels);
+                foreach (var info in EnumerateInterfaces(clientHandle, out _))
+                    TryQueryBssList(clientHandle, info.InterfaceGuid, channels);
         }
         catch (Exception ex)
         {
@@ -190,34 +303,21 @@ public static class WlanApi
                 WlanCloseHandle(clientHandle, IntPtr.Zero);
         }
 
-        return (connectedBssid, channels);
+        return (connection, channels);
     }
 
     /// <summary>
-    ///     Returns the BSSID of the access point the given Wi-Fi interface is connected to.
+    ///     Returns the connection (BSSID, link speed) of the given Wi-Fi interface.
     /// </summary>
     /// <param name="clientHandle">Open client handle.</param>
     /// <param name="interfaceGuid">GUID of the Wi-Fi interface.</param>
-    /// <returns>The BSSID, or null if the interface is not connected or it could not be read.</returns>
-    private static string GetConnectedBssid(IntPtr clientHandle, Guid interfaceGuid)
+    /// <returns>The connection, or null if the interface is not connected or it could not be read.</returns>
+    private static WlanConnectionAttributes GetConnection(IntPtr clientHandle, Guid interfaceGuid)
     {
-        var dataPtr = IntPtr.Zero;
-
         try
         {
-            var guid = interfaceGuid;
-
-            // Fails with ERROR_INVALID_STATE (5023) if the interface is not connected
-            var ret = WlanQueryInterface(clientHandle, ref guid, WlanIntfOpcodeCurrentConnection, IntPtr.Zero,
-                out var dataSize, out dataPtr, IntPtr.Zero);
-
-            if (ret != ErrorSuccess || dataPtr == IntPtr.Zero || dataSize < ConnectionAttributesBssidOffset + 6)
-                return null;
-
-            var bssid = new byte[6];
-            Marshal.Copy(IntPtr.Add(dataPtr, ConnectionAttributesBssidOffset), bssid, 0, 6);
-
-            return FormatBssid(bssid);
+            // Fails if the interface is not connected
+            return QueryConnectionAttributes(clientHandle, interfaceGuid, out _);
         }
         catch (Exception ex)
         {
@@ -225,6 +325,202 @@ public static class WlanApi
             Log.Error("Error while reading the connected Wi-Fi network via wlanapi.dll.", ex);
 
             return null;
+        }
+    }
+
+    /// <summary>
+    ///     Reads the current connection of the first connected Wi-Fi interface: the connection attributes, the signal
+    ///     strength and the channel, without a scan (fast enough to be called every few seconds).
+    /// </summary>
+    /// <param name="knownBssid">
+    ///     BSSID of the previous call: if the interface is still connected to this access point, the BSS list is not
+    ///     read again (<see cref="WlanCurrentConnection.PrimaryFrequencyMHz" /> and
+    ///     <see cref="WlanCurrentConnection.Channel" /> are 0 / default, the caller keeps its values).
+    /// </param>
+    /// <param name="knownChannel">
+    ///     Channel of the previous call: the BSS list is read again if the access point changed its channel (e.g. a DFS
+    ///     radar switch, same BSSID). 0 if unknown.
+    /// </param>
+    /// <returns>Status and the connection (<c>null</c> if not <see cref="WlanConnectionStatus.Connected" />).</returns>
+    public static (WlanConnectionStatus Status, WlanCurrentConnection Connection) GetCurrentConnection(
+        string knownBssid = null, int knownChannel = 0)
+    {
+        var clientHandle = IntPtr.Zero;
+
+        try
+        {
+            var ret = WlanOpenHandle(WlanApiVersion2, IntPtr.Zero, out _, out clientHandle);
+
+            switch (ret)
+            {
+                case ErrorSuccess:
+                    break;
+                // The WLAN AutoConfig service is not running (e.g. a desktop computer without a Wi-Fi adapter)
+                case ErrorServiceNotActive:
+                    return (WlanConnectionStatus.NoInterface, null);
+                case ErrorAccessDenied:
+                    return (WlanConnectionStatus.AccessDenied, null);
+                default:
+                    LogConnectionError($"WlanOpenHandle failed with error code {ret}.");
+                    return (WlanConnectionStatus.Error, null);
+            }
+
+            var interfaces = EnumerateInterfaces(clientHandle, out var enumerateError);
+
+            // Only "no interface" if the enumeration worked
+            switch (enumerateError)
+            {
+                case ErrorAccessDenied:
+                    return (WlanConnectionStatus.AccessDenied, null);
+                case not ErrorSuccess:
+                    LogConnectionError($"WlanEnumInterfaces failed with error code {enumerateError}.");
+                    return (WlanConnectionStatus.Error, null);
+            }
+
+            if (interfaces.Count == 0)
+                return (WlanConnectionStatus.NoInterface, null);
+
+            var accessDenied = false;
+            var failed = false;
+
+            foreach (var info in interfaces.Where(x => x.State == WlanInterfaceStateConnected))
+            {
+                try
+                {
+                    var attributes = QueryConnectionAttributes(clientHandle, info.InterfaceGuid, out var error);
+
+                    if (attributes == null)
+                    {
+                        switch (error)
+                        {
+                            case ErrorAccessDenied:
+                                accessDenied = true;
+                                break;
+                            // Disconnected meanwhile
+                            case ErrorInvalidState:
+                                break;
+                            // Another error, or the structure is too small (ErrorSuccess): not "not connected"
+                            default:
+                                failed = true;
+                                LogConnectionError($"Reading the connection of the Wi-Fi interface " +
+                                                   $"{info.InterfaceGuid} failed with error code {error}.");
+                                break;
+                        }
+
+                        continue;
+                    }
+
+                    var rssi = QueryInt32(clientHandle, info.InterfaceGuid, WlanIntfOpcodeRssi);
+                    var channelNumber =
+                        QueryInt32(clientHandle, info.InterfaceGuid, WlanIntfOpcodeChannelNumber) ?? 0;
+
+                    var primaryFrequencyMHz = 0;
+                    WlanBssChannel channel = default;
+
+                    // Another access point, or the same one on another channel
+                    var isBssListRead =
+                        !string.Equals(attributes.Bssid, knownBssid, StringComparison.OrdinalIgnoreCase) ||
+                        (channelNumber > 0 && knownChannel > 0 && channelNumber != knownChannel);
+
+                    if (isBssListRead)
+                        TryGetBssChannel(clientHandle, info.InterfaceGuid, attributes.Bssid, out primaryFrequencyMHz,
+                            out channel);
+
+                    _lastConnectionError = null;
+
+                    return (WlanConnectionStatus.Connected,
+                        new WlanCurrentConnection(info.InterfaceGuid, info.Description, attributes, rssi,
+                            primaryFrequencyMHz, channelNumber, channel, isBssListRead));
+                }
+                catch (Exception ex)
+                {
+                    // Another connected interface can still be shown
+                    failed = true;
+                    LogConnectionError($"Error while reading the connection of the Wi-Fi interface {info.InterfaceGuid}.",
+                        ex);
+                }
+            }
+
+            if (accessDenied)
+                return (WlanConnectionStatus.AccessDenied, null);
+
+            if (failed)
+                return (WlanConnectionStatus.Error, null);
+
+            return (interfaces.Any(x => x.State is >= WlanInterfaceStateAssociating and <= WlanInterfaceStateAuthenticating)
+                ? WlanConnectionStatus.Connecting
+                : WlanConnectionStatus.NotConnected, null);
+        }
+        catch (DllNotFoundException)
+        {
+            // Windows Server without the Wireless LAN Service feature: no Wi-Fi
+            return (WlanConnectionStatus.NoInterface, null);
+        }
+        catch (Exception ex)
+        {
+            LogConnectionError("Error while reading the current Wi-Fi connection via wlanapi.dll.", ex);
+
+            return (WlanConnectionStatus.Error, null);
+        }
+        finally
+        {
+            if (clientHandle != IntPtr.Zero)
+                WlanCloseHandle(clientHandle, IntPtr.Zero);
+        }
+    }
+
+    /// <summary>
+    ///     Last error of <see cref="GetCurrentConnection" /> that was logged (<c>null</c> after a connection was read).
+    ///     Best effort without a lock: only the dashboard calls it every few seconds, two calls at the same time (the
+    ///     widget stopped and started again during a read) may log an error twice.
+    /// </summary>
+    private static string _lastConnectionError;
+
+    /// <summary>
+    ///     Logs an error of <see cref="GetCurrentConnection" /> once: it is called every few seconds (dashboard), the
+    ///     same error again is not logged until a connection was read.
+    /// </summary>
+    private static void LogConnectionError(string message, Exception ex = null)
+    {
+        var key = ex == null ? message : $"{message} {ex.GetType().FullName}: {ex.Message}";
+
+        if (key == _lastConnectionError)
+            return;
+
+        _lastConnectionError = key;
+
+        if (ex == null)
+            Log.Warn(message);
+        else
+            Log.Error(message, ex);
+    }
+
+    /// <summary>
+    ///     Queries the <c>WLAN_CONNECTION_ATTRIBUTES</c> of an interface.
+    /// </summary>
+    /// <param name="clientHandle">Open client handle.</param>
+    /// <param name="interfaceGuid">GUID of the Wi-Fi interface.</param>
+    /// <param name="error">Error code of the query (e.g. <c>ERROR_INVALID_STATE</c> if not connected).</param>
+    /// <returns>The attributes, <c>null</c> if the interface is not connected or they could not be read.</returns>
+    private static WlanConnectionAttributes QueryConnectionAttributes(IntPtr clientHandle, Guid interfaceGuid,
+        out uint error)
+    {
+        var dataPtr = IntPtr.Zero;
+
+        try
+        {
+            var guid = interfaceGuid;
+
+            error = WlanQueryInterface(clientHandle, ref guid, WlanIntfOpcodeCurrentConnection, IntPtr.Zero,
+                out var dataSize, out dataPtr, IntPtr.Zero);
+
+            if (error != ErrorSuccess || dataPtr == IntPtr.Zero)
+                return null;
+
+            var data = new byte[Math.Min(dataSize, ConnectionAttributesSize)];
+            Marshal.Copy(dataPtr, data, 0, data.Length);
+
+            return ParseConnectionAttributes(data);
         }
         finally
         {
@@ -234,11 +530,143 @@ public static class WlanApi
     }
 
     /// <summary>
+    ///     Queries a 32-bit value of an interface (e.g. the RSSI or the channel number).
+    /// </summary>
+    /// <returns>The value, <c>null</c> if it could not be read (optional values).</returns>
+    private static int? QueryInt32(IntPtr clientHandle, Guid interfaceGuid, uint opCode)
+    {
+        var dataPtr = IntPtr.Zero;
+
+        try
+        {
+            var guid = interfaceGuid;
+
+            var ret = WlanQueryInterface(clientHandle, ref guid, opCode, IntPtr.Zero, out var dataSize, out dataPtr,
+                IntPtr.Zero);
+
+            if (ret != ErrorSuccess || dataPtr == IntPtr.Zero || dataSize < 4)
+                return null;
+
+            return Marshal.ReadInt32(dataPtr);
+        }
+        finally
+        {
+            if (dataPtr != IntPtr.Zero)
+                WlanFreeMemory(dataPtr);
+        }
+    }
+
+    /// <summary>
+    ///     Parses the native <c>WLAN_CONNECTION_ATTRIBUTES</c> structure.
+    /// </summary>
+    /// <param name="data">The structure (<see cref="ConnectionAttributesSize" /> bytes).</param>
+    /// <returns>The attributes, <c>null</c> if the buffer is too small.</returns>
+    public static WlanConnectionAttributes ParseConnectionAttributes(byte[] data)
+    {
+        if (data == null || data.Length < ConnectionAttributesSize)
+            return null;
+
+        // WCHAR[256], terminated by the first null character
+        var profileName = Encoding.Unicode.GetString(data, ConnectionAttributesProfileNameOffset, 512);
+        var end = profileName.IndexOf('\0');
+
+        if (end >= 0)
+            profileName = profileName[..end];
+
+        // DOT11_SSID: length (max. 32) and the bytes (UTF-8 by convention)
+        var ssidLength = (int)Math.Min(BitConverter.ToUInt32(data, ConnectionAttributesSsidOffset), 32);
+        var ssid = Encoding.UTF8.GetString(data, ConnectionAttributesSsidOffset + 4, ssidLength);
+
+        return new WlanConnectionAttributes(
+            profileName,
+            ssid,
+            FormatBssid(data[ConnectionAttributesBssidOffset..(ConnectionAttributesBssidOffset + 6)]),
+            BitConverter.ToUInt32(data, ConnectionAttributesPhyTypeOffset),
+            Math.Min(BitConverter.ToUInt32(data, ConnectionAttributesSignalQualityOffset), 100),
+            BitConverter.ToUInt32(data, ConnectionAttributesRxRateOffset),
+            BitConverter.ToUInt32(data, ConnectionAttributesTxRateOffset),
+            BitConverter.ToUInt32(data, ConnectionAttributesAuthAlgorithmOffset));
+    }
+
+    /// <summary>
+    ///     Converts a native <c>DOT11_AUTH_ALGORITHM</c> to the <see cref="NetworkAuthenticationType" /> of the Windows
+    ///     Runtime (same order: shifted by one, the Windows Runtime starts with <c>None</c> and <c>Unknown</c>, and by
+    ///     two from WPA3, the Windows Runtime has <c>Ihv</c> after <c>RsnaPsk</c>).
+    /// </summary>
+    /// <param name="authAlgorithm">Native value, e.g. 7 (<c>DOT11_AUTH_ALGO_RSNA_PSK</c>).</param>
+    /// <returns>E.g. <see cref="NetworkAuthenticationType.RsnaPsk" />, <c>Unknown</c> for other values (e.g. IHV).</returns>
+    public static NetworkAuthenticationType ToNetworkAuthenticationType(uint authAlgorithm)
+    {
+        return authAlgorithm switch
+        {
+            // DOT11_AUTH_ALGO_80211_OPEN (1) ... DOT11_AUTH_ALGO_RSNA_PSK (7)
+            >= 1 and <= 7 => (NetworkAuthenticationType)(authAlgorithm + 1),
+            // DOT11_AUTH_ALGO_WPA3 (8, WPA3 Enterprise 192-bit) ... DOT11_AUTH_ALGO_WPA3_ENT (11)
+            >= 8 and <= 11 => (NetworkAuthenticationType)(authAlgorithm + 2),
+            _ => NetworkAuthenticationType.Unknown
+        };
+    }
+
+    /// <summary>
+    ///     Reads the frequency of the primary channel and the channel (width, center) of an access point from the BSS
+    ///     list of an interface (the result of the last scan, no new scan).
+    /// </summary>
+    /// <returns><c>true</c> if the access point is in the list.</returns>
+    private static bool TryGetBssChannel(IntPtr clientHandle, Guid interfaceGuid, string bssid,
+        out int primaryFrequencyMHz, out WlanBssChannel channel)
+    {
+        var frequency = 0;
+        WlanBssChannel result = default;
+
+        try
+        {
+            ForEachBssEntry(clientHandle, interfaceGuid, (entryBssid, entryFrequencyMHz, ie) =>
+            {
+                if (!entryBssid.Equals(bssid, StringComparison.OrdinalIgnoreCase))
+                    return;
+
+                frequency = entryFrequencyMHz;
+                result = ie == null ? default : GetChannelFromInformationElements(ie, entryFrequencyMHz);
+            });
+        }
+        catch (Exception ex)
+        {
+            // Optional (band and channel width): the connection is still shown
+            Log.Error("Error while reading the channel of the connected Wi-Fi network via wlanapi.dll.", ex);
+        }
+
+        primaryFrequencyMHz = frequency;
+        channel = result;
+
+        return frequency > 0;
+    }
+
+    /// <summary>
     ///     Queries the BSS list for a single WLAN interface and adds the parsed channels to
     ///     <paramref name="result" />. Returns <see langword="true" /> if the query succeeded.
     /// </summary>
     private static bool TryQueryBssList(IntPtr clientHandle, Guid interfaceGuid,
         Dictionary<string, WlanBssChannel> result)
+    {
+        return ForEachBssEntry(clientHandle, interfaceGuid, (bssid, primaryFrequencyMHz, ie) =>
+        {
+            if (ie == null)
+                return;
+
+            var channel = GetChannelFromInformationElements(ie, primaryFrequencyMHz);
+
+            if (channel.BandwidthMHz > 0)
+                result[bssid] = channel;
+        });
+    }
+
+    /// <summary>
+    ///     Queries the BSS list for a single WLAN interface and calls <paramref name="action" /> for each entry with
+    ///     its BSSID (lowercase, colon-separated), the frequency of its primary channel in MHz and its information
+    ///     elements (<c>null</c> if they are missing or invalid).
+    /// </summary>
+    /// <returns><see langword="true" /> if the query succeeded.</returns>
+    private static bool ForEachBssEntry(IntPtr clientHandle, Guid interfaceGuid, Action<string, int, byte[]> action)
     {
         var bssListPtr = IntPtr.Zero;
 
@@ -266,27 +694,25 @@ public static class WlanApi
                 var entryByteOffset = 8 + i * entrySize;
                 var entry = Marshal.PtrToStructure<WLAN_BSS_ENTRY>(IntPtr.Add(bssListPtr, entryByteOffset));
 
-                // Skip invalid entries and guard against reading outside the allocated buffer
-                // (defensive: a struct layout mismatch would otherwise risk an invalid read).
-                // The documented maximum IE data blob size is 2,324 bytes.
-                if (entry.dot11Bssid is not { Length: 6 } || entry.ulIeSize is 0 or > 2324 || entry.ulIeOffset == 0)
+                if (entry.dot11Bssid is not { Length: 6 })
                     continue;
-
-                var ieStart = entryByteOffset + (long)entry.ulIeOffset;
-
-                if (ieStart + entry.ulIeSize > totalSize)
-                    continue;
-
-                var ieSize = (int)entry.ulIeSize; // safe: guarded to <= 2324 above
-
-                var ie = new byte[ieSize];
-                Marshal.Copy(IntPtr.Add(bssListPtr, (int)ieStart), ie, 0, ieSize);
 
                 // Frequency of the primary channel (kHz)
-                var channel = GetChannelFromInformationElements(ie, (int)(entry.ulChCenterFrequency / 1000));
+                var primaryFrequencyMHz = (int)(entry.ulChCenterFrequency / 1000);
 
-                if (channel.BandwidthMHz > 0)
-                    result[FormatBssid(entry.dot11Bssid)] = channel;
+                // Guard against reading outside the allocated buffer (defensive: a struct layout mismatch would
+                // otherwise risk an invalid read). The documented maximum IE data blob size is 2,324 bytes.
+                var ieStart = entryByteOffset + (long)entry.ulIeOffset;
+                byte[] ie = null;
+
+                if (entry.ulIeSize is > 0 and <= 2324 && entry.ulIeOffset != 0 &&
+                    ieStart + entry.ulIeSize <= totalSize)
+                {
+                    ie = new byte[(int)entry.ulIeSize]; // safe: guarded to <= 2324 above
+                    Marshal.Copy(IntPtr.Add(bssListPtr, (int)ieStart), ie, 0, ie.Length);
+                }
+
+                action(FormatBssid(entry.dot11Bssid), primaryFrequencyMHz, ie);
             }
 
             return true;
@@ -299,18 +725,24 @@ public static class WlanApi
     }
 
     /// <summary>
-    ///     Returns the GUIDs of all WLAN interfaces known to the native Wi-Fi service.
+    ///     Returns all WLAN interfaces known to the native Wi-Fi service (GUID, description and state).
     /// </summary>
-    private static List<Guid> EnumerateInterfaces(IntPtr clientHandle)
+    /// <param name="clientHandle">Open client handle.</param>
+    /// <param name="error">Error code of the enumeration (<c>ERROR_SUCCESS</c> also for an empty list; an unexpected
+    ///     exception is logged and returned as <c>ERROR_GEN_FAILURE</c>).</param>
+    private static List<(Guid InterfaceGuid, string Description, uint State)> EnumerateInterfaces(IntPtr clientHandle,
+        out uint error)
     {
-        var guids = new List<Guid>();
+        var interfaces = new List<(Guid InterfaceGuid, string Description, uint State)>();
 
         var listPtr = IntPtr.Zero;
 
         try
         {
-            if (WlanEnumInterfaces(clientHandle, IntPtr.Zero, out listPtr) != ErrorSuccess || listPtr == IntPtr.Zero)
-                return guids;
+            error = WlanEnumInterfaces(clientHandle, IntPtr.Zero, out listPtr);
+
+            if (error != ErrorSuccess || listPtr == IntPtr.Zero)
+                return interfaces;
 
             // WLAN_INTERFACE_INFO_LIST: DWORD dwNumberOfItems; DWORD dwIndex; WLAN_INTERFACE_INFO[] entries.
             var numberOfItems = Marshal.ReadInt32(listPtr, 0);
@@ -320,12 +752,14 @@ public static class WlanApi
             for (var i = 0; i < numberOfItems; i++)
             {
                 var info = Marshal.PtrToStructure<WLAN_INTERFACE_INFO>(IntPtr.Add(arrayPtr, i * infoSize));
-                guids.Add(info.InterfaceGuid);
+                interfaces.Add((info.InterfaceGuid, info.strInterfaceDescription, info.isState));
             }
         }
         catch (Exception ex)
         {
             Log.Error("Error while enumerating Wi-Fi interfaces via wlanapi.dll.", ex);
+
+            error = ErrorGenFailure;
         }
         finally
         {
@@ -333,7 +767,7 @@ public static class WlanApi
                 WlanFreeMemory(listPtr);
         }
 
-        return guids;
+        return interfaces;
     }
 
     /// <summary>

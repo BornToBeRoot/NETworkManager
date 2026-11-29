@@ -13,7 +13,7 @@
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:DashboardSettingsViewModel}">
     <UserControl.Resources>
-        <converters:LatencyPositionToStringConverter x:Key="LatencyPositionToStringConverter" />
+        <converters:DashboardWidgetPositionToStringConverter x:Key="DashboardWidgetPositionToStringConverter" />
         <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />
     </UserControl.Resources>
     <StackPanel>
@@ -187,9 +187,6 @@
                 </Binding>
             </TextBox.Text>
         </TextBox>
-        <TextBlock Text="{x:Static localization:Strings.SpeedTest}" Style="{StaticResource HeaderTextBlock}" />
-        <mah:ToggleSwitch Header="{x:Static localization:Strings.ShowWidget}"
-                          IsOn="{Binding ShowSpeedTestWidget}" Margin="0,0,0,20" />
         <TextBlock Text="{x:Static localization:Strings.Latency}" Style="{StaticResource HeaderTextBlock}" />
         <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
             <mah:ToggleSwitch IsOn="{Binding ShowLatencyWidget}"
@@ -213,12 +210,12 @@
                 </Rectangle.Resources>
             </Rectangle>
         </StackPanel>
-        <ComboBox ItemsSource="{Binding LatencyPositions}" SelectedItem="{Binding LatencyPosition}"
+        <ComboBox ItemsSource="{Binding WidgetPositions}" SelectedItem="{Binding LatencyPosition}"
                   IsEnabled="{Binding ShowLatencyWidget}"
                   Width="250" HorizontalAlignment="Left" Margin="0,0,0,10">
             <ComboBox.ItemTemplate>
                 <DataTemplate>
-                    <TextBlock Text="{Binding Converter={StaticResource LatencyPositionToStringConverter}}" />
+                    <TextBlock Text="{Binding Converter={StaticResource DashboardWidgetPositionToStringConverter}, ConverterParameter={x:Static localization:Strings.NextToTheNetworkConnection}}" />
                 </DataTemplate>
             </ComboBox.ItemTemplate>
         </ComboBox>
@@ -349,6 +346,41 @@
                 </Grid>
             </Button.Content>
         </Button>
+        <TextBlock Text="{x:Static localization:Strings.SpeedTest}" Style="{StaticResource HeaderTextBlock}" />
+        <mah:ToggleSwitch Header="{x:Static localization:Strings.ShowWidget}"
+                          IsOn="{Binding ShowSpeedTestWidget}" Margin="0,0,0,20" />
+        <TextBlock Text="{x:Static localization:Strings.WiFi}" Style="{StaticResource HeaderTextBlock}" />
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <mah:ToggleSwitch IsOn="{Binding ShowWiFiWidget}"
+                              Header="{x:Static localization:Strings.ShowWidget}" />
+            <Rectangle Width="24" Height="24" VerticalAlignment="Top"
+                       ToolTip="{x:Static localization:Strings.HelpMessage_ShowWiFiWidget}"
+                       Style="{StaticResource HelpImageRectangle}" Margin="10,0,0,0">
+                <Rectangle.Resources>
+                    <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
+                </Rectangle.Resources>
+            </Rectangle>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="{x:Static localization:Strings.Position}"
+                       Style="{DynamicResource DefaultTextBlock}" />
+            <Rectangle Width="24" Height="24"
+                       ToolTip="{x:Static localization:Strings.HelpMessage_WiFiPosition}"
+                       Style="{StaticResource HelpImageRectangle}" Margin="10,0,0,0">
+                <Rectangle.Resources>
+                    <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
+                </Rectangle.Resources>
+            </Rectangle>
+        </StackPanel>
+        <ComboBox ItemsSource="{Binding WidgetPositions}" SelectedItem="{Binding WiFiPosition}"
+                  IsEnabled="{Binding ShowWiFiWidget}"
+                  Width="250" HorizontalAlignment="Left" Margin="0,0,0,20">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding Converter={StaticResource DashboardWidgetPositionToStringConverter}, ConverterParameter={x:Static localization:Strings.NextToTheSpeedTest}}" />
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
         <TextBlock Text="{x:Static localization:Strings.IPGeolocation}" Style="{StaticResource HeaderTextBlock}" />
         <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
             <mah:ToggleSwitch IsOn="{Binding ShowIPGeolocationWidget}"

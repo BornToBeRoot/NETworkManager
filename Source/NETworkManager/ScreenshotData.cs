@@ -366,11 +366,56 @@ public static class ScreenshotData
 
     #endregion
 
+    #region WiFi
+
+    /// <summary>
+    /// Creates the connection of the WiFi widget: a home network on 5 GHz (WiFi 6) with a good signal. The BSSID is
+    /// locally administered (02-...), so it doesn't belong to a real vendor.
+    /// </summary>
+    public static WiFiConnectionInfo CreateWiFiConnection()
+    {
+        return new WiFiConnectionInfo
+        {
+            AdapterDescription = "Example Wi-Fi 6 Wireless Adapter",
+            Ssid = "Home-WiFi",
+            Bssid = "02:00:5E:10:00:01",
+            Rssi = -54,
+            SignalQuality = 92,
+            Radio = WiFiRadio.GHz5,
+            Channel = 36,
+            ChannelFrequencyInMegahertz = 5180,
+            ChannelBandwidth = 80,
+            PhyKind = "802.11ax",
+            NetworkAuthenticationType = "WPA3 Personal (SAE)",
+            ReceiveRate = 1201,
+            TransmitRate = 1201
+        };
+    }
+
+    /// <summary>
+    /// Creates the signal quality of the last minute of the WiFi widget (one value every 2 seconds, ending now): around
+    /// 92 % (-54 dBm) with a small variation.
+    /// </summary>
+    public static IEnumerable<WiFiSignalPoint> CreateWiFiSignalSamples()
+    {
+        var now = DateTime.UtcNow; // like the widget (time window in UTC)
+
+        for (var i = 30; i >= 0; i--)
+        {
+            var signalQuality = (int)Math.Round(90 + 2 * Math.Sin(i * 0.7) + 1.5 * Math.Cos(i * 1.9));
+
+            yield return new WiFiSignalPoint(now.AddSeconds(-i * 2), signalQuality,
+                WiFi.ConvertSignalQualityToRssi(signalQuality));
+        }
+    }
+
+    #endregion
+
     #region Latency
 
     /// <summary>
-    /// Creates the pings of the last minute of a latency target (like the default targets: the gateway, Cloudflare,
-    /// Google and Quad9): a reply every 2 seconds with a few milliseconds of variation, ending now.
+    /// Creates the pings of the last minute of a latency target (like the default targets: the gateway, Cloudflare and
+    /// Google): a reply every 2 seconds with a few milliseconds of variation, ending now.
     /// </summary>
     /// <param name="index">Index of the target in the list (without the gateway), each has its own latency.</param>
     /// <param name="isGateway">The default gateway: mostly below 1 ms (shown as "&lt;1 ms"), some 1 ms replies.</param>

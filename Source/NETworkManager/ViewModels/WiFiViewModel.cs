@@ -1124,31 +1124,42 @@ public class WiFiViewModel : ViewModelBase
     }
 
     /// <summary>
-    ///     Builds the colored signal-quality bands (Cisco/MetaGeek thresholds), identical for all
-    ///     bands. Returns fresh instances so they are not shared between charts.
+    ///     Builds the colored signal-quality bands, identical for all bands: good, fair and weak with the thresholds of
+    ///     <see cref="WiFi.GetSignalStrength" /> (like the status dot in the list and the WiFi widget of the dashboard)
+    ///     in the status colors of the theme. Returns fresh instances so they are not shared between charts.
     /// </summary>
     private static RectangularSection[] BuildSections()
     {
-        // Thresholds in 0..100 space (dBm + 100): -30 -> 70, -67 -> 33, -70 -> 30, -80 -> 20.
-        return
+        // Thresholds in 0..100 space (dBm + 100): -67 -> 33, -75 -> 25.
+        RectangularSection[] sections =
         [
-            NewSection(70, 100, "#5EA4BF"), // Excellent (>= -30 dBm)
-            NewSection(33, 70, "#badc58"), // Good (-67…-30 dBm)
-            NewSection(30, 33, "#f9ca24"), // Reliable (-70…-67 dBm)
-            NewSection(20, 30, "#FF970D"), // Weak (-80…-70 dBm)
-            NewSection(0, 20, "#A4442B") // Poor (< -80 dBm)
+            new() { Yi = WiFi.SignalStrengthGoodThreshold + SignalOffset, Yj = 100 }, // Good (>= -67 dBm)
+            new()
+            {
+                Yi = WiFi.SignalStrengthFairThreshold + SignalOffset, Yj = WiFi.SignalStrengthGoodThreshold + SignalOffset
+            }, // Fair (-75…-67 dBm)
+            new() { Yi = 0, Yj = WiFi.SignalStrengthFairThreshold + SignalOffset } // Weak (< -75 dBm)
         ];
+
+        ApplySectionColors(sections);
+
+        return sections;
     }
 
-    private static RectangularSection NewSection(double yi, double yj, string color)
+    /// <summary>
+    ///     Sets the fill of the signal-quality bands (see <see cref="BuildSections" />) for the current theme: the status
+    ///     colors success / warning / error, transparent.
+    /// </summary>
+    /// <param name="sections">Bands good, fair and weak.</param>
+    private static void ApplySectionColors(RectangularSection[] sections)
     {
-        return new RectangularSection
-        {
-            Yi = yi,
-            Yj = yj,
-            Fill = new SolidColorPaint(SKColor.Parse(color).WithAlpha(0x40))
-        };
+        sections[0].Fill = SectionFill(AppearanceManager.StatusSuccessBrushKey, SKColor.Parse("#badc58"));
+        sections[1].Fill = SectionFill(AppearanceManager.StatusWarningBrushKey, SKColor.Parse("#f1b856"));
+        sections[2].Fill = SectionFill(AppearanceManager.StatusErrorBrushKey, SKColor.Parse("#e5605a"));
     }
+
+    private static SolidColorPaint SectionFill(string resourceKey, SKColor fallback) =>
+        new(ChartColors.FromResource(resourceKey, fallback).WithAlpha(0x40));
 
     /// <summary>
     ///     Builds a line series and a matching legend entry for a single network, rendered as a
@@ -1227,7 +1238,7 @@ public class WiFiViewModel : ViewModelBase
         new(Color.FromArgb(color.Alpha, color.Red, color.Green, color.Blue));
 
     /// <summary>
-    ///     Sets the colors of the channel charts (axes, networks, legend) for the current theme.
+    ///     Sets the colors of the channel charts (axes, signal-quality bands, networks, legend) for the current theme.
     /// </summary>
     private void ApplyChartColors()
     {
@@ -1235,6 +1246,8 @@ public class WiFiViewModel : ViewModelBase
         {
             foreach (var axis in chart.XAxes.Concat(chart.YAxes))
                 ChartColors.ApplyAxisColors(axis);
+
+            ApplySectionColors(chart.Sections);
 
             var legend = new List<WiFiChannelLegendEntry>();
 

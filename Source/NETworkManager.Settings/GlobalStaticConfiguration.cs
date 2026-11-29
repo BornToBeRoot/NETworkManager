@@ -153,18 +153,19 @@ public static class GlobalStaticConfiguration
     public static bool Dashboard_CheckIPApiIPGeolocation => false; // Opt-in: sends the IP address to ip-api.com
     public static bool Dashboard_CheckIPApiDNSResolver => false; // Opt-in: sends the IP address to ip-api.com
     public static bool Dashboard_CheckLatency => false; // Opt-in: pings continuously
-    public static LatencyPosition Dashboard_LatencyPosition => LatencyPosition.NextToSpeedTest;
+    public static DashboardWidgetPosition Dashboard_LatencyWidgetPosition => DashboardWidgetPosition.NextToOtherWidget;
     public static int Dashboard_LatencyInterval => 2; // s
     public static bool Dashboard_LatencyPingGateway => true;
 
     public static List<LatencyTargetInfo> Dashboard_LatencyTargets =>
     [
         new("Cloudflare", "1.1.1.1"),
-        new("Google", "8.8.8.8"),
-        new("Quad9", "9.9.9.9")
+        new("Google", "8.8.8.8")
     ];
 
     public static bool Dashboard_ShowNetworkConnectionWidget => true;
+    public static bool Dashboard_ShowWiFiWidget => true;
+    public static DashboardWidgetPosition Dashboard_WiFiWidgetPosition => DashboardWidgetPosition.NextToOtherWidget;
     public static bool Dashboard_ShowLatencyWidget => true;
     public static bool Dashboard_ShowSpeedTestWidget => true;
     public static bool Dashboard_ShowIPGeolocationWidget => true;
@@ -184,6 +185,17 @@ public static class GlobalStaticConfiguration
     ///     check.
     /// </summary>
     public static TimeSpan Dashboard_RecheckInterval => TimeSpan.FromSeconds(60);
+
+    /// <summary>
+    ///     Interval in which the WiFi widget reads the current connection (no scan, see
+    ///     <c>WiFi.GetCurrentConnection</c>).
+    /// </summary>
+    public static TimeSpan Dashboard_WiFiInterval => TimeSpan.FromSeconds(2);
+
+    /// <summary>
+    ///     Time window of the signal chart of the WiFi widget.
+    /// </summary>
+    public static TimeSpan Dashboard_WiFiWindow => TimeSpan.FromSeconds(60);
 
     /// <summary>
     ///     Time window of the chart and the statistics of the latency widget.

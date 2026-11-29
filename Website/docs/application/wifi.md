@@ -56,11 +56,12 @@ A refresh (manual, automatic or after connecting) keeps the networks and the sel
 | **Since last scan** | Change since the previous scan, see [Changes since the last scan](#changes-since-the-last-scan) (only if the networks are compared with one)                               |
 | **SSID**            | Name of the network, `Hidden Network` for a hidden network                                                                                                                   |
 | **Connected**       | The selected adapter is connected to this access point                                                                                                                      |
+| **Link speed**      | Receive / transmit rate of the connection, negotiated with the access point (only for the connected access point, not the measured throughput)                                |
 | **Security**        | Authentication, e.g. `WPA2 Personal (PSK)`, `WPA3 Personal (SAE)`, `WPA2 Enterprise`, `OWE`, `Open`                                                                          |
 | **Frequency**       | Frequency of the primary channel (e.g. `5.18 GHz`)                                                                                                                           |
 | **Channel**         | Primary channel (where the access point sends its beacons, e.g. `36`)                                                                                                        |
 | **Channel width**   | Channel width (`20`, `40`, `80`, `160` or `320 MHz`), read from the beacon of the access point. If it can't be read, it is estimated from the band and the WiFi standard and shown as `~80 MHz` (the tooltip explains it) |
-| **Signal strength** | Received signal strength (RSSI) in dBm                                                                                                                                       |
+| **Signal strength** | Received signal strength (RSSI) in dBm, with a dot: green from -67 dBm (good, also for voice and video calls), yellow from -75 dBm (usable), red below (weak), like the [WiFi widget](dashboard.md#wifi) of the dashboard |
 | **Authentication**  | Authentication type as reported by Windows (e.g. `RsnaPsk`)                                                                                                                  |
 | **Encryption**      | Encryption type as reported by Windows (e.g. `Ccmp`)                                                                                                                         |
 | **BSSID**           | MAC address of the access point (e.g. `AA:BB:CC:DD:EE:FF`)                                                                                                                   |
@@ -108,7 +109,7 @@ The status of the connection (`Connecting to ...`, the result or the error) is s
 
 ### Export
 
-**Export...** exports the networks as CSV, XML or JSON: **all** exports the networks shown (filtered by band and search) in the order shown, **selected** the selected networks in the order shown. Columns / elements in the order of the grid: `Ssid`, `IsConnected`, `Security`, `ChannelCenterFrequencyInKilohertz`, `Channel`, `ChannelWidth` (MHz), `ChannelWidthEstimated`, `SignalBars`, `NetworkRssiInDecibelMilliwatts`, `NetworkAuthenticationType`, `NetworkEncryptionType`, `Bssid`, `Vendor`, `PhyKind`, `NetworkKind`, `IsWiFiDirect`, `BeaconInterval` (ms), `Uptime` (s) and `Change`, see [Export format](../faq/export-format.md).
+**Export...** exports the networks as CSV, XML or JSON: **all** exports the networks shown (filtered by band and search) in the order shown, **selected** the selected networks in the order shown. Columns / elements in the order of the grid: `Ssid`, `IsConnected`, `ReceiveRate` / `TransmitRate` (link speed in Mbit/s, only for the connected access point), `Security`, `ChannelCenterFrequencyInKilohertz`, `Channel`, `ChannelWidth` (MHz), `ChannelWidthEstimated`, `SignalBars`, `NetworkRssiInDecibelMilliwatts`, `NetworkAuthenticationType`, `NetworkEncryptionType`, `Bssid`, `Vendor`, `PhyKind`, `NetworkKind`, `IsWiFiDirect`, `BeaconInterval` (ms), `Uptime` (s) and `Change`, see [Export format](../faq/export-format.md).
 
 ### Keyboard shortcuts
 
@@ -125,7 +126,7 @@ The charts are shown one below the other (scroll to see all):
 - **2.4 GHz** and **5 GHz**: one chart per band. The unused range between the channels 64 and 100 of the 5 GHz band is compressed.
 - **6 GHz**: the lower (channels 1 - 125) and the upper channels (129 - 233) in two charts. A network whose channel crosses the split (e.g. 320 MHz around channel 127) is shown in both.
 
-Each network is drawn as a band over its whole channel width (20, 40, 80, 160 or 320 MHz), centered on the center of the channel (e.g. 80 MHz with the primary channel 36 covers the channels 36 - 48), so overlapping networks can be identified. If the channel width is estimated, the network is drawn around its primary channel. The legend below each chart lists the networks with their color (SSID and BSSID). The background shows the signal quality: excellent (-30 dBm and better), good (-67 to -30 dBm), reliable (-70 to -67 dBm), weak (-80 to -70 dBm) and poor (below -80 dBm).
+Each network is drawn as a band over its whole channel width (20, 40, 80, 160 or 320 MHz), centered on the center of the channel (e.g. 80 MHz with the primary channel 36 covers the channels 36 - 48), so overlapping networks can be identified. If the channel width is estimated, the network is drawn around its primary channel. The legend below each chart lists the networks with their color (SSID and BSSID). The background shows the signal quality like the status dot of the **Signal strength** column: good (green, -67 dBm and better), fair (yellow, -75 to -67 dBm) and weak (red, below -75 dBm).
 
 The charts show all networks of the last scan: the band filter, the search and the gone networks don't apply.
 

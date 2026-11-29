@@ -13,6 +13,9 @@ public static partial class ExportManager
     [
         new(nameof(WiFiNetworkInfo.AvailableNetwork.Ssid), x => x.AvailableNetwork.Ssid, true),
         new(nameof(WiFiNetworkInfo.IsConnected), x => x.IsConnected),
+        // Link speed in Mbit/s of the connected access point (empty for the others or if it could not be read)
+        new(nameof(WiFiNetworkInfo.ReceiveRate), x => x.HasLinkSpeed ? x.ReceiveRate : null),
+        new(nameof(WiFiNetworkInfo.TransmitRate), x => x.HasLinkSpeed ? x.TransmitRate : null),
         // Human-readable authentication type (e.g. "WPA2 Personal (PSK)")
         new("Security", x => x.NetworkAuthenticationType, true),
         new(nameof(WiFiNetworkInfo.AvailableNetwork.ChannelCenterFrequencyInKilohertz),

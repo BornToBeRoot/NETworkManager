@@ -6548,7 +6548,7 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Next to the speed test: on the right of the speed test (1/3 of the width), the targets one below the other. In a narrow window or without the speed test, the widget gets its own row below the speed test.
+        ///   Looks up a localized string similar to Next to the network connection: on the right of the network connection (1/3 of the width), the targets one below the other. In a narrow window, the widget gets its own row below the network connection; without the network connection, it spans the row.
         ///
         ///Own row: below the network connection, the targets side by side..
         /// </summary>
@@ -6872,6 +6872,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Shows the widget on the dashboard. It reads the current WiFi connection of this computer every 2 seconds while the dashboard is shown (no scan, nothing is sent). A hidden widget reads nothing..
+        /// </summary>
+        public static string HelpMessage_ShowWiFiWidget {
+            get {
+                return ResourceManager.GetString("HelpMessage_ShowWiFiWidget", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Tags help you organize profiles/Profiles by topics/projects. Multiple tags can be used with &quot;;&quot; be separated. Search by tags with &quot;tag=xxx&quot;..
         /// </summary>
         public static string HelpMessage_Tags {
@@ -6903,7 +6912,7 @@ namespace NETworkManager.Localization.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Pings the default gateway and the targets of the latency widget every few seconds while the dashboard is shown. The targets receive a ping (ICMP echo request).
         ///
-        ///Default targets: Cloudflare (1.1.1.1), Google (8.8.8.8) and Quad9 (9.9.9.9), can be changed in the settings..
+        ///Default targets: Cloudflare (1.1.1.1) and Google (8.8.8.8), can be changed in the settings..
         /// </summary>
         public static string HelpMessage_WelcomeCheckLatency {
             get {
@@ -6917,6 +6926,17 @@ namespace NETworkManager.Localization.Resources {
         public static string HelpMessage_WiFiChangesNotification {
             get {
                 return ResourceManager.GetString("HelpMessage_WiFiChangesNotification", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Next to the speed test: on the right of the speed test (1/3 of the width). In a narrow window, the widget gets its own row above the speed test; without the speed test, it spans the row.
+        ///
+        ///Own row: above the speed test..
+        /// </summary>
+        public static string HelpMessage_WiFiPosition {
+            get {
+                return ResourceManager.GetString("HelpMessage_WiFiPosition", resourceCulture);
             }
         }
         
@@ -7939,24 +7959,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Next to the speed test.
-        /// </summary>
-        public static string LatencyPosition_NextToSpeedTest {
-            get {
-                return ResourceManager.GetString("LatencyPosition_NextToSpeedTest", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Own row.
-        /// </summary>
-        public static string LatencyPosition_OwnRow {
-            get {
-                return ResourceManager.GetString("LatencyPosition_OwnRow", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to The maximum of {0} targets is reached. Delete a target to add another one..
         /// </summary>
         public static string LatencyTargetLimitReachedMessage {
@@ -7966,7 +7968,7 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Show the latency to your router and to targets on the internet or in your network (e.g. Cloudflare, Google and Quad9), updated live while the dashboard is shown.
+        ///   Looks up a localized string similar to Show the latency to your router and to targets on the internet or in your network (e.g. Cloudflare and Google), updated live while the dashboard is shown.
         ///The targets receive a ping (ICMP echo request) every few seconds..
         /// </summary>
         public static string LatencyWidgetDisabledMessage {
@@ -8251,6 +8253,24 @@ namespace NETworkManager.Localization.Resources {
         public static string Lime {
             get {
                 return ResourceManager.GetString("Lime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Link speed.
+        /// </summary>
+        public static string LinkSpeed {
+            get {
+                return ResourceManager.GetString("LinkSpeed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Receive / transmit rate of the connection to the access point (negotiated by the WiFi adapter, not the measured throughput)..
+        /// </summary>
+        public static string LinkSpeedToolTip {
+            get {
+                return ResourceManager.GetString("LinkSpeedToolTip", resourceCulture);
             }
         }
         
@@ -9659,6 +9679,24 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Next to the network connection.
+        /// </summary>
+        public static string NextToTheNetworkConnection {
+            get {
+                return ResourceManager.GetString("NextToTheNetworkConnection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Next to the speed test.
+        /// </summary>
+        public static string NextToTheSpeedTest {
+            get {
+                return ResourceManager.GetString("NextToTheSpeedTest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No.
         /// </summary>
         public static string No {
@@ -9809,6 +9847,15 @@ namespace NETworkManager.Localization.Resources {
         public static string NotChanged {
             get {
                 return ResourceManager.GetString("NotChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not connected to a WiFi network.
+        /// </summary>
+        public static string NotConnectedToAWiFiNetwork {
+            get {
+                return ResourceManager.GetString("NotConnectedToAWiFiNetwork", resourceCulture);
             }
         }
         
@@ -10349,6 +10396,15 @@ namespace NETworkManager.Localization.Resources {
         public static string OverwriteQuestion {
             get {
                 return ResourceManager.GetString("OverwriteQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Own row.
+        /// </summary>
+        public static string OwnRow {
+            get {
+                return ResourceManager.GetString("OwnRow", resourceCulture);
             }
         }
         
@@ -14552,6 +14608,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Signal quality.
+        /// </summary>
+        public static string SignalQuality {
+            get {
+                return ResourceManager.GetString("SignalQuality", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Signal strength.
         /// </summary>
         public static string SignalStrength {
@@ -16638,6 +16703,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The WiFi connection could not be read. See log file for more details..
+        /// </summary>
+        public static string WiFiConnectionCouldNotBeReadMessage {
+            get {
+                return ResourceManager.GetString("WiFiConnectionCouldNotBeReadMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Access to the network has been revoked.
         /// </summary>
         public static string WiFiConnectionStatus_AccessRevoked {
@@ -16706,6 +16780,44 @@ namespace NETworkManager.Localization.Resources {
         public static string WiFiNetworkChange_Changed {
             get {
                 return ResourceManager.GetString("WiFiNetworkChange_Changed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fair.
+        /// </summary>
+        public static string WiFiSignalStrength_Fair {
+            get {
+                return ResourceManager.GetString("WiFiSignalStrength_Fair", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Good.
+        /// </summary>
+        public static string WiFiSignalStrength_Good {
+            get {
+                return ResourceManager.GetString("WiFiSignalStrength_Good", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Weak.
+        /// </summary>
+        public static string WiFiSignalStrength_Weak {
+            get {
+                return ResourceManager.GetString("WiFiSignalStrength_Weak", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Starting with Windows 11 24H2, you’ll need to allow access to the Wi-Fi adapter.
+        ///
+        ///Open Windows Settings &gt; Privacy &amp; security &gt; Location and enable access for Desktop Apps / NETworkManager. The widget shows the connection a few seconds later, a restart is not needed..
+        /// </summary>
+        public static string WiFiWidgetAccessNotAvailableMessage {
+            get {
+                return ResourceManager.GetString("WiFiWidgetAccessNotAvailableMessage", resourceCulture);
             }
         }
         

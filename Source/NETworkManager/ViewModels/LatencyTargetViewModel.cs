@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Linq;
 using System.Net;
@@ -8,10 +7,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using LiveChartsCore;
-using LiveChartsCore.Defaults;
-using LiveChartsCore.Drawing;
 using LiveChartsCore.Kernel.Sketches;
-using LiveChartsCore.SkiaSharpView;
 using log4net;
 using NETworkManager.Controls;
 using NETworkManager.Localization;
@@ -47,14 +43,9 @@ public class LatencyTargetViewModel : ViewModelBase
     private readonly List<LatencySample> _samples = [];
 
     /// <summary>
-    /// Values of the chart (round-trip time, <c>null</c> for a lost ping: a gap in the line).
+    /// Chart of the pings in the time window (round-trip time, a gap for a lost ping).
     /// </summary>
-    private readonly ObservableCollection<DateTimePoint> _chartValues = [];
-
-    /// <summary>
-    /// X axis of the chart, the time window up to now.
-    /// </summary>
-    private readonly DateTimeAxis _xAxis = new(TimeSpan.FromSeconds(1), _ => string.Empty) { IsVisible = false };
+    private readonly LiveTimeChart _chart;
 
     /// <summary>
     /// Gets the name of the target (the host if no name is configured).
@@ -163,17 +154,17 @@ public class LatencyTargetViewModel : ViewModelBase
     /// <summary>
     /// Gets the series of the chart.
     /// </summary>
-    public ISeries[] Series { get; }
+    public ISeries[] Series => _chart.Series;
 
     /// <summary>
     /// Gets the X axis of the chart.
     /// </summary>
-    public ICartesianAxis[] XAxes { get; }
+    public ICartesianAxis[] XAxes => _chart.XAxes;
 
     /// <summary>
     /// Gets the Y axis of the chart (from 0 ms).
     /// </summary>
-    public ICartesianAxis[] YAxes { get; } = [new Axis { IsVisible = false, MinLimit = 0 }];
+    public ICartesianAxis[] YAxes => _chart.YAxes;
 
     #endregion
 
@@ -189,23 +180,7 @@ public class LatencyTargetViewModel : ViewModelBase
         Host = IsGateway ? Strings.Gateway : info.Host?.Trim();
         Name = IsGateway || string.IsNullOrWhiteSpace(info.Name) ? Host : info.Name.Trim();
 
-        XAxes = [_xAxis];
-
-        Series =
-        [
-            new LineSeries<DateTimePoint>
-            {
-                Name = Name,
-                Values = _chartValues,
-                GeometrySize = 0,
-                LineSmoothness = 0.3,
-                DataPadding = new LvcPoint(0, 0),
-                Stroke = ChartColors.LineStroke(ChartColors.Primary),
-                Fill = ChartColors.AreaFill(ChartColors.Primary)
-            }
-        ];
-
-        UpdateXAxis(DateTime.UtcNow);
+        _chart = new LiveTimeChart(Name, GlobalStaticConfiguration.Dashboard_LatencyWindow);
     }
 
     #endregion
@@ -416,10 +391,9 @@ public class LatencyTargetViewModel : ViewModelBase
     private void AddSample(LatencySample sample, System.Net.NetworkInformation.IPStatus status)
     {
         _samples.Add(sample);
-        _chartValues.Add(new DateTimePoint(sample.Timestamp, sample.IsSuccess ? sample.Time : null));
+        _chart.Add(sample.Timestamp, sample.IsSuccess ? sample.Time : null);
 
-        TrimToWindow(sample.Timestamp);
-        UpdateXAxis(sample.Timestamp);
+        LatencyStatistics.RemoveOutdated(_samples, sample.Timestamp, GlobalStaticConfiguration.Dashboard_LatencyWindow);
 
         Value = sample.IsSuccess
             ? FormatTime(sample.Time)
@@ -435,35 +409,15 @@ public class LatencyTargetViewModel : ViewModelBase
     /// </summary>
     private void ResumeHistory()
     {
-        var now = DateTime.UtcNow;
-
         ErrorMessage = null;
 
-        TrimToWindow(now);
-
-        if (_chartValues.Count > 0 && _chartValues[^1].Value != null)
-            _chartValues.Add(new DateTimePoint(_chartValues[^1].DateTime.AddMilliseconds(1), null));
-
-        UpdateXAxis(now);
+        LatencyStatistics.RemoveOutdated(_samples, DateTime.UtcNow, GlobalStaticConfiguration.Dashboard_LatencyWindow);
+        _chart.Resume();
 
         if (_samples.Count == 0)
             Value = "-/-";
 
         UpdateStatistics();
-    }
-
-    /// <summary>
-    /// Removes the pings and chart points older than the time window.
-    /// </summary>
-    private void TrimToWindow(DateTime now)
-    {
-        var window = GlobalStaticConfiguration.Dashboard_LatencyWindow;
-
-        LatencyStatistics.RemoveOutdated(_samples, now, window);
-
-        // Keep one point before the window, so the line starts at the left edge
-        while (_chartValues.Count > 1 && _chartValues[1].DateTime < now - window)
-            _chartValues.RemoveAt(0);
     }
 
     /// <summary>
@@ -504,11 +458,7 @@ public class LatencyTargetViewModel : ViewModelBase
     /// </summary>
     public void ApplyChartColors()
     {
-        if (Series[0] is not LineSeries<DateTimePoint> series)
-            return;
-
-        series.Stroke = ChartColors.LineStroke(ChartColors.Primary);
-        series.Fill = ChartColors.AreaFill(ChartColors.Primary);
+        _chart.ApplyColors();
     }
 
     /// <summary>
@@ -542,22 +492,12 @@ public class LatencyTargetViewModel : ViewModelBase
     private static string FormatTime(double? milliseconds) => LatencyStatistics.FormatTime(milliseconds);
 
     /// <summary>
-    /// Moves the X axis to the time window up to <paramref name="now" />.
-    /// </summary>
-    private void UpdateXAxis(DateTime now)
-    {
-        _xAxis.MinLimit = (now - GlobalStaticConfiguration.Dashboard_LatencyWindow).Ticks;
-        _xAxis.MaxLimit = now.Ticks;
-    }
-
-    /// <summary>
     /// Removes the pings, the value, the status and the error (e.g. the check was disabled).
     /// </summary>
     public void ClearHistory()
     {
         _samples.Clear();
-        _chartValues.Clear();
-        UpdateXAxis(DateTime.UtcNow);
+        _chart.Clear();
 
         Value = "-/-";
         StatusLevel = StatusLevel.None;

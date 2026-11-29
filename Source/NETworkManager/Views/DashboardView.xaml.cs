@@ -16,6 +16,7 @@ public partial class DashboardView
 
     // Widgets are created when they are shown the first time (e.g. a hidden IP API widget sends no request)
     private NetworkConnectionWidgetView _networkConnectionWidgetView;
+    private WiFiWidgetView _wiFiWidgetView;
     private LatencyWidgetView _latencyWidgetView;
     private IPApiIPGeolocationWidgetView _ipApiIPGeolocationWidgetView;
     private IPApiDNSResolverWidgetView _ipApiDNSResolverWidgetView;
@@ -32,11 +33,19 @@ public partial class DashboardView
     private bool _isOutdated;
 
     // Width the widgets of a row need to be shown side by side (2/3 + 1/3, see ArrangeRow). Otherwise the widgets of
-    // the row are shown one below the other with the full width. Both rows (speed test / latency, IP geolocation / DNS
-    // resolver) use the same width, so they switch together (from about 905 px) and the speed test and the IP
-    // geolocation always have the same width. Not a MinWidth of the widget: in its own row it gets the window width.
-    private const double FirstWidgetMinWidth = 600; // Speed test: three columns, IP geolocation: location and network
-    private const double SecondWidgetMinWidth = 280; // Latency: dot, name, value and a short chart per line
+    // the row are shown one below the other with the full width. All rows (network connection / latency, speed test /
+    // WiFi, IP geolocation / DNS resolver) use the same widths, so they switch together (from about 995 px) and
+    // the widgets of the rows always have the same widths. Not a MinWidth of the widget: in its own row it gets the
+    // window width.
+    private const double FirstWidgetMinWidth = 660; // Network connection: three parts with IP addresses
+    private const double SecondWidgetMinWidth = 280; // Latency: dot, name, value and a short chart per line; WiFi
+
+    /// <summary>
+    ///     Width from which a widget shows its values in two columns (WiFi: channel and link speed next to the other
+    ///     values, latency next to the network connection: the targets), the same for all widgets: its own row, or 1/3 of a big
+    ///     screen.
+    /// </summary>
+    public const double TwoColumnsMinWidth = 560;
 
     /// <summary>
     ///     The rows are shown side by side at the current width: the layout is only arranged again when this changes,
@@ -56,7 +65,7 @@ public partial class DashboardView
 
         // Show the widgets
         ApplyWidgetSettings();
-        UpdateLatency();
+        UpdateLiveWidgets();
 
         // Side by side or one below the other: only when a row changes, not on every resize
         StackPanelWidgets.SizeChanged += (_, e) =>
@@ -81,7 +90,7 @@ public partial class DashboardView
 
         // The widgets may have been shown or hidden in the settings
         ApplyWidgetSettings();
-        UpdateLatency();
+        UpdateLiveWidgets();
 
         CheckWidgetsIfOutdated();
     }
@@ -95,16 +104,16 @@ public partial class DashboardView
             return;
 
         CheckWidgetsIfOutdated();
-        UpdateLatency();
+        UpdateLiveWidgets();
     }
 
     /// <summary>
-    ///     Called by the main window when it is minimized or hidden to the tray: the latency widget stops
-    ///     pinging (no live values in the background).
+    ///     Called by the main window when it is minimized or hidden to the tray: the live widgets (latency, WiFi) stop
+    ///     (no live values in the background).
     /// </summary>
     public void OnMainWindowHidden()
     {
-        UpdateLatency();
+        UpdateLiveWidgets();
     }
 
     public void OnViewHide()
@@ -113,7 +122,7 @@ public partial class DashboardView
 
         _viewModel.OnViewHide();
 
-        UpdateLatency();
+        UpdateLiveWidgets();
     }
 
     /// <summary>
@@ -131,6 +140,8 @@ public partial class DashboardView
         // Resolve the host names again and remove the history (another route, e.g. a VPN) - only while it runs, it
         // starts fresh anyway when the dashboard is shown again
         _latencyWidgetView?.Restart();
+
+        // The WiFi widget keeps its signal chart (e.g. a VPN connects), it starts fresh with another WiFi network
     }
 
     /// <summary>
@@ -176,6 +187,7 @@ public partial class DashboardView
 
         _networkConnectionWidgetView = ShowWidget(ContentControlNetworkConnection,
             settings.Dashboard_ShowNetworkConnectionWidget, _networkConnectionWidgetView);
+        _wiFiWidgetView = ShowWidget(ContentControlWiFi, settings.Dashboard_ShowWiFiWidget, _wiFiWidgetView);
         _latencyWidgetView = ShowWidget(ContentControlLatency,
             settings.Dashboard_ShowLatencyWidget, _latencyWidgetView);
         _speedTestWidgetView = ShowWidget(ContentControlSpeedTest, settings.Dashboard_ShowSpeedTestWidget,
@@ -198,16 +210,22 @@ public partial class DashboardView
 
         _isSideBySide = IsSideBySide(StackPanelWidgets.ActualWidth);
 
-        // Next to the speed test (right, 1/3) if the dashboard is wide enough, otherwise its own row below the speed
-        // test. Own row: above the speed test (below the network connection).
-        var isNextToSpeedTest = settings.Dashboard_LatencyPosition == LatencyPosition.OwnRow
-            ? ArrangeRow(GridSpeedTestLatency, ContentControlLatency, ContentControlSpeedTest, false)
-            : ArrangeRow(GridSpeedTestLatency, ContentControlSpeedTest, ContentControlLatency,
-                _isSideBySide);
+        // Latency next to the network connection (right, 1/3) if the dashboard is wide enough, otherwise its own row
+        // below the network connection; also with the position "own row"
+        var isLatencyNextToOtherWidget = ArrangeRow(GridNetworkConnectionLatency, ContentControlNetworkConnection,
+            ContentControlLatency,
+            settings.Dashboard_LatencyWidgetPosition == DashboardWidgetPosition.NextToOtherWidget && _isSideBySide);
 
-        // Next to the speed test the targets are always one below the other (not decided by the width of the widget:
-        // 1/3 of a maximized window is wide enough for them side by side)
-        _latencyWidgetView?.SetNextToOtherWidget(isNextToSpeedTest);
+        // Next to the network connection the targets are always one below the other (not decided by the width of the
+        // widget: 1/3 of a maximized window is wide enough for them side by side)
+        _latencyWidgetView?.SetNextToOtherWidget(isLatencyNextToOtherWidget);
+
+        // WiFi next to the speed test (right, 1/3) if the dashboard is wide enough, otherwise its own row above the
+        // speed test (the live values before the test that only runs when started), like the position "own row"
+        if (settings.Dashboard_WiFiWidgetPosition == DashboardWidgetPosition.NextToOtherWidget && _isSideBySide)
+            ArrangeRow(GridSpeedTestWiFi, ContentControlSpeedTest, ContentControlWiFi, true);
+        else
+            ArrangeRow(GridSpeedTestWiFi, ContentControlWiFi, ContentControlSpeedTest, false);
 
         // IP geolocation (2/3) and DNS resolver (1/3) side by side if the dashboard is wide enough (the DNS resolver
         // is too narrow otherwise), the remaining one spans the row
@@ -215,7 +233,7 @@ public partial class DashboardView
 
         // Gap of 10 between the visible widgets (not below the last one, the scroll viewer has a margin of 10)
         var visibleWidgets = new FrameworkElement[]
-                { ContentControlNetworkConnection, GridSpeedTestLatency, GridIPApi }
+                { GridNetworkConnectionLatency, GridSpeedTestWiFi, GridIPApi }
             .Where(x => x.Visibility == Visibility.Visible)
             .ToList();
 
@@ -273,18 +291,25 @@ public partial class DashboardView
     }
 
     /// <summary>
-    ///     Starts the pings of the latency widget while it is shown and enabled, the dashboard is the selected
-    ///     application and the main window is shown (not minimized, not in the tray); stops them otherwise.
+    ///     Starts the live widgets while they are shown (and enabled), the dashboard is the selected application and the
+    ///     main window is shown (not minimized, not in the tray); stops them otherwise: the pings of the latency widget
+    ///     and the reads of the WiFi widget.
     /// </summary>
-    private void UpdateLatency()
+    private void UpdateLiveWidgets()
     {
         var settings = SettingsManager.Current;
+        var isShown = _isViewVisible && IsMainWindowShown();
 
-        if (_isViewVisible && IsMainWindowShown() && settings.Dashboard_ShowLatencyWidget &&
-            settings.Dashboard_CheckLatency)
+        if (isShown && settings.Dashboard_ShowLatencyWidget && settings.Dashboard_CheckLatency)
             _latencyWidgetView?.Start();
         else
             _latencyWidgetView?.Stop();
+
+        // Local data only (nothing is sent): no check setting
+        if (isShown && settings.Dashboard_ShowWiFiWidget)
+            _wiFiWidgetView?.Start();
+        else
+            _wiFiWidgetView?.Stop();
     }
 
     /// <summary>
@@ -348,10 +373,11 @@ public partial class DashboardView
         if (e.PropertyName != null && CheckSettings.Contains(e.PropertyName) && !isEnabledInWidget)
             _isOutdated = true;
 
-        // Latency: start / stop right away (e.g. the "Enable" button of the widget, or hidden in the settings)
+        // Live widgets: start / stop right away (e.g. the "Enable" button of the latency widget, or hidden in the
+        // settings)
         if (e.PropertyName is nameof(SettingsInfo.Dashboard_ShowLatencyWidget)
-            or nameof(SettingsInfo.Dashboard_CheckLatency))
-            UpdateLatency();
+            or nameof(SettingsInfo.Dashboard_CheckLatency) or nameof(SettingsInfo.Dashboard_ShowWiFiWidget))
+            UpdateLiveWidgets();
 
         // A hidden speed test widget doesn't measure (no data is transferred in the background): cancel it right away,
         // the dashboard is hidden while the settings are open
