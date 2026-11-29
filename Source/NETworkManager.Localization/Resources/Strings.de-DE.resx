@@ -2090,11 +2090,11 @@ Wenn dir das Tool gefällt, kannst du die Entwicklung unterstützen – durch ei
 URL: https://api.github.com/</value>
   </data>
   <data name="HelpMessage_CheckPublicIPAddress" xml:space="preserve">
-    <value>Requests your public IP address with every check of the network connection (dashboard and status window) to show it and to see if the internet is reachable. The service receives your IP address.
+    <value>Fragt bei jeder Prüfung der Netzwerkverbindung (Dashboard und Statusfenster) Ihre öffentliche IP-Adresse ab, um sie anzuzeigen und zu prüfen, ob das Internet erreichbar ist. Der Dienst erhält Ihre IP-Adresse.
 
-Default: ipify.org (https://api.ipify.org and https://api6.ipify.org), can be changed in the settings.
+Standard: ipify.org (https://api.ipify.org und https://api6.ipify.org), kann in den Einstellungen geändert werden.
 
-If the ping and the public IP address check are disabled, only the internet connectivity reported by Windows is used.</value>
+Wenn der Ping und die Prüfung der öffentlichen IP-Adresse deaktiviert sind, wird nur die von Windows gemeldete Internetverbindung verwendet.</value>
   </data>
   <data name="Privacy" xml:space="preserve">
     <value>Privatsphäre</value>
@@ -2185,7 +2185,7 @@ ist deaktiviert!</value>
     <value>Benutzerdefinierte IPv4-Adressen-API verwenden</value>
   </data>
   <data name="HelpMessage_CustomPublicIPv4AddressAPI" xml:space="preserve">
-    <value>URL to a web service that can be reached via http or https and returns an IPv4 address e.g., "xx.xx.xx.xx" as response (plain text, or a JSON object with the address as a string value).</value>
+    <value>URL zu einem Webdienst, der über http oder https erreichbar ist und als Antwort eine IPv4-Adresse, z. B. „xx.xx.xx.xx“, zurückgibt (reiner Text oder ein JSON-Objekt mit der Adresse als Zeichenkette).</value>
   </data>
   <data name="CouldNotParsePublicIPAddressFromXXXMessage" xml:space="preserve">
     <value>Öffentliche IP-Adresse von "{0}" konnte nicht geparsed! Versuchen Sie es mit einem anderen Dienst oder verwenden Sie die Standardeinstellung ...</value>
@@ -3090,10 +3090,10 @@ Aktivieren Sie die Verschlüsselung der Profildatei in Einstellungen&gt;Profile,
     <value>Geben Sie eine gültige IPv6-Adresse ein!</value>
   </data>
   <data name="HelpMessage_PublicIPv4Address" xml:space="preserve">
-    <value>Public IPv4 address (not the one of your computer) that is pinged to check the internet connection (if enabled). The route to it is used to detect the local IPv4 address (of the network adapter that is used for the internet), nothing is sent for this.</value>
+    <value>Öffentliche IPv4-Adresse (nicht die Ihres Computers), die angepingt wird, um die Internetverbindung zu prüfen (falls aktiviert). Die Route dorthin wird verwendet, um die lokale IPv4-Adresse zu ermitteln (des Netzwerkadapters, der für das Internet verwendet wird). Dafür wird nichts gesendet.</value>
   </data>
   <data name="HelpMessage_PublicIPv6Address" xml:space="preserve">
-    <value>Public IPv6 address (not the one of your computer) that is pinged to check the internet connection (if enabled). The route to it is used to detect the local IPv6 address (of the network adapter that is used for the internet), nothing is sent for this.</value>
+    <value>Öffentliche IPv6-Adresse (nicht die Ihres Computers), die angepingt wird, um die Internetverbindung zu prüfen (falls aktiviert). Die Route dorthin wird verwendet, um die lokale IPv6-Adresse zu ermitteln (des Netzwerkadapters, der für das Internet verwendet wird). Dafür wird nichts gesendet.</value>
   </data>
   <data name="PublicIPv4Address" xml:space="preserve">
     <value>Öffentliche IPv4-Adresse</value>
@@ -3324,7 +3324,7 @@ Wenn die Option wieder deaktiviert wird, werden die Werte nicht mehr verändert.
     <value>SNTP-Server(s)</value>
   </data>
   <data name="HelpMessage_CustomPublicIPv6AddressAPI" xml:space="preserve">
-    <value>URL to a web service that can be reached via http or https and returns an IPv6 address e.g., "xxxx:xx:xxx::xx" as response (plain text, or a JSON object with the address as a string value).</value>
+    <value>URL zu einem Webdienst, der über http oder https erreichbar ist und als Antwort eine IPv6-Adresse, z. B. „xxxx:xx:xxx::xx“, zurückgibt (reiner Text oder ein JSON-Objekt mit der Adresse als Zeichenkette).</value>
   </data>
   <data name="IPEndPoint" xml:space="preserve">
     <value>IP-Endpunkt</value>
@@ -3726,17 +3726,17 @@ Wenn die Option wieder deaktiviert wird, werden die Werte nicht mehr verändert.
     <value>Karte anzeigen</value>
   </data>
   <data name="HelpMessage_CheckDNSResolver" xml:space="preserve">
-    <value>Requests the DNS server that resolves your requests from edns.ip-api.com with every check. ip-api.com receives your IP address and the IP address of your DNS server.
+    <value>Fragt bei jeder Prüfung bei edns.ip-api.com den DNS-Server ab, der Ihre Anfragen auflöst. ip-api.com erhält Ihre IP-Adresse und die IP-Adresse Ihres DNS-Servers.
 
 URL: https://edns.ip-api.com/</value>
   </data>
   <data name="HelpMessage_CheckIPGeolocation" xml:space="preserve">
-    <value>Requests the location and the internet provider of your public IP address from ip-api.com with every check. ip-api.com receives your IP address (http, not encrypted).
+    <value>Fragt bei jeder Prüfung bei ip-api.com den Standort und den Internetanbieter Ihrer öffentlichen IP-Adresse ab. ip-api.com erhält Ihre IP-Adresse (http, nicht verschlüsselt).
 
 URL: http://ip-api.com/</value>
   </data>
   <data name="WelcomePrivacyMessage" xml:space="preserve">
-    <value>Some features use third-party services. You can turn them off below. NETworkManager doesn't collect any data, nothing is sent to the developers.</value>
+    <value>Einige Funktionen nutzen Drittanbieter-Dienste. Sie können sie unten deaktivieren. NETworkManager sammelt keine Daten, es wird nichts an die Entwickler gesendet.</value>
   </data>
   <data name="CheckingDNSResolverDots" xml:space="preserve">
     <value>Prüfe DNS-Resolver...</value>
@@ -5692,229 +5692,227 @@ Scan starten?</value>
     <value>Das Profil „{0}" wurde nicht geladen, weil gerade eine Konfiguration angewendet wird. Führe den Befehl erneut aus, wenn sie abgeschlossen ist.</value>
   </data>
   <data name="SearchingNetworkAdaptersDots" xml:space="preserve">
-    <value>Searching for network adapters...</value>
+    <value>Suche nach Netzwerkadaptern...</value>
   </data>
   <data name="ConnectionCheckReason_NoIPv4Address" xml:space="preserve">
-    <value>No IPv4 address.</value>
+    <value>Keine IPv4-Adresse.</value>
   </data>
   <data name="ConnectionCheckReason_IPv4LinkLocal" xml:space="preserve">
-    <value>Link-local address (169.254.x.x): the network adapter did not get an IPv4 address from a DHCP server.</value>
+    <value>Link-Local-Adresse (169.254.x.x): Der Netzwerkadapter hat keine IPv4-Adresse von einem DHCP-Server erhalten.</value>
   </data>
   <data name="ConnectionCheckReason_NoRoute" xml:space="preserve">
-    <value>No route to the internet (no default gateway). The address of the first active network adapter is shown.</value>
+    <value>Keine Route ins Internet (kein Standardgateway). Die Adresse des ersten aktiven Netzwerkadapters wird angezeigt.</value>
   </data>
   <data name="ConnectionCheckReason_IPv6NotAvailable" xml:space="preserve">
-    <value>No IPv6 connection. The network or the internet provider may not support IPv6.</value>
+    <value>Keine IPv6-Verbindung. Das Netzwerk oder der Internetanbieter unterstützt IPv6 möglicherweise nicht.</value>
   </data>
   <data name="ConnectionCheckReason_NoIPAddressToResolve" xml:space="preserve">
-    <value>No IP address to resolve.</value>
+    <value>Keine IP-Adresse zum Auflösen.</value>
   </data>
   <data name="ConnectionCheckReason_PTRNotFound" xml:space="preserve">
-    <value>No DNS record (PTR) found for the IP address. Many networks don't have one, this is not an error.</value>
+    <value>Kein DNS-Eintrag (PTR) für die IP-Adresse gefunden. Viele Netzwerke haben keinen, das ist kein Fehler.</value>
   </data>
   <data name="ConnectionCheckReason_DNSError" xml:space="preserve">
-    <value>The DNS server did not answer or returned an error.</value>
+    <value>Der DNS-Server hat nicht geantwortet oder einen Fehler zurückgegeben.</value>
   </data>
   <data name="ConnectionCheckReason_NoGateway" xml:space="preserve">
-    <value>No default gateway found on the network adapter (e.g. a VPN connection without a gateway).</value>
+    <value>Kein Standardgateway am Netzwerkadapter gefunden (z. B. bei einer VPN-Verbindung ohne Gateway).</value>
   </data>
   <data name="ConnectionCheckReason_GatewayNoReply" xml:space="preserve">
-    <value>The gateway did not reply to the ping. It may be offline or block ICMP.</value>
+    <value>Das Gateway hat nicht auf den Ping geantwortet. Es ist möglicherweise offline oder blockiert ICMP.</value>
   </data>
   <data name="ConnectionCheckReason_PublicIPAddressPrivate" xml:space="preserve">
-    <value>The API returned a private IP address instead of the public one (e.g. the page of a hotspot / captive portal or a proxy).</value>
+    <value>Die API hat statt der öffentlichen eine private IP-Adresse zurückgegeben (z. B. die Seite eines Hotspots / Captive Portals oder eines Proxys).</value>
   </data>
   <data name="ConnectionCheckReason_PublicIPAddressRequestFailed" xml:space="preserve">
-    <value>The public IP address could not be requested from the API (no answer, an error or no IP address in the answer).</value>
+    <value>Die öffentliche IP-Adresse konnte nicht von der API abgefragt werden (keine Antwort, ein Fehler oder keine IP-Adresse in der Antwort).</value>
   </data>
   <data name="ConnectionCheckReason_NameResolutionFailed" xml:space="preserve">
-    <value>The name of the public IP address API could not be resolved. Check the DNS server.</value>
+    <value>Der Name der API für die öffentliche IP-Adresse konnte nicht aufgelöst werden. Prüfen Sie den DNS-Server.</value>
   </data>
   <data name="ConnectionCheckReason_CaptivePortal" xml:space="preserve">
-    <value>Windows reports limited internet access (e.g. a hotspot / captive portal that requires a sign-in).</value>
+    <value>Windows meldet eingeschränkten Internetzugang (z. B. einen Hotspot / ein Captive Portal, das eine Anmeldung verlangt).</value>
   </data>
   <data name="ConnectionCheckReason_InternetAccessReportedByWindows" xml:space="preserve">
-    <value>The ping or the public IP address check failed, but Windows reports internet access. ICMP or the API may be blocked by a firewall or only reachable via a proxy.</value>
+    <value>Der Ping oder die Prüfung der öffentlichen IP-Adresse ist fehlgeschlagen, Windows meldet aber Internetzugang. ICMP oder die API sind möglicherweise durch eine Firewall blockiert oder nur über einen Proxy erreichbar.</value>
   </data>
   <data name="ConnectionCheckReason_InternetNotReachable" xml:space="preserve">
-    <value>The internet is not reachable (no reply to the ping of the public IP address, no answer from the public IP address API if enabled).</value>
+    <value>Das Internet ist nicht erreichbar (keine Antwort auf den Ping der öffentlichen IP-Adresse, keine Antwort der API für die öffentliche IP-Adresse, falls aktiviert).</value>
   </data>
   <data name="ConnectionCheckReason_PublicIPAddressCheckDisabled" xml:space="preserve">
-    <value>The public IP address is not requested (disabled in the settings).</value>
+    <value>Die öffentliche IP-Adresse wird nicht abgefragt (in den Einstellungen deaktiviert).</value>
   </data>
   <data name="CopyAll" xml:space="preserve">
-    <value>Copy all</value>
+    <value>Alle kopieren</value>
   </data>
   <data name="AllWidgetsAreHiddenMessage" xml:space="preserve">
-    <value>All widgets are hidden. You can show them in the settings of the dashboard.</value>
+    <value>Alle Widgets sind ausgeblendet. Sie können sie in den Einstellungen des Dashboards einblenden.</value>
   </data>
   <data name="XXXDidNotRespondWithinXXXSecondsMessage" xml:space="preserve">
-    <value>{0} did not respond within {1} seconds.</value>
+    <value>{0} hat nicht innerhalb von {1} Sekunden geantwortet.</value>
   </data>
   <data name="XRequestsFailedAndWereSkippedMessage" xml:space="preserve">
-    <value>{0} requests failed and were skipped. The result may be less accurate.</value>
+    <value>{0} Anfragen sind fehlgeschlagen und wurden übersprungen. Das Ergebnis ist möglicherweise weniger genau.</value>
   </data>
   <data name="LastTestAtX" xml:space="preserve">
-    <value>Last test at {0}</value>
+    <value>Letzter Test um {0}</value>
   </data>
   <data name="IPGeolocationWidgetDisabledMessage" xml:space="preserve">
-    <value>Show the location and the internet provider of your public IP address with ip-api.com.
-ip-api.com receives your IP address (http, not encrypted).</value>
+    <value>Zeigt den Standort und den Internetanbieter Ihrer öffentlichen IP-Adresse über ip-api.com an.ip-api.com erhält Ihre IP-Adresse (http, nicht verschlüsselt).</value>
   </data>
   <data name="DNSResolverWidgetDisabledMessage" xml:space="preserve">
-    <value>Show the DNS server that resolves your requests with edns.ip-api.com.
-ip-api.com receives your IP address and the IP address of your DNS server.</value>
+    <value>Zeigt den DNS-Server an, der Ihre Anfragen über edns.ip-api.com auflöst.ip-api.com erhält Ihre IP-Adresse und die IP-Adresse Ihres DNS-Servers.</value>
   </data>
   <data name="XXXHasNoIPGeolocationForXXXReasonXXX" xml:space="preserve">
-    <value>{0} has no IP geolocation for "{1}" ({2}).</value>
+    <value>{0} hat keine IP-Geolokalisierung für „{1}“ ({2}).</value>
   </data>
   <data name="ShowWidget" xml:space="preserve">
-    <value>Show widget</value>
+    <value>Widget anzeigen</value>
   </data>
   <data name="HelpMessage_ShowNetworkConnectionWidget" xml:space="preserve">
-    <value>Shows the widget on the dashboard. A hidden widget doesn't check anything, but the status window still checks the network connection (e.g. on a network change, see Settings &gt; Status).</value>
+    <value>Zeigt das Widget auf dem Dashboard an. Ein ausgeblendetes Widget prüft nichts, das Statusfenster prüft die Netzwerkverbindung aber weiterhin (z. B. bei einem Netzwerkwechsel, siehe Einstellungen &gt; Status).</value>
   </data>
   <data name="HelpMessage_ShowIPApiWidget" xml:space="preserve">
-    <value>Shows the widget on the dashboard. It only sends a request to ip-api.com if the check is enabled (below, in the welcome dialog or with the "Enable" button of the widget), otherwise it shows what it would request. A hidden widget sends no request.</value>
+    <value>Zeigt das Widget auf dem Dashboard an. Eine Anfrage an ip-api.com wird nur gesendet, wenn die Prüfung aktiviert ist (unten, im Willkommensdialog oder über die Schaltfläche „Aktivieren“ des Widgets). Andernfalls wird angezeigt, was angefragt würde. Ein ausgeblendetes Widget sendet keine Anfrage.</value>
   </data>
   <data name="NetworkConnectionWidgetAndStatusWindowUseTheseSettingsMessage" xml:space="preserve">
-    <value>The network connection widget and the status window use these settings to check the internet, also while the widget is hidden.</value>
+    <value>Das Widget für die Netzwerkverbindung und das Statusfenster verwenden diese Einstellungen, um das Internet zu prüfen, auch wenn das Widget ausgeblendet ist.</value>
   </data>
   <data name="IntervalInSeconds" xml:space="preserve">
-    <value>Interval (seconds)</value>
+    <value>Intervall (Sekunden)</value>
   </data>
   <data name="Position" xml:space="preserve">
     <value>Position</value>
   </data>
   <data name="CheckLatency" xml:space="preserve">
-    <value>Check latency</value>
+    <value>Latenz prüfen</value>
   </data>
   <data name="HelpMessage_CheckLatency" xml:space="preserve">
-    <value>Pings the default gateway and the targets every few seconds, only while the dashboard is shown (not in the background, not while the window is minimized or in the tray). The targets receive a ping (ICMP echo request).</value>
+    <value>Pingt das Standardgateway und die Ziele alle paar Sekunden an, nur solange das Dashboard angezeigt wird (nicht im Hintergrund, nicht wenn das Fenster minimiert oder im Infobereich ist). Die Ziele erhalten einen Ping (ICMP-Echoanforderung).</value>
   </data>
   <data name="HelpMessage_ShowLatencyWidget" xml:space="preserve">
-    <value>Shows the widget on the dashboard. It only pings the default gateway and the targets if the check is enabled (below, in the welcome dialog or with the "Enable" button of the widget), otherwise it shows what it would ping. A hidden widget sends nothing.</value>
+    <value>Zeigt das Widget auf dem Dashboard an. Es pingt das Standardgateway und die Ziele nur an, wenn die Prüfung aktiviert ist (unten, im Willkommensdialog oder über die Schaltfläche „Aktivieren“ des Widgets). Andernfalls wird angezeigt, was angepingt würde. Ein ausgeblendetes Widget sendet nichts.</value>
   </data>
   <data name="LatencyWidgetDisabledMessage" xml:space="preserve">
-    <value>Show the latency to your router and to targets on the internet or in your network (e.g. Cloudflare and Google), updated live while the dashboard is shown.
-The targets receive a ping (ICMP echo request) every few seconds.</value>
+    <value>Zeigt die Latenz zu Ihrem Router und zu Zielen im Internet oder in Ihrem Netzwerk (z. B. Cloudflare und Google) an, live aktualisiert, solange das Dashboard angezeigt wird.
+Die Ziele erhalten alle paar Sekunden einen Ping (ICMP-Echoanforderung).</value>
   </data>
   <data name="HelpMessage_LatencyInterval" xml:space="preserve">
-    <value>Time between the reply (or timeout) of a ping and the next ping of the target.</value>
+    <value>Zeit zwischen der Antwort (oder dem Timeout) eines Pings und dem nächsten Ping des Ziels.</value>
   </data>
   <data name="NoLatencyTargetsConfiguredMessage" xml:space="preserve">
-    <value>No targets configured.</value>
+    <value>Keine Ziele konfiguriert.</value>
   </data>
   <data name="Targets" xml:space="preserve">
-    <value>Targets</value>
+    <value>Ziele</value>
   </data>
   <data name="AddTarget" xml:space="preserve">
-    <value>Add target</value>
+    <value>Ziel hinzufügen</value>
   </data>
   <data name="EditTarget" xml:space="preserve">
-    <value>Edit target</value>
+    <value>Ziel bearbeiten</value>
   </data>
   <data name="DeleteTarget" xml:space="preserve">
-    <value>Delete target</value>
+    <value>Ziel löschen</value>
   </data>
   <data name="DeleteTargetMessage" xml:space="preserve">
-    <value>The selected target is permanently deleted:
+    <value>Das ausgewählte Ziel wird dauerhaft gelöscht:
 
 {0}</value>
   </data>
   <data name="HelpMessage_WelcomeCheckLatency" xml:space="preserve">
-    <value>Pings the default gateway and the targets of the latency widget every few seconds while the dashboard is shown. The targets receive a ping (ICMP echo request).
+    <value>Pingt das Standardgateway und die Ziele des Latenz-Widgets alle paar Sekunden an, solange das Dashboard angezeigt wird. Die Ziele erhalten einen Ping (ICMP-Echoanforderung).
 
-Default targets: Cloudflare (1.1.1.1) and Google (8.8.8.8), can be changed in the settings.</value>
+Standardziele: Cloudflare (1.1.1.1) und Google (8.8.8.8), können in den Einstellungen geändert werden.</value>
   </data>
   <data name="LatencyTargetLimitReachedMessage" xml:space="preserve">
-    <value>The maximum of {0} targets is reached. Delete a target to add another one.</value>
+    <value>Die maximale Anzahl von {0} Zielen ist erreicht. Löschen Sie ein Ziel, um ein neues hinzuzufügen.</value>
   </data>
   <data name="PingDefaultGateway" xml:space="preserve">
-    <value>Ping default gateway</value>
+    <value>Standardgateway pingen</value>
   </data>
   <data name="HelpMessage_LatencyGateway" xml:space="preserve">
-    <value>Pings the default gateway (router) of the network adapter that is used for the internet, in the first line in front of the targets. If only the targets fail, the problem is the internet connection, not your network. It is detected again when the pings start, e.g. after a network change (VPN, another Wi-Fi).</value>
+    <value>Pingt das Standardgateway (Router) des Netzwerkadapters an, der für das Internet verwendet wird, in der ersten Zeile vor den Zielen. Wenn nur die Ziele fehlschlagen, liegt das Problem an der Internetverbindung und nicht an Ihrem Netzwerk. Es wird beim Start der Pings erneut erkannt, z. B. nach einem Netzwerkwechsel (VPN, anderes WLAN).</value>
   </data>
   <data name="HelpMessage_LatencyTargets" xml:space="preserve">
-    <value>Up to 5 targets: IP addresses or host names on the internet or in your network (e.g. a server). In an internal or air-gapped network, replace the default targets on the internet with your own hosts.</value>
+    <value>Bis zu 5 Ziele: IP-Adressen oder Hostnamen im Internet oder in Ihrem Netzwerk (z. B. ein Server). In einem internen oder vom Internet getrennten Netzwerk ersetzen Sie die Standardziele im Internet durch Ihre eigenen Hosts.</value>
   </data>
   <data name="PingPublicIPAddress" xml:space="preserve">
-    <value>Ping public IP address</value>
+    <value>Öffentliche IP-Adresse pingen</value>
   </data>
   <data name="HelpMessage_PingPublicIPAddress" xml:space="preserve">
-    <value>Pings a public IP address with every check of the network connection (dashboard and status window) to see if the internet is reachable. The target receives a ping (ICMP echo request).
+    <value>Pingt bei jeder Prüfung der Netzwerkverbindung (Dashboard und Statusfenster) eine öffentliche IP-Adresse an, um zu sehen, ob das Internet erreichbar ist. Das Ziel erhält einen Ping (ICMP-Echoanforderung).
 
-Default: Cloudflare (1.1.1.1 and 2606:4700:4700::1111), can be changed in the settings.
+Standard: Cloudflare (1.1.1.1 und 2606:4700:4700::1111), kann in den Einstellungen geändert werden.
 
-If the ping and the public IP address check are disabled, only the internet connectivity reported by Windows is used.</value>
+Wenn der Ping und die Prüfung der öffentlichen IP-Adresse deaktiviert sind, wird nur die von Windows gemeldete Internetverbindung verwendet.</value>
   </data>
   <data name="ConnectionCheckReason_InternetAccessReportedByWindowsOnly" xml:space="preserve">
-    <value>Windows reports internet access. The ping and the public IP address check are disabled in the settings.</value>
+    <value>Windows meldet Internetzugang. Der Ping und die Prüfung der öffentlichen IP-Adresse sind in den Einstellungen deaktiviert.</value>
   </data>
   <data name="ConnectionCheckReason_NoInternetAccessReportedByWindows" xml:space="preserve">
-    <value>Windows reports no internet access. The ping and the public IP address check are disabled in the settings.</value>
+    <value>Windows meldet keinen Internetzugang. Der Ping und die Prüfung der öffentlichen IP-Adresse sind in den Einstellungen deaktiviert.</value>
   </data>
   <data name="ConnectionCheckReason_InternetCheckDisabled" xml:space="preserve">
-    <value>Not checked: the ping and the public IP address check are disabled in the settings.</value>
+    <value>Nicht geprüft: Der Ping und die Prüfung der öffentlichen IP-Adresse sind in den Einstellungen deaktiviert.</value>
   </data>
   <data name="HelpMessage_WelcomeCheckIPGeolocation" xml:space="preserve">
-    <value>Requests the location and the internet provider of your public IP address (dashboard) and of the hops of a trace (traceroute) from ip-api.com. ip-api.com receives these IP addresses (http, not encrypted).
+    <value>Fragt den Standort und den Internetanbieter Ihrer öffentlichen IP-Adresse (Dashboard) sowie der Hops einer Route (Traceroute) bei ip-api.com ab. ip-api.com erhält diese IP-Adressen (http, nicht verschlüsselt).
 
-URL: http://ip-api.com/</value>
+URL: http://ip-api.com/</value>
   </data>
   <data name="StatusWindowUsesDashboardSettingsMessage" xml:space="preserve">
-    <value>The status window checks the network connection with the settings of Dashboard &gt; Network connection (ping and public IP address).</value>
+    <value>Das Statusfenster prüft die Netzwerkverbindung mit den Einstellungen unter Dashboard &gt; Netzwerkverbindung (Ping und öffentliche IP-Adresse).</value>
   </data>
   <data name="LinkSpeed" xml:space="preserve">
-    <value>Link speed</value>
+    <value>Verbindungsgeschwindigkeit</value>
   </data>
   <data name="NotConnectedToAWiFiNetwork" xml:space="preserve">
-    <value>Not connected to a WiFi network</value>
+    <value>Nicht mit einem WLAN-Netzwerk verbunden</value>
   </data>
   <data name="HelpMessage_ShowWiFiWidget" xml:space="preserve">
-    <value>Shows the widget on the dashboard. It reads the current WiFi connection of this computer every 2 seconds while the dashboard is shown (no scan, nothing is sent). A hidden widget reads nothing.</value>
+    <value>Zeigt das Widget auf dem Dashboard an. Es liest alle 2 Sekunden die aktuelle WLAN-Verbindung dieses Computers, solange das Dashboard angezeigt wird (kein Scan, es wird nichts gesendet). Ein ausgeblendetes Widget liest nichts.</value>
   </data>
   <data name="LinkSpeedToolTip" xml:space="preserve">
-    <value>Receive / transmit rate of the connection to the access point (negotiated by the WiFi adapter, not the measured throughput).</value>
+    <value>Empfangs- / Senderate der Verbindung zum Access Point (vom WLAN-Adapter ausgehandelt, nicht der gemessene Durchsatz).</value>
   </data>
   <data name="WiFiConnectionCouldNotBeReadMessage" xml:space="preserve">
-    <value>The WiFi connection could not be read. See log file for more details.</value>
+    <value>Die WLAN-Verbindung konnte nicht gelesen werden. Weitere Details finden Sie in der Protokolldatei.</value>
   </data>
   <data name="SignalQuality" xml:space="preserve">
-    <value>Signal quality</value>
+    <value>Signalqualität</value>
   </data>
   <data name="WiFiSignalStrength_Good" xml:space="preserve">
-    <value>Good</value>
+    <value>Gut</value>
   </data>
   <data name="WiFiSignalStrength_Fair" xml:space="preserve">
-    <value>Fair</value>
+    <value>Mittel</value>
   </data>
   <data name="WiFiSignalStrength_Weak" xml:space="preserve">
-    <value>Weak</value>
+    <value>Schwach</value>
   </data>
   <data name="NextToTheNetworkConnection" xml:space="preserve">
-    <value>Next to the network connection</value>
+    <value>Neben der Netzwerkverbindung</value>
   </data>
   <data name="NextToTheSpeedTest" xml:space="preserve">
-    <value>Next to the speed test</value>
+    <value>Neben dem Geschwindigkeitstest</value>
   </data>
   <data name="OwnRow" xml:space="preserve">
-    <value>Own row</value>
+    <value>Eigene Zeile</value>
   </data>
   <data name="HelpMessage_LatencyPosition" xml:space="preserve">
-    <value>Next to the network connection: on the right of the network connection (1/3 of the width), the targets one below the other. In a narrow window, the widget gets its own row below the network connection; without the network connection, it spans the row.
+    <value>Neben der Netzwerkverbindung: rechts neben der Netzwerkverbindung (1/3 der Breite), die Ziele untereinander. In einem schmalen Fenster erhält das Widget eine eigene Zeile unter der Netzwerkverbindung; ohne Netzwerkverbindung nimmt es die ganze Zeile ein.
 
-Own row: below the network connection, the targets side by side.</value>
+Eigene Zeile: unter der Netzwerkverbindung, die Ziele nebeneinander.</value>
   </data>
   <data name="HelpMessage_WiFiPosition" xml:space="preserve">
-    <value>Next to the speed test: on the right of the speed test (1/3 of the width). In a narrow window, the widget gets its own row above the speed test; without the speed test, it spans the row.
+    <value>Neben dem Geschwindigkeitstest: rechts neben dem Geschwindigkeitstest (1/3 der Breite). In einem schmalen Fenster erhält das Widget eine eigene Zeile über dem Geschwindigkeitstest; ohne Geschwindigkeitstest nimmt es die ganze Zeile ein.
 
-Own row: above the speed test.</value>
+Eigene Zeile: über dem Geschwindigkeitstest</value>
   </data>
   <data name="WiFiWidgetAccessNotAvailableMessage" xml:space="preserve">
-    <value>Starting with Windows 11 24H2, you’ll need to allow access to the Wi-Fi adapter.
+    <value>Ab Windows 11 24H2 müssen Sie den Zugriff auf den WLAN-Adapter erlauben.
 
-Open Windows Settings &gt; Privacy &amp; security &gt; Location and enable access for Desktop Apps / NETworkManager. The widget shows the connection a few seconds later, a restart is not needed.</value>
+Öffnen Sie Windows-Einstellungen &gt; Datenschutz und Sicherheit &gt; Standort und aktivieren Sie den Zugriff für Desktop-Apps / NETworkManager. Das Widget zeigt die Verbindung einige Sekunden später an, ein Neustart ist nicht nötig.</value>
   </data>
 </root>
