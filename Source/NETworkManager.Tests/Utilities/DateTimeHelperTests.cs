@@ -6,6 +6,17 @@ namespace NETworkManager.Tests.Utilities;
 
 public class DateTimeHelperTests
 {
+    [Fact]
+    public void TimeOnlyIfToday()
+    {
+        var now = new DateTime(2026, 11, 29, 18, 0, 0);
+
+        Assert.Equal("14:32:05",
+            DateTimeHelper.DateTimeToTimeOrDateTimeString(new DateTime(2026, 11, 29, 14, 32, 5), now));
+        Assert.Equal("2026-11-28 23:59:59",
+            DateTimeHelper.DateTimeToTimeOrDateTimeString(new DateTime(2026, 11, 28, 23, 59, 59), now));
+    }
+
     [Theory]
     [InlineData(0, "00:00")]
     [InlineData(5, "00:05")]

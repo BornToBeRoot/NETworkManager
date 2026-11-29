@@ -39,7 +39,7 @@
                               Style="{StaticResource ResourceKey=CopyMenuItem}" />
                     <MenuItem Header="{x:Static localization:Strings.StatusChange}"
                               Command="{Binding CopyDataToClipboardCommand}"
-                              CommandParameter="{Binding StatusTime, StringFormat={}{0:HH:mm:ss}}"
+                              CommandParameter="{Binding StatusTimeText}"
                               Style="{StaticResource ResourceKey=CopyMenuItem}" />
                     <MenuItem Header="{x:Static localization:Strings.Received}"
                               Command="{Binding CopyDataToClipboardCommand}"
@@ -115,6 +115,7 @@
                                     <MultiDataTrigger.Conditions>
                                         <Condition Binding="{Binding IsReachable}" Value="True" />
                                         <Condition Binding="{Binding IsRunning}" Value="True" />
+                                        <Condition Binding="{Binding IsPending}" Value="False" />
                                     </MultiDataTrigger.Conditions>
                                     <MultiDataTrigger.Setters>
                                         <Setter Property="OpacityMask" Value="{StaticResource VisualConnected}" />
@@ -125,6 +126,7 @@
                                     <MultiDataTrigger.Conditions>
                                         <Condition Binding="{Binding IsReachable}" Value="False" />
                                         <Condition Binding="{Binding IsRunning}" Value="True" />
+                                        <Condition Binding="{Binding IsPending}" Value="False" />
                                     </MultiDataTrigger.Conditions>
                                     <MultiDataTrigger.Setters>
                                         <Setter Property="OpacityMask" Value="{StaticResource VisualDisconnected}" />
@@ -144,7 +146,7 @@
                            Style="{StaticResource DefaultTextBlock}"
                            Foreground="{StaticResource MahApps.Brushes.Gray5}">
                     <TextBlock.Text>
-                        <MultiBinding StringFormat="{}{0}: {1} · {2}: {3} · {4}: {5}%">
+                        <MultiBinding StringFormat="{}{0}: {1} · {2}: {3} · {4}: {5} %">
                             <Binding Source="{x:Static localization:Strings.Received}" />
                             <Binding Path="Received" />
                             <Binding Source="{x:Static localization:Strings.Lost}" />
@@ -161,9 +163,7 @@
                            TextAlignment="Right"
                            MinWidth="60">
                     <TextBlock.Text>
-                        <MultiBinding StringFormat="{} {0} ms">
-                            <Binding Path="TimeMs" />
-                        </MultiBinding>
+                        <Binding Path="TimeText" />
                     </TextBlock.Text>
                 </TextBlock>
                 <TextBlock Grid.Column="8" Grid.Row="0"

@@ -76,12 +76,11 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
 
     private List<PingInfo> _pingInfoList = [];
 
-    // Notification threshold tracking. The status transition (and notification) only fires once
-    // the configured number of consecutive successes/failures is reached, to avoid noise from
-    // flapping hosts. The initial state is established silently (no notification).
-    private int _consecutiveSuccesses;
-    private int _consecutiveFailures;
-    private bool _initialStateEstablished;
+    // Status (up / down) with the notification thresholds, see PingMonitorStatusTracker
+    private readonly PingMonitorStatusTracker _statusTracker = new();
+
+    // Wait time of the running pings (settings apply when the host is started)
+    private int _waitTime = SettingsManager.Current.PingMonitor_WaitTime;
 
     /// <summary>
     /// Gets the title of the monitor, typically "Hostname # IP".
@@ -194,6 +193,23 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     }
 
     /// <summary>
+    /// Gets a value indicating whether the status of the host is not established yet (after the start, until the
+    /// success / failure threshold is reached): shown neither as up nor as down.
+    /// </summary>
+    public bool IsPending
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = true;
+
+    /// <summary>
     /// Gets the time of the last status update.
     /// </summary>
     public DateTime StatusTime
@@ -206,14 +222,20 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
 
             field = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(StatusTimeText));
             OnPropertyChanged(nameof(StatusTimeToolTip));
         }
     }
 
     /// <summary>
-    /// Gets the tooltip text for the connectivity icon, e.g. "Last status change: 14:32:05".
+    /// Gets the time of the last status change, with the date if it is not today (long running monitor).
     /// </summary>
-    public string StatusTimeToolTip => $"{Strings.StatusChange}: {StatusTime:HH:mm:ss}";
+    public string StatusTimeText => DateTimeHelper.DateTimeToTimeOrDateTimeString(StatusTime, DateTime.Now);
+
+    /// <summary>
+    /// Gets the tooltip text for the connectivity icon, e.g. "Status change: 14:32:05".
+    /// </summary>
+    public string StatusTimeToolTip => $"{Strings.StatusChange}: {StatusTimeText}";
 
     /// <summary>
     /// Gets or sets the total number of ping packets transmitted.
@@ -280,12 +302,12 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     }
 
     /// <summary>
-    /// Gets or sets the round-trip time in milliseconds of the last ping.
+    /// Gets the round-trip time of the last ping, e.g. "4 ms", "<1 ms", or "-/-" without a reply.
     /// </summary>
-    public long TimeMs
+    public string TimeText
     {
         get;
-        set
+        private set
         {
             if (value == field)
                 return;
@@ -293,7 +315,7 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
             field = value;
             OnPropertyChanged();
         }
-    }
+    } = "-/-";
 
     private ObservableCollection<LvlChartsDefaultInfo> _pingValues;
 
@@ -545,14 +567,16 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         Received = 0;
         Lost = 0;
         PacketLoss = 0;
+        TimeText = "-/-";
 
-        // Reset notification threshold tracking so the initial state is re-established silently.
-        // IsReachable is cleared too, so a prior run's state can't linger and show a stale (e.g.
-        // green "up") icon during the first few pings before the new initial state is established.
-        _consecutiveSuccesses = 0;
-        _consecutiveFailures = 0;
-        _initialStateEstablished = false;
+        // The status is established again (silently, pending until then). IsReachable is cleared too, so the state of
+        // the previous run can't linger.
+        _statusTracker.Reset();
+        IsPending = true;
         IsReachable = false;
+
+        // Settings of the ping apply when the host is (re)started
+        _waitTime = SettingsManager.Current.PingMonitor_WaitTime;
 
         // Reset chart
         _sessionStartTime = DateTime.Now;
@@ -570,7 +594,7 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         // The known hostname (typed, from DNS or resolved before) is kept, the PTR record is only resolved without one
         _hostMonitor = new HostMonitor(IPAddress, Hostname, probe)
         {
-            WaitTime = SettingsManager.Current.PingMonitor_WaitTime
+            WaitTime = _waitTime
         };
 
         _hostMonitor.PingReceived += HostMonitor_PingReceived;
@@ -696,76 +720,40 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         // Calculate statistics
         Transmitted++;
 
-        LvlChartsDefaultInfo timeInfo;
+        var success = e.Args.Status == IPStatus.Success;
 
-        var successThreshold = SettingsManager.Current.PingMonitor_NotificationSuccessThreshold;
-        var failureThreshold = SettingsManager.Current.PingMonitor_NotificationFailureThreshold;
-
-        if (e.Args.Status == IPStatus.Success)
-        {
-            _consecutiveSuccesses++;
-            _consecutiveFailures = 0;
-
-            if (!_initialStateEstablished)
-            {
-                if (_consecutiveSuccesses >= successThreshold)
-                {
-                    _initialStateEstablished = true;
-                    StatusTime = DateTime.Now;
-                    IsReachable = true;
-                    // No notification — this is the initial state being established.
-                }
-            }
-            else if (!IsReachable && _consecutiveSuccesses >= successThreshold)
-            {
-                StatusTime = DateTime.Now;
-                IsReachable = true;
-
-                NotificationManager.Show(new NotificationInfo(ApplicationName.PingMonitor, NotificationStatus.Up,
-                        NotificationHostDisplay, [new NotificationLine(NotificationIPAddress, Strings.Up, NotificationStatus.Up)],
-                        SettingsManager.Current.PingMonitor_NotificationCloseTime),
-                    SettingsManager.Current.PingMonitor_ShowNotificationPopup,
-                    SettingsManager.Current.PingMonitor_NotificationSound);
-            }
-
+        if (success)
             Received++;
-
-            timeInfo = new LvlChartsDefaultInfo(e.Args.Timestamp, e.Args.Time);
-        }
         else
-        {
-            _consecutiveFailures++;
-            _consecutiveSuccesses = 0;
-
-            if (!_initialStateEstablished)
-            {
-                if (_consecutiveFailures >= failureThreshold)
-                {
-                    _initialStateEstablished = true;
-                    StatusTime = DateTime.Now;
-                    IsReachable = false;
-                    // No notification or sound — initial state.
-                }
-            }
-            else if (IsReachable && _consecutiveFailures >= failureThreshold)
-            {
-                StatusTime = DateTime.Now;
-                IsReachable = false;
-
-                NotificationManager.Show(new NotificationInfo(ApplicationName.PingMonitor, NotificationStatus.Down,
-                        NotificationHostDisplay, [new NotificationLine(NotificationIPAddress, Strings.Down, NotificationStatus.Down)],
-                        SettingsManager.Current.PingMonitor_NotificationCloseTime),
-                    SettingsManager.Current.PingMonitor_ShowNotificationPopup,
-                    SettingsManager.Current.PingMonitor_NotificationSound);
-            }
-
             Lost++;
 
-            timeInfo = new LvlChartsDefaultInfo(e.Args.Timestamp, double.NaN);
+        var change = _statusTracker.Add(success, SettingsManager.Current.PingMonitor_NotificationSuccessThreshold,
+            SettingsManager.Current.PingMonitor_NotificationFailureThreshold);
+
+        if (change != PingMonitorStatusChange.None)
+        {
+            StatusTime = DateTime.Now;
+            IsReachable = _statusTracker.IsReachable;
+            IsPending = false;
         }
 
+        // The initial status is established silently, only later changes are notified
+        if (change is PingMonitorStatusChange.Up or PingMonitorStatusChange.Down)
+        {
+            var status = change == PingMonitorStatusChange.Up ? NotificationStatus.Up : NotificationStatus.Down;
+
+            NotificationManager.Show(new NotificationInfo(ApplicationName.PingMonitor, status,
+                    NotificationHostDisplay,
+                    [new NotificationLine(NotificationIPAddress, status == NotificationStatus.Up ? Strings.Up : Strings.Down, status)],
+                    SettingsManager.Current.PingMonitor_NotificationCloseTime),
+                SettingsManager.Current.PingMonitor_ShowNotificationPopup,
+                SettingsManager.Current.PingMonitor_NotificationSound);
+        }
+
+        var timeInfo = new LvlChartsDefaultInfo(e.Args.Timestamp, success ? e.Args.Time : double.NaN);
+
         PacketLoss = Math.Round((double)Lost / Transmitted * 100, 2);
-        TimeMs = e.Args.Time;
+        TimeText = Ping.TimeToString(e.Args.Status, e.Args.Time);
 
         // A ping that failed with an error (e.g. no network) is counted as lost, the host keeps being pinged. The error
         // is shown (status icon tooltip) until a ping works again.
@@ -862,9 +850,6 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
                 if (IsRunning && IsLiveMode)
                     UpdateXAxisWindow(DateTime.Now);
                 break;
-            case nameof(SettingsInfo.PingMonitor_WaitTime):
-                UpdateMaxPingValues();
-                break;
         }
     }
 
@@ -876,8 +861,8 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
 
     private void UpdateMaxPingValues()
     {
-        var visibleValues = (double)SettingsManager.Current.PingMonitor_ChartTime * 1000 /
-                            SettingsManager.Current.PingMonitor_WaitTime;
+        // With the wait time of the running pings (a changed setting applies when the host is started again)
+        var visibleValues = (double)SettingsManager.Current.PingMonitor_ChartTime * 1000 / _waitTime;
 
         _maxPingValues = (int)Math.Ceiling(visibleValues * PingValuesHeadroom);
     }

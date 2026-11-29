@@ -6586,7 +6586,7 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Number of consecutive failed pings (timeouts) required before a &quot;Host is down&quot; notification is shown. Higher values reduce noise from flapping hosts..
+        ///   Looks up a localized string similar to Number of consecutive failed pings (timeouts) required before a host is shown as down (status icon, group counters) and a &quot;Host is down&quot; notification is shown. Higher values reduce noise from flapping hosts..
         /// </summary>
         public static string HelpMessage_NotificationFailureThreshold {
             get {
@@ -6595,7 +6595,7 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Number of consecutive successful pings required before a &quot;Host is up&quot; notification is shown. Higher values reduce noise from flapping hosts..
+        ///   Looks up a localized string similar to Number of consecutive successful pings required before a host is shown as up (status icon, group counters) and a &quot;Host is up&quot; notification is shown. Higher values reduce noise from flapping hosts..
         /// </summary>
         public static string HelpMessage_NotificationSuccessThreshold {
             get {

@@ -40,6 +40,9 @@ public partial class PingMonitorView : IPingMonitorHostStatus
     /// <inheritdoc />
     public bool IsRunning => _viewModel.IsRunning;
 
+    /// <inheritdoc />
+    public bool IsPending => _viewModel.IsPending;
+
     public void Start()
     {
         _viewModel.Start();

@@ -16,4 +16,10 @@ public interface IPingMonitorHostStatus
     ///     Gets a value indicating whether the ping monitoring is currently running.
     /// </summary>
     bool IsRunning { get; }
+
+    /// <summary>
+    ///     Gets a value indicating whether the status of the host is not established yet (after the start, until the
+    ///     success / failure threshold is reached): neither up nor down.
+    /// </summary>
+    bool IsPending { get; }
 }

@@ -530,7 +530,8 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     /// </remarks>
     private void HostViewModel_PropertyChanged(object sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName is not (nameof(PingMonitorViewModel.IsReachable) or nameof(PingMonitorViewModel.IsRunning)))
+        if (e.PropertyName is not (nameof(PingMonitorViewModel.IsReachable) or nameof(PingMonitorViewModel.IsRunning)
+            or nameof(PingMonitorViewModel.IsPending)))
             return;
 
         HostsChangeVersion++;

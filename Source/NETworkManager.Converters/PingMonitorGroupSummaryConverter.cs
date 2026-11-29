@@ -36,6 +36,8 @@ public sealed class PingMonitorGroupSummaryConverter : IMultiValueConverter
         {
             if (!host.IsRunning)
                 paused++;
+            else if (host.IsPending)
+                continue; // Neither up nor down until its status is established
             else if (host.IsReachable)
                 up++;
             else

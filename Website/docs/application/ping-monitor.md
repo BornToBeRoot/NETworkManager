@@ -57,7 +57,7 @@ When you zoom or pan, the chart leaves live mode and stops scrolling. A **Live**
 
 ### Groups
 
-Hosts are grouped by their profile group (or **Hosts** if none is set). Each group header shows a live count of hosts that are up, down and paused (**Paused** is only shown while at least one host in the group is paused).
+Hosts are grouped by their profile group (or **Hosts** if none is set). Each group header shows a live count of hosts that are up, down and paused (**Paused** is only shown while at least one host in the group is paused). A host that was just added or resumed is pending (gray icon) and counted neither as up nor as down until its status is established by the [Success threshold](#success-threshold) / [Failure threshold](#failure-threshold).
 
 Click/tap the **⋮** icon on the right of a group header to open its action menu:
 
@@ -137,6 +137,12 @@ Hostname or IP address to ping.
 - `1.1.1.1`
 
 ## Settings
+
+:::note
+
+The settings of the ping (timeout, buffer, TTL, don't fragment, wait time) apply when a host is added or resumed. Hosts that are already running keep their settings.
+
+:::
 
 ### Timeout (ms)
 
@@ -220,7 +226,7 @@ Play a system sound when a monitored host changes its reachability state. This i
 
 ### Success threshold
 
-Number of consecutive successful pings required before an **Up** notification is shown. Higher values reduce noise from flapping hosts.
+Number of consecutive successful pings required before a host is shown as up (status icon, group header) and an **Up** notification is shown. Higher values reduce noise from flapping hosts.
 
 **Type:** `Integer` [Min `1`, Max `10`]
 
@@ -228,7 +234,7 @@ Number of consecutive successful pings required before an **Up** notification is
 
 ### Failure threshold
 
-Number of consecutive failed pings (timeouts) required before a **Down** notification is shown. Higher values reduce noise from flapping hosts.
+Number of consecutive failed pings (timeouts) required before a host is shown as down (status icon, group header) and a **Down** notification is shown. Higher values reduce noise from flapping hosts.
 
 **Type:** `Integer` [Min `1`, Max `10`]
 

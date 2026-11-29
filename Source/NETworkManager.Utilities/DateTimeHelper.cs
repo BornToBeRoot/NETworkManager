@@ -28,6 +28,18 @@ public static class DateTimeHelper
     }
 
     /// <summary>
+    ///     Convert a DateTime to a string with the time only if it is today ("HH:mm:ss"), otherwise with the date
+    ///     ("yyyy-MM-dd HH:mm:ss"), e.g. for the time of a status change of a long running monitor.
+    /// </summary>
+    /// <param name="dateTime">DateTime to convert.</param>
+    /// <param name="now">Current time (decides whether it is today).</param>
+    /// <returns>Time, or date and time if it is not today.</returns>
+    public static string DateTimeToTimeOrDateTimeString(DateTime dateTime, DateTime now)
+    {
+        return dateTime.Date == now.Date ? dateTime.ToString("HH:mm:ss") : dateTime.ToString("yyyy-MM-dd HH:mm:ss");
+    }
+
+    /// <summary>
     ///     Convert the time until an event (e.g. the next refresh) to a countdown: "mm:ss", "h:mm:ss" from one hour
     ///     (fixed width while counting down). Negative times are shown as "00:00".
     /// </summary>

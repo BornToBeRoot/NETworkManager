@@ -241,6 +241,10 @@ Release date: **xx.xx.2026**
 - The history of a host (export, chart when returning to live mode) no longer grows without limit (about 86,000 pings per host and day): pings older than the new setting [History (hours)](../application/ping-monitor.md#history-hours) (default 24 hours) are removed. The counters still include all pings.
 - Adding more than 256 hosts at once (e.g. a `/23`) needs a confirmation, more than 4,096 hosts (e.g. a `/16`) are refused with a message, instead of freezing the application.
 
+- A new (or resumed) host is shown as pending (gray icon) until its status is established by the [Success threshold](../application/ping-monitor.md#success-threshold) / [Failure threshold](../application/ping-monitor.md#failure-threshold), instead of red and counted as down in the group header for the first pings.
+- A lost ping shows `-/-` instead of `0 ms`, a reply below 1 ms `<1 ms`. A resumed host no longer shows the time of the previous run.
+- Changing [Time (ms) to wait between each ping](../application/ping-monitor.md#time-ms-to-wait-between-each-ping) while a host is running no longer leaves most of its chart empty. The ping settings apply when a host is added or resumed.
+- The time of the last status change (tooltip of the status icon, **Copy**) includes the date if it is not today.
 ## Dependencies, Refactoring & Documentation
 
 - Code cleanup & refactoring
