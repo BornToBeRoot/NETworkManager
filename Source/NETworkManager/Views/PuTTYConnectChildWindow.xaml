@@ -77,7 +77,7 @@
                 </TextBlock.Style>
             </TextBlock>
             <ComboBox x:Name="ComboBoxHost" Grid.Column="2" Grid.Row="2" ItemsSource="{Binding HostHistoryView}"
-                      controls:PasteBehavior.ConvertUrlsToHosts="True"
+                      controls:PasteBehavior.ConvertUrls="Host"
                 mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleHostnameOrIPAddress}" FontFamily="{StaticResource Fonts.Family.Mono}"
                 Visibility="{Binding UseSerial, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}"
                 Style="{StaticResource EditableComboBox}">

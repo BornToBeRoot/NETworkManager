@@ -65,9 +65,12 @@ public class InputConverterTests
     // A ";" in the path or query of a URL belongs to the URL, unless a new URL follows.
     [InlineData("https://shop.borntoberoot.net/cart;jsessionid=ABC123", "shop.borntoberoot.net")]
     [InlineData("https://borntoberoot.net/a?x=1;y=2", "borntoberoot.net")]
-    [InlineData("https://borntoberoot.net/docs;https://example.com/a;b", "borntoberoot.net;example.com")]
+    [InlineData("https://borntoberoot.net/docs;https://example.com/a;b=1", "borntoberoot.net;example.com")]
+    // A part that can be a host entry after a URL with a path is an entry of its own.
+    [InlineData("https://borntoberoot.net/docs;10.0.0.1;server-01", "borntoberoot.net;10.0.0.1;server-01")]
+    [InlineData("https://borntoberoot.net/docs; 10.0.0.0/24; !10.0.0.1", "borntoberoot.net; 10.0.0.0/24; !10.0.0.1")]
     // Line breaks end a URL and are kept (one entry per line, e.g. pasted from Excel).
-    [InlineData("https://borntoberoot.net/docs\r\n10.0.0.1\r\nhttps://example.com/a;b", "borntoberoot.net\r\n10.0.0.1\r\nexample.com")]
+    [InlineData("https://borntoberoot.net/docs\r\n10.0.0.1\r\nhttps://example.com/a;b=1", "borntoberoot.net\r\n10.0.0.1\r\nexample.com")]
     [InlineData("https://borntoberoot.net/docs\n", "borntoberoot.net\n")]
     [InlineData("10.0.0.0/24;!10.0.0.1", "10.0.0.0/24;!10.0.0.1")]
     [InlineData("server-01; 10.0.0.1", "server-01; 10.0.0.1")]
@@ -75,6 +78,31 @@ public class InputConverterTests
     [InlineData(null, null)]
     public void ConvertUrlsToHosts(string input, string expected)
     {
-        Assert.Equal(expected, InputConverter.ConvertUrlsToHosts(input));
+        Assert.Equal(expected, InputConverter.ConvertUrls(input, UrlConversion.Host));
+    }
+
+    [Theory]
+    [InlineData("https://rdap.arin.net/registry/ip/1.1.1.1", "1.1.1.1")]
+    [InlineData("https://rdap.arin.net/registry/ip/1.1.1.0/24", "1.1.1.0/24")]
+    [InlineData("https://rdap.db.ripe.net/ip/2001:db8::/32", "2001:db8::/32")]
+    [InlineData("https://rdap.org/domain/borntoberoot.net", "borntoberoot.net")]
+    [InlineData("https://rdap.verisign.com/com/v1/nameserver/a.iana-servers.net", "a.iana-servers.net")]
+    [InlineData("https://rdap.db.ripe.net/autnum/3333", "3333")]
+    [InlineData("https://rdap.db.ripe.net/entity/ORG-RIEN1-RIPE?x=1", "ORG-RIEN1-RIPE")]
+    // Not an RDAP link: the host
+    [InlineData("https://borntoberoot.net/docs", "borntoberoot.net")]
+    [InlineData("https://rdap.org/", "rdap.org")]
+    [InlineData("10.0.0.1", "10.0.0.1")]
+    public void ConvertUrlsToRDAPQuery(string input, string expected)
+    {
+        Assert.Equal(expected, InputConverter.ConvertUrls(input, UrlConversion.RDAPQuery));
+    }
+
+    [Theory]
+    [InlineData("https://borntoberoot.net/docs")]
+    [InlineData("10.0.0.1")]
+    public void ConvertUrlsNone(string input)
+    {
+        Assert.Equal(input, InputConverter.ConvertUrls(input, UrlConversion.None));
     }
 }

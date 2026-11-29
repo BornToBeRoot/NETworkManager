@@ -204,7 +204,7 @@ public static partial class RunCommandParser
         {
             Command = command,
             CommandText = commandText,
-            Target = command.TargetIsHost ? InputConverter.ConvertUrlsToHosts(words[1]) : words[1],
+            Target = InputConverter.ConvertUrls(words[1], command.TargetUrlConversion),
             Argument = argument,
             Type = type,
             Position = isTypingTarget ? RunCommandPosition.Target : RunCommandPosition.Argument,

@@ -1,5 +1,6 @@
 ﻿using NETworkManager.Models;
 using NETworkManager.Models.RunCommand;
+using NETworkManager.Utilities;
 using Xunit;
 
 namespace NETworkManager.Tests.RunCommand;
@@ -27,7 +28,8 @@ public class RunCommandParserTests
         new()
         {
             Type = RunCommandType.Application, Application = ApplicationName.DNSLookup, Command = "dnslookup",
-            Aliases = ["dns", "nslookup"], SupportsTarget = true, TargetIsHost = true, SupportsProfile = true,
+            Aliases = ["dns", "nslookup"], SupportsTarget = true, TargetUrlConversion = UrlConversion.Host,
+            SupportsProfile = true,
             Argument = RunCommandArgument.DNSServer, Types = ["a", "aaaa", "cname", "ptr"],
             SyntaxParts =
             [
@@ -568,6 +570,8 @@ public class RunCommandParserTests
     [InlineData("dns https://borntoberoot.net;10.0.0.1 aaaa", "borntoberoot.net;10.0.0.1")]
     // A ";" in the path of a URL belongs to the URL.
     [InlineData("dns https://borntoberoot.net/cart;jsessionid=1", "borntoberoot.net")]
+    // A host after a URL with a path is an entry of its own.
+    [InlineData("dns https://borntoberoot.net/docs;10.0.0.1", "borntoberoot.net;10.0.0.1")]
     [InlineData("dns borntoberoot.net", "borntoberoot.net")]
     // Not a host command: the URL is kept (validated by the application).
     [InlineData("subnet https://borntoberoot.net", "https://borntoberoot.net")]

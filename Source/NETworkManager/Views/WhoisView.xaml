@@ -47,7 +47,7 @@
                                Style="{DynamicResource DefaultTextBlock}"
                                VerticalAlignment="Center" />
                     <ComboBox Grid.Column="2"
-                              controls:PasteBehavior.ConvertUrlsToHosts="True"
+                              controls:PasteBehavior.ConvertUrls="Host"
                               x:Name="ComboBoxDomain" ItemsSource="{Binding WebsiteUriHistoryView}"
                               mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleDomain}" FontFamily="{StaticResource Fonts.Family.Mono}"
                               IsReadOnly="{Binding IsRunning}"

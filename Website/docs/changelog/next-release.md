@@ -46,7 +46,7 @@ Release date: **xx.xx.2026**
 
 ## Improvements
 
-- A URL pasted or dropped into a host input (tools, connect dialogs, profiles, hosts file entries) is converted to its host, e.g. `https://borntoberoot.net/docs` → `borntoberoot.net`. The run command does the same for commands that take a host (e.g. `trace https://borntoberoot.net/docs`). [#3759](https://github.com/BornToBeRoot/NETworkManager/pull/3759)
+- A URL pasted or dropped into a host input (tools, connect dialogs, profiles, hosts file entries) is converted to its host, e.g. `https://borntoberoot.net/docs` → `borntoberoot.net`. The run command does the same for commands that take a host (e.g. `trace https://borntoberoot.net/docs`); RDAP takes the query of a pasted RDAP link (e.g. `https://rdap.arin.net/registry/ip/1.1.1.1` → `1.1.1.1`). [#3759](https://github.com/BornToBeRoot/NETworkManager/pull/3759)
 
 **Network Interface**
 
