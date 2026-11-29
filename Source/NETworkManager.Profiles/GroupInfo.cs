@@ -58,6 +58,10 @@ public class GroupInfo
 
         // Port Scanner
         PortScanner_OverridePorts = group.PortScanner_OverridePorts;
+        PingMonitor_OverrideMethod = group.PingMonitor_OverrideMethod;
+        PingMonitor_Method = group.PingMonitor_Method;
+        PingMonitor_Port = group.PingMonitor_Port;
+        PingMonitor_PortInput = group.PingMonitor_PortInput;
         PortScanner_Ports = group.PortScanner_Ports;
         PortScanner_PortsInput = group.PortScanner_PortsInput;
 
@@ -233,6 +237,30 @@ public class GroupInfo
     [XmlIgnore] public SecureString IPScanner_WindowsPassword { get; set; }
 
     public bool PortScanner_OverridePorts { get; set; }
+
+    /// <summary>
+    ///     Use the protocol (<see cref="PingMonitor_Method" />) and the port (<see cref="PingMonitor_Port" />) of the
+    ///     group for its profiles (a profile can override them), otherwise the input of the Ping Monitor.
+    /// </summary>
+    public bool PingMonitor_OverrideMethod { get; set; }
+
+    /// <summary>
+    ///     Protocol of the checks (ICMP or TCP).
+    /// </summary>
+    public HostMonitorMethod PingMonitor_Method { get; set; } = HostMonitorMethod.ICMP;
+
+    /// <summary>
+    ///     Port of the TCP checks (one port, the Ping Monitor is not a port scanner). If a port profile was selected, its
+    ///     port at the time the group was saved - used if the port profile of <see cref="PingMonitor_PortInput" /> can't be
+    ///     found (e.g. a profile file from another computer). 0 if none.
+    /// </summary>
+    public int PingMonitor_Port { get; set; }
+
+    /// <summary>
+    ///     Port profile of the Ping Monitor, referenced by its ID (e.g. "{8f1c...}"), so it is also found after a rename.
+    ///     Null if a port was entered.
+    /// </summary>
+    public string PingMonitor_PortInput { get; set; }
 
     /// <summary>
     ///     Ports to scan (ports and port ranges) for the profiles of the group, see

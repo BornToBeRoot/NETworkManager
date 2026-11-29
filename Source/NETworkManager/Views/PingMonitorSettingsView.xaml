@@ -6,12 +6,22 @@
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
+             xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
+             xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
+             xmlns:network="clr-namespace:NETworkManager.Models.Network;assembly=NETworkManager.Models"
+             xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.Utilities.WPF"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:PingMonitorSettingsViewModel}">
+    <UserControl.Resources>
+        <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />
+    </UserControl.Resources>
     <StackPanel>
-        <TextBlock Text="{x:Static localization:Strings.Ping}" Style="{StaticResource HeaderTextBlock}" />
+        <TextBlock Text="ICMP" Style="{StaticResource HeaderTextBlock}" />
         <TextBlock Text="{x:Static localization:Strings.TimeoutMS}" Style="{StaticResource CenterTextBlock}"
                    Margin="0,0,0,10" />
         <mah:NumericUpDown Value="{Binding Timeout}" Minimum="100" Maximum="15000" Interval="100" Margin="0,0,0,10" />
+        <TextBlock Text="{x:Static localization:Strings.TimeMSToWaitBetweenEachPing}"
+                   Style="{StaticResource CenterTextBlock}" Margin="0,0,0,10" />
+        <mah:NumericUpDown Value="{Binding WaitTime}" Minimum="100" Maximum="15000" Interval="100" Margin="0,0,0,10" />
         <TextBlock Text="{x:Static localization:Strings.Buffer}" Style="{StaticResource CenterTextBlock}"
                    Margin="0,0,0,10" />
         <mah:NumericUpDown Value="{Binding Buffer}" Minimum="1" Maximum="65500" Interval="1" Margin="0,0,0,10" />
@@ -19,10 +29,106 @@
                    Margin="0,0,0,10" />
         <mah:NumericUpDown Value="{Binding TTL}" Minimum="1" Maximum="255" Interval="1" Margin="0,0,0,10" />
         <mah:ToggleSwitch IsOn="{Binding DontFragment}" Header="{x:Static localization:Strings.DontFragment}"
-                          Margin="0,0,0,10" />
+                          Margin="0,0,0,20" />
+        <TextBlock Text="{x:Static localization:Strings.TCP}" Style="{StaticResource HeaderTextBlock}" />
+        <TextBlock Text="{x:Static localization:Strings.TimeoutMS}" Style="{StaticResource CenterTextBlock}"
+                   Margin="0,0,0,10" />
+        <mah:NumericUpDown Value="{Binding TCPTimeout}" Minimum="100" Maximum="15000" Interval="100" Margin="0,0,0,10" />
         <TextBlock Text="{x:Static localization:Strings.TimeMSToWaitBetweenEachPing}"
                    Style="{StaticResource CenterTextBlock}" Margin="0,0,0,10" />
-        <mah:NumericUpDown Value="{Binding WaitTime}" Minimum="100" Maximum="15000" Interval="100" Margin="0,0,0,20" />
+        <mah:NumericUpDown Value="{Binding TCPWaitTime}" Minimum="100" Maximum="15000" Interval="100" Margin="0,0,0,10" />
+        <TextBlock Text="{x:Static localization:Strings.PortProfiles}" Style="{StaticResource CenterTextBlock}"
+                   Margin="0,0,0,10" />
+        <controls:MultiSelectDataGrid x:Name="DataGridPortProfiles" ItemsSource="{Binding PortProfiles}"
+                                      SelectedItem="{Binding SelectedPortProfile}"
+                                      SelectedItemsList="{Binding SelectedPortProfiles, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                      Height="200" Margin="0,0,0,10"
+                                      wpfHelpers:DataGridHelper.FillRemainingWidth="True">
+            <DataGrid.Resources>
+                <ContextMenu x:Key="MultiRowContextMenu" DataContext="{Binding Data, Source={StaticResource BindingProxy}}" MinWidth="150">
+                    <MenuItem Header="{x:Static localization:Strings.Delete}"
+                              Command="{Binding DeletePortProfileCommand}">
+                        <MenuItem.Icon>
+                            <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                                <Rectangle.OpacityMask>
+                                    <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=X}" />
+                                </Rectangle.OpacityMask>
+                            </Rectangle>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                </ContextMenu>
+                <ContextMenu x:Key="RowContextMenu" DataContext="{Binding Data, Source={StaticResource BindingProxy}}" MinWidth="150">
+                    <MenuItem Header="{x:Static localization:Strings.EditDots}"
+                              Command="{Binding EditPortProfileCommand}">
+                        <MenuItem.Icon>
+                            <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                                <Rectangle.OpacityMask>
+                                    <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Pencil}" />
+                                </Rectangle.OpacityMask>
+                            </Rectangle>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="{x:Static localization:Strings.Delete}"
+                              Command="{Binding DeletePortProfileCommand}">
+                        <MenuItem.Icon>
+                            <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                                <Rectangle.OpacityMask>
+                                    <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=X}" />
+                                </Rectangle.OpacityMask>
+                            </Rectangle>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                </ContextMenu>
+            </DataGrid.Resources>
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="{x:Static localization:Strings.Name}"
+                                    Binding="{Binding (network:PingMonitorPortProfileInfo.Name)}"
+                                    MinWidth="200"
+                                    SortMemberPath="Name"
+                                    Width="Auto" />
+                <DataGridTextColumn Header="{x:Static localization:Strings.Port}" FontFamily="{StaticResource Fonts.Family.Mono}"
+                                    Binding="{Binding (network:PingMonitorPortProfileInfo.Port), StringFormat={}{0}/tcp}"
+                                    SortMemberPath="Port"
+                                    MinWidth="200" />
+            </DataGrid.Columns>
+            <DataGrid.InputBindings>
+                <KeyBinding Command="{Binding EditPortProfileCommand}" Key="F2" />
+                <KeyBinding Command="{Binding DeletePortProfileCommand}" Key="Delete" />
+            </DataGrid.InputBindings>
+            <DataGrid.RowStyle>
+                <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource MahApps.Styles.DataGridRow}">
+                    <EventSetter Event="MouseDoubleClick" Handler="DataGridRow_MouseDoubleClick" />
+                    <Setter Property="ContextMenu" Value="{StaticResource MultiRowContextMenu}" />
+                    <Style.Triggers>
+                        <DataTrigger
+                            Binding="{Binding SelectedItems.Count, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}}"
+                            Value="1">
+                            <Setter Property="ContextMenu" Value="{StaticResource RowContextMenu}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.RowStyle>
+        </controls:MultiSelectDataGrid>
+        <Button Command="{Binding AddPortProfileCommand}"
+                Style="{StaticResource ImageWithTextButton}"
+                HorizontalAlignment="Left"
+                Margin="0,0,0,20">
+            <Button.Content>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Rectangle Style="{StaticResource ButtonWithImageRectangle}">
+                        <Rectangle.OpacityMask>
+                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Plus}" />
+                        </Rectangle.OpacityMask>
+                    </Rectangle>
+                    <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.AddDots}"
+                               Style="{StaticResource ButtonWithImageTextBlock}" />
+                </Grid>
+            </Button.Content>
+        </Button>
         <TextBlock Text="{x:Static localization:Strings.Appearance}" Style="{StaticResource HeaderTextBlock}" />
         <TextBlock Text="{x:Static localization:Strings.ChartTimeInSeconds}" Style="{StaticResource CenterTextBlock}"
                    Margin="0,0,0,10" />

@@ -10,5 +10,6 @@ public enum GroupViewName
     PowerShell,
     PuTTY,
     TigerVNC,
-    SNMP
+    SNMP,
+    PingMonitor
 }

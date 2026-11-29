@@ -1,5 +1,6 @@
 ﻿using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
+using NETworkManager.Models.Network;
 using NETworkManager.Models.RunCommand;
 using NETworkManager.Controls;
 using NETworkManager.Profiles;
@@ -669,6 +670,7 @@ public class RunCommandViewModel : ViewModelBase
             _ =>
             [
                 .. GetDNSServerSuggestions().Take(MaxSuggestions), .. GetPortProfileSuggestions().Take(MaxSuggestions),
+                .. GetPingMonitorPortProfileSuggestions().Take(MaxSuggestions),
                 .. GetDurationSuggestions().Take(MaxSuggestions),
                 .. GetTypeSuggestions().Take(MaxSuggestions), .. GetHistorySuggestions().Take(MaxSuggestions)
             ]
@@ -1150,6 +1152,17 @@ public class RunCommandViewModel : ViewModelBase
         return GetArgumentValueSuggestions(RunCommandArgument.Ports,
             RunCommandManager.GetPortProfiles().Select(x => (x.Name, x.Ports)), RunCommandSuggestionKind.PortProfile,
             Strings.PortProfiles, isList: true);
+    }
+
+    /// <summary>
+    ///     Port profiles of the Ping Monitor (e.g. "HTTPS" - "443/tcp") that contain the typed word, if no port was
+    ///     entered yet. One port per host, no list.
+    /// </summary>
+    private IEnumerable<RunCommandSuggestion> GetPingMonitorPortProfileSuggestions()
+    {
+        return GetArgumentValueSuggestions(RunCommandArgument.Port,
+            RunCommandManager.GetPingMonitorPortProfiles().Select(x => (x.Name, PingMonitorPortProfile.Format(x.Port))),
+            RunCommandSuggestionKind.PortProfile, Strings.PortProfiles);
     }
 
     /// <summary>

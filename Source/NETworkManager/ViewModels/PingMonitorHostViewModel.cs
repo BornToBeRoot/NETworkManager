@@ -12,6 +12,7 @@ using NETworkManager.Views;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq;
@@ -242,6 +243,70 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     }
 
     /// <summary>
+    ///     Gets the methods to check the hosts with (drop-down of the input).
+    /// </summary>
+    public IReadOnlyList<HostMonitorMethod> HostMonitorMethods { get; } =
+        [HostMonitorMethod.ICMP, HostMonitorMethod.TCP];
+
+    /// <summary>
+    ///     Gets or sets the method of the checks of the hosts to add. The method used to add the hosts is remembered
+    ///     (setting), it is the default of the next input.
+    /// </summary>
+    public HostMonitorMethod Method
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(IsTcp));
+        }
+    } = SettingsManager.Current.PingMonitor_Method;
+
+    /// <summary>
+    ///     Gets whether the hosts are checked with TCP (the ports input is enabled).
+    /// </summary>
+    public bool IsTcp => Method == HostMonitorMethod.TCP;
+
+    private readonly InputSuggestions _portSuggestions = InputSuggestions.ForPingMonitorPort();
+
+    /// <summary>
+    ///     Gets the port profiles and the port history for the port input (grouped).
+    /// </summary>
+    public ICollectionView PortSuggestions => _portSuggestions.View;
+
+    /// <summary>
+    ///     Gets the names of the port profiles for the Tab completion of the port input.
+    /// </summary>
+    public IEnumerable<string> PortProfileNames => _portSuggestions.ProfileNames;
+
+    /// <summary>
+    ///     Gets or sets the port of the TCP checks: a port ("443" or "443/tcp") or the name of a port profile (e.g.
+    ///     "HTTPS"). One port per host - the Ping Monitor is not a port scanner. Starts with the last port.
+    /// </summary>
+    public string Port
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = SettingsManager.Current.PingMonitor_PortHistory.FirstOrDefault() ?? GlobalStaticConfiguration.PingMonitor_Port;
+
+    /// <summary>
+    ///     Warning for the next start: the port profile of the profile was not found, its saved port is used. Only shown
+    ///     while the port is unchanged.
+    /// </summary>
+    private (string Port, string Message)? _portWarning;
+
+    /// <summary>
     ///     Gets or sets the host to ping.
     /// </summary>
     public string Host
@@ -277,6 +342,7 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
             OnPropertyChanged();
         }
     }
+
 
     /// <summary>
     ///     Gets or sets a value indicating whether the ping monitor is canceling.
@@ -618,7 +684,7 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     private bool MatchesFilter(PingMonitorViewModel host)
     {
         return PingMonitorHostFilter.Matches(host, ShowUp, ShowDown, ShowPaused, HostsSearch, host.Title,
-            host.IPAddress.ToString(), host.Hostname, host.Group);
+            host.IPAddress.ToString(), host.Hostname, host.Group, host.MethodText);
     }
 
     /// <summary>
@@ -697,9 +763,20 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     /// </summary>
     /// <param name="host">Host(s) to ping.</param>
     /// <param name="start">Starts the ping monitor. If false, the host is only filled in.</param>
-    public void AddHost(string host, bool start = true)
+    /// <param name="port">Port or port profile of a TCP check (e.g. the run command "ping host 443"), null to keep the
+    ///     method and port of the input.</param>
+    public void AddHost(string host, bool start = true, string port = null)
     {
-        if (SetHost(host) && start)
+        if (!SetHost(host))
+            return;
+
+        if (!string.IsNullOrWhiteSpace(port))
+        {
+            Method = HostMonitorMethod.TCP;
+            Port = port;
+        }
+
+        if (start)
             _ = Start();
     }
 
@@ -710,7 +787,23 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     /// <param name="start">Starts the ping monitor. If false, the host is only filled in.</param>
     public void AddHost(ProfileInfo profile, bool start = true)
     {
-        if (SetHost(profile.PingMonitor_Host, profile.Group) && start)
+        if (!SetHost(profile.PingMonitor_Host, profile.Group))
+            return;
+
+        // Protocol and port of the profile or of its group (if overridden), otherwise the input is kept (like the DNS
+        // server of DNS Lookup)
+        var (method, port) =
+            NETworkManager.Profiles.Application.PingMonitor.GetMethodAndPort(profile, out var portProfileNotFound);
+
+        if (method is { } profileMethod)
+            Method = profileMethod;
+
+        if (port != null)
+            Port = port;
+
+        _portWarning = portProfileNotFound ? (Port, Strings.PingMonitorPortProfileOfProfileNotFoundMessage) : null;
+
+        if (start)
             _ = Start();
     }
 
@@ -762,6 +855,28 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         var input = Host;
         var group = _group != null && input == _groupHost ? _group : Strings.Hosts;
 
+        // The method and port when the start was requested (they can be changed while the hosts are resolved)
+        var method = Method;
+        var portInput = Port;
+
+        // The warning of the profile applies to its port only
+        var portWarning = _portWarning is { } warning && warning.Port == portInput ? warning.Message : null;
+        _portWarning = null;
+
+        // TCP: one port (a port profile is replaced by its port); ICMP has no port (0). The input is validated, but a
+        // port profile may have been renamed or deleted since.
+        var port = 0;
+
+        if (method == HostMonitorMethod.TCP &&
+            !PingMonitorPortProfile.TryResolvePort(portInput, SettingsManager.Current.PingMonitor_PortProfiles, out port))
+        {
+            StatusMessage = Strings.EnterValidPortOrPortProfile;
+            StatusMessageLevel = StatusLevel.Error;
+            IsStatusMessageDisplayed = true;
+
+            return;
+        }
+
         // Refuse inputs that can't get below the limit (e.g. 10.0.0.0/8) before they are resolved (memory, time). The
         // limits of the Ping Monitor are checked after the exclusions and the already monitored hosts were removed
         // (see below), so e.g. a /16 with exclusions is still possible.
@@ -793,6 +908,9 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
 
         IsStatusMessageDisplayed = false;
         IsRunning = true;
+
+        if (portWarning != null)
+            AddStatusMessage(portWarning, StatusLevel.Warning);
 
         _cancellationTokenSource?.Dispose();
         _cancellationTokenSource = new CancellationTokenSource();
@@ -834,9 +952,11 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
             return;
         }
 
-        // Hosts already monitored in the group are skipped (the same IP address in another group is added)
-        var (hostsToAdd, alreadyMonitored) = PingMonitorHostHelper.SplitAlreadyMonitored(hosts.hosts,
-            Hosts.Where(x => x.Group == group).Select(x => x.ViewModel.IPAddress));
+        // Hosts already monitored in the group with the method and port are skipped (the same IP address in another
+        // group, with another method or port is added)
+        var (hostsToAdd, alreadyMonitored) = PingMonitorHostHelper.SplitAlreadyMonitored(hosts.hosts, [port],
+            Hosts.Where(x => x.Group == group && x.ViewModel.Method == method)
+                .Select(x => (x.ViewModel.IPAddress, x.ViewModel.Port)));
 
         // Every host is pinged continuously and has its own chart: refuse too many hosts (e.g. a /16) instead of
         // freezing the application and ask before adding many - counted without the exclusions and the already
@@ -867,14 +987,23 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         ListHelper.Modify(SettingsManager.Current.PingMonitor_HostHistory, input,
             SettingsManager.Current.General_HistoryListEntries);
 
+        // Remember the method (default of the next input) and the port (history; a port profile is already in the list,
+        // like the ports of the Port Scanner)
+        SettingsManager.Current.PingMonitor_Method = method;
+
+        if (method == HostMonitorMethod.TCP &&
+            PingMonitorPortProfile.FindByName(SettingsManager.Current.PingMonitor_PortProfiles, portInput) == null)
+            ListHelper.Modify(SettingsManager.Current.PingMonitor_PortHistory, portInput.Trim(),
+                SettingsManager.Current.General_HistoryListEntries);
+
         if (alreadyMonitored.Count > 0)
             AddStatusMessage(
-                $"{Strings.TheFollowingHostsAreAlreadyMonitoredInThisGroup} {string.Join(", ", alreadyMonitored.Select(x => NotificationLine.FormatHost(x.ipAddress, x.hostname)))}",
+                $"{Strings.TheFollowingHostsAreAlreadyMonitoredInThisGroup} {string.Join(", ", alreadyMonitored.Select(x => NotificationLine.JoinText(NotificationLine.FormatHost(x.host.ipAddress, x.host.hostname), method == HostMonitorMethod.TCP ? PingMonitorPortProfile.Format(x.port) : null)))}",
                 StatusLevel.None);
 
         // Add host(s) to list and start the ping
-        foreach (var hostView in hostsToAdd.Select(currentHost =>
-                     new PingMonitorView(Guid.NewGuid(), RemoveHostByGuid, currentHost, group)))
+        foreach (var hostView in hostsToAdd.Select(x =>
+                     new PingMonitorView(Guid.NewGuid(), RemoveHostByGuid, x.host, group, method, x.port)))
         {
             // Check if the user has canceled the operation
             if (_cancellationTokenSource.IsCancellationRequested)
@@ -1113,7 +1242,7 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
             var (host, isUp) = changes[0];
 
             notification = new NotificationInfo(ApplicationName.PingMonitor, status, host.NotificationHostDisplay,
-                [GetNotificationLine(host.NotificationIPAddress, isUp)],
+                [GetNotificationLine(JoinNotificationText(host.NotificationIPAddress, host.NotificationPort), isUp)],
                 SettingsManager.Current.PingMonitor_NotificationCloseTime);
         }
         else
@@ -1125,7 +1254,9 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
 
             // "10.0.0.5 (server) · Down", the hosts that don't fit as "(+47 more) · Down"
             var lines = changes.Select(x => GetNotificationLine(
-                NotificationLine.FormatHost(x.Host.IPAddress, DNSClientHelper.SanitizeHostname(x.Host.Hostname)),
+                JoinNotificationText(
+                    NotificationLine.FormatHost(x.Host.IPAddress, DNSClientHelper.SanitizeHostname(x.Host.Hostname)),
+                    x.Host.NotificationPort),
                 x.IsUp)).ToList();
 
             // The group if all hosts are in the same group, otherwise the tool
@@ -1142,6 +1273,16 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     /// <summary>
     ///     Line of a notification with the status of the change (up / down).
     /// </summary>
+    /// <summary>
+    ///     Joins the parts of a notification line ("10.0.0.5 (server) · 443/tcp"), null if all parts are empty.
+    /// </summary>
+    private static string JoinNotificationText(params string[] parts)
+    {
+        var text = NotificationLine.JoinText(parts);
+
+        return text.Length > 0 ? text : null;
+    }
+
     private static NotificationLine GetNotificationLine(string text, bool isUp)
     {
         return isUp

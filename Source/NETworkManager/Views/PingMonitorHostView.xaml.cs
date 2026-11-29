@@ -19,7 +19,7 @@ public partial class PingMonitorHostView : IApplicationRequestHandler
         if (request.Profile != null)
             _viewModel.AddHost(request.Profile, request.Start);
         else
-            _viewModel.AddHost(request.Target, request.Start);
+            _viewModel.AddHost(request.Target, request.Start, (request as PingMonitorRequest)?.Port);
     }
 
     public void OnViewHide()

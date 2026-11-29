@@ -45,8 +45,12 @@ public sealed class ICMPHostMonitorProbe : IHostMonitorProbe
         var pingReply = await ping.SendPingAsync(_ipAddress, _timeout, _buffer, _options, cancellationToken)
             .ConfigureAwait(false);
 
-        return pingReply.Status == IPStatus.Success
+        var pingInfo = pingReply.Status == IPStatus.Success
             ? PingInfo.FromSuccessfulReply(timestamp, pingReply)
             : new PingInfo(timestamp, _ipAddress, pingReply.Status);
+
+        pingInfo.Method = HostMonitorMethod.ICMP;
+
+        return pingInfo;
     }
 }

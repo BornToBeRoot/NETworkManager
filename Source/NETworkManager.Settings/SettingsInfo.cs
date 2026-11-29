@@ -2272,6 +2272,41 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = [];
 
+    /// <summary>
+    ///     History of the port input of the TCP checks (ports and port profiles of the Ping Monitor).
+    /// </summary>
+    /// <summary>
+    ///     Port profiles of the TCP checks of the Ping Monitor (one port each), see
+    ///     <see cref="NETworkManager.Models.Network.PingMonitorPortProfile" />.
+    /// </summary>
+    public ObservableCollection<NETworkManager.Models.Network.PingMonitorPortProfileInfo> PingMonitor_PortProfiles
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            UpdateCollectionChanged(field, value);
+            field = value;
+            OnPropertyChanged();
+        }
+    } = [.. NETworkManager.Models.Network.PingMonitorPortProfile.GetDefaultList()];
+
+    public ObservableCollection<string> PingMonitor_PortHistory
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            UpdateCollectionChanged(field, value);
+            field = value;
+            OnPropertyChanged();
+        }
+    } = [];
+
     public int PingMonitor_Buffer
     {
         get;
@@ -2323,6 +2358,45 @@ public class SettingsInfo : INotifyPropertyChanged
             OnPropertyChanged();
         }
     } = GlobalStaticConfiguration.PingMonitor_TTL;
+
+    public NETworkManager.Models.Network.HostMonitorMethod PingMonitor_Method
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.PingMonitor_Method;
+
+    public int PingMonitor_TCPTimeout
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.PingMonitor_TCPTimeout;
+
+    public int PingMonitor_TCPWaitTime
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.PingMonitor_TCPWaitTime;
 
     public int PingMonitor_WaitTime
     {
@@ -4997,6 +5071,8 @@ public class SettingsInfo : INotifyPropertyChanged
 
         // Ping Monitor
         PingMonitor_HostHistory.CollectionChanged += CollectionChanged;
+        PingMonitor_PortHistory.CollectionChanged += CollectionChanged;
+        PingMonitor_PortProfiles.CollectionChanged += CollectionChanged;
 
         // Traceroute
         Traceroute_HostHistory.CollectionChanged += CollectionChanged;

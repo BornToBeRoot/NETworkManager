@@ -11,5 +11,6 @@ public enum RunCommandArgument
     DNSServer,
     Broadcast,
     Subnet,
-    Duration
+    Duration,
+    Port
 }

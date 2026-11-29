@@ -174,6 +174,16 @@ public class PingInfo
     public IPStatus Status { get; set; }
 
     /// <summary>
+    ///     Method of the check (Ping Monitor), null for results of other features.
+    /// </summary>
+    public HostMonitorMethod? Method { get; set; }
+
+    /// <summary>
+    ///     Port of a TCP check (Ping Monitor), null for other methods.
+    /// </summary>
+    public int? Port { get; set; }
+
+    /// <summary>
     ///     IP address as an integer.
     /// </summary>
     public int IPAddressInt32 => IPAddress is { AddressFamily: AddressFamily.InterNetwork }

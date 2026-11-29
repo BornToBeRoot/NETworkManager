@@ -1,4 +1,17 @@
+using MahApps.Metro.SimpleChildWindow;
+using NETworkManager.Localization.Resources;
+using NETworkManager.Models.Network;
 using NETworkManager.Settings;
+using NETworkManager.Utilities;
+using NETworkManager.Views;
+using System;
+using System.Collections;
+using System.ComponentModel;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Data;
+using System.Windows.Input;
 
 namespace NETworkManager.ViewModels;
 
@@ -10,6 +23,43 @@ public class PingMonitorSettingsViewModel : ViewModelBase
     #region Variables
 
     private readonly bool _isLoading;
+
+    /// <summary>
+    /// Gets the port profiles of the TCP checks (sorted by name).
+    /// </summary>
+    public ICollectionView PortProfiles { get; }
+
+    /// <summary>
+    /// Gets or sets the selected port profile.
+    /// </summary>
+    public PingMonitorPortProfileInfo SelectedPortProfile
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets the selected port profiles (several can be deleted at once).
+    /// </summary>
+    public IList SelectedPortProfiles
+    {
+        get;
+        set
+        {
+            if (Equals(value, field))
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = new ArrayList();
 
     /// <summary>
     /// Gets or sets the timeout in milliseconds.
@@ -81,6 +131,44 @@ public class PingMonitorSettingsViewModel : ViewModelBase
 
             if (!_isLoading)
                 SettingsManager.Current.PingMonitor_DontFragment = value;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets the timeout of TCP checks in milliseconds.
+    /// </summary>
+    public int TCPTimeout
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.PingMonitor_TCPTimeout = value;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets the wait time between the TCP checks in milliseconds.
+    /// </summary>
+    public int TCPWaitTime
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.PingMonitor_TCPWaitTime = value;
 
             field = value;
             OnPropertyChanged();
@@ -269,6 +357,13 @@ public class PingMonitorSettingsViewModel : ViewModelBase
     {
         _isLoading = true;
 
+        // Own view (not the default view of the collection), sort and selection only apply to the settings
+        PortProfiles = new CollectionViewSource { Source = SettingsManager.Current.PingMonitor_PortProfiles }.View;
+        PortProfiles.SortDescriptions.Add(
+            new SortDescription(nameof(PingMonitorPortProfileInfo.Name), ListSortDirection.Ascending));
+
+        SelectFirstPortProfile();
+
         LoadSettings();
 
         _isLoading = false;
@@ -281,6 +376,8 @@ public class PingMonitorSettingsViewModel : ViewModelBase
         TTL = SettingsManager.Current.PingMonitor_TTL;
         DontFragment = SettingsManager.Current.PingMonitor_DontFragment;
         WaitTime = SettingsManager.Current.PingMonitor_WaitTime;
+        TCPTimeout = SettingsManager.Current.PingMonitor_TCPTimeout;
+        TCPWaitTime = SettingsManager.Current.PingMonitor_TCPWaitTime;
         ExpandHostView = SettingsManager.Current.PingMonitor_ExpandHostView;
         ChartTime = SettingsManager.Current.PingMonitor_ChartTime;
         HistoryHours = SettingsManager.Current.PingMonitor_HistoryHours;
@@ -289,6 +386,147 @@ public class PingMonitorSettingsViewModel : ViewModelBase
         NotificationSuccessThreshold = SettingsManager.Current.PingMonitor_NotificationSuccessThreshold;
         NotificationFailureThreshold = SettingsManager.Current.PingMonitor_NotificationFailureThreshold;
         NotificationCloseTime = SettingsManager.Current.PingMonitor_NotificationCloseTime;
+    }
+
+    #endregion
+
+    #region ICommand & Actions
+
+    public ICommand AddPortProfileCommand => new RelayCommand(_ => AddPortProfileAction());
+
+    private void AddPortProfileAction()
+    {
+        _ = AddPortProfile();
+    }
+
+    public ICommand EditPortProfileCommand =>
+        new RelayCommand(_ => EditPortProfileAction(), EditPortProfile_CanExecute);
+
+    /// <summary>
+    /// Checks if exactly one port profile is selected (e.g. F2 without a selection or with several selected).
+    /// </summary>
+    private bool EditPortProfile_CanExecute(object parameter)
+    {
+        return SelectedPortProfile != null && SelectedPortProfiles.Count == 1;
+    }
+
+    private void EditPortProfileAction()
+    {
+        _ = EditPortProfile();
+    }
+
+    public ICommand DeletePortProfileCommand =>
+        new RelayCommand(_ => DeletePortProfileAction(), DeletePortProfile_CanExecute);
+
+    /// <summary>
+    /// Checks if at least one port profile is selected (e.g. Del without a selection).
+    /// </summary>
+    private bool DeletePortProfile_CanExecute(object parameter)
+    {
+        return SelectedPortProfiles.Count > 0;
+    }
+
+    private void DeletePortProfileAction()
+    {
+        _ = DeletePortProfile();
+    }
+
+    #endregion
+
+    #region Methods
+
+    private Task AddPortProfile()
+    {
+        var childWindow = new PingMonitorPortProfileChildWindow();
+
+        var childWindowViewModel = new PingMonitorPortProfileViewModel(instance =>
+        {
+            childWindow.IsOpen = false;
+            ConfigurationManager.Current.IsChildWindowOpen = false;
+
+            SettingsManager.Current.PingMonitor_PortProfiles.Add(
+                new PingMonitorPortProfileInfo(instance.Name.Trim(), instance.PortNumber));
+        }, _ =>
+        {
+            childWindow.IsOpen = false;
+            ConfigurationManager.Current.IsChildWindowOpen = false;
+        });
+
+        childWindow.Title = Strings.AddPortProfile;
+
+        childWindow.DataContext = childWindowViewModel;
+
+        ConfigurationManager.Current.IsChildWindowOpen = true;
+
+        return Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
+    }
+
+    public Task EditPortProfile()
+    {
+        var childWindow = new PingMonitorPortProfileChildWindow();
+
+        var portProfile = SelectedPortProfile;
+
+        var childWindowViewModel = new PingMonitorPortProfileViewModel(instance =>
+            {
+                childWindow.IsOpen = false;
+                ConfigurationManager.Current.IsChildWindowOpen = false;
+
+                // Same ID, profiles and groups that reference the port profile still find it (also with a new name)
+                var editedPortProfile = new PingMonitorPortProfileInfo(instance.Name.Trim(), instance.PortNumber);
+
+                if (portProfile.Id != Guid.Empty)
+                    editedPortProfile.Id = portProfile.Id;
+
+                SettingsManager.Current.PingMonitor_PortProfiles.Remove(portProfile);
+                SettingsManager.Current.PingMonitor_PortProfiles.Add(editedPortProfile);
+            }, _ =>
+            {
+                childWindow.IsOpen = false;
+                ConfigurationManager.Current.IsChildWindowOpen = false;
+            }, true,
+            portProfile);
+
+        childWindow.Title = Strings.EditPortProfile;
+
+        childWindow.DataContext = childWindowViewModel;
+
+        ConfigurationManager.Current.IsChildWindowOpen = true;
+
+        return Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
+    }
+
+    /// <summary>
+    /// Deletes the selected port profiles (after a confirmation that lists them).
+    /// </summary>
+    private async Task DeletePortProfile()
+    {
+        var portProfiles = SelectedPortProfiles.Cast<PingMonitorPortProfileInfo>().ToList();
+
+        var result = await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow,
+            portProfiles.Count == 1 ? Strings.DeletePortProfile : Strings.DeletePortProfiles,
+            (portProfiles.Count == 1 ? Strings.DeletePortProfileMessage : Strings.DeletePortProfilesMessage) +
+            Environment.NewLine + Environment.NewLine +
+            DialogHelper.FormatItemList([.. portProfiles.Select(x => x.Name)]),
+            ChildWindowIcon.Info,
+            Strings.Delete);
+
+        if (!result)
+            return;
+
+        foreach (var portProfile in portProfiles)
+            SettingsManager.Current.PingMonitor_PortProfiles.Remove(portProfile);
+
+        SelectFirstPortProfile();
+    }
+
+    /// <summary>
+    /// Selects the first port profile (also in the list of selected port profiles, which the grid applies).
+    /// </summary>
+    private void SelectFirstPortProfile()
+    {
+        SelectedPortProfile = PortProfiles.Cast<PingMonitorPortProfileInfo>().FirstOrDefault();
+        SelectedPortProfiles = SelectedPortProfile != null ? new ArrayList { SelectedPortProfile } : new ArrayList();
     }
 
     #endregion

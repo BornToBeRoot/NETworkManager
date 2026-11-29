@@ -11,7 +11,13 @@ public class RunCommandParserTests
         new()
         {
             Type = RunCommandType.Application, Application = ApplicationName.PingMonitor, Command = "pingmonitor",
-            Aliases = ["ping"], SupportsTarget = true, SupportsProfile = true
+            Aliases = ["ping"], SupportsTarget = true, SupportsProfile = true, Argument = RunCommandArgument.Port,
+            SyntaxParts =
+            [
+                RunCommandSyntaxPart.Required(RunCommandSyntaxPartKind.Target, "Hosts"),
+                RunCommandSyntaxPart.Optional(RunCommandSyntaxPartKind.Argument, "Port | Port profile"),
+                RunCommandSyntaxPart.Profile("Profile")
+            ]
         },
         new()
         {
@@ -321,7 +327,23 @@ public class RunCommandParserTests
     }
 
     [Theory]
-    [InlineData("ping 10.0.0.1 foo", "foo")]
+    [InlineData("ping 10.0.0.1", "10.0.0.1", null)]
+    [InlineData("ping 10.0.0.1 443", "10.0.0.1", "443")]
+    [InlineData("ping 10.0.0.1 443/tcp", "10.0.0.1", "443/tcp")]
+    [InlineData("ping 10.0.0.1; 10.0.0.2 https", "10.0.0.1;10.0.0.2", "https")]
+    [InlineData("ping 10.0.0.1 \"WinRM (HTTPS)\"", "10.0.0.1", "WinRM (HTTPS)")]
+    public void PingWithPort(string input, string target, string port)
+    {
+        // Ping Monitor: a port or port profile after the hosts (TCP); optional (ICMP)
+        var result = Parse(input);
+
+        Assert.Equal(RunCommandParseError.None, result.Error);
+        Assert.Equal(target, result.Target);
+        Assert.Equal(port, result.Argument);
+    }
+
+    [Theory]
+    [InlineData("rdp 10.0.0.1 foo", "foo")]
     [InlineData("dns borntoberoot.net 1.1.1.1 8.8.8.8", "8.8.8.8")]
     [InlineData("dns borntoberoot.net a aaaa 1.1.1.1", "aaaa")]
     public void UnknownArgument(string input, string unknown)

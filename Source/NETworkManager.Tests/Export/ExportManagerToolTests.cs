@@ -81,6 +81,23 @@ public class ExportManagerToolTests
     }
 
     [Fact]
+    public void PingMonitor_TCP_Columns()
+    {
+        // TCP: the port instead of TTL and bytes (no ICMP packet)
+        var files = ExportAll((f, t) => ExportManager.Export(f, t,
+        [
+            new PingInfo(Time, IPAddress, "host", 0, 3, IPStatus.Success) { Method = HostMonitorMethod.TCP, Port = 443 },
+            new PingInfo(Time, IPAddress, "host", IPStatus.DestinationPortUnreachable)
+                { Method = HostMonitorMethod.TCP, Port = 443 }
+        ], HostMonitorMethod.TCP));
+
+        AssertConsistent(files, "Timestamp,IPAddress,Hostname,Port,Status,Time");
+        Assert.Equal("443", files.CsvValue("Port"));
+        Assert.Equal(3, (long)files.JsonValue("Time"));
+        Assert.Equal("2026-11-08 10:15:30.123,10.0.0.1,\"host\",443,DestinationPortUnreachable,", files.CsvLines[2]);
+    }
+
+    [Fact]
     public void PingMonitor_NoReply_Empty()
     {
         var files = ExportAll((f, t) => ExportManager.Export(f, t,

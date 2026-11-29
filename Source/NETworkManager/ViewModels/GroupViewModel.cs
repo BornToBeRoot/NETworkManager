@@ -123,6 +123,77 @@ public class GroupViewModel : ViewModelBase
 
     #endregion
 
+    #region Ping Monitor
+
+    /// <summary>
+    /// Gets or sets whether the protocol and port override the input of the Ping Monitor for the profiles of the group.
+    /// </summary>
+    public bool PingMonitor_OverrideMethod
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(PingMonitor_IsPortEnabled));
+        }
+    }
+
+    public IReadOnlyList<HostMonitorMethod> PingMonitor_MethodItems { get; } =
+        [HostMonitorMethod.ICMP, HostMonitorMethod.TCP];
+
+    public HostMonitorMethod PingMonitor_Method
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(PingMonitor_IsPortEnabled));
+        }
+    }
+
+    /// <summary>
+    /// Gets whether the port can be changed: the protocol is overridden and it is TCP (ICMP has no port).
+    /// </summary>
+    public bool PingMonitor_IsPortEnabled => PingMonitor_OverrideMethod && PingMonitor_Method == HostMonitorMethod.TCP;
+
+    /// <summary>
+    /// Gets or sets the port input: a port ("443" or "443/tcp") or the name of a port profile of the Ping Monitor.
+    /// </summary>
+    public string PingMonitor_Port
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    private readonly InputSuggestions _pingMonitorPortSuggestions = InputSuggestions.ForPingMonitorPort();
+
+    /// <summary>
+    /// Gets the port profiles and the port history of the Ping Monitor for the port input (grouped).
+    /// </summary>
+    public ICollectionView PingMonitor_PortSuggestions => _pingMonitorPortSuggestions.View;
+
+    /// <summary>
+    /// Gets the names of the port profiles for the Tab completion of the port input of the Ping Monitor.
+    /// </summary>
+    public IEnumerable<string> PingMonitor_PortProfileNames => _pingMonitorPortSuggestions.ProfileNames;
+
+    #endregion
+
     #region Port Scanner
 
     public bool PortScanner_OverridePorts
@@ -1459,6 +1530,11 @@ public class GroupViewModel : ViewModelBase
             groupInfo.IPScanner_WindowsPassword, IsProfileFileEncrypted);
 
         // Port Scanner
+        PingMonitor_OverrideMethod = groupInfo.PingMonitor_OverrideMethod;
+        PingMonitor_Method = groupInfo.PingMonitor_Method;
+        PingMonitor_Port = PingMonitorPortProfile.Decode(groupInfo.PingMonitor_Port, groupInfo.PingMonitor_PortInput,
+            SettingsManager.Current.PingMonitor_PortProfiles, out _);
+
         PortScanner_OverridePorts = groupInfo.PortScanner_OverridePorts;
         PortScanner_Ports = PortProfile.Decode(groupInfo.PortScanner_Ports, groupInfo.PortScanner_PortsInput,
             SettingsManager.Current.PortScanner_PortProfiles, out _);

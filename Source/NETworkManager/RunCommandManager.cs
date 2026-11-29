@@ -113,6 +113,15 @@ public static class RunCommandManager
     }
 
     /// <summary>
+    ///     Gets the port profiles of the Ping Monitor (e.g. "HTTPS"), which can be used instead of a port.
+    /// </summary>
+    /// <returns>Port profiles.</returns>
+    public static IEnumerable<PingMonitorPortProfileInfo> GetPingMonitorPortProfiles()
+    {
+        return SettingsManager.Current.PingMonitor_PortProfiles;
+    }
+
+    /// <summary>
     ///     Gets the port profiles of the Port Scanner (e.g. "Webserver"), which can be used instead of ports.
     /// </summary>
     /// <returns>Port profiles.</returns>
@@ -342,6 +351,7 @@ public static class RunCommandManager
             ValidationRule argumentValidator = result.Command.Argument switch
             {
                 RunCommandArgument.Ports => new PortsOrPortProfilesValidator(),
+                RunCommandArgument.Port => new PingMonitorPortOrPortProfileValidator(),
                 RunCommandArgument.Broadcast => new IPv4AddressValidator(),
                 _ => null
             };
@@ -451,6 +461,13 @@ public static class RunCommandManager
                 Target = result.Target,
                 Ports = result.Argument
             },
+            // A port or port profile (e.g. "ping 10.0.0.1 443", "443/tcp" or "HTTPS"): a TCP check, resolved by the Ping
+            // Monitor (shown as entered) like the ports of the Port Scanner. Without it: ICMP.
+            ApplicationName.PingMonitor => new PingMonitorRequest
+            {
+                Target = result.Target,
+                Port = result.Argument
+            },
             ApplicationName.WakeOnLAN => new WakeOnLANRequest { Target = result.Target, Broadcast = result.Argument },
             ApplicationName.MDNSDiscovery => new MDNSDiscoveryRequest
             {
@@ -496,7 +513,13 @@ public static class RunCommandManager
                 RunCommandSyntaxPart.Required(RunCommandSyntaxPartKind.Argument,
                     $"{Strings.Ports} | {Strings.PortProfile}")
             ], RunCommandArgument.Ports),
-            ApplicationName.PingMonitor => Create(name, ["ping"], [Target(Strings.Hosts)]),
+            // A port or a port profile of the Ping Monitor (TCP check); without it ICMP
+            ApplicationName.PingMonitor => Create(name, ["ping"],
+            [
+                Target(Strings.Hosts),
+                RunCommandSyntaxPart.Optional(RunCommandSyntaxPartKind.Argument,
+                    $"{Strings.Port} | {Strings.PortProfile}")
+            ], RunCommandArgument.Port),
             ApplicationName.Traceroute => Create(name, ["trace", "tracert"], [Target(Strings.Host)]),
             ApplicationName.DNSLookup => Create(name, ["dns", "nslookup"],
                 [Target(Strings.Hosts), Argument(Strings.DNSServer), type], RunCommandArgument.DNSServer,
