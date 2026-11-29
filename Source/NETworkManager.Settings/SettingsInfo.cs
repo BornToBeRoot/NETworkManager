@@ -2273,9 +2273,6 @@ public class SettingsInfo : INotifyPropertyChanged
     } = [];
 
     /// <summary>
-    ///     History of the port input of the TCP checks (ports and port profiles of the Ping Monitor).
-    /// </summary>
-    /// <summary>
     ///     Port profiles of the TCP checks of the Ping Monitor (one port each), see
     ///     <see cref="NETworkManager.Models.Network.PingMonitorPortProfile" />.
     /// </summary>
@@ -2293,6 +2290,9 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = [.. NETworkManager.Models.Network.PingMonitorPortProfile.GetDefaultList()];
 
+    /// <summary>
+    ///     History of the port input of the TCP checks (ports and port profiles of the Ping Monitor).
+    /// </summary>
     public ObservableCollection<string> PingMonitor_PortHistory
     {
         get;

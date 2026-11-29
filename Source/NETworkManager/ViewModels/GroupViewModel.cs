@@ -1530,14 +1530,15 @@ public class GroupViewModel : ViewModelBase
             groupInfo.IPScanner_WindowsPassword, IsProfileFileEncrypted);
 
         // Port Scanner
+        PortScanner_OverridePorts = groupInfo.PortScanner_OverridePorts;
+        PortScanner_Ports = PortProfile.Decode(groupInfo.PortScanner_Ports, groupInfo.PortScanner_PortsInput,
+            SettingsManager.Current.PortScanner_PortProfiles, out _);
+
+        // Ping Monitor
         PingMonitor_OverrideMethod = groupInfo.PingMonitor_OverrideMethod;
         PingMonitor_Method = groupInfo.PingMonitor_Method;
         PingMonitor_Port = PingMonitorPortProfile.Decode(groupInfo.PingMonitor_Port, groupInfo.PingMonitor_PortInput,
             SettingsManager.Current.PingMonitor_PortProfiles, out _);
-
-        PortScanner_OverridePorts = groupInfo.PortScanner_OverridePorts;
-        PortScanner_Ports = PortProfile.Decode(groupInfo.PortScanner_Ports, groupInfo.PortScanner_PortsInput,
-            SettingsManager.Current.PortScanner_PortProfiles, out _);
 
         // DNS Lookup
         DNSLookup_OverrideDNSServer = groupInfo.DNSLookup_OverrideDNSServer;

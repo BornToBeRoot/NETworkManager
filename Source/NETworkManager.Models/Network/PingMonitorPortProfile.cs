@@ -85,10 +85,11 @@ public static class PingMonitorPortProfile
         if (TryParsePort(input, out port))
             return true;
 
+        // A port profile with an invalid port (e.g. a hand-edited settings file) is no valid input
         var portProfile = FindByName(portProfiles ?? [], input);
-        port = portProfile?.Port ?? 0;
+        port = portProfile is { } profile && PortRangeHelper.IsValidPort(profile.Port) ? profile.Port : 0;
 
-        return portProfile != null;
+        return port != 0;
     }
 
     /// <summary>

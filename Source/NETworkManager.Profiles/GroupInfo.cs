@@ -58,12 +58,14 @@ public class GroupInfo
 
         // Port Scanner
         PortScanner_OverridePorts = group.PortScanner_OverridePorts;
+        PortScanner_Ports = group.PortScanner_Ports;
+        PortScanner_PortsInput = group.PortScanner_PortsInput;
+
+        // Ping Monitor
         PingMonitor_OverrideMethod = group.PingMonitor_OverrideMethod;
         PingMonitor_Method = group.PingMonitor_Method;
         PingMonitor_Port = group.PingMonitor_Port;
         PingMonitor_PortInput = group.PingMonitor_PortInput;
-        PortScanner_Ports = group.PortScanner_Ports;
-        PortScanner_PortsInput = group.PortScanner_PortsInput;
 
         // DNS Lookup
         DNSLookup_OverrideDNSServer = group.DNSLookup_OverrideDNSServer;

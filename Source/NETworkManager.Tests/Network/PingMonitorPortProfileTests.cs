@@ -77,6 +77,24 @@ public class PingMonitorPortProfileTests
     }
 
     [Fact]
+    public void TryResolvePort_PortProfileWithInvalidPort()
+    {
+        // E.g. a hand-edited settings file: the port profile is no valid input (a TCP probe needs 1 - 65535)
+        Assert.False(PingMonitorPortProfile.TryResolvePort("broken", [new PingMonitorPortProfileInfo("broken", 0)], out _));
+        Assert.False(PingMonitorPortProfile.TryResolvePort("big", [new PingMonitorPortProfileInfo("big", 70000)], out _));
+    }
+
+    [Theory]
+    [InlineData("+80")]
+    [InlineData("-1")]
+    [InlineData("8 0")]
+    public void TryParsePort_RejectsSignsAndSpacesInTheNumber(string text)
+    {
+        // The dialog validates and reads the port with this parser
+        Assert.False(PingMonitorPortProfile.TryParsePort(text, out _));
+    }
+
+    [Fact]
     public void Encode_PortProfileIsReferencedByItsId()
     {
         var (port, portInput) = PingMonitorPortProfile.Encode("https", [Https]);

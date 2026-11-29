@@ -103,9 +103,9 @@ public class PingMonitorPortProfileViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Gets the port as number (the input is validated before it can be saved).
+    /// Gets the port as number ("443" or "443/tcp", validated by PingMonitorPortValidator before it can be saved).
     /// </summary>
-    public int PortNumber => int.Parse(Port.Trim(), NumberStyles.None, CultureInfo.InvariantCulture);
+    public int PortNumber => PingMonitorPortProfile.TryParsePort(Port, out var port) ? port : 0;
 
     /// <summary>
     /// Gets or sets a value indicating whether the port profile has changed.

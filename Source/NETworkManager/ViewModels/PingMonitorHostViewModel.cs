@@ -302,9 +302,9 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
 
     /// <summary>
     ///     Warning for the next start: the port profile of the profile was not found, its saved port is used. Only shown
-    ///     while the port is unchanged.
+    ///     while the host and port of the profile are unchanged; cleared when another input is set.
     /// </summary>
-    private (string Port, string Message)? _portWarning;
+    private (string Host, string Port, string Message)? _portWarning;
 
     /// <summary>
     ///     Gets or sets the host to ping.
@@ -763,14 +763,18 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     /// </summary>
     /// <param name="host">Host(s) to ping.</param>
     /// <param name="start">Starts the ping monitor. If false, the host is only filled in.</param>
-    /// <param name="port">Port or port profile of a TCP check (e.g. the run command "ping host 443"), null to keep the
-    ///     method and port of the input.</param>
+    /// <param name="port">Port or port profile of a TCP check (e.g. the run command "ping host 443"), null for ICMP
+    ///     (the run command "ping host" and the other tools).</param>
     public void AddHost(string host, bool start = true, string port = null)
     {
         if (!SetHost(host))
             return;
 
-        if (!string.IsNullOrWhiteSpace(port))
+        if (string.IsNullOrWhiteSpace(port))
+        {
+            Method = HostMonitorMethod.ICMP;
+        }
+        else
         {
             Method = HostMonitorMethod.TCP;
             Port = port;
@@ -801,7 +805,7 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         if (port != null)
             Port = port;
 
-        _portWarning = portProfileNotFound ? (Port, Strings.PingMonitorPortProfileOfProfileNotFoundMessage) : null;
+        _portWarning = portProfileNotFound ? (Host, Port, Strings.PingMonitorPortProfileOfProfileNotFoundMessage) : null;
 
         if (start)
             _ = Start();
@@ -826,6 +830,9 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
 
         _group = group;
         _groupHost = host;
+
+        // A warning of a previous profile doesn't apply to the new input (set again by AddHost(ProfileInfo))
+        _portWarning = null;
 
         Host = host;
 
@@ -860,7 +867,9 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         var portInput = Port;
 
         // The warning of the profile applies to its port only
-        var portWarning = _portWarning is { } warning && warning.Port == portInput ? warning.Message : null;
+        var portWarning = _portWarning is { } warning && warning.Host == input && warning.Port == portInput
+            ? warning.Message
+            : null;
         _portWarning = null;
 
         // TCP: one port (a port profile is replaced by its port); ICMP has no port (0). The input is validated, but a
@@ -1271,9 +1280,6 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     }
 
     /// <summary>
-    ///     Line of a notification with the status of the change (up / down).
-    /// </summary>
-    /// <summary>
     ///     Joins the parts of a notification line ("10.0.0.5 (server) · 443/tcp"), null if all parts are empty.
     /// </summary>
     private static string JoinNotificationText(params string[] parts)
@@ -1283,6 +1289,9 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         return text.Length > 0 ? text : null;
     }
 
+    /// <summary>
+    ///     Line of a notification with the status of the change (up / down).
+    /// </summary>
     private static NotificationLine GetNotificationLine(string text, bool isUp)
     {
         return isUp

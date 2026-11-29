@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using NETworkManager.Models.Network;
 using NETworkManager.Settings;
 
@@ -18,8 +19,8 @@ public static class PingMonitor
     public static (HostMonitorMethod? Method, string Port) GetMethodAndPort(ProfileInfo profile,
         out bool portProfileNotFound)
     {
-        return GetMethodAndPort(profile, ProfileManager.GetGroupByName(profile.Group),
-            SettingsManager.Current.PingMonitor_PortProfiles, out portProfileNotFound);
+        return GetMethodAndPort(profile, FindGroup(profile), SettingsManager.Current.PingMonitor_PortProfiles,
+            out portProfileNotFound);
     }
 
     /// <summary>
@@ -67,11 +68,7 @@ public static class PingMonitor
     /// <returns>Check of the profile, null if not overridden.</returns>
     public static string GetCheckText(ProfileInfo profile)
     {
-        var group = string.IsNullOrWhiteSpace(profile.Group) || ProfileManager.LoadedProfileFileData == null
-            ? null
-            : ProfileManager.GetGroupByName(profile.Group);
-
-        return GetCheckText(profile, group, SettingsManager.Current.PingMonitor_PortProfiles);
+        return GetCheckText(profile, FindGroup(profile), SettingsManager.Current.PingMonitor_PortProfiles);
     }
 
     /// <summary>
@@ -101,5 +98,18 @@ public static class PingMonitor
         return PingMonitorPortProfile.TryResolvePort(port, portProfileList, out tcpPort)
             ? $"{port} · {PingMonitorPortProfile.Format(tcpPort)}"
             : port;
+    }
+
+    /// <summary>
+    ///     Gets the group of a profile, null if it has none or it is not loaded (e.g. while the profile file is
+    ///     switched) - <see cref="ProfileManager.GetGroupByName" /> throws in these cases.
+    /// </summary>
+    /// <param name="profile">Profile.</param>
+    /// <returns>Group of the profile, null if not found.</returns>
+    private static GroupInfo FindGroup(ProfileInfo profile)
+    {
+        return string.IsNullOrWhiteSpace(profile.Group)
+            ? null
+            : ProfileManager.LoadedProfileFileData?.Groups.FirstOrDefault(x => x.Name.Equals(profile.Group));
     }
 }

@@ -872,6 +872,12 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     /// <param name="e">The <see cref="PingReceivedArgs"/> instance containing the event data.</param>
     private void OnPingReceived(PingReceivedArgs e)
     {
+        // A check that failed with an error has no method / port (HostMonitor) - the export and the status text need it
+        e.Args.Method ??= Method;
+
+        if (Method == HostMonitorMethod.TCP)
+            e.Args.Port ??= Port;
+
         RefreshStatusTimeText();
 
         // Calculate statistics
