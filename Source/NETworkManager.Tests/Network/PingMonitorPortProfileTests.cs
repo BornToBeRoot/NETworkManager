@@ -124,6 +124,19 @@ public class PingMonitorPortProfileTests
         Assert.Null(PingMonitorPortProfile.Decode(0, null, [], out _));
     }
 
+    [Theory]
+    [InlineData(null, "icmp")]
+    [InlineData("", "icmp")]
+    [InlineData("443", "tcp")]
+    [InlineData("443/tcp", "tcp")]
+    [InlineData("https", "tcp (443/tcp)")]
+    [InlineData("unknown", "tcp")]
+    public void GetProtocolText(string portInput, string expected)
+    {
+        // Run command: the protocol below the input (ping 1.1.1.1 -> icmp, ping 1.1.1.1 443 -> tcp)
+        Assert.Equal(expected, PingMonitorPortProfile.GetProtocolText(portInput, [Https]));
+    }
+
     [Fact]
     public void DefaultList_UniqueValidNamesAndPorts()
     {

@@ -141,6 +141,24 @@ public static class PingMonitorPortProfile
     }
 
     /// <summary>
+    ///     Gets the protocol of a check from its port input, e.g. for the run command (below the input, it can't be
+    ///     typed): "icmp" without a port, "tcp" with a port, "tcp (443/tcp)" with a port profile.
+    /// </summary>
+    /// <param name="portInput">Port input, null or empty for ICMP.</param>
+    /// <param name="portProfiles">Port profiles.</param>
+    /// <returns>Protocol, with the port of a port profile.</returns>
+    public static string GetProtocolText(string portInput, IEnumerable<PingMonitorPortProfileInfo> portProfiles)
+    {
+        if (string.IsNullOrWhiteSpace(portInput))
+            return "icmp";
+
+        // A port is shown as typed, a port profile with its port; an invalid input is shown by the validation
+        return !TryParsePort(portInput, out _) && TryResolvePort(portInput, portProfiles, out var port)
+            ? $"tcp ({Format(port)})"
+            : "tcp";
+    }
+
+    /// <summary>
     ///     Gets the default port profiles: common services that are checked with a TCP connection (no UDP services,
     ///     e.g. NTP).
     /// </summary>

@@ -751,6 +751,11 @@ public class RunCommandViewModel : ViewModelBase
                 chips.Add(new RunCommandChip(part.Name, value));
         }
 
+        // Ping Monitor: the protocol follows from the port (it can't be typed), shown with the values. Not for a
+        // profile - its protocol is the one of the profile or its group.
+        if (command.Application == ApplicationName.PingMonitor && _result.Target != null)
+            chips.Add(new RunCommandChip(Strings.Protocol, RunCommandManager.GetPingMonitorProtocol(_result.Argument)));
+
         Chips = chips;
     }
 

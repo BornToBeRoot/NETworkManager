@@ -113,6 +113,17 @@ public static class RunCommandManager
     }
 
     /// <summary>
+    ///     Gets the protocol of a Ping Monitor command from its port argument ("icmp", "tcp" or "tcp (443/tcp)"), shown
+    ///     below the input with the values (it can't be typed - the protocol follows from the port).
+    /// </summary>
+    /// <param name="port">Port argument, null for ICMP.</param>
+    /// <returns>Protocol.</returns>
+    public static string GetPingMonitorProtocol(string port)
+    {
+        return PingMonitorPortProfile.GetProtocolText(port, SettingsManager.Current.PingMonitor_PortProfiles);
+    }
+
+    /// <summary>
     ///     Gets the port profiles of the Ping Monitor (e.g. "HTTPS"), which can be used instead of a port.
     /// </summary>
     /// <returns>Port profiles.</returns>

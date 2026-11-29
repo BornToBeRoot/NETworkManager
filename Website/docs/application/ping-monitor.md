@@ -117,7 +117,7 @@ ping 10.0.0.1; server-01 https
 ping 10.0.0.1 "WinRM (HTTPS)"
 ```
 
-The hosts are added and checked; `Shift+Enter` only fills in the input. Without a port they are checked with ICMP, with a port (`443` or `443/tcp`) or the name of a [port profile](#settings-port-profiles) (in quotes if it has spaces) with TCP; the port profiles are suggested after the host. A profile (`@profile`) uses the [protocol](#protocol) and port of the profile or of its [group](#group), otherwise the ones of the input.
+The hosts are added and checked; `Shift+Enter` only fills in the input. Without a port they are checked with ICMP, with a port (`443` or `443/tcp`) or the name of a [port profile](#settings-port-profiles) (in quotes if it has spaces) with TCP; the port profiles are suggested after the host, and the protocol is shown below the input with the values (e.g. `Protocol: tcp`). A profile (`@profile`) uses the [protocol](#protocol) and port of the profile or of its [group](#group), otherwise the ones of the input.
 
 ## Profile
 

@@ -79,7 +79,7 @@ A command always has priority (e.g. `web` is the Web Console). A list (e.g. `10.
 
 - **Icon:** The icon of the recognized feature is shown in front of the input.
 - **Syntax:** Below the input, the syntax of the command is shown; the part that is being typed is highlighted (e.g. `[DNS server]`). After the target, the argument comes before the type (e.g. DNS server, then record type), unless a complete type is typed (e.g. `aaaa`).
-- **Values:** The values as they were understood are shown (e.g. `Hosts: borntoberoot.net` · `DNS server: 1.1.1.1` · `Type: AAAA`).
+- **Values:** The values as they were understood are shown (e.g. `Hosts: borntoberoot.net` · `DNS server: 1.1.1.1` · `Type: AAAA`). The Ping Monitor also shows the protocol that follows from the port, which is not typed (`ping 1.1.1.1` → `Protocol: icmp`, `ping 1.1.1.1 443` → `Protocol: tcp`).
 - **Validation:** While typing, what `Enter` runs is validated: a green check mark for valid input, or a red warning icon with the error as tooltip (e.g. an invalid host). If `Enter` is pressed with an invalid input, the dialog stays open and the tooltip with the error is shown until the next key.
 - **Size:** The dialog and the suggestions use more space in a large window.
 
