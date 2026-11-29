@@ -16,6 +16,7 @@
         <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
     </UserControl.Resources>
     <Expander Style="{StaticResource PingMonitorExpander}"
+              ContextMenuOpening="Expander_ContextMenuOpening"
               IsExpanded="{Binding ExpandHostView}"
               BorderThickness="1,1,1,1"
               BorderBrush="{DynamicResource Brushes.Surface.Border}"
@@ -221,6 +222,7 @@
                 <Rectangle Grid.Column="0" Grid.Row="0"
                            Width="24" Height="24"
                            ToolTip="{Binding StatusTimeToolTip}"
+                           ToolTipOpening="StatusIcon_ToolTipOpening"
                            ToolTipService.InitialShowDelay="0"
                            ToolTipService.ShowDuration="600000"
                            Visibility="{Binding IsErrorMessageDisplayed, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}">

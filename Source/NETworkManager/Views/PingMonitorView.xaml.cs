@@ -71,6 +71,19 @@ public partial class PingMonitorView : IPingMonitorHostStatus
     }
 
     /// <summary>
+    /// The time of the last status change gets the date after midnight, also for a paused host (no pings).
+    /// </summary>
+    private void StatusIcon_ToolTipOpening(object sender, ToolTipEventArgs e)
+    {
+        _viewModel.RefreshStatusTimeText();
+    }
+
+    private void Expander_ContextMenuOpening(object sender, ContextMenuEventArgs e)
+    {
+        _viewModel.RefreshStatusTimeText();
+    }
+
+    /// <summary>
     /// Suppresses the host context menu while the pointer is over the chart, so a
     /// right-click drag can be used to zoom into a section instead of opening the menu.
     /// </summary>

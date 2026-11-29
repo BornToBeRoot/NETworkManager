@@ -78,6 +78,14 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     private readonly HashSet<string> _collapsedGroups = [];
 
     /// <summary>
+    ///     Result of the filter per host (last refresh) and the hosts whose status changed since the last update: the
+    ///     list is only filtered again if a status change shows or hides a host.
+    /// </summary>
+    private readonly Dictionary<PingMonitorViewModel, bool> _shownHosts = [];
+
+    private readonly HashSet<PingMonitorViewModel> _statusChangedHosts = [];
+
+    /// <summary>
     ///     Gets or sets the search text (title, IP address, hostname, group). The hosts are filtered after a short delay.
     /// </summary>
     public string HostsSearch
@@ -389,9 +397,18 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         HostsView = CollectionViewSource.GetDefaultView(Hosts);
         HostsView.GroupDescriptions.Add(new PropertyGroupDescription(nameof(PingMonitorView.Group)));
         HostsView.SortDescriptions.Add(new SortDescription(nameof(PingMonitorView.Group), ListSortDirection.Ascending));
-        HostsView.Filter = o => o is PingMonitorView host && PingMonitorHostFilter.Matches(host, ShowUp, ShowDown,
-            ShowPaused, HostsSearch, host.ViewModel.Title, host.ViewModel.IPAddress.ToString(), host.ViewModel.Hostname,
-            host.Group);
+        HostsView.Filter = o =>
+        {
+            if (o is not PingMonitorView host)
+                return false;
+
+            var shown = MatchesFilter(host.ViewModel);
+
+            // Remembered to filter again only if a status change changes it (see StatusUpdateTimer_Tick)
+            _shownHosts[host.ViewModel] = shown;
+
+            return shown;
+        };
         Hosts.CollectionChanged += Hosts_CollectionChanged;
 
         _hostsSearchDelay = new SearchDelay(GlobalStaticConfiguration.SearchDispatcherTimerTimeSpan, ApplyFilter);
@@ -596,6 +613,15 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     #region Methods
 
     /// <summary>
+    ///     Checks whether a host is shown with the search and the status filter.
+    /// </summary>
+    private bool MatchesFilter(PingMonitorViewModel host)
+    {
+        return PingMonitorHostFilter.Matches(host, ShowUp, ShowDown, ShowPaused, HostsSearch, host.Title,
+            host.IPAddress.ToString(), host.Hostname, host.Group);
+    }
+
+    /// <summary>
     ///     Filters the hosts with the search and the status filter.
     /// </summary>
     private void ApplyFilter()
@@ -736,8 +762,8 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         var input = Host;
         var group = _group != null && input == _groupHost ? _group : Strings.Hosts;
 
-        // Every host is pinged continuously and has its own chart - ask before adding many hosts and refuse a too
-        // large input (e.g. a /16 subnet) instead of freezing the application
+        // Guard against inputs that would need a lot of memory to resolve (e.g. 10.0.0.0/8). The limits of the Ping
+        // Monitor are checked after the exclusions and the already monitored hosts were removed (see below).
         long hostCount;
 
         try
@@ -748,29 +774,21 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         {
             Log.Error("Error while counting the hosts", ex);
 
-            StatusMessage = ex.Message;
+            StatusMessage = Strings.EnterValidHosts;
             StatusMessageLevel = StatusLevel.Error;
             IsStatusMessageDisplayed = true;
 
             return;
         }
 
-        if (hostCount > GlobalStaticConfiguration.PingMonitor_MaxHostCount)
+        if (hostCount > GlobalStaticConfiguration.IPScanner_MaxHostCount)
         {
-            StatusMessage = string.Format(Strings.PingMonitorTooManyHostsMessage, hostCount.ToString("N0"),
-                GlobalStaticConfiguration.PingMonitor_MaxHostCount.ToString("N0"));
-            StatusMessageLevel = StatusLevel.Error;
-            IsStatusMessageDisplayed = true;
+            // Replaces the messages of the previous start
+            IsStatusMessageDisplayed = false;
+            ShowTooManyHostsMessage(hostCount);
 
             return;
         }
-
-        // The ping command can't be executed while the dialog is open (Ping_CanExecute)
-        if (hostCount > GlobalStaticConfiguration.PingMonitor_ConfirmHostCount &&
-            !await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow, Strings.PingMonitor,
-                string.Format(Strings.PingMonitorManyHostsMessage, hostCount.ToString("N0")), ChildWindowIcon.Warn,
-                Strings.Add))
-            return;
 
         IsStatusMessageDisplayed = false;
         IsRunning = true;
@@ -815,13 +833,38 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
             return;
         }
 
-        // Add host(s) to history
-        ListHelper.Modify(SettingsManager.Current.PingMonitor_HostHistory, input,
-            SettingsManager.Current.General_HistoryListEntries);
-
         // Hosts already monitored in the group are skipped (the same IP address in another group is added)
         var (hostsToAdd, alreadyMonitored) = PingMonitorHostHelper.SplitAlreadyMonitored(hosts.hosts,
             Hosts.Where(x => x.Group == group).Select(x => x.ViewModel.IPAddress));
+
+        // Every host is pinged continuously and has its own chart: refuse too many hosts (e.g. a /16) instead of
+        // freezing the application and ask before adding many - counted without the exclusions and the already
+        // monitored hosts. The input is kept to correct it.
+        if (hostsToAdd.Count > GlobalStaticConfiguration.PingMonitor_MaxHostCount)
+        {
+            ShowTooManyHostsMessage(hostsToAdd.Count);
+
+            IsCanceling = false;
+            IsRunning = false;
+
+            return;
+        }
+
+        // The ping command can't be executed while the dialog is open (Ping_CanExecute)
+        if (hostsToAdd.Count > GlobalStaticConfiguration.PingMonitor_ConfirmHostCount &&
+            !await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow, Strings.PingMonitor,
+                string.Format(Strings.PingMonitorManyHostsMessage, hostsToAdd.Count.ToString("N0")),
+                ChildWindowIcon.Warn, Strings.Add))
+        {
+            IsCanceling = false;
+            IsRunning = false;
+
+            return;
+        }
+
+        // Add host(s) to history
+        ListHelper.Modify(SettingsManager.Current.PingMonitor_HostHistory, input,
+            SettingsManager.Current.General_HistoryListEntries);
 
         if (alreadyMonitored.Count > 0)
             AddStatusMessage(
@@ -856,6 +899,16 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
 
         IsCanceling = false;
         IsRunning = false;
+    }
+
+    /// <summary>
+    ///     Shows that too many hosts were entered (maximum <see cref="GlobalStaticConfiguration.PingMonitor_MaxHostCount" />).
+    /// </summary>
+    /// <param name="hostCount">Number of hosts of the input.</param>
+    private void ShowTooManyHostsMessage(long hostCount)
+    {
+        AddStatusMessage(string.Format(Strings.PingMonitorTooManyHostsMessage, hostCount.ToString("N0"),
+            GlobalStaticConfiguration.PingMonitor_MaxHostCount.ToString("N0")), StatusLevel.Error);
     }
 
     private void Stop()
@@ -925,6 +978,8 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
 
                 // A closed host is not notified anymore
                 _pendingStatusChanges.RemoveAll(x => x.Host == host.ViewModel);
+                _shownHosts.Remove(host.ViewModel);
+                _statusChangedHosts.Remove(host.ViewModel);
             }
 
         // Many hosts are added one after the other (a range) - updated at most every StatusUpdateInterval
@@ -945,12 +1000,18 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         switch (e.PropertyName)
         {
             case nameof(PingMonitorViewModel.IsReachable) or nameof(PingMonitorViewModel.IsPending):
+                if (sender is PingMonitorViewModel changedHost)
+                    _statusChangedHosts.Add(changedHost);
+
                 ScheduleStatusUpdate();
                 break;
             case nameof(PingMonitorViewModel.IsRunning):
-                // Paused or started again: a pending notification of the old status is dropped
                 if (sender is PingMonitorViewModel host)
+                {
+                    // Paused or started again: a pending notification of the old status is dropped
                     _pendingStatusChanges.RemoveAll(x => x.Host == host);
+                    _statusChangedHosts.Add(host);
+                }
 
                 ScheduleStatusUpdate();
                 break;
@@ -981,8 +1042,13 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
 
         UpdateSummary();
 
-        // Filter again if the status decides whether the host is shown
-        if (!(ShowUp && ShowDown && ShowPaused))
+        // Filter again (a rebuild of the list with the charts) only if a status change shows or hides a host
+        var refilter = _statusChangedHosts.Any(x =>
+            _shownHosts.TryGetValue(x, out var shown) && shown != MatchesFilter(x));
+
+        _statusChangedHosts.Clear();
+
+        if (refilter)
             ApplyFilter();
         else
             UpdateIsNothingFound();

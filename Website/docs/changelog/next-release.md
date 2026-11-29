@@ -102,6 +102,7 @@ Release date: **xx.xx.2026**
 - Minimum, average and maximum round-trip time and the jitter of all replies since the host was started: in the tooltip of the counters (received, lost, packet loss) and in **Copy**.
 - New header **Monitored hosts** above the hosts, like the result header of the other tools: check boxes **Up** / **Down** / **Paused** to show only these hosts (e.g. only the hosts that are down; updated when a host changes its status) and **Search** (title, IP address, hostname, group) on the right, and a **⋮** menu to resume, pause, expand / collapse the charts of the shown hosts or close all hosts (with a confirmation for more than one host). Below the header and in every group header the same summary with status dots: `12 Hosts · ● 10 Up · ● 1 Down · ● 1 Paused` (all hosts, also the hidden ones). Hidden hosts keep being pinged and notified. If no host matches, a click on **Nothing found!** clears the filter. See [Monitored hosts](../application/ping-monitor.md#monitored-hosts).
 - The actions of a group (**Start** / **Pause** / **Close group**, new: expand / collapse the charts of its hosts) also open with a right-click on the group header. A collapsed group stays collapsed when the hosts are filtered.
+
 ## Bug Fixes
 
 **Tabs**
@@ -248,7 +249,7 @@ Release date: **xx.xx.2026**
 - The hosts are pinged fully asynchronously instead of blocking a thread per host until the next ping. Many hosts (e.g. a `/24`) are added quickly and the other tools stay responsive, **Pause** reacts immediately (instead of after the timeout), and a host paused right after it was added can no longer stay in the running state without pinging.
 - A host is no longer stopped for good after three errors in a row (e.g. the network adapter was disabled or the VPN disconnected): a ping that fails with an error is counted as lost (the host goes down after the [Failure threshold](../application/ping-monitor.md#failure-threshold) with a notification), the error is shown in the tooltip of the status icon and the host is pinged again until it replies.
 - The history of a host (export, chart when returning to live mode) no longer grows without limit (about 86,000 pings per host and day): pings older than the new setting [History (hours)](../application/ping-monitor.md#history-hours) (default 24 hours) are removed. The counters still include all pings.
-- Adding more than 256 hosts at once (e.g. a `/23`) needs a confirmation, more than 4,096 hosts (e.g. a `/16`) are refused with a message, instead of freezing the application.
+- Adding more than 256 hosts at once (e.g. a `/23`) needs a confirmation, more than 4,096 hosts (e.g. a `/16`) are refused with a message, instead of freezing the application. Counted without the exclusions and the hosts that are already monitored.
 
 - A new (or resumed) host is shown as pending (gray icon) until its status is established by the [Success threshold](../application/ping-monitor.md#success-threshold) / [Failure threshold](../application/ping-monitor.md#failure-threshold), instead of red and counted as down in the group header for the first pings.
 - A lost ping shows `-/-` instead of `0 ms`, a reply below 1 ms `<1 ms`. A resumed host no longer shows the time of the previous run.
@@ -256,6 +257,7 @@ Release date: **xx.xx.2026**
 - The time of the last status change (tooltip of the status icon, **Copy**) includes the date if it is not today.
 - A typed hostname (e.g. `server-01`) is kept instead of being replaced by the DNS name of the IP address (PTR, e.g. `srv01.corp.local`), so the title, the notifications, **Copy** and the export show the same name. The PTR record is only resolved if an IP address was entered.
 - A host typed after a profile was only filled in (`Shift+Enter`) or could not be added (e.g. its hostname could not be resolved) is added to the default group **Hosts** instead of the group of the profile.
+
 ## Dependencies, Refactoring & Documentation
 
 - Code cleanup & refactoring

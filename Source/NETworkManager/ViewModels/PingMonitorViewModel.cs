@@ -786,18 +786,26 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     }
 
     /// <summary>
+    /// Shows the time of the last status change with the date once a day passed (long running monitor). Called for
+    /// every ping and by the view when the tooltip / context menu opens (a paused host gets no pings).
+    /// </summary>
+    public void RefreshStatusTimeText()
+    {
+        if (_statusTimeTextDate == DateTime.Today)
+            return;
+
+        _statusTimeTextDate = DateTime.Today;
+        OnPropertyChanged(nameof(StatusTimeText));
+        OnPropertyChanged(nameof(StatusTimeToolTip));
+    }
+
+    /// <summary>
     /// Updates statistics, status, history and the chart with a ping. Runs on the UI thread.
     /// </summary>
     /// <param name="e">The <see cref="PingReceivedArgs"/> instance containing the event data.</param>
     private void OnPingReceived(PingReceivedArgs e)
     {
-        // A day passed since the last status change was shown: show it with the date
-        if (_statusTimeTextDate != DateTime.Today)
-        {
-            _statusTimeTextDate = DateTime.Today;
-            OnPropertyChanged(nameof(StatusTimeText));
-            OnPropertyChanged(nameof(StatusTimeToolTip));
-        }
+        RefreshStatusTimeText();
 
         // Calculate statistics
         Transmitted++;
