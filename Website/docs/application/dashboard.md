@@ -58,9 +58,11 @@ Hover over a target to see its IP address and the minimum / average / maximum ro
 
 By default the widget is shown next to the network connection, in a narrow window below it, see [Position](#latency-position). Next to the network connection the targets are one below the other; on a big screen (widget at least 560 px wide, like the two columns of the [WiFi](#wifi) widget) more than three lines (the gateway included) are shown in two columns.
 
-### Internal and air-gapped networks
+:::note
 
 A target can be any IP address or host name, also in your own network. Without internet access (e.g. an internal or air-gapped network, a lab) the default targets time out, so replace them with your own hosts in the [settings](#targets), e.g. a domain controller, a DNS server or a server at another site (WAN / VPN link). Internal and internet targets can be mixed.
+
+:::
 
 ## Speed Test
 
@@ -290,7 +292,7 @@ Up to five targets of the widget (in addition to the [default gateway](#ping-def
 | `Cloudflare` | `1.1.1.1` |
 | `Google` | `8.8.8.8` |
 
-Use IP addresses if possible, they still work when the DNS server doesn't. For an internal or air-gapped network, see [Internal and air-gapped networks](#internal-and-air-gapped-networks).
+Use IP addresses if possible, they still work when the DNS server doesn't. For an internal or air-gapped network, see the note in [Latency](#latency).
 
 ### Speed Test {#settings-speed-test}
 
