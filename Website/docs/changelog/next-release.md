@@ -27,7 +27,7 @@ Release date: **xx.xx.2026**
 
 **Appearance**
 
-- The main window, the windows of dragged-out tabs, the status window and the notifications can be made transparent (1 - 30 %), e.g. to see another window behind them. See [Transparency](../settings/appearance.md#transparency). [#XXXX](https://github.com/BornToBeRoot/NETworkManager/pull/XXXX)
+- The main window, the windows of dragged-out tabs, the status window and the notifications can be made transparent (1 - 30 %), e.g. to see another window behind them. See [Transparency](../settings/appearance.md#transparency). [#3760](https://github.com/BornToBeRoot/NETworkManager/pull/3760)
 
 **mDNS Discovery**
 

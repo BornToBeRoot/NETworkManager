@@ -136,7 +136,9 @@ public static class WindowTransparencyHelper
     {
         // Keep the layered style while the window should be transparent. Handled, so WPF (HwndTarget) doesn't remove
         // it again. STYLESTRUCT: styleOld (offset 0), styleNew (offset 4).
-        if (msg != WM_STYLECHANGING || wParam.ToInt32() != GWL_EXSTYLE || (int)window.GetValue(TransparencyProperty) == 0)
+        // wParam unchecked like WPF: ToInt32() throws on 64-bit if the value doesn't fit
+        if (msg != WM_STYLECHANGING || unchecked((int)wParam.ToInt64()) != GWL_EXSTYLE ||
+            (int)window.GetValue(TransparencyProperty) == 0)
             return IntPtr.Zero;
 
         var styleNew = Marshal.ReadInt32(lParam, 4);

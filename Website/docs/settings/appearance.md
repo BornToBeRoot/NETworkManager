@@ -92,24 +92,20 @@ Glow of the accent color in the top left corner of the windows with a frame (mai
 - `Medium`
 - `Strong`
 
-### Transparency
+### Enable transparency
 
 Makes the main window, the windows of dragged-out tabs, the status window and the notifications transparent, so you
-can see what is behind them (e.g. to compare values with another window). The whole window becomes transparent, including the embedded
-tools (Remote Desktop, PuTTY, PowerShell, TigerVNC, Web Console). Popups (e.g. context menus, drop-down lists,
-tooltips) stay opaque. Changes are applied immediately.
-
-#### Enable transparency
-
-Enables or disables the transparency.
+can see what is behind them (e.g. to compare values with another window). The whole window becomes transparent,
+including the embedded tools (Remote Desktop, PuTTY, PowerShell, TigerVNC, Web Console). Popups (e.g. context menus,
+drop-down lists, tooltips) stay opaque. Changes are applied immediately.
 
 **Type:** `Boolean`
 
 **Default:** `Disabled`
 
-#### Transparency (%)
+### Transparency
 
-Transparency of the windows in percent. Higher values make the texts harder to read.
+Transparency of the windows in percent (slider). Higher values make the texts harder to read.
 
 **Type:** `Integer` [Min `1`, Max `30`]
 

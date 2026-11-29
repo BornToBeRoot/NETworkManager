@@ -6946,7 +6946,7 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Makes the main window, the windows of dragged-out tabs, the status window and the notifications transparent, so you can see what is behind them. Embedded tools (Remote Desktop, PuTTY, PowerShell, TigerVNC, Web Console) become transparent too..
+        ///   Looks up a localized string similar to Makes the main window, the windows of dragged-out tabs, the status window and the notifications transparent, so you can see what is behind them..
         /// </summary>
         public static string HelpMessage_Transparency {
             get {
