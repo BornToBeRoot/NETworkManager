@@ -66,6 +66,7 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     private static readonly ILog Log = LogManager.GetLogger(typeof(PingMonitorViewModel));
 
     private CancellationTokenSource _cancellationTokenSource;
+    private HostMonitor _hostMonitor;
     private int _maxPingValues;
     private int _sessionId;
     private bool _updatingAxisFromCode;
@@ -404,7 +405,8 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     }
 
     /// <summary>
-    /// Gets the error message if an error occurs.
+    /// Gets the error message of the last ping, if it failed with an error (e.g. no network). Cleared by the next ping
+    /// without an error.
     /// </summary>
     public string ErrorMessage
     {
@@ -420,7 +422,7 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether the error message is displayed.
+    /// Gets or sets a value indicating whether the error message is displayed (instead of the status icon).
     /// </summary>
     public bool IsErrorMessageDisplayed
     {
@@ -523,7 +525,12 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     /// </summary>
     public void Start()
     {
+        // The previous run must have ended (Stopped) - otherwise two loops would update this host
+        if (IsRunning)
+            return;
+
         IsErrorMessageDisplayed = false;
+        ErrorMessage = null;
         IsRunning = true;
         IsLiveMode = true;
 
@@ -556,21 +563,21 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
 
         UpdateMaxPingValues();
 
-        var ping = new Ping
+        var probe = new ICMPHostMonitorProbe(IPAddress, SettingsManager.Current.PingMonitor_Timeout,
+            GlobalStaticConfiguration.LimitICMPBuffer(SettingsManager.Current.PingMonitor_Buffer),
+            SettingsManager.Current.PingMonitor_TTL, SettingsManager.Current.PingMonitor_DontFragment);
+
+        // The known hostname (typed, from DNS or resolved before) is kept, the PTR record is only resolved without one
+        _hostMonitor = new HostMonitor(IPAddress, Hostname, probe)
         {
-            Timeout = SettingsManager.Current.PingMonitor_Timeout,
-            BufferSize = GlobalStaticConfiguration.LimitICMPBuffer(SettingsManager.Current.PingMonitor_Buffer),
-            TTL = SettingsManager.Current.PingMonitor_TTL,
-            DontFragment = SettingsManager.Current.PingMonitor_DontFragment,
             WaitTime = SettingsManager.Current.PingMonitor_WaitTime
         };
 
-        ping.PingReceived += Ping_PingReceived;
-        ping.PingException += Ping_PingException;
-        ping.HostnameResolved += Ping_HostnameResolved;
-        ping.UserHasCanceled += Ping_UserHasCanceled;
+        _hostMonitor.PingReceived += HostMonitor_PingReceived;
+        _hostMonitor.HostnameResolved += HostMonitor_HostnameResolved;
+        _hostMonitor.Stopped += HostMonitor_Stopped;
 
-        ping.SendAsync(IPAddress, _cancellationTokenSource.Token);
+        _hostMonitor.Start(_cancellationTokenSource.Token);
     }
 
     /// <summary>
@@ -662,11 +669,29 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     #region Events
 
     /// <summary>
-    /// Handles the PingReceived event. Updates statistics and the chart.
+    /// Handles the PingReceived event (thread pool thread): the ping is processed on the UI thread, where every state of
+    /// this host is changed (statistics, status, history, chart), so nothing is changed concurrently.
     /// </summary>
-    /// <param name="sender">The source of the event.</param>
+    /// <param name="sender">The host monitor that sent the ping.</param>
     /// <param name="e">The <see cref="PingReceivedArgs"/> instance containing the event data.</param>
-    private void Ping_PingReceived(object sender, PingReceivedArgs e)
+    private void HostMonitor_PingReceived(object sender, PingReceivedArgs e)
+    {
+        // Null exception may occur when the application is closing
+        Application.Current?.Dispatcher.BeginInvoke(DispatcherPriority.Normal, () =>
+        {
+            // A late ping of a previous run (or of a closed host)
+            if (!ReferenceEquals(sender, _hostMonitor))
+                return;
+
+            OnPingReceived(e);
+        });
+    }
+
+    /// <summary>
+    /// Updates statistics, status, history and the chart with a ping. Runs on the UI thread.
+    /// </summary>
+    /// <param name="e">The <see cref="PingReceivedArgs"/> instance containing the event data.</param>
+    private void OnPingReceived(PingReceivedArgs e)
     {
         // Calculate statistics
         Transmitted++;
@@ -742,67 +767,63 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         PacketLoss = Math.Round((double)Lost / Transmitted * 100, 2);
         TimeMs = e.Args.Time;
 
-        // Null exception may occur when the application is closing
-        var capturedSession = _sessionId;
+        // A ping that failed with an error (e.g. no network) is counted as lost, the host keeps being pinged. The error
+        // is shown (status icon tooltip) until a ping works again.
+        ErrorMessage = e.ErrorMessage;
+        IsErrorMessageDisplayed = e.ErrorMessage != null;
+
+        // Add to history, limited by age (PingMonitor_HistoryHours)
+        _pingInfoList.Add(e.Args);
+        PingMonitorHistory.Trim(_pingInfoList, DateTime.Now,
+            TimeSpan.FromHours(SettingsManager.Current.PingMonitor_HistoryHours));
+
+        // While the user is inspecting the chart (zoomed/panned, i.e. not live), keep
+        // the chart frozen: ignore new samples here so the view does not move and the
+        // buffer does not grow. The sample is still recorded in the history above and
+        // becomes visible again when the user returns to live mode (see GoLiveAction).
+        if (!IsLiveMode)
+            return;
+
+        _pingValues.Add(timeInfo);
+        if (_pingValues.Count > _maxPingValues)
+            _pingValues.RemoveAt(0);
+
+        UpdateXAxisWindow(timeInfo.DateTime);
+        UpdateYAxis();
+    }
+
+    /// <summary>
+    /// Handles the Stopped event of the host monitor (paused, closed or an unexpected error).
+    /// </summary>
+    /// <param name="sender">The host monitor that stopped.</param>
+    /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
+    private void HostMonitor_Stopped(object sender, EventArgs e)
+    {
+        // After the pings of this run (same priority, processed in order)
         Application.Current?.Dispatcher.BeginInvoke(DispatcherPriority.Normal, () =>
         {
-            if (_sessionId != capturedSession)
+            if (!ReferenceEquals(sender, _hostMonitor))
                 return;
 
-            // Add to history - on the UI thread, like every other access to it (export, GoLiveAction)
-            _pingInfoList.Add(e.Args);
-
-            // While the user is inspecting the chart (zoomed/panned, i.e. not live), keep
-            // the chart frozen: ignore new samples here so the view does not move and the
-            // buffer does not grow. The sample is still recorded in the history above and
-            // becomes visible again when the user returns to live mode (see GoLiveAction).
-            if (!IsLiveMode)
-                return;
-
-            _pingValues.Add(timeInfo);
-            if (_pingValues.Count > _maxPingValues)
-                _pingValues.RemoveAt(0);
-
-            UpdateXAxisWindow(timeInfo.DateTime);
-            UpdateYAxis();
+            IsRunning = false;
         });
     }
 
     /// <summary>
-    /// Handles the UserHasCanceled event. Stops the monitoring.
+    /// Handles the HostnameResolved event (only raised without a known hostname). Updates the hostname and title.
     /// </summary>
-    /// <param name="sender">The source of the event.</param>
-    /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
-    private void Ping_UserHasCanceled(object sender, EventArgs e)
-    {
-        IsRunning = false;
-    }
-
-    /// <summary>
-    /// Handles the HostnameResolved event. Updates the hostname and title if necessary.
-    /// </summary>
-    /// <param name="sender">The source of the event.</param>
+    /// <param name="sender">The host monitor that resolved the hostname.</param>
     /// <param name="e">The <see cref="HostnameArgs"/> instance containing the event data.</param>
-    private void Ping_HostnameResolved(object sender, HostnameArgs e)
+    private void HostMonitor_HostnameResolved(object sender, HostnameArgs e)
     {
-        // Update title if name was not set in the constructor
-        if (string.IsNullOrEmpty(Hostname))
+        Application.Current?.Dispatcher.BeginInvoke(DispatcherPriority.Normal, () =>
+        {
+            if (!ReferenceEquals(sender, _hostMonitor))
+                return;
+
             Title = $"{DNSClientHelper.SanitizeHostname(e.Hostname)} # {IPAddress}";
-
-        Hostname = e.Hostname;
-    }
-
-    /// <summary>
-    /// Handles the PingException event. Stops the monitoring and displays the error.
-    /// </summary>
-    /// <param name="sender">The source of the event.</param>
-    /// <param name="e">The <see cref="PingExceptionArgs"/> instance containing the event data.</param>
-    private void Ping_PingException(object sender, PingExceptionArgs e)
-    {
-        IsRunning = false;
-
-        ErrorMessage = e.Message;
-        IsErrorMessageDisplayed = true;
+            Hostname = e.Hostname;
+        });
     }
 
     /// <summary>

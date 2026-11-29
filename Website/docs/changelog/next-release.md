@@ -234,6 +234,13 @@ Release date: **xx.xx.2026**
 - Fixed an empty response of ip-api.com (e.g. from a proxy) being shown as an empty IP geolocation of the hop instead of an error. [#3741](https://github.com/BornToBeRoot/NETworkManager/pull/3741)
 - Fixed errors of ip-api.com being shown as the English error text of .NET, once for every hop. A translated message is shown once per trace (e.g. no response within 10 seconds or the HTTP status code). [#3741](https://github.com/BornToBeRoot/NETworkManager/pull/3741)
 
+**Ping Monitor**
+
+- The hosts are pinged fully asynchronously instead of blocking a thread per host until the next ping. Many hosts (e.g. a `/24`) are added quickly and the other tools stay responsive, **Pause** reacts immediately (instead of after the timeout), and a host paused right after it was added can no longer stay in the running state without pinging.
+- A host is no longer stopped for good after three errors in a row (e.g. the network adapter was disabled or the VPN disconnected): a ping that fails with an error is counted as lost (the host goes down after the [Failure threshold](../application/ping-monitor.md#failure-threshold) with a notification), the error is shown in the tooltip of the status icon and the host is pinged again until it replies.
+- The history of a host (export, chart when returning to live mode) no longer grows without limit (about 86,000 pings per host and day): pings older than the new setting [History (hours)](../application/ping-monitor.md#history-hours) (default 24 hours) are removed. The counters still include all pings.
+- Adding more than 256 hosts at once (e.g. a `/23`) needs a confirmation, more than 4,096 hosts (e.g. a `/16`) are refused with a message, instead of freezing the application.
+
 ## Dependencies, Refactoring & Documentation
 
 - Code cleanup & refactoring

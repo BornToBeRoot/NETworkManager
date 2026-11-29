@@ -1,3 +1,4 @@
+using log4net;
 using NETworkManager.Controls;
 using NETworkManager.Converters;
 using NETworkManager.Localization.Resources;
@@ -29,6 +30,8 @@ namespace NETworkManager.ViewModels;
 public class PingMonitorHostViewModel : ProfileHostViewModelBase
 {
     #region Variables
+
+    private static readonly ILog Log = LogManager.GetLogger(typeof(PingMonitorHostViewModel));
 
     private CancellationTokenSource _cancellationTokenSource;
 
@@ -339,6 +342,42 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     /// </summary>
     public async Task Start()
     {
+        // Every host is pinged continuously and has its own chart - ask before adding many hosts and refuse a too
+        // large input (e.g. a /16 subnet) instead of freezing the application
+        long hostCount;
+
+        try
+        {
+            hostCount = HostRangeHelper.GetHostCount(HostRangeHelper.CreateListFromInput(Host));
+        }
+        catch (Exception ex)
+        {
+            Log.Error("Error while counting the hosts", ex);
+
+            StatusMessage = ex.Message;
+            StatusMessageLevel = StatusLevel.Error;
+            IsStatusMessageDisplayed = true;
+
+            return;
+        }
+
+        if (hostCount > GlobalStaticConfiguration.PingMonitor_MaxHostCount)
+        {
+            StatusMessage = string.Format(Strings.PingMonitorTooManyHostsMessage, hostCount.ToString("N0"),
+                GlobalStaticConfiguration.PingMonitor_MaxHostCount.ToString("N0"));
+            StatusMessageLevel = StatusLevel.Error;
+            IsStatusMessageDisplayed = true;
+
+            return;
+        }
+
+        // The ping command can't be executed while the dialog is open (Ping_CanExecute)
+        if (hostCount > GlobalStaticConfiguration.PingMonitor_ConfirmHostCount &&
+            !await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow, Strings.PingMonitor,
+                string.Format(Strings.PingMonitorManyHostsMessage, hostCount.ToString("N0")), ChildWindowIcon.Warn,
+                Strings.Add))
+            return;
+
         IsStatusMessageDisplayed = false;
         IsRunning = true;
 
@@ -486,18 +525,15 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     ///     changes, so the per-group up/down summary re-evaluates.
     /// </summary>
     /// <remarks>
-    ///     <see cref="PingMonitorViewModel.IsReachable"/>/<see cref="PingMonitorViewModel.IsRunning"/>
-    ///     are updated directly from each host's background ping loop (not marshaled to the UI
-    ///     thread), so this handler can be invoked concurrently for multiple hosts. The increment
-    ///     is marshaled to the UI thread so it's never lost - and never silently suppressed by the
-    ///     property setter's equality check - to a concurrent write from another host.
+    ///     The state of a host is only changed on the UI thread (see
+    ///     <see cref="PingMonitorViewModel"/>), so this handler is never called concurrently.
     /// </remarks>
     private void HostViewModel_PropertyChanged(object sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName is not (nameof(PingMonitorViewModel.IsReachable) or nameof(PingMonitorViewModel.IsRunning)))
             return;
 
-        Application.Current?.Dispatcher.BeginInvoke(DispatcherPriority.Normal, () => HostsChangeVersion++);
+        HostsChangeVersion++;
     }
 
     #endregion

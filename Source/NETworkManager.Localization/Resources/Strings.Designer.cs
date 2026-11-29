@@ -6363,7 +6363,7 @@ namespace NETworkManager.Localization.Resources {
         ///
         ///Only the PowerShell consoles configured in the PowerShell settings are modified. Both Windows PowerShell and PWSH (PowerShell 7 and higher) are supported.
         ///
-        ///Click in the upper right corner on the help / documentation button ( [rest of string was truncated]&quot;;.
+        ///Click in the upper right corner on the help / documentation button (left [rest of string was truncated]&quot;;.
         /// </summary>
         public static string HelpMessage_ApplyThemeToPowerShellConsole {
             get {
@@ -6654,6 +6654,15 @@ namespace NETworkManager.Localization.Resources {
         public static string HelpMessage_PingHostsBeforeScan {
             get {
                 return ResourceManager.GetString("HelpMessage_PingHostsBeforeScan", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pings older than this are removed from the history of a host (export, chart when returning to live mode). The counters (received, lost, packet loss) include all pings since the host was started..
+        /// </summary>
+        public static string HelpMessage_PingMonitorHistoryHours {
+            get {
+                return ResourceManager.GetString("HelpMessage_PingMonitorHistoryHours", resourceCulture);
             }
         }
         
@@ -7000,6 +7009,15 @@ namespace NETworkManager.Localization.Resources {
         public static string History {
             get {
                 return ResourceManager.GetString("History", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to History (hours).
+        /// </summary>
+        public static string HistoryInHours {
+            get {
+                return ResourceManager.GetString("HistoryInHours", resourceCulture);
             }
         }
         
@@ -10652,11 +10670,31 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} hosts will be added. Each host is pinged continuously and has its own chart, this needs a lot of resources.
+        ///
+        ///Do you want to add the hosts?.
+        /// </summary>
+        public static string PingMonitorManyHostsMessage {
+            get {
+                return ResourceManager.GetString("PingMonitorManyHostsMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Notification.
         /// </summary>
         public static string PingMonitorNotification {
             get {
                 return ResourceManager.GetString("PingMonitorNotification", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} hosts cannot be monitored at once (maximum {1}). Split the input into smaller ranges..
+        /// </summary>
+        public static string PingMonitorTooManyHostsMessage {
+            get {
+                return ResourceManager.GetString("PingMonitorTooManyHostsMessage", resourceCulture);
             }
         }
         
@@ -11041,7 +11079,7 @@ namespace NETworkManager.Localization.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Profile files are encrypted on disk using AES with a key size of 256 bits and a block size of 128 bits in CBC mode. The encryption key is derived from a master password using Rfc2898DeriveBytes (PBKDF2) with 1,000,000 iterations. At runtime, passwords are stored as SecureString once the profile file is loaded. For some functions, the password must be converted to a normal string and remains unencrypted in memory until the garbage collector cleans them up.
         ///
-        ///First make a backup copy of your profile files be [rest of string was truncated]&quot;;.
+        ///First make a backup copy of your profile files befo [rest of string was truncated]&quot;;.
         /// </summary>
         public static string ProfileEncryptionDisclaimer {
             get {

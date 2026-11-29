@@ -145,6 +145,25 @@ public class PingMonitorSettingsViewModel : ViewModelBase
     }
 
     /// <summary>
+    /// Gets or sets the hours the pings of a host are kept in the history.
+    /// </summary>
+    public int HistoryHours
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.PingMonitor_HistoryHours = value;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
     /// Gets or sets a value indicating whether a notification popup is shown on status change.
     /// </summary>
     public bool ShowNotificationPopup
@@ -264,6 +283,7 @@ public class PingMonitorSettingsViewModel : ViewModelBase
         WaitTime = SettingsManager.Current.PingMonitor_WaitTime;
         ExpandHostView = SettingsManager.Current.PingMonitor_ExpandHostView;
         ChartTime = SettingsManager.Current.PingMonitor_ChartTime;
+        HistoryHours = SettingsManager.Current.PingMonitor_HistoryHours;
         ShowNotificationPopup = SettingsManager.Current.PingMonitor_ShowNotificationPopup;
         NotificationSound = SettingsManager.Current.PingMonitor_NotificationSound;
         NotificationSuccessThreshold = SettingsManager.Current.PingMonitor_NotificationSuccessThreshold;

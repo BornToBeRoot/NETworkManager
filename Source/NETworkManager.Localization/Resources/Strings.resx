@@ -5917,4 +5917,18 @@ Own row: above the speed test.</value>
 
 Open Windows Settings &gt; Privacy &amp; security &gt; Location and enable access for Desktop Apps / NETworkManager. The widget shows the connection a few seconds later, a restart is not needed.</value>
   </data>
+  <data name="PingMonitorManyHostsMessage" xml:space="preserve">
+    <value>{0} hosts will be added. Each host is pinged continuously and has its own chart, this needs a lot of resources.
+
+Do you want to add the hosts?</value>
+  </data>
+  <data name="PingMonitorTooManyHostsMessage" xml:space="preserve">
+    <value>{0} hosts cannot be monitored at once (maximum {1}). Split the input into smaller ranges.</value>
+  </data>
+  <data name="HistoryInHours" xml:space="preserve">
+    <value>History (hours)</value>
+  </data>
+  <data name="HelpMessage_PingMonitorHistoryHours" xml:space="preserve">
+    <value>Pings older than this are removed from the history of a host (export, chart when returning to live mode). The counters (received, lost, packet loss) include all pings since the host was started.</value>
+  </data>
 </root>

@@ -313,7 +313,15 @@ public static class GlobalStaticConfiguration
     public static int PingMonitor_WaitTime => 1000; // ms
     public static bool PingMonitor_ExpandHostView => false;
     public static int PingMonitor_ChartTime => 120; // s
+    public static int PingMonitor_HistoryHours => 24; // h
     public static ExportFileType PingMonitor_ExportFileType => ExportFileType.Csv;
+
+    /// <summary>
+    ///     Every host is pinged continuously and has its own chart: ask before adding many hosts at once and refuse
+    ///     even more (e.g. a /16 subnet).
+    /// </summary>
+    public static long PingMonitor_ConfirmHostCount => 256;
+    public static long PingMonitor_MaxHostCount => 4096;
 
     // Ping Monitor (notifications)
     public static bool PingMonitor_ShowNotificationPopup => true;

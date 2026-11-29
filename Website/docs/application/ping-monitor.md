@@ -194,6 +194,14 @@ Expand the host view to show more information when the host is added.
 
 **Default:** `Disabled`
 
+### History (hours)
+
+Hours the pings of a host are kept in its history (export, chart when returning to live mode). Older pings are removed. The counters (received, lost, packet loss) include all pings since the host was started.
+
+**Type:** `Integer` [Min `1`, Max `168`]
+
+**Default:** `24`
+
 ### Show notification popup on status change
 
 Show a notification popup in the bottom-right corner of the primary screen when a monitored host changes its reachability state. See [Notifications](#notifications) for details.
@@ -238,7 +246,8 @@ Time in seconds the notification popup is shown before it closes automatically.
 
 - A host that blocks ICMP (e.g. Windows with the firewall enabled, many cloud servers) is shown as down, although it is reachable. Check it with the [Port Scanner](./port-scanner) instead.
 - A hostname is resolved once when it is added (see [preferred protocol](../settings/network.md#preffered-protocol-when-resolving-hostnames)); the IP address is pinged, a later DNS change is not noticed. Remove and add the host again.
-- Every IP address of a range or subnet is added as its own host, e.g. a `/24` adds 256 hosts. To find the active hosts of a network, use the [IP Scanner](./ip-scanner).
+- Every IP address of a range or subnet is added as its own host, e.g. a `/24` adds 256 hosts. Adding more than 256 hosts at once needs a confirmation, more than 4,096 hosts are refused. To find the active hosts of a network, use the [IP Scanner](./ip-scanner).
+- A ping that fails with an error (e.g. the network adapter is disabled, no route for IPv6) is counted as lost and the host is pinged again. The error is shown in the tooltip of the status icon until a ping works again.
 - A host that doesn't answer within the [timeout](#timeout-ms) counts as lost. A host on a slow or busy link (e.g. VPN, mobile) may need a higher timeout; brief losses only trigger a notification after the [Failure threshold](#failure-threshold).
 - With [Don't fragment](#dont-fragment) enabled, a [Buffer](#buffer) larger than the MTU of the path (e.g. above `1472` bytes with an MTU of `1500`) gets no reply.
-- The results are only kept while the host is monitored. Export them to keep them.
+- The results are only kept while the host is monitored and for the [History (hours)](#history-hours). Export them to keep them.
