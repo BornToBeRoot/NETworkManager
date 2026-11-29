@@ -323,6 +323,12 @@ public static class GlobalStaticConfiguration
     public static long PingMonitor_ConfirmHostCount => 256;
     public static long PingMonitor_MaxHostCount => 4096;
 
+    /// <summary>
+    ///     Inputs with more hosts (before the exclusions, e.g. 10.0.0.0/8) are refused before they are resolved; up to
+    ///     this size (a /16) the exclusions can bring the input below <see cref="PingMonitor_MaxHostCount" />.
+    /// </summary>
+    public static long PingMonitor_MaxInputHostCount => 65536;
+
     // Ping Monitor (notifications)
     /// <summary>
     ///     Status changes of the hosts within this time are shown as one notification (e.g. an uplink outage).

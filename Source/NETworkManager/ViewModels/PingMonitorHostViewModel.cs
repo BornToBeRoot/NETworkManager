@@ -762,8 +762,9 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         var input = Host;
         var group = _group != null && input == _groupHost ? _group : Strings.Hosts;
 
-        // Guard against inputs that would need a lot of memory to resolve (e.g. 10.0.0.0/8). The limits of the Ping
-        // Monitor are checked after the exclusions and the already monitored hosts were removed (see below).
+        // Refuse inputs that can't get below the limit (e.g. 10.0.0.0/8) before they are resolved (memory, time). The
+        // limits of the Ping Monitor are checked after the exclusions and the already monitored hosts were removed
+        // (see below), so e.g. a /16 with exclusions is still possible.
         long hostCount;
 
         try
@@ -781,7 +782,7 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
             return;
         }
 
-        if (hostCount > GlobalStaticConfiguration.IPScanner_MaxHostCount)
+        if (hostCount > GlobalStaticConfiguration.PingMonitor_MaxInputHostCount)
         {
             // Replaces the messages of the previous start
             IsStatusMessageDisplayed = false;
@@ -980,6 +981,10 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
                 _pendingStatusChanges.RemoveAll(x => x.Host == host.ViewModel);
                 _shownHosts.Remove(host.ViewModel);
                 _statusChangedHosts.Remove(host.ViewModel);
+
+                // The last host of a group was closed: a group with this name added later is expanded again
+                if (!Hosts.Any(x => x.Group == host.Group))
+                    _collapsedGroups.Remove(host.Group);
             }
 
         // Many hosts are added one after the other (a range) - updated at most every StatusUpdateInterval

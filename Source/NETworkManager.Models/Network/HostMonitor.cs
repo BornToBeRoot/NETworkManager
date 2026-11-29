@@ -68,6 +68,12 @@ public sealed class HostMonitor
     /// </summary>
     public event EventHandler Stopped;
 
+    /// <summary>
+    ///     Message of the unexpected error that stopped the monitor, null if it was canceled (paused / closed). Set before
+    ///     <see cref="Stopped" /> is raised.
+    /// </summary>
+    public string StopErrorMessage { get; private set; }
+
     #endregion
 
     /// <summary>
@@ -131,6 +137,8 @@ public sealed class HostMonitor
         catch (Exception ex)
         {
             Log.Error($"Host monitor of {IPAddress} stopped because of an unexpected error", ex);
+
+            StopErrorMessage = ex.Message;
         }
         finally
         {

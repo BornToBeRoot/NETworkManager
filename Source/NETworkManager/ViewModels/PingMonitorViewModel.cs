@@ -882,6 +882,13 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
                 return;
 
             IsRunning = false;
+
+            // Stopped by an unexpected error (not paused / closed): show why instead of a silent "paused"
+            if (sender is HostMonitor { StopErrorMessage: { } errorMessage })
+            {
+                ErrorMessage = errorMessage;
+                IsErrorMessageDisplayed = true;
+            }
         });
     }
 
