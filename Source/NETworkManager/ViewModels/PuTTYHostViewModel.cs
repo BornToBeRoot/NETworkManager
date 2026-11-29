@@ -234,7 +234,7 @@ public class PuTTYHostViewModel : ProfileHostViewModelBase
 
     private bool ConnectProfile_CanExecute(object obj)
     {
-        return !IsSearching && SelectedProfile != null;
+        return !IsProfileSearching && SelectedProfile != null;
     }
 
     private void ConnectProfileAction()

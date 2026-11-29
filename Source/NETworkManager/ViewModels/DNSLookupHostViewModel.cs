@@ -117,7 +117,7 @@ public class DNSLookupHostViewModel : ProfileHostViewModelBase
     /// </summary>
     private bool LookupProfile_CanExecute(object obj)
     {
-        return !IsSearching && SelectedProfile != null;
+        return !IsProfileSearching && SelectedProfile != null;
     }
 
     /// <summary>

@@ -115,7 +115,7 @@ public class IPGeolocationHostViewModel : ProfileHostViewModelBase
     /// </summary>
     private bool QueryProfile_CanExecute(object obj)
     {
-        return !IsSearching && SelectedProfile != null;
+        return !IsProfileSearching && SelectedProfile != null;
     }
 
     /// <summary>

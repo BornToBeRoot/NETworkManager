@@ -1,0 +1,10 @@
+<Project>
+    <!-- Applies to all projects in Source/ -->
+    <PropertyGroup>
+        <!-- A member that hides an inherited member without "new" / "override" is an error: e.g. a property of a view
+             model with the same name as one of ProfileHostViewModelBase hides it, and WPF binds the view to the hiding
+             property by name without any error at runtime (the profile search was bound to the search of the Ping
+             Monitor hosts) -->
+        <WarningsAsErrors>$(WarningsAsErrors);CS0108;CS0114</WarningsAsErrors>
+    </PropertyGroup>
+</Project>

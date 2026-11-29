@@ -17,14 +17,14 @@ public interface IProfileHostViewModel : IProfileManager
     ProfileInfo SelectedProfile { get; set; }
 
     /// <summary>
-    /// Gets or sets the search text.
+    /// Gets or sets the search text of the profiles.
     /// </summary>
-    string Search { get; set; }
+    string ProfileSearch { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether a search is in progress.
+    /// Gets or sets a value indicating whether a search of the profiles is in progress.
     /// </summary>
-    bool IsSearching { get; set; }
+    bool IsProfileSearching { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether the profile filter popup is open.

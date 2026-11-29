@@ -109,7 +109,7 @@ public class PortScannerHostViewModel : ProfileHostViewModelBase
 
     private bool ScanProfile_CanExecute(object obj)
     {
-        return !IsSearching && SelectedProfile != null;
+        return !IsProfileSearching && SelectedProfile != null;
     }
 
     private void ScanProfileAction()

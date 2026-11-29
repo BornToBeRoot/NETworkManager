@@ -24,7 +24,7 @@ public abstract class ProfileHostViewModelBase : ViewModelBase, IProfileHostView
 {
     #region Variables
 
-    private readonly SearchDelay _searchDelay;
+    private readonly SearchDelay _profileSearchDelay;
     private bool _searchDisabled;
     private bool _isViewActive = true;
 
@@ -88,7 +88,7 @@ public abstract class ProfileHostViewModelBase : ViewModelBase, IProfileHostView
     /// <summary>
     ///     Gets or sets the search text.
     /// </summary>
-    public string Search
+    public string ProfileSearch
     {
         get;
         set
@@ -101,8 +101,8 @@ public abstract class ProfileHostViewModelBase : ViewModelBase, IProfileHostView
             // Start searching...
             if (!_searchDisabled)
             {
-                IsSearching = true;
-                _searchDelay.Restart();
+                IsProfileSearching = true;
+                _profileSearchDelay.Restart();
             }
 
             OnPropertyChanged();
@@ -112,7 +112,7 @@ public abstract class ProfileHostViewModelBase : ViewModelBase, IProfileHostView
     /// <summary>
     ///     Gets or sets a value indicating whether a search is in progress.
     /// </summary>
-    public bool IsSearching
+    public bool IsProfileSearching
     {
         get;
         set
@@ -207,11 +207,11 @@ public abstract class ProfileHostViewModelBase : ViewModelBase, IProfileHostView
 
     /// <summary>
     ///     Initializes the search delay, before the constructor of the derived class (which may already set
-    ///     <see cref="Search"/>).
+    ///     <see cref="ProfileSearch"/>).
     /// </summary>
     protected ProfileHostViewModelBase()
     {
-        _searchDelay = new SearchDelay(GlobalStaticConfiguration.SearchDispatcherTimerTimeSpan, ApplySearch);
+        _profileSearchDelay = new SearchDelay(GlobalStaticConfiguration.SearchDispatcherTimerTimeSpan, ApplyProfileSearch);
     }
 
     /// <summary>
@@ -326,7 +326,7 @@ public abstract class ProfileHostViewModelBase : ViewModelBase, IProfileHostView
     private void ClearProfileFilterAction()
     {
         _searchDisabled = true;
-        Search = string.Empty;
+        ProfileSearch = string.Empty;
         _searchDisabled = false;
 
         foreach (var tag in ProfileFilterTags)
@@ -491,7 +491,7 @@ public abstract class ProfileHostViewModelBase : ViewModelBase, IProfileHostView
 
         var filter = new ProfileFilterInfo
         {
-            Search = Search,
+            Search = ProfileSearch,
             Tags = [.. ProfileFilterTags.Where(x => x.IsSelected).Select(x => x.Name)],
             TagsFilterMatch = ProfileFilterTagsMatchAny ? ProfileFilterTagsMatch.Any : ProfileFilterTagsMatch.All
         };
@@ -530,13 +530,13 @@ public abstract class ProfileHostViewModelBase : ViewModelBase, IProfileHostView
     }
 
     /// <summary>
-    /// Filters the profiles with the current <see cref="Search"/>.
+    /// Filters the profiles with the current <see cref="ProfileSearch"/>.
     /// </summary>
-    private void ApplySearch()
+    private void ApplyProfileSearch()
     {
         RefreshProfiles();
 
-        IsSearching = false;
+        IsProfileSearching = false;
     }
 
     #endregion

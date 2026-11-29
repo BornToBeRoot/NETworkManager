@@ -85,7 +85,7 @@ public class TracerouteHostViewModel : ProfileHostViewModelBase
 
     private bool TraceProfile_CanExecute(object obj)
     {
-        return !IsSearching && SelectedProfile != null;
+        return !IsProfileSearching && SelectedProfile != null;
     }
 
     private void TraceProfileAction()

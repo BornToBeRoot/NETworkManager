@@ -83,7 +83,7 @@ public class SNMPHostViewModel : ProfileHostViewModelBase
 
     private bool AddTabProfile_CanExecute(object obj)
     {
-        return !IsSearching && SelectedProfile != null;
+        return !IsProfileSearching && SelectedProfile != null;
     }
 
     private void AddTabProfileAction()

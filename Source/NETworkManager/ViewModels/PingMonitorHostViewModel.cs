@@ -436,7 +436,7 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
 
     private bool PingProfile_CanExecute(object obj)
     {
-        return !IsSearching && SelectedProfile != null;
+        return !IsProfileSearching && SelectedProfile != null;
     }
 
     private void PingProfileAction()

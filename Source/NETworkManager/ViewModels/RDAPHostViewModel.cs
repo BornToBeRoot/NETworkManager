@@ -86,7 +86,7 @@ public class RDAPHostViewModel : ProfileHostViewModelBase
 
     private bool QueryProfile_CanExecute(object obj)
     {
-        return !IsSearching && SelectedProfile != null;
+        return !IsProfileSearching && SelectedProfile != null;
     }
 
     private void QueryProfileAction()
