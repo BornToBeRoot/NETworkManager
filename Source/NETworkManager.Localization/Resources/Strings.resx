@@ -5934,4 +5934,18 @@ Do you want to add the hosts?</value>
   <data name="TheFollowingHostsAreAlreadyMonitoredInThisGroup" xml:space="preserve">
     <value>The following hosts are already monitored in this group:</value>
   </data>
+  <data name="PauseAll" xml:space="preserve">
+    <value>Pause all</value>
+  </data>
+  <data name="ResumeAll" xml:space="preserve">
+    <value>Resume all</value>
+  </data>
+  <data name="XHosts" xml:space="preserve">
+    <value>{0} Hosts</value>
+  </data>
+  <data name="CloseAllHostsMessage" xml:space="preserve">
+    <value>{0} hosts will be stopped and removed.
+
+Do you want to close all hosts?</value>
+  </data>
 </root>

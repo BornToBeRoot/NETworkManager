@@ -50,14 +50,26 @@ public class PingMonitorGroupSummaryConverterTests
         Assert.Equal(Visibility.Visible, Convert("PausedVisibility"));
     }
 
-    private static object Convert(string parameter)
+    [Fact]
+    public void CountsAllHostsOfTheGroupAlsoIfFiltered()
+    {
+        SkipUnlessWindows();
+
+        // Only the paused host is shown, the summary counts all hosts of the group
+        Assert.Equal("2", Convert("Up", filterPaused: true));
+    }
+
+    private static object Convert(string parameter, bool filterPaused = false)
     {
         var view = new ListCollectionView(Hosts);
         view.GroupDescriptions.Add(new PropertyGroupDescription(nameof(Host.Group)));
 
+        if (filterPaused)
+            view.Filter = x => !((Host)x).IsRunning;
+
         var group = (CollectionViewGroup)view.Groups[0];
 
-        return new PingMonitorGroupSummaryConverter().Convert([group, 0, "{0}"], typeof(object), parameter,
+        return new PingMonitorGroupSummaryConverter().Convert([group, 0, "{0}", Hosts], typeof(object), parameter,
             CultureInfo.InvariantCulture);
     }
 }

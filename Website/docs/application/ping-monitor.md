@@ -55,17 +55,34 @@ You can interact with the chart to inspect past results:
 
 When you zoom or pan, the chart leaves live mode and stops scrolling. A **Live** button then appears in the top-right corner of the chart — click it to return to live mode and resume auto-scrolling.
 
+### Toolbar
+
+Above the monitored hosts:
+
+| Element | Description |
+| ------- | ----------- |
+| **Search** | Shows only the hosts whose title, IP address, hostname or group contains the text |
+| Status filter | **All**, **Up**, **Down** or **Paused** hosts (e.g. only the hosts that are down). A host that was just added (pending) is only shown with **All**. The list is updated when a host changes its status. |
+| Summary | Number of all hosts and how many are up, down and paused |
+| **Expand all** / **Collapse all** | Expands or collapses the charts of the shown hosts (the setting [Expand host view](#expand-host-view) is the default for new hosts) |
+| **Resume all** / **Pause all** / **Close all** | Resumes, pauses or closes all hosts (also the hidden ones). **Close all** asks for confirmation if more than one host is monitored. |
+
+The search and the status filter only hide hosts: hidden hosts keep being pinged and notified, and the group header counts all hosts of the group.
+
 ### Groups
 
 Hosts are grouped by their profile group (or **Hosts** if none is set). Each group header shows a live count of hosts that are up, down and paused (**Paused** is only shown while at least one host in the group is paused). A host that was just added or resumed is pending (gray icon) and counted neither as up nor as down until its status is established by the [Success threshold](#success-threshold) / [Failure threshold](#failure-threshold).
 
-Click/tap the **⋮** icon on the right of a group header to open its action menu:
+Click/tap the **⋮** icon on the right of a group header, or right-click the group header, to open its action menu:
 
 | Action | Description |
 |--------|-------------|
 | **Start** | Starts every host in the group that isn't currently running |
 | **Pause** | Pauses every host in the group that's currently running |
+| **Expand all** / **Collapse all** | Expands or collapses the charts of the shown hosts of the group |
 | **Close** | Stops and removes every host in the group |
+
+A collapsed group stays collapsed while the hosts are filtered.
 
 ### Context menu
 

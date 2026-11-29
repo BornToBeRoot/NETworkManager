@@ -7,6 +7,7 @@ using NETworkManager.Models.Network;
 using NETworkManager.Profiles;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 using NETworkManager.Views;
 using System;
 using System.Collections.Generic;
@@ -48,6 +49,93 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     private readonly List<PingMonitorViewModel> _pendingStatusChanges = [];
 
     private readonly DispatcherTimer _notificationTimer;
+
+    /// <summary>
+    ///     Delays filtering the hosts while the user is typing (see <see cref="Search" />).
+    /// </summary>
+    private readonly SearchDelay _searchDelay;
+
+    /// <summary>
+    ///     Filters the hosts again after status changes while a status filter is set - not on every ping (a refresh
+    ///     rebuilds the whole list with the charts).
+    /// </summary>
+    private readonly DispatcherTimer _statusFilterTimer;
+
+    /// <summary>
+    ///     Groups collapsed by the user. The group containers are created again when the hosts are filtered, so the
+    ///     state is kept here.
+    /// </summary>
+    private readonly HashSet<string> _collapsedGroups = [];
+
+    /// <summary>
+    ///     Gets or sets the search text (title, IP address, hostname, group). The hosts are filtered after a short delay.
+    /// </summary>
+    public string Search
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+
+            _searchDelay.Restart();
+
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    ///     Gets or sets the status filter (all, up, down, paused). Only the display is filtered, hidden hosts keep being
+    ///     pinged.
+    /// </summary>
+    public PingMonitorStatusFilter StatusFilter
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+
+            ApplyFilter();
+        }
+    }
+
+    /// <summary>
+    ///     Gets a value indicating whether hosts are monitored but none matches the search / status filter.
+    /// </summary>
+    public bool IsNothingFound
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    ///     Gets the summary of all hosts, e.g. "12 Hosts · 10 Up · 1 Down · 1 Paused".
+    /// </summary>
+    public string Summary
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
 
     /// <summary>
     ///     Gets or sets the host to ping.
@@ -205,7 +293,20 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         HostsView = CollectionViewSource.GetDefaultView(Hosts);
         HostsView.GroupDescriptions.Add(new PropertyGroupDescription(nameof(PingMonitorView.Group)));
         HostsView.SortDescriptions.Add(new SortDescription(nameof(PingMonitorView.Group), ListSortDirection.Ascending));
+        HostsView.Filter = o => o is PingMonitorView host && PingMonitorHostFilter.Matches(host, StatusFilter, Search,
+            host.ViewModel.Title, host.ViewModel.IPAddress.ToString(), host.ViewModel.Hostname, host.Group);
         Hosts.CollectionChanged += Hosts_CollectionChanged;
+
+        _searchDelay = new SearchDelay(GlobalStaticConfiguration.SearchDispatcherTimerTimeSpan, ApplyFilter);
+
+        _statusFilterTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
+        _statusFilterTimer.Tick += (_, _) =>
+        {
+            _statusFilterTimer.Stop();
+            ApplyFilter();
+        };
+
+        UpdateSummary();
 
         _notificationTimer = new DispatcherTimer { Interval = GlobalStaticConfiguration.PingMonitor_NotificationDelay };
         _notificationTimer.Tick += NotificationTimer_Tick;
@@ -288,9 +389,156 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
             host.Stop();
     }
 
+    /// <summary>
+    ///     Gets the command to filter right away (Enter in the search box).
+    /// </summary>
+    public ICommand ApplySearchCommand => _searchDelay.ApplyCommand;
+
+    /// <summary>
+    ///     Gets the command to resume all paused hosts.
+    /// </summary>
+    public ICommand ResumeAllCommand => new RelayCommand(_ => ResumeAllAction(), _ => Hosts.Any(x => !x.IsRunning));
+
+    private void ResumeAllAction()
+    {
+        foreach (var host in Hosts.Where(x => !x.IsRunning))
+            host.Start();
+    }
+
+    /// <summary>
+    ///     Gets the command to pause all running hosts.
+    /// </summary>
+    public ICommand PauseAllCommand => new RelayCommand(_ => PauseAllAction(), _ => Hosts.Any(x => x.IsRunning));
+
+    private void PauseAllAction()
+    {
+        foreach (var host in Hosts.Where(x => x.IsRunning))
+            host.Stop();
+    }
+
+    /// <summary>
+    ///     Gets the command to close all hosts (with a confirmation for more than one host).
+    /// </summary>
+    public ICommand CloseAllCommand => new RelayCommand(_ => { _ = CloseAllAction(); },
+        _ => Hosts.Count > 0 && !DialogHelper.IsAnyDialogOpen());
+
+    private async Task CloseAllAction()
+    {
+        if (Hosts.Count > 1 && !await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow,
+                Strings.CloseAll, string.Format(Strings.CloseAllHostsMessage, Hosts.Count.ToString("N0")),
+                ChildWindowIcon.Question, Strings.CloseAll))
+            return;
+
+        foreach (var host in Hosts.ToList())
+            RemoveHost(host);
+    }
+
+    /// <summary>
+    ///     Gets the command to expand the charts of all shown hosts.
+    /// </summary>
+    public ICommand ExpandAllCommand => new RelayCommand(_ => SetHostViewsExpanded(null, true), _ => Hosts.Count > 0);
+
+    /// <summary>
+    ///     Gets the command to collapse the charts of all shown hosts.
+    /// </summary>
+    public ICommand CollapseAllCommand => new RelayCommand(_ => SetHostViewsExpanded(null, false), _ => Hosts.Count > 0);
+
+    /// <summary>
+    ///     Gets the command to expand the charts of the shown hosts of a group.
+    /// </summary>
+    public ICommand ExpandGroupCommand => new RelayCommand(group => SetHostViewsExpanded(group?.ToString(), true));
+
+    /// <summary>
+    ///     Gets the command to collapse the charts of the shown hosts of a group.
+    /// </summary>
+    public ICommand CollapseGroupCommand => new RelayCommand(group => SetHostViewsExpanded(group?.ToString(), false));
+
+    /// <summary>
+    ///     Expands / collapses the charts of the shown hosts (the setting "Expand host view" is not changed, it is the
+    ///     default for new hosts).
+    /// </summary>
+    /// <param name="group">Group of the hosts, null for all groups.</param>
+    /// <param name="expanded">Expand or collapse.</param>
+    private void SetHostViewsExpanded(string group, bool expanded)
+    {
+        foreach (var host in HostsView.Cast<PingMonitorView>().Where(x => group == null || x.Group == group))
+            host.ViewModel.ExpandHostView = expanded;
+    }
+
     #endregion
 
     #region Methods
+
+    /// <summary>
+    ///     Filters the hosts with the search and the status filter.
+    /// </summary>
+    private void ApplyFilter()
+    {
+        _statusFilterTimer.Stop();
+
+        HostsView.Refresh();
+
+        UpdateIsNothingFound();
+    }
+
+    private void UpdateIsNothingFound()
+    {
+        IsNothingFound = Hosts.Count > 0 && HostsView.IsEmpty;
+    }
+
+    /// <summary>
+    ///     Updates the summary of all hosts (not only the shown ones).
+    /// </summary>
+    private void UpdateSummary()
+    {
+        var up = 0;
+        var down = 0;
+        var paused = 0;
+
+        foreach (var host in Hosts)
+        {
+            if (!host.IsRunning)
+                paused++;
+            else if (host.IsPending)
+                continue;
+            else if (host.IsReachable)
+                up++;
+            else
+                down++;
+        }
+
+        List<string> parts =
+            [string.Format(Strings.XHosts, Hosts.Count), string.Format(Strings.XUp, up), string.Format(Strings.XDown, down)];
+
+        if (paused > 0)
+            parts.Add(string.Format(Strings.XPaused, paused));
+
+        Summary = string.Join(" · ", parts);
+    }
+
+    /// <summary>
+    ///     Gets whether a group is expanded (shown with its hosts), see <see cref="SetGroupExpanded" />.
+    /// </summary>
+    /// <param name="group">Name of the group.</param>
+    /// <returns>False if the user collapsed the group.</returns>
+    public bool IsGroupExpanded(string group)
+    {
+        return !_collapsedGroups.Contains(group);
+    }
+
+    /// <summary>
+    ///     Keeps the state of a group expanded / collapsed by the user (the group is shown again with this state after
+    ///     the hosts were filtered).
+    /// </summary>
+    /// <param name="group">Name of the group.</param>
+    /// <param name="expanded">Expanded or collapsed.</param>
+    public void SetGroupExpanded(string group, bool expanded)
+    {
+        if (expanded)
+            _collapsedGroups.Remove(group);
+        else
+            _collapsedGroups.Add(group);
+    }
 
     /// <summary>
     ///     Adds the host(s) and starts the ping monitor.
@@ -554,6 +802,9 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
             }
 
         HostsChangeVersion++;
+
+        UpdateSummary();
+        UpdateIsNothingFound();
     }
 
     /// <summary>
@@ -571,6 +822,12 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
             return;
 
         HostsChangeVersion++;
+
+        UpdateSummary();
+
+        // Filter again (delayed) if the status decides whether the host is shown
+        if (StatusFilter != PingMonitorStatusFilter.All && !_statusFilterTimer.IsEnabled)
+            _statusFilterTimer.Start();
     }
 
     /// <summary>

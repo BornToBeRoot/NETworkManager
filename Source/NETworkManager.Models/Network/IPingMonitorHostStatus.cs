@@ -8,6 +8,11 @@ namespace NETworkManager.Models.Network;
 public interface IPingMonitorHostStatus
 {
     /// <summary>
+    ///     Gets the group of the host.
+    /// </summary>
+    string Group { get; }
+
+    /// <summary>
     ///     Gets a value indicating whether the host is reachable (responds to ping).
     /// </summary>
     bool IsReachable { get; }

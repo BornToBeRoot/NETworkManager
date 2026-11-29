@@ -2297,6 +2297,17 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} hosts will be stopped and removed.
+        ///
+        ///Do you want to close all hosts?.
+        /// </summary>
+        public static string CloseAllHostsMessage {
+            get {
+                return ResourceManager.GetString("CloseAllHostsMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Closed.
         /// </summary>
         public static string Closed {
@@ -10526,6 +10537,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Pause all.
+        /// </summary>
+        public static string PauseAll {
+            get {
+                return ResourceManager.GetString("PauseAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Paused.
         /// </summary>
         public static string Paused {
@@ -13374,6 +13394,15 @@ namespace NETworkManager.Localization.Resources {
         public static string Resume {
             get {
                 return ResourceManager.GetString("Resume", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resume all.
+        /// </summary>
+        public static string ResumeAll {
+            get {
+                return ResourceManager.GetString("ResumeAll", resourceCulture);
             }
         }
         
@@ -17054,6 +17083,15 @@ namespace NETworkManager.Localization.Resources {
         public static string XGone {
             get {
                 return ResourceManager.GetString("XGone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Hosts.
+        /// </summary>
+        public static string XHosts {
+            get {
+                return ResourceManager.GetString("XHosts", resourceCulture);
             }
         }
         
