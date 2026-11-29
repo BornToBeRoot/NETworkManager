@@ -2111,11 +2111,11 @@ Il tuo supporto aiuta il progetto a continuare e a crescere.</value>
 URL: https://api.github.com/</value>
   </data>
   <data name="HelpMessage_CheckPublicIPAddress" xml:space="preserve">
-    <value>Requests your public IP address with every check of the network connection (dashboard and status window) to show it and to see if the internet is reachable. The service receives your IP address.
+    <value>Richiede il tuo indirizzo IP pubblico ad ogni controllo della connessione di rete (pannello e finestra di stato) per visualizzarlo e per vedere se internet è raggiungibile. Il servizio riceve il tuo indirizzo IP.
 
-Default: ipify.org (https://api.ipify.org and https://api6.ipify.org), can be changed in the settings.
+Predefinito: ipify.org (https://api.ipify.org e https://api6.ipify.org), può essere modificato nelle impostazioni.
 
-If the ping and the public IP address check are disabled, only the internet connectivity reported by Windows is used.</value>
+Se il ping e il controllo dell'indirizzo IP pubblico sono disabilitati, verrà usata solo la connettività internet segnalata da Windows.</value>
   </data>
   <data name="Privacy" xml:space="preserve">
     <value>Privacy</value>
@@ -2542,13 +2542,13 @@ Prova un altro servizio o usa quello predefinito...</value>
     <value>Soglia successo operazione</value>
   </data>
   <data name="HelpMessage_NotificationSuccessThreshold" xml:space="preserve">
-    <value>Number of consecutive successful pings required before a host is shown as up (status icon, group counters) and a "Host is up" notification is shown. Higher values reduce noise from flapping hosts.</value>
+    <value>Numero di ping consecutivi riusciti necessari prima che un host venga visualizzato come attivo (icona di stato, contatori di gruppo) e venga visualizzata la notifica "Host attivo". Valori più alti riducono il rumore prodotto dalla saturazione degli host.</value>
   </data>
   <data name="NotificationFailureThreshold" xml:space="preserve">
     <value>Soglia fallimento operazione</value>
   </data>
   <data name="HelpMessage_NotificationFailureThreshold" xml:space="preserve">
-    <value>Number of consecutive failed pings (timeouts) required before a host is shown as down (status icon, group counters) and a "Host is down" notification is shown. Higher values reduce noise from flapping hosts.</value>
+    <value>Numero di ping consecutivi non riusciti (timeout) necessari prima che un host venga visualizzato come non attivo (icona di stato, contatori del gruppo) e venga visualizzata la notifica "Host non attivo". Valori più alti riducono il rumore prodotto dalla saturazione degli host.</value>
   </data>
   <data name="NotificationDurationInSeconds" xml:space="preserve">
     <value>Durata visualizzazione (secondi)</value>
@@ -3119,10 +3119,10 @@ Per archiviare le credenziali in modo sicuro abilita la crittografia del file de
     <value>Inserisci un indirizzo IPv6 valido!</value>
   </data>
   <data name="HelpMessage_PublicIPv4Address" xml:space="preserve">
-    <value>Public IPv4 address (not the one of your computer) that is pinged to check the internet connection (if enabled). The route to it is used to detect the local IPv4 address (of the network adapter that is used for the internet), nothing is sent for this.</value>
+    <value>Indirizzo IPv4 pubblico (non quello del tuo computer) verso cui viene eseguito il ping per verificare la connessione internet (se abilitata). Il percorso verso di esso viene usato per rilevare l'indirizzo IPv4 locale (della scheda di rete usata per internet), per questo non viene inviato nulla.</value>
   </data>
   <data name="HelpMessage_PublicIPv6Address" xml:space="preserve">
-    <value>Public IPv6 address (not the one of your computer) that is pinged to check the internet connection (if enabled). The route to it is used to detect the local IPv6 address (of the network adapter that is used for the internet), nothing is sent for this.</value>
+    <value>Indirizzo IPv6 pubblico (non quello del tuo computer) verso cui viene eseguito il ping per verificare la connessione internet (se abilitata). Il percorso verso di esso viene usato per rilevare l'indirizzo IPv6 locale (della scheda di di rete usata per internet), per questo non viene inviato nulla.</value>
   </data>
   <data name="PublicIPv4Address" xml:space="preserve">
     <value>Indirizzo IPv4 pubblico</value>
@@ -3146,7 +3146,7 @@ Per archiviare le credenziali in modo sicuro abilita la crittografia del file de
     <value>Descrizione dispositivo</value>
   </data>
   <data name="PortClosed" xml:space="preserve">
-    <value>Port closed</value>
+    <value>Porta chiusa</value>
   </data>
   <data name="PortDescription" xml:space="preserve">
     <value>Descrizione porta</value>
@@ -3816,17 +3816,17 @@ Disponibile solo se la modalità è "SSH", "Telnet" o "Rlogin".</value>
     <value>Visualizza mappa</value>
   </data>
   <data name="HelpMessage_CheckDNSResolver" xml:space="preserve">
-    <value>Requests the DNS server that resolves your requests from edns.ip-api.com with every check. ip-api.com receives your IP address and the IP address of your DNS server.
+    <value>Richiede ad ogni controllo a edns.ip-api.com il server DNS che risolve le tue richieste. ip-api.com riceve il tuo indirizzo IP e l'indirizzo IP del tuo server DNS.
 
 URL: https://edns.ip-api.com/</value>
   </data>
   <data name="HelpMessage_CheckIPGeolocation" xml:space="preserve">
-    <value>Requests the location and the internet provider of your public IP address from ip-api.com with every check. ip-api.com receives your IP address (http, not encrypted).
+    <value>Richiede ad ogni controllo a ip-api.com la posizione e il provider internet del tuo indirizzo IP pubblico. ip-api.com riceve il tuo indirizzo IP (http, non crittografato).
 
 URL: http://ip-api.com/</value>
   </data>
   <data name="WelcomePrivacyMessage" xml:space="preserve">
-    <value>Some features use third-party services. You can turn them off below. NETworkManager doesn't collect any data, nothing is sent to the developers.</value>
+    <value>Alcune funzionalità usano servizi di terze parti. Puoi disattivarli qui sotto. NETworkManager non raccoglie alcun dato, nulla viene inviato agli sviluppatori.</value>
   </data>
   <data name="CheckingDNSResolverDots" xml:space="preserve">
     <value>Verifica risolutore DNS...</value>
@@ -5248,7 +5248,7 @@ Vuoi avviare la scansione?</value>
     <value>Inserisci porte, intervalli di porte (1 - 65535) e/o profili porte validi!</value>
   </data>
   <data name="ErrorMessage_PingMonitorPortProfileNameInvalid" xml:space="preserve">
-    <value>The name must not be a port (e.g. 443 or 443/tcp).</value>
+    <value>Il nome non deve essere una porta (es. 443 o 443/tcp).</value>
   </data>
   <data name="ErrorMessage_PortProfileNameInvalid" xml:space="preserve">
     <value>Il nome non deve contenere ";" e non deve essere una porta o un intervallo di porte.</value>
@@ -5839,10 +5839,10 @@ Vuoi avviare la scansione?</value>
     <value>Windows segnala un accesso limitato a internet (ad esempio un hotspot / captive portal che richiede un accesso).</value>
   </data>
   <data name="ConnectionCheckReason_InternetAccessReportedByWindows" xml:space="preserve">
-    <value>The ping or the public IP address check failed, but Windows reports internet access. ICMP or the API may be blocked by a firewall or only reachable via a proxy.</value>
+    <value>Il ping o il controllo dell'indirizzo IP pubblico non sono riusciti, ma Windows segnala l'accesso a internet. L'ICMP o l'API possono essere bloccati da un firewall o raggiungibili solo tramite proxy.</value>
   </data>
   <data name="ConnectionCheckReason_InternetNotReachable" xml:space="preserve">
-    <value>The internet is not reachable (no reply to the ping of the public IP address, no answer from the public IP address API if enabled).</value>
+    <value>Internet non è raggiungibile (nessuna risposta al ping dell'indirizzo IP pubblico, nessuna risposta dall'API dell'indirizzo IP pubblico se abilitata).</value>
   </data>
   <data name="ConnectionCheckReason_PublicIPAddressCheckDisabled" xml:space="preserve">
     <value>L'indirizzo IP pubblico non è richiesto (è disabilitato nelle impostazioni).</value>
@@ -5877,22 +5877,22 @@ ip-api.com riceve l'indirizzo IP del computer e l'indirizzo IP del server DNS.</
     <value>Visualizza widget</value>
   </data>
   <data name="HelpMessage_ShowNetworkConnectionWidget" xml:space="preserve">
-    <value>Shows the widget on the dashboard. A hidden widget doesn't check anything, but the status window still checks the network connection (e.g. on a network change, see Settings &gt; Status).</value>
+    <value>Visualizza il widget nel pannello. Un widget nascosto non controlla nulla, ma la finestra di stato controlla comunque la connessione di rete (ad esempio in caso di modifica della rete, vedi Impostazioni &gt; Stato).</value>
   </data>
   <data name="HelpMessage_ShowIPApiWidget" xml:space="preserve">
     <value>Visualizza il widget nel pannello. Invia una richiesta a ip-api.com solo se il check è abilitato (sotto, nella finestra di benvenuto o con il pulsante 'Abilita' del widget), altrimenti visualizza cosa richiederebbe. Un widget nascosto non invia alcuna richiesta.</value>
   </data>
   <data name="NetworkConnectionWidgetAndStatusWindowUseTheseSettingsMessage" xml:space="preserve">
-    <value>The network connection widget and the status window use these settings to check the internet, also while the widget is hidden.</value>
+    <value>Il widget della connessione di rete e la finestra di stato usano queste impostazioni per controllare internet, anche mentre il widget è nascosto.</value>
   </data>
   <data name="IntervalInSeconds" xml:space="preserve">
-    <value>Interval (seconds)</value>
+    <value>Intervallo (secondi)</value>
   </data>
   <data name="Position" xml:space="preserve">
-    <value>Position</value>
+    <value>Posizione</value>
   </data>
   <data name="CheckLatency" xml:space="preserve">
-    <value>Check latency</value>
+    <value>Controlla latenza</value>
   </data>
   <data name="HelpMessage_CheckLatency" xml:space="preserve">
     <value>Pings the default gateway and the targets every few seconds, only while the dashboard is shown (not in the background, not while the window is minimized or in the tray). The targets receive a ping (ICMP echo request).</value>
