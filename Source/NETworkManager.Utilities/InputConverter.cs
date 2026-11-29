@@ -49,9 +49,10 @@ public static partial class InputConverter
             !Uri.TryCreate(value, UriKind.Absolute, out var uri))
             return false;
 
+        // IPv6 without brackets and zone ID, a hostname without the trailing dot of a fully qualified name
         var idnHost = uri.HostNameType == UriHostNameType.IPv6
             ? uri.IdnHost.Trim('[', ']').Split('%')[0]
-            : uri.IdnHost;
+            : uri.IdnHost.TrimEnd('.');
 
         if (string.IsNullOrEmpty(idnHost))
             return false;

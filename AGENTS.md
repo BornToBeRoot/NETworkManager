@@ -97,8 +97,9 @@ website changes also need `Build Website`), Transifex (`transifex.yml`: syncs th
 - **Generated lists** (OUI, ports, WHOIS servers, public suffixes, world map, Lucide icons) are updated with the scripts
   in `Scripts/`, not by hand.
 - **Tests**: xUnit in `Source/NETworkManager.Tests/<Area>/<Class>Tests.cs`. Put testable logic (parsing, mapping,
-  decisions) in small public static methods in `NETworkManager.Models` (no `InternalsVisibleTo`). UI, system APIs and
-  network behaviour are tested manually on Windows.
+  decisions) in small public static methods in `NETworkManager.Models` (no `InternalsVisibleTo`); helpers that
+  `NETworkManager.Controls` uses go to `NETworkManager.Utilities` (Models references Controls), e.g. `InputConverter`.
+  UI, system APIs and network behaviour are tested manually on Windows.
 - **Plans and reviews**: local, not committed: `.claude/plans/` and `.claude/reviews/` (e.g. `ping-monitor.md`). Read the
   file of the area first - it records verified findings, decisions and open items.
 

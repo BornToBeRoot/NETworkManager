@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml;
 using NETworkManager.Models.RDAP;
+using NETworkManager.Utilities;
 
 namespace NETworkManager.Models.Network;
 
@@ -71,8 +72,9 @@ public static class Whois
     {
         var name = domain.Trim().TrimEnd('.').ToLowerInvariant();
 
-        // An IP address (e.g. the inherited host of a profile) is not a domain.
-        if (IPAddress.TryParse(name, out _))
+        // An IP address (e.g. the inherited host of a profile) is not a domain. Only complete addresses - IPAddress.TryParse
+        // also accepts short forms like "1.2" or "10".
+        if (RegexHelper.IPv4AddressRegex().IsMatch(name) || name.Contains(':') && IPAddress.TryParse(name, out _))
             return name;
 
         return PublicSuffixList.GetRegisteredDomain(name) ?? name;

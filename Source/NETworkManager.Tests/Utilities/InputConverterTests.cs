@@ -30,6 +30,7 @@ public class InputConverterTests
     [InlineData("rdp://server-01", "server-01")]
     [InlineData("ftp://ftp.borntoberoot.net/file.txt", "ftp.borntoberoot.net")]
     [InlineData("https://bücher.de/", "xn--bcher-kva.de")]
+    [InlineData("https://borntoberoot.net./docs", "borntoberoot.net")]
     public void TryGetHostFromUrl(string entry, string host)
     {
         Assert.True(InputConverter.TryGetHostFromUrl(entry, out var result));

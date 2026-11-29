@@ -16,6 +16,9 @@ public class WhoisTests
     // An IP address is not a domain.
     [InlineData("10.0.0.1", "10.0.0.1")]
     [InlineData("2001:db8::1", "2001:db8::1")]
+    // Short numeric forms are not treated as IP addresses (IPAddress.TryParse accepts them).
+    [InlineData("1.2", "1.2")]
+    [InlineData("www.1.2", "1.2")]
     public void GetQueryDomain(string domain, string expected)
     {
         Assert.Equal(expected, Whois.GetQueryDomain(domain));
