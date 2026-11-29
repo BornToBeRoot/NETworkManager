@@ -56,7 +56,8 @@ say which one should be aligned — sometimes it's the reviewed feature that is 
 
 [references/conventions.md](references/conventions.md) lists the patterns the application already follows
 (commands and `CanExecute`, refresh/modify guards, admin rights, context menus, dialogs, tooltips, export,
-status messages, layout). Read it before judging consistency.
+status messages, layout, HTTP requests). Read it before judging consistency. For the dashboard, also read
+[references/dashboard.md](references/dashboard.md).
 
 ### 4. Review
 
@@ -71,7 +72,11 @@ Go through these areas. Skip an area if it doesn't apply, but say so in one line
    that leave flags set, a failing optional step (one lookup, one host, a system API call) that ends the whole action
    instead of only leaving that value empty, state carried over from the previous loop iteration / item (e.g. a value
    of the first redirect kept for the last one), caches or snapshots used without checking their age, and conditions
-   where an unrelated case suppresses a message or action (e.g. "show X if nothing else failed").
+   where an unrelated case suppresses a message or action (e.g. "show X if nothing else failed"). Also: data that grows
+   without limit while the tool runs, stale values after a network change (cached results, kept-alive HTTP connections),
+   a history entry applied for typed text that only matches it, remembered values that make an "open in other tool"
+   request start more than asked for, renamed / deleted referenced entries (port profiles, DNS servers) in open tabs and
+   profiles, default entries with IDs created again on every start, and upgrade blocks in `UpgradeToLatest`.
 2. **Consistency within the feature** — the same action behaving differently depending on where it is
    triggered (button vs. context menu vs. keyboard shortcut vs. profile vs. run command / other tool), single vs. multi selection,
    texts/terms that differ inside the feature.
@@ -86,19 +91,22 @@ Go through these areas. Skip an area if it doesn't apply, but say so in one line
    The UI has to stay smooth while a scan runs. Estimate the worst-case duration with the default settings for a
    typical input (e.g. an empty /24): rounds per item (items ÷ concurrency) × timeout, for every probe — the slowest
    probe decides when a result and the progress appear. Also check synchronous work on the UI thread after the action
-   (export, sorting, large `Clear`/`Add` loops).
+   (export, sorting, large `Clear`/`Add` loops), and the largest input the tool accepts (e.g. a `/16`): is it
+   confirmed / limited, or does it freeze the application?
 5. **Missing essentials** — functions a user would expect for this kind of tool, especially ones that
    similar tools in the app already have (export, copy, history, cancel, profile support, search/filter,
    multi-select actions, refresh, keyboard shortcuts). Separate small gaps (fix directly) from larger
    features (write an issue draft, see below).
 6. **Robustness and security** — input passed to PowerShell/command lines/processes without escaping (also values
-   received from the network, e.g. hostnames in custom commands),
+   received from the network, e.g. hostnames in custom commands), web requests without timeout / rate limit handling or
+   that fail behind a proxy or captive portal (see "HTTP requests" in the conventions),
    credentials in logs or plain text, unvalidated input, behaviour without admin rights, behaviour when
    an external dependency (PuTTY, WebView2, API) is missing or fails.
 7. **Localization and texts** — hard-coded user-visible strings, strings used for multiple meanings,
    placeholders (`{0}`) that translations may break, missing `...` on items that open a dialog.
 8. **Documentation and changelog** — does `Website/docs/application/<feature>.md` (and settings/profile docs)
-   match the actual behaviour, options, defaults, context menu and shortcuts?
+   match the actual behaviour, options, defaults, context menu and shortcuts? Are the changelog entries short and
+   written for users?
 9. **Refactoring and simplification** — duplicated or needlessly complex code that makes the feature harder to
    change, see the rules below. Look at it last, when you know how the feature works. Hints: a file much larger
    than the same kind of file in the comparison features (`wc -l`), a file that grew a lot (`git log --stat`), the same
