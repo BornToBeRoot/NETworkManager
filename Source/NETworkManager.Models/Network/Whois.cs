@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using System.Net;
 using System.Linq;
 using System.Net.Sockets;
 using System.Reflection;
@@ -69,6 +70,10 @@ public static class Whois
     public static string GetQueryDomain(string domain)
     {
         var name = domain.Trim().TrimEnd('.').ToLowerInvariant();
+
+        // An IP address (e.g. the inherited host of a profile) is not a domain.
+        if (IPAddress.TryParse(name, out _))
+            return name;
 
         return PublicSuffixList.GetRegisteredDomain(name) ?? name;
     }

@@ -13,6 +13,9 @@ public class WhoisTests
     [InlineData(" WWW.BornToBeRoot.net. ", "borntoberoot.net")]
     // A public suffix itself is queried as it is.
     [InlineData("co.uk", "co.uk")]
+    // An IP address is not a domain.
+    [InlineData("10.0.0.1", "10.0.0.1")]
+    [InlineData("2001:db8::1", "2001:db8::1")]
     public void GetQueryDomain(string domain, string expected)
     {
         Assert.Equal(expected, Whois.GetQueryDomain(domain));

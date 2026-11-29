@@ -65,10 +65,10 @@ public class InputConverterTests
     // A ";" in the path or query of a URL belongs to the URL, unless a new URL follows.
     [InlineData("https://shop.borntoberoot.net/cart;jsessionid=ABC123", "shop.borntoberoot.net")]
     [InlineData("https://borntoberoot.net/a?x=1;y=2", "borntoberoot.net")]
-    [InlineData("https://borntoberoot.net/docs;https://example.com/a;b=1", "borntoberoot.net;example.com")]
-    // A part that can be a host entry after a URL with a path is an entry of its own.
-    [InlineData("https://borntoberoot.net/docs;10.0.0.1;server-01", "borntoberoot.net;10.0.0.1;server-01")]
-    [InlineData("https://borntoberoot.net/docs; 10.0.0.0/24; !10.0.0.1", "borntoberoot.net; 10.0.0.0/24; !10.0.0.1")]
+    [InlineData("https://borntoberoot.net/docs;https://example.com/a;b", "borntoberoot.net;example.com")]
+    [InlineData("https://borntoberoot.net/page;v2", "borntoberoot.net")]
+    // A link is pasted as one entry: what follows a URL with a path belongs to it.
+    [InlineData("https://borntoberoot.net/docs;10.0.0.1", "borntoberoot.net")]
     // Line breaks end a URL and are kept (one entry per line, e.g. pasted from Excel).
     [InlineData("https://borntoberoot.net/docs\r\n10.0.0.1\r\nhttps://example.com/a;b=1", "borntoberoot.net\r\n10.0.0.1\r\nexample.com")]
     [InlineData("https://borntoberoot.net/docs\n", "borntoberoot.net\n")]
@@ -92,6 +92,10 @@ public class InputConverterTests
     // Not an RDAP link: the host
     [InlineData("https://borntoberoot.net/docs", "borntoberoot.net")]
     [InlineData("https://rdap.org/", "rdap.org")]
+    [InlineData("https://pubapi.registry.google/rdap/domain/borntoberoot.app", "borntoberoot.app")]
+    // Not an RDAP service: the host
+    [InlineData("https://shop.borntoberoot.net/ip/12345", "shop.borntoberoot.net")]
+    [InlineData("https://docs.borntoberoot.net/entity/user", "docs.borntoberoot.net")]
     [InlineData("10.0.0.1", "10.0.0.1")]
     public void ConvertUrlsToRDAPQuery(string input, string expected)
     {

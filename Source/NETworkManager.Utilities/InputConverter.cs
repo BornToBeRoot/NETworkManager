@@ -64,8 +64,8 @@ public static partial class InputConverter
     /// <summary>
     ///     Converts every URL of a ";" separated (or multiline) input, see <see cref="UrlConversion" />. Other entries are
     ///     kept as they are, line breaks too. A ";" in the path or query of a URL (e.g.
-    ///     "https://borntoberoot.net/cart;jsessionid=1") belongs to the URL, unless a new entry follows (a URL, or a part
-    ///     that can be a host entry like "10.0.0.1").
+    ///     "https://borntoberoot.net/cart;jsessionid=1") belongs to the URL, unless a new URL follows. A line break ends a
+    ///     URL (one entry per line, e.g. pasted from Excel).
     /// </summary>
     /// <param name="input">Input (e.g. "https://borntoberoot.net/docs;10.0.0.1").</param>
     /// <param name="conversion">How a URL is converted.</param>
@@ -89,10 +89,9 @@ public static partial class InputConverter
 
         foreach (var part in line.Split(';'))
         {
-            // Part of the path or query of the previous URL (e.g. ";jsessionid=1"), unless it can be an entry of its
-            // own (e.g. "10.0.0.1", "server-01", "10.0.0.0/24", "!10.0.0.1")
-            if (entries.Count > 0 && !part.Contains("://") && HasPathOrQuery(entries[^1]) &&
-                !HostEntryRegex().IsMatch(part))
+            // Part of the path or query of the previous URL (e.g. ";jsessionid=1"): a URL is pasted as one link (e.g.
+            // from a browser), not in a list with hosts.
+            if (entries.Count > 0 && !part.Contains("://") && HasPathOrQuery(entries[^1]))
                 entries[^1] += ";" + part;
             else
                 entries.Add(part);
@@ -124,8 +123,11 @@ public static partial class InputConverter
 
         var value = entry?.Trim();
 
+        // An RDAP service has "rdap" in its host or path (e.g. "rdap.arin.net", "pubapi.registry.google/rdap/"), so
+        // other links with such a path (e.g. "https://shop.borntoberoot.net/ip/12345") are converted to their host.
         if (string.IsNullOrEmpty(value) || !value.Contains("://") ||
-            !Uri.TryCreate(value, UriKind.Absolute, out var uri) || string.IsNullOrEmpty(uri.Host))
+            !Uri.TryCreate(value, UriKind.Absolute, out var uri) || string.IsNullOrEmpty(uri.Host) ||
+            !(uri.Host + uri.AbsolutePath).Contains("rdap", StringComparison.OrdinalIgnoreCase))
             return false;
 
         var segments = uri.AbsolutePath.Split('/', StringSplitOptions.RemoveEmptyEntries);
@@ -155,12 +157,6 @@ public static partial class InputConverter
 
         return index >= 0 && entry.AsSpan(index + 3).IndexOfAny('/', '?', '#') >= 0;
     }
-
-    /// <summary>
-    ///     Characters of a host entry (hostname, IP address, range, subnet, exclusion).
-    /// </summary>
-    [GeneratedRegex(@"^\s*!?[A-Za-z0-9._:%\[\],/-]+\s*$")]
-    private static partial Regex HostEntryRegex();
 
     [GeneratedRegex(@"(\r\n|\r|\n)")]
     private static partial Regex LineBreakRegex();

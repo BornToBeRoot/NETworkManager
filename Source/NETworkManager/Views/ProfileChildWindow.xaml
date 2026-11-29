@@ -1701,6 +1701,7 @@
                                                   IsOn="{Binding IPScanner_InheritHost}" />
                                 <TextBlock Grid.Column="0" Grid.Row="2" Text="{x:Static localization:Strings.Host}" />
                                 <TextBox x:Name="TextBoxIPScannerIPRange" Grid.Column="2" Grid.Row="2"
+                                         controls:PasteBehavior.ConvertMultilineToSemicolon="True"
                                          controls:PasteBehavior.ConvertUrls="Host"
                                          IsEnabled="{Binding IPScanner_InheritHost, Converter={StaticResource BooleanReverseConverter}}"
                                          mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleHostRange}" FontFamily="{StaticResource Fonts.Family.Mono}">
@@ -1781,6 +1782,7 @@
                                                   IsOn="{Binding PortScanner_InheritHost}" />
                                 <TextBlock Grid.Column="0" Grid.Row="2" Text="{x:Static localization:Strings.Host}" />
                                 <TextBox x:Name="TextBoxPortScannerHost" Grid.Column="2" Grid.Row="2"
+                                         controls:PasteBehavior.ConvertMultilineToSemicolon="True"
                                          controls:PasteBehavior.ConvertUrls="Host"
                                          IsEnabled="{Binding PortScanner_InheritHost, Converter={StaticResource BooleanReverseConverter}}"
                                          mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleHostRange}" FontFamily="{StaticResource Fonts.Family.Mono}">
@@ -1879,6 +1881,7 @@
                                                   IsOn="{Binding PingMonitor_InheritHost}" />
                                 <TextBlock Grid.Column="0" Grid.Row="2" Text="{x:Static localization:Strings.Host}" />
                                 <TextBox x:Name="TextBoxPingMonitorHost" Grid.Column="2" Grid.Row="2"
+                                         controls:PasteBehavior.ConvertMultilineToSemicolon="True"
                                          controls:PasteBehavior.ConvertUrls="Host"
                                          IsEnabled="{Binding PingMonitor_InheritHost, Converter={StaticResource BooleanReverseConverter}}"
                                          mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleHostRange}" FontFamily="{StaticResource Fonts.Family.Mono}">
