@@ -1586,6 +1586,9 @@
   <data name="EnterValidOID" xml:space="preserve">
     <value>輸入有效的 OID！</value>
   </data>
+  <data name="EnterValidPortOrPortProfile" xml:space="preserve">
+    <value>Enter a valid port (1 - 65535) or port profile!</value>
+  </data>
   <data name="EnterValidPortOrPortRange" xml:space="preserve">
     <value>輸入有效的連接埠和 / 或連接埠範圍 (1 - 65535)！</value>
   </data>
@@ -3115,6 +3118,9 @@ If the ping and the public IP address check are disabled, only the internet conn
   </data>
   <data name="DeviceDescription" xml:space="preserve">
     <value>裝置描述</value>
+  </data>
+  <data name="PortClosed" xml:space="preserve">
+    <value>Port closed</value>
   </data>
   <data name="PortDescription" xml:space="preserve">
     <value>連接埠描述</value>
@@ -5145,6 +5151,9 @@ Cloudflare 可能會記錄您的 IP 位址與網路資訊。詳情請參閱 Clou
   <data name="EnterValidPortsOrPortProfiles" xml:space="preserve">
     <value>請輸入有效的連接埠、連接埠範圍 (1 - 65535) 及/或連接埠設定檔！</value>
   </data>
+  <data name="ErrorMessage_PingMonitorPortProfileNameInvalid" xml:space="preserve">
+    <value>The name must not be a port (e.g. 443 or 443/tcp).</value>
+  </data>
   <data name="ErrorMessage_PortProfileNameInvalid" xml:space="preserve">
     <value>名稱不可包含「;」，且不能是連接埠或連接埠範圍。</value>
   </data>
@@ -5921,6 +5930,9 @@ Open Windows Settings &gt; Privacy &amp; security &gt; Location and enable acces
     <value>{0} hosts will be added. Each host is pinged continuously and has its own chart, this needs a lot of resources.
 
 Do you want to add the hosts?</value>
+  </data>
+  <data name="PingMonitorPortProfileOfProfileNotFoundMessage" xml:space="preserve">
+    <value>The port profile of this profile or its group was not found, the port saved with the profile or group is used. Port profiles are saved in the settings and the profile or group refers to them by an internal ID - if the profile file was shared from another computer, create the port profile and then select it in the profile or group again (edit it).</value>
   </data>
   <data name="PingMonitorTooManyHostsMessage" xml:space="preserve">
     <value>{0} hosts cannot be monitored at once (maximum {1}). Split the input into smaller ranges.</value>
