@@ -1583,6 +1583,9 @@ Crear uno...</value>
   <data name="EnterValidOID" xml:space="preserve">
     <value>¡Ingresa un OID válido!</value>
   </data>
+  <data name="EnterValidPortOrPortProfile" xml:space="preserve">
+    <value>Enter a valid port (1 - 65535) or port profile!</value>
+  </data>
   <data name="EnterValidPortOrPortRange" xml:space="preserve">
     <value>¡Ingresa un puerto válido y/o un rango de puertos (1 - 65535)!</value>
   </data>
@@ -3112,6 +3115,9 @@ Habilita el cifrado de archivos de perfil en Configuración &gt; Perfil para alm
   </data>
   <data name="DeviceDescription" xml:space="preserve">
     <value>Descripción del dispositivo</value>
+  </data>
+  <data name="PortClosed" xml:space="preserve">
+    <value>Port closed</value>
   </data>
   <data name="PortDescription" xml:space="preserve">
     <value>Descripción del puerto</value>
@@ -5142,6 +5148,9 @@ Do you want to start the scan?</value>
   <data name="EnterValidPortsOrPortProfiles" xml:space="preserve">
     <value>Enter valid ports, port ranges (1 - 65535) and/or port profiles!</value>
   </data>
+  <data name="ErrorMessage_PingMonitorPortProfileNameInvalid" xml:space="preserve">
+    <value>The name must not be a port (e.g. 443 or 443/tcp).</value>
+  </data>
   <data name="ErrorMessage_PortProfileNameInvalid" xml:space="preserve">
     <value>The name must not contain ";" and must not be a port or port range.</value>
   </data>
@@ -5918,6 +5927,9 @@ Open Windows Settings &gt; Privacy &amp; security &gt; Location and enable acces
     <value>{0} hosts will be added. Each host is pinged continuously and has its own chart, this needs a lot of resources.
 
 Do you want to add the hosts?</value>
+  </data>
+  <data name="PingMonitorPortProfileOfProfileNotFoundMessage" xml:space="preserve">
+    <value>The port profile of this profile or its group was not found, the port saved with the profile or group is used. Port profiles are saved in the settings and the profile or group refers to them by an internal ID - if the profile file was shared from another computer, create the port profile and then select it in the profile or group again (edit it).</value>
   </data>
   <data name="PingMonitorTooManyHostsMessage" xml:space="preserve">
     <value>{0} hosts cannot be monitored at once (maximum {1}). Split the input into smaller ranges.</value>

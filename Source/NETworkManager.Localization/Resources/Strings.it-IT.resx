@@ -1600,6 +1600,9 @@ Cerca per tag con "tag = xxx".</value>
   <data name="EnterValidOID" xml:space="preserve">
     <value>Inserisci un OID valido!</value>
   </data>
+  <data name="EnterValidPortOrPortProfile" xml:space="preserve">
+    <value>Enter a valid port (1 - 65535) or port profile!</value>
+  </data>
   <data name="EnterValidPortOrPortRange" xml:space="preserve">
     <value>Inserisci una porta e/o intervallo di porte validi (1 - 65535)!</value>
   </data>
@@ -3141,6 +3144,9 @@ Per archiviare le credenziali in modo sicuro abilita la crittografia del file de
   </data>
   <data name="DeviceDescription" xml:space="preserve">
     <value>Descrizione dispositivo</value>
+  </data>
+  <data name="PortClosed" xml:space="preserve">
+    <value>Port closed</value>
   </data>
   <data name="PortDescription" xml:space="preserve">
     <value>Descrizione porta</value>
@@ -5241,6 +5247,9 @@ Vuoi avviare la scansione?</value>
   <data name="EnterValidPortsOrPortProfiles" xml:space="preserve">
     <value>Inserisci porte, intervalli di porte (1 - 65535) e/o profili porte validi!</value>
   </data>
+  <data name="ErrorMessage_PingMonitorPortProfileNameInvalid" xml:space="preserve">
+    <value>The name must not be a port (e.g. 443 or 443/tcp).</value>
+  </data>
   <data name="ErrorMessage_PortProfileNameInvalid" xml:space="preserve">
     <value>Il nome non deve contenere ";" e non deve essere una porta o un intervallo di porte.</value>
   </data>
@@ -6017,6 +6026,9 @@ Open Windows Settings &gt; Privacy &amp; security &gt; Location and enable acces
     <value>{0} hosts will be added. Each host is pinged continuously and has its own chart, this needs a lot of resources.
 
 Do you want to add the hosts?</value>
+  </data>
+  <data name="PingMonitorPortProfileOfProfileNotFoundMessage" xml:space="preserve">
+    <value>The port profile of this profile or its group was not found, the port saved with the profile or group is used. Port profiles are saved in the settings and the profile or group refers to them by an internal ID - if the profile file was shared from another computer, create the port profile and then select it in the profile or group again (edit it).</value>
   </data>
   <data name="PingMonitorTooManyHostsMessage" xml:space="preserve">
     <value>{0} hosts cannot be monitored at once (maximum {1}). Split the input into smaller ranges.</value>
