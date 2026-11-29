@@ -469,6 +469,9 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     /// </summary>
     public PingMonitorHostViewModel()
     {
+        // A renamed port profile (removed and added again with the same ID) keeps its place in the port input
+        SettingsManager.Current.PingMonitor_PortProfiles.CollectionChanged += PingMonitorPortProfiles_CollectionChanged;
+
         // Host history
         HostHistoryView = CollectionViewSource.GetDefaultView(SettingsManager.Current.PingMonitor_HostHistory);
 
@@ -826,6 +829,27 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
 
         if (start)
             _ = Start();
+    }
+
+    /// <summary>
+    ///     Port profile that was removed last (a rename removes it and adds it again with the same ID).
+    /// </summary>
+    private PingMonitorPortProfileInfo _removedPortProfile;
+
+    private void PingMonitorPortProfiles_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+    {
+        if (e.Action == NotifyCollectionChangedAction.Remove && e.OldItems is [PingMonitorPortProfileInfo removed])
+        {
+            _removedPortProfile = removed;
+            return;
+        }
+
+        if (e.Action == NotifyCollectionChangedAction.Add && e.NewItems is [PingMonitorPortProfileInfo added] &&
+            _removedPortProfile is { } old && old.Id == added.Id && !IsRunning &&
+            string.Equals(Port?.Trim(), old.Name?.Trim(), StringComparison.OrdinalIgnoreCase))
+            Port = added.Name;
+
+        _removedPortProfile = null;
     }
 
     /// <summary>

@@ -91,6 +91,10 @@ public static class PingMonitor
         if (method != HostMonitorMethod.TCP)
             return method.Value.ToString().ToLowerInvariant();
 
+        // TCP without a usable port (port profile not found, no saved port): the port has to be entered
+        if (string.IsNullOrWhiteSpace(port))
+            return "tcp";
+
         // A port ("22" -> "22/tcp") or a port profile with its port ("HTTPS · 443/tcp")
         if (PingMonitorPortProfile.TryParsePort(port, out var tcpPort))
             return PingMonitorPortProfile.Format(tcpPort);

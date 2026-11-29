@@ -975,7 +975,9 @@ public static class SettingsManager
         }
 
         // Ping Monitor - Add the missing default port profiles (TCP checks). Added here and on the first start (not by the
-        // initializer of the setting), so their IDs are saved once and profiles / groups can refer to them.
+        // initializer of the setting), so their IDs are saved once and profiles / groups can refer to them. Like the
+        // mDNS block above: move it into the dated UpgradeTo_<version> of the release, otherwise deleted / renamed
+        // defaults come back with every update.
         foreach (var portProfile in PingMonitorPortProfile.GetDefaultList().Where(portProfile =>
                      PingMonitorPortProfile.FindByName(Current.PingMonitor_PortProfiles, portProfile.Name) == null))
         {

@@ -87,6 +87,14 @@ public class PingMonitorProfileTests
         Assert.Equal("22/tcp", PingMonitorProfile.GetCheckText(new ProfileInfo(), group, [Https]));
         Assert.Equal("icmp", PingMonitorProfile.GetCheckText(icmp, group, [Https]));
         Assert.Equal("HTTPS · 443/tcp", PingMonitorProfile.GetCheckText(CreateTcpProfile("HTTPS"), group, [Https]));
+
+        // TCP whose port profile is missing and without a saved port: still shown as TCP
+        var noPort = new ProfileInfo
+        {
+            PingMonitor_OverrideMethod = true, PingMonitor_Method = HostMonitorMethod.TCP, PingMonitor_Port = 0,
+            PingMonitor_PortInput = System.Guid.NewGuid().ToString("B")
+        };
+        Assert.Equal("tcp", PingMonitorProfile.GetCheckText(noPort, null, [Https]));
     }
 
     private static ProfileInfo CreateTcpProfile(string portInput)
