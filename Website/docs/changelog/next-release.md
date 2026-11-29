@@ -31,7 +31,8 @@ Release date: **xx.xx.2026**
 
 **Ping Monitor**
 
-- New protocol **TCP** (TCP ping): a host is checked with a connection to one port (e.g. `443` or the port profile `HTTPS`), e.g. if it blocks ICMP. Port profiles and the timeout / wait time per protocol are set in **Settings > Ping Monitor**; protocol and port can be set in profiles and groups and in the run command (`ping <host> [port | port profile]`). See [Protocol and port](../application/ping-monitor.md#protocol-and-port). [#3756](https://github.com/BornToBeRoot/NETworkManager/pull/3756)
+- New protocol **TCP** (TCP ping): a host is checked with a connection to one port (e.g. `443` or the port profile `HTTPS`), e.g. if it blocks ICMP. See [Protocol and port](../application/ping-monitor.md#protocol-and-port). [#3756](https://github.com/BornToBeRoot/NETworkManager/pull/3756)
+- Protocol and port can be set in profiles, groups and the run command (e.g. `ping 10.0.0.1 443`); port profiles and the timeout / wait time per protocol are in **Settings > Ping Monitor**. [#3756](https://github.com/BornToBeRoot/NETworkManager/pull/3756)
 
 **Network Interface**
 
@@ -63,7 +64,7 @@ Release date: **xx.xx.2026**
 **Dashboard**
 
 - The network connection is checked faster and, when you switch back to the dashboard, only if the last check is at least 60 seconds old. [#3734](https://github.com/BornToBeRoot/NETworkManager/pull/3734)
-- The network connection pings the gateway and the public IP address and uses the connectivity reported by Windows. A captive portal, blocked ICMP, a link-local address or a missing IPv6 connection is shown as a warning or information instead of failed (hover over an icon for the reason). The ping of the public IP address can be disabled. [#3734](https://github.com/BornToBeRoot/NETworkManager/pull/3734) [#3746](https://github.com/BornToBeRoot/NETworkManager/pull/3746)
+- The network connection is checked more precisely (ping of the gateway and the public IP address, connectivity reported by Windows): a captive portal, blocked ICMP or a missing IPv6 connection is a warning instead of failed. The ping of the public IP address can be disabled. [#3734](https://github.com/BornToBeRoot/NETworkManager/pull/3734) [#3746](https://github.com/BornToBeRoot/NETworkManager/pull/3746)
 - The speed test measures like the official [cloudflare/speedtest](https://github.com/cloudflare/speedtest) library, so the result is comparable with [speed.cloudflare.com](https://speed.cloudflare.com/). A canceled or failed test keeps the measured values. [#3740](https://github.com/BornToBeRoot/NETworkManager/pull/3740)
 - All widgets show the time of the last check and have a **Copy all** button; IP addresses and other values open in other tools via the context menu. [#3734](https://github.com/BornToBeRoot/NETworkManager/pull/3734) [#3740](https://github.com/BornToBeRoot/NETworkManager/pull/3740) [#3741](https://github.com/BornToBeRoot/NETworkManager/pull/3741)
 - The IP geolocation and DNS resolver widgets show an **Enable** button while their check is disabled and when ip-api.com can be requested again after its rate limit. [#3741](https://github.com/BornToBeRoot/NETworkManager/pull/3741)
