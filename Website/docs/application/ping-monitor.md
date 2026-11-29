@@ -163,7 +163,7 @@ Protocol of the checks. Only used if the checkbox is enabled (then also the [por
 
 ### Port
 
-Port of the TCP check: a port (`443` or `443/tcp`) or the name of a [port profile](#settings-port-profiles) (selectable in the list). Only used if the protocol is overridden and is `TCP` (then the port is required).
+Port of the TCP check: a port (`443` or `443/tcp`) or the name of a [port profile](#settings-port-profiles) (selectable in the list). Only shown for `TCP` and only used if the protocol is overridden (then the port is required).
 
 **Type:** `String`
 
@@ -198,7 +198,7 @@ Protocol of the checks for the profiles of the group that don't override it (wit
 
 ### Port
 
-Port of the TCP check for the profiles of the group, like the [port of a profile](#port): a port or the name of a [port profile](#settings-port-profiles). Only used if the protocol is overridden and is `TCP` (then the port is required).
+Port of the TCP check for the profiles of the group, like the [port of a profile](#port): a port or the name of a [port profile](#settings-port-profiles). Only shown for `TCP` and only used if the protocol is overridden (then the port is required).
 
 **Type:** `String`
 

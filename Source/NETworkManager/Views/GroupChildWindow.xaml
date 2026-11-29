@@ -27,6 +27,7 @@
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:GroupViewModel}">
     <simpleChildWindow:ChildWindow.Resources>
         <converters:VisualToVisualBrushConverter x:Key="VisualToVisualBrushConverter" />
+        <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
         <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
         <converters:RemoteDesktopAudioCaptureRedirectionModeToStringConverter x:Key="RemoteDesktopAudioCaptureRedirectionModeToStringConverter" />
         <converters:RemoteDesktopAudioRedirectionModeToStringConverter x:Key="RemoteDesktopAudioRedirectionModeToStringConverter" />
@@ -732,11 +733,15 @@
                                 <ComboBox Grid.Column="2" Grid.Row="4" ItemsSource="{Binding PingMonitor_MethodItems}"
                                           SelectedItem="{Binding PingMonitor_Method}"
                                           IsEnabled="{Binding PingMonitor_OverrideMethod}" />
-                                <TextBlock Grid.Column="0" Grid.Row="6" Text="{x:Static localization:Strings.Port}"
-                                           IsEnabled="{Binding PingMonitor_IsPortEnabled}" />
+                                <!-- Part of the protocol (indented like the gateway server of Remote Desktop), only for TCP -->
+                                <TextBlock Grid.Column="0" Grid.Row="6" Text="{x:Static localization:Strings.Port}" Margin="24,0,0,0"
+                                           VerticalAlignment="Center" Style="{StaticResource DisabledTextBlock}"
+                                           IsEnabled="{Binding PingMonitor_IsPortEnabled}"
+                                           Visibility="{Binding PingMonitor_IsPortVisible, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
                                 <!-- Port profiles of the Ping Monitor and history (one port, like the ports input of the Port Scanner) -->
                                 <ComboBox x:Name="ComboBoxPingMonitorPort" Grid.Column="2" Grid.Row="6"
                                           IsEnabled="{Binding PingMonitor_IsPortEnabled}"
+                                          Visibility="{Binding PingMonitor_IsPortVisible, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
                                           ItemsSource="{Binding PingMonitor_PortSuggestions}"
                                           TextSearch.TextPath="Text"
                                           ItemTemplate="{StaticResource InputSuggestionTemplate}"

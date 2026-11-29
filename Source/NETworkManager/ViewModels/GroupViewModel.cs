@@ -156,8 +156,14 @@ public class GroupViewModel : ViewModelBase
             field = value;
             OnPropertyChanged();
             OnPropertyChanged(nameof(PingMonitor_IsPortEnabled));
+            OnPropertyChanged(nameof(PingMonitor_IsPortVisible));
         }
     }
+
+    /// <summary>
+    /// Gets whether the port is shown: only for TCP (ICMP has no port); disabled while the protocol is not overridden.
+    /// </summary>
+    public bool PingMonitor_IsPortVisible => PingMonitor_Method == HostMonitorMethod.TCP;
 
     /// <summary>
     /// Gets whether the port can be changed: the protocol is overridden and it is TCP (ICMP has no port).
