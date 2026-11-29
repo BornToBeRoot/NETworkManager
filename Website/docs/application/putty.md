@@ -76,7 +76,7 @@ Mode used to connect to the remote computer.
 
 ### Host
 
-Hostname or IP address of the remote computer to connect to.
+Hostname or IP address of the remote computer to connect to. A pasted URL (e.g. `https://borntoberoot.net/docs`) is converted to its host.
 
 **Type:** `String`
 

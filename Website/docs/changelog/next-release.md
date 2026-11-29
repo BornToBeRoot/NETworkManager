@@ -46,6 +46,8 @@ Release date: **xx.xx.2026**
 
 ## Improvements
 
+- A URL pasted or dropped into a host input (tools, connect dialogs, profiles, hosts file entries) is converted to its host, e.g. `https://borntoberoot.net/docs` → `borntoberoot.net`. The run command does the same for commands that take a host (e.g. `trace https://borntoberoot.net/docs`). [#xxxx](https://github.com/BornToBeRoot/NETworkManager/pull/xxxx)
+
 **Network Interface**
 
 - **Add profile...** saves the shown configuration as a profile, **Reset** shows the current configuration of the adapter again, and a double-click on a profile fills in its values again. [#3728](https://github.com/BornToBeRoot/NETworkManager/pull/3728)
@@ -86,6 +88,10 @@ Release date: **xx.xx.2026**
 **Port Scanner**
 
 - A new tab starts with the last scanned ports, and a host selected from the history gets the ports it was last scanned with. See [Ports](../application/port-scanner.md#ports). [#3756](https://github.com/BornToBeRoot/NETworkManager/pull/3756)
+
+**Whois**
+
+- A subdomain (e.g. `www.borntoberoot.net`) is queried as its registered domain (`borntoberoot.net`), like in RDAP, since Whois servers only know registered domains. [#xxxx](https://github.com/BornToBeRoot/NETworkManager/pull/xxxx)
 
 ## Bug Fixes
 

@@ -1303,6 +1303,7 @@
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
                                     <TextBox x:Name="TextBoxHost" Grid.Column="0" Grid.Row="0"
+                                             controls:PasteBehavior.ConvertUrlsToHosts="True"
                                              mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleHostnameOrIPAddress}" FontFamily="{StaticResource Fonts.Family.Mono}">
                                         <TextBox.Text>
                                             <Binding Path="Host" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
@@ -1700,6 +1701,7 @@
                                                   IsOn="{Binding IPScanner_InheritHost}" />
                                 <TextBlock Grid.Column="0" Grid.Row="2" Text="{x:Static localization:Strings.Host}" />
                                 <TextBox x:Name="TextBoxIPScannerIPRange" Grid.Column="2" Grid.Row="2"
+                                         controls:PasteBehavior.ConvertUrlsToHosts="True"
                                          IsEnabled="{Binding IPScanner_InheritHost, Converter={StaticResource BooleanReverseConverter}}"
                                          mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleHostRange}" FontFamily="{StaticResource Fonts.Family.Mono}">
                                     <TextBox.Style>
@@ -1779,6 +1781,7 @@
                                                   IsOn="{Binding PortScanner_InheritHost}" />
                                 <TextBlock Grid.Column="0" Grid.Row="2" Text="{x:Static localization:Strings.Host}" />
                                 <TextBox x:Name="TextBoxPortScannerHost" Grid.Column="2" Grid.Row="2"
+                                         controls:PasteBehavior.ConvertUrlsToHosts="True"
                                          IsEnabled="{Binding PortScanner_InheritHost, Converter={StaticResource BooleanReverseConverter}}"
                                          mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleHostRange}" FontFamily="{StaticResource Fonts.Family.Mono}">
                                     <TextBox.Style>
@@ -1876,6 +1879,7 @@
                                                   IsOn="{Binding PingMonitor_InheritHost}" />
                                 <TextBlock Grid.Column="0" Grid.Row="2" Text="{x:Static localization:Strings.Host}" />
                                 <TextBox x:Name="TextBoxPingMonitorHost" Grid.Column="2" Grid.Row="2"
+                                         controls:PasteBehavior.ConvertUrlsToHosts="True"
                                          IsEnabled="{Binding PingMonitor_InheritHost, Converter={StaticResource BooleanReverseConverter}}"
                                          mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleHostRange}" FontFamily="{StaticResource Fonts.Family.Mono}">
                                     <TextBox.Style>
@@ -1975,6 +1979,7 @@
                                                   IsOn="{Binding Traceroute_InheritHost}" />
                                 <TextBlock Grid.Column="0" Grid.Row="2" Text="{x:Static localization:Strings.Host}" />
                                 <TextBox x:Name="TextBoxTracerouteHost" Grid.Column="2" Grid.Row="2"
+                                         controls:PasteBehavior.ConvertUrlsToHosts="True"
                                          IsEnabled="{Binding Traceroute_InheritHost, Converter={StaticResource BooleanReverseConverter}}"
                                          mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleHostnameOrIPAddress}" FontFamily="{StaticResource Fonts.Family.Mono}">
                                     <TextBox.Style>
@@ -2044,6 +2049,7 @@
                                                   IsOn="{Binding DNSLookup_InheritHost}" />
                                 <TextBlock Grid.Column="0" Grid.Row="2" Text="{x:Static localization:Strings.Host}" />
                                 <TextBox x:Name="TextBoxDNSLookupHost" Grid.Column="2" Grid.Row="2"
+                                         controls:PasteBehavior.ConvertUrlsToHosts="True"
                                          IsEnabled="{Binding DNSLookup_InheritHost, Converter={StaticResource BooleanReverseConverter}}"
                                          mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleHostnameAndOrIPAddress}" FontFamily="{StaticResource Fonts.Family.Mono}">
                                     <TextBox.Style>
@@ -2226,6 +2232,7 @@
                                                   IsOn="{Binding RemoteDesktop_InheritHost}" />
                                 <TextBlock Grid.Column="0" Grid.Row="2" Text="{x:Static localization:Strings.Host}" />
                                 <TextBox x:Name="TextBoxRemoteDesktopHost" Grid.Column="2" Grid.Row="2"
+                                         controls:PasteBehavior.ConvertUrlsToHosts="True"
                                          IsEnabled="{Binding RemoteDesktop_InheritHost, Converter={StaticResource BooleanReverseConverter}}"
                                          mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleHostnameOrIPAddress}" FontFamily="{StaticResource Fonts.Family.Mono}">
                                     <TextBox.Style>
@@ -2412,6 +2419,7 @@
                                            Text="{x:Static localization:Strings.ServerName}" Margin="24,0,0,0"
                                            VerticalAlignment="Center" Style="{StaticResource DisabledTextBlock}" />
                                 <TextBox x:Name="TextBoxRemoteDesktopGatewayServerHostname" 
+                                         controls:PasteBehavior.ConvertUrlsToHosts="True"
                                          Grid.Column="2" Grid.Row="26"
                                          mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleGatewayDomain}" FontFamily="{StaticResource Fonts.Family.Mono}">
                                     <TextBox.Style>
@@ -2898,6 +2906,7 @@
                                                   IsEnabled="{Binding PowerShell_EnableRemoteConsole}" />
                                 <TextBlock Grid.Column="0" Grid.Row="4" Text="{x:Static localization:Strings.Host}" />
                                 <TextBox x:Name="TextBoxPowerShellHost" Grid.Column="2" Grid.Row="4"
+                                         controls:PasteBehavior.ConvertUrlsToHosts="True"
                                          mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleHostnameOrIPAddress}" FontFamily="{StaticResource Fonts.Family.Mono}">
                                     <TextBox.Style>
                                         <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource DefaultTextBox}">
@@ -3116,6 +3125,7 @@
                                     </TextBlock.Style>
                                 </TextBlock>
                                 <TextBox x:Name="TextBoxPuTTYHost" Grid.Column="2" Grid.Row="4"
+                                         controls:PasteBehavior.ConvertUrlsToHosts="True"
                                          mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleHostnameOrIPAddress}" FontFamily="{StaticResource Fonts.Family.Mono}"
                                          Visibility="{Binding PuTTY_UseSerial, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}">
                                     <TextBox.Style>
@@ -3424,6 +3434,7 @@
                                                   IsOn="{Binding TigerVNC_InheritHost}" />
                                 <TextBlock Grid.Column="0" Grid.Row="2" Text="{x:Static localization:Strings.Host}" />
                                 <TextBox x:Name="TextBoxTigerVncHost" Grid.Column="2" Grid.Row="2"
+                                         controls:PasteBehavior.ConvertUrlsToHosts="True"
                                          IsEnabled="{Binding TigerVNC_InheritHost, Converter={StaticResource BooleanReverseConverter}}"
                                          mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleHostnameOrIPAddress}" FontFamily="{StaticResource Fonts.Family.Mono}">
                                     <TextBox.Style>
@@ -3595,6 +3606,7 @@
                                                   IsOn="{Binding SNMP_InheritHost}" />
                                 <TextBlock Grid.Column="0" Grid.Row="2" Text="{x:Static localization:Strings.Host}" />
                                 <TextBox x:Name="TextBoxSnmpHost" Grid.Column="2" Grid.Row="2"
+                                         controls:PasteBehavior.ConvertUrlsToHosts="True"
                                          IsEnabled="{Binding SNMP_InheritHost, Converter={StaticResource BooleanReverseConverter}}"
                                          mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleHostnameAndOrIPAddress}" FontFamily="{StaticResource Fonts.Family.Mono}">
                                     <TextBox.Style>
@@ -3757,6 +3769,7 @@
                                                   IsOn="{Binding RDAP_InheritHost}" />
                                 <TextBlock Grid.Column="0" Grid.Row="2" Text="{x:Static localization:Strings.Query}" />
                                 <TextBox x:Name="TextBoxRDAPQuery" Grid.Column="2" Grid.Row="2"
+                                         controls:PasteBehavior.ConvertUrlsToHosts="True"
                                          IsEnabled="{Binding RDAP_InheritHost, Converter={StaticResource BooleanReverseConverter}}"
                                          mah:TextBoxHelper.Watermark="{Binding RDAP_QueryType, Converter={StaticResource RDAPQueryTypeToWatermarkConverter}}">
                                     <TextBox.Resources>
@@ -3850,6 +3863,7 @@
                                                   IsOn="{Binding Whois_InheritHost}" />
                                 <TextBlock Grid.Column="0" Grid.Row="2" Text="{x:Static localization:Strings.Domain}" />
                                 <TextBox x:Name="TextBoxWhoisDomain" Grid.Column="2" Grid.Row="2"
+                                         controls:PasteBehavior.ConvertUrlsToHosts="True"
                                          IsEnabled="{Binding Whois_InheritHost, Converter={StaticResource BooleanReverseConverter}}"
                                          mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleDomain}">
                                     <TextBox.Style>
@@ -3911,6 +3925,7 @@
                                                   IsOn="{Binding IPGeolocation_InheritHost}" />
                                 <TextBlock Grid.Column="0" Grid.Row="2" Text="{x:Static localization:Strings.Host}" />
                                 <TextBox x:Name="TextBoxIPGeolocationHost" Grid.Column="2" Grid.Row="2"
+                                         controls:PasteBehavior.ConvertUrlsToHosts="True"
                                          IsEnabled="{Binding IPGeolocation_InheritHost, Converter={StaticResource BooleanReverseConverter}}"
                                          mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleFqdnOrIPAddressPublic}" FontFamily="{StaticResource Fonts.Family.Mono}">
                                     <TextBox.Style>

@@ -27,7 +27,7 @@ public class RunCommandParserTests
         new()
         {
             Type = RunCommandType.Application, Application = ApplicationName.DNSLookup, Command = "dnslookup",
-            Aliases = ["dns", "nslookup"], SupportsTarget = true, SupportsProfile = true,
+            Aliases = ["dns", "nslookup"], SupportsTarget = true, TargetIsHost = true, SupportsProfile = true,
             Argument = RunCommandArgument.DNSServer, Types = ["a", "aaaa", "cname", "ptr"],
             SyntaxParts =
             [
@@ -561,5 +561,16 @@ public class RunCommandParserTests
     public void CurrentSyntaxPart(string input, RunCommandSyntaxPartKind? part)
     {
         Assert.Equal(part, Parse(input).CurrentSyntaxPart);
+    }
+
+    [Theory]
+    [InlineData("dns https://borntoberoot.net/docs", "borntoberoot.net")]
+    [InlineData("dns https://borntoberoot.net/docs;10.0.0.1 aaaa", "borntoberoot.net;10.0.0.1")]
+    [InlineData("dns borntoberoot.net", "borntoberoot.net")]
+    // Not a host command: the URL is kept (validated by the application).
+    [InlineData("subnet https://borntoberoot.net", "https://borntoberoot.net")]
+    public void UrlTargetOfHostCommand(string input, string target)
+    {
+        Assert.Equal(target, Parse(input).Target);
     }
 }

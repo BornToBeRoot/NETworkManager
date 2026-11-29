@@ -55,6 +55,8 @@
                            Style="{DynamicResource DefaultTextBlock}"
                            VerticalAlignment="Center" />
                 <ComboBox Grid.Column="2" Grid.Row="0"
+                          controls:PasteBehavior.ConvertMultilineToSemicolon="True"
+                          controls:PasteBehavior.ConvertUrlsToHosts="True"
                           x:Name="ComboBoxHost"
                           ItemsSource="{Binding HostHistoryView}"
                           mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleHostnameAndOrIPAddress}" FontFamily="{StaticResource Fonts.Family.Mono}"
@@ -77,7 +79,7 @@
                           TextSearch.TextPath="Text"
                           ItemTemplate="{StaticResource InputSuggestionTemplate}"
                           controls:ComboBoxListCompletionBehavior.Items="{Binding DNSServerNames}"
-                          controls:ComboBoxPasteBehavior.ConvertMultilineToSemicolon="True"
+                          controls:PasteBehavior.ConvertMultilineToSemicolon="True"
                           Style="{StaticResource HistoryComboBox}">
                     <ComboBox.GroupStyle>
                         <GroupStyle HeaderTemplate="{StaticResource ComboBoxGroupHeaderTemplate}" />

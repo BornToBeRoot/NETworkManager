@@ -184,7 +184,7 @@
                                   TextSearch.TextPath="Text"
                                   ItemTemplate="{StaticResource InputSuggestionTemplate}"
                                   controls:ComboBoxListCompletionBehavior.Items="{Binding ServiceTypeProfileNames}"
-                                  controls:ComboBoxPasteBehavior.ConvertMultilineToSemicolon="True"
+                                  controls:PasteBehavior.ConvertMultilineToSemicolon="True"
                                   mahappsControls:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleMDNSServiceTypeInput}"
                                   FontFamily="{StaticResource Fonts.Family.Mono}"
                                   IsReadOnly="{Binding IsRunning}"

@@ -25,6 +25,8 @@ A private or reserved IP address (e.g. `192.168.1.1`) has no geolocation: a warn
 | `borntoberoot.net` | Fully qualified domain name (FQDN) |
 | `1.1.1.1` | Public IP address |
 
+A pasted URL (e.g. `https://borntoberoot.net/docs`) is converted to its host.
+
 ### Toolbar
 
 | Button | Description |

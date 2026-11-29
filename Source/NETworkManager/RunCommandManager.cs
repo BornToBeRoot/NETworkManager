@@ -46,19 +46,24 @@ public static class RunCommandManager
     };
 
     /// <summary>
+    ///     Applications that take a host as target (also suggested for the host of a URL).
+    /// </summary>
+    private static readonly ApplicationName[] HostApplications =
+    [
+        ApplicationName.PingMonitor, ApplicationName.Traceroute, ApplicationName.DNSLookup,
+        ApplicationName.RemoteDesktop, ApplicationName.PuTTY, ApplicationName.PowerShell, ApplicationName.TigerVNC,
+        ApplicationName.IPGeolocation, ApplicationName.Whois, ApplicationName.RDAP, ApplicationName.SNMP,
+        ApplicationName.IPScanner
+    ];
+
+    /// <summary>
     ///     Applications that are suggested for a target typed without a command, in the order they are suggested (if
     ///     they were not used with this kind of target before).
     /// </summary>
     private static readonly Dictionary<RunCommandTargetKind, ApplicationName[]> TargetApplications = new()
     {
         // The Port Scanner is not suggested, since it needs ports (or a port profile).
-        [RunCommandTargetKind.Host] =
-        [
-            ApplicationName.PingMonitor, ApplicationName.Traceroute, ApplicationName.DNSLookup,
-            ApplicationName.RemoteDesktop, ApplicationName.PuTTY, ApplicationName.PowerShell, ApplicationName.TigerVNC,
-            ApplicationName.IPGeolocation, ApplicationName.Whois, ApplicationName.RDAP, ApplicationName.SNMP,
-            ApplicationName.IPScanner
-        ],
+        [RunCommandTargetKind.Host] = HostApplications,
         // Without a domain (e.g. in a company network): no tools for public hosts (Whois, RDAP, IP Geolocation)
         [RunCommandTargetKind.Hostname] =
         [
@@ -77,7 +82,8 @@ public static class RunCommandManager
         [RunCommandTargetKind.OUI] = [ApplicationName.Lookup],
         [RunCommandTargetKind.Ports] = [ApplicationName.Lookup],
         [RunCommandTargetKind.ASN] = [ApplicationName.RDAP],
-        [RunCommandTargetKind.URL] = [ApplicationName.WebConsole],
+        // A URL is opened in the Web Console, the host tools use its host (see RunCommandDefinition.TargetIsHost).
+        [RunCommandTargetKind.URL] = [ApplicationName.WebConsole, .. HostApplications],
         [RunCommandTargetKind.ServiceType] = [ApplicationName.MDNSDiscovery]
     };
 
@@ -605,6 +611,9 @@ public static class RunCommandManager
             Command = application.ToString().ToLowerInvariant(),
             Aliases = aliases,
             SupportsTarget = supportsTarget,
+            // The target of the host tools (also the Port Scanner, which is not suggested for a host)
+            TargetIsHost = supportsTarget &&
+                           (HostApplications.Contains(application) || application == ApplicationName.PortScanner),
             SupportsProfile = profile,
             Argument = argument,
             Types = types ?? [],

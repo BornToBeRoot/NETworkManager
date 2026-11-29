@@ -20,7 +20,7 @@ command @profile
 ```
 
 - **Command:** Name or alias of the feature (e.g. `dnslookup` or `dns`), see [Commands](#commands). Without a target, the feature is only opened.
-- **Target:** Host(s), IP range, query or URL, depending on the feature. Lists are separated with `;` as everywhere in NETworkManager, spaces around `;` are allowed (e.g. `ping 10.0.0.1; 10.0.0.2`).
+- **Target:** Host(s), IP range, query or URL, depending on the feature. Lists are separated with `;` as everywhere in NETworkManager, spaces around `;` are allowed (e.g. `ping 10.0.0.1; 10.0.0.2`). A URL as target of a command that takes a host is converted to its host (e.g. `trace https://borntoberoot.net/docs` traces `borntoberoot.net`).
 - **Argument** and **type:** Additional values of some features (e.g. DNS server and record type of the DNS lookup), in any order after the target. A value with spaces is written in quotes (e.g. `dns borntoberoot.net "Google Public DNS" aaaa`).
 - **Profile:** `@` at the beginning of the target, followed by the name of a profile, runs the profile with its settings (e.g. `rdp @server-01`). Only profiles that are enabled for the feature can be used. The name can contain spaces (e.g. `rdp @Web Server 01`). If several profiles have the same name, an error is shown; select the profile in the [suggestions](#suggestions), which show its group.
 
@@ -68,7 +68,7 @@ Type only the target (e.g. `10.0.0.1`) to get the commands that accept it, e.g. 
 | First 3 bytes of a MAC address (`00:11:22`)         | `lookup oui`                                                                        |
 | Port(s) (`22`, `80-90/tcp`)                         | `lookup port`                                                                       |
 | AS number (`AS13335`)                               | RDAP                                                                                |
-| URL (`https://...`)                                 | Web Console                                                                         |
+| URL (`https://...`)                                 | Web Console, then the commands of its host (Ping Monitor, Traceroute, DNS Lookup, …) |
 | DNS-SD service type (`_ipp._tcp`, `_http._tcp.local.`) or `*` | mDNS Discovery                                                                  |
 
 A command always has priority (e.g. `web` is the Web Console). A list (e.g. `10.0.0.1; server01`) is a target if at least one entry is an IP address, a host with a domain, a range or a subnet; with a range or subnet, it is handled like an IP range. A list with an exclusion (e.g. `10.0.0.0/24; !10.0.0.1`, see the IP Scanner) is an IP range as well. Ports are `1` to `65535`. A host without a domain (e.g. `server01`) can also be a mistyped command, so its commands are only suggested if no command starts with the word (e.g. not for `pi`), and none is selected: select one with the arrow keys.

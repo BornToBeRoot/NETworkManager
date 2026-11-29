@@ -21,6 +21,8 @@ Traceroute works by sending ICMP packets with incrementally increasing TTL (Time
 - `server-01.borntoberoot.net`
 - `10.0.0.1`
 
+A pasted URL (e.g. `https://borntoberoot.net/docs`) is converted to its host.
+
 ### Context menu
 
 Right-clicking a hop allows forwarding it to another tool (e.g. [Port Scanner](./port-scanner), [DNS Lookup](./dns-lookup)) or querying the registration data of its IP address (e.g. the network and its owner), hostname or AS number via [RDAP](./rdap).

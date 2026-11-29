@@ -22,6 +22,8 @@ Whois data for a domain is publicly available and provided by the domain registr
 |--------|-------------|
 | `borntoberoot.net` | Query Whois information for a .net domain |
 
+A pasted URL (e.g. `https://www.borntoberoot.net/docs`) is converted to its host. Whois servers only know registered domains, so for a subdomain like `www.borntoberoot.net` or `www.bbc.co.uk` the registered domain (`borntoberoot.net`, `bbc.co.uk`) is queried, determined with the [Public Suffix List](https://publicsuffix.org/) like in [RDAP](./rdap.md).
+
 ### Export
 
 The result can be exported via the **Export...** button below the result or via the context menu (right-click).

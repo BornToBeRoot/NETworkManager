@@ -60,7 +60,7 @@ A host opens the [connect dialog](#connect) with the host filled in, so the cred
 
 ### Host
 
-Host to connect to via Remote Desktop.
+Host to connect to via Remote Desktop. A pasted URL (e.g. `https://borntoberoot.net/docs`) is converted to its host.
 
 **Type:** `String`
 

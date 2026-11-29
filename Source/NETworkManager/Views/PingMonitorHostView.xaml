@@ -200,11 +200,12 @@
                                                Style="{DynamicResource ResourceKey=DefaultTextBlock}"
                                                VerticalAlignment="Center" />
                                     <ComboBox Grid.Column="1" Grid.Row="0" Margin="10,0"
+                                              controls:PasteBehavior.ConvertUrlsToHosts="True"
                                               x:Name="ComboBoxHost"
                                               ItemsSource="{Binding Path=HostHistoryView}"
                                               mah:TextBoxHelper.Watermark="{x:Static Member=localization:StaticStrings.ExampleHostRange}" FontFamily="{StaticResource Fonts.Family.Mono}"
                                               IsReadOnly="{Binding Path=IsRunning}"
-                                              controls:ComboBoxPasteBehavior.ConvertMultilineToSemicolon="True"
+                                              controls:PasteBehavior.ConvertMultilineToSemicolon="True"
                                               Style="{StaticResource ResourceKey=HistoryComboBox}">
                                         <ComboBox.Text>
                                             <Binding Path="Host" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">

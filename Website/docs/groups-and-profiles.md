@@ -101,7 +101,7 @@ Use **tags** to organize profiles and filter by them. For example, tag profiles 
 
 :::tip
 
-Some settings, such as the `host`, can be inherited from the general settings in the feature-specific settings.
+Some settings, such as the `host`, can be inherited from the general settings in the feature-specific settings. A URL pasted into a host field (e.g. `https://borntoberoot.net/docs`) is converted to its host.
 
 See also the profile section in the specific [feature documentation](./introduction) for more information.
 

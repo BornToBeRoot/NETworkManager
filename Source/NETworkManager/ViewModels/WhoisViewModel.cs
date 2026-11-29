@@ -4,6 +4,7 @@ using NETworkManager.Controls;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models.Export;
 using NETworkManager.Models.Network;
+using NETworkManager.Models.RDAP;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
 using NETworkManager.Views;
@@ -195,17 +196,22 @@ public class WhoisViewModel : ViewModelBase
 
         try
         {
-            var whoisServer = Whois.GetWhoisServer(Domain);
+            // A subdomain (e.g. the host of a pasted URL) is queried as its registered domain, like in RDAP. Whois
+            // servers only know registered domains.
+            var domain = Domain.Trim().TrimEnd('.').ToLowerInvariant();
+            domain = PublicSuffixList.GetRegisteredDomain(domain) ?? domain;
+
+            var whoisServer = Whois.GetWhoisServer(domain);
 
             if (string.IsNullOrEmpty(whoisServer))
             {
-                StatusMessage = string.Format(Strings.WhoisServerNotFoundForTheDomain, Domain);
+                StatusMessage = string.Format(Strings.WhoisServerNotFoundForTheDomain, domain);
                 StatusMessageLevel = StatusLevel.Error;
                 IsStatusMessageDisplayed = true;
             }
             else
             {
-                Result = await Whois.QueryAsync(Domain, whoisServer);
+                Result = await Whois.QueryAsync(domain, whoisServer);
                 IsResultVisible = true;
 
                 ListHelper.Modify(SettingsManager.Current.Whois_DomainHistory, Domain,
