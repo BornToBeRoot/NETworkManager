@@ -35,7 +35,10 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
 
     private CancellationTokenSource _cancellationTokenSource;
 
-    private string _group = Strings.Hosts; // Default group name
+    // Group of the host set by SetHost (e.g. the group of a profile) and the input it belongs to: only used while the
+    // input wasn't changed, a host typed afterwards is added to the default group (Strings.Hosts)
+    private string _group;
+    private string _groupHost;
 
     /// <summary>
     ///     Gets or sets the host to ping.
@@ -316,8 +319,8 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
             return false;
         }
 
-        if (group != null)
-            _group = group;
+        _group = group;
+        _groupHost = host;
 
         Host = host;
 
@@ -342,13 +345,18 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     /// </summary>
     public async Task Start()
     {
+        // The input and its group when the start was requested (the input can be changed while the dialog is open or
+        // the hostnames are resolved)
+        var input = Host;
+        var group = _group != null && input == _groupHost ? _group : Strings.Hosts;
+
         // Every host is pinged continuously and has its own chart - ask before adding many hosts and refuse a too
         // large input (e.g. a /16 subnet) instead of freezing the application
         long hostCount;
 
         try
         {
-            hostCount = HostRangeHelper.GetHostCount(HostRangeHelper.CreateListFromInput(Host));
+            hostCount = HostRangeHelper.GetHostCount(HostRangeHelper.CreateListFromInput(input));
         }
         catch (Exception ex)
         {
@@ -389,7 +397,7 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
 
         try
         {
-            hosts = await HostRangeHelper.ResolveAsync(HostRangeHelper.CreateListFromInput(Host),
+            hosts = await HostRangeHelper.ResolveAsync(HostRangeHelper.CreateListFromInput(input),
                 SettingsManager.Current.Network_ResolveHostnamePreferIPv4, keepAllHostnames: true,
                 _cancellationTokenSource.Token);
         }
@@ -422,12 +430,21 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         }
 
         // Add host(s) to history
-        ListHelper.Modify(SettingsManager.Current.PingMonitor_HostHistory, Host,
+        ListHelper.Modify(SettingsManager.Current.PingMonitor_HostHistory, input,
             SettingsManager.Current.General_HistoryListEntries);
 
+        // Hosts already monitored in the group are skipped (the same IP address in another group is added)
+        var (hostsToAdd, alreadyMonitored) = PingMonitorHostHelper.SplitAlreadyMonitored(hosts.hosts,
+            Hosts.Where(x => x.Group == group).Select(x => x.ViewModel.IPAddress));
+
+        if (alreadyMonitored.Count > 0)
+            AddStatusMessage(
+                $"{Strings.TheFollowingHostsAreAlreadyMonitoredInThisGroup} {string.Join(", ", alreadyMonitored.Select(x => NotificationLine.FormatHost(x.ipAddress, x.hostname)))}",
+                StatusLevel.None);
+
         // Add host(s) to list and start the ping
-        foreach (var hostView in hosts.hosts.Select(currentHost =>
-                     new PingMonitorView(Guid.NewGuid(), RemoveHostByGuid, currentHost, _group)))
+        foreach (var hostView in hostsToAdd.Select(currentHost =>
+                     new PingMonitorView(Guid.NewGuid(), RemoveHostByGuid, currentHost, group)))
         {
             // Check if the user has canceled the operation
             if (_cancellationTokenSource.IsCancellationRequested)
@@ -446,8 +463,10 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
             await Task.Delay(25);
         }
 
+        // Also if every host was already monitored (nothing to correct)
         Host = string.Empty;
-        _group = Strings.Hosts; // Reset the group
+        _group = null;
+        _groupHost = null;
 
         IsCanceling = false;
         IsRunning = false;
@@ -461,31 +480,27 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
 
     private void RemoveGroup(string group)
     {
-        for (var i = Hosts.Count - 1; i >= 0; i--)
-        {
-            if (!Hosts[i].Group.Equals(group))
-                continue;
-
-            Hosts[i].Stop();
-            Hosts[i].Cleanup();
-            Hosts.RemoveAt(i);
-        }
+        foreach (var host in Hosts.Where(x => x.Group == group).ToList())
+            RemoveHost(host);
     }
 
     private void RemoveHostByGuid(Guid hostId)
     {
-        var i = -1;
+        var host = Hosts.FirstOrDefault(x => x.HostId == hostId);
 
-        foreach (var host in Hosts)
-            if (host.HostId.Equals(hostId))
-                i = Hosts.IndexOf(host);
+        if (host != null)
+            RemoveHost(host);
+    }
 
-        if (i == -1)
-            return;
-
-        Hosts[i].Stop();
-        Hosts[i].Cleanup();
-        Hosts.RemoveAt(i);
+    /// <summary>
+    ///     Stops the host, releases its subscriptions and removes it from the list.
+    /// </summary>
+    /// <param name="host">Host to remove.</param>
+    private void RemoveHost(PingMonitorView host)
+    {
+        host.Stop();
+        host.Cleanup();
+        Hosts.Remove(host);
     }
 
     #endregion

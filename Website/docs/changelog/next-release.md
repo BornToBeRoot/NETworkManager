@@ -93,6 +93,10 @@ Release date: **xx.xx.2026**
 
 - The countdown of the notifications (e.g. Ping Monitor, IP Scanner) moves smoothly, like the progress of the IP Scanner, instead of in small steps. [#3734](https://github.com/BornToBeRoot/NETworkManager/pull/3734)
 
+**Ping Monitor**
+
+- A host that is already monitored in the same group (same IP address) is not added again, a message lists the skipped hosts. The same IP address can still be monitored in another group (e.g. of a profile).
+
 ## Bug Fixes
 
 **Tabs**
@@ -245,6 +249,8 @@ Release date: **xx.xx.2026**
 - A lost ping shows `-/-` instead of `0 ms`, a reply below 1 ms `<1 ms`. A resumed host no longer shows the time of the previous run.
 - Changing [Time (ms) to wait between each ping](../application/ping-monitor.md#time-ms-to-wait-between-each-ping) while a host is running no longer leaves most of its chart empty. The ping settings apply when a host is added or resumed.
 - The time of the last status change (tooltip of the status icon, **Copy**) includes the date if it is not today.
+- A typed hostname (e.g. `server-01`) is kept instead of being replaced by the DNS name of the IP address (PTR, e.g. `srv01.corp.local`), so the title, the notifications, **Copy** and the export show the same name. The PTR record is only resolved if an IP address was entered.
+- A host typed after a profile was only filled in (`Shift+Enter`) or could not be added (e.g. its hostname could not be resolved) is added to the default group **Hosts** instead of the group of the profile.
 ## Dependencies, Refactoring & Documentation
 
 - Code cleanup & refactoring

@@ -15610,6 +15610,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The following hosts are already monitored in this group:.
+        /// </summary>
+        public static string TheFollowingHostsAreAlreadyMonitoredInThisGroup {
+            get {
+                return ResourceManager.GetString("TheFollowingHostsAreAlreadyMonitoredInThisGroup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The following parameters are available:.
         /// </summary>
         public static string TheFollowingParametersAreAvailable {

@@ -105,7 +105,7 @@ ping 10.0.0.0/29; !10.0.0.1
 ping @server-01
 ```
 
-The hosts are added to the monitored hosts, hosts that are already monitored keep running. With `Shift+Enter` (only fill in), the host is filled in without adding it. A profile (`@profile`) adds its host to the group of the profile. While hosts are being added (e.g. a range), no other host can be added and an error is shown.
+The hosts are added to the monitored hosts, hosts that are already monitored keep running. A host that is already monitored in the same group (same IP address) is skipped, a message lists the skipped hosts. With `Shift+Enter` (only fill in), the host is filled in without adding it. A profile (`@profile`) adds its host to the group of the profile. While hosts are being added (e.g. a range), no other host can be added and an error is shown.
 
 ## Profile
 
@@ -251,6 +251,8 @@ Time in seconds the notification popup is shown before it closes automatically.
 ## Troubleshooting and limits
 
 - A host that blocks ICMP (e.g. Windows with the firewall enabled, many cloud servers) is shown as down, although it is reachable. Check it with the [Port Scanner](./port-scanner) instead.
+- A host that is already monitored in the same group (same IP address) is not added again. The same IP address can be monitored in another group.
+- A typed hostname is shown as entered; the DNS name of the IP address (PTR record) is only resolved if an IP address was entered.
 - A hostname is resolved once when it is added (see [preferred protocol](../settings/network.md#preffered-protocol-when-resolving-hostnames)); the IP address is pinged, a later DNS change is not noticed. Remove and add the host again.
 - Every IP address of a range or subnet is added as its own host, e.g. a `/24` adds 256 hosts. Adding more than 256 hosts at once needs a confirmation, more than 4,096 hosts are refused. To find the active hosts of a network, use the [IP Scanner](./ip-scanner).
 - A ping that fails with an error (e.g. the network adapter is disabled, no route for IPv6) is counted as lost and the host is pinged again. The error is shown in the tooltip of the status icon until a ping works again.

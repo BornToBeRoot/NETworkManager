@@ -5931,4 +5931,7 @@ Do you want to add the hosts?</value>
   <data name="HelpMessage_PingMonitorHistoryHours" xml:space="preserve">
     <value>Pings older than this are removed from the history of a host (export, chart when returning to live mode). The counters (received, lost, packet loss) include all pings since the host was started.</value>
   </data>
+  <data name="TheFollowingHostsAreAlreadyMonitoredInThisGroup" xml:space="preserve">
+    <value>The following hosts are already monitored in this group:</value>
+  </data>
 </root>
