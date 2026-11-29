@@ -105,7 +105,7 @@ Both IPv4 and IPv6 addresses are accepted. The field is required and validated f
 
 ### Hostname
 
-One or more hostnames that should resolve to the [IP address](#ip-address). Multiple hostnames are separated by a space — matching the native `hosts` file format.
+One or more hostnames that should resolve to the [IP address](#ip-address). Multiple hostnames are separated by a space — matching the native `hosts` file format. A pasted URL (e.g. `https://borntoberoot.net/docs`) is converted to its host.
 
 **Type:** `String`
 

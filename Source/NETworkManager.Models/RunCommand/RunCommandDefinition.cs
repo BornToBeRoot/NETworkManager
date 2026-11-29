@@ -36,6 +36,12 @@ public sealed class RunCommandDefinition
     public bool SupportsTarget { get; init; }
 
     /// <summary>
+    ///     The target is a host (or a list / range of hosts): a URL is converted to its host (e.g. "trace
+    ///     https://borntoberoot.net/docs" traces "borntoberoot.net"), like a URL pasted into the host input.
+    /// </summary>
+    public bool TargetIsHost { get; init; }
+
+    /// <summary>
     ///     The command accepts a profile ("@name") instead of a target.
     /// </summary>
     public bool SupportsProfile { get; init; }

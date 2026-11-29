@@ -1057,6 +1057,7 @@
                                            Text="{x:Static localization:Strings.ServerName}" Margin="24,0,0,0"
                                            VerticalAlignment="Center" Style="{StaticResource DisabledTextBlock}" />
                                 <TextBox x:Name="TextBoxRemoteDesktopGatewayServerHostname" 
+                                         controls:PasteBehavior.ConvertUrlsToHosts="True"
                                          Grid.Column="2" Grid.Row="22"
                                          mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleGatewayDomain}" FontFamily="{StaticResource Fonts.Family.Mono}">
                                     <TextBox.Style>

@@ -1,6 +1,7 @@
 ﻿<UserControl x:Class="NETworkManager.Views.WhoisView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.Converters"
@@ -46,6 +47,7 @@
                                Style="{DynamicResource DefaultTextBlock}"
                                VerticalAlignment="Center" />
                     <ComboBox Grid.Column="2"
+                              controls:PasteBehavior.ConvertUrlsToHosts="True"
                               x:Name="ComboBoxDomain" ItemsSource="{Binding WebsiteUriHistoryView}"
                               mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleDomain}" FontFamily="{StaticResource Fonts.Family.Mono}"
                               IsReadOnly="{Binding IsRunning}"

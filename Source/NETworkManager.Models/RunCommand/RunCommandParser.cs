@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+using NETworkManager.Utilities;
 
 namespace NETworkManager.Models.RunCommand;
 
@@ -203,7 +204,7 @@ public static partial class RunCommandParser
         {
             Command = command,
             CommandText = commandText,
-            Target = words[1],
+            Target = command.TargetIsHost ? InputConverter.ConvertUrlsToHosts(words[1]) : words[1],
             Argument = argument,
             Type = type,
             Position = isTypingTarget ? RunCommandPosition.Target : RunCommandPosition.Argument,

@@ -35,7 +35,7 @@ A TCP check opens a connection (three-way handshake) to one port of the host and
 
 :::note
 
-Multiple inputs can be combined with a semicolon (`;`). A column pasted from Excel (one entry per line) is converted to the semicolon-separated form automatically.
+Multiple inputs can be combined with a semicolon (`;`). A column pasted from Excel (one entry per line) is converted to the semicolon-separated form automatically, a pasted URL (e.g. `https://borntoberoot.net/docs`) to its host.
 
 An input starting with `!` excludes its IP addresses from the other inputs, e.g. `10.0.0.0/24; !10.0.0.1; !10.0.0.200-254` (a hostname excludes all its IPv4 and IPv6 addresses). At least one input without `!` is required. If the hostname of an exclusion can't be resolved, nothing is added.
 

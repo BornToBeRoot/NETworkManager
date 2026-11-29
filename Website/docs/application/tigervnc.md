@@ -61,7 +61,7 @@ A host opens the [connect dialog](#connect) with the host filled in, so the port
 
 ### Host
 
-Host to connect to via VNC.
+Host to connect to via VNC. A pasted URL (e.g. `https://borntoberoot.net/docs`) is converted to its host.
 
 **Type:** `String`
 

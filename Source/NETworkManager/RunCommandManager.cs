@@ -8,6 +8,7 @@ using NETworkManager.Models.RDAP;
 using NETworkManager.Models.RunCommand;
 using NETworkManager.Profiles;
 using NETworkManager.Settings;
+using NETworkManager.Utilities;
 using NETworkManager.Validators;
 using System;
 using System.Collections.Generic;
@@ -46,19 +47,24 @@ public static class RunCommandManager
     };
 
     /// <summary>
+    ///     Applications that take a host as target (also suggested for the host of a URL).
+    /// </summary>
+    private static readonly ApplicationName[] HostApplications =
+    [
+        ApplicationName.PingMonitor, ApplicationName.Traceroute, ApplicationName.DNSLookup,
+        ApplicationName.RemoteDesktop, ApplicationName.PuTTY, ApplicationName.PowerShell, ApplicationName.TigerVNC,
+        ApplicationName.IPGeolocation, ApplicationName.Whois, ApplicationName.RDAP, ApplicationName.SNMP,
+        ApplicationName.IPScanner
+    ];
+
+    /// <summary>
     ///     Applications that are suggested for a target typed without a command, in the order they are suggested (if
     ///     they were not used with this kind of target before).
     /// </summary>
     private static readonly Dictionary<RunCommandTargetKind, ApplicationName[]> TargetApplications = new()
     {
         // The Port Scanner is not suggested, since it needs ports (or a port profile).
-        [RunCommandTargetKind.Host] =
-        [
-            ApplicationName.PingMonitor, ApplicationName.Traceroute, ApplicationName.DNSLookup,
-            ApplicationName.RemoteDesktop, ApplicationName.PuTTY, ApplicationName.PowerShell, ApplicationName.TigerVNC,
-            ApplicationName.IPGeolocation, ApplicationName.Whois, ApplicationName.RDAP, ApplicationName.SNMP,
-            ApplicationName.IPScanner
-        ],
+        [RunCommandTargetKind.Host] = HostApplications,
         // Without a domain (e.g. in a company network): no tools for public hosts (Whois, RDAP, IP Geolocation)
         [RunCommandTargetKind.Hostname] =
         [
@@ -77,6 +83,7 @@ public static class RunCommandManager
         [RunCommandTargetKind.OUI] = [ApplicationName.Lookup],
         [RunCommandTargetKind.Ports] = [ApplicationName.Lookup],
         [RunCommandTargetKind.ASN] = [ApplicationName.RDAP],
+        // Followed by the tools of its host, see GetTargetApplications
         [RunCommandTargetKind.URL] = [ApplicationName.WebConsole],
         [RunCommandTargetKind.ServiceType] = [ApplicationName.MDNSDiscovery]
     };
@@ -190,10 +197,7 @@ public static class RunCommandManager
     {
         kind ??= RunCommandTarget.GetKind(target);
 
-        if (!TargetApplications.TryGetValue(kind.Value, out var applications))
-            yield break;
-
-        foreach (var application in applications)
+        foreach (var application in GetTargetApplications(target, kind.Value))
         {
             var command = commands.FirstOrDefault(x => x.Application == application);
 
@@ -211,6 +215,22 @@ public static class RunCommandManager
             if (TryCreateRequest(RunCommandParser.Parse(text, commands), null, out _) == null)
                 yield return (command, text);
         }
+    }
+
+    /// <summary>
+    ///     Gets the applications that are suggested for a target. A URL: the Web Console, then the applications of its
+    ///     host (e.g. "trace https://borntoberoot.net/docs", see <see cref="RunCommandDefinition.TargetIsHost" />), so a
+    ///     host without a domain gets no tools for public hosts.
+    /// </summary>
+    private static IEnumerable<ApplicationName> GetTargetApplications(string target, RunCommandTargetKind kind)
+    {
+        var applications = TargetApplications.GetValueOrDefault(kind, []);
+
+        if (kind == RunCommandTargetKind.URL && InputConverter.TryGetHostFromUrl(target, out var host) &&
+            TargetApplications.TryGetValue(RunCommandTarget.GetKind(host), out var hostApplications))
+            return applications.Concat(hostApplications);
+
+        return applications;
     }
 
     /// <summary>
@@ -605,6 +625,9 @@ public static class RunCommandManager
             Command = application.ToString().ToLowerInvariant(),
             Aliases = aliases,
             SupportsTarget = supportsTarget,
+            // The target of the host tools (also the Port Scanner, which is not suggested for a host)
+            TargetIsHost = supportsTarget &&
+                           (HostApplications.Contains(application) || application == ApplicationName.PortScanner),
             SupportsProfile = profile,
             Argument = argument,
             Types = types ?? [],

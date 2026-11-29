@@ -195,17 +195,19 @@ public class WhoisViewModel : ViewModelBase
 
         try
         {
-            var whoisServer = Whois.GetWhoisServer(Domain);
+            var domain = Whois.GetQueryDomain(Domain);
+
+            var whoisServer = Whois.GetWhoisServer(domain);
 
             if (string.IsNullOrEmpty(whoisServer))
             {
-                StatusMessage = string.Format(Strings.WhoisServerNotFoundForTheDomain, Domain);
+                StatusMessage = string.Format(Strings.WhoisServerNotFoundForTheDomain, domain);
                 StatusMessageLevel = StatusLevel.Error;
                 IsStatusMessageDisplayed = true;
             }
             else
             {
-                Result = await Whois.QueryAsync(Domain, whoisServer);
+                Result = await Whois.QueryAsync(domain, whoisServer);
                 IsResultVisible = true;
 
                 ListHelper.Modify(SettingsManager.Current.Whois_DomainHistory, Domain,

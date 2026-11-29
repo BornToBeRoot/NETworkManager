@@ -95,7 +95,7 @@ Connect to a remote computer via PowerShell Remoting.
 
 ### Host
 
-Host name or IP address of the remote computer.
+Host name or IP address of the remote computer. A pasted URL (e.g. `https://borntoberoot.net/docs`) is converted to its host.
 
 **Type:** `String`
 
