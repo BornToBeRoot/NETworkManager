@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 
 namespace NETworkManager.Utilities;
 
@@ -8,7 +10,7 @@ namespace NETworkManager.Utilities;
 ///     a ";" separated list, and URLs (e.g. copied from a browser) to their host. Used by the paste behavior of the
 ///     inputs and by the run command.
 /// </summary>
-public static class InputConverter
+public static partial class InputConverter
 {
     /// <summary>
     ///     Converts multiline text to a ";" separated list. Empty lines are removed and every line is trimmed.
@@ -59,8 +61,11 @@ public static class InputConverter
     }
 
     /// <summary>
-    ///     Converts every URL of a ";" separated input to its host (see <see cref="TryGetHostFromUrl" />). Other entries
-    ///     are kept as they are.
+    ///     Converts every URL of a ";" separated (or multiline) input to its host (see <see cref="TryGetHostFromUrl" />).
+    ///     Other entries are kept as they are, line breaks too.
+    ///     A ";" in the path or query of a URL (e.g. "https://borntoberoot.net/cart;jsessionid=1") belongs to the URL,
+    ///     unless a new URL follows ("https://borntoberoot.net/docs;https://example.com"). So an entry after a URL with
+    ///     a path (e.g. "https://borntoberoot.net/docs;10.0.0.1") is part of the URL - one entry per line works.
     /// </summary>
     /// <param name="input">Input (e.g. "https://borntoberoot.net/docs;10.0.0.1").</param>
     /// <returns>Input with hosts instead of URLs (e.g. "borntoberoot.net;10.0.0.1").</returns>
@@ -69,6 +74,40 @@ public static class InputConverter
         if (string.IsNullOrEmpty(input) || !input.Contains("://"))
             return input;
 
-        return string.Join(";", input.Split(';').Select(x => TryGetHostFromUrl(x, out var host) ? host : x));
+        // Line by line, the line breaks are kept (separators in the result of the split).
+        return string.Concat(LineBreakRegex().Split(input)
+            .Select(x => x is "\r\n" or "\r" or "\n" ? x : ConvertLine(x)));
     }
+
+    private static string ConvertLine(string line)
+    {
+        if (!line.Contains("://"))
+            return line;
+
+        var entries = new List<string>();
+
+        foreach (var part in line.Split(';'))
+        {
+            // Part of the path or query of the previous URL (e.g. ";jsessionid=1")
+            if (entries.Count > 0 && !part.Contains("://") && HasPathOrQuery(entries[^1]))
+                entries[^1] += ";" + part;
+            else
+                entries.Add(part);
+        }
+
+        return string.Join(";", entries.Select(x => TryGetHostFromUrl(x, out var host) ? host : x));
+    }
+
+    /// <summary>
+    ///     Checks if the entry is a URL with something after the host (path, query or fragment).
+    /// </summary>
+    private static bool HasPathOrQuery(string entry)
+    {
+        var index = entry.IndexOf("://", StringComparison.Ordinal);
+
+        return index >= 0 && entry.AsSpan(index + 3).IndexOfAny('/', '?', '#') >= 0;
+    }
+
+    [GeneratedRegex(@"(\r\n|\r|\n)")]
+    private static partial Regex LineBreakRegex();
 }

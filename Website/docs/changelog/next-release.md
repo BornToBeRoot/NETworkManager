@@ -46,7 +46,7 @@ Release date: **xx.xx.2026**
 
 ## Improvements
 
-- A URL pasted or dropped into a host input (tools, connect dialogs, profiles, hosts file entries) is converted to its host, e.g. `https://borntoberoot.net/docs` → `borntoberoot.net`. The run command does the same for commands that take a host (e.g. `trace https://borntoberoot.net/docs`). [#xxxx](https://github.com/BornToBeRoot/NETworkManager/pull/xxxx)
+- A URL pasted or dropped into a host input (tools, connect dialogs, profiles, hosts file entries) is converted to its host, e.g. `https://borntoberoot.net/docs` → `borntoberoot.net`. The run command does the same for commands that take a host (e.g. `trace https://borntoberoot.net/docs`). [#3759](https://github.com/BornToBeRoot/NETworkManager/pull/3759)
 
 **Network Interface**
 
@@ -91,7 +91,7 @@ Release date: **xx.xx.2026**
 
 **Whois**
 
-- A subdomain (e.g. `www.borntoberoot.net`) is queried as its registered domain (`borntoberoot.net`), like in RDAP, since Whois servers only know registered domains. [#xxxx](https://github.com/BornToBeRoot/NETworkManager/pull/xxxx)
+- A subdomain (e.g. `www.borntoberoot.net`) is queried as its registered domain (`borntoberoot.net`), like in RDAP, since Whois servers only know registered domains. [#3759](https://github.com/BornToBeRoot/NETworkManager/pull/3759)
 
 ## Bug Fixes
 

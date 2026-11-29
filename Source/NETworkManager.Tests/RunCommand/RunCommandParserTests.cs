@@ -565,7 +565,9 @@ public class RunCommandParserTests
 
     [Theory]
     [InlineData("dns https://borntoberoot.net/docs", "borntoberoot.net")]
-    [InlineData("dns https://borntoberoot.net/docs;10.0.0.1 aaaa", "borntoberoot.net;10.0.0.1")]
+    [InlineData("dns https://borntoberoot.net;10.0.0.1 aaaa", "borntoberoot.net;10.0.0.1")]
+    // A ";" in the path of a URL belongs to the URL.
+    [InlineData("dns https://borntoberoot.net/cart;jsessionid=1", "borntoberoot.net")]
     [InlineData("dns borntoberoot.net", "borntoberoot.net")]
     // Not a host command: the URL is kept (validated by the application).
     [InlineData("subnet https://borntoberoot.net", "https://borntoberoot.net")]

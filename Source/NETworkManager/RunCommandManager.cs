@@ -8,6 +8,7 @@ using NETworkManager.Models.RDAP;
 using NETworkManager.Models.RunCommand;
 using NETworkManager.Profiles;
 using NETworkManager.Settings;
+using NETworkManager.Utilities;
 using NETworkManager.Validators;
 using System;
 using System.Collections.Generic;
@@ -82,8 +83,8 @@ public static class RunCommandManager
         [RunCommandTargetKind.OUI] = [ApplicationName.Lookup],
         [RunCommandTargetKind.Ports] = [ApplicationName.Lookup],
         [RunCommandTargetKind.ASN] = [ApplicationName.RDAP],
-        // A URL is opened in the Web Console, the host tools use its host (see RunCommandDefinition.TargetIsHost).
-        [RunCommandTargetKind.URL] = [ApplicationName.WebConsole, .. HostApplications],
+        // Followed by the tools of its host, see GetTargetApplications
+        [RunCommandTargetKind.URL] = [ApplicationName.WebConsole],
         [RunCommandTargetKind.ServiceType] = [ApplicationName.MDNSDiscovery]
     };
 
@@ -196,10 +197,7 @@ public static class RunCommandManager
     {
         kind ??= RunCommandTarget.GetKind(target);
 
-        if (!TargetApplications.TryGetValue(kind.Value, out var applications))
-            yield break;
-
-        foreach (var application in applications)
+        foreach (var application in GetTargetApplications(target, kind.Value))
         {
             var command = commands.FirstOrDefault(x => x.Application == application);
 
@@ -217,6 +215,22 @@ public static class RunCommandManager
             if (TryCreateRequest(RunCommandParser.Parse(text, commands), null, out _) == null)
                 yield return (command, text);
         }
+    }
+
+    /// <summary>
+    ///     Gets the applications that are suggested for a target. A URL: the Web Console, then the applications of its
+    ///     host (e.g. "trace https://borntoberoot.net/docs", see <see cref="RunCommandDefinition.TargetIsHost" />), so a
+    ///     host without a domain gets no tools for public hosts.
+    /// </summary>
+    private static IEnumerable<ApplicationName> GetTargetApplications(string target, RunCommandTargetKind kind)
+    {
+        var applications = TargetApplications.GetValueOrDefault(kind, []);
+
+        if (kind == RunCommandTargetKind.URL && InputConverter.TryGetHostFromUrl(target, out var host) &&
+            TargetApplications.TryGetValue(RunCommandTarget.GetKind(host), out var hostApplications))
+            return applications.Concat(hostApplications);
+
+        return applications;
     }
 
     /// <summary>

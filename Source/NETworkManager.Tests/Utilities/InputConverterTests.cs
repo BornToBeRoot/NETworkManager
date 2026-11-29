@@ -60,7 +60,15 @@ public class InputConverterTests
 
     [Theory]
     [InlineData("https://borntoberoot.net/docs", "borntoberoot.net")]
-    [InlineData("https://borntoberoot.net/docs;10.0.0.1;http://server-01:8080", "borntoberoot.net;10.0.0.1;server-01")]
+    [InlineData("https://borntoberoot.net;10.0.0.1;http://server-01:8080", "borntoberoot.net;10.0.0.1;server-01")]
+    [InlineData("10.0.0.1;https://borntoberoot.net/docs", "10.0.0.1;borntoberoot.net")]
+    // A ";" in the path or query of a URL belongs to the URL, unless a new URL follows.
+    [InlineData("https://shop.borntoberoot.net/cart;jsessionid=ABC123", "shop.borntoberoot.net")]
+    [InlineData("https://borntoberoot.net/a?x=1;y=2", "borntoberoot.net")]
+    [InlineData("https://borntoberoot.net/docs;https://example.com/a;b", "borntoberoot.net;example.com")]
+    // Line breaks end a URL and are kept (one entry per line, e.g. pasted from Excel).
+    [InlineData("https://borntoberoot.net/docs\r\n10.0.0.1\r\nhttps://example.com/a;b", "borntoberoot.net\r\n10.0.0.1\r\nexample.com")]
+    [InlineData("https://borntoberoot.net/docs\n", "borntoberoot.net\n")]
     [InlineData("10.0.0.0/24;!10.0.0.1", "10.0.0.0/24;!10.0.0.1")]
     [InlineData("server-01; 10.0.0.1", "server-01; 10.0.0.1")]
     [InlineData("", "")]

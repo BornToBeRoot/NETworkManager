@@ -1,38 +1,24 @@
-﻿using System.IO;
+﻿using System;
+using System.IO;
 using System.Linq;
 using System.Net.Sockets;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml;
+using NETworkManager.Models.RDAP;
 
 namespace NETworkManager.Models.Network;
 
 public static class Whois
 {
-    #region Constructor
-
-    static Whois()
-    {
-        var document = new XmlDocument();
-        document.Load(WhoisServerFilePath);
-
-        var whoisServerList = (from XmlNode node in document.SelectNodes("/WhoisServers/WhoisServer")!
-                               where node != null
-                               select new WhoisServerInfo(node.SelectSingleNode("Server")?.InnerText,
-                                   node.SelectSingleNode("TLD")?.InnerText)).ToList();
-
-        WhoisServers = (Lookup<string, WhoisServerInfo>)whoisServerList.ToLookup(x => x.Tld);
-    }
-
-    #endregion
-
     #region Variables
 
     private static readonly string WhoisServerFilePath =
         Path.Combine(Path.GetDirectoryName(Assembly.GetEntryAssembly()?.Location)!, "Resources", "WhoisServers.xml");
 
-    private static readonly Lookup<string, WhoisServerInfo> WhoisServers;
+    // Loaded on first use, so the methods without the list (e.g. GetQueryDomain) can be used without the file.
+    private static readonly Lazy<ILookup<string, WhoisServerInfo>> WhoisServers = new(LoadWhoisServers);
 
     #endregion
 
@@ -71,7 +57,31 @@ public static class Whois
         var domainParts = domain.TrimEnd('.').Split('.');
 
         // TLD to upper because the lookup is case sensitive
-        return WhoisServers[domainParts[^1].ToUpper()].FirstOrDefault()?.Server;
+        return WhoisServers.Value[domainParts[^1].ToUpper()].FirstOrDefault()?.Server;
+    }
+
+    /// <summary>
+    ///     Gets the domain to query: a subdomain (e.g. "www.borntoberoot.net", the host of a pasted URL) is queried as
+    ///     its registered domain ("borntoberoot.net"), like in RDAP, since Whois servers only know registered domains.
+    /// </summary>
+    /// <param name="domain">Domain (e.g. "www.bbc.co.uk").</param>
+    /// <returns>Registered domain in lowercase (e.g. "bbc.co.uk"), or the domain if it is a public suffix itself.</returns>
+    public static string GetQueryDomain(string domain)
+    {
+        var name = domain.Trim().TrimEnd('.').ToLowerInvariant();
+
+        return PublicSuffixList.GetRegisteredDomain(name) ?? name;
+    }
+
+    private static ILookup<string, WhoisServerInfo> LoadWhoisServers()
+    {
+        var document = new XmlDocument();
+        document.Load(WhoisServerFilePath);
+
+        return (from XmlNode node in document.SelectNodes("/WhoisServers/WhoisServer")!
+                where node != null
+                select new WhoisServerInfo(node.SelectSingleNode("Server")?.InnerText,
+                    node.SelectSingleNode("TLD")?.InnerText)).ToLookup(x => x.Tld);
     }
 
     #endregion

@@ -4,7 +4,6 @@ using NETworkManager.Controls;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models.Export;
 using NETworkManager.Models.Network;
-using NETworkManager.Models.RDAP;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
 using NETworkManager.Views;
@@ -196,10 +195,7 @@ public class WhoisViewModel : ViewModelBase
 
         try
         {
-            // A subdomain (e.g. the host of a pasted URL) is queried as its registered domain, like in RDAP. Whois
-            // servers only know registered domains.
-            var domain = Domain.Trim().TrimEnd('.').ToLowerInvariant();
-            domain = PublicSuffixList.GetRegisteredDomain(domain) ?? domain;
+            var domain = Whois.GetQueryDomain(Domain);
 
             var whoisServer = Whois.GetWhoisServer(domain);
 

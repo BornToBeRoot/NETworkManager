@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using NETworkManager.Utilities;
@@ -63,17 +64,32 @@ public static class PasteBehavior
 
     private static void OnPasting(object sender, DataObjectPastingEventArgs e)
     {
-        if (sender is not UIElement element ||
-            e.SourceDataObject.GetData(DataFormats.UnicodeText, true) is not string text)
+        if (sender is not UIElement element)
+            return;
+
+        string text;
+
+        try
+        {
+            text = e.SourceDataObject.GetData(DataFormats.UnicodeText, true) as string;
+        }
+        catch (ExternalException)
+        {
+            // Clipboard is locked by another process or its data can't be read (COMException) - default paste.
+            return;
+        }
+
+        if (text == null)
             return;
 
         var converted = text;
 
-        if (GetConvertMultilineToSemicolon(element))
-            converted = InputConverter.ConvertMultilineToSemicolon(converted);
-
+        // URLs first, line by line (a ";" in a URL belongs to the URL, a line break ends it).
         if (GetConvertUrlsToHosts(element))
             converted = InputConverter.ConvertUrlsToHosts(converted);
+
+        if (GetConvertMultilineToSemicolon(element))
+            converted = InputConverter.ConvertMultilineToSemicolon(converted);
 
         if (converted == text)
             return;
