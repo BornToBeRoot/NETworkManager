@@ -1,6 +1,5 @@
 using System;
 using System.Globalization;
-using System.Windows;
 using System.Windows.Data;
 using NETworkManager.Converters;
 using NETworkManager.Models.Network;
@@ -32,6 +31,7 @@ public class PingMonitorGroupSummaryConverterTests
     }
 
     [Theory]
+    [InlineData("Hosts", "5")]
     [InlineData("Up", "2")]
     [InlineData("Down", "1")]
     [InlineData("Paused", "1")]
@@ -42,13 +42,6 @@ public class PingMonitorGroupSummaryConverterTests
         Assert.Equal(expected, Convert(parameter));
     }
 
-    [Fact]
-    public void PausedIsVisibleWithPausedHosts()
-    {
-        SkipUnlessWindows();
-
-        Assert.Equal(Visibility.Visible, Convert("PausedVisibility"));
-    }
 
     [Fact]
     public void CountsAllHostsOfTheGroupAlsoIfFiltered()

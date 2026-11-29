@@ -87,10 +87,10 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     }
 
     /// <summary>
-    ///     Gets or sets the status filter (all, up, down, paused). Only the display is filtered, hidden hosts keep being
-    ///     pinged.
+    ///     Gets or sets a value indicating whether the hosts that are up (and pending hosts) are shown (status filter). Only the display is filtered,
+    ///     hidden hosts keep being pinged.
     /// </summary>
-    public PingMonitorStatusFilter StatusFilter
+    public bool ShowUp
     {
         get;
         set
@@ -103,7 +103,45 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
 
             ApplyFilter();
         }
-    }
+    } = true;
+
+    /// <summary>
+    ///     Gets or sets a value indicating whether the hosts that are down (and pending hosts) are shown (status filter). Only the display is filtered,
+    ///     hidden hosts keep being pinged.
+    /// </summary>
+    public bool ShowDown
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+
+            ApplyFilter();
+        }
+    } = true;
+
+    /// <summary>
+    ///     Gets or sets a value indicating whether the paused hosts are shown (status filter). Only the display is filtered,
+    ///     hidden hosts keep being pinged.
+    /// </summary>
+    public bool ShowPaused
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+
+            ApplyFilter();
+        }
+    } = true;
 
     /// <summary>
     ///     Gets a value indicating whether hosts are monitored but none matches the search / status filter.
@@ -122,9 +160,57 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     }
 
     /// <summary>
-    ///     Gets the summary of all hosts, e.g. "12 Hosts · 10 Up · 1 Down · 1 Paused".
+    ///     Gets the number of monitored hosts (all hosts, also the ones hidden by the filter).
     /// </summary>
-    public string Summary
+    public int HostsTotal
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    ///     Gets the number of hosts that are up (all hosts, also the ones hidden by the filter).
+    /// </summary>
+    public int HostsUp
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    ///     Gets the number of hosts that are down (all hosts, also the ones hidden by the filter).
+    /// </summary>
+    public int HostsDown
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    ///     Gets the number of paused hosts (all hosts, also the ones hidden by the filter).
+    /// </summary>
+    public int HostsPaused
     {
         get;
         private set
@@ -293,8 +379,9 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         HostsView = CollectionViewSource.GetDefaultView(Hosts);
         HostsView.GroupDescriptions.Add(new PropertyGroupDescription(nameof(PingMonitorView.Group)));
         HostsView.SortDescriptions.Add(new SortDescription(nameof(PingMonitorView.Group), ListSortDirection.Ascending));
-        HostsView.Filter = o => o is PingMonitorView host && PingMonitorHostFilter.Matches(host, StatusFilter, Search,
-            host.ViewModel.Title, host.ViewModel.IPAddress.ToString(), host.ViewModel.Hostname, host.Group);
+        HostsView.Filter = o => o is PingMonitorView host && PingMonitorHostFilter.Matches(host, ShowUp, ShowDown,
+            ShowPaused, Search, host.ViewModel.Title, host.ViewModel.IPAddress.ToString(), host.ViewModel.Hostname,
+            host.Group);
         Hosts.CollectionChanged += Hosts_CollectionChanged;
 
         _searchDelay = new SearchDelay(GlobalStaticConfiguration.SearchDispatcherTimerTimeSpan, ApplyFilter);
@@ -487,7 +574,7 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     }
 
     /// <summary>
-    ///     Updates the summary of all hosts (not only the shown ones).
+    ///     Updates the counters of all hosts (not only the shown ones). Pending hosts are counted in the total only.
     /// </summary>
     private void UpdateSummary()
     {
@@ -507,13 +594,10 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
                 down++;
         }
 
-        List<string> parts =
-            [string.Format(Strings.XHosts, Hosts.Count), string.Format(Strings.XUp, up), string.Format(Strings.XDown, down)];
-
-        if (paused > 0)
-            parts.Add(string.Format(Strings.XPaused, paused));
-
-        Summary = string.Join(" · ", parts);
+        HostsTotal = Hosts.Count;
+        HostsUp = up;
+        HostsDown = down;
+        HostsPaused = paused;
     }
 
     /// <summary>
@@ -826,7 +910,7 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         UpdateSummary();
 
         // Filter again (delayed) if the status decides whether the host is shown
-        if (StatusFilter != PingMonitorStatusFilter.All && !_statusFilterTimer.IsEnabled)
+        if (!(ShowUp && ShowDown && ShowPaused) && !_statusFilterTimer.IsEnabled)
             _statusFilterTimer.Start();
     }
 

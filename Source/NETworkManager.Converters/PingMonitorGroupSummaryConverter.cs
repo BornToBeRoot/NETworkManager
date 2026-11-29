@@ -2,18 +2,16 @@ using System;
 using System.Collections;
 using System.Globalization;
 using System.Linq;
-using System.Windows;
 using System.Windows.Data;
 using NETworkManager.Models.Network;
 
 namespace NETworkManager.Converters;
 
 /// <summary>
-/// Formats the count of hosts up (reachable), down (unreachable) or paused (not running) within
-/// a Ping Monitor group, selected via <c>ConverterParameter</c> ("Up", "Down", "Paused" - formats the
+/// Formats the count of all hosts, the hosts up (reachable), down (unreachable) or paused (not running) within
+/// a Ping Monitor group, selected via <c>ConverterParameter</c> ("Hosts", "Up", "Down", "Paused" - formats the
 /// count with the format string bound as the third value, e.g. <c>Strings.XUp</c> = "{0} Up", so the
-/// word order can be translated - or "PausedVisibility", which instead returns a
-/// <see cref="Visibility"/> so the paused count can be hidden while zero).
+/// word order can be translated). Pending hosts (status not established yet) are only counted in "Hosts".
 /// </summary>
 /// <remarks>
 /// Bound as a <see cref="MultiBinding"/> with the <see cref="CollectionViewGroup"/> as the first
@@ -28,8 +26,9 @@ public sealed class PingMonitorGroupSummaryConverter : IMultiValueConverter
     public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
     {
         if (values.Length == 0 || values[0] is not CollectionViewGroup group)
-            return parameter as string == "PausedVisibility" ? Visibility.Collapsed : string.Empty;
+            return string.Empty;
 
+        var total = 0;
         var up = 0;
         var down = 0;
         var paused = 0;
@@ -42,6 +41,8 @@ public sealed class PingMonitorGroupSummaryConverter : IMultiValueConverter
 
         foreach (var host in hosts)
         {
+            total++;
+
             if (!host.IsRunning)
                 paused++;
             else if (host.IsPending)
@@ -56,10 +57,10 @@ public sealed class PingMonitorGroupSummaryConverter : IMultiValueConverter
 
         return parameter as string switch
         {
+            "Hosts" => string.Format(culture, format, total),
             "Up" => string.Format(culture, format, up),
             "Down" => string.Format(culture, format, down),
             "Paused" => string.Format(culture, format, paused),
-            "PausedVisibility" => paused > 0 ? Visibility.Visible : Visibility.Collapsed,
             _ => string.Empty
         };
     }

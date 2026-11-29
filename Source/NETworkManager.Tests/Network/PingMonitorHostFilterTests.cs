@@ -13,16 +13,20 @@ public class PingMonitorHostFilterTests
     private static readonly Host Paused = new("a", false, false, true);
 
     [Theory]
-    [InlineData(PingMonitorStatusFilter.All, true, true, true, true)]
-    [InlineData(PingMonitorStatusFilter.Up, true, false, false, false)]
-    [InlineData(PingMonitorStatusFilter.Down, false, true, false, false)]
-    [InlineData(PingMonitorStatusFilter.Paused, false, false, false, true)]
-    public void StatusFilter(PingMonitorStatusFilter filter, bool up, bool down, bool pending, bool paused)
+    // showUp, showDown, showPaused -> up, down, pending, paused shown
+    [InlineData(true, true, true, true, true, true, true)]
+    [InlineData(true, false, false, true, false, true, false)]
+    [InlineData(false, true, false, false, true, true, false)]
+    [InlineData(false, false, true, false, false, false, true)]
+    [InlineData(false, true, true, false, true, true, true)]
+    [InlineData(false, false, false, false, false, false, false)]
+    public void StatusFilter(bool showUp, bool showDown, bool showPaused, bool up, bool down, bool pending,
+        bool paused)
     {
-        Assert.Equal(up, PingMonitorHostFilter.Matches(Up, filter, null));
-        Assert.Equal(down, PingMonitorHostFilter.Matches(Down, filter, null));
-        Assert.Equal(pending, PingMonitorHostFilter.Matches(Pending, filter, null));
-        Assert.Equal(paused, PingMonitorHostFilter.Matches(Paused, filter, null));
+        Assert.Equal(up, PingMonitorHostFilter.Matches(Up, showUp, showDown, showPaused, null));
+        Assert.Equal(down, PingMonitorHostFilter.Matches(Down, showUp, showDown, showPaused, null));
+        Assert.Equal(pending, PingMonitorHostFilter.Matches(Pending, showUp, showDown, showPaused, null));
+        Assert.Equal(paused, PingMonitorHostFilter.Matches(Paused, showUp, showDown, showPaused, null));
     }
 
     [Theory]
@@ -35,13 +39,12 @@ public class PingMonitorHostFilterTests
     public void SearchIsCaseInsensitive(string search, bool expected)
     {
         Assert.Equal(expected,
-            PingMonitorHostFilter.Matches(Up, PingMonitorStatusFilter.All, search, "server-01", "10.0.0.1", null,
-                "Office"));
+            PingMonitorHostFilter.Matches(Up, true, true, true, search, "server-01", "10.0.0.1", null, "Office"));
     }
 
     [Fact]
     public void SearchAndStatusMustBothMatch()
     {
-        Assert.False(PingMonitorHostFilter.Matches(Up, PingMonitorStatusFilter.Down, "server", "server-01"));
+        Assert.False(PingMonitorHostFilter.Matches(Up, false, true, true, "server", "server-01"));
     }
 }

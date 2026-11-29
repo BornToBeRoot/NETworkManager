@@ -33,7 +33,7 @@ public partial class PingMonitorHostView : IApplicationRequestHandler
     }
 
     /// <summary>
-    ///     Opens the group actions context menu on a normal click (not just right-click), so it
+    ///     Opens the actions context menu (all hosts / group) on a normal click (not just right-click), so it
     ///     works the same way for mouse, touch and keyboard activation. PlacementTarget is set
     ///     explicitly since it isn't populated automatically when opening the menu this way, and
     ///     the menu items rely on it to reach the group name (see Button.Tag in the XAML).
@@ -61,7 +61,7 @@ public partial class PingMonitorHostView : IApplicationRequestHandler
             _viewModel.SetGroupExpanded(group.ToString(), false);
     }
 
-    private void GroupActionsButton_Click(object sender, RoutedEventArgs e)
+    private void ActionsButton_Click(object sender, RoutedEventArgs e)
     {
         var button = (Button)sender;
         button.ContextMenu.PlacementTarget = button;

@@ -430,6 +430,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Actions.
+        /// </summary>
+        public static string Actions {
+            get {
+                return ResourceManager.GetString("Actions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Active connections.
         /// </summary>
         public static string ActiveConnections {
@@ -9200,6 +9209,15 @@ namespace NETworkManager.Localization.Resources {
         public static string Model {
             get {
                 return ResourceManager.GetString("Model", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Monitored hosts.
+        /// </summary>
+        public static string MonitoredHosts {
+            get {
+                return ResourceManager.GetString("MonitoredHosts", resourceCulture);
             }
         }
         
