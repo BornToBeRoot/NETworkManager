@@ -64,7 +64,7 @@ A scan of more than `65,536` ports (hosts × ports, e.g. 64 hosts with `1-1024`)
 
 The **Ports** input lists the recently scanned ports (history) and the [port profiles](#port-profiles) (name, with the ports below). Select an entry, or type ports, port ranges and names of port profiles separated by `;` (e.g. `Webserver; Database; 8080`). Port profiles are replaced by their ports when the scan starts. `Tab` completes the name of a port profile that is being typed (e.g. `webserver; dat` → `webserver; Database`), `Tab` again shows the next matching port profile.
 
-A host selected from the host history gets the ports it was last scanned with (shown in the **Ports** input, they can be changed before the scan); a typed host keeps the current ports.
+A new tab starts with the last scanned ports (also after a restart). A host selected from the host history gets the ports it was last scanned with (shown in the **Ports** input, they can be changed before the scan); a typed host keeps the current ports.
 
 ### Context menu
 

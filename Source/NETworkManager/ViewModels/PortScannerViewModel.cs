@@ -607,7 +607,10 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
 
         _tabId = tabId;
         Host = host;
-        Ports = port;
+
+        // Without ports (new tab, run command or profile without ports): the last scanned ports, like the Ping Monitor
+        // keeps the last port
+        Ports = string.IsNullOrEmpty(port) ? SettingsManager.Current.PortScanner_PortHistory.FirstOrDefault() : port;
 
         // After the ports, changing them removes the message (see Ports)
         if (!string.IsNullOrEmpty(message))

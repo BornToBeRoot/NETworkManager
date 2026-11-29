@@ -110,6 +110,7 @@ Release date: **xx.xx.2026**
 
 **Port Scanner**
 
+- A new tab starts with the last scanned ports (also after a restart) instead of an empty **Ports** input. See [Ports](../application/port-scanner.md#ports). [#3756](https://github.com/BornToBeRoot/NETworkManager/pull/3756)
 - A host selected from the host history gets the ports it was last scanned with (a typed host keeps the current ports). See [Ports](../application/port-scanner.md#ports). [#3756](https://github.com/BornToBeRoot/NETworkManager/pull/3756)
 
 ## Bug Fixes
