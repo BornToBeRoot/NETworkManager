@@ -25,6 +25,10 @@ Release date: **xx.xx.2026**
 
 ## What's new?
 
+**Appearance**
+
+- The main window, the windows of dragged-out tabs, the status window and the notifications can be made transparent (1 - 30 %), e.g. to see another window behind them. See [Transparency](../settings/appearance.md#transparency). [#XXXX](https://github.com/BornToBeRoot/NETworkManager/pull/XXXX)
+
 **mDNS Discovery**
 
 - New tool to browse the services on the local network (e.g. printers, scanners, web servers, media devices), with hostnames, ports, IP addresses and TXT records, service type profiles, filter, copy and export. Run command `mdns` / `dnssd` (e.g. `mdns printers 30`). Thanks to [@MovGP0](https://github.com/MovGP0) [#3719](https://github.com/BornToBeRoot/NETworkManager/pull/3719)

@@ -195,6 +195,19 @@ public static class AppearanceManager
             AnimationMode.Off => false,
             _ => SystemParameters.ClientAreaAnimation
         };
+
+    /// <summary>
+    ///     Transparency of the main window, the windows of dragged-out tabs, the status window and the notifications in
+    ///     percent (0 = opaque): the setting
+    ///     (<see cref="SettingsInfo.Appearance_Transparency" />, limited to the range of the slider) if
+    ///     <see cref="SettingsInfo.Appearance_UseTransparency" /> is enabled. Opaque in screenshot mode.
+    /// </summary>
+    public static int WindowTransparency =>
+        !CommandLineManager.Current.Screenshot && SettingsManager.Current?.Appearance_UseTransparency == true
+            ? Math.Clamp(SettingsManager.Current.Appearance_Transparency,
+                GlobalStaticConfiguration.Appearance_TransparencyMin,
+                GlobalStaticConfiguration.Appearance_TransparencyMax)
+            : 0;
     #endregion
 
     #region Constructor

@@ -118,6 +118,45 @@ public class SettingsAppearanceViewModel : ViewModelBase
         }
     }
 
+    public bool UseTransparency
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.Appearance_UseTransparency = value;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public int TransparencyMin => GlobalStaticConfiguration.Appearance_TransparencyMin;
+
+    public int TransparencyMax => GlobalStaticConfiguration.Appearance_TransparencyMax;
+
+    /// <summary>
+    ///     Transparency in percent, applied immediately while the slider is moved.
+    /// </summary>
+    public int Transparency
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.Appearance_Transparency = value;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
     public IEnumerable<AnimationMode> AnimationModes => Enum.GetValues<AnimationMode>();
 
     public AnimationMode AnimationMode
@@ -186,6 +225,8 @@ public class SettingsAppearanceViewModel : ViewModelBase
                 .FirstOrDefault(x => x.Name == SettingsManager.Current.Appearance_CustomThemeName) ??
             CustomThemes.Cast<ThemeInfo>().FirstOrDefault();
         AccentGlowIntensity = SettingsManager.Current.Appearance_AccentGlowIntensity;
+        UseTransparency = SettingsManager.Current.Appearance_UseTransparency;
+        Transparency = Math.Clamp(SettingsManager.Current.Appearance_Transparency, TransparencyMin, TransparencyMax);
         // If policy is set, show the policy value (on / off); otherwise show the user's setting
         AnimationMode = PolicyManager.Current?.Appearance_Animations is { } animationsPolicy
             ? animationsPolicy ? AnimationMode.On : AnimationMode.Off

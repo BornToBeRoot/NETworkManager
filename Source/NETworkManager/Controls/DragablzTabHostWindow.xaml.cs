@@ -5,6 +5,7 @@ using NETworkManager.Models;
 using NETworkManager.Models.RemoteDesktop;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -425,6 +426,8 @@ public sealed partial class DragablzTabHostWindow : INotifyPropertyChanged
 
         _hwndSource = HwndSource.FromHwnd(new WindowInteropHelper(this).Handle);
         _hwndSource?.AddHook(HwndHook);
+
+        WindowTransparencyHelper.Apply(this, AppearanceManager.WindowTransparency);
     }
 
     [DebuggerStepThrough]

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 description: "Customize NETworkManager appearance with dark and light themes, accent colors, and custom theme files powered by MahApps.Metro."
-keywords: [NETworkManager, appearance settings, dark theme, light theme, accent colors, custom theme, MahApps.Metro]
+keywords: [NETworkManager, appearance settings, dark theme, light theme, accent colors, transparency, custom theme, MahApps.Metro]
 ---
 
 # Appearance
@@ -91,6 +91,29 @@ Glow of the accent color in the top left corner of the windows with a frame (mai
 - `Subtle`
 - `Medium`
 - `Strong`
+
+### Transparency
+
+Makes the main window, the windows of dragged-out tabs, the status window and the notifications transparent, so you
+can see what is behind them (e.g. to compare values with another window). The whole window becomes transparent, including the embedded
+tools (Remote Desktop, PuTTY, PowerShell, TigerVNC, Web Console). Popups (e.g. context menus, drop-down lists,
+tooltips) stay opaque. Changes are applied immediately.
+
+#### Enable transparency
+
+Enables or disables the transparency.
+
+**Type:** `Boolean`
+
+**Default:** `Disabled`
+
+#### Transparency (%)
+
+Transparency of the windows in percent. Higher values make the texts harder to read.
+
+**Type:** `Integer` [Min `1`, Max `30`]
+
+**Default:** `10`
 
 ### Use custom themes
 
