@@ -46,7 +46,7 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     ///     <see cref="GlobalStaticConfiguration.PingMonitor_NotificationDelay" /> and shown as one notification (e.g. an
     ///     uplink outage with many hosts). A host that changes back within this time is removed.
     /// </summary>
-    private readonly List<PingMonitorViewModel> _pendingStatusChanges = [];
+    private readonly List<(PingMonitorViewModel Host, bool IsUp)> _pendingStatusChanges = [];
 
     private readonly DispatcherTimer _notificationTimer;
 
@@ -56,10 +56,20 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     private readonly SearchDelay _hostsSearchDelay;
 
     /// <summary>
-    ///     Filters the hosts again after status changes while a status filter is set - not on every ping (a refresh
+    ///     Interval of the summary / filter updates after status changes, see <see cref="ScheduleStatusUpdate" />.
+    /// </summary>
+    private static readonly TimeSpan StatusUpdateInterval = TimeSpan.FromMilliseconds(250);
+
+    /// <summary>
+    ///     Updates the summaries (and the status filter) after status changes, see <see cref="ScheduleStatusUpdate" />.
+    /// </summary>
+    private readonly DispatcherTimer _statusUpdateTimer;
+
+    /// <summary>
+    ///     Filters the hosts again after a hostname was resolved while a search is set - not on every change (a refresh
     ///     rebuilds the whole list with the charts).
     /// </summary>
-    private readonly DispatcherTimer _statusFilterTimer;
+    private readonly DispatcherTimer _refilterTimer;
 
     /// <summary>
     ///     Groups collapsed by the user. The group containers are created again when the hosts are filtered, so the
@@ -386,10 +396,13 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
 
         _hostsSearchDelay = new SearchDelay(GlobalStaticConfiguration.SearchDispatcherTimerTimeSpan, ApplyFilter);
 
-        _statusFilterTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
-        _statusFilterTimer.Tick += (_, _) =>
+        _statusUpdateTimer = new DispatcherTimer { Interval = StatusUpdateInterval };
+        _statusUpdateTimer.Tick += StatusUpdateTimer_Tick;
+
+        _refilterTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
+        _refilterTimer.Tick += (_, _) =>
         {
-            _statusFilterTimer.Stop();
+            _refilterTimer.Stop();
             ApplyFilter();
         };
 
@@ -590,7 +603,7 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         if (_isClearingFilter)
             return;
 
-        _statusFilterTimer.Stop();
+        _refilterTimer.Stop();
 
         HostsView.Refresh();
 
@@ -892,8 +905,8 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
 
     /// <summary>
     ///     Keeps each host's <see cref="PingMonitorViewModel.PropertyChanged"/> subscription in
-    ///     sync with <see cref="Hosts"/>, and bumps <see cref="HostsChangeVersion"/> so the
-    ///     per-group up/down summary (<see cref="PingMonitorGroupSummaryConverter"/>) re-evaluates.
+    ///     sync with <see cref="Hosts"/>, and schedules the update of <see cref="HostsChangeVersion"/> so the
+    ///     per-group summary (<see cref="PingMonitorGroupSummaryConverter"/>) re-evaluates.
     /// </summary>
     private void Hosts_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
     {
@@ -911,18 +924,17 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
                 host.ViewModel.StatusChanged -= HostViewModel_StatusChanged;
 
                 // A closed host is not notified anymore
-                _pendingStatusChanges.Remove(host.ViewModel);
+                _pendingStatusChanges.RemoveAll(x => x.Host == host.ViewModel);
             }
 
-        HostsChangeVersion++;
-
-        UpdateSummary();
-        UpdateIsNothingFound();
+        // Many hosts are added one after the other (a range) - updated at most every StatusUpdateInterval
+        ScheduleStatusUpdate();
     }
 
     /// <summary>
-    ///     Bumps <see cref="HostsChangeVersion"/> whenever a host's reachability or running state
-    ///     changes, so the per-group up/down summary re-evaluates.
+    ///     Schedules the update of the summaries when a host's reachability, pending or running state changes (and
+    ///     drops a pending notification of a host that was paused / started again); filters again when a hostname
+    ///     was resolved while a search is set.
     /// </summary>
     /// <remarks>
     ///     The state of a host is only changed on the UI thread (see
@@ -930,17 +942,50 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     /// </remarks>
     private void HostViewModel_PropertyChanged(object sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName is not (nameof(PingMonitorViewModel.IsReachable) or nameof(PingMonitorViewModel.IsRunning)
-            or nameof(PingMonitorViewModel.IsPending)))
-            return;
+        switch (e.PropertyName)
+        {
+            case nameof(PingMonitorViewModel.IsReachable) or nameof(PingMonitorViewModel.IsPending):
+                ScheduleStatusUpdate();
+                break;
+            case nameof(PingMonitorViewModel.IsRunning):
+                // Paused or started again: a pending notification of the old status is dropped
+                if (sender is PingMonitorViewModel host)
+                    _pendingStatusChanges.RemoveAll(x => x.Host == host);
+
+                ScheduleStatusUpdate();
+                break;
+            // The PTR record was resolved after the host was added: the search may match it now
+            case nameof(PingMonitorViewModel.Title) or nameof(PingMonitorViewModel.Hostname):
+                if (!string.IsNullOrWhiteSpace(HostsSearch) && !_refilterTimer.IsEnabled)
+                    _refilterTimer.Start();
+                break;
+        }
+    }
+
+    /// <summary>
+    ///     Updates the group summaries, the counters and (with a status filter) the filter at most every
+    ///     <see cref="StatusUpdateInterval" /> - not for every status change: thousands of hosts change their status
+    ///     at once after they were added or an uplink outage, and every group summary counts all hosts.
+    /// </summary>
+    private void ScheduleStatusUpdate()
+    {
+        if (!_statusUpdateTimer.IsEnabled)
+            _statusUpdateTimer.Start();
+    }
+
+    private void StatusUpdateTimer_Tick(object sender, EventArgs e)
+    {
+        _statusUpdateTimer.Stop();
 
         HostsChangeVersion++;
 
         UpdateSummary();
 
-        // Filter again (delayed) if the status decides whether the host is shown
-        if (!(ShowUp && ShowDown && ShowPaused) && !_statusFilterTimer.IsEnabled)
-            _statusFilterTimer.Start();
+        // Filter again if the status decides whether the host is shown
+        if (!(ShowUp && ShowDown && ShowPaused))
+            ApplyFilter();
+        else
+            UpdateIsNothingFound();
     }
 
     /// <summary>
@@ -952,8 +997,9 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         if (sender is not PingMonitorViewModel host)
             return;
 
-        if (!_pendingStatusChanges.Remove(host))
-            _pendingStatusChanges.Add(host);
+        // The status at the time of the change (the host may be paused / restarted before the notification is shown)
+        if (_pendingStatusChanges.RemoveAll(x => x.Host == host) == 0)
+            _pendingStatusChanges.Add((host, host.IsReachable));
 
         // Not restarted by further changes, so a notification is shown at the latest after the delay
         if (!_notificationTimer.IsEnabled)
@@ -975,8 +1021,8 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     ///     line = IP address and status), several hosts one per line, the hosts that are down first; hosts that don't
     ///     fit (more than six lines) as "(+47 more) · Down". Only up = up, only down = down, both = up and down.
     /// </summary>
-    /// <param name="changes">Hosts whose status changed.</param>
-    private static void ShowStatusNotification(List<PingMonitorViewModel> changes)
+    /// <param name="changes">Hosts whose status changed, with the status at the time of the change.</param>
+    private static void ShowStatusNotification(List<(PingMonitorViewModel Host, bool IsUp)> changes)
     {
         var showPopup = SettingsManager.Current.PingMonitor_ShowNotificationPopup;
         var playSound = SettingsManager.Current.PingMonitor_NotificationSound;
@@ -984,7 +1030,7 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         if (changes.Count == 0 || (!showPopup && !playSound))
             return;
 
-        var up = changes.Count(x => x.IsReachable);
+        var up = changes.Count(x => x.IsUp);
         var down = changes.Count - up;
 
         var status = NotificationStatusHelper.FromChanges(up, down, 0);
@@ -993,25 +1039,26 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
 
         if (changes.Count == 1)
         {
-            var host = changes[0];
+            var (host, isUp) = changes[0];
 
             notification = new NotificationInfo(ApplicationName.PingMonitor, status, host.NotificationHostDisplay,
-                [GetNotificationLine(host, host.NotificationIPAddress)],
+                [GetNotificationLine(host.NotificationIPAddress, isUp)],
                 SettingsManager.Current.PingMonitor_NotificationCloseTime);
         }
         else
         {
             // The hosts that are down first (what needs attention), then by IP address
-            changes.Sort((x, y) => x.IsReachable != y.IsReachable
-                ? x.IsReachable.CompareTo(y.IsReachable)
-                : IPAddressHelper.CompareIPAddresses(x.IPAddress, y.IPAddress));
+            changes.Sort((x, y) => x.IsUp != y.IsUp
+                ? x.IsUp.CompareTo(y.IsUp)
+                : IPAddressHelper.CompareIPAddresses(x.Host.IPAddress, y.Host.IPAddress));
 
             // "10.0.0.5 (server) · Down", the hosts that don't fit as "(+47 more) · Down"
-            var lines = changes.Select(x => GetNotificationLine(x,
-                NotificationLine.FormatHost(x.IPAddress, DNSClientHelper.SanitizeHostname(x.Hostname)))).ToList();
+            var lines = changes.Select(x => GetNotificationLine(
+                NotificationLine.FormatHost(x.Host.IPAddress, DNSClientHelper.SanitizeHostname(x.Host.Hostname)),
+                x.IsUp)).ToList();
 
             // The group if all hosts are in the same group, otherwise the tool
-            var groups = changes.Select(x => x.Group).Distinct().ToList();
+            var groups = changes.Select(x => x.Host.Group).Distinct().ToList();
 
             notification = new NotificationInfo(ApplicationName.PingMonitor, status,
                 groups.Count == 1 ? groups[0] : Strings.PingMonitor, NotificationManager.LimitLines(lines),
@@ -1022,11 +1069,11 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     }
 
     /// <summary>
-    ///     Line of a notification with the current status of the host (up / down).
+    ///     Line of a notification with the status of the change (up / down).
     /// </summary>
-    private static NotificationLine GetNotificationLine(PingMonitorViewModel host, string text)
+    private static NotificationLine GetNotificationLine(string text, bool isUp)
     {
-        return host.IsReachable
+        return isUp
             ? new NotificationLine(text, Strings.Up, NotificationStatus.Up)
             : new NotificationLine(text, Strings.Down, NotificationStatus.Down);
     }

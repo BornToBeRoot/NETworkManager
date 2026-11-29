@@ -81,6 +81,9 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     // Minimum / average / maximum / jitter of all replies since the start
     private readonly LatencyAccumulator _latency = new();
 
+    // Day on which StatusTimeText was last updated: after midnight it gets the date (long running monitor)
+    private DateTime _statusTimeTextDate;
+
     // Wait time of the running pings (settings apply when the host is started)
     private int _waitTime = SettingsManager.Current.PingMonitor_WaitTime;
 
@@ -223,6 +226,7 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
                 return;
 
             field = value;
+            _statusTimeTextDate = DateTime.Today;
             OnPropertyChanged();
             OnPropertyChanged(nameof(StatusTimeText));
             OnPropertyChanged(nameof(StatusTimeToolTip));
@@ -678,6 +682,11 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
             return;
 
         _cancellationTokenSource?.Cancel();
+
+        // Paused right away (the button switches, Resume works at once); the last events of the stopping monitor are
+        // ignored (sender is no longer _hostMonitor)
+        _hostMonitor = null;
+        IsRunning = false;
     }
 
     private DateTime _sessionStartTime;
@@ -782,6 +791,14 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     /// <param name="e">The <see cref="PingReceivedArgs"/> instance containing the event data.</param>
     private void OnPingReceived(PingReceivedArgs e)
     {
+        // A day passed since the last status change was shown: show it with the date
+        if (_statusTimeTextDate != DateTime.Today)
+        {
+            _statusTimeTextDate = DateTime.Today;
+            OnPropertyChanged(nameof(StatusTimeText));
+            OnPropertyChanged(nameof(StatusTimeToolTip));
+        }
+
         // Calculate statistics
         Transmitted++;
 
