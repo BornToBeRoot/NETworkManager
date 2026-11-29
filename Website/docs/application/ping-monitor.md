@@ -66,7 +66,7 @@ One port per host - the Ping Monitor shows whether a host (or service) is up, it
 
 A connection to an open port is up, the time shown is the time to connect. A closed port (the host refused the connection) is down and the tooltip of the status icon shows **Port closed**. No answer (timeout, filtered port, host unreachable) is down too.
 
-The protocol and the port used to add the hosts are the defaults of the next input (`443` until a port was used).
+The protocol and the port used to add the hosts are the defaults of the next input (`443` until a port was used). A host selected from the history gets the protocol and port it was last added with; a typed host keeps the current ones.
 
 The export of a TCP host has the columns `Timestamp`, `IPAddress`, `Hostname`, `Port`, `Status` and `Time` (no `TTL` and `Bytes` - there is no ICMP packet), the export of an ICMP host is unchanged.
 

@@ -105,7 +105,12 @@ Release date: **xx.xx.2026**
 - Port profiles for the TCP checks in **Settings > Ping Monitor** (e.g. `HTTPS` = `443/tcp`, add / edit / delete like the port profiles of the Port Scanner). See [Port profiles](../application/ping-monitor.md#settings-port-profiles). [#2795](https://github.com/BornToBeRoot/NETworkManager/issues/2795)
 - Protocol and port in profiles and groups: a group can set them for its profiles (e.g. all profiles of a group with TCP port 22), a profile can override its group. A port profile is referenced (found after a rename; the saved port is used if a shared profile file refers to a port profile that doesn't exist on this computer). [#2795](https://github.com/BornToBeRoot/NETworkManager/issues/2795)
 - Run command: `ping <hosts> [port | port profile]` checks the hosts with TCP (e.g. `ping 10.0.0.1 443`, `ping 10.0.0.1 https`), without a port with ICMP. [#2795](https://github.com/BornToBeRoot/NETworkManager/issues/2795)
+- A host selected from the history gets the protocol and port it was last added with (a typed host keeps the current ones). See [Protocol and port](../application/ping-monitor.md#protocol-and-port). [#2795](https://github.com/BornToBeRoot/NETworkManager/issues/2795)
 - The timeout and the wait time between the checks are set per protocol in **Settings > Ping Monitor**: ICMP (timeout, wait time, buffer, TTL, don't fragment) and TCP (timeout, wait time). [#2795](https://github.com/BornToBeRoot/NETworkManager/issues/2795)
+
+**Port Scanner**
+
+- A host selected from the host history gets the ports it was last scanned with (a typed host keeps the current ports). See [Ports](../application/port-scanner.md#ports).
 
 ## Bug Fixes
 
