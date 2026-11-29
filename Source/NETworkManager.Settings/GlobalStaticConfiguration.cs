@@ -324,6 +324,11 @@ public static class GlobalStaticConfiguration
     public static long PingMonitor_MaxHostCount => 4096;
 
     // Ping Monitor (notifications)
+    /// <summary>
+    ///     Status changes of the hosts within this time are shown as one notification (e.g. an uplink outage).
+    /// </summary>
+    public static TimeSpan PingMonitor_NotificationDelay => TimeSpan.FromSeconds(1);
+
     public static bool PingMonitor_ShowNotificationPopup => true;
     public static bool PingMonitor_NotificationSound => false;
     public static int PingMonitor_NotificationSuccessThreshold => 1;

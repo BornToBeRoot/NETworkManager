@@ -41,6 +41,15 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     private string _groupHost;
 
     /// <summary>
+    ///     Status changes (up / down) of the hosts that are not notified yet: collected for
+    ///     <see cref="GlobalStaticConfiguration.PingMonitor_NotificationDelay" /> and shown as one notification (e.g. an
+    ///     uplink outage with many hosts). A host that changes back within this time is removed.
+    /// </summary>
+    private readonly List<PingMonitorViewModel> _pendingStatusChanges = [];
+
+    private readonly DispatcherTimer _notificationTimer;
+
+    /// <summary>
     ///     Gets or sets the host to ping.
     /// </summary>
     public string Host
@@ -197,6 +206,9 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         HostsView.GroupDescriptions.Add(new PropertyGroupDescription(nameof(PingMonitorView.Group)));
         HostsView.SortDescriptions.Add(new SortDescription(nameof(PingMonitorView.Group), ListSortDirection.Ascending));
         Hosts.CollectionChanged += Hosts_CollectionChanged;
+
+        _notificationTimer = new DispatcherTimer { Interval = GlobalStaticConfiguration.PingMonitor_NotificationDelay };
+        _notificationTimer.Tick += NotificationTimer_Tick;
 
         InitializeProfileHost();
     }
@@ -526,11 +538,20 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     {
         if (e.NewItems != null)
             foreach (PingMonitorView host in e.NewItems)
+            {
                 host.ViewModel.PropertyChanged += HostViewModel_PropertyChanged;
+                host.ViewModel.StatusChanged += HostViewModel_StatusChanged;
+            }
 
         if (e.OldItems != null)
             foreach (PingMonitorView host in e.OldItems)
+            {
                 host.ViewModel.PropertyChanged -= HostViewModel_PropertyChanged;
+                host.ViewModel.StatusChanged -= HostViewModel_StatusChanged;
+
+                // A closed host is not notified anymore
+                _pendingStatusChanges.Remove(host.ViewModel);
+            }
 
         HostsChangeVersion++;
     }
@@ -550,6 +571,99 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
             return;
 
         HostsChangeVersion++;
+    }
+
+    /// <summary>
+    ///     Collects the status change of a host for the combined notification. A host that changes back before the
+    ///     notification is shown (e.g. down and up again) is removed - its status is the same as before.
+    /// </summary>
+    private void HostViewModel_StatusChanged(object sender, EventArgs e)
+    {
+        if (sender is not PingMonitorViewModel host)
+            return;
+
+        if (!_pendingStatusChanges.Remove(host))
+            _pendingStatusChanges.Add(host);
+
+        // Not restarted by further changes, so a notification is shown at the latest after the delay
+        if (!_notificationTimer.IsEnabled)
+            _notificationTimer.Start();
+    }
+
+    private void NotificationTimer_Tick(object sender, EventArgs e)
+    {
+        _notificationTimer.Stop();
+
+        var changes = _pendingStatusChanges.ToList();
+        _pendingStatusChanges.Clear();
+
+        ShowStatusNotification(changes);
+    }
+
+    /// <summary>
+    ///     Shows one notification for the status changes of the hosts (see settings): one host as before (title = host,
+    ///     line = IP address and status), several hosts one per line (up to three), otherwise the counters. Only up =
+    ///     up, only down = down, both = up and down.
+    /// </summary>
+    /// <param name="changes">Hosts whose status changed.</param>
+    private static void ShowStatusNotification(List<PingMonitorViewModel> changes)
+    {
+        var showPopup = SettingsManager.Current.PingMonitor_ShowNotificationPopup;
+        var playSound = SettingsManager.Current.PingMonitor_NotificationSound;
+
+        if (changes.Count == 0 || (!showPopup && !playSound))
+            return;
+
+        var up = changes.Count(x => x.IsReachable);
+        var down = changes.Count - up;
+
+        var status = NotificationStatusHelper.FromChanges(up, down, 0);
+
+        NotificationInfo notification;
+
+        if (changes.Count == 1)
+        {
+            var host = changes[0];
+
+            notification = new NotificationInfo(ApplicationName.PingMonitor, status, host.NotificationHostDisplay,
+                [GetNotificationLine(host, host.NotificationIPAddress)],
+                SettingsManager.Current.PingMonitor_NotificationCloseTime);
+        }
+        else
+        {
+            changes.Sort((x, y) => IPAddressHelper.CompareIPAddresses(x.IPAddress, y.IPAddress));
+
+            // "10.0.0.5 (server) · Down"
+            var lines = changes.Select(x => GetNotificationLine(x,
+                NotificationLine.FormatHost(x.IPAddress, DNSClientHelper.SanitizeHostname(x.Hostname)))).ToList();
+
+            var summary = new[]
+                {
+                    (Count: up, Format: Strings.XUp, Status: NotificationStatus.Up),
+                    (Count: down, Format: Strings.XDown, Status: NotificationStatus.Down)
+                }
+                .Where(x => x.Count > 0)
+                .Select(x => new NotificationLine(null, string.Format(x.Format, x.Count), x.Status)).ToList();
+
+            // The group if all hosts are in the same group, otherwise the tool
+            var groups = changes.Select(x => x.Group).Distinct().ToList();
+
+            notification = new NotificationInfo(ApplicationName.PingMonitor, status,
+                groups.Count == 1 ? groups[0] : Strings.PingMonitor, NotificationManager.FormatChanges(lines, summary),
+                SettingsManager.Current.PingMonitor_NotificationCloseTime);
+        }
+
+        NotificationManager.Show(notification, showPopup, playSound);
+    }
+
+    /// <summary>
+    ///     Line of a notification with the current status of the host (up / down).
+    /// </summary>
+    private static NotificationLine GetNotificationLine(PingMonitorViewModel host, string text)
+    {
+        return host.IsReachable
+            ? new NotificationLine(text, Strings.Up, NotificationStatus.Up)
+            : new NotificationLine(text, Strings.Down, NotificationStatus.Down);
     }
 
     #endregion

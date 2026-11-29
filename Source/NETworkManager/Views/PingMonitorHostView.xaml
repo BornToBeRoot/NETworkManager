@@ -393,16 +393,11 @@
                                     </ItemsControl.ItemsPanel>
                                 </ItemsControl>
                             </ScrollViewer>
-                            <TextBlock Grid.Column="0" Grid.Row="2"
-                                       Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}"
-                                       Text="{x:Static Member=localization:Strings.AddAHostToMonitor}"
-                                       Visibility="{Binding Path=Hosts.Count, Converter={StaticResource ResourceKey=IntZeroToVisibilityCollapsedConverter}}"
-                                       Style="{StaticResource ResourceKey=HeaderTextBlock}"
-                                       VerticalAlignment="Center"
-                                       HorizontalAlignment="Center"
-                                       TextWrapping="Wrap"
-                                       TextAlignment="Center"
-                                       Margin="10,0" />
+                            <icons:EmptyStateMessage Grid.Column="0" Grid.Row="2"
+                                                     Icon="Radar"
+                                                     Text="{x:Static Member=localization:Strings.AddAHostToMonitor}"
+                                                     Style="{StaticResource DefaultEmptyStateMessage}"
+                                                     Visibility="{Binding Path=Hosts.Count, Converter={StaticResource ResourceKey=IntZeroToVisibilityCollapsedConverter}}" />
                         </Grid>
                     </TabItem>
                 </TabControl>

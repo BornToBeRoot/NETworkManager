@@ -79,6 +79,9 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     // Status (up / down) with the notification thresholds, see PingMonitorStatusTracker
     private readonly PingMonitorStatusTracker _statusTracker = new();
 
+    // Minimum / average / maximum / jitter of all replies since the start
+    private readonly LatencyAccumulator _latency = new();
+
     // Wait time of the running pings (settings apply when the host is started)
     private int _waitTime = SettingsManager.Current.PingMonitor_WaitTime;
 
@@ -103,13 +106,13 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     /// otherwise the IP address as a fallback. Without a trailing dot (single-label name from DNS like
     /// "gateway." or a hostname entered with a dot).
     /// </summary>
-    private string NotificationHostDisplay =>
+    public string NotificationHostDisplay =>
         DNSClientHelper.SanitizeHostname(Hostname) is { Length: > 0 } hostname ? hostname : IPAddress.ToString();
 
     /// <summary>
     /// IP address in the line of a notification ("10.0.0.1 · Up"), null if the title already is the IP address.
     /// </summary>
-    private string NotificationIPAddress =>
+    public string NotificationIPAddress =>
         NotificationHostDisplay == IPAddress.ToString() ? null : IPAddress.ToString();
 
     /// <summary>
@@ -317,6 +320,51 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         }
     } = "-/-";
 
+    /// <summary>
+    /// Gets the lowest round-trip time since the start, e.g. "4 ms", "-/-" without a reply.
+    /// </summary>
+    public string MinimumTimeText => LatencyStatistics.FormatTime(_latency.Minimum);
+
+    /// <summary>
+    /// Gets the average round-trip time since the start, e.g. "12 ms", "-/-" without a reply.
+    /// </summary>
+    public string AverageTimeText => LatencyStatistics.FormatTime(_latency.Average);
+
+    /// <summary>
+    /// Gets the highest round-trip time since the start, e.g. "40 ms", "-/-" without a reply.
+    /// </summary>
+    public string MaximumTimeText => LatencyStatistics.FormatTime(_latency.Maximum);
+
+    /// <summary>
+    /// Gets the jitter (average difference of consecutive round-trip times) since the start, "-/-" with less than two
+    /// replies.
+    /// </summary>
+    public string JitterText => LatencyStatistics.FormatTime(_latency.Jitter);
+
+    /// <summary>
+    /// Gets the tooltip of the counters: minimum, average, maximum and jitter since the start.
+    /// </summary>
+    public string StatisticsToolTip =>
+        $"{Strings.Minimum}: {MinimumTimeText}{Environment.NewLine}{Strings.AverageTime}: {AverageTimeText}{Environment.NewLine}{Strings.Maximum}: {MaximumTimeText}{Environment.NewLine}{Strings.Jitter}: {JitterText}";
+
+    /// <summary>
+    /// Raises the change notifications of the statistics (after a reply or a reset).
+    /// </summary>
+    private void OnStatisticsChanged()
+    {
+        OnPropertyChanged(nameof(MinimumTimeText));
+        OnPropertyChanged(nameof(AverageTimeText));
+        OnPropertyChanged(nameof(MaximumTimeText));
+        OnPropertyChanged(nameof(JitterText));
+        OnPropertyChanged(nameof(StatisticsToolTip));
+    }
+
+    /// <summary>
+    /// Occurs when the host went up or down (after the thresholds; not for the initial status). The Ping Monitor shows
+    /// one notification for the changes of all hosts within a short time.
+    /// </summary>
+    public event EventHandler StatusChanged;
+
     private ObservableCollection<LvlChartsDefaultInfo> _pingValues;
 
     /// <summary>
@@ -506,6 +554,24 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     }
 
     /// <summary>
+    /// Gets the command to open the host in another application (e.g. Port Scanner, Remote Desktop).
+    /// </summary>
+    public ICommand RedirectDataToApplicationCommand => new RelayCommand(RedirectDataToApplicationAction);
+
+    private void RedirectDataToApplicationAction(object name)
+    {
+        if (name is not ApplicationName applicationName)
+            return;
+
+        // The hostname (without a trailing dot from DNS), otherwise the IP address
+        var host = DNSClientHelper.SanitizeHostname(Hostname) is { Length: > 0 } hostname
+            ? hostname
+            : IPAddress.ToString();
+
+        NavigationManager.Open(new ApplicationRequest(applicationName) { Target = host });
+    }
+
+    /// <summary>
     /// Gets the command to export the ping monitoring results of this host.
     /// </summary>
     public ICommand ExportCommand => new RelayCommand(_ => ExportAction());
@@ -568,6 +634,8 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         Lost = 0;
         PacketLoss = 0;
         TimeText = "-/-";
+        _latency.Reset();
+        OnStatisticsChanged();
 
         // The status is established again (silently, pending until then). IsReachable is cleared too, so the state of
         // the previous run can't linger.
@@ -723,9 +791,16 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         var success = e.Args.Status == IPStatus.Success;
 
         if (success)
+        {
             Received++;
+
+            _latency.Add(e.Args.Time);
+            OnStatisticsChanged();
+        }
         else
+        {
             Lost++;
+        }
 
         var change = _statusTracker.Add(success, SettingsManager.Current.PingMonitor_NotificationSuccessThreshold,
             SettingsManager.Current.PingMonitor_NotificationFailureThreshold);
@@ -737,18 +812,9 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
             IsPending = false;
         }
 
-        // The initial status is established silently, only later changes are notified
+        // The initial status is established silently, only later changes are notified (combined by the Ping Monitor)
         if (change is PingMonitorStatusChange.Up or PingMonitorStatusChange.Down)
-        {
-            var status = change == PingMonitorStatusChange.Up ? NotificationStatus.Up : NotificationStatus.Down;
-
-            NotificationManager.Show(new NotificationInfo(ApplicationName.PingMonitor, status,
-                    NotificationHostDisplay,
-                    [new NotificationLine(NotificationIPAddress, status == NotificationStatus.Up ? Strings.Up : Strings.Down, status)],
-                    SettingsManager.Current.PingMonitor_NotificationCloseTime),
-                SettingsManager.Current.PingMonitor_ShowNotificationPopup,
-                SettingsManager.Current.PingMonitor_NotificationSound);
-        }
+            StatusChanged?.Invoke(this, EventArgs.Empty);
 
         var timeInfo = new LvlChartsDefaultInfo(e.Args.Timestamp, success ? e.Args.Time : double.NaN);
 

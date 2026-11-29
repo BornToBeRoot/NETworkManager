@@ -97,6 +97,9 @@ Release date: **xx.xx.2026**
 
 - A host that is already monitored in the same group (same IP address) is not added again, a message lists the skipped hosts. The same IP address can still be monitored in another group (e.g. of a profile).
 
+- Status changes of several hosts within one second (e.g. an uplink outage) are shown as one notification instead of one per host: up to three hosts one per line (`10.0.0.5 (server) · Down`), otherwise the counters (e.g. `12 Down`), with the group as title if all hosts are in the same group. A host that goes down and up again within this second is not notified. The sound is played once per notification. See [Notifications](../application/ping-monitor.md#notifications).
+- New actions in the context menu of a host: **Pause** / **Resume**, **Close** and open the host (hostname, otherwise IP address) in **Port Scanner**, **Traceroute**, **DNS Lookup**, **Remote Desktop**, **PowerShell**, **PuTTY** and **TigerVNC**. See [Context menu](../application/ping-monitor.md#context-menu).
+- Minimum, average and maximum round-trip time and the jitter of all replies since the host was started: in the tooltip of the counters (received, lost, packet loss) and in **Copy**.
 ## Bug Fixes
 
 **Tabs**

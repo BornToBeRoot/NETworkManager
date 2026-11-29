@@ -71,17 +71,25 @@ Click/tap the **⋮** icon on the right of a group header to open its action men
 
 Right-click a monitored host (anywhere except the chart) to open the context menu:
 
-| Action        | Description                                      |
-| ------------- | ------------------------------------------------- |
-| **Copy**      | Copies the selected information to the clipboard |
-| **Export...** | Exports the results of the host to a file        |
+| Action | Description |
+| ------ | ----------- |
+| **Pause** / **Resume** | Pauses or resumes pinging the host |
+| **Close** | Stops and removes the host |
+| **Port Scanner**, **Traceroute**, **DNS Lookup**, **Remote Desktop**, **PowerShell**, **PuTTY**, **TigerVNC** | Opens the host (hostname, otherwise IP address) in the tool |
+| **Copy** | Copies the selected information to the clipboard (incl. minimum, average and maximum time and jitter) |
+| **Export...** | Exports the results of the host to a file |
+
+### Statistics
+
+The header of a host shows the received and lost pings, the packet loss and the time of the last ping (`-/-` without a reply, `<1 ms` below one millisecond). Hover over the counters to see the minimum, average and maximum round-trip time and the jitter (average difference between the times of consecutive replies) of all replies since the host was started or resumed.
 
 ### Notifications
 
 When a monitored host changes its reachability state (up → down or down → up), a small notification popup can appear in the bottom-right corner of the primary screen, optionally accompanied by a system sound.
 
 - The header shows the tool that sent the notification (**Ping Monitor** with its icon) and the time; below it a status icon (green when the host is up, red when it is down), the hostname (or the IP address as a fallback) and a line with the IP address and the status in its color (e.g. `10.0.0.1 · Up` / `10.0.0.1 · Down`; only the status if the title is the IP address). The [IP Scanner](./ip-scanner#show-notification-popup-on-changes) and the [Port Scanner](./port-scanner#show-notification-popup-on-changes) use the same notification.
-- Multiple notifications **stack** upwards, so several hosts changing state at once are all visible.
+- Status changes of several hosts within one second (e.g. an uplink outage) are shown as **one notification**: up to three hosts one per line (e.g. `10.0.0.5 (server) · Down`), otherwise the counters (e.g. `12 Down`). The title is the group if all hosts are in the same group, otherwise **Ping Monitor**. A host that changes back within this second (e.g. down and up again) is not notified.
+- Multiple notifications **stack** upwards.
 - **Click anywhere** on a notification to bring the main window to the front and open the **Ping Monitor**. Use the **×** button to dismiss a single notification without opening the main window.
 - Each notification closes automatically after a configurable [duration](#display-duration-seconds); a thin progress bar at the bottom shows the remaining time.
 - To avoid noise from flapping hosts, a state change is only reported after a configurable number of consecutive successes ([Success threshold](#success-threshold)) or failures ([Failure threshold](#failure-threshold)).
@@ -89,7 +97,7 @@ When a monitored host changes its reachability state (up → down or down → up
 
 :::note
 
-When many hosts change state at almost the same time (for example, when an uplink goes down and all hosts time out together), every host still shows its own popup, but the sound is played only once within a short interval to avoid an overlapping cacophony.
+The sound is played once per notification (and only once within a short interval if several notifications are shown).
 
 :::
 
