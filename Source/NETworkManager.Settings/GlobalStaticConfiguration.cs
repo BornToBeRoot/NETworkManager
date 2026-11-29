@@ -106,7 +106,7 @@ public static class GlobalStaticConfiguration
     // Transparency of the main window, the windows of dragged-out tabs, the status window and the notifications
     // (percent, 0 = opaque); more than 30 % makes the texts hard to read
     public static bool Appearance_UseTransparency => false;
-    public static int Appearance_Transparency => 10; // %
+    public static int Appearance_Transparency => 5; // %
     public static int Appearance_TransparencyMin => 1; // %
     public static int Appearance_TransparencyMax => 30; // %
 

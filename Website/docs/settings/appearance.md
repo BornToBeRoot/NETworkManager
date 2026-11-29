@@ -113,7 +113,7 @@ Transparency of the windows in percent. Higher values make the texts harder to r
 
 **Type:** `Integer` [Min `1`, Max `30`]
 
-**Default:** `10`
+**Default:** `5`
 
 ### Use custom themes
 
