@@ -972,8 +972,8 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
 
     /// <summary>
     ///     Shows one notification for the status changes of the hosts (see settings): one host as before (title = host,
-    ///     line = IP address and status), several hosts one per line (up to three), otherwise the counters. Only up =
-    ///     up, only down = down, both = up and down.
+    ///     line = IP address and status), several hosts one per line, the hosts that are down first; hosts that don't
+    ///     fit (more than six lines) as "(+47 more) · Down". Only up = up, only down = down, both = up and down.
     /// </summary>
     /// <param name="changes">Hosts whose status changed.</param>
     private static void ShowStatusNotification(List<PingMonitorViewModel> changes)
@@ -1001,25 +1001,20 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         }
         else
         {
-            changes.Sort((x, y) => IPAddressHelper.CompareIPAddresses(x.IPAddress, y.IPAddress));
+            // The hosts that are down first (what needs attention), then by IP address
+            changes.Sort((x, y) => x.IsReachable != y.IsReachable
+                ? x.IsReachable.CompareTo(y.IsReachable)
+                : IPAddressHelper.CompareIPAddresses(x.IPAddress, y.IPAddress));
 
-            // "10.0.0.5 (server) · Down"
+            // "10.0.0.5 (server) · Down", the hosts that don't fit as "(+47 more) · Down"
             var lines = changes.Select(x => GetNotificationLine(x,
                 NotificationLine.FormatHost(x.IPAddress, DNSClientHelper.SanitizeHostname(x.Hostname)))).ToList();
-
-            var summary = new[]
-                {
-                    (Count: up, Format: Strings.XUp, Status: NotificationStatus.Up),
-                    (Count: down, Format: Strings.XDown, Status: NotificationStatus.Down)
-                }
-                .Where(x => x.Count > 0)
-                .Select(x => new NotificationLine(null, string.Format(x.Format, x.Count), x.Status)).ToList();
 
             // The group if all hosts are in the same group, otherwise the tool
             var groups = changes.Select(x => x.Group).Distinct().ToList();
 
             notification = new NotificationInfo(ApplicationName.PingMonitor, status,
-                groups.Count == 1 ? groups[0] : Strings.PingMonitor, NotificationManager.FormatChanges(lines, summary),
+                groups.Count == 1 ? groups[0] : Strings.PingMonitor, NotificationManager.LimitLines(lines),
                 SettingsManager.Current.PingMonitor_NotificationCloseTime);
         }
 
