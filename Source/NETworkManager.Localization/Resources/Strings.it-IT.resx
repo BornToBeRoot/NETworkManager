@@ -2539,13 +2539,13 @@ Prova un altro servizio o usa quello predefinito...</value>
     <value>Soglia successo operazione</value>
   </data>
   <data name="HelpMessage_NotificationSuccessThreshold" xml:space="preserve">
-    <value>Numero ping consecutivi riusciti necessari prima che venga visualizzata la notifica 'Host attivo'. Valori più alti riducono il rumore prodotto dallo collisione degli host.</value>
+    <value>Number of consecutive successful pings required before a host is shown as up (status icon, group counters) and a "Host is up" notification is shown. Higher values reduce noise from flapping hosts.</value>
   </data>
   <data name="NotificationFailureThreshold" xml:space="preserve">
     <value>Soglia fallimento operazione</value>
   </data>
   <data name="HelpMessage_NotificationFailureThreshold" xml:space="preserve">
-    <value>Numero ping consecutivi non riusciti (timeout) necessari prima che venga visualizzata la notifica 'Host non attivo'. Valori più alti riducono il rumore prodotto dalla collisione degli host.</value>
+    <value>Number of consecutive failed pings (timeouts) required before a host is shown as down (status icon, group counters) and a "Host is down" notification is shown. Higher values reduce noise from flapping hosts.</value>
   </data>
   <data name="NotificationDurationInSeconds" xml:space="preserve">
     <value>Durata visualizzazione (secondi)</value>
@@ -6012,5 +6012,42 @@ Own row: above the speed test.</value>
     <value>Starting with Windows 11 24H2, you’ll need to allow access to the Wi-Fi adapter.
 
 Open Windows Settings &gt; Privacy &amp; security &gt; Location and enable access for Desktop Apps / NETworkManager. The widget shows the connection a few seconds later, a restart is not needed.</value>
+  </data>
+  <data name="PingMonitorManyHostsMessage" xml:space="preserve">
+    <value>{0} hosts will be added. Each host is pinged continuously and has its own chart, this needs a lot of resources.
+
+Do you want to add the hosts?</value>
+  </data>
+  <data name="PingMonitorTooManyHostsMessage" xml:space="preserve">
+    <value>{0} hosts cannot be monitored at once (maximum {1}). Split the input into smaller ranges.</value>
+  </data>
+  <data name="HistoryInHours" xml:space="preserve">
+    <value>History (hours)</value>
+  </data>
+  <data name="HelpMessage_PingMonitorHistoryHours" xml:space="preserve">
+    <value>Pings older than this are removed from the history of a host (export, chart when returning to live mode). The counters (received, lost, packet loss) include all pings since the host was started.</value>
+  </data>
+  <data name="TheFollowingHostsAreAlreadyMonitoredInThisGroup" xml:space="preserve">
+    <value>The following hosts are already monitored in this group:</value>
+  </data>
+  <data name="PauseAll" xml:space="preserve">
+    <value>Pause all</value>
+  </data>
+  <data name="ResumeAll" xml:space="preserve">
+    <value>Resume all</value>
+  </data>
+  <data name="XHosts" xml:space="preserve">
+    <value>{0} Hosts</value>
+  </data>
+  <data name="CloseAllHostsMessage" xml:space="preserve">
+    <value>{0} hosts will be stopped and removed.
+
+Do you want to close all hosts?</value>
+  </data>
+  <data name="MonitoredHosts" xml:space="preserve">
+    <value>Monitored hosts</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Actions</value>
   </data>
 </root>

@@ -2518,13 +2518,13 @@ ist deaktiviert!</value>
     <value>Erfolgsschwelle</value>
   </data>
   <data name="HelpMessage_NotificationSuccessThreshold" xml:space="preserve">
-    <value>Anzahl aufeinanderfolgender erfolgreicher Pings, die erforderlich sind, bevor eine "Host ist erreichbar"-Benachrichtigung angezeigt wird. Höhere Werte reduzieren Rauschen durch flappernde Hosts.</value>
+    <value>Number of consecutive successful pings required before a host is shown as up (status icon, group counters) and a "Host is up" notification is shown. Higher values reduce noise from flapping hosts.</value>
   </data>
   <data name="NotificationFailureThreshold" xml:space="preserve">
     <value>Fehlerschwelle</value>
   </data>
   <data name="HelpMessage_NotificationFailureThreshold" xml:space="preserve">
-    <value>Anzahl aufeinanderfolgender fehlgeschlagener Pings (Timeouts), die erforderlich sind, bevor eine "Host ist nicht erreichbar"-Benachrichtigung angezeigt wird. Höhere Werte reduzieren Rauschen durch flappernde Hosts.</value>
+    <value>Number of consecutive failed pings (timeouts) required before a host is shown as down (status icon, group counters) and a "Host is down" notification is shown. Higher values reduce noise from flapping hosts.</value>
   </data>
   <data name="NotificationDurationInSeconds" xml:space="preserve">
     <value>Anzeigedauer (Sekunden)</value>
@@ -5914,5 +5914,42 @@ Eigene Zeile: über dem Geschwindigkeitstest</value>
     <value>Ab Windows 11 24H2 müssen Sie den Zugriff auf den WLAN-Adapter erlauben.
 
 Öffnen Sie Windows-Einstellungen &gt; Datenschutz und Sicherheit &gt; Standort und aktivieren Sie den Zugriff für Desktop-Apps / NETworkManager. Das Widget zeigt die Verbindung einige Sekunden später an, ein Neustart ist nicht nötig.</value>
+  </data>
+  <data name="PingMonitorManyHostsMessage" xml:space="preserve">
+    <value>{0} hosts will be added. Each host is pinged continuously and has its own chart, this needs a lot of resources.
+
+Do you want to add the hosts?</value>
+  </data>
+  <data name="PingMonitorTooManyHostsMessage" xml:space="preserve">
+    <value>{0} hosts cannot be monitored at once (maximum {1}). Split the input into smaller ranges.</value>
+  </data>
+  <data name="HistoryInHours" xml:space="preserve">
+    <value>History (hours)</value>
+  </data>
+  <data name="HelpMessage_PingMonitorHistoryHours" xml:space="preserve">
+    <value>Pings older than this are removed from the history of a host (export, chart when returning to live mode). The counters (received, lost, packet loss) include all pings since the host was started.</value>
+  </data>
+  <data name="TheFollowingHostsAreAlreadyMonitoredInThisGroup" xml:space="preserve">
+    <value>The following hosts are already monitored in this group:</value>
+  </data>
+  <data name="PauseAll" xml:space="preserve">
+    <value>Pause all</value>
+  </data>
+  <data name="ResumeAll" xml:space="preserve">
+    <value>Resume all</value>
+  </data>
+  <data name="XHosts" xml:space="preserve">
+    <value>{0} Hosts</value>
+  </data>
+  <data name="CloseAllHostsMessage" xml:space="preserve">
+    <value>{0} hosts will be stopped and removed.
+
+Do you want to close all hosts?</value>
+  </data>
+  <data name="MonitoredHosts" xml:space="preserve">
+    <value>Monitored hosts</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Actions</value>
   </data>
 </root>
