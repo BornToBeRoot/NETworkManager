@@ -68,7 +68,6 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     private CancellationTokenSource _cancellationTokenSource;
     private HostMonitor _hostMonitor;
     private int _maxPingValues;
-    private int _sessionId;
     private bool _updatingAxisFromCode;
 
     public readonly Guid HostId;
@@ -622,8 +621,6 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         IsRunning = true;
         IsLiveMode = true;
 
-        _sessionId++;
-
         // Reset history
         _pingInfoList = [];
 
@@ -886,6 +883,9 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     /// </summary>
     public void Cleanup()
     {
+        // Late events of the (stopped) monitor are ignored
+        _hostMonitor = null;
+
         SettingsManager.Current.PropertyChanged -= SettingsManager_PropertyChanged;
         AppearanceManager.ThemeResourcesChanged -= AppearanceManager_ThemeResourcesChanged;
     }
