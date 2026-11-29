@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
-description: "Monitor the reachability of one or multiple hosts with continuous ICMP echo requests. NETworkManager Ping Monitor tracks uptime and latency in real time."
-keywords: [NETworkManager, ping monitor, ICMP ping, host monitoring, network uptime, latency monitor, continuous ping]
+description: "Monitor the reachability of one or multiple hosts with continuous ICMP echo requests or TCP connections to a port. NETworkManager Ping Monitor tracks uptime and latency in real time."
+keywords: [NETworkManager, ping monitor, ICMP ping, TCP ping, TCP port monitor, host monitoring, network uptime, latency monitor, continuous ping]
 ---
 
 # Ping Monitor
@@ -55,6 +55,21 @@ Below the header and in every group header: `12 Hosts · ● 10 Up · ● 1 Down
 
 The **⋮** of a group header (or a right-click on it) opens the same actions for the group: **Start group**, **Pause group**, **Expand all** / **Collapse all**, **Close group**.
 
+### Protocol and port {#protocol-and-port}
+
+The **Protocol** drop-down next to the host input selects how the hosts are checked:
+
+- **ICMP** (default): an echo request (ping), like the `ping` command.
+- **TCP**: a connection to a port, for hosts that block ICMP or to check a service. The **Port** input (only shown for TCP) takes one port (`443` or `443/tcp`) or the name of a [port profile](#settings-port-profiles) (e.g. `HTTPS`), with the recently used ports and `Tab` to complete the name of a port profile.
+
+One port per host - the Ping Monitor shows whether a host (or service) is up, it is not a port scanner. To check several ports of a host, add it once per port; the same host with another port (or with ICMP) is another entry. The tag of a host shows its check (`icmp` or `443/tcp`).
+
+A connection to an open port is up, the time shown is the time to connect. A closed port (the host refused the connection) is down and the tooltip of the status icon shows **Port closed**. No answer (timeout, filtered port, host unreachable) is down too.
+
+The protocol and the port used to add the hosts are the defaults of the next input (`443` until a port was used).
+
+The export of a TCP host has the columns `Timestamp`, `IPAddress`, `Hostname`, `Port`, `Status` and `Time` (no `TTL` and `Bytes` - there is no ICMP packet), the export of an ICMP host is unchanged.
+
 ### Host view
 
 The header of a host shows:
@@ -97,9 +112,15 @@ ping 10.0.0.1
 ping 10.0.0.1; 10.0.0.2; server-01
 ping 10.0.0.0/29; !10.0.0.1
 ping @server-01
+ping 10.0.0.1 443
+ping 10.0.0.1 443/tcp
+ping 10.0.0.1; server-01 https
+ping 10.0.0.1 "WinRM (HTTPS)"
 ```
 
-The hosts are added and pinged; `Shift+Enter` only fills in the input. A profile (`@profile`) adds its host to the group of the profile.
+The hosts are added and pinged; `Shift+Enter` only fills in the input. A profile (`@profile`) adds its host with the [protocol](#protocol) and port of the profile or of its [group](#group), otherwise with the protocol and port of the input.
+
+Without a port the hosts are checked with ICMP. A port (`443`, `443/tcp`) or the name of a [port profile](#settings-port-profiles) after the hosts is checked with TCP (case-insensitive, a name with spaces in quotes); the port profiles are suggested after the host.
 
 ## Profile
 
@@ -130,15 +151,76 @@ Hostname, IP address or range to ping (same formats as the [input](#example-inpu
 - `server-01.borntoberoot.net`
 - `1.1.1.1`
 
+### Protocol
+
+Protocol of the checks. Only used if the checkbox is enabled (then also the [port](#port) for TCP), otherwise the [protocol and port of the group](#protocol-1) are used (if set there), otherwise the protocol and port of the input.
+
+**Type:** `NETworkManager.Models.Network.HostMonitorMethod`
+
+**Default:** `ICMP`
+
+**Possible values:**
+
+- `ICMP`
+- `TCP`
+
+### Port
+
+Port of the TCP check: a port (`443` or `443/tcp`) or the name of a [port profile](#settings-port-profiles) (selectable in the list). Only used if the protocol is overridden and is `TCP` (then the port is required).
+
+**Type:** `String`
+
+**Default:** `Empty`
+
+**Example:**
+
+- `443`
+- `22/tcp`
+- `HTTPS`
+
+:::note
+
+A port profile is referenced by the profile, so changes to the port profile apply to the profile, also if it is renamed. Its port is saved with the profile as well: if the port profile can't be found (it was deleted, or the profile file is shared from another computer - port profiles are saved in the settings of each computer), the saved port is used and a note is shown.
+
+:::
+
+## Group
+
+### Protocol
+
+Protocol of the checks for the profiles of the group that don't override it (with the [port](#port-1) for TCP). If neither the profile nor the group overrides the protocol, the protocol and port of the input are used.
+
+**Type:** `NETworkManager.Models.Network.HostMonitorMethod`
+
+**Default:** `ICMP`
+
+**Possible values:**
+
+- `ICMP`
+- `TCP`
+
+### Port
+
+Port of the TCP check for the profiles of the group, like the [port of a profile](#port): a port or the name of a [port profile](#settings-port-profiles). Only used if the protocol is overridden and is `TCP` (then the port is required).
+
+**Type:** `String`
+
+**Default:** `Empty`
+
+**Example:**
+
+- `22`
+- `RDP`
+
 ## Settings
 
 :::note
 
-The settings of the ping (timeout, buffer, TTL, don't fragment, wait time) apply when a host is added or resumed.
+The settings of the ping (timeout, buffer, TTL, don't fragment, wait time of the protocol) apply when a host is added or resumed.
 
 :::
 
-### Timeout (ms)
+### Timeout (ms) for ICMP {#settings-icmp-timeout}
 
 Time in milliseconds to wait for a reply, after which the ping counts as lost.
 
@@ -170,13 +252,33 @@ Don't fragment the ICMP packet.
 
 **Default:** `Enabled`
 
-### Time (ms) to wait between each ping
+### Timeout (ms) for TCP {#settings-tcp-timeout}
 
-Time in milliseconds to wait between each ping.
+Time in milliseconds to wait for the connection of a TCP check. A port that does not answer within this time is down.
+
+**Type:** `Integer` [Min `100`, Max `15000`]
+
+**Default:** `4000`
+
+### Time (ms) to wait between each ping for ICMP {#settings-icmp-wait-time}
+
+Time in milliseconds to wait between each ping (ICMP).
+
+### Time (ms) to wait between each TCP check {#settings-tcp-wait-time}
+
+Time in milliseconds to wait between each TCP check. The default is 1000 ms; a shorter wait is fine for hosts you run, but a web service receives one connection per check.
 
 **Type:** `Integer` [Min `100`, Max `15000`]
 
 **Default:** `1000`
+
+### Port profiles {#settings-port-profiles}
+
+Named ports of the TCP checks (e.g. `HTTPS` = `443/tcp`), one port each. A port profile can be entered by its name instead of a port (case-insensitive) in the port input, the profiles, the groups and the run command, so the name must be unique and must not be a port (e.g. `443` or `443/tcp`). Profiles and groups refer to a port profile by an internal ID, so they still find it after a rename.
+
+Add a port profile with **Add...**, edit it with the context menu, `F2` or a double-click, and delete one or several with the context menu or `Del`.
+
+**Default:** `DNS` (53), `HTTP` (80), `HTTPS` (443), `SSH` (22), `Telnet` (23), `SMTP` (25), `LDAP` (389), `LDAPS` (636), `SMB` (445), `RDP` (3389), `WinRM` (5985), `WinRM (HTTPS)` (5986)
 
 ### Chart time (seconds)
 
@@ -244,7 +346,8 @@ Time in seconds the notification popup is shown before it closes automatically.
 
 ## Troubleshooting and limits
 
-- A host that blocks ICMP (e.g. Windows with the firewall enabled, many cloud servers) is shown as down although it is reachable. Check it with the [Port Scanner](./port-scanner).
+- A host that blocks ICMP (e.g. Windows with the firewall enabled, many cloud servers) is shown as down although it is reachable. Check it with [TCP](#protocol-and-port) on a port it answers (e.g. `RDP` (3389) or `HTTPS` (443)), or find its open ports with the [Port Scanner](./port-scanner).
+- A TCP check of a port that a firewall drops (no answer) is down after the [TCP timeout](#settings-tcp-timeout); a closed port (the host answers with a reset) is down at once and shown as **Port closed**.
 - A hostname is resolved once when it is added (see [preferred protocol](../settings/network.md#preffered-protocol-when-resolving-hostnames)); a later DNS change is not noticed - add the host again. The hostname is shown as entered; the DNS name (PTR) is only looked up for an IP address.
 - A ping that fails with an error (e.g. the network adapter is disabled) counts as lost; the host keeps being pinged.
 - A host on a slow link (e.g. VPN, mobile) may need a higher [timeout](#timeout-ms); brief losses only cause a notification after the [Failure threshold](#failure-threshold).

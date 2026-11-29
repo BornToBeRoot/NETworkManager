@@ -33,7 +33,7 @@ The input is validated like the input field of the feature (e.g. a valid host or
 | [`networkinterface`](./application/network-interface.md#run-command) |                    | `[@profile]`                        | `networkinterface @home`                 |
 | [`ipscanner`](./application/ip-scanner.md#run-command)               | `ipscan`           | `<range>`                           | `ipscan 10.0.0.0/24`                     |
 | [`portscanner`](./application/port-scanner.md#run-command)           | `portscan`         | `<hosts> <ports\|port profiles>`    | `portscan 10.0.0.1 webserver;22`         |
-| [`pingmonitor`](./application/ping-monitor.md#run-command)           | `ping`             | `<hosts>`                           | `ping 10.0.0.1; 10.0.0.2`                |
+| [`pingmonitor`](./application/ping-monitor.md#run-command)           | `ping`             | `<hosts> [<port>\|<port profile>]`   | `ping 10.0.0.1; 10.0.0.2`, `ping 10.0.0.1 443`, `ping 10.0.0.1 https` |
 | [`traceroute`](./application/traceroute.md#run-command)              | `trace`, `tracert` | `<host>`                            | `trace borntoberoot.net`                 |
 | [`dnslookup`](./application/dns-lookup.md#run-command)               | `dns`, `nslookup`  | `<hosts> [server] [type]`           | `dns borntoberoot.net 1.1.1.1 aaaa`      |
 | [`remotedesktop`](./application/remote-desktop.md#run-command)       | `rdp`, `mstsc`     | `<host[:port]>`                     | `rdp server-01`                          |
