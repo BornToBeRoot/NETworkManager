@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using NETworkManager.Utilities;
 
 namespace NETworkManager.Models.RunCommand;
 
@@ -37,11 +36,10 @@ public sealed class RunCommandDefinition
     public bool SupportsTarget { get; init; }
 
     /// <summary>
-    ///     How a URL as target is converted, like a URL pasted into the input of the application: the host for the
-    ///     host tools (e.g. "trace https://borntoberoot.net/docs" traces "borntoberoot.net"), the query of an RDAP link
-    ///     for RDAP.
+    ///     The target is a host (or a list / range of hosts): a URL is converted to its host (e.g. "trace
+    ///     https://borntoberoot.net/docs" traces "borntoberoot.net"), like a URL pasted into the host input.
     /// </summary>
-    public UrlConversion TargetUrlConversion { get; init; }
+    public bool TargetIsHost { get; init; }
 
     /// <summary>
     ///     The command accepts a profile ("@name") instead of a target.

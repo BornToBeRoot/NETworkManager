@@ -65,7 +65,7 @@
                        Text="{x:Static localization:Strings.Host}"
                        Style="{StaticResource CenterTextBlock}" />
             <ComboBox Grid.Column="2" Grid.Row="0"
-                      controls:PasteBehavior.ConvertUrls="Host"
+                      controls:PasteBehavior.ConvertUrlsToHosts="True"
                       Grid.ColumnSpan="5"
                       x:Name="ComboBoxHost"
                       Height="{Binding ElementName=ComboBoxOid, Path=ActualHeight}"

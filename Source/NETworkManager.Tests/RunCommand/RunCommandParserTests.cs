@@ -1,6 +1,5 @@
 ﻿using NETworkManager.Models;
 using NETworkManager.Models.RunCommand;
-using NETworkManager.Utilities;
 using Xunit;
 
 namespace NETworkManager.Tests.RunCommand;
@@ -28,8 +27,7 @@ public class RunCommandParserTests
         new()
         {
             Type = RunCommandType.Application, Application = ApplicationName.DNSLookup, Command = "dnslookup",
-            Aliases = ["dns", "nslookup"], SupportsTarget = true, TargetUrlConversion = UrlConversion.Host,
-            SupportsProfile = true,
+            Aliases = ["dns", "nslookup"], SupportsTarget = true, TargetIsHost = true, SupportsProfile = true,
             Argument = RunCommandArgument.DNSServer, Types = ["a", "aaaa", "cname", "ptr"],
             SyntaxParts =
             [

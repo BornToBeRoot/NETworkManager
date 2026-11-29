@@ -41,7 +41,7 @@ With the type **Auto** (default), the type is detected from the query: IP addres
 | ASN        | `AS13335`        | Query an AS number (`13335`, `AS13335` and asdot like `1.10` work)  |
 | Entity     | `ORG-RIEN1-RIPE` | Query an entity (organization, contact) by its handle. For an organization, some registries (e.g. RIPE) also return its networks and AS numbers |
 
-A pasted URL (e.g. `https://borntoberoot.net/docs`) is converted to its host, an RDAP link to its query (e.g. `https://rdap.arin.net/registry/ip/1.1.1.1` → `1.1.1.1`, `https://rdap.org/domain/borntoberoot.net` → `borntoberoot.net`).
+A pasted URL (e.g. `https://borntoberoot.net/docs`) is converted to its host.
 
 ### Export
 

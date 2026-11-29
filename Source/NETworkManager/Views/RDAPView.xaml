@@ -505,7 +505,7 @@
                            Style="{DynamicResource DefaultTextBlock}"
                            VerticalAlignment="Center" />
                 <ComboBox Grid.Column="2"
-                          controls:PasteBehavior.ConvertUrls="RDAPQuery"
+                          controls:PasteBehavior.ConvertUrlsToHosts="True"
                           x:Name="ComboBoxQuery" ItemsSource="{Binding QueryHistoryView}"
                           mah:TextBoxHelper.Watermark="{Binding QueryType, Converter={StaticResource RDAPQueryTypeToWatermarkConverter}}" FontFamily="{StaticResource Fonts.Family.Mono}"
                           IsReadOnly="{Binding IsRunning}"

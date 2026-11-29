@@ -39,7 +39,7 @@
             <TextBlock Grid.Column="0" Grid.Row="2" Text="{x:Static localization:Strings.Host}" />
             <!-- Required (validated like the Ping Monitor input); the default gateway is a setting, not a target -->
             <TextBox x:Name="TextBoxHost" Grid.Column="2" Grid.Row="2" Style="{StaticResource DefaultTextBox}"
-                     controls:PasteBehavior.ConvertUrls="Host"
+                     controls:PasteBehavior.ConvertUrlsToHosts="True"
                      mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleHostnameOrIPAddress}"
                      FontFamily="{StaticResource Fonts.Family.Mono}">
                 <TextBox.Text>

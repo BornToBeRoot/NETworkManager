@@ -20,7 +20,7 @@ command @profile
 ```
 
 - **Command:** Name or alias of the feature (e.g. `dnslookup` or `dns`), see [Commands](#commands). Without a target, the feature is only opened.
-- **Target:** Host(s), IP range, query or URL, depending on the feature. Lists are separated with `;` as everywhere in NETworkManager, spaces around `;` are allowed (e.g. `ping 10.0.0.1; 10.0.0.2`). A URL as target of a command that takes a host is converted to its host (e.g. `trace https://borntoberoot.net/docs` traces `borntoberoot.net`), an RDAP link for `rdap` to its query (e.g. `rdap https://rdap.arin.net/registry/ip/1.1.1.1` queries `1.1.1.1`).
+- **Target:** Host(s), IP range, query or URL, depending on the feature. Lists are separated with `;` as everywhere in NETworkManager, spaces around `;` are allowed (e.g. `ping 10.0.0.1; 10.0.0.2`). A URL as target of a command that takes a host is converted to its host (e.g. `trace https://borntoberoot.net/docs` traces `borntoberoot.net`).
 - **Argument** and **type:** Additional values of some features (e.g. DNS server and record type of the DNS lookup), in any order after the target. A value with spaces is written in quotes (e.g. `dns borntoberoot.net "Google Public DNS" aaaa`).
 - **Profile:** `@` at the beginning of the target, followed by the name of a profile, runs the profile with its settings (e.g. `rdp @server-01`). Only profiles that are enabled for the feature can be used. The name can contain spaces (e.g. `rdp @Web Server 01`). If several profiles have the same name, an error is shown; select the profile in the [suggestions](#suggestions), which show its group.
 

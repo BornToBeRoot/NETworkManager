@@ -219,7 +219,7 @@ public static class RunCommandManager
 
     /// <summary>
     ///     Gets the applications that are suggested for a target. A URL: the Web Console, then the applications of its
-    ///     host (e.g. "trace https://borntoberoot.net/docs", see <see cref="RunCommandDefinition.TargetUrlConversion" />), so a
+    ///     host (e.g. "trace https://borntoberoot.net/docs", see <see cref="RunCommandDefinition.TargetIsHost" />), so a
     ///     host without a domain gets no tools for public hosts.
     /// </summary>
     private static IEnumerable<ApplicationName> GetTargetApplications(string target, RunCommandTargetKind kind)
@@ -625,13 +625,9 @@ public static class RunCommandManager
             Command = application.ToString().ToLowerInvariant(),
             Aliases = aliases,
             SupportsTarget = supportsTarget,
-            // Like the input of the application: RDAP links for RDAP, the host for the host tools (also the Port
-            // Scanner, which is not suggested for a host)
-            TargetUrlConversion = !supportsTarget ? UrlConversion.None
-                : application == ApplicationName.RDAP ? UrlConversion.RDAPQuery
-                : HostApplications.Contains(application) || application == ApplicationName.PortScanner
-                    ? UrlConversion.Host
-                    : UrlConversion.None,
+            // The target of the host tools (also the Port Scanner, which is not suggested for a host)
+            TargetIsHost = supportsTarget &&
+                           (HostApplications.Contains(application) || application == ApplicationName.PortScanner),
             SupportsProfile = profile,
             Argument = argument,
             Types = types ?? [],

@@ -78,35 +78,6 @@ public class InputConverterTests
     [InlineData(null, null)]
     public void ConvertUrlsToHosts(string input, string expected)
     {
-        Assert.Equal(expected, InputConverter.ConvertUrls(input, UrlConversion.Host));
-    }
-
-    [Theory]
-    [InlineData("https://rdap.arin.net/registry/ip/1.1.1.1", "1.1.1.1")]
-    [InlineData("https://rdap.arin.net/registry/ip/1.1.1.0/24", "1.1.1.0/24")]
-    [InlineData("https://rdap.db.ripe.net/ip/2001:db8::/32", "2001:db8::/32")]
-    [InlineData("https://rdap.org/domain/borntoberoot.net", "borntoberoot.net")]
-    [InlineData("https://rdap.verisign.com/com/v1/nameserver/a.iana-servers.net", "a.iana-servers.net")]
-    [InlineData("https://rdap.db.ripe.net/autnum/3333", "3333")]
-    [InlineData("https://rdap.db.ripe.net/entity/ORG-RIEN1-RIPE?x=1", "ORG-RIEN1-RIPE")]
-    // Not an RDAP link: the host
-    [InlineData("https://borntoberoot.net/docs", "borntoberoot.net")]
-    [InlineData("https://rdap.org/", "rdap.org")]
-    [InlineData("https://pubapi.registry.google/rdap/domain/borntoberoot.app", "borntoberoot.app")]
-    // Not an RDAP service: the host
-    [InlineData("https://shop.borntoberoot.net/ip/12345", "shop.borntoberoot.net")]
-    [InlineData("https://docs.borntoberoot.net/entity/user", "docs.borntoberoot.net")]
-    [InlineData("10.0.0.1", "10.0.0.1")]
-    public void ConvertUrlsToRDAPQuery(string input, string expected)
-    {
-        Assert.Equal(expected, InputConverter.ConvertUrls(input, UrlConversion.RDAPQuery));
-    }
-
-    [Theory]
-    [InlineData("https://borntoberoot.net/docs")]
-    [InlineData("10.0.0.1")]
-    public void ConvertUrlsNone(string input)
-    {
-        Assert.Equal(input, InputConverter.ConvertUrls(input, UrlConversion.None));
+        Assert.Equal(expected, InputConverter.ConvertUrlsToHosts(input));
     }
 }

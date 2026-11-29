@@ -14,8 +14,8 @@ namespace NETworkManager.Controls;
 ///             (<see cref="TextBox.AcceptsReturn" /> is <c>false</c>) drops everything after the first line.
 ///         </item>
 ///         <item>
-///             <see cref="ConvertUrlsProperty" />: a URL (e.g. "https://borntoberoot.net/docs", copied from a
-///             browser) becomes its host (or RDAP query), see <see cref="InputConverter.ConvertUrls" />.
+///             <see cref="ConvertUrlsToHostsProperty" />: a URL (e.g. "https://borntoberoot.net/docs", copied from a
+///             browser) becomes its host, see <see cref="InputConverter.ConvertUrlsToHosts" />.
 ///         </item>
 ///     </list>
 ///     The data of the paste is replaced in <see cref="DataObject.PastingEvent" /> and the default paste inserts it, so
@@ -36,18 +36,18 @@ public static class PasteBehavior
     public static bool GetConvertMultilineToSemicolon(UIElement element) =>
         (bool)element.GetValue(ConvertMultilineToSemicolonProperty);
 
-    public static readonly DependencyProperty ConvertUrlsProperty =
+    public static readonly DependencyProperty ConvertUrlsToHostsProperty =
         DependencyProperty.RegisterAttached(
-            "ConvertUrls",
-            typeof(UrlConversion),
+            "ConvertUrlsToHosts",
+            typeof(bool),
             typeof(PasteBehavior),
-            new PropertyMetadata(UrlConversion.None, OnChanged));
+            new PropertyMetadata(false, OnChanged));
 
-    public static void SetConvertUrls(UIElement element, UrlConversion value) =>
-        element.SetValue(ConvertUrlsProperty, value);
+    public static void SetConvertUrlsToHosts(UIElement element, bool value) =>
+        element.SetValue(ConvertUrlsToHostsProperty, value);
 
-    public static UrlConversion GetConvertUrls(UIElement element) =>
-        (UrlConversion)element.GetValue(ConvertUrlsProperty);
+    public static bool GetConvertUrlsToHosts(UIElement element) =>
+        (bool)element.GetValue(ConvertUrlsToHostsProperty);
 
     private static void OnChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
@@ -58,7 +58,7 @@ public static class PasteBehavior
         // Added once, also if both properties are set.
         DataObject.RemovePastingHandler(d, OnPasting);
 
-        if (GetConvertMultilineToSemicolon((UIElement)d) || GetConvertUrls((UIElement)d) != UrlConversion.None)
+        if (GetConvertMultilineToSemicolon((UIElement)d) || GetConvertUrlsToHosts((UIElement)d))
             DataObject.AddPastingHandler(d, OnPasting);
     }
 
@@ -85,7 +85,8 @@ public static class PasteBehavior
         var converted = text;
 
         // URLs first, line by line (a ";" in a URL belongs to the URL, a line break ends it).
-        converted = InputConverter.ConvertUrls(converted, GetConvertUrls(element));
+        if (GetConvertUrlsToHosts(element))
+            converted = InputConverter.ConvertUrlsToHosts(converted);
 
         if (GetConvertMultilineToSemicolon(element))
             converted = InputConverter.ConvertMultilineToSemicolon(converted);
