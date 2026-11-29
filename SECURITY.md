@@ -21,11 +21,11 @@ If you discover a security vulnerability in NETworkManager, please report it res
 
 ### What to Include
 
-To help us triage and resolve the issue quickly, please provide:
+To help me triage and fix the issue quickly, please provide:
 
 - A clear description of the vulnerability
-- Steps to reproduce the issue
-- Affected version(s)
+- Steps to reproduce the issue (a proof of concept, if available)
+- Affected version(s) and your Windows version
 - Potential impact (e.g., data exposure, remote code execution)
 - Any suggested fixes or mitigations (optional)
 
@@ -35,7 +35,8 @@ This project is maintained on a **best-effort basis** in my free time. That said
 
 - Acknowledge your report as soon as I can.
 - Work on a fix or mitigation when time permits.
-- Credit you in the release notes (unless you prefer to remain anonymous).
+- Publish a security advisory once a fix is released.
+- Credit you in the release notes and the advisory (unless you prefer to remain anonymous).
 
 Please be patient — there are no guaranteed timelines.
 
@@ -47,7 +48,7 @@ The following are in scope for security reports:
 - Profile encryption and credential handling
 - Network communication and protocol implementations
 - Installer and update mechanisms
-- Dependencies shipped with the application
+- Dependencies shipped with the application (if a dependency is affected, please also report it to its project)
 
 The following are **out of scope**:
 
@@ -55,6 +56,6 @@ The following are **out of scope**:
 - The documentation website ([borntoberoot.net/NETworkManager](https://borntoberoot.net/NETworkManager))
 - Social engineering attacks
 
-## Code Signing
+## Code Signing and Verification
 
-Official releases are signed via [SignPath.io](https://signpath.io/) through the [SignPath Foundation](https://signpath.org/). Always verify that you are using a signed binary from the official [GitHub Releases](https://github.com/BornToBeRoot/NETworkManager/releases) page or a trusted package manager (`winget`, `choco`).
+Official releases are signed via [SignPath.io](https://signpath.io/) with a certificate of the [SignPath Foundation](https://signpath.org/), see the [code signing policy](https://borntoberoot.net/NETworkManager/download#code-signing-policy). Only use signed binaries from the official [GitHub Releases](https://github.com/BornToBeRoot/NETworkManager/releases) page or a trusted package manager (`winget`, `choco`), and compare the SHA-256 checksum of the download with the one published with the release (see [Verify your download](https://borntoberoot.net/NETworkManager/download#verify-your-download)).

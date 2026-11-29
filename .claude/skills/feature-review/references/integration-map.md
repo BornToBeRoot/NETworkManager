@@ -22,9 +22,9 @@ sort the hits into the categories below. Some names differ between places (e.g. 
 | View model | `Source/NETworkManager/ViewModels/<Tool>ViewModel.cs`, `<Tool>HostViewModel.cs` (tabs + profiles), `<Tool>SettingsViewModel.cs`, dialog view models | Commands, `CanExecute`, state flags, threading |
 | View | `Source/NETworkManager/Views/<Tool>View.xaml(.cs)`, `<Tool>HostView.xaml`, `<Tool>SettingsView.xaml`, `*ChildWindow.xaml` | Layout, context menus, bindings, shortcuts |
 | Controls | `Source/NETworkManager/Controls/` (remote connection controls, charts, map) | Embedded processes, resize, focus, disposal |
-| Settings | `Source/NETworkManager.Settings/SettingsInfo.cs` (`<Tool>_*` properties), `GlobalStaticConfiguration.cs` (defaults), `SettingsManager.cs` (upgrade/migration), `SettingsName.cs`, `SettingsViewManager.cs` | Defaults, migration of old values, every setting actually used |
+| Settings | `Source/NETworkManager.Settings/SettingsInfo.cs` (`<Tool>_*` properties), `GlobalStaticConfiguration.cs` (defaults), `SettingsManager.cs` (upgrade/migration), `SettingsName.cs`, `SettingsViewManager.cs` | Defaults, migration of old values (nothing left in `UpgradeToLatest` after a release), every setting actually used |
 | Runtime state | `Source/NETworkManager.Settings/ConfigurationInfo.cs` (e.g. `<Tool>TabCount`, `IsAdmin`, `IsChildWindowOpen`) | |
-| Profiles | `Source/NETworkManager.Profiles/ProfileInfo.cs` (`<Tool>_*` fields), `ProfileName.cs`, `ProfileViewManager.cs`, `Application/<Tool>.cs` (build session info from profile + group), `GroupInfo.cs` / `GroupViewName.cs` (group-level settings) | Profile field ↔ group inheritance ↔ settings fallback |
+| Profiles | `Source/NETworkManager.Profiles/ProfileInfo.cs` (`<Tool>_*` fields), `ProfileName.cs`, `ProfileViewManager.cs`, `Application/<Tool>.cs` (build session info from profile + group), `GroupInfo.cs` / `GroupViewName.cs` (group-level settings) | Profile field ↔ group inheritance ↔ settings fallback; references to settings entries by ID with fallback values; enum order = order in the dialogs |
 | Profile UI | `Source/NETworkManager/ViewModels/ProfileViewModel.cs`, `Views/ProfileChildWindow.xaml` (tool tab), `Views/GroupChildWindow.xaml`, `ProfileDialogManager.cs` | Same fields, labels and validation in profile, group and settings |
 | Export | `Source/NETworkManager.Models/Export/ExportManager.<Tool>*.cs`, `ExportChildWindow` | Same columns/formats as similar tools |
 | Run command | `Source/NETworkManager/RunCommandManager.cs` (command/aliases in `CreateCommands`, suggested apps per target kind in `TargetApplications`, target/argument validators in `ValidateTarget`, request in `CreateRequest`), parser in `Source/NETworkManager.Models/RunCommand/`, dialog `RunCommandViewModel` / `RunCommandChildWindow`, docs `Website/docs/run-command.md` | Same validator as the tool's input field and profile dialog; new options of the tool (e.g. a new input) are reachable via argument/type or deliberately not; command table in the docs matches |
@@ -40,7 +40,7 @@ sort the hits into the categories below. Some names differ between places (e.g. 
   Remote Desktop, SNMP, SNTP Lookup, Subnet Calculator, TigerVNC, Traceroute, Web Console, Whois.
   Compare tab handling, profile context menu ("extra items"), tab title, "open in other tool".
 - **Single view** (`<Tool>View` only): Dashboard, Network Interface (with profiles), WiFi, Hosts File Editor,
-  Firewall, LLDP / CDP Capture, Wake on LAN (with profiles), Bit Calculator, Connections, Listeners,
+  Firewall, LLDP / CDP Capture, mDNS Discovery, Wake on LAN (with profiles), Bit Calculator, Connections, Listeners,
   Neighbor Table. Compare refresh logic, context menus, admin handling, export.
 - **Removed but still referenced**: `AWSSessionManager` (hidden in `ApplicationManager`, kept for settings
   migration, docs page marked as removed) — not a finding unless something still uses it.
@@ -49,8 +49,9 @@ sort the hits into the categories below. Some names differ between places (e.g. 
 
 Review one unit at a time. Tools:
 
-- **Network**: Dashboard (+ widgets: Network Connection, IP API, Speed Test), Network Interface, WiFi, IP Scanner,
-  Port Scanner, Ping Monitor, Traceroute, DNS Lookup, LLDP / CDP Capture, Wake on LAN, SNMP, SNTP Lookup
+- **Network**: Dashboard (+ widgets: Network Connection, Latency, Speed Test, WiFi, IP Geolocation, DNS Resolver; see
+  [dashboard.md](dashboard.md)), Network Interface, WiFi, IP Scanner, Port Scanner, Ping Monitor, Traceroute, DNS Lookup,
+  LLDP / CDP Capture, mDNS Discovery, Wake on LAN, SNMP, SNTP Lookup
 - **Remote access**: Remote Desktop, PowerShell, PuTTY, TigerVNC, Web Console
 - **System**: Hosts File Editor, Firewall, Connections, Listeners, Neighbor Table
 - **Lookup / calculators**: Whois, RDAP, IP Geolocation, Lookup (OUI/port), Subnet Calculator, Bit Calculator

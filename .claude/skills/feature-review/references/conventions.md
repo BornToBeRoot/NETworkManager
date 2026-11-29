@@ -18,6 +18,7 @@ report that too.
 - Export and history
 - Settings and profiles
 - Navigation and run command
+- HTTP requests and web services
 - PowerShell and external processes
 - Shared helpers (reuse before writing new code)
 - Strings, docs and changelog
@@ -43,8 +44,15 @@ Reference: `PortScannerViewModel`, `IPScannerViewModel`.
 - Results arrive via model events and are added on the UI thread. Many small `Dispatcher.Invoke` calls per
   result are a performance smell for large scans.
 - Status/error text below the input (`StatusMessage` + `IsStatusMessageDisplayed`).
-- Inputs are added to a history (`AddHostToHistory` via `ListHelper.Modify`, limited by
-  `GlobalStaticConfiguration.General_HistoryListEntries`).
+- Inputs are added to a history (`ListHelper.Modify`, limited by
+  `GlobalStaticConfiguration.General_HistoryListEntries`). An editable `ComboBox` also selects a history entry that
+  matches the typed text: extra values restored from the history (e.g. ports of a host) are only applied when the entry
+  was picked from the list (click, or arrow keys + `Enter`), not on `SelectionChanged` alone.
+- Very large inputs (e.g. a `/16`) need a confirmation above a threshold and are refused above a limit, with a message,
+  instead of freezing the application (reference: Ping Monitor, 256 / 4,096 hosts).
+- Continuous actions (Ping Monitor, auto refresh, live widgets) run as async loops, not one blocked thread per item. A
+  failing iteration (e.g. the adapter was disabled) is counted as a result and the loop goes on; data kept per item (e.g.
+  the ping history) has a limit, otherwise it grows without end.
 
 ## Refresh and modify (tools that change system state)
 
@@ -59,10 +67,10 @@ Reference: `HostsFileEditorViewModel`, `FirewallViewModel`.
   in the target state are not rewritten when that would change formatting (hosts file).
 - Refresh shows `RefreshingDots` → `ReloadedAtX`, with `GlobalStaticConfiguration.ApplicationUIRefreshInterval`
   delay for manual refreshes.
-- Initial load: the grid is replaced by a centered `LoadingIndicator` (`LoadingIndicatorArcsStyle`) with a `*Dots`
+- Initial load: the grid is replaced by a centered `ProgressRing` (`ProgressRingLarge`) with a `*Dots`
   text below it (`IsLoading`, only for the first load). Later refreshes (after an action, F5, a changed setting)
   keep the list visible and only show the status bar indicator. Reference: `WiFiView.xaml`, `FirewallView.xaml`.
-- Empty list: a `MessageTextBlock` in the grid row when the source collection is empty and the initial load is done
+- Empty list: an `EmptyStateMessage` (icon + text) in the grid row when the source collection is empty and the initial load is done
   (bind to the source collection's `Count`, not the filtered view, so an empty search result doesn't show it).
   Reference: `WiFiView.xaml` (`NoWiFiNetworksFound`), `FirewallView.xaml` (`NoFirewallRulesFoundMessage`).
 
@@ -187,6 +195,17 @@ Reference: `HostsFileEditorView.xaml`, `FirewallView.xaml`.
 - Profile fields `<Tool>_*` in `ProfileInfo`; many can be overridden per group (`GroupInfo`), with fallback
   profile → group → settings. The same option should have the same label, default and validation in the
   settings page, the profile dialog and the group dialog.
+- References to named entries of the settings (DNS servers, port profiles): the profile stores the ID and the values as
+  fallback (`INamedReference`, `NamedReferenceInput`), so a renamed entry is still found and a shared profile file works
+  without it (with a note). Open tabs that show the name should follow a rename. Default entries with an ID are added
+  on the first start / in the upgrade step, never in the property initializer (new IDs on every start).
+- Upgrade steps: `SettingsManager.UpgradeToLatest` runs on every update until the release; its blocks move into the
+  dated `UpgradeTo_<version>` at release - a block left there re-adds e.g. deleted default entries on every update.
+- Override sections in the profile / group dialog ("Override default settings"): a checkbox per option enables its input.
+  A field that belongs to another one is indented (`Margin="24,0,0,0"`, `DisabledTextBlock`, reference: gateway server of
+  Remote Desktop); a field that doesn't apply to the selected option is hidden (spacing as margin of the field, so no empty
+  row is left), a field that applies but isn't enabled is disabled. The tool lists of both dialogs are sorted by the
+  `ProfileName` / `GroupViewName` enum value.
 
 ## Navigation and run command
 
@@ -204,8 +223,27 @@ Reference: `NavigationManager`, `ApplicationRequest`, `IPScannerHostView.Open`, 
 - A new tool option that is useful from the keyboard can become a run command argument/type (and a property on a derived
   request); update the command table in `Website/docs/run-command.md` and `TargetApplications` (suggestions for a target
   without a command) when the accepted targets change.
+- A request with `Start = true` must not start more than the user asked for: values filled in from the history or the
+  last use (e.g. the last scanned ports) are only for a new, empty input, not for a target opened from another tool.
 - Values passed to another tool come from the result (e.g. hostname from DNS/NetBIOS). Pass a value the other tool can
   actually use (e.g. the IP address when the name is not resolvable by the app's DNS client).
+
+## HTTP requests and web services
+
+Reference: `IPGeolocationService`, `DNSResolverService`, `SpeedTestService`, `NetworkConnectionWidgetViewModel`.
+
+- Set a `Timeout` (the `HttpClient` default is 100 seconds; ip-api.com 10 s, speed test 15 s).
+- Checks that must reflect the current network use a new connection per request (`ConnectionClose = true`): a
+  kept-alive connection of the previous network (e.g. before a VPN connected) returns old answers.
+- Show a translated message (no response within N seconds, the HTTP status code), never `Exception.Message` (English
+  .NET text). An empty answer is an error, not an empty result. A failed optional request leaves its value empty and
+  doesn't end the whole check.
+- Rate limits: handle HTTP 429 with the time left reported by the service; don't depend on headers a proxy may remove;
+  show when the service can be requested again.
+- Validate the answer (success status code, expected format): a captive portal or proxy may answer with an HTML page or
+  close the connection.
+- Privacy: anything that sends the IP address to a third party or runs continuously is opt-in, with the service named in
+  the help text.
 
 ## PowerShell and external processes
 
@@ -251,4 +289,4 @@ adds a new helper. Check the class for the exact methods.
   `PlusXMore`, ...) before adding new ones.
 - `Website/docs/application/<tool>.md` documents toolbar, context menu, keyboard shortcuts and every dialog
   field (Type / Default / Example). Changes get an entry in `Website/docs/changelog/next-release.md` with a
-  PR or commit link.
+  PR or commit link: one short line per change, for users (what changed, not how), related changes merged.
