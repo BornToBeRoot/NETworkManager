@@ -67,7 +67,7 @@ The header **Monitored hosts** above the hosts contains:
 
 Below the header, the summary of all hosts: `12 Hosts · ● 10 Up · ● 1 Down · ● 1 Paused`. Each group header shows the same summary for its hosts. A pending host is counted in the hosts, but neither as up nor as down.
 
-The status filter and the search only hide hosts: hidden hosts keep being pinged and notified, and the summaries count all hosts.
+The status filter and the search only hide hosts: hidden hosts keep being pinged and notified, and the summaries count all hosts. If no host matches, click **Nothing found!** to clear the filter (search and all status check boxes).
 
 ### Groups
 

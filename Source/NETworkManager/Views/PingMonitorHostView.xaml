@@ -316,8 +316,8 @@
                                               Margin="0,0,10,0" />
                                     <TextBox Width="250"
                                              Margin="10,0,0,0"
-                                             Text="{Binding Path=Search, UpdateSourceTrigger=PropertyChanged}"
-                                             wpfHelpers:SearchTextBoxHelper.EnterCommand="{Binding Path=ApplySearchCommand}"
+                                             Text="{Binding Path=HostsSearch, UpdateSourceTrigger=PropertyChanged}"
+                                             wpfHelpers:SearchTextBoxHelper.EnterCommand="{Binding Path=ApplyHostsSearchCommand}"
                                              Style="{StaticResource ResourceKey=SearchTextBox}" />
                                     <Button Margin="10,0,0,0"
                                             Click="ActionsButton_Click"
@@ -599,11 +599,54 @@
                                     </ItemsControl.ItemsPanel>
                                 </ItemsControl>
                             </ScrollViewer>
-                            <icons:EmptyStateMessage Grid.Column="0" Grid.Row="3"
-                                                     Icon="ListFilter"
-                                                     Text="{x:Static Member=localization:Strings.NothingFound}"
-                                                     Style="{StaticResource DefaultEmptyStateMessage}"
-                                                     Visibility="{Binding Path=IsNothingFound, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
+                            <!-- No host matches the search / status filter: click to clear the filter (like the profiles) -->
+                            <Button Grid.Column="0" Grid.Row="3"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Focusable="False"
+                                    Command="{Binding Path=ClearHostsFilterCommand}"
+                                    Style="{StaticResource ResourceKey=CleanButton}"
+                                    ToolTip="{x:Static Member=localization:Strings.ClearFilter}"
+                                    Visibility="{Binding Path=IsNothingFound, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Rectangle Grid.Column="0" Width="20" Height="20">
+                                        <Rectangle.OpacityMask>
+                                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=FunnelX}" />
+                                        </Rectangle.OpacityMask>
+                                        <Rectangle.Style>
+                                            <Style TargetType="{x:Type TypeName=Rectangle}">
+                                                <Setter Property="Fill" Value="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger
+                                                        Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type TypeName=Button}}, Path=IsMouseOver}"
+                                                        Value="True">
+                                                        <Setter Property="Fill" Value="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Rectangle.Style>
+                                    </Rectangle>
+                                    <TextBlock Grid.Column="1"
+                                               Text="{x:Static Member=localization:Strings.NothingFound}">
+                                        <TextBlock.Style>
+                                            <Style TargetType="{x:Type TypeName=TextBlock}"
+                                                   BasedOn="{StaticResource ResourceKey=MessageTextBlock}">
+                                                <Style.Triggers>
+                                                    <DataTrigger
+                                                        Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type TypeName=Button}}, Path=IsMouseOver}"
+                                                        Value="True">
+                                                        <Setter Property="Foreground" Value="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Grid>
+                            </Button>
                             <icons:EmptyStateMessage Grid.Column="0" Grid.Row="3"
                                                      Icon="Radar"
                                                      Text="{x:Static Member=localization:Strings.AddAHostToMonitor}"

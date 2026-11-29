@@ -51,9 +51,9 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     private readonly DispatcherTimer _notificationTimer;
 
     /// <summary>
-    ///     Delays filtering the hosts while the user is typing (see <see cref="Search" />).
+    ///     Delays filtering the hosts while the user is typing (see <see cref="HostsSearch" />).
     /// </summary>
-    private readonly SearchDelay _searchDelay;
+    private readonly SearchDelay _hostsSearchDelay;
 
     /// <summary>
     ///     Filters the hosts again after status changes while a status filter is set - not on every ping (a refresh
@@ -70,7 +70,7 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     /// <summary>
     ///     Gets or sets the search text (title, IP address, hostname, group). The hosts are filtered after a short delay.
     /// </summary>
-    public string Search
+    public string HostsSearch
     {
         get;
         set
@@ -80,7 +80,7 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
 
             field = value;
 
-            _searchDelay.Restart();
+            _hostsSearchDelay.Restart();
 
             OnPropertyChanged();
         }
@@ -380,11 +380,11 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         HostsView.GroupDescriptions.Add(new PropertyGroupDescription(nameof(PingMonitorView.Group)));
         HostsView.SortDescriptions.Add(new SortDescription(nameof(PingMonitorView.Group), ListSortDirection.Ascending));
         HostsView.Filter = o => o is PingMonitorView host && PingMonitorHostFilter.Matches(host, ShowUp, ShowDown,
-            ShowPaused, Search, host.ViewModel.Title, host.ViewModel.IPAddress.ToString(), host.ViewModel.Hostname,
+            ShowPaused, HostsSearch, host.ViewModel.Title, host.ViewModel.IPAddress.ToString(), host.ViewModel.Hostname,
             host.Group);
         Hosts.CollectionChanged += Hosts_CollectionChanged;
 
-        _searchDelay = new SearchDelay(GlobalStaticConfiguration.SearchDispatcherTimerTimeSpan, ApplyFilter);
+        _hostsSearchDelay = new SearchDelay(GlobalStaticConfiguration.SearchDispatcherTimerTimeSpan, ApplyFilter);
 
         _statusFilterTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
         _statusFilterTimer.Tick += (_, _) =>
@@ -479,7 +479,33 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     /// <summary>
     ///     Gets the command to filter right away (Enter in the search box).
     /// </summary>
-    public ICommand ApplySearchCommand => _searchDelay.ApplyCommand;
+    public ICommand ApplyHostsSearchCommand => _hostsSearchDelay.ApplyCommand;
+
+    /// <summary>
+    ///     Gets the command to clear the search and the status filter (all hosts are shown again).
+    /// </summary>
+    public ICommand ClearHostsFilterCommand => new RelayCommand(_ => ClearHostsFilterAction());
+
+    private void ClearHostsFilterAction()
+    {
+        // Filtered once at the end, not by every setter
+        _isClearingFilter = true;
+
+        HostsSearch = string.Empty;
+        ShowUp = true;
+        ShowDown = true;
+        ShowPaused = true;
+
+        _isClearingFilter = false;
+
+        // Also stops the delay of the search
+        _hostsSearchDelay.Apply();
+    }
+
+    /// <summary>
+    ///     Set while the filter is cleared (see <see cref="ClearHostsFilterAction" />): the setters don't filter.
+    /// </summary>
+    private bool _isClearingFilter;
 
     /// <summary>
     ///     Gets the command to resume all paused hosts.
@@ -561,6 +587,9 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     /// </summary>
     private void ApplyFilter()
     {
+        if (_isClearingFilter)
+            return;
+
         _statusFilterTimer.Stop();
 
         HostsView.Refresh();
