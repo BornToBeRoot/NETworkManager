@@ -1993,6 +1993,23 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = [];
 
+    /// <summary>
+    ///     Ports the hosts of the host history were last scanned with (restored when a host is selected from the history).
+    /// </summary>
+    public ObservableCollection<NETworkManager.Models.Network.PortScannerHostHistoryInfo> PortScanner_HostHistoryOptions
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            UpdateCollectionChanged(field, value);
+            field = value;
+            OnPropertyChanged();
+        }
+    } = [];
+
     public ObservableCollection<string> PortScanner_PortHistory
     {
         get;
@@ -2259,6 +2276,23 @@ public class SettingsInfo : INotifyPropertyChanged
     #region Ping Monitor
 
     public ObservableCollection<string> PingMonitor_HostHistory
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            UpdateCollectionChanged(field, value);
+            field = value;
+            OnPropertyChanged();
+        }
+    } = [];
+
+    /// <summary>
+    ///     Protocol and port the hosts of the host history were last added with (restored when a host is selected from the history).
+    /// </summary>
+    public ObservableCollection<NETworkManager.Models.Network.PingMonitorHostHistoryInfo> PingMonitor_HostHistoryOptions
     {
         get;
         set
@@ -5066,11 +5100,13 @@ public class SettingsInfo : INotifyPropertyChanged
 
         // Port Scanner
         PortScanner_HostHistory.CollectionChanged += CollectionChanged;
+        PortScanner_HostHistoryOptions.CollectionChanged += CollectionChanged;
         PortScanner_PortHistory.CollectionChanged += CollectionChanged;
         PortScanner_PortProfiles.CollectionChanged += CollectionChanged;
 
         // Ping Monitor
         PingMonitor_HostHistory.CollectionChanged += CollectionChanged;
+        PingMonitor_HostHistoryOptions.CollectionChanged += CollectionChanged;
         PingMonitor_PortHistory.CollectionChanged += CollectionChanged;
         PingMonitor_PortProfiles.CollectionChanged += CollectionChanged;
 

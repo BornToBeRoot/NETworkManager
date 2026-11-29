@@ -812,6 +812,25 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     }
 
     /// <summary>
+    ///     Sets the protocol and port a host of the history was last added with (the host was selected from the
+    ///     history). A host without saved options keeps the current protocol and port.
+    /// </summary>
+    /// <param name="host">Host as in the history.</param>
+    public void ApplyHostHistory(string host)
+    {
+        if (IsRunning || IsCanceling)
+            return;
+
+        if (HostHistoryOptions.Find(SettingsManager.Current.PingMonitor_HostHistoryOptions, host) is not { } options)
+            return;
+
+        Method = options.Method;
+
+        if (options.Method == HostMonitorMethod.TCP && !string.IsNullOrWhiteSpace(options.Port))
+            Port = options.Port;
+    }
+
+    /// <summary>
     ///     Set the host to ping.
     /// </summary>
     /// <param name="host">Host to ping</param>
@@ -992,9 +1011,13 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
             return;
         }
 
-        // Add host(s) to history
+        // Add host(s) to history, with the protocol and port (restored when the host is selected from the history)
         ListHelper.Modify(SettingsManager.Current.PingMonitor_HostHistory, input,
             SettingsManager.Current.General_HistoryListEntries);
+
+        HostHistoryOptions.Set(SettingsManager.Current.PingMonitor_HostHistoryOptions,
+            SettingsManager.Current.PingMonitor_HostHistory,
+            new PingMonitorHostHistoryInfo(input, method, method == HostMonitorMethod.TCP ? portInput.Trim() : null));
 
         // Remember the method (default of the next input) and the port (history; a port profile is already in the list,
         // like the ports of the Port Scanner)

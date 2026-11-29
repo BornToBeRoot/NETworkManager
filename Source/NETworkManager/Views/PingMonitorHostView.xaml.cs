@@ -68,4 +68,13 @@ public partial class PingMonitorHostView : IApplicationRequestHandler
             _viewModel.SetGroupExpanded(group.ToString(), false);
     }
 
+    /// <summary>
+    ///     A host picked from the open history list gets the options it was last used with (a typed host that matches an
+    ///     entry of the history is not changed).
+    /// </summary>
+    private void ComboBoxHost_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (sender is ComboBox { IsDropDownOpen: true } && e.AddedItems is [string host])
+            _viewModel.ApplyHostHistory(host);
+    }
 }

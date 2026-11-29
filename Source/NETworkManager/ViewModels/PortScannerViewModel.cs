@@ -943,7 +943,22 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
         IsStatusMessageDisplayed = true;
     }
 
-    private async Task Start(bool isRepeat = false)
+/// <summary>
+    /// Sets the ports a host of the history was last scanned with (the host was selected from the history). A host
+    /// without saved ports keeps the current ports.
+    /// </summary>
+    /// <param name="host">Host as in the history.</param>
+    public void ApplyHostHistory(string host)
+    {
+        if (IsRunning)
+            return;
+
+        if (HostHistoryOptions.Find(SettingsManager.Current.PortScanner_HostHistoryOptions, host) is
+            { Ports: { Length: > 0 } ports })
+            Ports = ports;
+    }
+
+        private async Task Start(bool isRepeat = false)
     {
         // Port profiles in the input (e.g. "Webserver; 8080") are replaced by their ports. The input is validated, but
         // a port profile may have been renamed or deleted since.
@@ -1152,6 +1167,9 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
         {
             ListHelper.Modify(SettingsManager.Current.PortScanner_HostHistory, Host,
                 SettingsManager.Current.General_HistoryListEntries);
+            // The ports of the host, restored when the host is selected from the history
+            HostHistoryOptions.Set(SettingsManager.Current.PortScanner_HostHistoryOptions,
+                SettingsManager.Current.PortScanner_HostHistory, new PortScannerHostHistoryInfo(Host, Ports?.Trim()));
             // A single port profile name is already in the list, only other inputs are added to the history
             if (PortProfile.FindByName(SettingsManager.Current.PortScanner_PortProfiles, Ports) == null)
                 ListHelper.Modify(SettingsManager.Current.PortScanner_PortHistory, Ports,

@@ -319,6 +319,11 @@ public static class SettingsManager
         // Create backup before modifying
         CreateDailyBackupIfNeeded();
 
+        // Options of the host histories only for hosts that are still in the history (an entry can be removed from the
+        // history list, or the number of stored entries reduced, without a new start)
+        HostHistoryOptions.Prune(Current.PingMonitor_HostHistoryOptions, Current.PingMonitor_HostHistory);
+        HostHistoryOptions.Prune(Current.PortScanner_HostHistoryOptions, Current.PortScanner_HostHistory);
+
         // Serialize to file
         var filePath = GetSettingsFilePath();
 
