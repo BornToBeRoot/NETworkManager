@@ -1,5 +1,6 @@
 ﻿using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
+using NETworkManager.Models.Network;
 using NETworkManager.Models.RunCommand;
 using NETworkManager.Controls;
 using NETworkManager.Profiles;
@@ -669,6 +670,7 @@ public class RunCommandViewModel : ViewModelBase
             _ =>
             [
                 .. GetDNSServerSuggestions().Take(MaxSuggestions), .. GetPortProfileSuggestions().Take(MaxSuggestions),
+                .. GetPingMonitorPortProfileSuggestions().Take(MaxSuggestions),
                 .. GetDurationSuggestions().Take(MaxSuggestions),
                 .. GetTypeSuggestions().Take(MaxSuggestions), .. GetHistorySuggestions().Take(MaxSuggestions)
             ]
@@ -748,6 +750,11 @@ public class RunCommandViewModel : ViewModelBase
             if (value != null)
                 chips.Add(new RunCommandChip(part.Name, value));
         }
+
+        // Ping Monitor: the protocol follows from the port (it can't be typed), shown with the values. Not for a
+        // profile - its protocol is the one of the profile or its group.
+        if (command.Application == ApplicationName.PingMonitor && _result.Target != null)
+            chips.Add(new RunCommandChip(Strings.Protocol, RunCommandManager.GetPingMonitorProtocol(_result.Argument)));
 
         Chips = chips;
     }
@@ -1150,6 +1157,17 @@ public class RunCommandViewModel : ViewModelBase
         return GetArgumentValueSuggestions(RunCommandArgument.Ports,
             RunCommandManager.GetPortProfiles().Select(x => (x.Name, x.Ports)), RunCommandSuggestionKind.PortProfile,
             Strings.PortProfiles, isList: true);
+    }
+
+    /// <summary>
+    ///     Port profiles of the Ping Monitor (e.g. "HTTPS" - "443/tcp") that contain the typed word, if no port was
+    ///     entered yet. One port per host, no list.
+    /// </summary>
+    private IEnumerable<RunCommandSuggestion> GetPingMonitorPortProfileSuggestions()
+    {
+        return GetArgumentValueSuggestions(RunCommandArgument.Port,
+            RunCommandManager.GetPingMonitorPortProfiles().Select(x => (x.Name, PingMonitorPortProfile.Format(x.Port))),
+            RunCommandSuggestionKind.PortProfile, Strings.PortProfiles);
     }
 
     /// <summary>

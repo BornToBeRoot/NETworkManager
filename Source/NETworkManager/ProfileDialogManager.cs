@@ -28,6 +28,8 @@ public static class ProfileDialogManager
         // are saved as well (used if one can't be found, e.g. a profile file from another computer)
         var (portScannerPorts, portScannerPortsInput) = PortProfile.Encode(instance.PortScanner_Ports,
             SettingsManager.Current.PortScanner_PortProfiles);
+        var (pingMonitorPort, pingMonitorPortInput) = PingMonitorPortProfile.Encode(instance.PingMonitor_Port,
+            SettingsManager.Current.PingMonitor_PortProfiles);
         var (dnsLookupDNSServer, dnsLookupDNSServerInput) = DNSServer.Encode(instance.DNSLookup_DNSServer,
             SettingsManager.Current.DNSLookup_DNSServers);
 
@@ -88,6 +90,10 @@ public static class ProfileDialogManager
 
             // Ping Monitor
             PingMonitor_Enabled = instance.PingMonitor_Enabled,
+            PingMonitor_Method = instance.PingMonitor_Method,
+            PingMonitor_Port = pingMonitorPort,
+            PingMonitor_PortInput = pingMonitorPortInput,
+            PingMonitor_OverrideMethod = instance.PingMonitor_OverrideMethod,
             PingMonitor_InheritHost = instance.PingMonitor_InheritHost,
             PingMonitor_Host = instance.PingMonitor_InheritHost
                 ? instance.Host?.Trim()
@@ -320,6 +326,8 @@ public static class ProfileDialogManager
         // Like the profile (see ParseProfileInfo)
         var (portScannerPorts, portScannerPortsInput) = PortProfile.Encode(instance.PortScanner_Ports,
             SettingsManager.Current.PortScanner_PortProfiles);
+        var (pingMonitorPort, pingMonitorPortInput) = PingMonitorPortProfile.Encode(instance.PingMonitor_Port,
+            SettingsManager.Current.PingMonitor_PortProfiles);
         var (dnsLookupDNSServer, dnsLookupDNSServerInput) = DNSServer.Encode(instance.DNSLookup_DNSServer,
             SettingsManager.Current.DNSLookup_DNSServers);
 
@@ -349,6 +357,12 @@ public static class ProfileDialogManager
             PortScanner_OverridePorts = instance.PortScanner_OverridePorts,
             PortScanner_Ports = portScannerPorts,
             PortScanner_PortsInput = portScannerPortsInput,
+
+            // Ping Monitor
+            PingMonitor_OverrideMethod = instance.PingMonitor_OverrideMethod,
+            PingMonitor_Method = instance.PingMonitor_Method,
+            PingMonitor_Port = pingMonitorPort,
+            PingMonitor_PortInput = pingMonitorPortInput,
 
             // DNS Lookup
             DNSLookup_OverrideDNSServer = instance.DNSLookup_OverrideDNSServer,

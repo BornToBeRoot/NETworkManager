@@ -7,6 +7,7 @@ using System.Linq;
 using System.Windows.Data;
 using NETworkManager.Controls;
 using NETworkManager.Localization.Resources;
+using NETworkManager.Models.Network;
 using NETworkManager.Settings;
 
 namespace NETworkManager;
@@ -79,6 +80,19 @@ public sealed class InputSuggestions
                 .OrderBy(x => x.Name, StringComparer.OrdinalIgnoreCase)
                 .Select(x => (x.Name, x.Ports)),
             Strings.PortProfiles, SettingsManager.Current.PortScanner_PortHistory);
+    }
+
+    /// <summary>
+    ///     Creates the list for the port of the TCP checks of the Ping Monitor: its port profiles (sorted by name, with
+    ///     their port, e.g. "HTTPS" - "443/tcp") and the port history.
+    /// </summary>
+    public static InputSuggestions ForPingMonitorPort()
+    {
+        return new InputSuggestions(SettingsManager.Current.PingMonitor_PortProfiles,
+            () => SettingsManager.Current.PingMonitor_PortProfiles
+                .OrderBy(x => x.Name, StringComparer.OrdinalIgnoreCase)
+                .Select(x => (x.Name, PingMonitorPortProfile.Format(x.Port))),
+            Strings.PortProfiles, SettingsManager.Current.PingMonitor_PortHistory);
     }
 
     /// <summary>

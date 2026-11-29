@@ -14,6 +14,7 @@ using NETworkManager.Views;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Net.NetworkInformation;
@@ -40,8 +41,11 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     /// <param name="removeHostByGuid">Action to remove the host by its GUID.</param>
     /// <param name="host">Tuple containing the IP address and hostname.</param>
     /// <param name="group">The group name the host belongs to.</param>
+    /// <param name="method">Method of the check (ICMP or TCP connect).</param>
+    /// <param name="port">Port of a TCP check, ignored for ICMP.</param>
     public PingMonitorViewModel(Guid hostId, Action<Guid> removeHostByGuid,
-        (IPAddress ipAddress, string hostname) host, string group)
+        (IPAddress ipAddress, string hostname) host, string group, HostMonitorMethod method = HostMonitorMethod.ICMP,
+        int port = 0)
     {
         HostId = hostId;
         _removeHostByGuid = removeHostByGuid;
@@ -51,6 +55,8 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         IPAddress = host.ipAddress;
         Hostname = host.hostname;
         Group = group;
+        Method = method;
+        Port = port;
 
         InitialTimeChart();
 
@@ -86,6 +92,23 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
 
     // Wait time of the running pings (settings apply when the host is started)
     private int _waitTime = SettingsManager.Current.PingMonitor_WaitTime;
+
+    /// <summary>
+    /// Gets the method of the check (ICMP or TCP connect), fixed when the host is added.
+    /// </summary>
+    public HostMonitorMethod Method { get; }
+
+    /// <summary>
+    /// Gets the port of a TCP check, 0 for ICMP.
+    /// </summary>
+    public int Port { get; }
+
+    /// <summary>
+    /// Gets the tag shown next to the title, lowercase and technical: "icmp" or "443/tcp".
+    /// </summary>
+    public string MethodText => Method == HostMonitorMethod.TCP
+        ? PingMonitorPortProfile.Format(Port)
+        : HostMonitorMethod.ICMP.ToString().ToLowerInvariant();
 
     /// <summary>
     /// Gets the title of the monitor, typically "Hostname # IP".
@@ -239,9 +262,45 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     public string StatusTimeText => DateTimeHelper.DateTimeToTimeOrDateTimeString(StatusTime, DateTime.Now);
 
     /// <summary>
-    /// Gets the tooltip text for the connectivity icon, e.g. "Status change: 14:32:05".
+    /// Gets the tooltip text for the connectivity icon, e.g. "Status change: 14:32:05", with the status text of the last
+    /// check in a second line (e.g. "Port closed").
     /// </summary>
-    public string StatusTimeToolTip => $"{Strings.StatusChange}: {StatusTimeText}";
+    public string StatusTimeToolTip => StatusText == null
+        ? $"{Strings.StatusChange}: {StatusTimeText}"
+        : $"{Strings.StatusChange}: {StatusTimeText}{Environment.NewLine}{StatusText}";
+
+    /// <summary>
+    /// Gets the status text of the last check, null if there is none (e.g. "Port closed" for a TCP check of a closed
+    /// port). Shown in the tooltip, not an error.
+    /// </summary>
+    public string StatusText
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(StatusTimeToolTip));
+        }
+    }
+
+    /// <summary>
+    /// Gets the status text of a check (null if there is none).
+    /// </summary>
+    private static string GetStatusText(PingInfo info)
+    {
+        return info.Method == HostMonitorMethod.TCP && info.Status == IPStatus.DestinationPortUnreachable
+            ? Strings.PortClosed
+            : null;
+    }
+
+    /// <summary>
+    /// Gets the port of a TCP check for the notification line ("443/tcp"), null for ICMP.
+    /// </summary>
+    public string NotificationPort => Method == HostMonitorMethod.TCP ? PingMonitorPortProfile.Format(Port) : null;
 
     /// <summary>
     /// Gets or sets the total number of ping packets transmitted.
@@ -571,7 +630,10 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
             ? hostname
             : IPAddress.ToString();
 
-        NavigationManager.Open(new ApplicationRequest(applicationName) { Target = host });
+        // A TCP host opens the Port Scanner with its port
+        NavigationManager.Open(applicationName == ApplicationName.PortScanner && Method == HostMonitorMethod.TCP
+            ? new PortScannerRequest { Target = host, Ports = Port.ToString(CultureInfo.InvariantCulture) }
+            : new ApplicationRequest(applicationName) { Target = host });
     }
 
     /// <summary>
@@ -622,6 +684,7 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
 
         IsErrorMessageDisplayed = false;
         ErrorMessage = null;
+        StatusText = null;
         IsRunning = true;
         IsLiveMode = true;
 
@@ -645,7 +708,9 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         IsReachable = false;
 
         // Settings of the ping apply when the host is (re)started
-        _waitTime = SettingsManager.Current.PingMonitor_WaitTime;
+        _waitTime = Method == HostMonitorMethod.TCP
+            ? SettingsManager.Current.PingMonitor_TCPWaitTime
+            : SettingsManager.Current.PingMonitor_WaitTime;
 
         // Reset chart
         _sessionStartTime = DateTime.Now;
@@ -656,9 +721,11 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
 
         UpdateMaxPingValues();
 
-        var probe = new ICMPHostMonitorProbe(IPAddress, SettingsManager.Current.PingMonitor_Timeout,
-            GlobalStaticConfiguration.LimitICMPBuffer(SettingsManager.Current.PingMonitor_Buffer),
-            SettingsManager.Current.PingMonitor_TTL, SettingsManager.Current.PingMonitor_DontFragment);
+        IHostMonitorProbe probe = Method == HostMonitorMethod.TCP
+            ? new TCPHostMonitorProbe(IPAddress, Port, SettingsManager.Current.PingMonitor_TCPTimeout)
+            : new ICMPHostMonitorProbe(IPAddress, SettingsManager.Current.PingMonitor_Timeout,
+                GlobalStaticConfiguration.LimitICMPBuffer(SettingsManager.Current.PingMonitor_Buffer),
+                SettingsManager.Current.PingMonitor_TTL, SettingsManager.Current.PingMonitor_DontFragment);
 
         // The known hostname (typed, from DNS or resolved before) is kept, the PTR record is only resolved without one
         _hostMonitor = new HostMonitor(IPAddress, Hostname, probe)
@@ -730,7 +797,7 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
                 // Copied on the UI thread (the history is updated there while pinging), exported in the background
                 var results = _pingInfoList.ToList();
 
-                await Task.Run(() => ExportManager.Export(instance.FilePath, instance.FileType, results));
+                await Task.Run(() => ExportManager.Export(instance.FilePath, instance.FileType, results, Method));
             }
             catch (Exception ex)
             {
@@ -805,6 +872,12 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     /// <param name="e">The <see cref="PingReceivedArgs"/> instance containing the event data.</param>
     private void OnPingReceived(PingReceivedArgs e)
     {
+        // A check that failed with an error has no method / port (HostMonitor) - the export and the status text need it
+        e.Args.Method ??= Method;
+
+        if (Method == HostMonitorMethod.TCP)
+            e.Args.Port ??= Port;
+
         RefreshStatusTimeText();
 
         // Calculate statistics
@@ -845,6 +918,7 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
 
         // A ping that failed with an error (e.g. no network) is counted as lost, the host keeps being pinged. The error
         // is shown (status icon tooltip) until a ping works again.
+        StatusText = GetStatusText(e.Args);
         ErrorMessage = e.ErrorMessage;
         IsErrorMessageDisplayed = e.ErrorMessage != null;
 

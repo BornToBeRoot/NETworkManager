@@ -1993,6 +1993,23 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = [];
 
+    /// <summary>
+    ///     Ports the hosts of the host history were last scanned with (restored when a host is selected from the history).
+    /// </summary>
+    public ObservableCollection<NETworkManager.Models.Network.PortScannerHostHistoryInfo> PortScanner_HostHistoryOptions
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            UpdateCollectionChanged(field, value);
+            field = value;
+            OnPropertyChanged();
+        }
+    } = [];
+
     public ObservableCollection<string> PortScanner_PortHistory
     {
         get;
@@ -2272,6 +2289,75 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = [];
 
+    /// <summary>
+    ///     Protocol and port the hosts of the host history were last added with (restored when a host is selected from the history).
+    /// </summary>
+    public ObservableCollection<NETworkManager.Models.Network.PingMonitorHostHistoryInfo> PingMonitor_HostHistoryOptions
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            UpdateCollectionChanged(field, value);
+            field = value;
+            OnPropertyChanged();
+        }
+    } = [];
+
+    /// <summary>
+    ///     Port profiles of the TCP checks of the Ping Monitor (one port each), see
+    ///     <see cref="NETworkManager.Models.Network.PingMonitorPortProfile" />.
+    /// </summary>
+    public ObservableCollection<NETworkManager.Models.Network.PingMonitorPortProfileInfo> PingMonitor_PortProfiles
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            UpdateCollectionChanged(field, value);
+            field = value;
+            OnPropertyChanged();
+        }
+    } = [];
+
+    /// <summary>
+    ///     Port input of the last TCP hosts (a port or a port profile), the default of the next input - also without a
+    ///     history (a port profile is not added to the port history).
+    /// </summary>
+    public string PingMonitor_LastPort
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.PingMonitor_Port;
+
+    /// <summary>
+    ///     History of the port input of the TCP checks (ports and port profiles of the Ping Monitor).
+    /// </summary>
+    public ObservableCollection<string> PingMonitor_PortHistory
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            UpdateCollectionChanged(field, value);
+            field = value;
+            OnPropertyChanged();
+        }
+    } = [];
+
     public int PingMonitor_Buffer
     {
         get;
@@ -2323,6 +2409,45 @@ public class SettingsInfo : INotifyPropertyChanged
             OnPropertyChanged();
         }
     } = GlobalStaticConfiguration.PingMonitor_TTL;
+
+    public NETworkManager.Models.Network.HostMonitorMethod PingMonitor_Method
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.PingMonitor_Method;
+
+    public int PingMonitor_TCPTimeout
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.PingMonitor_TCPTimeout;
+
+    public int PingMonitor_TCPWaitTime
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.PingMonitor_TCPWaitTime;
 
     public int PingMonitor_WaitTime
     {
@@ -4992,11 +5117,15 @@ public class SettingsInfo : INotifyPropertyChanged
 
         // Port Scanner
         PortScanner_HostHistory.CollectionChanged += CollectionChanged;
+        PortScanner_HostHistoryOptions.CollectionChanged += CollectionChanged;
         PortScanner_PortHistory.CollectionChanged += CollectionChanged;
         PortScanner_PortProfiles.CollectionChanged += CollectionChanged;
 
         // Ping Monitor
         PingMonitor_HostHistory.CollectionChanged += CollectionChanged;
+        PingMonitor_HostHistoryOptions.CollectionChanged += CollectionChanged;
+        PingMonitor_PortHistory.CollectionChanged += CollectionChanged;
+        PingMonitor_PortProfiles.CollectionChanged += CollectionChanged;
 
         // Traceroute
         Traceroute_HostHistory.CollectionChanged += CollectionChanged;

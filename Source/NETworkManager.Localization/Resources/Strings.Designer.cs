@@ -5117,6 +5117,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Enter a valid port (1 - 65535) or port profile!.
+        /// </summary>
+        public static string EnterValidPortOrPortProfile {
+            get {
+                return ResourceManager.GetString("EnterValidPortOrPortProfile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Enter a valid port and/or port range (1 - 65535)!.
         /// </summary>
         public static string EnterValidPortOrPortRange {
@@ -5257,6 +5266,15 @@ namespace NETworkManager.Localization.Resources {
         public static string ErrorMessage_NameMustNotContainSemicolon {
             get {
                 return ResourceManager.GetString("ErrorMessage_NameMustNotContainSemicolon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The name must not be a port (e.g. 443 or 443/tcp)..
+        /// </summary>
+        public static string ErrorMessage_PingMonitorPortProfileNameInvalid {
+            get {
+                return ResourceManager.GetString("ErrorMessage_PingMonitorPortProfileNameInvalid", resourceCulture);
             }
         }
         
@@ -6383,7 +6401,7 @@ namespace NETworkManager.Localization.Resources {
         ///
         ///Only the PowerShell consoles configured in the PowerShell settings are modified. Both Windows PowerShell and PWSH (PowerShell 7 and higher) are supported.
         ///
-        ///Click in the upper right corner on the help / documentation button ( [rest of string was truncated]&quot;;.
+        ///Click in the upper right corner on the help / documentation button (left [rest of string was truncated]&quot;;.
         /// </summary>
         public static string HelpMessage_ApplyThemeToPowerShellConsole {
             get {
@@ -10728,6 +10746,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The port profile of this profile or its group was not found, the port saved with the profile or group is used. Port profiles are saved in the settings and the profile or group refers to them by an internal ID - if the profile file was shared from another computer, create the port profile and then select it in the profile or group again (edit it)..
+        /// </summary>
+        public static string PingMonitorPortProfileOfProfileNotFoundMessage {
+            get {
+                return ResourceManager.GetString("PingMonitorPortProfileOfProfileNotFoundMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0} hosts cannot be monitored at once (maximum {1}). Split the input into smaller ranges..
         /// </summary>
         public static string PingMonitorTooManyHostsMessage {
@@ -10841,6 +10868,15 @@ namespace NETworkManager.Localization.Resources {
         public static string PortChange_Opened {
             get {
                 return ResourceManager.GetString("PortChange_Opened", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Port closed.
+        /// </summary>
+        public static string PortClosed {
+            get {
+                return ResourceManager.GetString("PortClosed", resourceCulture);
             }
         }
         
@@ -11117,7 +11153,7 @@ namespace NETworkManager.Localization.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Profile files are encrypted on disk using AES with a key size of 256 bits and a block size of 128 bits in CBC mode. The encryption key is derived from a master password using Rfc2898DeriveBytes (PBKDF2) with 1,000,000 iterations. At runtime, passwords are stored as SecureString once the profile file is loaded. For some functions, the password must be converted to a normal string and remains unencrypted in memory until the garbage collector cleans them up.
         ///
-        ///First make a backup copy of your profile files be [rest of string was truncated]&quot;;.
+        ///First make a backup copy of your profile files befo [rest of string was truncated]&quot;;.
         /// </summary>
         public static string ProfileEncryptionDisclaimer {
             get {

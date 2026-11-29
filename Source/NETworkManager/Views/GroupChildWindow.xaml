@@ -27,6 +27,7 @@
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:GroupViewModel}">
     <simpleChildWindow:ChildWindow.Resources>
         <converters:VisualToVisualBrushConverter x:Key="VisualToVisualBrushConverter" />
+        <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
         <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
         <converters:RemoteDesktopAudioCaptureRedirectionModeToStringConverter x:Key="RemoteDesktopAudioCaptureRedirectionModeToStringConverter" />
         <converters:RemoteDesktopAudioRedirectionModeToStringConverter x:Key="RemoteDesktopAudioRedirectionModeToStringConverter" />
@@ -136,6 +137,29 @@
                                                             Value="True" />
                                                         <Condition
                                                             Binding="{Binding ElementName=ComboBoxPortScannerPorts, Path=(Validation.HasError)}"
+                                                            Value="True" />
+                                                    </MultiDataTrigger.Conditions>
+                                                    <MultiDataTrigger.Setters>
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                    </MultiDataTrigger.Setters>
+                                                </MultiDataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Rectangle.Style>
+                                </Rectangle>
+                            </DataTemplate>
+                            <DataTemplate x:Key="PageErrorTemplate.PingMonitor">
+                                <Rectangle>
+                                    <Rectangle.Style>
+                                        <Style TargetType="{x:Type Rectangle}" BasedOn="{StaticResource PageErrorRectangle}">
+                                            <Style.Triggers>
+                                                <MultiDataTrigger>
+                                                    <MultiDataTrigger.Conditions>
+                                                        <Condition
+                                                            Binding="{Binding Data.PingMonitor_IsPortEnabled, Source={StaticResource BindingProxy}}"
+                                                            Value="True" />
+                                                        <Condition
+                                                            Binding="{Binding ElementName=ComboBoxPingMonitorPort, Path=(Validation.HasError)}"
                                                             Value="True" />
                                                     </MultiDataTrigger.Conditions>
                                                     <MultiDataTrigger.Setters>
@@ -482,6 +506,9 @@
                                                     <DataTrigger Binding="{Binding (profiles:GroupViewInfo.Name)}" Value="{x:Static profiles:GroupViewName.PortScanner}">
                                                         <Setter Property="ContentTemplate" Value="{StaticResource PageErrorTemplate.PortScanner}" />
                                                     </DataTrigger>
+                                                    <DataTrigger Binding="{Binding (profiles:GroupViewInfo.Name)}" Value="{x:Static profiles:GroupViewName.PingMonitor}">
+                                                        <Setter Property="ContentTemplate" Value="{StaticResource PageErrorTemplate.PingMonitor}" />
+                                                    </DataTrigger>
                                                     <DataTrigger Binding="{Binding (profiles:GroupViewInfo.Name)}" Value="{x:Static profiles:GroupViewName.DNSLookup}">
                                                         <Setter Property="ContentTemplate" Value="{StaticResource PageErrorTemplate.DNSLookup}" />
                                                     </DataTrigger>
@@ -665,6 +692,69 @@
                                                  UpdateSourceTrigger="PropertyChanged">
                                             <Binding.ValidationRules>
                                                 <validators:PortsOrPortProfilesValidator ValidatesOnTargetUpdated="True" />
+                                            </Binding.ValidationRules>
+                                        </Binding>
+                                    </ComboBox.Text>
+                                </ComboBox>
+                            </Grid>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+                <TabItem Header="{x:Static localization:Strings.PingMonitor}" Tag="{x:Static profiles:GroupViewName.PingMonitor}">
+                    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Margin="0,0,0,20">
+                            <Grid>
+                                <Grid.Resources>
+                                    <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource CenterTextBlock}" />
+                                </Grid.Resources>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="10" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="10" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1*" />
+                                    <ColumnDefinition Width="10" />
+                                    <ColumnDefinition Width="1*" />
+                                    <ColumnDefinition Width="34" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="4"
+                                           Text="{x:Static localization:Strings.OverrideDefaultSettings}"
+                                           Style="{StaticResource HeaderTextBlock}" Margin="0" />
+                                <Separator Grid.Column="0" Grid.Row="2" Grid.ColumnSpan="4"
+                                           Background="{DynamicResource Brushes.Surface.Border}" Margin="0,0,0,10" />
+                                <CheckBox Grid.Column="0" Grid.Row="4" Content="{x:Static localization:Strings.Protocol}"
+                                          IsChecked="{Binding PingMonitor_OverrideMethod}"
+                                          Style="{StaticResource DefaultCheckBox}" />
+                                <ComboBox Grid.Column="2" Grid.Row="4" ItemsSource="{Binding PingMonitor_MethodItems}"
+                                          SelectedItem="{Binding PingMonitor_Method}"
+                                          IsEnabled="{Binding PingMonitor_OverrideMethod}" />
+                                <!-- Part of the protocol (indented like the gateway server of Remote Desktop), only for TCP; the spacing is a margin, so it is hidden with the row -->
+                                <TextBlock Grid.Column="0" Grid.Row="5" Text="{x:Static localization:Strings.Port}" Margin="24,10,0,0"
+                                           VerticalAlignment="Center" Style="{StaticResource DisabledTextBlock}"
+                                           IsEnabled="{Binding PingMonitor_IsPortEnabled}"
+                                           Visibility="{Binding PingMonitor_IsPortVisible, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
+                                <!-- Port profiles of the Ping Monitor and history (one port, like the ports input of the Port Scanner) -->
+                                <ComboBox x:Name="ComboBoxPingMonitorPort" Grid.Column="2" Grid.Row="5" Margin="0,10,0,0"
+                                          IsEnabled="{Binding PingMonitor_IsPortEnabled}"
+                                          Visibility="{Binding PingMonitor_IsPortVisible, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
+                                          ItemsSource="{Binding PingMonitor_PortSuggestions}"
+                                          TextSearch.TextPath="Text"
+                                          ItemTemplate="{StaticResource InputSuggestionTemplate}"
+                                          controls:ComboBoxListCompletionBehavior.Items="{Binding PingMonitor_PortProfileNames}"
+                                          mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExamplePort22}" FontFamily="{StaticResource Fonts.Family.Mono}"
+                                          Style="{StaticResource HistoryComboBox}">
+                                    <ComboBox.GroupStyle>
+                                        <GroupStyle HeaderTemplate="{StaticResource ComboBoxGroupHeaderTemplate}" />
+                                    </ComboBox.GroupStyle>
+                                    <ComboBox.Text>
+                                        <Binding Path="PingMonitor_Port" Mode="TwoWay"
+                                                 UpdateSourceTrigger="PropertyChanged">
+                                            <Binding.ValidationRules>
+                                                <validators:PingMonitorPortOrPortProfileValidator ValidatesOnTargetUpdated="True" />
                                             </Binding.ValidationRules>
                                         </Binding>
                                     </ComboBox.Text>
@@ -1881,6 +1971,18 @@
                                     <Condition Binding="{Binding PortScanner_OverridePorts}" Value="True" />
                                     <Condition
                                         Binding="{Binding ElementName=ComboBoxPortScannerPorts, Path=(Validation.HasError)}"
+                                        Value="True" />
+                                </MultiDataTrigger.Conditions>
+                                <MultiDataTrigger.Setters>
+                                    <Setter Property="IsEnabled" Value="False" />
+                                </MultiDataTrigger.Setters>
+                            </MultiDataTrigger>
+                            <!-- Ping Monitor -->
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding PingMonitor_IsPortEnabled}" Value="True" />
+                                    <Condition
+                                        Binding="{Binding ElementName=ComboBoxPingMonitorPort, Path=(Validation.HasError)}"
                                         Value="True" />
                                 </MultiDataTrigger.Conditions>
                                 <MultiDataTrigger.Setters>

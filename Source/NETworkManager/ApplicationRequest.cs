@@ -124,6 +124,17 @@ public sealed record LookupRequest() : ApplicationRequest(ApplicationName.Lookup
 }
 
 /// <summary>
+///     Request to open the Ping Monitor with a TCP check (the run command "ping host 443").
+/// </summary>
+public sealed record PingMonitorRequest() : ApplicationRequest(ApplicationName.PingMonitor)
+{
+    /// <summary>
+    ///     Port or port profile of a TCP check as entered (e.g. "443", "443/tcp" or "HTTPS"), null for ICMP.
+    /// </summary>
+    public string Port { get; init; }
+}
+
+/// <summary>
 ///     Request to show a tab of a tool (e.g. the IP Scanner tab that sent a notification). Only the tool is shown if the
 ///     tab was closed (or is in another window).
 /// </summary>

@@ -132,6 +132,10 @@ public class ProfileViewModel : ViewModelBase
             : profileInfo.PingMonitor_Enabled;
         PingMonitor_InheritHost = profileInfo.PingMonitor_InheritHost;
         PingMonitor_Host = profileInfo.PingMonitor_Host;
+        PingMonitor_OverrideMethod = profileInfo.PingMonitor_OverrideMethod;
+        PingMonitor_Method = profileInfo.PingMonitor_Method;
+        PingMonitor_Port = PingMonitorPortProfile.Decode(profileInfo.PingMonitor_Port, profileInfo.PingMonitor_PortInput,
+            SettingsManager.Current.PingMonitor_PortProfiles, out _);
 
         // Traceroute
         Traceroute_Enabled = editMode == ProfileEditMode.Add
@@ -1004,6 +1008,79 @@ public class ProfileViewModel : ViewModelBase
             OnPropertyChanged();
         }
     }
+
+    /// <summary>
+    /// Gets or sets whether the protocol and port override the ones of the group (or of the input of the Ping Monitor).
+    /// </summary>
+    public bool PingMonitor_OverrideMethod
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(PingMonitor_IsPortEnabled));
+        }
+    }
+
+    public IReadOnlyList<HostMonitorMethod> PingMonitor_MethodItems { get; } =
+        [HostMonitorMethod.ICMP, HostMonitorMethod.TCP];
+
+    public HostMonitorMethod PingMonitor_Method
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(PingMonitor_IsPortEnabled));
+            OnPropertyChanged(nameof(PingMonitor_IsPortVisible));
+        }
+    }
+
+    /// <summary>
+    /// Gets whether the port is shown: only for TCP (ICMP has no port); disabled while the protocol is not overridden.
+    /// </summary>
+    public bool PingMonitor_IsPortVisible => PingMonitor_Method == HostMonitorMethod.TCP;
+
+    /// <summary>
+    /// Gets whether the port can be changed: the protocol is overridden and it is TCP (ICMP has no port).
+    /// </summary>
+    public bool PingMonitor_IsPortEnabled => PingMonitor_OverrideMethod && PingMonitor_Method == HostMonitorMethod.TCP;
+
+    /// <summary>
+    /// Gets or sets the port input: a port ("443" or "443/tcp") or the name of a port profile of the Ping Monitor.
+    /// </summary>
+    public string PingMonitor_Port
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    private readonly InputSuggestions _pingMonitorPortSuggestions = InputSuggestions.ForPingMonitorPort();
+
+    /// <summary>
+    /// Gets the port profiles and the port history of the Ping Monitor for the port input (grouped).
+    /// </summary>
+    public ICollectionView PingMonitor_PortSuggestions => _pingMonitorPortSuggestions.View;
+
+    /// <summary>
+    /// Gets the names of the port profiles for the Tab completion of the port input of the Ping Monitor.
+    /// </summary>
+    public IEnumerable<string> PingMonitor_PortProfileNames => _pingMonitorPortSuggestions.ProfileNames;
 
     #endregion
 

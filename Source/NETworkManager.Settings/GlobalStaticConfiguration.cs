@@ -310,7 +310,12 @@ public static class GlobalStaticConfiguration
     public static bool PingMonitor_DontFragment => true;
     public static int PingMonitor_Timeout => 4000; // ms
     public static int PingMonitor_TTL => 64;
-    public static int PingMonitor_WaitTime => 1000; // ms
+    public static NETworkManager.Models.Network.HostMonitorMethod PingMonitor_Method =>
+        NETworkManager.Models.Network.HostMonitorMethod.ICMP; // last used method is the default
+    public static string PingMonitor_Port => "443"; // port input of the TCP checks without history
+    public static int PingMonitor_TCPTimeout => 4000; // ms
+    public static int PingMonitor_WaitTime => 1000; // ms (ICMP)
+    public static int PingMonitor_TCPWaitTime => 1000; // ms (TCP)
     public static bool PingMonitor_ExpandHostView => false;
     public static int PingMonitor_ChartTime => 120; // s
     public static int PingMonitor_HistoryHours => 12; // h (a workday)

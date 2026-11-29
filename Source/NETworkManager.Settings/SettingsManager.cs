@@ -319,6 +319,11 @@ public static class SettingsManager
         // Create backup before modifying
         CreateDailyBackupIfNeeded();
 
+        // Options of the host histories only for hosts that are still in the history (an entry can be removed from the
+        // history list, or the number of stored entries reduced, without a new start)
+        HostHistoryOptions.Prune(Current.PingMonitor_HostHistoryOptions, Current.PingMonitor_HostHistory);
+        HostHistoryOptions.Prune(Current.PortScanner_HostHistoryOptions, Current.PortScanner_HostHistory);
+
         // Serialize to file
         var filePath = GetSettingsFilePath();
 
@@ -967,6 +972,17 @@ public static class SettingsManager
         {
             Log.Info($"Add \"{profile.Name}\" to \"MDNSDiscovery_ServiceTypeProfiles\"...");
             Current.MDNSDiscovery_ServiceTypeProfiles.Add(profile);
+        }
+
+        // Ping Monitor - Add the missing default port profiles (TCP checks). Added here and on the first start (not by the
+        // initializer of the setting), so their IDs are saved once and profiles / groups can refer to them. Like the
+        // mDNS block above: move it into the dated UpgradeTo_<version> of the release, otherwise deleted / renamed
+        // defaults come back with every update.
+        foreach (var portProfile in PingMonitorPortProfile.GetDefaultList().Where(portProfile =>
+                     PingMonitorPortProfile.FindByName(Current.PingMonitor_PortProfiles, portProfile.Name) == null))
+        {
+            Log.Info($"Add \"{portProfile.Name}\" to \"PingMonitor_PortProfiles\"...");
+            Current.PingMonitor_PortProfiles.Add(portProfile);
         }
     }
     #endregion

@@ -87,6 +87,10 @@ public class ProfileInfo
         PingMonitor_Enabled = profile.PingMonitor_Enabled;
         PingMonitor_InheritHost = profile.PingMonitor_InheritHost;
         PingMonitor_Host = profile.PingMonitor_Host;
+        PingMonitor_OverrideMethod = profile.PingMonitor_OverrideMethod;
+        PingMonitor_Method = profile.PingMonitor_Method;
+        PingMonitor_Port = profile.PingMonitor_Port;
+        PingMonitor_PortInput = profile.PingMonitor_PortInput;
 
         // Traceroute
         Traceroute_Enabled = profile.Traceroute_Enabled;
@@ -407,6 +411,29 @@ public class ProfileInfo
     public bool PingMonitor_Enabled { get; set; }
     public bool PingMonitor_InheritHost { get; set; } = true;
     public string PingMonitor_Host { get; set; }
+    /// <summary>
+    ///     Use the protocol (<see cref="PingMonitor_Method" />) and the port (<see cref="PingMonitor_Port" />) of the
+    ///     profile instead of the ones of its group (or of the input of the Ping Monitor).
+    /// </summary>
+    public bool PingMonitor_OverrideMethod { get; set; }
+
+    /// <summary>
+    ///     Protocol of the checks (ICMP or TCP).
+    /// </summary>
+    public HostMonitorMethod PingMonitor_Method { get; set; } = HostMonitorMethod.ICMP;
+
+    /// <summary>
+    ///     Port of the TCP checks (one port, the Ping Monitor is not a port scanner). If a port profile was selected, its
+    ///     port at the time the profile was saved - used if the port profile of <see cref="PingMonitor_PortInput" /> can't be
+    ///     found (e.g. a profile file from another computer). 0 if none.
+    /// </summary>
+    public int PingMonitor_Port { get; set; }
+
+    /// <summary>
+    ///     Port profile of the Ping Monitor, referenced by its ID (e.g. "{8f1c...}"), so it is also found after a rename.
+    ///     Null if a port was entered.
+    /// </summary>
+    public string PingMonitor_PortInput { get; set; }
 
     public bool Traceroute_Enabled { get; set; }
     public bool Traceroute_InheritHost { get; set; } = true;

@@ -301,7 +301,7 @@
                 </TextBlock>
                 <TextBlock Grid.Column="8" Grid.Row="0"
                            HorizontalAlignment="Right"
-                           Text="ICMP" Style="{StaticResource TagTextBlock}" />
+                           Text="{Binding MethodText}" Style="{StaticResource TagTextBlock}" />
                 <Button Grid.Column="10" Grid.Row="0"
                         Command="{Binding PingCommand}"
                         Style="{StaticResource CleanButton}">

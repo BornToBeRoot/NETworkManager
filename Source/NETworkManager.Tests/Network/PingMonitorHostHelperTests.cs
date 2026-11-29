@@ -41,6 +41,25 @@ public class PingMonitorHostHelperTests
     }
 
     [Fact]
+    public void PortIsPartOfTheKey()
+    {
+        // TCP 443 is monitored, TCP 22 for the same IP address is added
+        var (hostsToAdd, alreadyMonitored) =
+            PingMonitorHostHelper.SplitAlreadyMonitored([(A, "server")], [22, 443], [(IPAddress.Parse("10.0.0.1"), 443)]);
+
+        Assert.Equal([((A, "server"), 22)], hostsToAdd);
+        Assert.Equal([((A, "server"), 443)], alreadyMonitored);
+    }
+
+    [Fact]
+    public void EveryHostWithEveryPortInTheOrderOfTheInput()
+    {
+        var (hostsToAdd, _) = PingMonitorHostHelper.SplitAlreadyMonitored([(A, null), (B, null)], [80, 443], []);
+
+        Assert.Equal([(A, 80), (A, 443), (B, 80), (B, 443)], hostsToAdd.Select(x => (x.host.ipAddress, x.port)));
+    }
+
+    [Fact]
     public void EntriesOfTheInputForTheSameIPAddressAreKept()
     {
         var (hostsToAdd, _) = PingMonitorHostHelper.SplitAlreadyMonitored([(A, "a"), (A, "alias")], [B]);

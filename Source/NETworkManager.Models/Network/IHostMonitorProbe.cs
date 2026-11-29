@@ -8,8 +8,8 @@ namespace NETworkManager.Models.Network;
 ///     once per interval, so a probe only has to check the host once.
 /// </summary>
 /// <remarks>
-///     Only ICMP (<see cref="ICMPHostMonitorProbe" />) exists so far. Further methods (e.g. TCP connect, HTTP) are
-///     planned; they return the same result type, its status is the <see cref="System.Net.NetworkInformation.IPStatus" />
+///     ICMP (<see cref="ICMPHostMonitorProbe" />) and TCP connect (<see cref="TCPHostMonitorProbe" />) exist; HTTP(S) is
+///     planned. They return the same result type, its status is the <see cref="System.Net.NetworkInformation.IPStatus" />
 ///     that matches the outcome (e.g. <c>Success</c>, <c>TimedOut</c>).
 /// </remarks>
 public interface IHostMonitorProbe

@@ -47,7 +47,8 @@ Reference: `PortScannerViewModel`, `IPScannerViewModel`.
 - Inputs are added to a history (`ListHelper.Modify`, limited by
   `GlobalStaticConfiguration.General_HistoryListEntries`). An editable `ComboBox` also selects a history entry that
   matches the typed text: extra values restored from the history (e.g. ports of a host) are only applied when the entry
-  was picked from the list (click, or arrow keys + `Enter`), not on `SelectionChanged` alone.
+  was picked from the list (click, or arrow keys + `Enter`; `ComboBoxPickHelper.OnItemPicked`), not on `SelectionChanged`
+  alone. Reference: Ping Monitor (protocol + port), Port Scanner (ports) with `HostHistoryOptions`.
 - Very large inputs (e.g. a `/16`) need a confirmation above a threshold and are refused above a limit, with a message,
   instead of freezing the application (reference: Ping Monitor, 256 / 4,096 hosts).
 - Continuous actions (Ping Monitor, auto refresh, live widgets) run as async loops, not one blocked thread per item. A
@@ -270,11 +271,19 @@ Duplicated code often re-implements one of these. A refactoring proposal should 
 adds a new helper. Check the class for the exact methods.
 
 - Host and port input: `HostRangeHelper` (Models: `CreateListFromInput`, `GetHostCount`, `ResolveAsync` with `!`
-  exclusions - IP Scanner, Port Scanner, Ping Monitor), `PortRangeHelper` (Utilities), validators in
+  exclusions - IP Scanner, Port Scanner, Ping Monitor), `PortRangeHelper` (Utilities), `PingMonitorPortProfile` (Models:
+  one port as `443/tcp`, parse, resolve a port profile, `Encode` / `Decode` of the reference), validators in
   `NETworkManager.Validators` (one per input format, used by tool, profile dialog and run command).
+- Input drop-downs: `InputSuggestions` (history + profiles of the settings in one grouped list, `Tab` completion, e.g.
+  `ForPortScannerPorts`, `ForPingMonitorPort`, `ForDNSLookupDNSServers`).
+- History: `ListHelper.Modify` (the list), `HostHistoryOptions` (Utilities: `Set` / `Find` / `Prune` the values a host
+  of the history was last used with; pruned in `SettingsManager.Save`), `ComboBoxPickHelper` (Utilities.WPF: an entry
+  picked from the list, not typed text).
+- Notifications: `NotificationManager` (`FormatChanges`: one notification for several changes, `(+N more)`) with
+  `NotificationLine` (`JoinText`, `FormatHost`). Reference: Ping Monitor, IP Scanner, Port Scanner.
 - Addresses and names: `IPAddressHelper` (compare / sort, private range, scope id), `MACAddressHelper` (format,
   compare), `DNSClientHelper` / `DNSClient` (resolve A / AAAA / PTR with the app's DNS settings), `RegexHelper`.
-- Lists and texts: `ListHelper.Modify` (history), `PlaceholderHelper` (`{{Name}}` placeholders), `DateTimeHelper`,
+- Lists and texts: `PlaceholderHelper` (`{{Name}}` placeholders), `DateTimeHelper`,
   `ClipboardHelper`, `DialogHelper` (confirmations, `FormatItemList`).
 - WPF: `BindingProxy`, `DataGridHelper`, `SearchTextBoxHelper`, `PermissionToolTipHelper` (Utilities.WPF),
   `ObservableRangeCollection` (Controls), converters in `NETworkManager.Converters` (e.g. `PendingToStringConverter`),

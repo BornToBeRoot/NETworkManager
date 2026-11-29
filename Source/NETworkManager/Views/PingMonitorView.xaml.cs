@@ -11,11 +11,11 @@ public partial class PingMonitorView : IPingMonitorHostStatus
     private readonly PingMonitorViewModel _viewModel;
 
     public PingMonitorView(Guid hostId, Action<Guid> removeHostByGuid, (IPAddress ipAddress, string hostname) host,
-        string group)
+        string group, HostMonitorMethod method = HostMonitorMethod.ICMP, int port = 0)
     {
         InitializeComponent();
 
-        _viewModel = new PingMonitorViewModel(hostId, removeHostByGuid, host, group);
+        _viewModel = new PingMonitorViewModel(hostId, removeHostByGuid, host, group, method, port);
 
         DataContext = _viewModel;
 

@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using NETworkManager.Utilities.WPF;
 using NETworkManager.ViewModels;
 
 namespace NETworkManager.Views;
@@ -12,6 +13,13 @@ public partial class PingMonitorHostView : IApplicationRequestHandler
     {
         InitializeComponent();
         DataContext = _viewModel;
+
+        // A host picked from the history gets the options it was last used with (not a typed host)
+        ComboBoxPickHelper.OnItemPicked(ComboBoxHost, item =>
+        {
+            if (item is string host)
+                _viewModel.ApplyHostHistory(host);
+        });
     }
 
     public void Open(ApplicationRequest request)
@@ -19,7 +27,7 @@ public partial class PingMonitorHostView : IApplicationRequestHandler
         if (request.Profile != null)
             _viewModel.AddHost(request.Profile, request.Start);
         else
-            _viewModel.AddHost(request.Target, request.Start);
+            _viewModel.AddHost(request.Target, request.Start, (request as PingMonitorRequest)?.Port);
     }
 
     public void OnViewHide()
@@ -67,5 +75,4 @@ public partial class PingMonitorHostView : IApplicationRequestHandler
         if (ReferenceEquals(e.OriginalSource, sender) && sender is Expander { Tag: { } group })
             _viewModel.SetGroupExpanded(group.ToString(), false);
     }
-
 }
