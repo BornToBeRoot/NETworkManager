@@ -1601,7 +1601,7 @@ Cerca per tag con "tag = xxx".</value>
     <value>Inserisci un OID valido!</value>
   </data>
   <data name="EnterValidPortOrPortProfile" xml:space="preserve">
-    <value>Enter a valid port (1 - 65535) or port profile!</value>
+    <value>Inserisci una porta valida (1 - 65535) o un profilo porta!</value>
   </data>
   <data name="EnterValidPortOrPortRange" xml:space="preserve">
     <value>Inserisci una porta e/o intervallo di porte validi (1 - 65535)!</value>
@@ -5895,171 +5895,171 @@ ip-api.com riceve l'indirizzo IP del computer e l'indirizzo IP del server DNS.</
     <value>Controlla latenza</value>
   </data>
   <data name="HelpMessage_CheckLatency" xml:space="preserve">
-    <value>Pings the default gateway and the targets every few seconds, only while the dashboard is shown (not in the background, not while the window is minimized or in the tray). The targets receive a ping (ICMP echo request).</value>
+    <value>Esegue il ping del gateway predefinito e delle destinazioni ogni pochi secondi, solo mentre è visualizzato il pannello (non in background, non mentre la finestra è ridotta a icona o nella barra delle applicazioni). Le destinazioni ricevono un ping (richiesta echo ICMP).</value>
   </data>
   <data name="HelpMessage_ShowLatencyWidget" xml:space="preserve">
-    <value>Shows the widget on the dashboard. It only pings the default gateway and the targets if the check is enabled (below, in the welcome dialog or with the "Enable" button of the widget), otherwise it shows what it would ping. A hidden widget sends nothing.</value>
+    <value>Visualizza il widget sul pannello. Esegue il ping del gateway predefinito e delle destinazioni solo se il controllo è abilitato (sotto, nella finestra di dialogo di benvenuto o con il pulsante 'Abilita' del widget), altrimenti visualizza cosa effettuerebbe il ping. Un widget nascosto non invia nulla.</value>
   </data>
   <data name="LatencyWidgetDisabledMessage" xml:space="preserve">
-    <value>Show the latency to your router and to targets on the internet or in your network (e.g. Cloudflare and Google), updated live while the dashboard is shown.
-The targets receive a ping (ICMP echo request) every few seconds.</value>
+    <value>Visualizza la latenza del router e verso le destinazioni su internet o nella rete (ad esempio Cloudflare e Google), aggiornata in tempo reale mentre viene visualizzato il pannello.
+Le destinazioni ricevono un ping (richiesta eco ICMP) ogni pochi secondi.</value>
   </data>
   <data name="HelpMessage_LatencyInterval" xml:space="preserve">
-    <value>Time between the reply (or timeout) of a ping and the next ping of the target.</value>
+    <value>Tempo tra la risposta (o timeout) di un ping e il ping successivo della destinazione.</value>
   </data>
   <data name="NoLatencyTargetsConfiguredMessage" xml:space="preserve">
-    <value>No targets configured.</value>
+    <value>Nessuna destinazione configurata.</value>
   </data>
   <data name="Targets" xml:space="preserve">
-    <value>Targets</value>
+    <value>Destinazioni</value>
   </data>
   <data name="AddTarget" xml:space="preserve">
-    <value>Add target</value>
+    <value>Aggiungi destinazione</value>
   </data>
   <data name="EditTarget" xml:space="preserve">
-    <value>Edit target</value>
+    <value>Modifica destinazione</value>
   </data>
   <data name="DeleteTarget" xml:space="preserve">
-    <value>Delete target</value>
+    <value>Elimina destinazione</value>
   </data>
   <data name="DeleteTargetMessage" xml:space="preserve">
-    <value>The selected target is permanently deleted:
+    <value>È stata eliminata permanentemente la destinazione selezionata:
 
 {0}</value>
   </data>
   <data name="HelpMessage_WelcomeCheckLatency" xml:space="preserve">
-    <value>Pings the default gateway and the targets of the latency widget every few seconds while the dashboard is shown. The targets receive a ping (ICMP echo request).
+    <value>Esegue il ping del gateway predefinito e delle destinazioni del widget di latenza ogni pochi secondi mentre viene visualizzata il pannello. Le destinazioni ricevono un ping (richiesta echo ICMP).
 
-Default targets: Cloudflare (1.1.1.1) and Google (8.8.8.8), can be changed in the settings.</value>
+Destinazioni predefinite: Cloudflare (1.1.1.1) e Google (8.8.8.8), che possono essere modificate nelle impostazioni.</value>
   </data>
   <data name="LatencyTargetLimitReachedMessage" xml:space="preserve">
-    <value>The maximum of {0} targets is reached. Delete a target to add another one.</value>
+    <value>È stato raggiunto il numero massimo di destinazioni {0}. Elimina una destinazione per aggiungerne un'altra.</value>
   </data>
   <data name="PingDefaultGateway" xml:space="preserve">
-    <value>Ping default gateway</value>
+    <value>Ping verso il gateway predefinito</value>
   </data>
   <data name="HelpMessage_LatencyGateway" xml:space="preserve">
-    <value>Pings the default gateway (router) of the network adapter that is used for the internet, in the first line in front of the targets. If only the targets fail, the problem is the internet connection, not your network. It is detected again when the pings start, e.g. after a network change (VPN, another Wi-Fi).</value>
+    <value>Esegue il ping al gateway predefinito (router) della scheda di rete usata per internet, nella prima riga davanti alle destinazioni. Se falliscono solo le destinazioni, il problema è la connessione internet, non la rete. Viene rilevato di nuovo quando iniziano i ping, ad es. dopo un cambio di rete (VPN, un'altra Wi-Fi).</value>
   </data>
   <data name="HelpMessage_LatencyTargets" xml:space="preserve">
-    <value>Up to 5 targets: IP addresses or host names on the internet or in your network (e.g. a server). In an internal or air-gapped network, replace the default targets on the internet with your own hosts.</value>
+    <value>Fino a 5 destinazioni: indirizzi IP o nomi host su internet o nella rete (ad esempio un server). In una rete interna o con air gap, sostituisci le destinazioni predefinite su internet con i tuoi host.</value>
   </data>
   <data name="PingPublicIPAddress" xml:space="preserve">
-    <value>Ping public IP address</value>
+    <value>Ping indirizzo IP pubblico</value>
   </data>
   <data name="HelpMessage_PingPublicIPAddress" xml:space="preserve">
-    <value>Pings a public IP address with every check of the network connection (dashboard and status window) to see if the internet is reachable. The target receives a ping (ICMP echo request).
+    <value>Ad ogni controllo della connessione di rete (pannello e finestra di stato) esegue il ping di un indirizzo IP pubblico per verificare se internet è raggiungibile. La destinazione riceve un ping (richiesta echo ICMP).
 
-Default: Cloudflare (1.1.1.1 and 2606:4700:4700::1111), can be changed in the settings.
+Predefinito: Cloudflare (1.1.1.1 e 2606:4700:4700::1111), che può essere modificato nelle impostazioni.
 
-If the ping and the public IP address check are disabled, only the internet connectivity reported by Windows is used.</value>
+Se il ping e il controllo dell'indirizzo IP pubblico sono disabilitati, verrà usata solo la connettività internet segnalata da Windows.</value>
   </data>
   <data name="ConnectionCheckReason_InternetAccessReportedByWindowsOnly" xml:space="preserve">
-    <value>Windows reports internet access. The ping and the public IP address check are disabled in the settings.</value>
+    <value>Windows segnala l'accesso a internet. Il ping e il controllo dell'indirizzo IP pubblico sono disabilitati nelle impostazioni.</value>
   </data>
   <data name="ConnectionCheckReason_NoInternetAccessReportedByWindows" xml:space="preserve">
-    <value>Windows reports no internet access. The ping and the public IP address check are disabled in the settings.</value>
+    <value>Windows segnala l'assenza di accesso a internet. Il ping e il controllo dell'indirizzo IP pubblico sono disabilitati nelle impostazioni.</value>
   </data>
   <data name="ConnectionCheckReason_InternetCheckDisabled" xml:space="preserve">
-    <value>Not checked: the ping and the public IP address check are disabled in the settings.</value>
+    <value>Non selezionato: il ping e il controllo dell'indirizzo IP pubblico sono disabilitati nelle impostazioni.</value>
   </data>
   <data name="HelpMessage_WelcomeCheckIPGeolocation" xml:space="preserve">
-    <value>Requests the location and the internet provider of your public IP address (dashboard) and of the hops of a trace (traceroute) from ip-api.com. ip-api.com receives these IP addresses (http, not encrypted).
+    <value>Richiede la posizione e il provider internet del tuo indirizzo IP pubblico (pannello) e degli hop di una traccia (traceroute) da ip-api.com. ip-api.com riceve questi indirizzi IP (http, non crittografati).
 
 URL: http://ip-api.com/</value>
   </data>
   <data name="StatusWindowUsesDashboardSettingsMessage" xml:space="preserve">
-    <value>The status window checks the network connection with the settings of Dashboard &gt; Network connection (ping and public IP address).</value>
+    <value>La finestra di stato controlla la connessione di rete con le impostazioni di Pannello &gt; Connessione di rete (ping e indirizzo IP pubblico).</value>
   </data>
   <data name="LinkSpeed" xml:space="preserve">
-    <value>Link speed</value>
+    <value>Velocità collegamento</value>
   </data>
   <data name="NotConnectedToAWiFiNetwork" xml:space="preserve">
-    <value>Not connected to a WiFi network</value>
+    <value>Non connesso a una rete WiFi</value>
   </data>
   <data name="HelpMessage_ShowWiFiWidget" xml:space="preserve">
-    <value>Shows the widget on the dashboard. It reads the current WiFi connection of this computer every 2 seconds while the dashboard is shown (no scan, nothing is sent). A hidden widget reads nothing.</value>
+    <value>Visualizza il widget nel pannello. Legge la connessione WiFi attuale di questo computer ogni 2 secondi mentre viene visualizzato il pannello (nessuna scansione, non viene inviato nulla). Un widget nascosto non legge nulla.</value>
   </data>
   <data name="LinkSpeedToolTip" xml:space="preserve">
-    <value>Receive / transmit rate of the connection to the access point (negotiated by the WiFi adapter, not the measured throughput).</value>
+    <value>Velocità di ricezione/trasmissione della connessione al punto di accesso (negoziata dall'adattatore WiFi, non la velocità misurata).</value>
   </data>
   <data name="WiFiConnectionCouldNotBeReadMessage" xml:space="preserve">
-    <value>The WiFi connection could not be read. See log file for more details.</value>
+    <value>Impossibile verificare la connessione WiFi. Per maggiori dettagli vedi il file del registro.</value>
   </data>
   <data name="SignalQuality" xml:space="preserve">
-    <value>Signal quality</value>
+    <value>Qualità segnale</value>
   </data>
   <data name="WiFiSignalStrength_Good" xml:space="preserve">
-    <value>Good</value>
+    <value>Buona</value>
   </data>
   <data name="WiFiSignalStrength_Fair" xml:space="preserve">
-    <value>Fair</value>
+    <value>Normale</value>
   </data>
   <data name="WiFiSignalStrength_Weak" xml:space="preserve">
-    <value>Weak</value>
+    <value>Debole</value>
   </data>
   <data name="NextToTheNetworkConnection" xml:space="preserve">
-    <value>Next to the network connection</value>
+    <value>Accanto alla connessione di rete</value>
   </data>
   <data name="NextToTheSpeedTest" xml:space="preserve">
-    <value>Next to the speed test</value>
+    <value>Accanto al test di velocità</value>
   </data>
   <data name="OwnRow" xml:space="preserve">
-    <value>Own row</value>
+    <value>Propria riga</value>
   </data>
   <data name="HelpMessage_LatencyPosition" xml:space="preserve">
-    <value>Next to the network connection: on the right of the network connection (1/3 of the width), the targets one below the other. In a narrow window, the widget gets its own row below the network connection; without the network connection, it spans the row.
+    <value>Accanto alla connessione di rete: a destra della connessione di rete (1/3 della larghezza), le destinazioni una sotto l'altra. In una finestra stretta, il widget ottiene la propria riga sotto la connessione di rete; senza la connessione di rete, si estende su tutta la riga.
 
-Own row: below the network connection, the targets side by side.</value>
+Propria riga: sotto la connessione di rete, le destinazioni affiancate.</value>
   </data>
   <data name="HelpMessage_WiFiPosition" xml:space="preserve">
-    <value>Next to the speed test: on the right of the speed test (1/3 of the width). In a narrow window, the widget gets its own row above the speed test; without the speed test, it spans the row.
+    <value>Accanto al test velocità: a destra del  test velocità (1/3 della larghezza). In una finestra stretta, il widget ottiene la propria riga sopra il test di velocità; senza il test di velocità, si estende su tutta la riga.
 
-Own row: above the speed test.</value>
+Propria riga: sopra il test di velocità.</value>
   </data>
   <data name="WiFiWidgetAccessNotAvailableMessage" xml:space="preserve">
-    <value>Starting with Windows 11 24H2, you’ll need to allow access to the Wi-Fi adapter.
+    <value>A partire da Windows 11 24H2, dovrai consentire l'accesso alla scheda di rete Wi-Fi.
 
-Open Windows Settings &gt; Privacy &amp; security &gt; Location and enable access for Desktop Apps / NETworkManager. The widget shows the connection a few seconds later, a restart is not needed.</value>
+Apri Impostazioni di Windows &gt; Privacy e sicurezza &gt; Posizione e abilita l'accesso per app desktop/NETworkManager. Il widget visualizza la connessione pochi secondi dopo, non è necessario un riavvio.</value>
   </data>
   <data name="PingMonitorManyHostsMessage" xml:space="preserve">
-    <value>{0} hosts will be added. Each host is pinged continuously and has its own chart, this needs a lot of resources.
+    <value>Sono stati aggiunti {0} host. Ogni host riceve un ping continuo e ha il proprio grafico, questo richiede molte risorse.
 
-Do you want to add the hosts?</value>
+Vuoi aggiungere gli host?</value>
   </data>
   <data name="PingMonitorPortProfileOfProfileNotFoundMessage" xml:space="preserve">
-    <value>The port profile of this profile or its group was not found, the port saved with the profile or group is used. Port profiles are saved in the settings and the profile or group refers to them by an internal ID - if the profile file was shared from another computer, create the port profile and then select it in the profile or group again (edit it).</value>
+    <value>Il profilo porta di questo profilo o del suo gruppo non è stato trovato, viene usata la porta salvata con il profilo o il gruppo. I profili delle porte vengono salvati nelle impostazioni e il profilo o il gruppo fa riferimento ad essi tramite un ID interno: se il file del profilo è stato condiviso da un altro computer, crea il profilo della porta e quindi selezionalo nuovamente nel profilo o nel gruppo (modificalo).</value>
   </data>
   <data name="PingMonitorTooManyHostsMessage" xml:space="preserve">
-    <value>{0} hosts cannot be monitored at once (maximum {1}). Split the input into smaller ranges.</value>
+    <value>Gli {0} host non possono essere monitorati contemporaneamente (max  {1}). Dividi l'input in intervalli più piccoli.</value>
   </data>
   <data name="HistoryInHours" xml:space="preserve">
-    <value>History (hours)</value>
+    <value>Cronologia (ore)</value>
   </data>
   <data name="HelpMessage_PingMonitorHistoryHours" xml:space="preserve">
-    <value>Pings older than this are removed from the history of a host (export, chart when returning to live mode). The counters (received, lost, packet loss) include all pings since the host was started.</value>
+    <value>I ping più vecchi di questo vengono rimossi dalla cronologia di un host (esportazione, grafico quando si torna alla modalità live). I contatori (ricevuti, persi, perdita di pacchetti) includono tutti i ping dell'host dall'avvio.</value>
   </data>
   <data name="TheFollowingHostsAreAlreadyMonitoredInThisGroup" xml:space="preserve">
-    <value>The following hosts are already monitored in this group:</value>
+    <value>I seguenti host sono già monitorati in questo gruppo:</value>
   </data>
   <data name="PauseAll" xml:space="preserve">
-    <value>Pause all</value>
+    <value>Metti tutto in pausa</value>
   </data>
   <data name="ResumeAll" xml:space="preserve">
-    <value>Resume all</value>
+    <value>Riprendi tutto</value>
   </data>
   <data name="XHosts" xml:space="preserve">
-    <value>{0} Hosts</value>
+    <value>{0} host</value>
   </data>
   <data name="CloseAllHostsMessage" xml:space="preserve">
-    <value>{0} hosts will be stopped and removed.
+    <value>{0} host verranno arrestati e rimossi.
 
-Do you want to close all hosts?</value>
+Vuoi chiudere tutti gli host?</value>
   </data>
   <data name="MonitoredHosts" xml:space="preserve">
-    <value>Monitored hosts</value>
+    <value>Host monitorati</value>
   </data>
   <data name="Actions" xml:space="preserve">
-    <value>Actions</value>
+    <value>Azioni</value>
   </data>
 </root>
