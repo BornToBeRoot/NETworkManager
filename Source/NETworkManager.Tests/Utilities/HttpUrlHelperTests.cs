@@ -71,6 +71,18 @@ public class HttpUrlHelperTests
     }
 
     [Theory]
+    [InlineData("https://google.com; 1.1.1.1", true)]
+    [InlineData("github.com;https://github.com", true)]
+    [InlineData("https://a.example", true)]
+    [InlineData("10.0.0.1; server-01", false)]
+    [InlineData("ssh://server-01", false)]
+    [InlineData("", false)]
+    public void ContainsHttpUrl(string input, bool expected)
+    {
+        Assert.Equal(expected, HttpUrlHelper.ContainsHttpUrl(input));
+    }
+
+    [Theory]
     [InlineData("HTTPS://Example.com:443/", "https://example.com")]
     [InlineData("https://example.com", "https://example.com")]
     [InlineData("https://example.com/api/", "https://example.com/api")]

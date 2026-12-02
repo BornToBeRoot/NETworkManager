@@ -105,6 +105,17 @@ public static class HttpUrlHelper
     }
 
     /// <summary>
+    ///     Checks if an input contains at least one http(s) URL (e.g. to keep it for the HTTP(S) check instead of
+    ///     converting it to its hosts, and to refuse hosts mixed with URLs).
+    /// </summary>
+    /// <param name="input">Input (see <see cref="SplitEntries" />).</param>
+    /// <returns>True if an entry is an http(s) URL.</returns>
+    public static bool ContainsHttpUrl(string input)
+    {
+        return SplitEntries(input).Exists(x => TryParse(x, out _));
+    }
+
+    /// <summary>
     ///     Gets the key of a URL to find duplicates: scheme, host and default port are normalized by <see cref="Uri" />
     ///     ("HTTPS://Example.com:443/" = "https://example.com"), a trailing "/" is ignored, the fragment too. The path and
     ///     the query are case-sensitive.

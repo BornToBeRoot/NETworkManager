@@ -113,7 +113,7 @@ When a host goes down or up again (after the [Failure threshold](#failure-thresh
 
 ## Run command
 
-Open the tool with `pingmonitor` or `ping`, optionally with hosts (like the input, also ranges, subnets and exclusions) or a profile:
+Open the tool with `pingmonitor` or `ping`, optionally with hosts (like the input, also ranges, subnets and exclusions), URLs or a profile, a port and a protocol (`icmp`, `tcp`, `http`, `https`):
 
 ```text
 ping 10.0.0.1
@@ -121,13 +121,33 @@ ping 10.0.0.1; 10.0.0.2; server-01
 ping 10.0.0.0/29; !10.0.0.1
 ping @server-01
 ping 10.0.0.1 443
-ping 10.0.0.1; server-01 https
+ping 10.0.0.1 ssh
 ping 10.0.0.1 "WinRM (HTTPS)"
 ping https://borntoberoot.net/health
 ping https://borntoberoot.net/health; http://10.0.0.1:8080
+ping borntoberoot.net https
+ping proxmox-01.internal https 8006
+ping https://borntoberoot.net/docs icmp
+ping https://borntoberoot.net tcp
 ```
 
-The hosts are added and checked; `Shift+Enter` only fills in the input. Without a port they are checked with ICMP, with a port (`443` or `443/tcp`) or the name of a [port profile](#settings-port-profiles) (in quotes if it has spaces) with TCP; the port profiles are suggested after the host, and the protocol is shown below the input with the values (e.g. `Protocol: tcp`). Only http(s) URLs are checked with HTTP(S) (`Protocol: http(s)`, no port after a URL - it is part of the URL); URLs mixed with hosts are converted to their hosts (ICMP). A profile (`@profile`) uses the [protocol](#protocol) and port of the profile or of its [group](#group), otherwise the ones of the input.
+The hosts are added and checked; `Shift+Enter` only fills in the input. Without a protocol it follows from the input:
+
+| Input | Protocol |
+| ----- | -------- |
+| Hosts | ICMP |
+| Hosts and a port (`443` or `443/tcp`) or the name of a [port profile](#settings-port-profiles) (in quotes if it has spaces) | TCP |
+| http(s) URLs (the port is part of the URL) | HTTP(S) |
+
+Hosts and URLs can't be mixed without a protocol. A protocol sets it:
+
+| Protocol | Description |
+| -------- | ----------- |
+| `icmp` | The hosts of URLs are pinged (e.g. a pasted link), no port |
+| `tcp` | The hosts of URLs with the port (or the port of the URLs, e.g. `https://borntoberoot.net` = `443`) |
+| `http` / `https` | Hosts become URLs with the scheme and the port (e.g. `proxmox-01.internal https 8006` = `https://proxmox-01.internal:8006`), URLs get the scheme (path and port are kept). Ranges, subnets and exclusions can't be URLs |
+
+The protocols are matched before the port profiles: `https` is the protocol, not the port profile `HTTPS` (use `443` or `tcp 443` for a TCP check). The port profiles and protocols are suggested after the host, and the values are shown below the input as they are checked (e.g. `Hosts: 10.0.0.1 · Port: 443 · Protocol: tcp`, `ping proxmox-01 https 8006` → `URL: https://proxmox-01:8006 · Protocol: https`). Port profiles named like a protocol (e.g. `HTTPS`) are not suggested in the run command. A profile (`@profile`) uses the [protocol](#protocol) and port of the profile or of its [group](#group), otherwise the ones of the input.
 
 ## Profile
 

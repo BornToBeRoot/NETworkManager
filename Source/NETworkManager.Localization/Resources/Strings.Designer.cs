@@ -7231,6 +7231,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to A range, subnet or exclusion can&apos;t be a URL: enter hosts or URLs!.
+        /// </summary>
+        public static string HostCantBeUrlMessage {
+            get {
+                return ResourceManager.GetString("HostCantBeUrlMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Gone.
         /// </summary>
         public static string HostChange_Gone {
@@ -7317,6 +7326,15 @@ namespace NETworkManager.Localization.Resources {
         public static string Hosts {
             get {
                 return ResourceManager.GetString("Hosts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hosts and URLs can&apos;t be mixed: enter hosts (ICMP / TCP) or http(s) URLs (HTTP(S))!.
+        /// </summary>
+        public static string HostsAndUrlsCannotBeMixedMessage {
+            get {
+                return ResourceManager.GetString("HostsAndUrlsCannotBeMixedMessage", resourceCulture);
             }
         }
         
@@ -7488,6 +7506,15 @@ namespace NETworkManager.Localization.Resources {
         public static string HTTPStatusCode {
             get {
                 return ResourceManager.GetString("HTTPStatusCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ICMP has no port: remove the port or use tcp!.
+        /// </summary>
+        public static string IcmpHasNoPortMessage {
+            get {
+                return ResourceManager.GetString("IcmpHasNoPortMessage", resourceCulture);
             }
         }
         

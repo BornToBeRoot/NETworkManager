@@ -12,7 +12,7 @@ public class RunCommandParserTests
         {
             Type = RunCommandType.Application, Application = ApplicationName.PingMonitor, Command = "pingmonitor",
             Aliases = ["ping"], SupportsTarget = true, TargetIsHost = true, TargetKeepsHttpUrls = true,
-            SupportsProfile = true, Argument = RunCommandArgument.Port,
+            SupportsProfile = true, Argument = RunCommandArgument.Port, Types = ["icmp", "tcp", "http", "https"],
             SyntaxParts =
             [
                 RunCommandSyntaxPart.Required(RunCommandSyntaxPartKind.Target, "Hosts"),
@@ -331,7 +331,7 @@ public class RunCommandParserTests
     [InlineData("ping 10.0.0.1", "10.0.0.1", null)]
     [InlineData("ping 10.0.0.1 443", "10.0.0.1", "443")]
     [InlineData("ping 10.0.0.1 443/tcp", "10.0.0.1", "443/tcp")]
-    [InlineData("ping 10.0.0.1; 10.0.0.2 https", "10.0.0.1;10.0.0.2", "https")]
+    [InlineData("ping 10.0.0.1; 10.0.0.2 ssh", "10.0.0.1;10.0.0.2", "ssh")]
     [InlineData("ping 10.0.0.1 \"WinRM (HTTPS)\"", "10.0.0.1", "WinRM (HTTPS)")]
     public void PingWithPort(string input, string target, string port)
     {
@@ -580,15 +580,42 @@ public class RunCommandParserTests
     }
 
     [Theory]
-    // Only http(s) URLs: checked with HTTP(S), kept
+    // The Ping Monitor keeps the target as typed: it is resolved with the type (PingMonitorTarget)
     [InlineData("ping https://borntoberoot.net/health", "https://borntoberoot.net/health")]
     [InlineData("ping https://example.com:8006/test;http://10.0.0.1:8080", "https://example.com:8006/test;http://10.0.0.1:8080")]
-    // Mixed with hosts or another scheme: the hosts (ICMP), like a URL pasted into the host input
-    [InlineData("ping https://borntoberoot.net;10.0.0.1", "borntoberoot.net;10.0.0.1")]
-    [InlineData("ping ssh://server-01", "server-01")]
+    [InlineData("ping https://google.com;1.1.1.1", "https://google.com;1.1.1.1")]
+    [InlineData("ping github.com;https://github.com", "github.com;https://github.com")]
+    [InlineData("ping ssh://server-01", "ssh://server-01")]
     [InlineData("ping 10.0.0.1", "10.0.0.1")]
     public void HttpUrlTargetOfPingMonitor(string input, string target)
     {
         Assert.Equal(target, Parse(input).Target);
+    }
+
+    [Theory]
+    // The protocol as type (case-insensitive), before or after the port; a type is matched before a port profile
+    [InlineData("ping proxmox-01.internal https 8006", "proxmox-01.internal", "8006", "https")]
+    [InlineData("ping proxmox-01.internal 8006 HTTPS", "proxmox-01.internal", "8006", "https")]
+    [InlineData("ping 10.0.0.1 https", "10.0.0.1", null, "https")]
+    [InlineData("ping https://borntoberoot.net/docs icmp", "https://borntoberoot.net/docs", null, "icmp")]
+    [InlineData("ping server-01 tcp 22", "server-01", "22", "tcp")]
+    [InlineData("ping server-01 22", "server-01", "22", null)]
+    public void ProtocolTypeOfPingMonitor(string input, string target, string argument, string type)
+    {
+        var result = Parse(input);
+
+        Assert.Equal(target, result.Target);
+        Assert.Equal(argument, result.Argument);
+        Assert.Equal(type, result.Type);
+        Assert.Equal(RunCommandParseError.None, result.Error);
+    }
+
+    [Fact]
+    public void ProtocolTypeOfPingMonitor_TwoTypesIsAnUnknownArgument()
+    {
+        var result = Parse("ping server-01 tcp https");
+
+        Assert.Equal(RunCommandParseError.UnknownArgument, result.Error);
+        Assert.Equal("https", result.ErrorValue);
     }
 }

@@ -204,8 +204,7 @@ public static partial class RunCommandParser
         {
             Command = command,
             CommandText = commandText,
-            Target = command.TargetIsHost &&
-                     !(command.TargetKeepsHttpUrls && HttpUrlHelper.TryParseList(words[1], out _))
+            Target = command.TargetIsHost && !command.TargetKeepsHttpUrls
                 ? InputConverter.ConvertUrlsToHosts(words[1])
                 : words[1],
             Argument = argument,

@@ -735,26 +735,53 @@ public class RunCommandViewModel : ViewModelBase
             return;
         }
 
+        // Ping Monitor: what is checked (resolved with the protocol), e.g. "ping proxmox-01 https 8006" =
+        // "URL: https://proxmox-01:8006 · Protocol: https" - not the input as typed
+        if (command.Application == ApplicationName.PingMonitor && _result.Target != null &&
+            PingMonitorTarget.TryResolve(_result.Target, _result.Argument, _result.Type,
+                RunCommandManager.GetAllPingMonitorPortProfiles(), out var pingMonitorTarget) == PingMonitorTargetError.None)
+        {
+            var pingMonitorChips = new List<RunCommandChip>
+            {
+                new(pingMonitorTarget.Method == HostMonitorMethod.HTTP ? Strings.URL : Strings.Hosts,
+                    pingMonitorTarget.Target)
+            };
+
+            if (pingMonitorTarget.Method == HostMonitorMethod.TCP)
+                pingMonitorChips.Add(new RunCommandChip(Strings.Port, pingMonitorTarget.Port));
+
+            if ((_result.Type?.ToLowerInvariant() ??
+                 RunCommandManager.GetPingMonitorProtocol(_result.Target, _result.Argument)) is { } protocolText)
+                pingMonitorChips.Add(new RunCommandChip(Strings.Protocol, protocolText));
+
+            Chips = pingMonitorChips;
+
+            return;
+        }
+
         var chips = new List<RunCommandChip>();
 
         foreach (var part in command.SyntaxParts)
         {
+            var isPingMonitor = command.Application == ApplicationName.PingMonitor;
+
             var value = part.Kind switch
             {
                 RunCommandSyntaxPartKind.Target => _result.Target,
                 RunCommandSyntaxPartKind.Argument => _result.Argument,
-                RunCommandSyntaxPartKind.Type => _result.Type?.ToUpperInvariant(),
+                // The protocols of the Ping Monitor lowercase, like the tag of a host (e.g. "https")
+                RunCommandSyntaxPartKind.Type => isPingMonitor ? _result.Type?.ToLowerInvariant() : _result.Type?.ToUpperInvariant(),
                 _ => string.IsNullOrEmpty(_result.ProfileName) ? null : "@" + _result.ProfileName
             };
 
-            if (value != null)
-                chips.Add(new RunCommandChip(part.Name, value));
-        }
+            // Ping Monitor with an invalid input (shown as typed, the validation shows the error): "Hosts" or "URL"
+            var name = isPingMonitor && part.Kind == RunCommandSyntaxPartKind.Target
+                ? HttpUrlHelper.TryParseList(_result.Target, out _) ? Strings.URL : Strings.Hosts
+                : part.Name;
 
-        // Ping Monitor: the protocol follows from the port (it can't be typed), shown with the values. Not for a
-        // profile - its protocol is the one of the profile or its group.
-        if (command.Application == ApplicationName.PingMonitor && _result.Target != null)
-            chips.Add(new RunCommandChip(Strings.Protocol, RunCommandManager.GetPingMonitorProtocol(_result.Target, _result.Argument)));
+            if (value != null)
+                chips.Add(new RunCommandChip(name, value));
+        }
 
         Chips = chips;
     }

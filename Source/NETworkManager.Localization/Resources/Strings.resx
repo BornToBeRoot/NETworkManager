@@ -6062,4 +6062,13 @@ Do you want to close all hosts?</value>
   <data name="HeadRequestHasNoBodyMessage" xml:space="preserve">
     <value>A HEAD request has no body: search the headers or use GET!</value>
   </data>
+  <data name="HostsAndUrlsCannotBeMixedMessage" xml:space="preserve">
+    <value>Hosts and URLs can't be mixed: enter hosts (ICMP / TCP) or http(s) URLs (HTTP(S))!</value>
+  </data>
+  <data name="IcmpHasNoPortMessage" xml:space="preserve">
+    <value>ICMP has no port: remove the port or use tcp!</value>
+  </data>
+  <data name="HostCantBeUrlMessage" xml:space="preserve">
+    <value>A range, subnet or exclusion can't be a URL: enter hosts or URLs!</value>
+  </data>
 </root>

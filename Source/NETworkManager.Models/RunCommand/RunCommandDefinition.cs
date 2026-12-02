@@ -42,8 +42,10 @@ public sealed class RunCommandDefinition
     public bool TargetIsHost { get; init; }
 
     /// <summary>
-    ///     A target of only http(s) URLs is kept (not converted to its hosts, see <see cref="TargetIsHost" />), e.g.
-    ///     "ping https://borntoberoot.net/health" checks the URL with HTTP(S) (Ping Monitor).
+    ///     The target is kept as typed (not converted to its hosts, see <see cref="TargetIsHost" />): the application
+    ///     resolves it with the type, e.g. the Ping Monitor checks "ping https://borntoberoot.net/health" with HTTP(S)
+    ///     and "ping https://borntoberoot.net/health icmp" the host with ICMP (see
+    ///     <see cref="NETworkManager.Models.Network.PingMonitorTarget" />).
     /// </summary>
     public bool TargetKeepsHttpUrls { get; init; }
 
