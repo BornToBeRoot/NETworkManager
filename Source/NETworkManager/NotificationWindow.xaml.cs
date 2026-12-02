@@ -3,6 +3,7 @@ using NETworkManager.Localization;
 using NETworkManager.Models;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -264,6 +265,8 @@ public partial class NotificationWindow : INotifyPropertyChanged
     protected override void OnSourceInitialized(EventArgs e)
     {
         base.OnSourceInitialized(e);
+
+        WindowTransparencyHelper.Apply(this, AppearanceManager.WindowTransparency);
 
         ApplyPosition();
         SlideIn();

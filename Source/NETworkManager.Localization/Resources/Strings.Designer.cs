@@ -4721,6 +4721,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Enable transparency.
+        /// </summary>
+        public static string EnableTransparency {
+            get {
+                return ResourceManager.GetString("EnableTransparency", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Encryption.
         /// </summary>
         public static string Encryption {
@@ -6933,6 +6942,15 @@ namespace NETworkManager.Localization.Resources {
         public static string HelpMessage_Tags {
             get {
                 return ResourceManager.GetString("HelpMessage_Tags", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Makes the main window, the windows of dragged-out tabs, the status window and the notifications transparent, so you can see what is behind them..
+        /// </summary>
+        public static string HelpMessage_Transparency {
+            get {
+                return ResourceManager.GetString("HelpMessage_Transparency", resourceCulture);
             }
         }
         
@@ -16094,6 +16112,15 @@ namespace NETworkManager.Localization.Resources {
         public static string Traceroute {
             get {
                 return ResourceManager.GetString("Traceroute", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Transparency.
+        /// </summary>
+        public static string Transparency {
+            get {
+                return ResourceManager.GetString("Transparency", resourceCulture);
             }
         }
         

@@ -10,6 +10,7 @@ using NETworkManager.Profiles;
 using NETworkManager.Settings;
 using NETworkManager.Update;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 using NETworkManager.ViewModels;
 using NETworkManager.Views;
 using System;
@@ -48,6 +49,16 @@ public sealed partial class MainWindow : INotifyPropertyChanged
             // Show restart required note for some settings
             case nameof(SettingsInfo.Localization_CultureCode):
                 IsRestartRequired = true;
+
+                break;
+
+            // Change the transparency of the main window, the windows of dragged-out tabs, the status window and the
+            // notifications
+            case nameof(SettingsInfo.Appearance_UseTransparency):
+            case nameof(SettingsInfo.Appearance_Transparency):
+                foreach (var window in Application.Current.Windows.OfType<Window>()
+                             .Where(x => x is MainWindow or DragablzTabHostWindow or StatusWindow or NotificationWindow))
+                    WindowTransparencyHelper.Apply(window, AppearanceManager.WindowTransparency);
 
                 break;
 
@@ -1439,6 +1450,8 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
         _hwndSource = HwndSource.FromHwnd(new WindowInteropHelper(this).Handle);
         _hwndSource?.AddHook(HwndHook);
+
+        WindowTransparencyHelper.Apply(this, AppearanceManager.WindowTransparency);
 
         RegisterHotKeys();
     }

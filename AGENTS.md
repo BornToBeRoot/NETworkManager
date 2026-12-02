@@ -166,7 +166,8 @@ transitions when switching tools; check `AppearanceManager.AnimationsEnabled` wh
 `ChildWindowAnimation`, `SelectionIndicatorAnimation`, `ExpanderAnimation`, `SmoothProgress`, notification slide-in, tab
 reorder slide (Dragablz `StackOrganiser`, `Canvas.Left`, switch set in `App.xaml.cs`). Short color / opacity fades
 (hover layers, tooltip, overlay) are always shown. The accent glow is only in the window frame. Native windows (Remote
-Desktop, PuTTY, PowerShell, TigerVNC, WebView2) can't be animated, clipped or put in transparent windows.
+Desktop, PuTTY, PowerShell, TigerVNC, WebView2) can't be animated, clipped or put in per-pixel transparent windows
+(`AllowsTransparency`); the whole window can be transparent (`WindowTransparencyHelper`, uniform alpha).
 
 ## Architecture
 

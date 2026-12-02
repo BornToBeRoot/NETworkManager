@@ -373,6 +373,32 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = GlobalStaticConfiguration.Appearance_AccentGlowIntensity;
 
+    public bool Appearance_UseTransparency
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.Appearance_UseTransparency;
+
+    public int Appearance_Transparency
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.Appearance_Transparency;
+
     public AnimationMode Appearance_Animations
     {
         get;

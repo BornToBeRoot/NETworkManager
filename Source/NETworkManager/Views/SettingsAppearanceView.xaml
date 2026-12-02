@@ -86,6 +86,24 @@
                 </Rectangle.Resources>
             </Rectangle>
         </StackPanel>
+        <TextBlock Style="{StaticResource ResourceKey=HeaderTextBlock}" Text="{x:Static Member=localization:Strings.Transparency}" />
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <mah:ToggleSwitch Header="{x:Static Member=localization:Strings.EnableTransparency}" IsOn="{Binding Path=UseTransparency}" />
+            <Rectangle Width="24" Height="24"
+                       ToolTip="{x:Static Member=localization:Strings.HelpMessage_Transparency}"
+                       Style="{StaticResource ResourceKey=HelpImageRectangle}" VerticalAlignment="Top" Margin="10,0,0,0">
+                <Rectangle.Resources>
+                    <Style TargetType="{x:Type TypeName=ToolTip}" BasedOn="{StaticResource ResourceKey=HelpToolTip}" />
+                </Rectangle.Resources>
+            </Rectangle>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,20" IsEnabled="{Binding Path=UseTransparency}">
+            <Slider Value="{Binding Path=Transparency}" Minimum="{Binding Path=TransparencyMin}"
+                    Maximum="{Binding Path=TransparencyMax}" SmallChange="1" LargeChange="5" TickFrequency="1"
+                    IsSnapToTickEnabled="True" Width="250" VerticalAlignment="Center" />
+            <TextBlock Text="{Binding Path=Transparency, StringFormat={}{0} %}" Style="{StaticResource ResourceKey=DefaultTextBlock}"
+                       VerticalAlignment="Center" Margin="10,0,0,0" />
+        </StackPanel>
         <TextBlock Style="{StaticResource ResourceKey=HeaderTextBlock}" Text="{x:Static Member=localization:Strings.CustomThemes}" />
         <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
             <mah:ToggleSwitch Header="{x:Static Member=localization:Strings.UseCustomThemes}" IsOn="{Binding Path=UseCustomTheme}" />

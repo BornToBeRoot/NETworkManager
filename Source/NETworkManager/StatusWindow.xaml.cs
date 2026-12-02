@@ -1,5 +1,6 @@
 ﻿using NETworkManager.Settings;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 using NETworkManager.Views;
 using System;
 using System.ComponentModel;
@@ -34,6 +35,13 @@ public partial class StatusWindow : INotifyPropertyChanged
         // With SizeToContent="Height" the height is only known after layout; re-anchor to the
         // bottom-right whenever it changes so the window does not drift to the top of the screen.
         SizeChanged += (_, _) => UpdatePosition();
+    }
+
+    protected override void OnSourceInitialized(EventArgs e)
+    {
+        base.OnSourceInitialized(e);
+
+        WindowTransparencyHelper.Apply(this, AppearanceManager.WindowTransparency);
     }
 
     #endregion
