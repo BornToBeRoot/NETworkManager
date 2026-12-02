@@ -120,14 +120,19 @@ public static class RunCommandManager
     }
 
     /// <summary>
-    ///     Gets the protocol of a Ping Monitor command from its port argument ("icmp", "tcp" or "tcp (443/tcp)"), shown
-    ///     below the input with the values (it can't be typed - the protocol follows from the port).
+    ///     Gets the protocol of a Ping Monitor command from its target and port argument ("icmp", "tcp", "tcp (443/tcp)"
+    ///     or "http(s)" for URLs), shown below the input with the values (it can't be typed - the protocol follows from
+    ///     the input).
     /// </summary>
+    /// <param name="target">Target (hosts or http(s) URLs).</param>
     /// <param name="port">Port argument, null for ICMP.</param>
     /// <returns>Protocol.</returns>
-    public static string GetPingMonitorProtocol(string port)
+    public static string GetPingMonitorProtocol(string target, string port)
     {
-        return PingMonitorPortProfile.GetProtocolText(port, SettingsManager.Current.PingMonitor_PortProfiles);
+        // Only http(s) URLs: HTTP(S) (a port is part of the URL)
+        return HttpUrlHelper.TryParseList(target, out _)
+            ? "http(s)"
+            : PingMonitorPortProfile.GetProtocolText(port, SettingsManager.Current.PingMonitor_PortProfiles);
     }
 
     /// <summary>
@@ -351,6 +356,11 @@ public static class RunCommandManager
     /// </summary>
     private static string ValidateTarget(RunCommandParseResult result)
     {
+        // Ping Monitor: http(s) URLs are checked with HTTP(S), their port is part of the URL
+        if (result.Command.Application == ApplicationName.PingMonitor &&
+            HttpUrlHelper.TryParseList(result.Target, out _))
+            return result.Argument != null ? Strings.PortIsPartOfTheUrlMessage : null;
+
         ValidationRule targetValidator = result.Command.Application switch
         {
             ApplicationName.IPScanner or ApplicationName.PortScanner or ApplicationName.PingMonitor =>
@@ -544,10 +554,10 @@ public static class RunCommandManager
                 RunCommandSyntaxPart.Required(RunCommandSyntaxPartKind.Argument,
                     $"{Strings.Ports} | {Strings.PortProfile}")
             ], RunCommandArgument.Ports),
-            // A port or a port profile of the Ping Monitor (TCP check); without it ICMP
+            // A port or a port profile of the Ping Monitor (TCP check); without it ICMP; http(s) URLs: HTTP(S)
             ApplicationName.PingMonitor => Create(name, ["ping"],
             [
-                Target(Strings.Hosts),
+                Target($"{Strings.Hosts} | {Strings.URL}"),
                 RunCommandSyntaxPart.Optional(RunCommandSyntaxPartKind.Argument,
                     $"{Strings.Port} | {Strings.PortProfile}")
             ], RunCommandArgument.Port),
@@ -628,6 +638,8 @@ public static class RunCommandManager
             // The target of the host tools (also the Port Scanner, which is not suggested for a host)
             TargetIsHost = supportsTarget &&
                            (HostApplications.Contains(application) || application == ApplicationName.PortScanner),
+            // The Ping Monitor checks http(s) URLs with HTTP(S)
+            TargetKeepsHttpUrls = application == ApplicationName.PingMonitor,
             SupportsProfile = profile,
             Argument = argument,
             Types = types ?? [],

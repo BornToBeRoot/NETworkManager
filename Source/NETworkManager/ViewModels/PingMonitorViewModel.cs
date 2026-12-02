@@ -17,6 +17,7 @@ using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Linq;
 using System.Net;
+using System.Net.Http;
 using System.Net.NetworkInformation;
 using System.Threading;
 using System.Threading.Tasks;
@@ -43,14 +44,26 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     /// <param name="group">The group name the host belongs to.</param>
     /// <param name="method">Method of the check (ICMP or TCP connect).</param>
     /// <param name="port">Port of a TCP check, ignored for ICMP.</param>
+    /// <param name="url">URL of an HTTP check, ignored for the other methods.</param>
+    /// <param name="httpOptions">Options of an HTTP check from a profile or group, null for the settings (applied on
+    ///     every start, like the timeout).</param>
     public PingMonitorViewModel(Guid hostId, Action<Guid> removeHostByGuid,
         (IPAddress ipAddress, string hostname) host, string group, HostMonitorMethod method = HostMonitorMethod.ICMP,
-        int port = 0)
+        int port = 0, Uri url = null, HttpCheckOptions httpOptions = null)
     {
         HostId = hostId;
         _removeHostByGuid = removeHostByGuid;
 
-        Title = string.IsNullOrEmpty(host.hostname) ? host.ipAddress.ToString() : $"{host.hostname} # {host.ipAddress}";
+        Url = method == HostMonitorMethod.HTTP ? url : null;
+        _httpOptions = httpOptions;
+
+        // HTTP: the URL (the IP address resolved when the host was added can differ from the one the HTTP client
+        // connects to, e.g. a CDN), otherwise "hostname # IP address"
+        Title = Url != null
+            ? Url.ToString()
+            : string.IsNullOrEmpty(host.hostname)
+                ? host.ipAddress.ToString()
+                : $"{host.hostname} # {host.ipAddress}";
 
         IPAddress = host.ipAddress;
         Hostname = host.hostname;
@@ -106,9 +119,87 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     /// <summary>
     /// Gets the tag shown next to the title, lowercase and technical: "icmp" or "443/tcp".
     /// </summary>
-    public string MethodText => Method == HostMonitorMethod.TCP
-        ? PingMonitorPortProfile.Format(Port)
-        : HostMonitorMethod.ICMP.ToString().ToLowerInvariant();
+    public string MethodText => Method switch
+    {
+        HostMonitorMethod.TCP => PingMonitorPortProfile.Format(Port),
+        HostMonitorMethod.HTTP => Url.Scheme,
+        _ => HostMonitorMethod.ICMP.ToString().ToLowerInvariant()
+    };
+
+    /// <summary>
+    /// Gets the URL of an HTTP check, null for the other methods.
+    /// </summary>
+    public Uri Url { get; }
+
+    /// <summary>
+    /// Gets whether the host is checked with HTTP(S) (e.g. the URL in the context menu).
+    /// </summary>
+    public bool IsHttp => Url != null;
+
+    /// <summary>
+    /// Gets the URL of an HTTP check as text (title, copy), null for the other methods.
+    /// </summary>
+    public string UrlText => Url?.AbsoluteUri;
+
+    /// <summary>
+    /// Gets the tooltip of the title of an HTTP check: the full URL (the title may be shortened) and the IP address of the
+    /// last connection (after a redirect the one of its target, behind a proxy the proxy). Null for the other methods.
+    /// </summary>
+    public string TitleToolTip => Url == null
+        ? null
+        : ConnectedIPAddress == null
+            ? Url.ToString()
+            : $"{Url}{Environment.NewLine}{Strings.IPAddress}: {ConnectedIPAddress}{(_usesProxy ? $" ({Strings.Proxy})" : string.Empty)}";
+
+    /// <summary>
+    /// Gets the IP address an HTTP check connected to last (e.g. the load balancer or CDN node; the proxy if one is
+    /// used), null for the other methods and before the first connection. The name is resolved by the request, not
+    /// when the host is added.
+    /// </summary>
+    public IPAddress ConnectedIPAddress
+    {
+        get;
+        private set
+        {
+            if (Equals(value, field))
+                return;
+
+            field = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(TitleToolTip));
+            OnPropertyChanged(nameof(ShownIPAddress));
+        }
+    }
+
+    /// <summary>
+    /// Gets the IP address of the host (copy): the one it was added with, for HTTP the one of the last connection.
+    /// </summary>
+    public IPAddress ShownIPAddress => IPAddress ?? ConnectedIPAddress;
+
+    // HTTP: the requests go through a proxy, the connected IP address is the one of the proxy
+    private bool _usesProxy;
+
+    // Options of the HTTP check from a profile or group, null for the settings
+    private readonly HttpCheckOptions _httpOptions;
+
+    /// <summary>
+    /// Gets the options of the running HTTP check (e.g. "GET · 200-399 · Follow redirects"), null for the other methods.
+    /// Set when the host is (re)started.
+    /// </summary>
+    public string HttpCheckText
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(StatusTimeToolTip));
+            OnPropertyChanged(nameof(ErrorToolTip));
+        }
+    }
 
     /// <summary>
     /// Gets the title of the monitor, typically "Hostname # IP".
@@ -131,14 +222,17 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     /// otherwise the IP address as a fallback. Without a trailing dot (single-label name from DNS like
     /// "gateway." or a hostname entered with a dot).
     /// </summary>
-    public string NotificationHostDisplay =>
-        DNSClientHelper.SanitizeHostname(Hostname) is { Length: > 0 } hostname ? hostname : IPAddress.ToString();
+    public string NotificationHostDisplay => Url != null
+        ? Url.ToString()
+        : DNSClientHelper.SanitizeHostname(Hostname) is { Length: > 0 } hostname
+            ? hostname
+            : IPAddress.ToString();
 
     /// <summary>
     /// IP address in the line of a notification ("10.0.0.1 · Up"), null if the title already is the IP address.
     /// </summary>
     public string NotificationIPAddress =>
-        NotificationHostDisplay == IPAddress.ToString() ? null : IPAddress.ToString();
+        Url != null || NotificationHostDisplay == IPAddress.ToString() ? null : IPAddress.ToString();
 
     /// <summary>
     /// Gets the hostname of the monitored host.
@@ -265,9 +359,17 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     /// Gets the tooltip text for the connectivity icon, e.g. "Status change: 14:32:05", with the status text of the last
     /// check in a second line (e.g. "Port closed").
     /// </summary>
-    public string StatusTimeToolTip => StatusText == null
-        ? $"{Strings.StatusChange}: {StatusTimeText}"
-        : $"{Strings.StatusChange}: {StatusTimeText}{Environment.NewLine}{StatusText}";
+    public string StatusTimeToolTip => JoinLines($"{Strings.StatusChange}: {StatusTimeText}", StatusText, HttpCheckText);
+
+    /// <summary>
+    /// Gets the tooltip of the error icon: the error of the last check, for HTTP with the options of the check.
+    /// </summary>
+    public string ErrorToolTip => JoinLines(ErrorMessage, HttpCheckText);
+
+    private static string JoinLines(params string[] lines)
+    {
+        return string.Join(Environment.NewLine, lines.Where(x => !string.IsNullOrEmpty(x)));
+    }
 
     /// <summary>
     /// Gets the status text of the last check, null if there is none (e.g. "Port closed" for a TCP check of a closed
@@ -290,11 +392,75 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     /// <summary>
     /// Gets the status text of a check (null if there is none).
     /// </summary>
-    private static string GetStatusText(PingInfo info)
+    private string GetStatusText(PingInfo info)
     {
-        return info.Method == HostMonitorMethod.TCP && info.Status == IPStatus.DestinationPortUnreachable
-            ? Strings.PortClosed
-            : null;
+        if (info.Method == HostMonitorMethod.TCP)
+            return info.Status == IPStatus.DestinationPortUnreachable ? Strings.PortClosed : null;
+
+        if (info.Method != HostMonitorMethod.HTTP || info.HttpStatusCode == null)
+            return null;
+
+        // The status code was fine, the content check failed: what was (not) found
+        if (info.ContentCheckFailed && _runningHttpOptions != null)
+            return GetContentCheckText(_runningHttpOptions, true);
+
+        // Every response, also a success (e.g. 200 vs. 301 with redirects off)
+        return $"HTTP {info.HttpStatusCode} {info.HttpReasonPhrase}".TrimEnd();
+    }
+
+    // Options of the running HTTP check (profile / group or settings at the start)
+    private HttpCheckOptions _runningHttpOptions;
+
+    /// <summary>
+    /// Gets the text of the content check: as configured (e.g. 'Body contains "OK"'), or the failure of the check
+    /// (e.g. 'Body doesn't contain "OK"', 'Headers contain "X-Maintenance"').
+    /// </summary>
+    private static string GetContentCheckText(HttpCheckOptions options, bool failed)
+    {
+        var contains = options.ContentMode == HttpContentMode.Contains ^ failed;
+
+        var format = options.ContentTarget == HttpContentTarget.Headers
+            ? contains ? Strings.HttpHeadersContainX : Strings.HttpHeadersDoNotContainX
+            : contains ? Strings.HttpBodyContainsX : Strings.HttpBodyDoesNotContainX;
+
+        return string.Format(format, options.Content);
+    }
+
+    /// <summary>
+    /// Gets the options of an HTTP check as one line, e.g. "GET · 200-399 · Follow redirects · Body contains "OK"".
+    /// </summary>
+    private static string GetHttpCheckText(HttpCheckOptions options)
+    {
+        var parts = new List<string> { options.Method.ToString(), options.StatusCodes };
+
+        if (options.FollowRedirects)
+            parts.Add(Strings.FollowRedirects);
+
+        if (options.IgnoreCertificateErrors)
+            parts.Add(Strings.IgnoreCertificateErrors);
+
+        if (options.HasContentCheck)
+            parts.Add(GetContentCheckText(options, false));
+
+        return string.Join(" · ", parts);
+    }
+
+    /// <summary>
+    /// Gets the localized message of a failed HTTP check (name resolution, connection, TLS, proxy) with the reason of
+    /// .NET (e.g. the certificate error), otherwise the message of the error.
+    /// </summary>
+    private string GetHttpErrorMessage(HttpRequestException ex, string errorMessage)
+    {
+        return ex.HttpRequestError switch
+        {
+            HttpRequestError.NameResolutionError => string.Format(Strings.CouldNotResolveIPAddressFor, Url.IdnHost),
+            HttpRequestError.ConnectionError =>
+                $"{string.Format(Strings.CouldNotConnectToXXXMessage, Url.Authority)}{Environment.NewLine}{errorMessage}",
+            HttpRequestError.SecureConnectionError => string.Format(Strings.SecureConnectionCouldNotBeEstablishedX,
+                errorMessage),
+            HttpRequestError.ProxyTunnelError => string.Format(Strings.ConnectionViaProxyFailedX, errorMessage),
+            _ => errorMessage
+        };
     }
 
     /// <summary>
@@ -550,6 +716,7 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
 
             field = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(ErrorToolTip));
         }
     }
 
@@ -628,12 +795,20 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         // The hostname (without a trailing dot from DNS), otherwise the IP address
         var host = DNSClientHelper.SanitizeHostname(Hostname) is { Length: > 0 } hostname
             ? hostname
-            : IPAddress.ToString();
+            : ShownIPAddress?.ToString();
 
-        // A TCP host opens the Port Scanner with its port
-        NavigationManager.Open(applicationName == ApplicationName.PortScanner && Method == HostMonitorMethod.TCP
-            ? new PortScannerRequest { Target = host, Ports = Port.ToString(CultureInfo.InvariantCulture) }
-            : new ApplicationRequest(applicationName) { Target = host });
+        // A TCP host opens the Port Scanner with its port, an HTTP host with the port of its URL; an HTTP host opens the
+        // Web Console with its URL
+        NavigationManager.Open(applicationName switch
+        {
+            ApplicationName.WebConsole when Url != null => new ApplicationRequest(applicationName)
+                { Target = Url.AbsoluteUri },
+            ApplicationName.PortScanner when Method == HostMonitorMethod.TCP => new PortScannerRequest
+                { Target = host, Ports = Port.ToString(CultureInfo.InvariantCulture) },
+            ApplicationName.PortScanner when Url != null => new PortScannerRequest
+                { Target = host, Ports = Url.Port.ToString(CultureInfo.InvariantCulture) },
+            _ => new ApplicationRequest(applicationName) { Target = host }
+        });
     }
 
     /// <summary>
@@ -708,9 +883,13 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         IsReachable = false;
 
         // Settings of the ping apply when the host is (re)started
-        _waitTime = Method == HostMonitorMethod.TCP
-            ? SettingsManager.Current.PingMonitor_TCPWaitTime
-            : SettingsManager.Current.PingMonitor_WaitTime;
+        _waitTime = Method switch
+        {
+            HostMonitorMethod.TCP => SettingsManager.Current.PingMonitor_TCPWaitTime,
+            // Seconds (HTTP), milliseconds (ICMP / TCP)
+            HostMonitorMethod.HTTP => SettingsManager.Current.PingMonitor_HTTPWaitTime * 1000,
+            _ => SettingsManager.Current.PingMonitor_WaitTime
+        };
 
         // Reset chart
         _sessionStartTime = DateTime.Now;
@@ -721,11 +900,44 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
 
         UpdateMaxPingValues();
 
-        IHostMonitorProbe probe = Method == HostMonitorMethod.TCP
-            ? new TCPHostMonitorProbe(IPAddress, Port, SettingsManager.Current.PingMonitor_TCPTimeout)
-            : new ICMPHostMonitorProbe(IPAddress, SettingsManager.Current.PingMonitor_Timeout,
-                GlobalStaticConfiguration.LimitICMPBuffer(SettingsManager.Current.PingMonitor_Buffer),
-                SettingsManager.Current.PingMonitor_TTL, SettingsManager.Current.PingMonitor_DontFragment);
+        // HTTP: the options of the profile / group, otherwise the current settings (shown in the status tooltip)
+        _runningHttpOptions = Url != null
+            ? _httpOptions ?? NETworkManager.Profiles.Application.PingMonitor.GetHttpOptions(SettingsManager.Current)
+            : null;
+        HttpCheckText = _runningHttpOptions != null ? GetHttpCheckText(_runningHttpOptions) : null;
+        _usesProxy = Url != null && HTTPHostMonitorProbe.UsesProxy(Url);
+
+        IHostMonitorProbe probe;
+
+        try
+        {
+            probe = Method switch
+            {
+                HostMonitorMethod.TCP => new TCPHostMonitorProbe(IPAddress, Port,
+                    SettingsManager.Current.PingMonitor_TCPTimeout),
+                HostMonitorMethod.HTTP => new HTTPHostMonitorProbe(Url,
+                    SettingsManager.Current.PingMonitor_HTTPTimeout * 1000, _runningHttpOptions),
+                _ => new ICMPHostMonitorProbe(IPAddress, SettingsManager.Current.PingMonitor_Timeout,
+                    GlobalStaticConfiguration.LimitICMPBuffer(SettingsManager.Current.PingMonitor_Buffer),
+                    SettingsManager.Current.PingMonitor_TTL, SettingsManager.Current.PingMonitor_DontFragment)
+            };
+        }
+        catch (ArgumentException ex)
+        {
+            // E.g. invalid status codes of a hand-edited settings / profile file: shown, the host stays paused
+            Log.Error($"Could not start the check of {Title}", ex);
+
+            ErrorMessage = _runningHttpOptions == null
+                ? Strings.EnterValidPortOrPortProfile
+                : HttpStatusCodeList.TryParse(_runningHttpOptions.StatusCodes, out _)
+                    ? Strings.HeadRequestHasNoBodyMessage
+                    : Strings.EnterValidHttpStatusCodes;
+            IsErrorMessageDisplayed = true;
+            IsRunning = false;
+            IsPending = false;
+
+            return;
+        }
 
         // The known hostname (typed, from DNS or resolved before) is kept, the PTR record is only resolved without one
         _hostMonitor = new HostMonitor(IPAddress, Hostname, probe)
@@ -878,6 +1090,14 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         if (Method == HostMonitorMethod.TCP)
             e.Args.Port ??= Port;
 
+        if (Url != null)
+        {
+            e.Args.Url ??= Url.AbsoluteUri;
+
+            if (e.Args.IPAddress != null)
+                ConnectedIPAddress = e.Args.IPAddress;
+        }
+
         RefreshStatusTimeText();
 
         // Calculate statistics
@@ -919,7 +1139,9 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         // A ping that failed with an error (e.g. no network) is counted as lost, the host keeps being pinged. The error
         // is shown (status icon tooltip) until a ping works again.
         StatusText = GetStatusText(e.Args);
-        ErrorMessage = e.ErrorMessage;
+        ErrorMessage = e.Error is HttpRequestException httpRequestException && Url != null
+            ? GetHttpErrorMessage(httpRequestException, e.ErrorMessage)
+            : e.ErrorMessage;
         IsErrorMessageDisplayed = e.ErrorMessage != null;
 
         // Add to history, limited by age (PingMonitor_HistoryHours)
@@ -978,8 +1200,12 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
             if (!ReferenceEquals(sender, _hostMonitor))
                 return;
 
-            Title = $"{DNSClientHelper.SanitizeHostname(e.Hostname)} # {IPAddress}";
+            // HTTP: the title stays the URL, the DNS name is shown in its tooltip
+            if (Url == null)
+                Title = $"{DNSClientHelper.SanitizeHostname(e.Hostname)} # {IPAddress}";
+
             Hostname = e.Hostname;
+            OnPropertyChanged(nameof(TitleToolTip));
         });
     }
 

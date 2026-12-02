@@ -213,7 +213,7 @@ public static partial class WebPageResolver
                         CleanHeaderValue(location.ToString()), certificate);
                 }
 
-                var content = await ReadContentAsync(response, linkedCts.Token).ConfigureAwait(false);
+                var content = await ReadContentAsync(response, MaxContentLength, linkedCts.Token).ConfigureAwait(false);
 
                 var title = ParseTitle(Decode(content, response.Content.Headers.ContentType?.CharSet));
 
@@ -267,14 +267,22 @@ public static partial class WebPageResolver
     }
 
     /// <summary>
-    ///     Reads the content of the response, at most <see cref="MaxContentLength" /> bytes.
+    ///     Reads the content of the response, at most <paramref name="maxLength" /> bytes (also used by the HTTP check
+    ///     of the Ping Monitor, see <see cref="HTTPHostMonitorProbe" />).
     /// </summary>
-    private static async Task<byte[]> ReadContentAsync(HttpResponseMessage response,
+    /// <param name="response">Response to read the content of.</param>
+    /// <param name="maxLength">Maximum number of bytes to read, the rest is ignored.</param>
+    /// <param name="cancellationToken">Token to cancel the read.</param>
+    /// <returns>Content, at most <paramref name="maxLength" /> bytes.</returns>
+    internal static async Task<byte[]> ReadContentAsync(HttpResponseMessage response, int maxLength,
         CancellationToken cancellationToken)
     {
         await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
 
-        var buffer = new byte[MaxContentLength];
+        // A smaller buffer if the length is known (e.g. a small health page checked every few seconds)
+        var buffer = new byte[response.Content.Headers.ContentLength is { } contentLength and >= 0
+            ? (int)Math.Min(contentLength, maxLength)
+            : maxLength];
         var length = 0;
 
         while (length < buffer.Length)

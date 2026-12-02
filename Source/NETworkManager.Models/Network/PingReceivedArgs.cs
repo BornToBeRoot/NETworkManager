@@ -12,10 +12,12 @@ public class PingReceivedArgs : EventArgs
     /// </summary>
     /// <param name="args">Result of the check.</param>
     /// <param name="errorMessage">Message if the check failed with an error (e.g. no network), otherwise null.</param>
-    public PingReceivedArgs(PingInfo args, string errorMessage = null)
+    /// <param name="error">Error of the failed check (e.g. to show a localized message), otherwise null.</param>
+    public PingReceivedArgs(PingInfo args, string errorMessage = null, Exception error = null)
     {
         Args = args;
         ErrorMessage = errorMessage;
+        Error = error;
     }
 
     /// <summary>
@@ -28,4 +30,9 @@ public class PingReceivedArgs : EventArgs
     ///     otherwise null.
     /// </summary>
     public string ErrorMessage { get; }
+
+    /// <summary>
+    ///     Error of the failed check, otherwise null.
+    /// </summary>
+    public Exception Error { get; }
 }

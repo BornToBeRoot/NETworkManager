@@ -10,17 +10,39 @@
              xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
              xmlns:network="clr-namespace:NETworkManager.Models.Network;assembly=NETworkManager.Models"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.Utilities.WPF"
+             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.Converters"
+             xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.Validators"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:PingMonitorSettingsViewModel}">
     <UserControl.Resources>
         <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />
+        <converters:HttpContentModeToStringConverter x:Key="HttpContentModeToStringConverter" />
+        <converters:HttpContentTargetToStringConverter x:Key="HttpContentTargetToStringConverter" />
     </UserControl.Resources>
     <StackPanel>
         <TextBlock Text="ICMP" Style="{StaticResource HeaderTextBlock}" />
-        <TextBlock Text="{x:Static localization:Strings.TimeoutMS}" Style="{StaticResource CenterTextBlock}"
-                   Margin="0,0,0,10" />
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="{x:Static localization:Strings.TimeoutMS}"
+                       Style="{DynamicResource DefaultTextBlock}" VerticalAlignment="Center" />
+            <Rectangle Width="24" Height="24"
+                       ToolTip="{x:Static localization:Strings.HelpMessage_PingMonitorICMPTimeout}"
+                       Style="{StaticResource HelpImageRectangle}" Margin="10,0,0,0">
+                <Rectangle.Resources>
+                    <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
+                </Rectangle.Resources>
+            </Rectangle>
+        </StackPanel>
         <mah:NumericUpDown Value="{Binding Timeout}" Minimum="100" Maximum="15000" Interval="100" Margin="0,0,0,10" />
-        <TextBlock Text="{x:Static localization:Strings.TimeMSToWaitBetweenEachPing}"
-                   Style="{StaticResource CenterTextBlock}" Margin="0,0,0,10" />
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="{x:Static localization:Strings.TimeMSToWaitBetweenEachPing}"
+                       Style="{DynamicResource DefaultTextBlock}" VerticalAlignment="Center" />
+            <Rectangle Width="24" Height="24"
+                       ToolTip="{x:Static localization:Strings.HelpMessage_PingMonitorICMPWaitTime}"
+                       Style="{StaticResource HelpImageRectangle}" Margin="10,0,0,0">
+                <Rectangle.Resources>
+                    <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
+                </Rectangle.Resources>
+            </Rectangle>
+        </StackPanel>
         <mah:NumericUpDown Value="{Binding WaitTime}" Minimum="100" Maximum="15000" Interval="100" Margin="0,0,0,10" />
         <TextBlock Text="{x:Static localization:Strings.Buffer}" Style="{StaticResource CenterTextBlock}"
                    Margin="0,0,0,10" />
@@ -31,11 +53,29 @@
         <mah:ToggleSwitch IsOn="{Binding DontFragment}" Header="{x:Static localization:Strings.DontFragment}"
                           Margin="0,0,0,20" />
         <TextBlock Text="{x:Static localization:Strings.TCP}" Style="{StaticResource HeaderTextBlock}" />
-        <TextBlock Text="{x:Static localization:Strings.TimeoutMS}" Style="{StaticResource CenterTextBlock}"
-                   Margin="0,0,0,10" />
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="{x:Static localization:Strings.TimeoutMS}"
+                       Style="{DynamicResource DefaultTextBlock}" VerticalAlignment="Center" />
+            <Rectangle Width="24" Height="24"
+                       ToolTip="{x:Static localization:Strings.HelpMessage_PingMonitorTCPTimeout}"
+                       Style="{StaticResource HelpImageRectangle}" Margin="10,0,0,0">
+                <Rectangle.Resources>
+                    <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
+                </Rectangle.Resources>
+            </Rectangle>
+        </StackPanel>
         <mah:NumericUpDown Value="{Binding TCPTimeout}" Minimum="100" Maximum="15000" Interval="100" Margin="0,0,0,10" />
-        <TextBlock Text="{x:Static localization:Strings.TimeMSToWaitBetweenEachPing}"
-                   Style="{StaticResource CenterTextBlock}" Margin="0,0,0,10" />
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="{x:Static localization:Strings.TimeMSToWaitBetweenEachPing}"
+                       Style="{DynamicResource DefaultTextBlock}" VerticalAlignment="Center" />
+            <Rectangle Width="24" Height="24"
+                       ToolTip="{x:Static localization:Strings.HelpMessage_PingMonitorTCPWaitTime}"
+                       Style="{StaticResource HelpImageRectangle}" Margin="10,0,0,0">
+                <Rectangle.Resources>
+                    <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
+                </Rectangle.Resources>
+            </Rectangle>
+        </StackPanel>
         <mah:NumericUpDown Value="{Binding TCPWaitTime}" Minimum="100" Maximum="15000" Interval="100" Margin="0,0,0,10" />
         <TextBlock Text="{x:Static localization:Strings.PortProfiles}" Style="{StaticResource CenterTextBlock}"
                    Margin="0,0,0,10" />
@@ -129,6 +169,94 @@
                 </Grid>
             </Button.Content>
         </Button>
+        <TextBlock Text="HTTP(S)" Style="{StaticResource HeaderTextBlock}" />
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="{x:Static localization:Strings.TimeoutS}"
+                       Style="{DynamicResource DefaultTextBlock}" VerticalAlignment="Center" />
+            <Rectangle Width="24" Height="24"
+                       ToolTip="{x:Static localization:Strings.HelpMessage_PingMonitorHTTPTimeout}"
+                       Style="{StaticResource HelpImageRectangle}" Margin="10,0,0,0">
+                <Rectangle.Resources>
+                    <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
+                </Rectangle.Resources>
+            </Rectangle>
+        </StackPanel>
+        <mah:NumericUpDown Value="{Binding HTTPTimeout}" Minimum="1" Maximum="60" Interval="1" Margin="0,0,0,10" />
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="{x:Static localization:Strings.TimeSToWaitBetweenEachCheck}"
+                       Style="{DynamicResource DefaultTextBlock}" VerticalAlignment="Center" />
+            <Rectangle Width="24" Height="24"
+                       ToolTip="{x:Static localization:Strings.HelpMessage_PingMonitorHTTPWaitTime}"
+                       Style="{StaticResource HelpImageRectangle}" Margin="10,0,0,0">
+                <Rectangle.Resources>
+                    <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
+                </Rectangle.Resources>
+            </Rectangle>
+        </StackPanel>
+        <mah:NumericUpDown Value="{Binding HTTPWaitTime}" Minimum="1" Maximum="3600" Interval="1" Margin="0,0,0,10" />
+        <TextBlock Text="{x:Static localization:Strings.RequestMethod}" Style="{StaticResource CenterTextBlock}"
+                   Margin="0,0,0,10" />
+        <ComboBox ItemsSource="{Binding HTTPMethods}" SelectedItem="{Binding HTTPMethod}" Width="250"
+                  HorizontalAlignment="Left" Margin="0,0,0,10" />
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="{x:Static localization:Strings.SuccessStatusCodes}"
+                       Style="{DynamicResource DefaultTextBlock}" />
+            <Rectangle Width="24" Height="24"
+                       ToolTip="{x:Static localization:Strings.HelpMessage_PingMonitorHTTPStatusCodes}"
+                       Style="{StaticResource HelpImageRectangle}" Margin="10,0,0,0">
+                <Rectangle.Resources>
+                    <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
+                </Rectangle.Resources>
+            </Rectangle>
+        </StackPanel>
+        <TextBox Width="250" HorizontalAlignment="Left" Margin="0,0,0,10"
+                 mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleHttpStatusCodes}"
+                 FontFamily="{StaticResource Fonts.Family.Mono}" Style="{StaticResource DefaultTextBox}">
+            <TextBox.Text>
+                <Binding Path="HTTPStatusCodes" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                    <Binding.ValidationRules>
+                        <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
+                        <validators:HttpStatusCodesValidator ValidatesOnTargetUpdated="True" />
+                    </Binding.ValidationRules>
+                </Binding>
+            </TextBox.Text>
+        </TextBox>
+        <mah:ToggleSwitch IsOn="{Binding HTTPFollowRedirects}" Header="{x:Static localization:Strings.FollowRedirects}"
+                          Margin="0,0,0,10" />
+        <mah:ToggleSwitch IsOn="{Binding HTTPIgnoreCertificateErrors}"
+                          Header="{x:Static localization:Strings.IgnoreCertificateErrors}" Margin="0,0,0,10" />
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="{x:Static localization:Strings.ContentCheck}"
+                       Style="{DynamicResource DefaultTextBlock}" />
+            <Rectangle Width="24" Height="24"
+                       ToolTip="{x:Static localization:Strings.HelpMessage_PingMonitorContentCheck}"
+                       Style="{StaticResource HelpImageRectangle}" Margin="10,0,0,0">
+                <Rectangle.Resources>
+                    <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
+                </Rectangle.Resources>
+            </Rectangle>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+            <ComboBox ItemsSource="{Binding HTTPContentModes}" SelectedItem="{Binding HTTPContentMode}" Width="150"
+                      Margin="0,0,10,0">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Converter={StaticResource HttpContentModeToStringConverter}}" />
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <ComboBox ItemsSource="{Binding HTTPContentTargets}" SelectedItem="{Binding HTTPContentTarget}" Width="100"
+                      Margin="0,0,10,0">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Converter={StaticResource HttpContentTargetToStringConverter}}" />
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <TextBox Width="250" Text="{Binding HTTPContent, UpdateSourceTrigger=PropertyChanged}"
+                     mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleHttpContent}"
+                     Style="{StaticResource DefaultTextBox}" />
+        </StackPanel>
         <TextBlock Text="{x:Static localization:Strings.Appearance}" Style="{StaticResource HeaderTextBlock}" />
         <TextBlock Text="{x:Static localization:Strings.ChartTimeInSeconds}" Style="{StaticResource CenterTextBlock}"
                    Margin="0,0,0,10" />

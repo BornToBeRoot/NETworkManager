@@ -11,7 +11,8 @@ public class RunCommandParserTests
         new()
         {
             Type = RunCommandType.Application, Application = ApplicationName.PingMonitor, Command = "pingmonitor",
-            Aliases = ["ping"], SupportsTarget = true, SupportsProfile = true, Argument = RunCommandArgument.Port,
+            Aliases = ["ping"], SupportsTarget = true, TargetIsHost = true, TargetKeepsHttpUrls = true,
+            SupportsProfile = true, Argument = RunCommandArgument.Port,
             SyntaxParts =
             [
                 RunCommandSyntaxPart.Required(RunCommandSyntaxPartKind.Target, "Hosts"),
@@ -574,6 +575,19 @@ public class RunCommandParserTests
     // Not a host command: the URL is kept (validated by the application).
     [InlineData("subnet https://borntoberoot.net", "https://borntoberoot.net")]
     public void UrlTargetOfHostCommand(string input, string target)
+    {
+        Assert.Equal(target, Parse(input).Target);
+    }
+
+    [Theory]
+    // Only http(s) URLs: checked with HTTP(S), kept
+    [InlineData("ping https://borntoberoot.net/health", "https://borntoberoot.net/health")]
+    [InlineData("ping https://example.com:8006/test;http://10.0.0.1:8080", "https://example.com:8006/test;http://10.0.0.1:8080")]
+    // Mixed with hosts or another scheme: the hosts (ICMP), like a URL pasted into the host input
+    [InlineData("ping https://borntoberoot.net;10.0.0.1", "borntoberoot.net;10.0.0.1")]
+    [InlineData("ping ssh://server-01", "server-01")]
+    [InlineData("ping 10.0.0.1", "10.0.0.1")]
+    public void HttpUrlTargetOfPingMonitor(string input, string target)
     {
         Assert.Equal(target, Parse(input).Target);
     }

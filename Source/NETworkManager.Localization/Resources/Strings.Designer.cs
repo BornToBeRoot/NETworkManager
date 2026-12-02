@@ -2857,6 +2857,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The connection via the proxy server failed: {0}.
+        /// </summary>
+        public static string ConnectionViaProxyFailedX {
+            get {
+                return ResourceManager.GetString("ConnectionViaProxyFailedX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Connect the network card to a network to configure it!.
         /// </summary>
         public static string ConnectTheNetworkCardToConfigureIt {
@@ -2889,6 +2898,15 @@ namespace NETworkManager.Localization.Resources {
         public static string Contacts {
             get {
                 return ResourceManager.GetString("Contacts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Content check.
+        /// </summary>
+        public static string ContentCheck {
+            get {
+                return ResourceManager.GetString("ContentCheck", resourceCulture);
             }
         }
         
@@ -5036,6 +5054,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Enter valid status codes between 100 and 599 (e.g. 200-299; 301)!.
+        /// </summary>
+        public static string EnterValidHttpStatusCodes {
+            get {
+                return ResourceManager.GetString("EnterValidHttpStatusCodes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Enter a valid IP address!.
         /// </summary>
         public static string EnterValidIPAddress {
@@ -5194,6 +5221,15 @@ namespace NETworkManager.Localization.Resources {
         public static string EnterValidTLD {
             get {
                 return ResourceManager.GetString("EnterValidTLD", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter valid http or https URLs (e.g. https://borntoberoot.net/health)!.
+        /// </summary>
+        public static string EnterValidUrls {
+            get {
+                return ResourceManager.GetString("EnterValidUrls", resourceCulture);
             }
         }
         
@@ -6118,6 +6154,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Follow redirects.
+        /// </summary>
+        public static string FollowRedirects {
+            get {
+                return ResourceManager.GetString("FollowRedirects", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Follow referral to registrar.
         /// </summary>
         public static string FollowReferralToRegistrar {
@@ -6361,6 +6406,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to A HEAD request has no body: search the headers or use GET!.
+        /// </summary>
+        public static string HeadRequestHasNoBodyMessage {
+            get {
+                return ResourceManager.GetString("HeadRequestHasNoBodyMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Height.
         /// </summary>
         public static string Height {
@@ -6410,7 +6464,7 @@ namespace NETworkManager.Localization.Resources {
         ///
         ///Only the PowerShell consoles configured in the PowerShell settings are modified. Both Windows PowerShell and PWSH (PowerShell 7 and higher) are supported.
         ///
-        ///Click in the upper right corner on the help / documentation button ( [rest of string was truncated]&quot;;.
+        ///Click in the upper right corner on the help / documentation button (left [rest of string was truncated]&quot;;.
         /// </summary>
         public static string HelpMessage_ApplyThemeToPowerShellConsole {
             get {
@@ -6705,11 +6759,83 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Optional. Searches the body or the headers (&quot;Name: Value&quot;) of the response for a text, case-insensitive. Example: &quot;Maintenance&quot; must not be in the page that a proxy returns with status 200 during maintenance. A HEAD request has no body, only the headers can be searched. Leave the text empty to not check the content..
+        /// </summary>
+        public static string HelpMessage_PingMonitorContentCheck {
+            get {
+                return ResourceManager.GetString("HelpMessage_PingMonitorContentCheck", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Pings older than this are removed from the history of a host (export, chart when returning to live mode). The counters (received, lost, packet loss) include all pings since the host was started..
         /// </summary>
         public static string HelpMessage_PingMonitorHistoryHours {
             get {
                 return ResourceManager.GetString("HelpMessage_PingMonitorHistoryHours", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Status codes of the response that count as up, separated by &quot;;&quot; (e.g. 200-299; 301; 401). With &quot;Follow redirects&quot;, the status code of the final response is checked..
+        /// </summary>
+        public static string HelpMessage_PingMonitorHTTPStatusCodes {
+            get {
+                return ResourceManager.GetString("HelpMessage_PingMonitorHTTPStatusCodes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Time to wait for the response, and the body of a content check, before the check counts as lost (1 - 60 s). Increase it for slow pages..
+        /// </summary>
+        public static string HelpMessage_PingMonitorHTTPTimeout {
+            get {
+                return ResourceManager.GetString("HelpMessage_PingMonitorHTTPTimeout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Time between two requests to a URL (1 - 3,600 s = 1 hour). Web servers, CDNs and firewalls can limit or block frequent requests (rate limit, e.g. HTTP 429 Too Many Requests). For servers of others, use 30 s or more..
+        /// </summary>
+        public static string HelpMessage_PingMonitorHTTPWaitTime {
+            get {
+                return ResourceManager.GetString("HelpMessage_PingMonitorHTTPWaitTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Time to wait for a reply before the ping counts as lost (100 - 15,000 ms). Increase it for hosts on a slow link, e.g. via VPN or mobile network..
+        /// </summary>
+        public static string HelpMessage_PingMonitorICMPTimeout {
+            get {
+                return ResourceManager.GetString("HelpMessage_PingMonitorICMPTimeout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Time between two pings of a host (100 - 15,000 ms). With many hosts, a short time sends many packets (e.g. 256 hosts every 100 ms = 2,560 pings per second): use 1,000 ms or more..
+        /// </summary>
+        public static string HelpMessage_PingMonitorICMPWaitTime {
+            get {
+                return ResourceManager.GetString("HelpMessage_PingMonitorICMPWaitTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Time to wait for the connection before the check counts as lost (100 - 15,000 ms), e.g. if a firewall drops the connection request. A closed port answers at once..
+        /// </summary>
+        public static string HelpMessage_PingMonitorTCPTimeout {
+            get {
+                return ResourceManager.GetString("HelpMessage_PingMonitorTCPTimeout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Time between two TCP checks of a host (100 - 15,000 ms). Every check opens a connection: frequent connections can be logged or blocked as a port scan by security systems. For servers of others, use 5,000 ms or more..
+        /// </summary>
+        public static string HelpMessage_PingMonitorTCPWaitTime {
+            get {
+                return ResourceManager.GetString("HelpMessage_PingMonitorTCPWaitTime", resourceCulture);
             }
         }
         
@@ -7267,11 +7393,92 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Body contains &quot;{0}&quot;.
+        /// </summary>
+        public static string HttpBodyContainsX {
+            get {
+                return ResourceManager.GetString("HttpBodyContainsX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Body doesn&apos;t contain &quot;{0}&quot;.
+        /// </summary>
+        public static string HttpBodyDoesNotContainX {
+            get {
+                return ResourceManager.GetString("HttpBodyDoesNotContainX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Must contain.
+        /// </summary>
+        public static string HttpContentMode_Contains {
+            get {
+                return ResourceManager.GetString("HttpContentMode_Contains", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Must not contain.
+        /// </summary>
+        public static string HttpContentMode_NotContains {
+            get {
+                return ResourceManager.GetString("HttpContentMode_NotContains", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Body.
+        /// </summary>
+        public static string HttpContentTarget_Body {
+            get {
+                return ResourceManager.GetString("HttpContentTarget_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Headers.
+        /// </summary>
+        public static string HttpContentTarget_Headers {
+            get {
+                return ResourceManager.GetString("HttpContentTarget_Headers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to HTTP Headers.
         /// </summary>
         public static string HTTPHeaders {
             get {
                 return ResourceManager.GetString("HTTPHeaders", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Headers contain &quot;{0}&quot;.
+        /// </summary>
+        public static string HttpHeadersContainX {
+            get {
+                return ResourceManager.GetString("HttpHeadersContainX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Headers don&apos;t contain &quot;{0}&quot;.
+        /// </summary>
+        public static string HttpHeadersDoNotContainX {
+            get {
+                return ResourceManager.GetString("HttpHeadersDoNotContainX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to HTTP options.
+        /// </summary>
+        public static string HttpOptions {
+            get {
+                return ResourceManager.GetString("HttpOptions", resourceCulture);
             }
         }
         
@@ -7317,6 +7524,15 @@ namespace NETworkManager.Localization.Resources {
         public static string ID {
             get {
                 return ResourceManager.GetString("ID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ignore certificate errors.
+        /// </summary>
+        public static string IgnoreCertificateErrors {
+            get {
+                return ResourceManager.GetString("IgnoreCertificateErrors", resourceCulture);
             }
         }
         
@@ -10908,6 +11124,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The port is part of the URL (e.g. https://borntoberoot.net:8443/health)!.
+        /// </summary>
+        public static string PortIsPartOfTheUrlMessage {
+            get {
+                return ResourceManager.GetString("PortIsPartOfTheUrlMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Port or service.
         /// </summary>
         public static string PortOrService {
@@ -11171,7 +11396,7 @@ namespace NETworkManager.Localization.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Profile files are encrypted on disk using AES with a key size of 256 bits and a block size of 128 bits in CBC mode. The encryption key is derived from a master password using Rfc2898DeriveBytes (PBKDF2) with 1,000,000 iterations. At runtime, passwords are stored as SecureString once the profile file is loaded. For some functions, the password must be converted to a normal string and remains unencrypted in memory until the garbage collector cleans them up.
         ///
-        ///First make a backup copy of your profile files be [rest of string was truncated]&quot;;.
+        ///First make a backup copy of your profile files befo [rest of string was truncated]&quot;;.
         /// </summary>
         public static string ProfileEncryptionDisclaimer {
             get {
@@ -13106,6 +13331,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Request method.
+        /// </summary>
+        public static string RequestMethod {
+            get {
+                return ResourceManager.GetString("RequestMethod", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Required.
         /// </summary>
         public static string Required {
@@ -14163,6 +14397,15 @@ namespace NETworkManager.Localization.Resources {
         public static string SecondaryDNSServer {
             get {
                 return ResourceManager.GetString("SecondaryDNSServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The secure connection (TLS) could not be established: {0}.
+        /// </summary>
+        public static string SecureConnectionCouldNotBeEstablishedX {
+            get {
+                return ResourceManager.GetString("SecureConnectionCouldNotBeEstablishedX", resourceCulture);
             }
         }
         
@@ -15423,6 +15666,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Success status codes.
+        /// </summary>
+        public static string SuccessStatusCodes {
+            get {
+                return ResourceManager.GetString("SuccessStatusCodes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Suggest the clipboard content (e.g. an IP address) as target.
         /// </summary>
         public static string SuggestTheClipboardAsTarget {
@@ -16004,6 +16256,15 @@ namespace NETworkManager.Localization.Resources {
         public static string Timestamp {
             get {
                 return ResourceManager.GetString("Timestamp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Time (s) to wait between each check.
+        /// </summary>
+        public static string TimeSToWaitBetweenEachCheck {
+            get {
+                return ResourceManager.GetString("TimeSToWaitBetweenEachCheck", resourceCulture);
             }
         }
         

@@ -28,6 +28,9 @@
     <simpleChildWindow:ChildWindow.Resources>
         <converters:VisualToVisualBrushConverter x:Key="VisualToVisualBrushConverter" />
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
+        <converters:HostMonitorMethodToStringConverter x:Key="HostMonitorMethodToStringConverter" />
+        <converters:HttpContentModeToStringConverter x:Key="HttpContentModeToStringConverter" />
+        <converters:HttpContentTargetToStringConverter x:Key="HttpContentTargetToStringConverter" />
         <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
         <converters:RemoteDesktopAudioCaptureRedirectionModeToStringConverter x:Key="RemoteDesktopAudioCaptureRedirectionModeToStringConverter" />
         <converters:RemoteDesktopAudioRedirectionModeToStringConverter x:Key="RemoteDesktopAudioRedirectionModeToStringConverter" />
@@ -160,6 +163,22 @@
                                                             Value="True" />
                                                         <Condition
                                                             Binding="{Binding ElementName=ComboBoxPingMonitorPort, Path=(Validation.HasError)}"
+                                                            Value="True" />
+                                                    </MultiDataTrigger.Conditions>
+                                                    <MultiDataTrigger.Setters>
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                    </MultiDataTrigger.Setters>
+                                                </MultiDataTrigger>
+                                                <MultiDataTrigger>
+                                                    <MultiDataTrigger.Conditions>
+                                                        <Condition
+                                                            Binding="{Binding Data.PingMonitor_IsHttpOptionsVisible, Source={StaticResource BindingProxy}}"
+                                                            Value="True" />
+                                                        <Condition
+                                                            Binding="{Binding Data.PingMonitor_OverrideHttpOptions, Source={StaticResource BindingProxy}}"
+                                                            Value="True" />
+                                                        <Condition
+                                                            Binding="{Binding ElementName=TextBoxPingMonitorHttpStatusCodes, Path=(Validation.HasError)}"
                                                             Value="True" />
                                                     </MultiDataTrigger.Conditions>
                                                     <MultiDataTrigger.Setters>
@@ -714,6 +733,7 @@
                                     <RowDefinition Height="10" />
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
                                 </Grid.RowDefinitions>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="1*" />
@@ -731,7 +751,13 @@
                                           Style="{StaticResource DefaultCheckBox}" />
                                 <ComboBox Grid.Column="2" Grid.Row="4" ItemsSource="{Binding PingMonitor_MethodItems}"
                                           SelectedItem="{Binding PingMonitor_Method}"
-                                          IsEnabled="{Binding PingMonitor_OverrideMethod}" />
+                                          IsEnabled="{Binding PingMonitor_OverrideMethod}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Converter={StaticResource HostMonitorMethodToStringConverter}}" />
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
                                 <!-- Part of the protocol (indented like the gateway server of Remote Desktop), only for TCP; the spacing is a margin, so it is hidden with the row -->
                                 <TextBlock Grid.Column="0" Grid.Row="5" Text="{x:Static localization:Strings.Port}" Margin="24,10,0,0"
                                            VerticalAlignment="Center" Style="{StaticResource DisabledTextBlock}"
@@ -759,6 +785,117 @@
                                         </Binding>
                                     </ComboBox.Text>
                                 </ComboBox>
+                                <!-- Options of the HTTP checks (only for HTTP(S)), indented like the port -->
+                                <Grid Grid.Column="0" Grid.Row="6" Grid.ColumnSpan="4" Margin="0,10,0,0"
+                                      Visibility="{Binding PingMonitor_IsHttpOptionsVisible, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                                    <Grid.Resources>
+                                        <!-- Labels by key: an implicit TextBlock style would also apply to the text of the drop-downs -->
+                                        <Style x:Key="PingMonitorHttpOptionTextBlock" TargetType="{x:Type TextBlock}"
+                                               BasedOn="{StaticResource DisabledTextBlock}">
+                                            <Setter Property="Margin" Value="24,0,0,0" />
+                                            <Setter Property="VerticalAlignment" Value="Center" />
+                                            <Setter Property="IsEnabled" Value="{Binding PingMonitor_OverrideHttpOptions}" />
+                                        </Style>
+                                    </Grid.Resources>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="1*" />
+                                        <ColumnDefinition Width="34" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="10" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="10" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="10" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="10" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="10" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="10" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <CheckBox Grid.Column="0" Grid.Row="0" Content="{x:Static localization:Strings.HttpOptions}"
+                                              IsChecked="{Binding PingMonitor_OverrideHttpOptions}"
+                                              Style="{StaticResource DefaultCheckBox}" />
+                                    <TextBlock Grid.Column="0" Grid.Row="2" Text="{x:Static localization:Strings.RequestMethod}"
+                                               Style="{StaticResource PingMonitorHttpOptionTextBlock}" />
+                                    <ComboBox Grid.Column="2" Grid.Row="2" ItemsSource="{Binding PingMonitor_HttpMethods}"
+                                              SelectedItem="{Binding PingMonitor_HttpMethod}"
+                                              IsEnabled="{Binding PingMonitor_OverrideHttpOptions}" />
+                                    <TextBlock Grid.Column="0" Grid.Row="4" Text="{x:Static localization:Strings.SuccessStatusCodes}"
+                                               Style="{StaticResource PingMonitorHttpOptionTextBlock}" />
+                                    <TextBox x:Name="TextBoxPingMonitorHttpStatusCodes" Grid.Column="2" Grid.Row="4"
+                                             IsEnabled="{Binding PingMonitor_OverrideHttpOptions}"
+                                             mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleHttpStatusCodes}"
+                                             FontFamily="{StaticResource Fonts.Family.Mono}" Style="{StaticResource DefaultTextBox}">
+                                        <TextBox.Text>
+                                            <Binding Path="PingMonitor_HttpStatusCodes" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                                                <Binding.ValidationRules>
+                                                    <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
+                                                    <validators:HttpStatusCodesValidator ValidatesOnTargetUpdated="True" />
+                                                </Binding.ValidationRules>
+                                            </Binding>
+                                        </TextBox.Text>
+                                    </TextBox>
+                                    <Rectangle Grid.Column="3" Grid.Row="4" Width="24" Height="24" HorizontalAlignment="Right"
+                                               ToolTip="{x:Static localization:Strings.HelpMessage_PingMonitorHTTPStatusCodes}"
+                                               Style="{StaticResource HelpImageRectangle}">
+                                        <Rectangle.Resources>
+                                            <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
+                                        </Rectangle.Resources>
+                                    </Rectangle>
+                                    <TextBlock Grid.Column="0" Grid.Row="6" Text="{x:Static localization:Strings.FollowRedirects}"
+                                               Style="{StaticResource PingMonitorHttpOptionTextBlock}" />
+                                    <mah:ToggleSwitch Grid.Column="2" Grid.Row="6" OnContent="" OffContent=""
+                                                      IsOn="{Binding PingMonitor_HttpFollowRedirects}"
+                                                      IsEnabled="{Binding PingMonitor_OverrideHttpOptions}" />
+                                    <TextBlock Grid.Column="0" Grid.Row="8" Text="{x:Static localization:Strings.IgnoreCertificateErrors}"
+                                               Style="{StaticResource PingMonitorHttpOptionTextBlock}" />
+                                    <mah:ToggleSwitch Grid.Column="2" Grid.Row="8" OnContent="" OffContent=""
+                                                      IsOn="{Binding PingMonitor_HttpIgnoreCertificateErrors}"
+                                                      IsEnabled="{Binding PingMonitor_OverrideHttpOptions}" />
+                                    <!-- Content check in the input column: mode and where, the text below -->
+                                    <TextBlock Grid.Column="0" Grid.Row="10" Text="{x:Static localization:Strings.ContentCheck}"
+                                               Style="{StaticResource PingMonitorHttpOptionTextBlock}" />
+                                    <Rectangle Grid.Column="3" Grid.Row="10" Width="24" Height="24" HorizontalAlignment="Right"
+                                               ToolTip="{x:Static localization:Strings.HelpMessage_PingMonitorContentCheck}"
+                                               Style="{StaticResource HelpImageRectangle}">
+                                        <Rectangle.Resources>
+                                            <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
+                                        </Rectangle.Resources>
+                                    </Rectangle>
+                                    <Grid Grid.Column="2" Grid.Row="10" IsEnabled="{Binding PingMonitor_OverrideHttpOptions}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="3*" />
+                                            <ColumnDefinition Width="10" />
+                                            <ColumnDefinition Width="2*" />
+                                        </Grid.ColumnDefinitions>
+                                        <ComboBox Grid.Column="0" ItemsSource="{Binding PingMonitor_HttpContentModes}"
+                                                  SelectedItem="{Binding PingMonitor_HttpContentMode}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding Converter={StaticResource HttpContentModeToStringConverter}}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                        <ComboBox Grid.Column="2" ItemsSource="{Binding PingMonitor_HttpContentTargets}"
+                                                  SelectedItem="{Binding PingMonitor_HttpContentTarget}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding Converter={StaticResource HttpContentTargetToStringConverter}}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                    </Grid>
+                                    <TextBox Grid.Column="2" Grid.Row="12" Text="{Binding PingMonitor_HttpContent, UpdateSourceTrigger=PropertyChanged}"
+                                             IsEnabled="{Binding PingMonitor_OverrideHttpOptions}"
+                                             mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleHttpContent}"
+                                             Style="{StaticResource DefaultTextBox}" />
+                                </Grid>
                             </Grid>
                         </StackPanel>
                     </ScrollViewer>
@@ -1973,6 +2110,17 @@
                                     <Condition
                                         Binding="{Binding ElementName=ComboBoxPortScannerPorts, Path=(Validation.HasError)}"
                                         Value="True" />
+                                </MultiDataTrigger.Conditions>
+                                <MultiDataTrigger.Setters>
+                                    <Setter Property="IsEnabled" Value="False" />
+                                </MultiDataTrigger.Setters>
+                            </MultiDataTrigger>
+                            <!-- Ping Monitor HTTP options -->
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding PingMonitor_IsHttpOptionsVisible}" Value="True" />
+                                    <Condition Binding="{Binding PingMonitor_OverrideHttpOptions}" Value="True" />
+                                    <Condition Binding="{Binding ElementName=TextBoxPingMonitorHttpStatusCodes, Path=(Validation.HasError)}" Value="True" />
                                 </MultiDataTrigger.Conditions>
                                 <MultiDataTrigger.Setters>
                                     <Setter Property="IsEnabled" Value="False" />

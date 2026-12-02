@@ -65,4 +65,10 @@ public sealed class TCPHostMonitorProbe : IHostMonitorProbe
             Port = _port
         };
     }
+
+    /// <inheritdoc />
+    public void Dispose()
+    {
+        // Nothing to release
+    }
 }

@@ -37,6 +37,7 @@ Release date: **xx.xx.2026**
 
 - New protocol **TCP** (TCP ping): a host is checked with a connection to one port (e.g. `443` or the port profile `HTTPS`), e.g. if it blocks ICMP. See [Protocol and port](../application/ping-monitor.md#protocol-and-port). [#3756](https://github.com/BornToBeRoot/NETworkManager/pull/3756)
 - Protocol and port can be set in profiles, groups and the run command (e.g. `ping 10.0.0.1 443`); port profiles and the timeout / wait time per protocol are in **Settings > Ping Monitor**. [#3756](https://github.com/BornToBeRoot/NETworkManager/pull/3756)
+- New protocol **HTTP(S)**: a URL (e.g. `https://borntoberoot.net/health`) is checked with a web request, with the success status codes, redirects, certificate errors and an optional content check (e.g. to notice a maintenance page) in the settings, profiles and groups. Also with `ping https://...` in the run command. See [Protocol and port](../application/ping-monitor.md#protocol-and-port). [#2566](https://github.com/BornToBeRoot/NETworkManager/issues/2566)
 
 **Network Interface**
 

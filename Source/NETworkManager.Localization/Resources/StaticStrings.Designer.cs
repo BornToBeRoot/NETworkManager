@@ -295,6 +295,33 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Maintenance.
+        /// </summary>
+        public static string ExampleHttpContent {
+            get {
+                return ResourceManager.GetString("ExampleHttpContent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 200-299; 301; 401.
+        /// </summary>
+        public static string ExampleHttpStatusCodes {
+            get {
+                return ResourceManager.GetString("ExampleHttpStatusCodes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to https://borntoberoot.net/health; http://10.0.0.1:8080.
+        /// </summary>
+        public static string ExampleHttpUrls {
+            get {
+                return ResourceManager.GetString("ExampleHttpUrls", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 192.0.2.0/24.
         /// </summary>
         public static string ExampleIPAddressOrCIDR {

@@ -98,6 +98,31 @@ public class ExportManagerToolTests
     }
 
     [Fact]
+    public void PingMonitor_HTTP_Columns()
+    {
+        // HTTP: URL, status code, reason phrase and content check instead of TTL and bytes
+        var files = ExportAll((f, t) => ExportManager.Export(f, t,
+        [
+            new PingInfo(Time, IPAddress, "host", 0, 12, IPStatus.Success)
+            {
+                Method = HostMonitorMethod.HTTP, Url = "https://example.com:8006/a,b", HttpStatusCode = 200,
+                HttpReasonPhrase = "OK"
+            },
+            new PingInfo(Time, IPAddress, "host", IPStatus.TimedOut)
+                { Method = HostMonitorMethod.HTTP, Url = "https://example.com:8006/a,b" }
+        ], HostMonitorMethod.HTTP));
+
+        AssertConsistent(files,
+            "Timestamp,Url,IPAddress,Hostname,Status,HttpStatusCode,HttpReasonPhrase,ContentCheckFailed,Time");
+        Assert.Equal("https://example.com:8006/a,b", files.CsvValue("Url"));
+        Assert.Equal(200, (int)files.JsonValue("HttpStatusCode"));
+        Assert.Equal(12, (long)files.JsonValue("Time"));
+        Assert.Equal(
+            "2026-11-08 10:15:30.123,\"https://example.com:8006/a,b\",10.0.0.1,\"host\",TimedOut,,,False,",
+            files.CsvLines[2]);
+    }
+
+    [Fact]
     public void PingMonitor_NoReply_Empty()
     {
         var files = ExportAll((f, t) => ExportManager.Export(f, t,

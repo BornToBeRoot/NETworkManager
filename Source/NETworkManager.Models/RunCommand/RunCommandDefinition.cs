@@ -42,6 +42,12 @@ public sealed class RunCommandDefinition
     public bool TargetIsHost { get; init; }
 
     /// <summary>
+    ///     A target of only http(s) URLs is kept (not converted to its hosts, see <see cref="TargetIsHost" />), e.g.
+    ///     "ping https://borntoberoot.net/health" checks the URL with HTTP(S) (Ping Monitor).
+    /// </summary>
+    public bool TargetKeepsHttpUrls { get; init; }
+
+    /// <summary>
     ///     The command accepts a profile ("@name") instead of a target.
     /// </summary>
     public bool SupportsProfile { get; init; }
