@@ -5967,4 +5967,13 @@ Do you want to close all hosts?</value>
   <data name="Actions" xml:space="preserve">
     <value>Actions</value>
   </data>
+  <data name="Transparency" xml:space="preserve">
+    <value>Transparency</value>
+  </data>
+  <data name="EnableTransparency" xml:space="preserve">
+    <value>Enable transparency</value>
+  </data>
+  <data name="HelpMessage_Transparency" xml:space="preserve">
+    <value>Makes the main window, the windows of dragged-out tabs, the status window and the notifications transparent, so you can see what is behind them.</value>
+  </data>
 </root>
