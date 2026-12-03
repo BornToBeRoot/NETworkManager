@@ -5967,12 +5967,12 @@ Windows の設定 &gt; プライバシーとセキュリティ &gt; 位置情報
     <value>操作</value>
   </data>
   <data name="Transparency" xml:space="preserve">
-    <value>Transparency</value>
+    <value>透明度</value>
   </data>
   <data name="EnableTransparency" xml:space="preserve">
-    <value>Enable transparency</value>
+    <value>透明度を有効化</value>
   </data>
   <data name="HelpMessage_Transparency" xml:space="preserve">
-    <value>Makes the main window, the windows of dragged-out tabs, the status window and the notifications transparent, so you can see what is behind them.</value>
+    <value>メインウィンドウ、ドラッグして切り離されたタブのウィンドウ、ステータスウィンドウ、および通知を透過させ、その背後にあるものが見えるようにします。</value>
   </data>
 </root>
