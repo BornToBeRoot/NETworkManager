@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Buffers;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -279,23 +281,33 @@ public static partial class WebPageResolver
     {
         await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
 
-        // A smaller buffer if the length is known (e.g. a small health page checked every few seconds)
-        var buffer = new byte[response.Content.Headers.ContentLength is { } contentLength and >= 0
+        // Grows with the content, up to maxLength: the length is often unknown (chunked, or a compressed response that
+        // is decompressed), and a small health page checked every few seconds shouldn't allocate maxLength each time
+        using var content = new MemoryStream(response.Content.Headers.ContentLength is { } contentLength and >= 0
             ? (int)Math.Min(contentLength, maxLength)
-            : maxLength];
-        var length = 0;
+            : 0);
+        var buffer = ArrayPool<byte>.Shared.Rent(16 * 1024);
 
-        while (length < buffer.Length)
+        try
         {
-            var read = await stream.ReadAsync(buffer.AsMemory(length), cancellationToken).ConfigureAwait(false);
+            while (content.Length < maxLength)
+            {
+                var read = await stream
+                    .ReadAsync(buffer.AsMemory(0, (int)Math.Min(buffer.Length, maxLength - content.Length)),
+                        cancellationToken).ConfigureAwait(false);
 
-            if (read == 0)
-                break;
+                if (read == 0)
+                    break;
 
-            length += read;
+                content.Write(buffer, 0, read);
+            }
+        }
+        finally
+        {
+            ArrayPool<byte>.Shared.Return(buffer);
         }
 
-        return buffer[..length];
+        return content.ToArray();
     }
 
     /// <summary>

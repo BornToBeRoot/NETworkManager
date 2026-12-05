@@ -165,10 +165,20 @@
                               Command="{Binding CopyDataToClipboardCommand}"
                               CommandParameter="{Binding Hostname}"
                               Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                    <!-- Hidden while an HTTP(S) host has no IP address (no connection yet) -->
                     <MenuItem Header="{x:Static localization:Strings.IPAddress}"
                               Command="{Binding CopyDataToClipboardCommand}"
-                              CommandParameter="{Binding ShownIPAddress}"
-                              Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                              CommandParameter="{Binding ShownIPAddress}">
+                        <MenuItem.Style>
+                            <Style TargetType="{x:Type MenuItem}" BasedOn="{StaticResource CopyMenuItem}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ShownIPAddress}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </MenuItem.Style>
+                    </MenuItem>
                     <MenuItem Header="{x:Static localization:Strings.StatusChange}"
                               Command="{Binding CopyDataToClipboardCommand}"
                               CommandParameter="{Binding StatusTimeText}"

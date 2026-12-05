@@ -748,8 +748,8 @@ public class ProfileInfo
             ApplicationName.IPScanner => IPScanner_HostOrIPRange,
             ApplicationName.PortScanner => PortScanner_Host,
             // HTTP(S) (profile or group): the URL that is checked
-            ApplicationName.PingMonitor => NETworkManager.Profiles.Application.PingMonitor.GetMethodAndPort(this, out _)
-                .Method == HostMonitorMethod.HTTP
+            ApplicationName.PingMonitor => NETworkManager.Profiles.Application.PingMonitor.GetMethod(this) ==
+                                           HostMonitorMethod.HTTP
                 ? NETworkManager.Profiles.Application.PingMonitor.GetUrl(this)
                 : PingMonitor_Host,
             ApplicationName.Traceroute => Traceroute_Host,

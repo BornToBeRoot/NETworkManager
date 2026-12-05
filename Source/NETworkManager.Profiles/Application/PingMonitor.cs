@@ -26,6 +26,21 @@ public static class PingMonitor
     }
 
     /// <summary>
+    ///     Gets the protocol of a profile: its own (if overridden), otherwise the one of its group (if overridden),
+    ///     otherwise null (the protocol of the input). Without the port (no port profile lookup), e.g. for the target of
+    ///     every profile in the search.
+    /// </summary>
+    /// <param name="profile">Profile.</param>
+    /// <returns>Protocol, null if not overridden.</returns>
+    public static HostMonitorMethod? GetMethod(ProfileInfo profile)
+    {
+        if (profile.PingMonitor_OverrideMethod)
+            return profile.PingMonitor_Method;
+
+        return FindGroup(profile) is { PingMonitor_OverrideMethod: true } group ? group.PingMonitor_Method : null;
+    }
+
+    /// <summary>
     ///     Gets the protocol and port for a profile and its group, see
     ///     <see cref="GetMethodAndPort(ProfileInfo, out bool)" />.
     /// </summary>

@@ -60,7 +60,7 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         // HTTP: the URL (the IP address resolved when the host was added can differ from the one the HTTP client
         // connects to, e.g. a CDN), otherwise "hostname # IP address"
         Title = Url != null
-            ? Url.ToString()
+            ? UrlText
             : string.IsNullOrEmpty(host.hostname)
                 ? host.ipAddress.ToString()
                 : $"{host.hostname} # {host.ipAddress}";
@@ -143,18 +143,19 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
 
     /// <summary>
     /// Gets the tooltip of the title of an HTTP check: the full URL (the title may be shortened) and the IP address of the
-    /// last connection (after a redirect the one of its target, behind a proxy the proxy). Null for the other methods.
+    /// connection that answered the last check (after a redirect the one of its target, behind a proxy the proxy). Null
+    /// for the other methods.
     /// </summary>
     public string TitleToolTip => Url == null
         ? null
         : ConnectedIPAddress == null
-            ? Url.ToString()
-            : $"{Url}{Environment.NewLine}{Strings.IPAddress}: {ConnectedIPAddress}{(_usesProxy ? $" ({Strings.Proxy})" : string.Empty)}";
+            ? UrlText
+            : $"{UrlText}{Environment.NewLine}{Strings.IPAddress}: {ConnectedIPAddress}{(_usesProxy ? $" ({Strings.Proxy})" : string.Empty)}";
 
     /// <summary>
-    /// Gets the IP address an HTTP check connected to last (e.g. the load balancer or CDN node; the proxy if one is
-    /// used), null for the other methods and before the first connection. The name is resolved by the request, not
-    /// when the host is added.
+    /// Gets the IP address of the connection that answered the last HTTP check (e.g. the load balancer or CDN node; the
+    /// proxy if one is used), null for the other methods and before the first connection. The name is resolved by the
+    /// request, not when the host is added.
     /// </summary>
     public IPAddress ConnectedIPAddress
     {
@@ -172,7 +173,8 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     }
 
     /// <summary>
-    /// Gets the IP address of the host (copy): the one it was added with, for HTTP the one of the last connection.
+    /// Gets the IP address of the host (copy): the one it was added with, for HTTP the one of the connection that
+    /// answered the last check.
     /// </summary>
     public IPAddress ShownIPAddress => IPAddress ?? ConnectedIPAddress;
 
@@ -223,7 +225,7 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     /// "gateway." or a hostname entered with a dot).
     /// </summary>
     public string NotificationHostDisplay => Url != null
-        ? Url.ToString()
+        ? UrlText
         : DNSClientHelper.SanitizeHostname(Hostname) is { Length: > 0 } hostname
             ? hostname
             : IPAddress.ToString();
@@ -447,15 +449,23 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
 
     /// <summary>
     /// Gets the localized message of a failed HTTP check (name resolution, connection, TLS, proxy) with the reason of
-    /// .NET (e.g. the certificate error), otherwise the message of the error.
+    /// .NET (e.g. the certificate error), otherwise the message of the error. The host is the one that failed (e.g. a
+    /// redirect target or the proxy), otherwise the one of the URL.
     /// </summary>
     private string GetHttpErrorMessage(HttpRequestException ex, string errorMessage)
     {
+        var endPoint = HTTPHostMonitorProbe.GetFailedEndPoint(ex);
+
+        var host = endPoint?.Host ?? Url.IdnHost;
+        var authority = endPoint == null
+            ? Url.Authority
+            : $"{(endPoint.Host.Contains(':') ? $"[{endPoint.Host.Trim('[', ']')}]" : endPoint.Host)}:{endPoint.Port}";
+
         return ex.HttpRequestError switch
         {
-            HttpRequestError.NameResolutionError => string.Format(Strings.CouldNotResolveIPAddressFor, Url.IdnHost),
+            HttpRequestError.NameResolutionError => string.Format(Strings.CouldNotResolveIPAddressFor, host),
             HttpRequestError.ConnectionError =>
-                $"{string.Format(Strings.CouldNotConnectToXXXMessage, Url.Authority)}{Environment.NewLine}{errorMessage}",
+                $"{string.Format(Strings.CouldNotConnectToXXXMessage, authority)}{Environment.NewLine}{errorMessage}",
             HttpRequestError.SecureConnectionError => string.Format(Strings.SecureConnectionCouldNotBeEstablishedX,
                 errorMessage),
             HttpRequestError.ProxyTunnelError => string.Format(Strings.ConnectionViaProxyFailedX, errorMessage),
@@ -905,7 +915,8 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
             ? _httpOptions ?? NETworkManager.Profiles.Application.PingMonitor.GetHttpOptions(SettingsManager.Current)
             : null;
         HttpCheckText = _runningHttpOptions != null ? GetHttpCheckText(_runningHttpOptions) : null;
-        _usesProxy = Url != null && HTTPHostMonitorProbe.UsesProxy(Url);
+        // Set in the background once the monitor runs (proxy auto-detection can take seconds)
+        _usesProxy = false;
 
         IHostMonitorProbe probe;
 
@@ -927,11 +938,14 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
             // E.g. invalid status codes of a hand-edited settings / profile file: shown, the host stays paused
             Log.Error($"Could not start the check of {Title}", ex);
 
-            ErrorMessage = _runningHttpOptions == null
-                ? Strings.EnterValidPortOrPortProfile
-                : HttpStatusCodeList.TryParse(_runningHttpOptions.StatusCodes, out _)
+            ErrorMessage = Method switch
+            {
+                HostMonitorMethod.TCP => Strings.EnterValidPortOrPortProfile,
+                HostMonitorMethod.HTTP => HttpStatusCodeList.TryParse(_runningHttpOptions.StatusCodes, out _)
                     ? Strings.HeadRequestHasNoBodyMessage
-                    : Strings.EnterValidHttpStatusCodes;
+                    : Strings.EnterValidHttpStatusCodes,
+                _ => ex.Message
+            };
             IsErrorMessageDisplayed = true;
             IsRunning = false;
             IsPending = false;
@@ -950,6 +964,27 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         _hostMonitor.Stopped += HostMonitor_Stopped;
 
         _hostMonitor.Start(_cancellationTokenSource.Token);
+
+        if (Url != null)
+            _ = UpdateUsesProxyAsync(Url, _hostMonitor);
+    }
+
+    /// <summary>
+    /// Checks in the background if the requests of an HTTP check go through a proxy (shown in the tooltip of the title):
+    /// the system proxy can be detected automatically (WPAD / PAC script), which can take seconds.
+    /// </summary>
+    /// <param name="url">URL of the check.</param>
+    /// <param name="hostMonitor">Monitor of the run (a restart checks again).</param>
+    private async Task UpdateUsesProxyAsync(Uri url, HostMonitor hostMonitor)
+    {
+        var usesProxy = await Task.Run(() => HTTPHostMonitorProbe.UsesProxy(url));
+
+        // Back on the UI thread; a later run has its own check
+        if (!ReferenceEquals(hostMonitor, _hostMonitor))
+            return;
+
+        _usesProxy = usesProxy;
+        OnPropertyChanged(nameof(TitleToolTip));
     }
 
     /// <summary>

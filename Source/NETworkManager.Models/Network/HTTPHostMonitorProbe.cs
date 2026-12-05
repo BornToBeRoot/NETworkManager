@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -37,8 +38,18 @@ public sealed class HTTPHostMonitorProbe : IHostMonitorProbe
     private readonly IReadOnlyList<(int Start, int End)> _statusCodes;
     private readonly HttpClient _client;
 
-    // IP address of the last connection (keep-alive: the same until a new connection is opened)
+    // IP address of the connection per host and port (keep-alive: the same until a new connection is opened), e.g. the
+    // one of the redirect target next to the one of the URL
+    private readonly ConcurrentDictionary<string, IPAddress> _remoteAddresses = new(StringComparer.OrdinalIgnoreCase);
+
+    // IP address of the last connection: through a proxy, the connections go to the proxy (not to the host of the URL)
     private volatile IPAddress _remoteAddress;
+
+    // Host and port of the connection that failed in the current check (e.g. a redirect target or the proxy)
+    private volatile DnsEndPoint _failedEndPoint;
+
+    // Key of the failed host and port in the data of the exception, see GetFailedEndPoint
+    private const string FailedEndPointKey = "NETworkManager.FailedEndPoint";
 
     /// <summary>
     ///     Creates a new HTTP probe.
@@ -79,12 +90,19 @@ public sealed class HTTPHostMonitorProbe : IHostMonitorProbe
                     await socket.ConnectAsync(context.DnsEndPoint, cancellationToken).ConfigureAwait(false);
 
                     if (socket.RemoteEndPoint is IPEndPoint { Address: var address })
-                        _remoteAddress = address.IsIPv4MappedToIPv6 ? address.MapToIPv4() : address;
+                    {
+                        var remoteAddress = address.IsIPv4MappedToIPv6 ? address.MapToIPv4() : address;
+
+                        _remoteAddresses[GetEndPointKey(context.DnsEndPoint.Host, context.DnsEndPoint.Port)] =
+                            remoteAddress;
+                        _remoteAddress = remoteAddress;
+                    }
 
                     return new NetworkStream(socket, true);
                 }
                 catch
                 {
+                    _failedEndPoint = context.DnsEndPoint;
                     socket.Dispose();
                     throw;
                 }
@@ -118,12 +136,16 @@ public sealed class HTTPHostMonitorProbe : IHostMonitorProbe
 
         var start = Stopwatch.GetTimestamp();
 
+        _failedEndPoint = null;
+
         try
         {
             using var request = new HttpRequestMessage(
                 _options.Method == HttpCheckMethod.HEAD ? HttpMethod.Head : HttpMethod.Get, _url);
 
-            // Headers only: the body is not read, unless the content check needs it
+            // Completes with the headers; the body is only read here for a content check. GET still transfers it: on
+            // dispose, the client reads up to 1 MB of the rest to reuse the connection, a larger one closes it (the next
+            // check connects again) - HEAD for large pages
             using var response = await _client
                 .SendAsync(request, HttpCompletionOption.ResponseHeadersRead, timeoutCts.Token).ConfigureAwait(false);
 
@@ -132,7 +154,7 @@ public sealed class HTTPHostMonitorProbe : IHostMonitorProbe
             var statusCode = (int)response.StatusCode;
 
             var pingInfo = CreatePingInfo(timestamp, IPStatus.Success);
-            pingInfo.IPAddress = _remoteAddress;
+            pingInfo.IPAddress = GetRemoteAddress(response.RequestMessage?.RequestUri);
             pingInfo.Time = time;
             pingInfo.HttpStatusCode = statusCode;
             pingInfo.HttpReasonPhrase = response.ReasonPhrase;
@@ -166,6 +188,23 @@ public sealed class HTTPHostMonitorProbe : IHostMonitorProbe
             // No (complete) response within the timeout - not an error, like a ping without a reply
             return CreatePingInfo(timestamp, IPStatus.TimedOut);
         }
+        catch (HttpRequestException ex) when (_failedEndPoint != null)
+        {
+            // The host that failed can be another one than the host of the URL (redirect target, proxy)
+            ex.Data[FailedEndPointKey] = _failedEndPoint;
+            throw;
+        }
+    }
+
+    /// <summary>
+    ///     Gets the host and port of the connection that failed in a check (e.g. a redirect target or the proxy, not
+    ///     necessarily the host of the URL).
+    /// </summary>
+    /// <param name="ex">Exception of the check.</param>
+    /// <returns>Host and port, null if no connection failed (e.g. a TLS error).</returns>
+    public static DnsEndPoint GetFailedEndPoint(HttpRequestException ex)
+    {
+        return ex.Data[FailedEndPointKey] as DnsEndPoint;
     }
 
     /// <summary>
@@ -196,6 +235,26 @@ public sealed class HTTPHostMonitorProbe : IHostMonitorProbe
         {
             return false;
         }
+    }
+
+    /// <summary>
+    ///     Gets the IP address of the connection that served a response: the one to the host and port of its request
+    ///     (after redirects the last one), otherwise the last connection (e.g. to the proxy).
+    /// </summary>
+    /// <param name="requestUri">URL of the request of the response.</param>
+    /// <returns>IP address, null before the first connection.</returns>
+    private IPAddress GetRemoteAddress(Uri requestUri)
+    {
+        return requestUri != null &&
+               _remoteAddresses.TryGetValue(GetEndPointKey(requestUri.IdnHost, requestUri.Port), out var address)
+            ? address
+            : _remoteAddress;
+    }
+
+    // An IPv6 address with or without brackets
+    private static string GetEndPointKey(string host, int port)
+    {
+        return $"{host.Trim('[', ']')}:{port}";
     }
 
     private PingInfo CreatePingInfo(DateTime timestamp, IPStatus status)

@@ -1279,6 +1279,10 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         {
             ShowTooManyHostsMessage(urlsToAdd.Count);
 
+            // The input is kept to be corrected: so are the options of its profile (like on cancel below)
+            if (httpOptions != null)
+                _profileHttpOptions = (input, httpOptions);
+
             IsRunning = false;
 
             return;
@@ -1592,7 +1596,7 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
             // "10.0.0.5 (server) · Down", the hosts that don't fit as "(+47 more) · Down"
             var lines = changes.Select(x => GetNotificationLine(
                 x.Host.Url != null
-                    ? x.Host.Url.ToString()
+                    ? x.Host.UrlText
                     : JoinNotificationText(
                         NotificationLine.FormatHost(x.Host.IPAddress, DNSClientHelper.SanitizeHostname(x.Host.Hostname)),
                         x.Host.NotificationPort),
