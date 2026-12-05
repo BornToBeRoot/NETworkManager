@@ -110,7 +110,7 @@ Only reachable hosts are shown, unless [Show unreachable IP addresses and ports]
 
 ### Result
 
-The number of reachable (up) and unreachable (down) IP addresses is shown below the **Result** header. A message below the input is shown if no reachable host was found, the scan was canceled, a hostname could not be resolved or an error occurred.
+The number of reachable (up, green dot) and unreachable (down, red dot) IP addresses is shown below the **Result** header, like the summary of the [Ping Monitor](./ping-monitor.md). A message below the input is shown if no reachable host was found, the scan was canceled, a hostname could not be resolved or an error occurred.
 
 The columns are shown according to the settings the scan was started with, settings changed afterwards apply to the next scan:
 

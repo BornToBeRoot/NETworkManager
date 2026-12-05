@@ -1001,6 +1001,11 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         // ignored (sender is no longer _hostMonitor)
         _hostMonitor = null;
         IsRunning = false;
+
+        // The error of the last check (e.g. the network adapter is disabled) belongs to the run: paused shows the paused
+        // icon, not the error icon. An error that stopped the monitor (HostMonitor_Stopped) or the start is kept.
+        IsErrorMessageDisplayed = false;
+        ErrorMessage = null;
     }
 
     private DateTime _sessionStartTime;

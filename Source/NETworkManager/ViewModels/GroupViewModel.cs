@@ -139,7 +139,6 @@ public class GroupViewModel : ViewModelBase
             field = value;
             OnPropertyChanged();
             OnPropertyChanged(nameof(PingMonitor_IsPortEnabled));
-            OnPropertyChanged(nameof(PingMonitor_IsHttpOptionsVisible));
         }
     }
 
@@ -158,8 +157,6 @@ public class GroupViewModel : ViewModelBase
             OnPropertyChanged();
             OnPropertyChanged(nameof(PingMonitor_IsPortEnabled));
             OnPropertyChanged(nameof(PingMonitor_IsPortVisible));
-            OnPropertyChanged(nameof(PingMonitor_IsHttp));
-            OnPropertyChanged(nameof(PingMonitor_IsHttpOptionsVisible));
         }
     }
 
@@ -200,17 +197,6 @@ public class GroupViewModel : ViewModelBase
     /// Gets the names of the port profiles for the Tab completion of the port input of the Ping Monitor.
     /// </summary>
     public IEnumerable<string> PingMonitor_PortProfileNames => _pingMonitorPortSuggestions.ProfileNames;
-
-    /// <summary>
-    /// Gets whether the protocol is HTTP(S): the URL and the options of the HTTP checks are shown.
-    /// </summary>
-    public bool PingMonitor_IsHttp => PingMonitor_Method == HostMonitorMethod.HTTP;
-
-    /// <summary>
-    /// Gets whether the options of the HTTP checks are shown: for HTTP(S), and if the protocol is not overridden (the
-    /// input of the Ping Monitor can be HTTP(S)).
-    /// </summary>
-    public bool PingMonitor_IsHttpOptionsVisible => !PingMonitor_OverrideMethod || PingMonitor_IsHttp;
 
     // Where the content was searched before HEAD switched it to the headers (restored with GET)
     private HttpContentTarget? _pingMonitorContentTargetBeforeHead;

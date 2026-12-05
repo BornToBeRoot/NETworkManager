@@ -398,11 +398,15 @@
                          Style="{StaticResource SearchTextBox}" />
             </StackPanel>
         </Grid>
-        <!-- Counters (once a scan was started) on their own line, the changes since the last scan don't fit into the header -->
+        <!-- Counters (once a scan was started) on their own line, the changes since the last scan don't fit into the header.
+             Status dots like the summary of the Ping Monitor: up green, down red -->
         <StackPanel Grid.Row="3"
                     Orientation="Horizontal"
                     Margin="0,0,0,10"
                     Visibility="{Binding Path=HostsToScan, Converter={StaticResource IntNotZeroToVisibilityCollapsedConverter}}">
+            <Ellipse Style="{StaticResource StatusDot}"
+                     Tag="{x:Static icons:StatusLevel.Success}"
+                     Margin="0,0,5,0" />
             <TextBlock Style="{StaticResource DefaultTextBlock}"
                        Foreground="{DynamicResource MahApps.Brushes.Gray5}">
                 <TextBlock.Text>
@@ -413,6 +417,9 @@
                        Style="{StaticResource DefaultTextBlock}"
                        Foreground="{DynamicResource MahApps.Brushes.Gray5}"
                        Margin="6,0,6,0" />
+            <Ellipse Style="{StaticResource StatusDot}"
+                     Tag="{x:Static icons:StatusLevel.Error}"
+                     Margin="0,0,5,0" />
             <TextBlock Style="{StaticResource DefaultTextBlock}"
                        Foreground="{DynamicResource MahApps.Brushes.Gray5}">
                 <TextBlock.Text>

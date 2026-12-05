@@ -262,7 +262,7 @@ Port of the TCP check for the profiles of the group, like the [port of a profile
 
 ### HTTP options {#group-http-options}
 
-Options of the HTTP(S) checks of the profiles of the group that don't override them. Shown for `HTTP(S)` and if the protocol is not overridden (the input can be `HTTP(S)`), only used if the checkbox is enabled, otherwise the [settings](#settings-http) are used. The options are used as a whole (not merged with the ones of the settings). The fields are the same as in the [settings](#settings-http): **Request method**, **Success status codes**, **Follow redirects**, **Ignore certificate errors** and the **Content check** (**Must contain** / **Must not contain** and **Body** / **Headers**, the text below).
+Options of the HTTP(S) checks of the profiles of the group that don't override them, independent of the protocol of the group (e.g. a group with `TCP` and a profile with `HTTP(S)`). Only used if the checkbox is enabled, otherwise the [settings](#settings-http) are used. The options are used as a whole (not merged with the ones of the settings). The fields are the same as in the [settings](#settings-http): **Request method**, **Success status codes**, **Follow redirects**, **Ignore certificate errors** and the **Content check** (**Must contain** / **Must not contain** and **Body** / **Headers**, the text below).
 
 **Default:** `Disabled` (`GET`, `200-399`, follow redirects, no content check)
 

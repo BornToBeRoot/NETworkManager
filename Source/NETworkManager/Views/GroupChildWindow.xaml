@@ -172,9 +172,6 @@
                                                 <MultiDataTrigger>
                                                     <MultiDataTrigger.Conditions>
                                                         <Condition
-                                                            Binding="{Binding Data.PingMonitor_IsHttpOptionsVisible, Source={StaticResource BindingProxy}}"
-                                                            Value="True" />
-                                                        <Condition
                                                             Binding="{Binding Data.PingMonitor_OverrideHttpOptions, Source={StaticResource BindingProxy}}"
                                                             Value="True" />
                                                         <Condition
@@ -785,9 +782,9 @@
                                         </Binding>
                                     </ComboBox.Text>
                                 </ComboBox>
-                                <!-- Options of the HTTP checks (only for HTTP(S)), indented like the port -->
-                                <Grid Grid.Column="0" Grid.Row="6" Grid.ColumnSpan="4" Margin="0,10,0,0"
-                                      Visibility="{Binding PingMonitor_IsHttpOptionsVisible, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                                <!-- Options of the HTTP checks, indented like the port. Always shown, independent of the protocol:
+                                     a profile of the group with HTTP(S) (own protocol or the input) uses them -->
+                                <Grid Grid.Column="0" Grid.Row="6" Grid.ColumnSpan="4" Margin="0,10,0,0">
                                     <Grid.Resources>
                                         <!-- Labels by key: an implicit TextBlock style would also apply to the text of the drop-downs -->
                                         <Style x:Key="PingMonitorHttpOptionTextBlock" TargetType="{x:Type TextBlock}"
@@ -2118,7 +2115,6 @@
                             <!-- Ping Monitor HTTP options -->
                             <MultiDataTrigger>
                                 <MultiDataTrigger.Conditions>
-                                    <Condition Binding="{Binding PingMonitor_IsHttpOptionsVisible}" Value="True" />
                                     <Condition Binding="{Binding PingMonitor_OverrideHttpOptions}" Value="True" />
                                     <Condition Binding="{Binding ElementName=TextBoxPingMonitorHttpStatusCodes, Path=(Validation.HasError)}" Value="True" />
                                 </MultiDataTrigger.Conditions>
