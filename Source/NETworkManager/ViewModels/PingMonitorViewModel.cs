@@ -406,8 +406,16 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         if (info.ContentCheckFailed && _runningHttpOptions != null)
             return GetContentCheckText(_runningHttpOptions, true);
 
+        var statusText = $"HTTP {info.HttpStatusCode} {info.HttpReasonPhrase}".TrimEnd();
+
+        // A redirect although redirects are followed (more than 10, https to http): down, also if 3xx are success
+        // status codes - say why
+        if (info.Status != IPStatus.Success && info.HttpStatusCode is >= 300 and <= 399 &&
+            _runningHttpOptions is { FollowRedirects: true })
+            return $"{statusText} · {Strings.RedirectNotFollowed}";
+
         // Every response, also a success (e.g. 200 vs. 301 with redirects off)
-        return $"HTTP {info.HttpStatusCode} {info.HttpReasonPhrase}".TrimEnd();
+        return statusText;
     }
 
     // Options of the running HTTP check (profile / group or settings at the start)

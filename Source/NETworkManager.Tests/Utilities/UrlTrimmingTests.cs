@@ -21,6 +21,9 @@ public class UrlTrimmingTests
     [InlineData("https://example.com/")]
     [InlineData("https://example.com:8006/test")]
     [InlineData("https://example.com/health?x=1/2")]
+    // No path: a "/" in the query or fragment is no path
+    [InlineData("https://example.com?next=/a/b/c")]
+    [InlineData("https://example.com#/a/b/c")]
     public void GetCandidates_NothingToShorten(string url)
     {
         Assert.Equal([url], UrlTrimming.GetCandidates(url));

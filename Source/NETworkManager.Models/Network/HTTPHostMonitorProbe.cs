@@ -8,6 +8,7 @@ using System.Net.Http;
 using System.Net.NetworkInformation;
 using System.Net.Security;
 using System.Net.Sockets;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -45,8 +46,10 @@ public sealed class HTTPHostMonitorProbe : IHostMonitorProbe
     // IP address of the last connection: through a proxy, the connections go to the proxy (not to the host of the URL)
     private volatile IPAddress _remoteAddress;
 
-    // Host and port of the connection that failed in the current check (e.g. a redirect target or the proxy)
-    private volatile DnsEndPoint _failedEndPoint;
+    // Host and port of a connection that failed (e.g. a redirect target or the proxy), by the exception of the connect.
+    // Matched with the exception of the check: a connect of an earlier check that timed out can still fail later (the
+    // handler doesn't cancel it with the request), its host must not be shown for another error
+    private readonly ConditionalWeakTable<Exception, DnsEndPoint> _failedEndPoints = new();
 
     // Key of the failed host and port in the data of the exception, see GetFailedEndPoint
     private const string FailedEndPointKey = "NETworkManager.FailedEndPoint";
@@ -100,9 +103,9 @@ public sealed class HTTPHostMonitorProbe : IHostMonitorProbe
 
                     return new NetworkStream(socket, true);
                 }
-                catch
+                catch (Exception ex)
                 {
-                    _failedEndPoint = context.DnsEndPoint;
+                    _failedEndPoints.AddOrUpdate(ex, context.DnsEndPoint);
                     socket.Dispose();
                     throw;
                 }
@@ -136,8 +139,6 @@ public sealed class HTTPHostMonitorProbe : IHostMonitorProbe
 
         var start = Stopwatch.GetTimestamp();
 
-        _failedEndPoint = null;
-
         try
         {
             using var request = new HttpRequestMessage(
@@ -159,7 +160,12 @@ public sealed class HTTPHostMonitorProbe : IHostMonitorProbe
             pingInfo.HttpStatusCode = statusCode;
             pingInfo.HttpReasonPhrase = response.ReasonPhrase;
 
-            if (!HttpStatusCodeList.Contains(_statusCodes, statusCode))
+            // A redirect that was not followed although redirects are followed (more than 10, e.g. a loop, or https to
+            // http, which the client doesn't follow): the page can't be opened, also if 3xx are success status codes
+            var redirectNotFollowed = _options.FollowRedirects && statusCode is >= 300 and <= 399 &&
+                                      response.Headers.Location != null;
+
+            if (redirectNotFollowed || !HttpStatusCodeList.Contains(_statusCodes, statusCode))
             {
                 pingInfo.Status = IPStatus.Unknown;
 
@@ -188,12 +194,27 @@ public sealed class HTTPHostMonitorProbe : IHostMonitorProbe
             // No (complete) response within the timeout - not an error, like a ping without a reply
             return CreatePingInfo(timestamp, IPStatus.TimedOut);
         }
-        catch (HttpRequestException ex) when (_failedEndPoint != null)
+        catch (HttpRequestException ex) when (FindFailedEndPoint(ex) is { } failedEndPoint)
         {
             // The host that failed can be another one than the host of the URL (redirect target, proxy)
-            ex.Data[FailedEndPointKey] = _failedEndPoint;
+            ex.Data[FailedEndPointKey] = failedEndPoint;
             throw;
         }
+    }
+
+    /// <summary>
+    ///     Finds the host and port of the connect that caused the error of the check (the exception of the connect is
+    ///     an inner exception of it).
+    /// </summary>
+    /// <param name="ex">Exception of the check.</param>
+    /// <returns>Host and port, null if the error was not caused by a connect.</returns>
+    private DnsEndPoint FindFailedEndPoint(Exception ex)
+    {
+        for (var inner = ex; inner != null; inner = inner.InnerException)
+            if (_failedEndPoints.TryGetValue(inner, out var endPoint))
+                return endPoint;
+
+        return null;
     }
 
     /// <summary>

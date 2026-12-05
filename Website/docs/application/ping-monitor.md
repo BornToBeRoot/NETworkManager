@@ -97,8 +97,8 @@ Right-click a host (not the chart):
 | Action | Description |
 | ------ | ----------- |
 | **Pause** / **Resume**, **Close** | Pauses / resumes or removes the host |
-| **Web Console** | Opens the URL of an HTTP(S) host in the Web Console |
 | **Port Scanner**, **Traceroute**, **DNS Lookup**, **Remote Desktop**, **PowerShell**, **PuTTY**, **TigerVNC** | Opens the host (hostname, otherwise IP address) in the tool (the Port Scanner with the port of a TCP host or of the URL) |
+| **Web Console** | Opens the URL of an HTTP(S) host in the Web Console |
 | **Copy** | Copies a value to the clipboard (also the URL of an HTTP(S) host, minimum, average, maximum time and jitter) |
 | **Export...** | Exports the pings of the host (see [History (hours)](#history-hours)) to a file, see [Export format](../faq/export-format.md) |
 
@@ -386,7 +386,7 @@ Status codes of the response that count as up: codes and ranges separated by `;`
 
 #### Follow redirects {#settings-http-follow-redirects}
 
-Follow redirects (e.g. `http://` -> `https://`, at most 10, not from https to http) and check the final response. Disabled, the redirect itself is checked: with the success status codes `200-299` an unexpected redirect (e.g. to a maintenance or login page) is down.
+Follow redirects (e.g. `http://` -> `https://`, at most 10, not from https to http) and check the final response. A redirect that is not followed (more than 10, e.g. a loop, or from https to http) is down. Disabled, the redirect itself is checked: with the success status codes `200-299` an unexpected redirect (e.g. to a maintenance or login page) is down.
 
 **Type:** `Boolean`
 

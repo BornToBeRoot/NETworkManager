@@ -204,6 +204,18 @@ public class HTTPHostMonitorProbeTests
     }
 
     [Fact]
+    public async Task Redirect_Loop_IsDownAlsoIf3xxAreSuccess()
+    {
+        // More than 10 redirects: the client returns the last redirect, which is no page (default 200-399)
+        using var server = new TestServer(_ => Response("302 Found", headers: "Location: /loop\r\n"));
+
+        var info = await ProbeAsync(server.Url("/loop"), Default);
+
+        Assert.Equal(IPStatus.Unknown, info.Status);
+        Assert.Equal(302, info.HttpStatusCode);
+    }
+
+    [Fact]
     public async Task Redirect_NotFollowed_ChecksTheRedirect()
     {
         using var server = new TestServer(_ => Response("301 Moved Permanently", headers: "Location: /maintenance\r\n"));

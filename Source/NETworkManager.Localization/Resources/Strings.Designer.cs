@@ -12206,6 +12206,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Redirect not followed.
+        /// </summary>
+        public static string RedirectNotFollowed {
+            get {
+                return ResourceManager.GetString("RedirectNotFollowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Redirect ports.
         /// </summary>
         public static string RedirectPorts {

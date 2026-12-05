@@ -35,9 +35,10 @@ public static class UrlTrimming
         if (schemeEnd < 0)
             return candidates;
 
-        var pathStart = url.IndexOf('/', schemeEnd + 3);
+        // The path starts after the host (with port): a "/" in the query or fragment of a URL without a path is no path
+        var pathStart = url.IndexOfAny(['/', '?', '#'], schemeEnd + 3);
 
-        if (pathStart < 0)
+        if (pathStart < 0 || url[pathStart] != '/')
             return candidates;
 
         // Scheme and host (with port), path, query (and fragment)

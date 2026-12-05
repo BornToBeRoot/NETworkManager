@@ -6071,6 +6071,9 @@ Do you want to close all hosts?</value>
   <data name="HostCantBeUrlMessage" xml:space="preserve">
     <value>A range, subnet or exclusion can't be a URL: enter hosts or URLs!</value>
   </data>
+  <data name="RedirectNotFollowed" xml:space="preserve">
+    <value>Redirect not followed</value>
+  </data>
   <data name="TcpOptions" xml:space="preserve">
     <value>TCP options</value>
   </data>

@@ -58,18 +58,6 @@
                     </MenuItem.Icon>
                 </MenuItem>
                 <Separator />
-                <MenuItem Header="{x:Static localization:Strings.WebConsole}"
-                          Command="{Binding RedirectDataToApplicationCommand}"
-                          CommandParameter="{x:Static models:ApplicationName.WebConsole}"
-                          Visibility="{Binding IsHttp, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
-                    <MenuItem.Icon>
-                        <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
-                            <Rectangle.OpacityMask>
-                                <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=AppWindow}" />
-                            </Rectangle.OpacityMask>
-                        </Rectangle>
-                    </MenuItem.Icon>
-                </MenuItem>
                 <MenuItem Header="{x:Static localization:Strings.PortScanner}"
                           Command="{Binding RedirectDataToApplicationCommand}"
                           CommandParameter="{x:Static models:ApplicationName.PortScanner}">
@@ -143,6 +131,18 @@
                         <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
                             <Rectangle.OpacityMask>
                                 <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Eye}" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="{x:Static localization:Strings.WebConsole}"
+                          Command="{Binding RedirectDataToApplicationCommand}"
+                          CommandParameter="{x:Static models:ApplicationName.WebConsole}"
+                          Visibility="{Binding IsHttp, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                    <MenuItem.Icon>
+                        <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                            <Rectangle.OpacityMask>
+                                <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=AppWindow}" />
                             </Rectangle.OpacityMask>
                         </Rectangle>
                     </MenuItem.Icon>
