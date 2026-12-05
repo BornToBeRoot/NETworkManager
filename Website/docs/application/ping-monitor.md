@@ -73,7 +73,7 @@ For HTTP(S), the input takes one or more URLs (`http://` or `https://`, e.g. `ht
 
 Switching the protocol converts the input if every entry can be converted: hosts become URLs (`server-01` -> `https://server-01`, from TCP port `80` -> `http://`; another TCP port is not used, e.g. `22` of SSH), URLs become their hosts (and the port of the URLs for TCP). Ranges, subnets and exclusions can't be URLs and are kept.
 
-For TCP, the **Port** input takes one port (`443` or `443/tcp`) or the name of a [port profile](#settings-port-profiles), with the recently used ports and `Tab` to complete a name. One port per host: to check several ports of a host, add it once per port. The tag of a host shows its check (`icmp` or `443/tcp`); the export of a TCP host has a `Port` column instead of `TTL` and `Bytes`.
+For TCP, the **Port** input takes one port (`443` or `443/tcp`) or the name of a [port profile](#settings-port-profiles), with the recently used ports and `Tab` to complete a name. One port per host: to check several ports of a host, add it once per port. The tag of a host shows its check (`icmp` or `443/tcp`); the export of a TCP host has a `Port` column instead of `TTL` and `Bytes`. A profile without a [protocol](#protocol) uses the protocol of the input: with TCP the port of its [TCP options](#tcp-options) (or the ones of its group, otherwise the port of the input), with HTTP(S) its [URL](#url).
 
 The last protocol and port are the defaults of the next input; a host picked from the history gets the protocol and port it was last added with.
 
@@ -147,7 +147,7 @@ Hosts and URLs can't be mixed without a protocol. A protocol sets it:
 | `tcp` | The hosts of URLs with the port (or the port of the URLs, e.g. `https://borntoberoot.net` = `443`) |
 | `http` / `https` | Hosts become URLs with the scheme and the port (e.g. `proxmox-01.internal https 8006` = `https://proxmox-01.internal:8006`), URLs get the scheme (path and port are kept). Ranges, subnets and exclusions can't be URLs |
 
-The protocols are matched before the port profiles: `https` is the protocol, not the port profile `HTTPS` (use `443` or `tcp 443` for a TCP check). The port profiles and protocols are suggested after the host, and the values are shown below the input as they are checked (e.g. `Hosts: 10.0.0.1 · Port: 443 · Protocol: tcp`, `ping proxmox-01 https 8006` → `URL: https://proxmox-01:8006 · Protocol: https`). Port profiles named like a protocol (e.g. `HTTPS`) are not suggested in the run command. A profile (`@profile`) uses the [protocol](#protocol) and port of the profile or of its [group](#group), otherwise the ones of the input.
+The protocols are matched before the port profiles: `https` is the protocol, not the port profile `HTTPS` (use `443` or `tcp 443` for a TCP check). The port profiles and protocols are suggested after the host, and the values are shown below the input as they are checked (e.g. `Hosts: 10.0.0.1 · Port: 443 · Protocol: tcp`, `ping proxmox-01 https 8006` → `URL: https://proxmox-01:8006 · Protocol: https`). Port profiles named like a protocol (e.g. `HTTPS`) are not suggested in the run command. A profile (`@profile`) uses the [protocol](#protocol) of the profile or of its [group](#group), otherwise the one of the input; with TCP the port of the [TCP options](#tcp-options) of the profile or group, otherwise the port of the input.
 
 ## Profile
 
@@ -180,7 +180,7 @@ Hostname, IP address or range to ping (same formats as the [input](#example-inpu
 
 ### URL
 
-URL of the HTTP(S) checks (shown for `HTTP(S)` and if the protocol is not overridden: then it is used if the input is `HTTP(S)`, also when the input is switched to `HTTP(S)` after the profile was selected). `{{Host}}` can be used to insert the [Host](#host) (with [Inherit host from general](#inherit-host-from-general) the host from the general settings), e.g. `https://{{Host}}:8006/api/health`; a host with several entries (`server-01; server-02`) adds one URL per host.
+URL of the HTTP(S) checks: used if the [protocol](#protocol) of the profile or its group is `HTTP(S)`, or if no protocol is set and the input is `HTTP(S)` (also when the input is switched to `HTTP(S)` after the profile was selected). `{{Host}}` can be used to insert the [Host](#host) (with [Inherit host from general](#inherit-host-from-general) the host from the general settings), e.g. `https://{{Host}}:8006/api/health`; a host with several entries (`server-01; server-02`) adds one URL per host.
 
 **Type:** `String`
 
@@ -193,7 +193,7 @@ URL of the HTTP(S) checks (shown for `HTTP(S)` and if the protocol is not overri
 
 ### Protocol
 
-Protocol of the checks. Only used if the checkbox is enabled (then also the [port](#port) for TCP), otherwise the [protocol and port of the group](#protocol-1) are used (if set there), otherwise the protocol and port of the input.
+Protocol of the checks. Only used if the checkbox is enabled, otherwise the [protocol of the group](#protocol-1) is used (if set there), otherwise the protocol of the input. For TCP, the port comes from the [TCP options](#tcp-options).
 
 **Type:** `NETworkManager.Models.Network.HostMonitorMethod`
 
@@ -205,9 +205,9 @@ Protocol of the checks. Only used if the checkbox is enabled (then also the [por
 - `TCP`
 - `HTTP(S)`
 
-### Port
+### TCP options {#tcp-options}
 
-Port of the TCP check: a port (`443` or `443/tcp`) or the name of a [port profile](#settings-port-profiles) (selectable in the list). Only shown for `TCP` and only used if the protocol is overridden (then the port is required).
+**Port** of the TCP checks of the profile: a port (`443` or `443/tcp`) or the name of a [port profile](#settings-port-profiles) (selectable in the list). Used if the host is checked with `TCP`, independent of the [protocol](#protocol) of the profile (e.g. no protocol and the input is `TCP`, or the protocol of the group is `TCP`). Only used if the checkbox is enabled (then the port is required), otherwise the [TCP options of the group](#group-tcp-options) are used (if set there), otherwise the port of the input.
 
 **Type:** `String`
 
@@ -227,7 +227,7 @@ A port profile is referenced by the profile, so changes to the port profile appl
 
 ### HTTP options {#http-options}
 
-Options of the HTTP(S) checks of the profile. Shown for `HTTP(S)` and if the protocol is not overridden (the input can be `HTTP(S)`), only used if the checkbox is enabled, otherwise the [HTTP options of the group](#group-http-options) are used (if set there), otherwise the [settings](#settings-http) are used. The options are used as a whole (not merged with the ones of the group or the settings). The fields are the same as in the [settings](#settings-http): **Request method**, **Success status codes**, **Follow redirects**, **Ignore certificate errors** and the **Content check** (**Must contain** / **Must not contain** and **Body** / **Headers**, the text below).
+Options of the HTTP(S) checks of the profile. Used if the host is checked with `HTTP(S)`, independent of the [protocol](#protocol) of the profile. Only used if the checkbox is enabled, otherwise the [HTTP options of the group](#group-http-options) are used (if set there), otherwise the [settings](#settings-http) are used. The options are used as a whole (not merged with the ones of the group or the settings). The fields are the same as in the [settings](#settings-http): **Request method**, **Success status codes**, **Follow redirects**, **Ignore certificate errors** and the **Content check** (**Must contain** / **Must not contain** and **Body** / **Headers**, the text below).
 
 **Default:** `Disabled` (`GET`, `200-399`, follow redirects, no content check)
 
@@ -235,7 +235,7 @@ Options of the HTTP(S) checks of the profile. Shown for `HTTP(S)` and if the pro
 
 ### Protocol
 
-Protocol of the checks for the profiles of the group that don't override it (with the [port](#port-1) for TCP). If neither the profile nor the group overrides the protocol, the protocol and port of the input are used.
+Protocol of the checks for the profiles of the group that don't override it. If neither the profile nor the group overrides the protocol, the protocol of the input is used. For TCP, the port comes from the [TCP options](#group-tcp-options).
 
 **Type:** `NETworkManager.Models.Network.HostMonitorMethod`
 
@@ -247,9 +247,9 @@ Protocol of the checks for the profiles of the group that don't override it (wit
 - `TCP`
 - `HTTP(S)`
 
-### Port
+### TCP options {#group-tcp-options}
 
-Port of the TCP check for the profiles of the group, like the [port of a profile](#port): a port or the name of a [port profile](#settings-port-profiles). Only shown for `TCP` and only used if the protocol is overridden (then the port is required).
+**Port** of the TCP checks for the profiles of the group that don't set their own [TCP options](#tcp-options): a port or the name of a [port profile](#settings-port-profiles). Used if the host is checked with `TCP`, independent of the [protocol of the group](#protocol-1) (e.g. a group with `ICMP` and a profile with `TCP`). Only used if the checkbox is enabled (then the port is required), otherwise the port of the input.
 
 **Type:** `String`
 

@@ -89,6 +89,7 @@ public class ProfileInfo
         PingMonitor_Host = profile.PingMonitor_Host;
         PingMonitor_OverrideMethod = profile.PingMonitor_OverrideMethod;
         PingMonitor_Method = profile.PingMonitor_Method;
+        PingMonitor_OverrideTcpOptions = profile.PingMonitor_OverrideTcpOptions;
         PingMonitor_Port = profile.PingMonitor_Port;
         PingMonitor_PortInput = profile.PingMonitor_PortInput;
         PingMonitor_Url = profile.PingMonitor_Url;
@@ -421,8 +422,8 @@ public class ProfileInfo
     public bool PingMonitor_InheritHost { get; set; } = true;
     public string PingMonitor_Host { get; set; }
     /// <summary>
-    ///     Use the protocol (<see cref="PingMonitor_Method" />) and the port (<see cref="PingMonitor_Port" />) of the
-    ///     profile instead of the ones of its group (or of the input of the Ping Monitor).
+    ///     Use the protocol (<see cref="PingMonitor_Method" />) of the profile instead of the one of its group (or of the
+    ///     input of the Ping Monitor).
     /// </summary>
     public bool PingMonitor_OverrideMethod { get; set; }
 
@@ -430,6 +431,12 @@ public class ProfileInfo
     ///     Protocol of the checks (ICMP, TCP or HTTP).
     /// </summary>
     public HostMonitorMethod PingMonitor_Method { get; set; } = HostMonitorMethod.ICMP;
+
+    /// <summary>
+    ///     Use the TCP options (<see cref="PingMonitor_Port" />) of the profile instead of the ones of its group (or of the
+    ///     input of the Ping Monitor), if the host is checked with TCP (protocol of the profile, its group or the input).
+    /// </summary>
+    public bool PingMonitor_OverrideTcpOptions { get; set; }
 
     /// <summary>
     ///     Port of the TCP checks (one port, the Ping Monitor is not a port scanner). If a port profile was selected, its

@@ -10,71 +10,67 @@ namespace NETworkManager.Profiles.Application;
 public static class PingMonitor
 {
     /// <summary>
-    ///     Gets the protocol and port for a profile: its own (if overridden), otherwise the ones of its group (if
-    ///     overridden), otherwise none (the protocol and port of the input of the Ping Monitor are used). A port profile
-    ///     with its current name (also after a rename); if it can't be found (deleted, or a profile file shared from
-    ///     another computer - port profiles are saved in the settings), the port saved with the profile or group.
-    /// </summary>
-    /// <param name="profile">Profile to get the protocol and port for.</param>
-    /// <param name="portProfileNotFound">True if the port profile can't be found.</param>
-    /// <returns>Protocol (null if not overridden) and port input (null for ICMP or if not overridden).</returns>
-    public static (HostMonitorMethod? Method, string Port) GetMethodAndPort(ProfileInfo profile,
-        out bool portProfileNotFound)
-    {
-        return GetMethodAndPort(profile, FindGroup(profile), SettingsManager.Current.PingMonitor_PortProfiles,
-            out portProfileNotFound);
-    }
-
-    /// <summary>
     ///     Gets the protocol of a profile: its own (if overridden), otherwise the one of its group (if overridden),
-    ///     otherwise null (the protocol of the input). Without the port (no port profile lookup), e.g. for the target of
-    ///     every profile in the search.
+    ///     otherwise null (the protocol of the input of the Ping Monitor).
     /// </summary>
     /// <param name="profile">Profile.</param>
     /// <returns>Protocol, null if not overridden.</returns>
     public static HostMonitorMethod? GetMethod(ProfileInfo profile)
     {
-        if (profile.PingMonitor_OverrideMethod)
-            return profile.PingMonitor_Method;
-
-        return FindGroup(profile) is { PingMonitor_OverrideMethod: true } group ? group.PingMonitor_Method : null;
+        return GetMethod(profile, FindGroup(profile));
     }
 
     /// <summary>
-    ///     Gets the protocol and port for a profile and its group, see
-    ///     <see cref="GetMethodAndPort(ProfileInfo, out bool)" />.
+    ///     Gets the protocol of a profile and its group, see <see cref="GetMethod(ProfileInfo)" />.
     /// </summary>
-    /// <param name="profile">Profile to get the protocol and port for.</param>
+    /// <param name="profile">Profile.</param>
+    /// <param name="group">Group of the profile, null if not found.</param>
+    /// <returns>Protocol, null if not overridden.</returns>
+    public static HostMonitorMethod? GetMethod(ProfileInfo profile, GroupInfo group)
+    {
+        if (profile.PingMonitor_OverrideMethod)
+            return profile.PingMonitor_Method;
+
+        return group is { PingMonitor_OverrideMethod: true } ? group.PingMonitor_Method : null;
+    }
+
+    /// <summary>
+    ///     Gets the port of the TCP checks of a profile (used if the host is checked with TCP - protocol of the profile,
+    ///     its group or the input): the one of its TCP options (if overridden), otherwise the one of its group (if
+    ///     overridden), otherwise null (the port of the input). A port profile with its current name (also after a
+    ///     rename); if it can't be found (deleted, or a profile file shared from another computer - port profiles are
+    ///     saved in the settings), the port saved with the profile or group.
+    /// </summary>
+    /// <param name="profile">Profile.</param>
+    /// <param name="portProfileNotFound">True if the port profile can't be found.</param>
+    /// <returns>Port input, null if not overridden (or the port profile is not found and no port was saved).</returns>
+    public static string GetPort(ProfileInfo profile, out bool portProfileNotFound)
+    {
+        return GetPort(profile, FindGroup(profile), SettingsManager.Current.PingMonitor_PortProfiles,
+            out portProfileNotFound);
+    }
+
+    /// <summary>
+    ///     Gets the port of the TCP checks of a profile and its group, see <see cref="GetPort(ProfileInfo, out bool)" />.
+    /// </summary>
+    /// <param name="profile">Profile.</param>
     /// <param name="group">Group of the profile, null if not found.</param>
     /// <param name="portProfiles">Port profiles of the Ping Monitor.</param>
     /// <param name="portProfileNotFound">True if the port profile can't be found.</param>
-    /// <returns>Protocol (null if not overridden) and port input (null for ICMP or if not overridden).</returns>
-    public static (HostMonitorMethod? Method, string Port) GetMethodAndPort(ProfileInfo profile, GroupInfo group,
+    /// <returns>Port input, null if not overridden (or the port profile is not found and no port was saved).</returns>
+    public static string GetPort(ProfileInfo profile, GroupInfo group,
         IEnumerable<PingMonitorPortProfileInfo> portProfiles, out bool portProfileNotFound)
     {
         portProfileNotFound = false;
 
-        HostMonitorMethod method;
-        int port;
-        string portInput;
+        if (profile.PingMonitor_OverrideTcpOptions)
+            return PingMonitorPortProfile.Decode(profile.PingMonitor_Port, profile.PingMonitor_PortInput, portProfiles,
+                out portProfileNotFound);
 
-        if (profile.PingMonitor_OverrideMethod)
-        {
-            (method, port, portInput) =
-                (profile.PingMonitor_Method, profile.PingMonitor_Port, profile.PingMonitor_PortInput);
-        }
-        else if (group is { PingMonitor_OverrideMethod: true })
-        {
-            (method, port, portInput) = (group.PingMonitor_Method, group.PingMonitor_Port, group.PingMonitor_PortInput);
-        }
-        else
-        {
-            return (null, null);
-        }
-
-        return method != HostMonitorMethod.TCP
-            ? (method, null)
-            : (method, PingMonitorPortProfile.Decode(port, portInput, portProfiles, out portProfileNotFound));
+        return group is { PingMonitor_OverrideTcpOptions: true }
+            ? PingMonitorPortProfile.Decode(group.PingMonitor_Port, group.PingMonitor_PortInput, portProfiles,
+                out portProfileNotFound)
+            : null;
     }
 
     /// <summary>
@@ -181,8 +177,9 @@ public static class PingMonitor
     }
 
     /// <summary>
-    ///     Gets the check of a profile for its tooltip in the Ping Monitor: "icmp", "22/tcp" or "HTTPS · 443/tcp" (port
-    ///     profile), null if neither the profile nor its group overrides the protocol (the input is used).
+    ///     Gets the check of a profile for its tooltip in the Ping Monitor: "icmp", "22/tcp", "HTTPS · 443/tcp" (port
+    ///     profile) or "tcp" (the port of the input), null if neither the profile nor its group overrides the protocol
+    ///     (the input is used).
     /// </summary>
     /// <param name="profile">Profile.</param>
     /// <returns>Check of the profile, null if not overridden.</returns>
@@ -203,7 +200,9 @@ public static class PingMonitor
     {
         var portProfileList = portProfiles as IList<PingMonitorPortProfileInfo> ?? [.. portProfiles];
 
-        var (method, port) = GetMethodAndPort(profile, group, portProfileList, out _);
+        // Only a profile whose protocol is set (by the profile or its group): without, the protocol of the input is used
+        // (its TCP options / URL only apply then, not shown here)
+        var method = GetMethod(profile, group);
 
         if (method == null)
             return null;
@@ -225,7 +224,10 @@ public static class PingMonitor
         if (method != HostMonitorMethod.TCP)
             return method.Value.ToString().ToLowerInvariant();
 
-        // TCP without a usable port (port profile not found, no saved port): the port has to be entered
+        var port = GetPort(profile, group, portProfileList, out _);
+
+        // TCP without a port of the profile or group (the port of the input is used) or without a usable one (port
+        // profile not found, no saved port)
         if (string.IsNullOrWhiteSpace(port))
             return "tcp";
 

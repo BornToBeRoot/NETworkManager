@@ -6822,6 +6822,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Used for HTTP(S) checks: if the protocol of the profile or its group is HTTP(S), or if no protocol is set and the input of the Ping Monitor is HTTP(S)..
+        /// </summary>
+        public static string HelpMessage_PingMonitorProfileUrl {
+            get {
+                return ResourceManager.GetString("HelpMessage_PingMonitorProfileUrl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Time to wait for the connection before the check counts as lost (100 - 15,000 ms), e.g. if a firewall drops the connection request. A closed port answers at once..
         /// </summary>
         public static string HelpMessage_PingMonitorTCPTimeout {
@@ -15797,6 +15806,15 @@ namespace NETworkManager.Localization.Resources {
         public static string TCPIPStackIsNotAvailableMessage {
             get {
                 return ResourceManager.GetString("TCPIPStackIsNotAvailableMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TCP options.
+        /// </summary>
+        public static string TcpOptions {
+            get {
+                return ResourceManager.GetString("TcpOptions", resourceCulture);
             }
         }
         

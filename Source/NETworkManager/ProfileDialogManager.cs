@@ -94,6 +94,7 @@ public static class ProfileDialogManager
             PingMonitor_Port = pingMonitorPort,
             PingMonitor_PortInput = pingMonitorPortInput,
             PingMonitor_OverrideMethod = instance.PingMonitor_OverrideMethod,
+            PingMonitor_OverrideTcpOptions = instance.PingMonitor_OverrideTcpOptions,
             PingMonitor_InheritHost = instance.PingMonitor_InheritHost,
             PingMonitor_Host = instance.PingMonitor_InheritHost
                 ? instance.Host?.Trim()
@@ -373,6 +374,7 @@ public static class ProfileDialogManager
             // Ping Monitor
             PingMonitor_OverrideMethod = instance.PingMonitor_OverrideMethod,
             PingMonitor_Method = instance.PingMonitor_Method,
+            PingMonitor_OverrideTcpOptions = instance.PingMonitor_OverrideTcpOptions,
             PingMonitor_Port = pingMonitorPort,
             PingMonitor_PortInput = pingMonitorPortInput,
             PingMonitor_OverrideHttpOptions = instance.PingMonitor_OverrideHttpOptions,

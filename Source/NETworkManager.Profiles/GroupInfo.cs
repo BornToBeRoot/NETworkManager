@@ -64,6 +64,7 @@ public class GroupInfo
         // Ping Monitor
         PingMonitor_OverrideMethod = group.PingMonitor_OverrideMethod;
         PingMonitor_Method = group.PingMonitor_Method;
+        PingMonitor_OverrideTcpOptions = group.PingMonitor_OverrideTcpOptions;
         PingMonitor_Port = group.PingMonitor_Port;
         PingMonitor_PortInput = group.PingMonitor_PortInput;
         PingMonitor_OverrideHttpOptions = group.PingMonitor_OverrideHttpOptions;
@@ -249,8 +250,8 @@ public class GroupInfo
     public bool PortScanner_OverridePorts { get; set; }
 
     /// <summary>
-    ///     Use the protocol (<see cref="PingMonitor_Method" />) and the port (<see cref="PingMonitor_Port" />) of the
-    ///     group for its profiles (a profile can override them), otherwise the input of the Ping Monitor.
+    ///     Use the protocol (<see cref="PingMonitor_Method" />) of the group for its profiles (a profile can override it),
+    ///     otherwise the input of the Ping Monitor.
     /// </summary>
     public bool PingMonitor_OverrideMethod { get; set; }
 
@@ -258,6 +259,12 @@ public class GroupInfo
     ///     Protocol of the checks (ICMP, TCP or HTTP).
     /// </summary>
     public HostMonitorMethod PingMonitor_Method { get; set; } = HostMonitorMethod.ICMP;
+
+    /// <summary>
+    ///     Use the TCP options (<see cref="PingMonitor_Port" />) of the group for its profiles (a profile can override
+    ///     them), otherwise the input of the Ping Monitor. Independent of the protocol of the group.
+    /// </summary>
+    public bool PingMonitor_OverrideTcpOptions { get; set; }
 
     /// <summary>
     ///     Port of the TCP checks (one port, the Ping Monitor is not a port scanner). If a port profile was selected, its

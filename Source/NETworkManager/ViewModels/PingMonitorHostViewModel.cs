@@ -293,6 +293,9 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
             if (_profileHttpOptions is { } options && options.Host == input)
                 _profileHttpOptions = (profileUrl.Url, options.Options);
 
+            if (_profilePort is { } profilePort && profilePort.Host == input)
+                _profilePort = (profileUrl.Url, profilePort.Port);
+
             Host = profileUrl.Url;
 
             return;
@@ -319,10 +322,18 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
             if (_profileHttpOptions is { } profileOptions && profileOptions.Host == input)
                 _profileHttpOptions = (converted, profileOptions.Options);
 
+            if (_profilePort is { } profilePortToConvert && profilePortToConvert.Host == input)
+                _profilePort = (converted, profilePortToConvert.Port);
+
+            if (_portWarning is { } portWarningToConvert && portWarningToConvert.Host == input)
+                _portWarning = (converted, portWarningToConvert.Port, portWarningToConvert.Message);
+
             Host = converted;
 
             if (port is { } urlPort)
                 Port = urlPort.ToString(CultureInfo.InvariantCulture);
+
+            SetProfilePort(value, converted);
 
             return;
         }
@@ -333,6 +344,21 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
             Host = input;
         else
             OnPropertyChanged(nameof(Host));
+
+        if (convertInput && !IsRunning && !IsCanceling)
+            SetProfilePort(value, input);
+    }
+
+    /// <summary>
+    ///     Sets the port of the TCP options of the profile (or its group) if the protocol of its input was switched to
+    ///     TCP (it wins over the port of a converted URL).
+    /// </summary>
+    /// <param name="method">Method the protocol was switched to.</param>
+    /// <param name="host">Input after the switch.</param>
+    private void SetProfilePort(HostMonitorMethod method, string host)
+    {
+        if (method == HostMonitorMethod.TCP && _profilePort is { } profilePort && profilePort.Host == host)
+            Port = profilePort.Port;
     }
 
     /// <summary>
@@ -372,6 +398,12 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     ///     HTTP(S) (e.g. "https://{{Host}}:8006/health" -> "https://pve-01:8006/health" instead of "https://pve-01").
     /// </summary>
     private (string Host, string Url)? _profileUrl;
+
+    /// <summary>
+    ///     Port of the TCP options of the profile (or its group) for its input, used for TCP, also if the protocol is
+    ///     switched to TCP after the profile was selected. Cleared when another input is set.
+    /// </summary>
+    private (string Host, string Port)? _profilePort;
 
     private readonly InputSuggestions _portSuggestions = InputSuggestions.ForPingMonitorPort();
 
@@ -910,10 +942,9 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     /// <param name="start">Starts the ping monitor. If false, the host is only filled in.</param>
     public void AddHost(ProfileInfo profile, bool start = true)
     {
-        // Protocol and port of the profile or of its group (if overridden), otherwise the input is kept (like the DNS
-        // server of DNS Lookup)
-        var (method, port) =
-            NETworkManager.Profiles.Application.PingMonitor.GetMethodAndPort(profile, out var portProfileNotFound);
+        // Protocol of the profile or of its group (if overridden), otherwise the input is kept (like the DNS server of
+        // DNS Lookup)
+        var method = NETworkManager.Profiles.Application.PingMonitor.GetMethod(profile);
 
         // HTTP(S): the URL of the profile ("https://" + the host if it has none)
         var isHttp = (method ?? Method) == HostMonitorMethod.HTTP;
@@ -934,13 +965,22 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         if (NETworkManager.Profiles.Application.PingMonitor.GetHttpOptionsOverride(profile) is { } httpOptions)
             _profileHttpOptions = (Host, httpOptions);
 
-        // TCP without a port (port profile not found and no saved port): the port has to be entered (validation)
-        if (method == HostMonitorMethod.TCP)
-            Port = port ?? string.Empty;
+        // Port of the TCP options of the profile or its group, otherwise the port of the input is kept (also with the
+        // protocol TCP). Used for TCP, also if the protocol is switched to TCP before the start (see SetMethod). A port
+        // profile that can't be found and no saved port: the port has to be entered (validation)
+        var port = NETworkManager.Profiles.Application.PingMonitor.GetPort(profile, out var portProfileNotFound);
+
+        if (port != null || portProfileNotFound)
+        {
+            _profilePort = (Host, port ?? string.Empty);
+
+            if (Method == HostMonitorMethod.TCP)
+                Port = port ?? string.Empty;
+        }
 
         // The saved port is used: say so
         _portWarning = portProfileNotFound && port != null
-            ? (Host, Port, Strings.PingMonitorPortProfileOfProfileNotFoundMessage)
+            ? (Host, port, Strings.PingMonitorPortProfileOfProfileNotFoundMessage)
             : null;
 
         if (start)
@@ -1019,6 +1059,7 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         _portWarning = null;
         _profileHttpOptions = null;
         _profileUrl = null;
+        _profilePort = null;
 
         Host = host;
         _hostText = host;
@@ -1250,6 +1291,7 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         _group = null;
         _groupHost = null;
         _profileUrl = null;
+        _profilePort = null;
         _profileHttpOptions = null;
 
         IsCanceling = false;
@@ -1315,6 +1357,7 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
             _group = null;
             _groupHost = null;
             _profileUrl = null;
+            _profilePort = null;
 
             IsCanceling = false;
             IsRunning = false;
@@ -1374,6 +1417,7 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         _group = null;
         _groupHost = null;
         _profileUrl = null;
+        _profilePort = null;
 
         IsCanceling = false;
         IsRunning = false;

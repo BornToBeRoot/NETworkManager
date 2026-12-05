@@ -126,7 +126,7 @@ public class GroupViewModel : ViewModelBase
     #region Ping Monitor
 
     /// <summary>
-    /// Gets or sets whether the protocol and port override the input of the Ping Monitor for the profiles of the group.
+    /// Gets or sets whether the protocol overrides the input of the Ping Monitor for the profiles of the group.
     /// </summary>
     public bool PingMonitor_OverrideMethod
     {
@@ -138,7 +138,6 @@ public class GroupViewModel : ViewModelBase
 
             field = value;
             OnPropertyChanged();
-            OnPropertyChanged(nameof(PingMonitor_IsPortEnabled));
         }
     }
 
@@ -155,20 +154,25 @@ public class GroupViewModel : ViewModelBase
 
             field = value;
             OnPropertyChanged();
-            OnPropertyChanged(nameof(PingMonitor_IsPortEnabled));
-            OnPropertyChanged(nameof(PingMonitor_IsPortVisible));
         }
     }
 
     /// <summary>
-    /// Gets whether the port is shown: only for TCP (ICMP has no port); disabled while the protocol is not overridden.
+    /// Gets or sets whether the TCP options (port) override the ones of the input of the Ping Monitor for the profiles of the group, if the host is checked
+    /// with TCP (independent of the protocol).
     /// </summary>
-    public bool PingMonitor_IsPortVisible => PingMonitor_Method == HostMonitorMethod.TCP;
+    public bool PingMonitor_OverrideTcpOptions
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
 
-    /// <summary>
-    /// Gets whether the port can be changed: the protocol is overridden and it is TCP (ICMP has no port).
-    /// </summary>
-    public bool PingMonitor_IsPortEnabled => PingMonitor_OverrideMethod && PingMonitor_Method == HostMonitorMethod.TCP;
+            field = value;
+            OnPropertyChanged();
+        }
+    }
 
     /// <summary>
     /// Gets or sets the port input: a port ("443" or "443/tcp") or the name of a port profile of the Ping Monitor.
@@ -1700,6 +1704,7 @@ public class GroupViewModel : ViewModelBase
         // Ping Monitor
         PingMonitor_OverrideMethod = groupInfo.PingMonitor_OverrideMethod;
         PingMonitor_Method = groupInfo.PingMonitor_Method;
+        PingMonitor_OverrideTcpOptions = groupInfo.PingMonitor_OverrideTcpOptions;
         PingMonitor_Port = PingMonitorPortProfile.Decode(groupInfo.PingMonitor_Port, groupInfo.PingMonitor_PortInput,
             SettingsManager.Current.PingMonitor_PortProfiles, out _);
         PingMonitor_OverrideHttpOptions = groupInfo.PingMonitor_OverrideHttpOptions;

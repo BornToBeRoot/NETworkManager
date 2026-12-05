@@ -7,8 +7,8 @@ using PingMonitorProfile = NETworkManager.Profiles.Application.PingMonitor;
 namespace NETworkManager.Tests.Profiles;
 
 /// <summary>
-///     Protocol and port of a profile in the Ping Monitor: profile, then group, otherwise the input; port profiles of
-///     the Ping Monitor referenced by their ID like the ports of the Port Scanner.
+///     Protocol and TCP options (port) of a profile in the Ping Monitor, independent of each other: profile, then group,
+///     otherwise the input; port profiles of the Ping Monitor referenced by their ID like the ports of the Port Scanner.
 /// </summary>
 public class PingMonitorProfileTests
 {
@@ -17,39 +17,75 @@ public class PingMonitorProfileTests
     [Fact]
     public void NoOverrideKeepsTheInput()
     {
-        var result = PingMonitorProfile.GetMethodAndPort(new ProfileInfo(), new GroupInfo("Group"), [Https],
-            out var notFound);
+        var group = new GroupInfo("Group");
 
-        Assert.Equal((null, null), result);
+        Assert.Null(PingMonitorProfile.GetMethod(new ProfileInfo(), group));
+        Assert.Null(PingMonitorProfile.GetPort(new ProfileInfo(), group, [Https], out var notFound));
         Assert.False(notFound);
     }
 
     [Fact]
     public void ProfileWithoutGroupKeepsTheInput()
     {
-        Assert.Equal((null, null), PingMonitorProfile.GetMethodAndPort(new ProfileInfo(), null, [Https], out _));
+        Assert.Null(PingMonitorProfile.GetMethod(new ProfileInfo(), null));
+        Assert.Null(PingMonitorProfile.GetPort(new ProfileInfo(), null, [Https], out _));
     }
 
     [Fact]
     public void GroupOverride()
     {
         var group = new GroupInfo("Group")
-            { PingMonitor_OverrideMethod = true, PingMonitor_Method = HostMonitorMethod.TCP, PingMonitor_Port = 22 };
+        {
+            PingMonitor_OverrideMethod = true, PingMonitor_Method = HostMonitorMethod.TCP,
+            PingMonitor_OverrideTcpOptions = true, PingMonitor_Port = 22
+        };
 
-        Assert.Equal((HostMonitorMethod.TCP, "22"),
-            PingMonitorProfile.GetMethodAndPort(new ProfileInfo(), group, [Https], out _));
+        Assert.Equal(HostMonitorMethod.TCP, PingMonitorProfile.GetMethod(new ProfileInfo(), group));
+        Assert.Equal("22", PingMonitorProfile.GetPort(new ProfileInfo(), group, [Https], out _));
     }
 
     [Fact]
     public void ProfileOverridesTheGroup()
     {
-        var profile = new ProfileInfo { PingMonitor_OverrideMethod = true, PingMonitor_Method = HostMonitorMethod.ICMP };
+        var profile = new ProfileInfo
+        {
+            PingMonitor_OverrideMethod = true, PingMonitor_Method = HostMonitorMethod.ICMP,
+            PingMonitor_OverrideTcpOptions = true, PingMonitor_Port = 8006
+        };
         var group = new GroupInfo("Group")
+        {
+            PingMonitor_OverrideMethod = true, PingMonitor_Method = HostMonitorMethod.TCP,
+            PingMonitor_OverrideTcpOptions = true, PingMonitor_Port = 22
+        };
+
+        Assert.Equal(HostMonitorMethod.ICMP, PingMonitorProfile.GetMethod(profile, group));
+        Assert.Equal("8006", PingMonitorProfile.GetPort(profile, group, [Https], out _));
+    }
+
+    [Fact]
+    public void ProtocolAndTcpOptionsAreIndependent()
+    {
+        // TCP options without a protocol: used if the input is TCP
+        var profile = new ProfileInfo { PingMonitor_OverrideTcpOptions = true, PingMonitor_Port = 8006 };
+
+        Assert.Null(PingMonitorProfile.GetMethod(profile, null));
+        Assert.Equal("8006", PingMonitorProfile.GetPort(profile, null, [Https], out _));
+
+        // TCP without TCP options: the port of the group, otherwise the one of the input
+        var tcp = new ProfileInfo
+            { PingMonitor_OverrideMethod = true, PingMonitor_Method = HostMonitorMethod.TCP, PingMonitor_Port = 443 };
+        var group = new GroupInfo("Group") { PingMonitor_OverrideTcpOptions = true, PingMonitor_Port = 22 };
+
+        Assert.Equal(HostMonitorMethod.TCP, PingMonitorProfile.GetMethod(tcp, group));
+        Assert.Equal("22", PingMonitorProfile.GetPort(tcp, group, [Https], out _));
+        Assert.Null(PingMonitorProfile.GetPort(tcp, null, [Https], out _));
+
+        // The protocol of the group, the TCP options of the profile
+        var groupTcp = new GroupInfo("Group")
             { PingMonitor_OverrideMethod = true, PingMonitor_Method = HostMonitorMethod.TCP, PingMonitor_Port = 22 };
 
-        // ICMP has no port
-        Assert.Equal((HostMonitorMethod.ICMP, null),
-            PingMonitorProfile.GetMethodAndPort(profile, group, [Https], out _));
+        Assert.Equal(HostMonitorMethod.TCP, PingMonitorProfile.GetMethod(profile, groupTcp));
+        Assert.Equal("8006", PingMonitorProfile.GetPort(profile, groupTcp, [Https], out _));
     }
 
     [Fact]
@@ -58,7 +94,7 @@ public class PingMonitorProfileTests
         var profile = CreateTcpProfile("HTTPS");
         var renamed = new PingMonitorPortProfileInfo { Id = Https.Id, Name = "Web (TLS)", Port = 443 };
 
-        var (_, port) = PingMonitorProfile.GetMethodAndPort(profile, null, [renamed], out var notFound);
+        var port = PingMonitorProfile.GetPort(profile, null, [renamed], out var notFound);
 
         Assert.Equal("Web (TLS)", port);
         Assert.False(notFound);
@@ -70,9 +106,8 @@ public class PingMonitorProfileTests
         // E.g. a profile file from another computer: the port profiles are saved in the settings
         var profile = CreateTcpProfile("HTTPS");
 
-        var (method, port) = PingMonitorProfile.GetMethodAndPort(profile, null, [], out var notFound);
+        var port = PingMonitorProfile.GetPort(profile, null, [], out var notFound);
 
-        Assert.Equal(HostMonitorMethod.TCP, method);
         Assert.Equal("443", port);
         Assert.True(notFound);
     }
@@ -81,7 +116,10 @@ public class PingMonitorProfileTests
     public void CheckText()
     {
         var group = new GroupInfo("Group")
-            { PingMonitor_OverrideMethod = true, PingMonitor_Method = HostMonitorMethod.TCP, PingMonitor_Port = 22 };
+        {
+            PingMonitor_OverrideMethod = true, PingMonitor_Method = HostMonitorMethod.TCP,
+            PingMonitor_OverrideTcpOptions = true, PingMonitor_Port = 22
+        };
         var icmp = new ProfileInfo { PingMonitor_OverrideMethod = true, PingMonitor_Method = HostMonitorMethod.ICMP };
 
         Assert.Null(PingMonitorProfile.GetCheckText(new ProfileInfo(), null, [Https]));
@@ -89,10 +127,18 @@ public class PingMonitorProfileTests
         Assert.Equal("icmp", PingMonitorProfile.GetCheckText(icmp, group, [Https]));
         Assert.Equal("HTTPS · 443/tcp", PingMonitorProfile.GetCheckText(CreateTcpProfile("HTTPS"), group, [Https]));
 
-        // TCP whose port profile is missing and without a saved port: still shown as TCP
+        // TCP options without a protocol: the input decides, nothing shown
+        Assert.Null(PingMonitorProfile.GetCheckText(
+            new ProfileInfo { PingMonitor_OverrideTcpOptions = true, PingMonitor_Port = 8006 }, null, [Https]));
+
+        // TCP without TCP options (the port of the input) or whose port profile is missing and without a saved port
+        var tcp = new ProfileInfo { PingMonitor_OverrideMethod = true, PingMonitor_Method = HostMonitorMethod.TCP };
+        Assert.Equal("tcp", PingMonitorProfile.GetCheckText(tcp, null, [Https]));
+
         var noPort = new ProfileInfo
         {
-            PingMonitor_OverrideMethod = true, PingMonitor_Method = HostMonitorMethod.TCP, PingMonitor_Port = 0,
+            PingMonitor_OverrideMethod = true, PingMonitor_Method = HostMonitorMethod.TCP,
+            PingMonitor_OverrideTcpOptions = true, PingMonitor_Port = 0,
             PingMonitor_PortInput = System.Guid.NewGuid().ToString("B")
         };
         Assert.Equal("tcp", PingMonitorProfile.GetCheckText(noPort, null, [Https]));
@@ -104,8 +150,8 @@ public class PingMonitorProfileTests
 
         return new ProfileInfo
         {
-            PingMonitor_OverrideMethod = true, PingMonitor_Method = HostMonitorMethod.TCP, PingMonitor_Port = port,
-            PingMonitor_PortInput = input
+            PingMonitor_OverrideMethod = true, PingMonitor_Method = HostMonitorMethod.TCP,
+            PingMonitor_OverrideTcpOptions = true, PingMonitor_Port = port, PingMonitor_PortInput = input
         };
     }
 

@@ -6071,4 +6071,10 @@ Do you want to close all hosts?</value>
   <data name="HostCantBeUrlMessage" xml:space="preserve">
     <value>A range, subnet or exclusion can't be a URL: enter hosts or URLs!</value>
   </data>
+  <data name="TcpOptions" xml:space="preserve">
+    <value>TCP options</value>
+  </data>
+  <data name="HelpMessage_PingMonitorProfileUrl" xml:space="preserve">
+    <value>Used for HTTP(S) checks: if the protocol of the profile or its group is HTTP(S), or if no protocol is set and the input of the Ping Monitor is HTTP(S).</value>
+  </data>
 </root>

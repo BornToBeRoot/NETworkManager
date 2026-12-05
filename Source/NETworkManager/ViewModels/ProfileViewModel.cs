@@ -134,6 +134,7 @@ public class ProfileViewModel : ViewModelBase
         PingMonitor_Host = profileInfo.PingMonitor_Host;
         PingMonitor_OverrideMethod = profileInfo.PingMonitor_OverrideMethod;
         PingMonitor_Method = profileInfo.PingMonitor_Method;
+        PingMonitor_OverrideTcpOptions = profileInfo.PingMonitor_OverrideTcpOptions;
         PingMonitor_Port = PingMonitorPortProfile.Decode(profileInfo.PingMonitor_Port, profileInfo.PingMonitor_PortInput,
             SettingsManager.Current.PingMonitor_PortProfiles, out _);
         PingMonitor_Url = string.IsNullOrWhiteSpace(profileInfo.PingMonitor_Url)
@@ -1023,7 +1024,7 @@ public class ProfileViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Gets or sets whether the protocol and port override the ones of the group (or of the input of the Ping Monitor).
+    /// Gets or sets whether the protocol overrides the one of the group (or of the input of the Ping Monitor).
     /// </summary>
     public bool PingMonitor_OverrideMethod
     {
@@ -1035,8 +1036,6 @@ public class ProfileViewModel : ViewModelBase
 
             field = value;
             OnPropertyChanged();
-            OnPropertyChanged(nameof(PingMonitor_IsPortEnabled));
-            OnPropertyChanged(nameof(PingMonitor_IsHttpOptionsVisible));
         }
     }
 
@@ -1053,22 +1052,25 @@ public class ProfileViewModel : ViewModelBase
 
             field = value;
             OnPropertyChanged();
-            OnPropertyChanged(nameof(PingMonitor_IsPortEnabled));
-            OnPropertyChanged(nameof(PingMonitor_IsPortVisible));
-            OnPropertyChanged(nameof(PingMonitor_IsHttp));
-            OnPropertyChanged(nameof(PingMonitor_IsHttpOptionsVisible));
         }
     }
 
     /// <summary>
-    /// Gets whether the port is shown: only for TCP (ICMP has no port); disabled while the protocol is not overridden.
+    /// Gets or sets whether the TCP options (port) override the ones of the group (or the port of the input of the Ping Monitor), if the host is checked
+    /// with TCP (independent of the protocol).
     /// </summary>
-    public bool PingMonitor_IsPortVisible => PingMonitor_Method == HostMonitorMethod.TCP;
+    public bool PingMonitor_OverrideTcpOptions
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
 
-    /// <summary>
-    /// Gets whether the port can be changed: the protocol is overridden and it is TCP (ICMP has no port).
-    /// </summary>
-    public bool PingMonitor_IsPortEnabled => PingMonitor_OverrideMethod && PingMonitor_Method == HostMonitorMethod.TCP;
+            field = value;
+            OnPropertyChanged();
+        }
+    }
 
     /// <summary>
     /// Gets or sets the port input: a port ("443" or "443/tcp") or the name of a port profile of the Ping Monitor.
@@ -1113,17 +1115,6 @@ public class ProfileViewModel : ViewModelBase
             OnPropertyChanged();
         }
     }
-
-    /// <summary>
-    /// Gets whether the protocol is HTTP(S): the URL and the options of the HTTP checks are shown.
-    /// </summary>
-    public bool PingMonitor_IsHttp => PingMonitor_Method == HostMonitorMethod.HTTP;
-
-    /// <summary>
-    /// Gets whether the options of the HTTP checks are shown: for HTTP(S), and if the protocol is not overridden (the
-    /// input of the Ping Monitor can be HTTP(S)).
-    /// </summary>
-    public bool PingMonitor_IsHttpOptionsVisible => !PingMonitor_OverrideMethod || PingMonitor_IsHttp;
 
     // Where the content was searched before HEAD switched it to the headers (restored with GET)
     private HttpContentTarget? _pingMonitorContentTargetBeforeHead;

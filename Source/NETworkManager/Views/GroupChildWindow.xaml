@@ -159,7 +159,7 @@
                                                 <MultiDataTrigger>
                                                     <MultiDataTrigger.Conditions>
                                                         <Condition
-                                                            Binding="{Binding Data.PingMonitor_IsPortEnabled, Source={StaticResource BindingProxy}}"
+                                                            Binding="{Binding Data.PingMonitor_OverrideTcpOptions, Source={StaticResource BindingProxy}}"
                                                             Value="True" />
                                                         <Condition
                                                             Binding="{Binding ElementName=ComboBoxPingMonitorPort, Path=(Validation.HasError)}"
@@ -755,33 +755,49 @@
                                         </DataTemplate>
                                     </ComboBox.ItemTemplate>
                                 </ComboBox>
-                                <!-- Part of the protocol (indented like the gateway server of Remote Desktop), only for TCP; the spacing is a margin, so it is hidden with the row -->
-                                <TextBlock Grid.Column="0" Grid.Row="5" Text="{x:Static localization:Strings.Port}" Margin="24,10,0,0"
-                                           VerticalAlignment="Center" Style="{StaticResource DisabledTextBlock}"
-                                           IsEnabled="{Binding PingMonitor_IsPortEnabled}"
-                                           Visibility="{Binding PingMonitor_IsPortVisible, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
-                                <!-- Port profiles of the Ping Monitor and history (one port, like the ports input of the Port Scanner) -->
-                                <ComboBox x:Name="ComboBoxPingMonitorPort" Grid.Column="2" Grid.Row="5" Margin="0,10,0,0"
-                                          IsEnabled="{Binding PingMonitor_IsPortEnabled}"
-                                          Visibility="{Binding PingMonitor_IsPortVisible, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
-                                          ItemsSource="{Binding PingMonitor_PortSuggestions}"
-                                          TextSearch.TextPath="Text"
-                                          ItemTemplate="{StaticResource InputSuggestionTemplate}"
-                                          controls:ComboBoxListCompletionBehavior.Items="{Binding PingMonitor_PortProfileNames}"
-                                          mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExamplePort22}" FontFamily="{StaticResource Fonts.Family.Mono}"
-                                          Style="{StaticResource HistoryComboBox}">
-                                    <ComboBox.GroupStyle>
-                                        <GroupStyle HeaderTemplate="{StaticResource ComboBoxGroupHeaderTemplate}" />
-                                    </ComboBox.GroupStyle>
-                                    <ComboBox.Text>
-                                        <Binding Path="PingMonitor_Port" Mode="TwoWay"
-                                                 UpdateSourceTrigger="PropertyChanged">
-                                            <Binding.ValidationRules>
-                                                <validators:PingMonitorPortOrPortProfileValidator ValidatesOnTargetUpdated="True" />
-                                            </Binding.ValidationRules>
-                                        </Binding>
-                                    </ComboBox.Text>
-                                </ComboBox>
+                                <!-- Options of the TCP checks (port). Always shown, independent of the protocol: a profile of the group with TCP
+                                     (own protocol, the one of the group or the input) uses them -->
+                                <Grid Grid.Column="0" Grid.Row="5" Grid.ColumnSpan="4" Margin="0,10,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="1*" />
+                                        <ColumnDefinition Width="34" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="10" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <CheckBox Grid.Column="0" Grid.Row="0" Content="{x:Static localization:Strings.TcpOptions}"
+                                              IsChecked="{Binding PingMonitor_OverrideTcpOptions}"
+                                              Style="{StaticResource DefaultCheckBox}" />
+                                    <!-- Indented like the HTTP options -->
+                                    <TextBlock Grid.Column="0" Grid.Row="2" Text="{x:Static localization:Strings.Port}" Margin="24,0,0,0"
+                                               VerticalAlignment="Center" Style="{StaticResource DisabledTextBlock}"
+                                               IsEnabled="{Binding PingMonitor_OverrideTcpOptions}" />
+                                    <!-- Port profiles of the Ping Monitor and history (one port, like the ports input of the Port Scanner) -->
+                                    <ComboBox x:Name="ComboBoxPingMonitorPort" Grid.Column="2" Grid.Row="2"
+                                              IsEnabled="{Binding PingMonitor_OverrideTcpOptions}"
+                                              ItemsSource="{Binding PingMonitor_PortSuggestions}"
+                                              TextSearch.TextPath="Text"
+                                              ItemTemplate="{StaticResource InputSuggestionTemplate}"
+                                              controls:ComboBoxListCompletionBehavior.Items="{Binding PingMonitor_PortProfileNames}"
+                                              mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExamplePort22}" FontFamily="{StaticResource Fonts.Family.Mono}"
+                                              Style="{StaticResource HistoryComboBox}">
+                                        <ComboBox.GroupStyle>
+                                            <GroupStyle HeaderTemplate="{StaticResource ComboBoxGroupHeaderTemplate}" />
+                                        </ComboBox.GroupStyle>
+                                        <ComboBox.Text>
+                                            <Binding Path="PingMonitor_Port" Mode="TwoWay"
+                                                     UpdateSourceTrigger="PropertyChanged">
+                                                <Binding.ValidationRules>
+                                                    <validators:PingMonitorPortOrPortProfileValidator ValidatesOnTargetUpdated="True" />
+                                                </Binding.ValidationRules>
+                                            </Binding>
+                                        </ComboBox.Text>
+                                    </ComboBox>
+                                </Grid>
                                 <!-- Options of the HTTP checks, indented like the port. Always shown, independent of the protocol:
                                      a profile of the group with HTTP(S) (own protocol or the input) uses them -->
                                 <Grid Grid.Column="0" Grid.Row="6" Grid.ColumnSpan="4" Margin="0,10,0,0">
@@ -2125,7 +2141,7 @@
                             <!-- Ping Monitor -->
                             <MultiDataTrigger>
                                 <MultiDataTrigger.Conditions>
-                                    <Condition Binding="{Binding PingMonitor_IsPortEnabled}" Value="True" />
+                                    <Condition Binding="{Binding PingMonitor_OverrideTcpOptions}" Value="True" />
                                     <Condition
                                         Binding="{Binding ElementName=ComboBoxPingMonitorPort, Path=(Validation.HasError)}"
                                         Value="True" />
