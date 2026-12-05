@@ -65,6 +65,13 @@ public sealed class RunCommandDefinition
     public IReadOnlyList<string> Types { get; init; } = [];
 
     /// <summary>
+    ///     Type keywords after which another type keyword is the second argument (lowercase): the type is already set, so
+    ///     the word can only be the argument, e.g. "tcp" of the Ping Monitor: "ping 10.0.0.1 tcp https" checks the port
+    ///     profile "HTTPS" with TCP ("ping 10.0.0.1 https" is the protocol HTTPS).
+    /// </summary>
+    public IReadOnlyList<string> TypesWithKeywordArgument { get; init; } = [];
+
+    /// <summary>
     ///     The type keyword is required and is the first word after the command (e.g. "lookup port 22"). The rest of the
     ///     input is the target, so it can contain spaces (e.g. "lookup oui Cisco Systems").
     /// </summary>

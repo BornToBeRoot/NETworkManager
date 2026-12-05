@@ -1187,13 +1187,18 @@ public class RunCommandViewModel : ViewModelBase
     }
 
     /// <summary>
-    ///     Port profiles of the Ping Monitor (e.g. "HTTPS" - "443/tcp") that contain the typed word, if no port was
-    ///     entered yet. One port per host, no list.
+    ///     Port profiles of the Ping Monitor (e.g. "SSH" - "22/tcp") that contain the typed word, if no port was
+    ///     entered yet. One port per host, no list. The ones named like a protocol (e.g. "HTTPS") only after "tcp"
+    ///     ("ping 10.0.0.1 tcp https"), otherwise the word is the protocol.
     /// </summary>
     private IEnumerable<RunCommandSuggestion> GetPingMonitorPortProfileSuggestions()
     {
+        var portProfiles = _result.Type != null && _result.Command.TypesWithKeywordArgument.Contains(_result.Type)
+            ? RunCommandManager.GetAllPingMonitorPortProfiles()
+            : RunCommandManager.GetPingMonitorPortProfiles();
+
         return GetArgumentValueSuggestions(RunCommandArgument.Port,
-            RunCommandManager.GetPingMonitorPortProfiles().Select(x => (x.Name, PingMonitorPortProfile.Format(x.Port))),
+            portProfiles.Select(x => (x.Name, PingMonitorPortProfile.Format(x.Port))),
             RunCommandSuggestionKind.PortProfile, Strings.PortProfiles);
     }
 

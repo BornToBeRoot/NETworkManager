@@ -9,13 +9,26 @@ namespace NETworkManager.Tests.Network;
 public class PingMonitorTargetTests
 {
     private static readonly PingMonitorPortProfileInfo Proxmox = new("Proxmox", 8006);
+    private static readonly PingMonitorPortProfileInfo Https = new("HTTPS", 443);
 
     private static (PingMonitorTargetError Error, PingMonitorTargetResult Result) Resolve(string target,
         string port = null, string type = null)
     {
-        var error = PingMonitorTarget.TryResolve(target, port, type, [Proxmox], out var result);
+        var error = PingMonitorTarget.TryResolve(target, port, type, [Proxmox, Https], out var result);
 
         return (error, result);
+    }
+
+    [Fact]
+    public void Tcp_PortProfileNamedLikeAProtocol()
+    {
+        // "ping 1.1.1.1 tcp https": the port profile HTTPS (resolved to 443 when the check starts)
+        var (error, result) = Resolve("1.1.1.1", "https", "tcp");
+
+        Assert.Equal(PingMonitorTargetError.None, error);
+        Assert.Equal(new PingMonitorTargetResult(HostMonitorMethod.TCP, "1.1.1.1", "https"), result);
+        Assert.True(PingMonitorPortProfile.TryResolvePort(result.Port, [Https], out var port));
+        Assert.Equal(443, port);
     }
 
     [Theory]

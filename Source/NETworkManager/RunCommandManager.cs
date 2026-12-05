@@ -146,7 +146,8 @@ public static class RunCommandManager
     /// <summary>
     ///     Gets the port profiles of the Ping Monitor (e.g. "SSH"), which can be used instead of a port. Not the ones
     ///     named like a protocol (e.g. "HTTPS"): in the run command the word is the protocol (see
-    ///     <see cref="PingMonitorTarget.Types" />), so they are not suggested.
+    ///     <see cref="PingMonitorTarget.Types" />), so they are not suggested - except after "tcp" (see
+    ///     <see cref="GetAllPingMonitorPortProfiles" />).
     /// </summary>
     /// <returns>Port profiles.</returns>
     public static IEnumerable<PingMonitorPortProfileInfo> GetPingMonitorPortProfiles()
@@ -615,7 +616,9 @@ public static class RunCommandManager
                     $"{Strings.Port} | {Strings.PortProfile}"),
                 new RunCommandSyntaxPart(RunCommandSyntaxPartKind.Type, Strings.Protocol,
                     $"[{string.Join("|", PingMonitorTarget.Types)}]")
-            ], RunCommandArgument.Port, [.. PingMonitorTarget.Types]),
+            ], RunCommandArgument.Port, [.. PingMonitorTarget.Types],
+                // "ping 10.0.0.1 tcp https": after tcp, a protocol word is the port profile (e.g. HTTPS = 443)
+                typesWithKeywordArgument: ["tcp"]),
             ApplicationName.Traceroute => Create(name, ["trace", "tracert"], [Target(Strings.Host)]),
             ApplicationName.DNSLookup => Create(name, ["dns", "nslookup"],
                 [Target(Strings.Hosts), Argument(Strings.DNSServer), type], RunCommandArgument.DNSServer,
@@ -675,7 +678,8 @@ public static class RunCommandManager
     /// <param name="typeBeforeTarget">The type keyword comes before the target.</param>
     private static RunCommandDefinition Create(ApplicationName application, string[] aliases,
         RunCommandSyntaxPart[] syntaxParts, RunCommandArgument argument = RunCommandArgument.None,
-        string[] types = null, bool? supportsProfile = null, bool typeBeforeTarget = false)
+        string[] types = null, bool? supportsProfile = null, bool typeBeforeTarget = false,
+        string[] typesWithKeywordArgument = null)
     {
         var supportsTarget = syntaxParts != null;
 
@@ -698,6 +702,7 @@ public static class RunCommandManager
             SupportsProfile = profile,
             Argument = argument,
             Types = types ?? [],
+            TypesWithKeywordArgument = typesWithKeywordArgument ?? [],
             TypeBeforeTarget = typeBeforeTarget,
             SyntaxParts = profile
                 ? supportsTarget

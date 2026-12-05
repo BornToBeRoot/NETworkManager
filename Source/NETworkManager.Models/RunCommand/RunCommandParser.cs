@@ -184,6 +184,9 @@ public static partial class RunCommandParser
             {
                 if (type == null)
                     type = keyword;
+                // After a type that takes a keyword as argument (e.g. "ping 10.0.0.1 tcp https": the port profile)
+                else if (argument == null && command.TypesWithKeywordArgument.Contains(type))
+                    argument = word;
                 else
                     unknownArgument ??= word;
             }

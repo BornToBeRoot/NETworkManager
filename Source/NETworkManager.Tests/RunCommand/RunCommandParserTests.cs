@@ -13,6 +13,7 @@ public class RunCommandParserTests
             Type = RunCommandType.Application, Application = ApplicationName.PingMonitor, Command = "pingmonitor",
             Aliases = ["ping"], SupportsTarget = true, TargetIsHost = true, TargetKeepsHttpUrls = true,
             SupportsProfile = true, Argument = RunCommandArgument.Port, Types = ["icmp", "tcp", "http", "https"],
+            TypesWithKeywordArgument = ["tcp"],
             SyntaxParts =
             [
                 RunCommandSyntaxPart.Required(RunCommandSyntaxPartKind.Target, "Hosts"),
@@ -610,12 +611,42 @@ public class RunCommandParserTests
         Assert.Equal(RunCommandParseError.None, result.Error);
     }
 
-    [Fact]
-    public void ProtocolTypeOfPingMonitor_TwoTypesIsAnUnknownArgument()
+    [Theory]
+    // After tcp, a protocol word is the port (profile): "tcp https" = the port profile HTTPS, also as typed
+    [InlineData("ping server-01 tcp https", "https")]
+    [InlineData("ping server-01 TCP HTTPS", "HTTPS")]
+    [InlineData("ping server-01 tcp http", "http")]
+    public void ProtocolTypeOfPingMonitor_KeywordAfterTcpIsThePort(string input, string argument)
     {
-        var result = Parse("ping server-01 tcp https");
+        var result = Parse(input);
+
+        Assert.Equal(RunCommandParseError.None, result.Error);
+        Assert.Equal("tcp", result.Type);
+        Assert.Equal(argument, result.Argument);
+    }
+
+    [Theory]
+    // Two protocols (the first is not tcp), or a third word after "tcp https"
+    [InlineData("ping server-01 https tcp", "tcp")]
+    [InlineData("ping server-01 http https", "https")]
+    [InlineData("ping server-01 icmp tcp", "tcp")]
+    [InlineData("ping server-01 tcp https http", "http")]
+    [InlineData("ping server-01 tcp 22 https", "https")]
+    public void ProtocolTypeOfPingMonitor_TwoTypesIsAnUnknownArgument(string input, string unknown)
+    {
+        var result = Parse(input);
 
         Assert.Equal(RunCommandParseError.UnknownArgument, result.Error);
-        Assert.Equal("https", result.ErrorValue);
+        Assert.Equal(unknown, result.ErrorValue);
+    }
+
+    [Fact]
+    public void TypeKeywordAfterTypeOfOtherCommandsIsAnUnknownArgument()
+    {
+        // Only the commands that allow it (the Ping Monitor after tcp)
+        var result = Parse("dns example.com a aaaa");
+
+        Assert.Equal(RunCommandParseError.UnknownArgument, result.Error);
+        Assert.Equal("aaaa", result.ErrorValue);
     }
 }
