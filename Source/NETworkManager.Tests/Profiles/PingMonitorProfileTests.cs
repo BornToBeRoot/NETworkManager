@@ -1,5 +1,6 @@
 using NETworkManager.Models.Network;
 using NETworkManager.Profiles;
+using NETworkManager.Settings;
 using Xunit;
 using PingMonitorProfile = NETworkManager.Profiles.Application.PingMonitor;
 
@@ -106,5 +107,84 @@ public class PingMonitorProfileTests
             PingMonitor_OverrideMethod = true, PingMonitor_Method = HostMonitorMethod.TCP, PingMonitor_Port = port,
             PingMonitor_PortInput = input
         };
+    }
+
+    [Fact]
+    public void HttpOptions_SettingsWithoutOverride()
+    {
+        var settings = new SettingsInfo { PingMonitor_HTTPStatusCodes = "200", PingMonitor_HTTPMethod = HttpCheckMethod.HEAD };
+
+        var options = PingMonitorProfile.GetHttpOptions(new ProfileInfo(), new GroupInfo("Group"), settings);
+
+        Assert.Equal("200", options.StatusCodes);
+        Assert.Equal(HttpCheckMethod.HEAD, options.Method);
+    }
+
+    [Fact]
+    public void HttpOptions_GroupOverridesTheSettings()
+    {
+        var group = new GroupInfo("Group")
+        {
+            PingMonitor_OverrideHttpOptions = true, PingMonitor_HttpStatusCodes = "200-299; 401",
+            PingMonitor_HttpIgnoreCertificateErrors = true, PingMonitor_HttpContent = "OK"
+        };
+
+        var options = PingMonitorProfile.GetHttpOptions(new ProfileInfo(), group, new SettingsInfo());
+
+        Assert.Equal("200-299; 401", options.StatusCodes);
+        Assert.True(options.IgnoreCertificateErrors);
+        Assert.Equal("OK", options.Content);
+    }
+
+    [Fact]
+    public void HttpOptions_ProfileOverridesTheGroupAsAWhole()
+    {
+        var profile = new ProfileInfo { PingMonitor_OverrideHttpOptions = true, PingMonitor_HttpFollowRedirects = false };
+        var group = new GroupInfo("Group") { PingMonitor_OverrideHttpOptions = true, PingMonitor_HttpContent = "OK" };
+        var settings = new SettingsInfo { PingMonitor_HTTPContent = "Maintenance" };
+
+        var options = PingMonitorProfile.GetHttpOptions(profile, group, settings);
+
+        // No merge: the empty text of the profile means no content check
+        Assert.False(options.FollowRedirects);
+        Assert.False(options.HasContentCheck);
+        Assert.Equal("200-399", options.StatusCodes);
+    }
+
+    [Theory]
+    // A URL without placeholder is used as it is
+    [InlineData("https://example.com:8006/test", "server-01", "https://example.com:8006/test")]
+    // {{Host}} (case-insensitive) is the host of the profile, also with port and path; empty = https://{{Host}}
+    [InlineData("https://{{Host}}:8006/api/health", "server-01", "https://server-01:8006/api/health")]
+    [InlineData("http://{{host}}", "server-01", "http://server-01")]
+    [InlineData(null, "server-01", "https://server-01")]
+    [InlineData("", "10.0.0.1; 2001:db8::1", "https://10.0.0.1; https://[2001:db8::1]")]
+    [InlineData("https://{{Host}}", null, null)]
+    // A range or subnet can't be a URL: kept, the validation shows the error
+    [InlineData(null, "10.0.0.0/24; server-01", "10.0.0.0/24; https://server-01")]
+    public void Url(string url, string host, string expected)
+    {
+        var profile = new ProfileInfo { PingMonitor_Url = url, PingMonitor_Host = host };
+
+        Assert.Equal(expected, PingMonitorProfile.GetUrl(profile));
+    }
+
+    [Fact]
+    public void CheckTextOfHttp()
+    {
+        // Without host / URL: the method
+        var profile = new ProfileInfo { PingMonitor_OverrideMethod = true, PingMonitor_Method = HostMonitorMethod.HTTP };
+
+        Assert.Equal("http(s)", PingMonitorProfile.GetCheckText(profile, null, [Https]));
+
+        // The scheme of the URL, with the overridden options of the profile or the group
+        profile.PingMonitor_Url = "http://10.0.0.1:8080/health";
+
+        Assert.Equal("http", PingMonitorProfile.GetCheckText(profile, null, [Https]));
+
+        var group = new GroupInfo("Group")
+            { PingMonitor_OverrideHttpOptions = true, PingMonitor_HttpStatusCodes = "200-299" };
+
+        Assert.Equal("http · GET · 200-299", PingMonitorProfile.GetCheckText(profile, group, [Https]));
     }
 }

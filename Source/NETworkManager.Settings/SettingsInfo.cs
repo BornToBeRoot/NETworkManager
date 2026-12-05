@@ -2475,6 +2475,123 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = GlobalStaticConfiguration.PingMonitor_TCPWaitTime;
 
+    public int PingMonitor_HTTPTimeout
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.PingMonitor_HTTPTimeout;
+
+    public int PingMonitor_HTTPWaitTime
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.PingMonitor_HTTPWaitTime;
+
+    public NETworkManager.Models.Network.HttpCheckMethod PingMonitor_HTTPMethod
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.PingMonitor_HTTPMethod;
+
+    public string PingMonitor_HTTPStatusCodes
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.PingMonitor_HTTPStatusCodes;
+
+    public bool PingMonitor_HTTPFollowRedirects
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.PingMonitor_HTTPFollowRedirects;
+
+    public bool PingMonitor_HTTPIgnoreCertificateErrors
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.PingMonitor_HTTPIgnoreCertificateErrors;
+
+    public string PingMonitor_HTTPContent
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.PingMonitor_HTTPContent;
+
+    public NETworkManager.Models.Network.HttpContentMode PingMonitor_HTTPContentMode
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.PingMonitor_HTTPContentMode;
+
+    public NETworkManager.Models.Network.HttpContentTarget PingMonitor_HTTPContentTarget
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.PingMonitor_HTTPContentTarget;
+
     public int PingMonitor_WaitTime
     {
         get;

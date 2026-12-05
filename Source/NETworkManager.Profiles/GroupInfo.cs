@@ -66,6 +66,14 @@ public class GroupInfo
         PingMonitor_Method = group.PingMonitor_Method;
         PingMonitor_Port = group.PingMonitor_Port;
         PingMonitor_PortInput = group.PingMonitor_PortInput;
+        PingMonitor_OverrideHttpOptions = group.PingMonitor_OverrideHttpOptions;
+        PingMonitor_HttpMethod = group.PingMonitor_HttpMethod;
+        PingMonitor_HttpStatusCodes = group.PingMonitor_HttpStatusCodes;
+        PingMonitor_HttpFollowRedirects = group.PingMonitor_HttpFollowRedirects;
+        PingMonitor_HttpIgnoreCertificateErrors = group.PingMonitor_HttpIgnoreCertificateErrors;
+        PingMonitor_HttpContent = group.PingMonitor_HttpContent;
+        PingMonitor_HttpContentMode = group.PingMonitor_HttpContentMode;
+        PingMonitor_HttpContentTarget = group.PingMonitor_HttpContentTarget;
 
         // DNS Lookup
         DNSLookup_OverrideDNSServer = group.DNSLookup_OverrideDNSServer;
@@ -247,7 +255,7 @@ public class GroupInfo
     public bool PingMonitor_OverrideMethod { get; set; }
 
     /// <summary>
-    ///     Protocol of the checks (ICMP or TCP).
+    ///     Protocol of the checks (ICMP, TCP or HTTP).
     /// </summary>
     public HostMonitorMethod PingMonitor_Method { get; set; } = HostMonitorMethod.ICMP;
 
@@ -263,6 +271,46 @@ public class GroupInfo
     ///     Null if a port was entered.
     /// </summary>
     public string PingMonitor_PortInput { get; set; }
+
+    /// <summary>
+    ///     Use the options of the HTTP checks (<c>PingMonitor_Http*</c>) of the group instead of the ones of the settings.
+    /// </summary>
+    public bool PingMonitor_OverrideHttpOptions { get; set; }
+
+    /// <summary>
+    ///     Request method of the HTTP checks.
+    /// </summary>
+    public HttpCheckMethod PingMonitor_HttpMethod { get; set; } = HttpCheckMethod.GET;
+
+    /// <summary>
+    ///     Status codes of the HTTP checks that count as success (e.g. "200-399"), see <see cref="HttpStatusCodeList" />.
+    /// </summary>
+    public string PingMonitor_HttpStatusCodes { get; set; } = GlobalStaticConfiguration.PingMonitor_HTTPStatusCodes;
+
+    /// <summary>
+    ///     Follow redirects of the HTTP checks.
+    /// </summary>
+    public bool PingMonitor_HttpFollowRedirects { get; set; } = true;
+
+    /// <summary>
+    ///     Ignore certificate errors of the HTTP checks (e.g. a self-signed certificate of a device).
+    /// </summary>
+    public bool PingMonitor_HttpIgnoreCertificateErrors { get; set; }
+
+    /// <summary>
+    ///     Text of the content check of the HTTP checks, null or empty if the content is not checked.
+    /// </summary>
+    public string PingMonitor_HttpContent { get; set; }
+
+    /// <summary>
+    ///     How the text of the content check is matched.
+    /// </summary>
+    public HttpContentMode PingMonitor_HttpContentMode { get; set; } = HttpContentMode.Contains;
+
+    /// <summary>
+    ///     Where the text of the content check is searched.
+    /// </summary>
+    public HttpContentTarget PingMonitor_HttpContentTarget { get; set; } = HttpContentTarget.Body;
 
     /// <summary>
     ///     Ports to scan (ports and port ranges) for the profiles of the group, see

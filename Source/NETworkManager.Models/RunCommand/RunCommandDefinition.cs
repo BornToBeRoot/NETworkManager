@@ -42,6 +42,14 @@ public sealed class RunCommandDefinition
     public bool TargetIsHost { get; init; }
 
     /// <summary>
+    ///     The target is kept as typed (not converted to its hosts, see <see cref="TargetIsHost" />): the application
+    ///     resolves it with the type, e.g. the Ping Monitor checks "ping https://borntoberoot.net/health" with HTTP(S)
+    ///     and "ping https://borntoberoot.net/health icmp" the host with ICMP (see
+    ///     <see cref="NETworkManager.Models.Network.PingMonitorTarget" />).
+    /// </summary>
+    public bool TargetKeepsHttpUrls { get; init; }
+
+    /// <summary>
     ///     The command accepts a profile ("@name") instead of a target.
     /// </summary>
     public bool SupportsProfile { get; init; }

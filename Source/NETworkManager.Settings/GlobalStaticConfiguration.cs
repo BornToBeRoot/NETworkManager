@@ -322,6 +322,19 @@ public static class GlobalStaticConfiguration
     public static int PingMonitor_TCPTimeout => 4000; // ms
     public static int PingMonitor_WaitTime => 1000; // ms (ICMP)
     public static int PingMonitor_TCPWaitTime => 1000; // ms (TCP)
+    public static string PingMonitor_ProfileUrl => "https://{{Host}}"; // URL of a profile (HTTP checks), like the Web Console
+    public static int PingMonitor_HTTPTimeout => 10; // s
+    public static int PingMonitor_HTTPWaitTime => 10; // s (HTTP: easier on web servers and rate limits)
+    public static NETworkManager.Models.Network.HttpCheckMethod PingMonitor_HTTPMethod =>
+        NETworkManager.Models.Network.HttpCheckMethod.GET;
+    public static string PingMonitor_HTTPStatusCodes => "200-399";
+    public static bool PingMonitor_HTTPFollowRedirects => true;
+    public static bool PingMonitor_HTTPIgnoreCertificateErrors => false;
+    public static string PingMonitor_HTTPContent => string.Empty; // empty = no content check
+    public static NETworkManager.Models.Network.HttpContentMode PingMonitor_HTTPContentMode =>
+        NETworkManager.Models.Network.HttpContentMode.Contains;
+    public static NETworkManager.Models.Network.HttpContentTarget PingMonitor_HTTPContentTarget =>
+        NETworkManager.Models.Network.HttpContentTarget.Body;
     public static bool PingMonitor_ExpandHostView => false;
     public static int PingMonitor_ChartTime => 120; // s
     public static int PingMonitor_HistoryHours => 12; // h (a workday)

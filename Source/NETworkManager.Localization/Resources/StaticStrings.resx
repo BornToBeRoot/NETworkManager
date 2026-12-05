@@ -390,4 +390,13 @@
   <data name="ExampleMDNSServiceTypeInput" xml:space="preserve">
     <value>Printers; _ssh._tcp</value>
   </data>
+  <data name="ExampleHttpStatusCodes" xml:space="preserve">
+    <value>200-299; 301; 401</value>
+  </data>
+  <data name="ExampleHttpContent" xml:space="preserve">
+    <value>Maintenance</value>
+  </data>
+  <data name="ExampleHttpUrls" xml:space="preserve">
+    <value>https://borntoberoot.net/health; http://10.0.0.1:8080</value>
+  </data>
 </root>

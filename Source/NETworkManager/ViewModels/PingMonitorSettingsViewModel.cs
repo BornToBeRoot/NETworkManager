@@ -6,6 +6,7 @@ using NETworkManager.Utilities;
 using NETworkManager.Views;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
@@ -23,6 +24,9 @@ public class PingMonitorSettingsViewModel : ViewModelBase
     #region Variables
 
     private readonly bool _isLoading;
+
+    // Where the content was searched before HEAD switched it to the headers (restored with GET)
+    private HttpContentTarget? _contentTargetBeforeHead;
 
     /// <summary>
     /// Gets the port profiles of the TCP checks (sorted by name).
@@ -169,6 +173,208 @@ public class PingMonitorSettingsViewModel : ViewModelBase
 
             if (!_isLoading)
                 SettingsManager.Current.PingMonitor_TCPWaitTime = value;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets the request methods of the HTTP checks.
+    /// </summary>
+    public IReadOnlyList<HttpCheckMethod> HTTPMethods { get; } = Enum.GetValues<HttpCheckMethod>();
+
+    /// <summary>
+    /// Gets the modes of the content check.
+    /// </summary>
+    public IReadOnlyList<HttpContentMode> HTTPContentModes { get; } = Enum.GetValues<HttpContentMode>();
+
+    /// <summary>
+    /// Gets where the content can be searched with the request method (HEAD: only the headers).
+    /// </summary>
+    public IReadOnlyList<HttpContentTarget> HTTPContentTargets => HttpCheckOptions.GetContentTargets(HTTPMethod);
+
+    /// <summary>
+    /// Gets or sets the timeout of HTTP checks in seconds.
+    /// </summary>
+    public int HTTPTimeout
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.PingMonitor_HTTPTimeout = value;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets the wait time between the HTTP checks in seconds.
+    /// </summary>
+    public int HTTPWaitTime
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.PingMonitor_HTTPWaitTime = value;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets the request method of the HTTP checks.
+    /// </summary>
+    public HttpCheckMethod HTTPMethod
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.PingMonitor_HTTPMethod = value;
+
+            field = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(HTTPContentTargets));
+
+            // A HEAD request has no body: the content is searched in the headers (the drop-down only offers them);
+            // back to GET, a body check that was switched is a body check again
+            if (!HttpCheckOptions.GetContentTargets(value).Contains(HTTPContentTarget))
+            {
+                _contentTargetBeforeHead = HTTPContentTarget;
+                HTTPContentTarget = HttpContentTarget.Headers;
+            }
+            else if (value == HttpCheckMethod.GET && _contentTargetBeforeHead is { } target)
+            {
+                HTTPContentTarget = target;
+            }
+
+            if (value == HttpCheckMethod.GET)
+                _contentTargetBeforeHead = null;
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets the status codes that count as success (e.g. "200-399").
+    /// </summary>
+    public string HTTPStatusCodes
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.PingMonitor_HTTPStatusCodes = value;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether redirects are followed.
+    /// </summary>
+    public bool HTTPFollowRedirects
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.PingMonitor_HTTPFollowRedirects = value;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether certificate errors are ignored.
+    /// </summary>
+    public bool HTTPIgnoreCertificateErrors
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.PingMonitor_HTTPIgnoreCertificateErrors = value;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets the text of the content check (empty = not checked).
+    /// </summary>
+    public string HTTPContent
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.PingMonitor_HTTPContent = value;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets how the text of the content check is matched.
+    /// </summary>
+    public HttpContentMode HTTPContentMode
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.PingMonitor_HTTPContentMode = value;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets where the text of the content check is searched.
+    /// </summary>
+    public HttpContentTarget HTTPContentTarget
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.PingMonitor_HTTPContentTarget = value;
 
             field = value;
             OnPropertyChanged();
@@ -378,6 +584,17 @@ public class PingMonitorSettingsViewModel : ViewModelBase
         WaitTime = SettingsManager.Current.PingMonitor_WaitTime;
         TCPTimeout = SettingsManager.Current.PingMonitor_TCPTimeout;
         TCPWaitTime = SettingsManager.Current.PingMonitor_TCPWaitTime;
+        HTTPTimeout = SettingsManager.Current.PingMonitor_HTTPTimeout;
+        HTTPWaitTime = SettingsManager.Current.PingMonitor_HTTPWaitTime;
+        HTTPStatusCodes = SettingsManager.Current.PingMonitor_HTTPStatusCodes;
+        HTTPFollowRedirects = SettingsManager.Current.PingMonitor_HTTPFollowRedirects;
+        HTTPIgnoreCertificateErrors = SettingsManager.Current.PingMonitor_HTTPIgnoreCertificateErrors;
+        HTTPContent = SettingsManager.Current.PingMonitor_HTTPContent;
+        HTTPContentMode = SettingsManager.Current.PingMonitor_HTTPContentMode;
+        // The target before the method: HEAD would otherwise remember the default (Body) to restore it with GET
+        HTTPContentTarget = SettingsManager.Current.PingMonitor_HTTPContentTarget;
+        HTTPMethod = SettingsManager.Current.PingMonitor_HTTPMethod;
+        _contentTargetBeforeHead = null;
         ExpandHostView = SettingsManager.Current.PingMonitor_ExpandHostView;
         ChartTime = SettingsManager.Current.PingMonitor_ChartTime;
         HistoryHours = SettingsManager.Current.PingMonitor_HistoryHours;

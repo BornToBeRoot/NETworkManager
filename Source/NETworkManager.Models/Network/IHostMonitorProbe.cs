@@ -1,3 +1,4 @@
+using System;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -8,11 +9,11 @@ namespace NETworkManager.Models.Network;
 ///     once per interval, so a probe only has to check the host once.
 /// </summary>
 /// <remarks>
-///     ICMP (<see cref="ICMPHostMonitorProbe" />) and TCP connect (<see cref="TCPHostMonitorProbe" />) exist; HTTP(S) is
-///     planned. They return the same result type, its status is the <see cref="System.Net.NetworkInformation.IPStatus" />
-///     that matches the outcome (e.g. <c>Success</c>, <c>TimedOut</c>).
+///     ICMP (<see cref="ICMPHostMonitorProbe" />), TCP connect (<see cref="TCPHostMonitorProbe" />) and HTTP(S)
+///     (<see cref="HTTPHostMonitorProbe" />). They return the same result type, its status is the <see cref="System.Net.NetworkInformation.IPStatus" />
+///     that matches the outcome (e.g. <c>Success</c>, <c>TimedOut</c>). The monitor disposes the probe when it stops (e.g. the HTTP client of <see cref="HTTPHostMonitorProbe" />).
 /// </remarks>
-public interface IHostMonitorProbe
+public interface IHostMonitorProbe : IDisposable
 {
     /// <summary>
     ///     Short name of the method, shown as tag next to the host (e.g. <c>ICMP</c>).
