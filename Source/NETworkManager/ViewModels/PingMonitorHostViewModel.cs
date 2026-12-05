@@ -306,9 +306,15 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
                     ? tcpPort
                     : null, out var converted, out var port))
         {
-            // The group and the HTTP options of a profile stay with its converted input
+            // The group, the URL and the HTTP options of a profile stay with its converted input (e.g. its URL
+            // "https://pve-01:8006/health" -> ICMP "pve-01" -> HTTP(S) the URL again, not "https://pve-01")
             if (_groupHost == input)
                 _groupHost = converted;
+
+            if (_profileUrl is { } profileUrlToConvert &&
+                (profileUrlToConvert.Host == input ||
+                 previous == HostMonitorMethod.HTTP && profileUrlToConvert.Url == input))
+                _profileUrl = (converted, profileUrlToConvert.Url);
 
             if (_profileHttpOptions is { } profileOptions && profileOptions.Host == input)
                 _profileHttpOptions = (converted, profileOptions.Options);
@@ -919,9 +925,9 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         if (method is { } profileMethod)
             SetMethod(profileMethod, false);
 
-        // Its URL if the protocol is switched to HTTP(S) before the start
-        if (!isHttp)
-            _profileUrl = (Host, NETworkManager.Profiles.Application.PingMonitor.GetUrl(profile));
+        // Its URL if the protocol is switched to HTTP(S) before the start, also back to HTTP(S) after a switch to ICMP /
+        // TCP (the host of a converted URL is set in SetMethod)
+        _profileUrl = (isHttp ? null : Host, NETworkManager.Profiles.Application.PingMonitor.GetUrl(profile));
 
         // Options of the HTTP checks of the profile or its group, otherwise the settings (also if the protocol is
         // switched to HTTP(S) before the start, see SetMethod)
@@ -1238,10 +1244,13 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
             await Task.Delay(25);
         }
 
-        // Also if every host was already monitored (nothing to correct)
+        // Also if every host was already monitored (nothing to correct). The URL and HTTP options of the profile are
+        // used up with its input.
         Host = string.Empty;
         _group = null;
         _groupHost = null;
+        _profileUrl = null;
+        _profileHttpOptions = null;
 
         IsCanceling = false;
         IsRunning = false;
@@ -1305,6 +1314,7 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
             Host = string.Empty;
             _group = null;
             _groupHost = null;
+            _profileUrl = null;
 
             IsCanceling = false;
             IsRunning = false;
@@ -1341,6 +1351,10 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         {
             if (_cancellationTokenSource.IsCancellationRequested)
             {
+                // The input is kept: the rest is added with the options of its profile on the next start
+                if (httpOptions != null)
+                    _profileHttpOptions = (input, httpOptions);
+
                 UserHasCanceled();
 
                 return;
@@ -1359,6 +1373,7 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         Host = string.Empty;
         _group = null;
         _groupHost = null;
+        _profileUrl = null;
 
         IsCanceling = false;
         IsRunning = false;

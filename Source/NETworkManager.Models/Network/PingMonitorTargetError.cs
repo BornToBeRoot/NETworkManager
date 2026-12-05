@@ -11,6 +11,9 @@ public enum PingMonitorTargetError
     /// <summary>Hosts and URLs without a type (one protocol per command).</summary>
     MixedHostsAndUrls,
 
+    /// <summary>An http(s) URL that is not valid for the HTTP check (e.g. with credentials).</summary>
+    InvalidUrl,
+
     /// <summary>A port with a URL: the port is part of the URL.</summary>
     PortIsPartOfUrl,
 

@@ -42,9 +42,12 @@ public static class PingMonitorTarget
             case null:
                 if (HttpUrlHelper.ContainsHttpUrl(target))
                 {
-                    // One protocol per command: hosts and URLs can't be mixed without a type
+                    // One protocol per command: hosts and URLs can't be mixed without a type. An http(s) URL that is
+                    // not valid (e.g. with credentials) is refused, not checked as its host.
                     if (!HttpUrlHelper.TryParseList(target, out _))
-                        return PingMonitorTargetError.MixedHostsAndUrls;
+                        return HttpUrlHelper.SplitEntries(target).TrueForAll(HttpUrlHelper.HasHttpScheme)
+                            ? PingMonitorTargetError.InvalidUrl
+                            : PingMonitorTargetError.MixedHostsAndUrls;
 
                     if (port != null)
                         return PingMonitorTargetError.PortIsPartOfUrl;
@@ -135,6 +138,10 @@ public static class PingMonitorTarget
 
                 continue;
             }
+
+            // An http(s) URL that is not valid (e.g. with credentials): refused, not another URL of its host
+            if (HttpUrlHelper.HasHttpScheme(entry))
+                return PingMonitorTargetError.InvalidUrl;
 
             // Another scheme: its host
             var host = InputConverter.TryGetHostFromUrl(entry, out var urlHost) ? urlHost : entry;

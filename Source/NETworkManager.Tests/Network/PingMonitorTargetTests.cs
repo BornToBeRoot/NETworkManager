@@ -41,6 +41,9 @@ public class PingMonitorTargetTests
     [InlineData("github.com;https://github.com", null, PingMonitorTargetError.MixedHostsAndUrls)]
     [InlineData("https://borntoberoot.net/health; 10.0.0.1", null, PingMonitorTargetError.MixedHostsAndUrls)]
     [InlineData("https://borntoberoot.net", "443", PingMonitorTargetError.PortIsPartOfUrl)]
+    // Credentials: refused, not checked as the host
+    [InlineData("https://user:password@example.com:8443/health", null, PingMonitorTargetError.InvalidUrl)]
+    [InlineData("https://user:password@example.com; https://a.example", null, PingMonitorTargetError.InvalidUrl)]
     public void WithoutType_Errors(string target, string port, PingMonitorTargetError expected)
     {
         Assert.Equal(expected, Resolve(target, port).Error);
@@ -129,6 +132,7 @@ public class PingMonitorTargetTests
     [InlineData("server-01; !10.0.0.1", null, PingMonitorTargetError.HostCantBeUrl)]
     [InlineData("server-01", "99999", PingMonitorTargetError.InvalidPort)]
     [InlineData("proxmox-01:8006", null, PingMonitorTargetError.InvalidHost)]
+    [InlineData("https://user:password@example.com", null, PingMonitorTargetError.InvalidUrl)]
     [InlineData("server_01!", null, PingMonitorTargetError.InvalidHost)]
     [InlineData("server-01", "Unknown", PingMonitorTargetError.InvalidPort)]
     [InlineData("https://borntoberoot.net", "8443", PingMonitorTargetError.PortIsPartOfUrl)]

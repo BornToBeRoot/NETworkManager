@@ -446,7 +446,8 @@ public class ProfileInfo
 
     /// <summary>
     ///     URL of the HTTP checks, <c>{{Host}}</c> is replaced by the host of the Ping Monitor (<see cref="PingMonitor_Host" />,
-    ///     the general host if inherited), e.g. "https://{{Host}}:8006/health". Empty: "https://{{Host}}".
+    ///     the general host if inherited), e.g. "https://{{Host}}:8006/health". Empty (e.g. a profile file from before the
+    ///     HTTP(S) check, the dialog requires a URL): "https://{{Host}}".
     /// </summary>
     public string PingMonitor_Url { get; set; } = GlobalStaticConfiguration.PingMonitor_ProfileUrl;
 

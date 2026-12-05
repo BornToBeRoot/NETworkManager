@@ -105,20 +105,36 @@ public static class HttpUrlHelper
     }
 
     /// <summary>
-    ///     Checks if an input contains at least one http(s) URL (e.g. to keep it for the HTTP(S) check instead of
-    ///     converting it to its hosts, and to refuse hosts mixed with URLs).
+    ///     Checks if an entry starts with the scheme http or https ("http://", "https://"), also if it is no valid URL
+    ///     for the HTTP check (e.g. with credentials): it is refused, not converted to its host.
+    /// </summary>
+    /// <param name="entry">Entry of the input.</param>
+    /// <returns>True if the entry starts with http:// or https://.</returns>
+    public static bool HasHttpScheme(string entry)
+    {
+        var value = entry?.Trim() ?? string.Empty;
+
+        return value.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ||
+               value.StartsWith("https://", StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
+    ///     Checks if an input contains at least one entry with the scheme http or https (see
+    ///     <see cref="HasHttpScheme" />), e.g. to keep it for the HTTP(S) check instead of converting it to its hosts, and
+    ///     to refuse hosts mixed with URLs.
     /// </summary>
     /// <param name="input">Input (see <see cref="SplitEntries" />).</param>
-    /// <returns>True if an entry is an http(s) URL.</returns>
+    /// <returns>True if an entry starts with http:// or https://.</returns>
     public static bool ContainsHttpUrl(string input)
     {
-        return SplitEntries(input).Exists(x => TryParse(x, out _));
+        return SplitEntries(input).Exists(HasHttpScheme);
     }
 
     /// <summary>
     ///     Gets the key of a URL to find duplicates: scheme, host and default port are normalized by <see cref="Uri" />
-    ///     ("HTTPS://Example.com:443/" = "https://example.com"), a trailing "/" is ignored, the fragment too. The path and
-    ///     the query are case-sensitive.
+    ///     ("HTTPS://Example.com:443/" = "https://example.com"), the fragment is ignored. The "/" of the root is ignored,
+    ///     a trailing "/" of a path is not ("/health" and "/health/" can be different resources). The path and the query
+    ///     are case-sensitive.
     /// </summary>
     /// <param name="url">URL.</param>
     /// <returns>Key of the URL.</returns>
@@ -126,7 +142,7 @@ public static class HttpUrlHelper
     {
         var key = url.GetLeftPart(UriPartial.Query);
 
-        return string.IsNullOrEmpty(url.Query) ? key.TrimEnd('/') : key;
+        return url.AbsolutePath == "/" && string.IsNullOrEmpty(url.Query) ? key.TrimEnd('/') : key;
     }
 
     /// <summary>

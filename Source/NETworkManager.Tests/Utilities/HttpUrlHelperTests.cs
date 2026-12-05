@@ -76,6 +76,8 @@ public class HttpUrlHelperTests
     [InlineData("https://a.example", true)]
     [InlineData("10.0.0.1; server-01", false)]
     [InlineData("ssh://server-01", false)]
+    // Not a valid URL for the check, but refused as URL (not converted to its host)
+    [InlineData("https://user:password@example.com", true)]
     [InlineData("", false)]
     public void ContainsHttpUrl(string input, bool expected)
     {
@@ -85,7 +87,9 @@ public class HttpUrlHelperTests
     [Theory]
     [InlineData("HTTPS://Example.com:443/", "https://example.com")]
     [InlineData("https://example.com", "https://example.com")]
-    [InlineData("https://example.com/api/", "https://example.com/api")]
+    [InlineData("https://example.com/", "https://example.com")]
+    [InlineData("https://example.com/api/", "https://example.com/api/")]
+    [InlineData("https://example.com/api", "https://example.com/api")]
     [InlineData("https://example.com/api?x=1#top", "https://example.com/api?x=1")]
     [InlineData("https://example.com:8006/test", "https://example.com:8006/test")]
     public void GetKey(string url, string expected)

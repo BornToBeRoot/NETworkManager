@@ -453,6 +453,7 @@ public static class RunCommandManager
             return error switch
             {
                 PingMonitorTargetError.MixedHostsAndUrls => Strings.HostsAndUrlsCannotBeMixedMessage,
+                PingMonitorTargetError.InvalidUrl => Strings.EnterValidUrls,
                 PingMonitorTargetError.PortIsPartOfUrl => Strings.PortIsPartOfTheUrlMessage,
                 PingMonitorTargetError.IcmpHasNoPort => Strings.IcmpHasNoPortMessage,
                 PingMonitorTargetError.HostCantBeUrl => Strings.HostCantBeUrlMessage,

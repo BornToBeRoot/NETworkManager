@@ -72,11 +72,22 @@ public class PingMonitorHostHelperTests
     public void Urls_MonitoredUrlIsSkippedAndInputDuplicatesAreAddedOnce()
     {
         var (urlsToAdd, alreadyMonitored) = PingMonitorHostHelper.SplitAlreadyMonitored(
-            [new Uri("https://example.com/"), new Uri("https://example.com/api"), new Uri("HTTPS://EXAMPLE.com/api/")],
+            [new Uri("https://example.com/"), new Uri("https://example.com/api"), new Uri("HTTPS://EXAMPLE.com/api")],
             [new Uri("https://example.com")]);
 
         Assert.Equal([new Uri("https://example.com/api")], urlsToAdd);
         Assert.Equal([new Uri("https://example.com/")], alreadyMonitored);
+    }
+
+    [Fact]
+    public void Urls_TrailingSlashOfAPathIsAnotherUrl()
+    {
+        // "/health" and "/health/" can be different resources
+        var (urlsToAdd, alreadyMonitored) = PingMonitorHostHelper.SplitAlreadyMonitored(
+            [new Uri("https://example.com/health/")], [new Uri("https://example.com/health")]);
+
+        Assert.Equal([new Uri("https://example.com/health/")], urlsToAdd);
+        Assert.Empty(alreadyMonitored);
     }
 
     [Fact]
