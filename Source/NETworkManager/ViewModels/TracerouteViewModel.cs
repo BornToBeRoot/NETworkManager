@@ -444,9 +444,14 @@ public class TracerouteViewModel : ViewModelBase
                 // Cancel doesn't wait for the DNS timeout (the lookup itself can't be canceled)
                 await dnsTask.WaitAsync(_cancellationTokenSource.Token);
             }
-            catch (OperationCanceledException)
+            catch (Exception ex)
             {
-                DisplayStatusMessage(Strings.CanceledByUserMessage, StatusLevel.None);
+                // Canceled, or the lookup failed instead of returning an error (e.g. a broken resolver): the trace
+                // must not stay running
+                if (ex is OperationCanceledException)
+                    DisplayStatusMessage(Strings.CanceledByUserMessage, StatusLevel.None);
+                else
+                    DisplayStatusMessage(ex.Message);
 
                 IsCanceling = false;
                 IsRunning = false;
