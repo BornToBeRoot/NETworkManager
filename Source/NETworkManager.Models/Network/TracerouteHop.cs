@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using System.Net;
 using System.Net.NetworkInformation;
 using NETworkManager.Models.IPApi;
@@ -81,6 +82,19 @@ public static class TracerouteHop
             result.Info = null;
 
         return result;
+    }
+
+    /// <summary>
+    ///     Gets the AS number from the AS of the IP geolocation (e.g. <c>AS15169 Google LLC</c> -&gt; <c>AS15169</c>) to
+    ///     query it via RDAP.
+    /// </summary>
+    /// <param name="ipGeolocationAs">AS of the IP geolocation (number and name).</param>
+    /// <returns>AS number, or <see langword="null" /> if the value doesn't start with one.</returns>
+    public static string GetASN(string ipGeolocationAs)
+    {
+        var asn = ipGeolocationAs?.Trim().Split(' ')[0];
+
+        return asn != null && Regex.IsMatch(asn, @"^AS\d+$", RegexOptions.IgnoreCase) ? asn : null;
     }
 
     private static bool IsUnreachable(IPStatus status)

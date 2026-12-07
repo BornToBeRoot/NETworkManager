@@ -308,8 +308,7 @@
                         </MenuItem>
                         <MenuItem Header="{x:Static Member=localization:Strings.ASN}"
                                   Command="{Binding Path=PerformRDAPQueryASNCommand}"
-                                  CommandParameter="{Binding SelectedResult.IPGeolocationResult.Info.As}"
-                                  IsEnabled="{Binding SelectedResult.IPGeolocationResult.Info.As, Converter={StaticResource ResourceKey=StringIsNotNullOrEmptyToBooleanConverter}}">
+                                  CommandParameter="{Binding SelectedResult.IPGeolocationResult.Info.As}">
                             <MenuItem.Icon>
                                 <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
                                     <Rectangle.OpacityMask>

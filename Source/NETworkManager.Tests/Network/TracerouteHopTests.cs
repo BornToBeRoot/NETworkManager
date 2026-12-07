@@ -129,4 +129,17 @@ public class TracerouteHopTests
 
         Assert.Same(info, TracerouteHop.GetIPGeolocationResult(new IPGeolocationResult(info)).Info);
     }
+
+    [Theory]
+    [InlineData("AS15169 Google LLC", "AS15169")]
+    [InlineData("AS13335", "AS13335")]
+    [InlineData(" as3320 Deutsche Telekom AG", "as3320")]
+    [InlineData("", null)]
+    [InlineData(null, null)]
+    [InlineData("Google LLC", null)]
+    [InlineData("AS Google", null)]
+    public void GetASN(string ipGeolocationAs, string expected)
+    {
+        Assert.Equal(expected, TracerouteHop.GetASN(ipGeolocationAs));
+    }
 }

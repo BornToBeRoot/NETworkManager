@@ -367,15 +367,16 @@ public class TracerouteViewModel : ViewModelBase
     /// <summary>
     /// Gets the command to query the registration data of the selected hop's AS number via RDAP.
     /// </summary>
-    public ICommand PerformRDAPQueryASNCommand => new RelayCommand(PerformRDAPQueryASNAction);
+    public ICommand PerformRDAPQueryASNCommand =>
+        new RelayCommand(PerformRDAPQueryASNAction, data => TracerouteHop.GetASN(data as string) != null);
 
     private void PerformRDAPQueryASNAction(object data)
     {
-        if (data == null)
+        // The AS of the IP geolocation contains the name as well (e.g. "AS15169 Google LLC").
+        if (TracerouteHop.GetASN(data as string) is not { } asn)
             return;
 
-        // The AS of the IP geolocation contains the name as well (e.g. "AS15169 Google LLC").
-        NavigationManager.Open(new RDAPRequest { Target = data.ToString().Split(' ')[0], QueryType = RDAPQueryType.ASN });
+        NavigationManager.Open(new RDAPRequest { Target = asn, QueryType = RDAPQueryType.ASN });
     }
 
     /// <summary>
