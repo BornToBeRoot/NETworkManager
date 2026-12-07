@@ -9,7 +9,6 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.IO;
 using System.Linq;
-using System.Net.NetworkInformation;
 using System.Reflection;
 using System.Text.Json.Serialization;
 using System.Threading;
@@ -905,12 +904,10 @@ public partial class TracerouteMapControl
     }
 
     /// <summary>
-    /// Averages every valid ping across all hops in a group (e.g. "Hops 3-6"), since showing
-    /// just the first hop's own times would be misleading for a merged marker. A "valid" ping
-    /// is Success OR TtlExpired - matching Ping.TimeToString's own definition of a real reply,
-    /// since intermediate router hops normally answer with TtlExpired, not Success (only the
-    /// actual destination host does) - checking Success alone would only ever find a time for
-    /// the very last hop.
+    /// Averages every ping with a reply (see Ping.HasReply: Success or TtlExpired) across all hops
+    /// in a group (e.g. "Hops 3-6"), since showing just the first hop's own times would be
+    /// misleading for a merged marker. Intermediate router hops answer with TtlExpired, not
+    /// Success (only the actual destination host does).
     /// </summary>
     private static double? GetAverageRoundTripTime(List<TracerouteHopInfo> hops)
     {
@@ -918,22 +915,17 @@ public partial class TracerouteMapControl
 
         foreach (var hop in hops)
         {
-            if (IsValidPingStatus(hop.Status1))
+            if (Ping.HasReply(hop.Status1))
                 times.Add(hop.Time1);
 
-            if (IsValidPingStatus(hop.Status2))
+            if (Ping.HasReply(hop.Status2))
                 times.Add(hop.Time2);
 
-            if (IsValidPingStatus(hop.Status3))
+            if (Ping.HasReply(hop.Status3))
                 times.Add(hop.Time3);
         }
 
         return times.Count > 0 ? times.Average() : null;
-    }
-
-    private static bool IsValidPingStatus(IPStatus status)
-    {
-        return status is IPStatus.Success or IPStatus.TtlExpired;
     }
 
     private static string FormatLocation(IPGeolocationInfo info, bool includeRegion = false)

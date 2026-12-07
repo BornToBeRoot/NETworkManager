@@ -19,7 +19,7 @@ public static class TracerouteHop
     {
         foreach (var probe in probes)
         {
-            if (probe.Status is IPStatus.TtlExpired or IPStatus.Success || IsUnreachable(probe.Status))
+            if (Ping.HasReply(probe.Status) || IsUnreachable(probe.Status))
                 return probe.Address;
         }
 
@@ -53,7 +53,7 @@ public static class TracerouteHop
         foreach (var probe in probes)
         {
             // Another probe passed a router (e.g. load balancing, a short outage of one path): the trace goes on
-            if (probe.Status is IPStatus.TtlExpired or IPStatus.Success)
+            if (Ping.HasReply(probe.Status))
                 return null;
 
             if (IsUnreachable(probe.Status))
