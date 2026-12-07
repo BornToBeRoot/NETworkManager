@@ -173,6 +173,11 @@
                                       wpfHelpers:DataGridHelper.FillRemainingWidth="True">
             <controls:MultiSelectDataGrid.Resources>
                 <!-- Timed out hops have no IP address (and no hostname): nothing to open in another tool -->
+                <!-- Copy items of the IP geolocation, only shown if it is checked -->
+                <Style x:Key="GeolocationCopyMenuItem" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource CopyMenuItem}">
+                    <Setter Property="Visibility"
+                            Value="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
+                </Style>
                 <Style x:Key="HopIPAddressMenuItem" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource DefaultMenuItem}">
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding SelectedResult.IPAddress}" Value="{x:Null}">
@@ -397,63 +402,51 @@
                         <MenuItem Header="{x:Static Member=localization:Strings.Continent}"
                                   Command="{Binding Path=CopyDataToClipboardCommand}"
                                   CommandParameter="{Binding Path=SelectedResult.IPGeolocationResult.Info.Continent}"
-                                  Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
-                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                                  Style="{StaticResource GeolocationCopyMenuItem}" />
                         <MenuItem Header="{x:Static Member=localization:Strings.Country}"
                                   Command="{Binding Path=CopyDataToClipboardCommand}"
                                   CommandParameter="{Binding Path=SelectedResult.IPGeolocationResult.Info.Country}"
-                                  Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
-                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                                  Style="{StaticResource GeolocationCopyMenuItem}" />
                         <MenuItem Header="{x:Static Member=localization:Strings.Region}"
                                   Command="{Binding Path=CopyDataToClipboardCommand}"
                                   CommandParameter="{Binding Path=SelectedResult.IPGeolocationResult.Info.RegionName}"
-                                  Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
-                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                                  Style="{StaticResource GeolocationCopyMenuItem}" />
                         <MenuItem Header="{x:Static Member=localization:Strings.City}"
                                   Command="{Binding Path=CopyDataToClipboardCommand}"
                                   CommandParameter="{Binding Path=SelectedResult.IPGeolocationResult.Info.City}"
-                                  Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
-                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                                  Style="{StaticResource GeolocationCopyMenuItem}" />
                         <MenuItem Header="{x:Static Member=localization:Strings.District}"
                                   Command="{Binding Path=CopyDataToClipboardCommand}"
                                   CommandParameter="{Binding Path=SelectedResult.IPGeolocationResult.Info.District}"
-                                  Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
-                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                                  Style="{StaticResource GeolocationCopyMenuItem}" />
                         <MenuItem Header="{x:Static Member=localization:Strings.ISP}"
                                   Command="{Binding Path=CopyDataToClipboardCommand}"
                                   CommandParameter="{Binding Path=SelectedResult.IPGeolocationResult.Info.Isp}"
-                                  Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
-                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                                  Style="{StaticResource GeolocationCopyMenuItem}" />
                         <MenuItem Header="{x:Static Member=localization:Strings.Organization}"
                                   Command="{Binding Path=CopyDataToClipboardCommand}"
                                   CommandParameter="{Binding Path=SelectedResult.IPGeolocationResult.Info.Org}"
-                                  Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
-                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                                  Style="{StaticResource GeolocationCopyMenuItem}" />
                         <MenuItem Header="{x:Static Member=localization:Strings.ASN}"
                                   Command="{Binding Path=CopyDataToClipboardCommand}"
                                   CommandParameter="{Binding Path=SelectedResult.IPGeolocationResult.Info.As}"
-                                  Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
-                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                                  Style="{StaticResource GeolocationCopyMenuItem}" />
                         <MenuItem Header="{x:Static Member=localization:Strings.ASName}"
                                   Command="{Binding Path=CopyDataToClipboardCommand}"
                                   CommandParameter="{Binding Path=SelectedResult.IPGeolocationResult.Info.Asname}"
-                                  Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
-                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                                  Style="{StaticResource GeolocationCopyMenuItem}" />
                         <MenuItem Header="{x:Static Member=localization:Strings.Hosting}"
                                   Command="{Binding Path=CopyDataToClipboardCommand}"
                                   CommandParameter="{Binding Path=SelectedResult.IPGeolocationResult.Info.Hosting, Converter={StaticResource ResourceKey=BooleanToStringConverter}}"
-                                  Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
-                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                                  Style="{StaticResource GeolocationCopyMenuItem}" />
                         <MenuItem Header="{x:Static Member=localization:Strings.Proxy}"
                                   Command="{Binding Path=CopyDataToClipboardCommand}"
                                   CommandParameter="{Binding Path=SelectedResult.IPGeolocationResult.Info.Proxy, Converter={StaticResource ResourceKey=BooleanToStringConverter}}"
-                                  Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
-                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                                  Style="{StaticResource GeolocationCopyMenuItem}" />
                         <MenuItem Header="{x:Static Member=localization:Strings.Mobile}"
                                   Command="{Binding Path=CopyDataToClipboardCommand}"
                                   CommandParameter="{Binding Path=SelectedResult.IPGeolocationResult.Info.Mobile, Converter={StaticResource ResourceKey=BooleanToStringConverter}}"
-                                  Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
-                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                                  Style="{StaticResource GeolocationCopyMenuItem}" />
                     </MenuItem>
                     <MenuItem Header="{x:Static Member=localization:Strings.ExportDots}"
                               Command="{Binding ExportCommand}">
