@@ -441,7 +441,8 @@ public partial class TracerouteMapControl
 
     private void RedrawHops()
     {
-        // The markers / arrows are drawn again: the hovered one is removed without MouseLeave
+        // The markers / arrows are drawn again: the hovered one is removed without MouseLeave (shown again for the new
+        // marker under the mouse at the end)
         HideInfoPanel();
 
         // While collapsed, BorderHost is just the thin strip behind the toggle button (see
@@ -579,6 +580,10 @@ public partial class TracerouteMapControl
                 outgoing?.Invoke(false);
             };
         }
+
+        // The info panel was hidden above: once the new markers are laid out, a marker under the (not moving)
+        // mouse gets MouseEnter again and shows its info
+        Dispatcher.BeginInvoke(Mouse.Synchronize, DispatcherPriority.Loaded);
     }
 
     // Tuning for AssignClusterOffsets: N=2 gets a small, tight ring; each additional member grows
