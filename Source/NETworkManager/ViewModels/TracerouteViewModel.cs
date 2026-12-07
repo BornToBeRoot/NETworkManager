@@ -370,6 +370,9 @@ public class TracerouteViewModel : ViewModelBase
 
     private void PerformRDAPQueryASNAction(object data)
     {
+        if (data == null)
+            return;
+
         // The AS of the IP geolocation contains the name as well (e.g. "AS15169 Google LLC").
         NavigationManager.Open(new RDAPRequest { Target = data.ToString().Split(' ')[0], QueryType = RDAPQueryType.ASN });
     }
