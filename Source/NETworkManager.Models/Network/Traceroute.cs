@@ -126,6 +126,10 @@ public sealed class Traceroute
                 isIPGeolocationFailed = ipGeolocationResult.HasError;
             }
 
+            // Canceled during the lookups (the PTR lookup returns empty instead of throwing): no hop after the cancel
+            if (cancellationToken.IsCancellationRequested)
+                return new TracerouteCompleteArgs(isCanceled: true);
+
             OnHopReceived(new TracerouteHopReceivedArgs(new TracerouteHopInfo(i,
                 probes[0].Status, probes[0].Time,
                 probes[1].Status, probes[1].Time,
