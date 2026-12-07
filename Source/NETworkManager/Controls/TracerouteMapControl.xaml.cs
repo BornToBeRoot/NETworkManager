@@ -1222,10 +1222,6 @@ public partial class TracerouteMapControl
     }
 
     /// <summary>
-    /// Shows the fixed info panel (bottom-right) with the given text - see the XAML comment on
-    /// InfoPanel for why this replaces a WPF ToolTip popup for hop markers/arrows.
-    /// </summary>
-    /// <summary>
     /// Fades in the elements of the canvas from the given index on (a new marker or arrow), 200 ms,
     /// only the opacity, if animations are enabled. Stops at the end, so hover can change the
     /// opacity again.
@@ -1252,6 +1248,10 @@ public partial class TracerouteMapControl
         ShowInfoPanel(text.Split('\n').Select(line => new InfoLine(line)).ToList(), owner);
     }
 
+    /// <summary>
+    /// Shows the fixed info panel (bottom-right) with the given text - see the XAML comment on
+    /// InfoPanel for why this replaces a WPF ToolTip popup for hop markers/arrows.
+    /// </summary>
     private void ShowInfoPanel(List<InfoLine> lines, UIElement owner)
     {
         _infoPanelOwner = owner;
