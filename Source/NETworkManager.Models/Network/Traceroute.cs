@@ -126,7 +126,7 @@ public sealed class Traceroute
                 isIPGeolocationFailed = ipGeolocationResult.HasError;
             }
 
-            // Canceled during the lookups (the PTR lookup returns empty instead of throwing): no hop after the cancel
+            // Canceled after the pings (e.g. no lookup ran, or one ended without throwing): no hop after the cancel
             if (cancellationToken.IsCancellationRequested)
                 return new TracerouteCompleteArgs(isCanceled: true);
 

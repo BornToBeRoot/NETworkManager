@@ -172,4 +172,18 @@ public class TracerouteHopTests
         Assert.False(TracerouteHop.IsDestinationReached(IPAddress.Parse("::1"), IPAddress.Parse("0.0.0.1")));
         Assert.False(TracerouteHop.IsDestinationReached(Router1, null));
     }
+
+    [Fact]
+    public void GetAddressPrefersTheDestinationOverARouter()
+    {
+        var destination = IPAddress.Parse("1.1.1.1");
+        TracerouteProbe[] probes =
+        [
+            new(IPStatus.TtlExpired, Router1, 5),
+            new(IPStatus.Success, destination, 6),
+            new(IPStatus.TtlExpired, Router1, 5)
+        ];
+
+        Assert.Equal(destination, TracerouteHop.GetAddress(probes));
+    }
 }
