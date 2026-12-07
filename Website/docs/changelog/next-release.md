@@ -150,6 +150,8 @@ Release date: **xx.xx.2026**
 **Traceroute**
 
 - Fixed the application closing when a hop without reply was opened in another tool or looked up via DNS, wrong values copied for the region, hosting, proxy and mobile, and a tab without title for an empty host. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
+- Fixed the **Trace** button staying disabled after **Cancel**, **Cancel** taking up to several seconds, and a single failed ping ending the trace; the reason of an error is shown. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
+- A "destination unreachable" answer ends the trace at this hop (like `tracert`) instead of continuing to the maximum number of hops, and hops no longer wait for ip-api.com after it failed once. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
 
 **About**
 
