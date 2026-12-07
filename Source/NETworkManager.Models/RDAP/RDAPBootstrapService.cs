@@ -103,7 +103,7 @@ public class RDAPBootstrapService : SingletonBase<RDAPBootstrapService>
         };
 
         _client.MaxResponseContentBufferSize = RDAPClient.MaxResponseSize;
-        _client.DefaultRequestHeaders.UserAgent.ParseAdd("NETworkManager");
+        _client.DefaultRequestHeaders.UserAgent.ParseAdd(HttpClientHelper.UserAgent);
 
         _stealthEndpoints = LoadStealthEndpoints();
     }

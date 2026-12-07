@@ -85,7 +85,7 @@ public class RDAPClient : SingletonBase<RDAPClient>
         foreach (var client in new[] { _client, _referralClient })
         {
             client.MaxResponseContentBufferSize = MaxResponseSize;
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("NETworkManager");
+            client.DefaultRequestHeaders.UserAgent.ParseAdd(HttpClientHelper.UserAgent);
             client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue(RDAPMediaType));
             client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
         }

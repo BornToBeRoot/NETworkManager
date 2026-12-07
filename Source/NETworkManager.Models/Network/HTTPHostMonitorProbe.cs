@@ -11,6 +11,7 @@ using System.Net.Sockets;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
+using NETworkManager.Utilities;
 
 namespace NETworkManager.Models.Network;
 
@@ -122,7 +123,7 @@ public sealed class HTTPHostMonitorProbe : IHostMonitorProbe
         {
             // The timeout of each request is set with its cancellation token
             Timeout = Timeout.InfiniteTimeSpan,
-            DefaultRequestHeaders = { { "User-Agent", "NETworkManager" } }
+            DefaultRequestHeaders = { { "User-Agent", HttpClientHelper.UserAgent } }
         };
     }
 
