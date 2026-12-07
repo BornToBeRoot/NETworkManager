@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using System.Net;
@@ -44,7 +45,9 @@ public static class TracerouteHop
     /// <returns><see langword="true" /> if the hop is the destination.</returns>
     public static bool IsDestinationReached(IPAddress hopAddress, IPAddress destination)
     {
-        return hopAddress != null && hopAddress.Equals(destination);
+        // Without the scope (zone) of an IPv6 link-local address: the reply has none (fe80::1 vs. fe80::1%12)
+        return hopAddress != null && destination != null && hopAddress.AddressFamily == destination.AddressFamily &&
+               hopAddress.GetAddressBytes().AsSpan().SequenceEqual(destination.GetAddressBytes());
     }
 
     /// <summary>

@@ -158,4 +158,17 @@ public class TracerouteHopTests
         Assert.True(TracerouteHop.IsDestinationReached(TracerouteHop.GetAddress(probes), destination));
         Assert.Null(TracerouteHop.GetUnreachableStatus(probes));
     }
+
+    [Fact]
+    public void IsDestinationReachedIgnoresTheScopeOfALinkLocalAddress()
+    {
+        Assert.True(TracerouteHop.IsDestinationReached(IPAddress.Parse("fe80::1"), IPAddress.Parse("fe80::1%12")));
+    }
+
+    [Fact]
+    public void IsDestinationReachedComparesTheAddressFamily()
+    {
+        Assert.False(TracerouteHop.IsDestinationReached(IPAddress.Parse("::ffff:10.0.0.1"), IPAddress.Parse("10.0.0.1")));
+        Assert.False(TracerouteHop.IsDestinationReached(Router1, null));
+    }
 }
