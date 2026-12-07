@@ -36,7 +36,7 @@ Right-clicking a hop allows forwarding it to another tool (e.g. [Port Scanner](.
 | **Copy...** | Copies a value of the hop (hop, times, IP address, hostname, IP geolocation) to the clipboard |
 | **Export...** | Exports the results shown (all or the selected ones) to a file in the order shown, see [Export format](../faq/export-format.md) |
 
-Actions that need a value the hop doesn't have are disabled (e.g. a timed out hop has no IP address, a hop without `PTR` record no hostname). If multiple hops are selected, only **Export...** is available.
+Actions are disabled if the hop has no IP address (timed out), no hostname (no `PTR` record) or no IP geolocation. If multiple hops are selected, only **Export...** is available.
 
 ### Keyboard shortcuts
 
