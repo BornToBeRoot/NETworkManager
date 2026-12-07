@@ -5976,4 +5976,109 @@ Do you want to close all hosts?</value>
   <data name="HelpMessage_Transparency" xml:space="preserve">
     <value>Makes the main window, the windows of dragged-out tabs, the status window and the notifications transparent, so you can see what is behind them.</value>
   </data>
+  <data name="RequestMethod" xml:space="preserve">
+    <value>Request method</value>
+  </data>
+  <data name="SuccessStatusCodes" xml:space="preserve">
+    <value>Success status codes</value>
+  </data>
+  <data name="FollowRedirects" xml:space="preserve">
+    <value>Follow redirects</value>
+  </data>
+  <data name="IgnoreCertificateErrors" xml:space="preserve">
+    <value>Ignore certificate errors</value>
+  </data>
+  <data name="ContentCheck" xml:space="preserve">
+    <value>Content check</value>
+  </data>
+  <data name="HttpContentMode_Contains" xml:space="preserve">
+    <value>Must contain</value>
+  </data>
+  <data name="HttpContentMode_NotContains" xml:space="preserve">
+    <value>Must not contain</value>
+  </data>
+  <data name="HttpContentTarget_Body" xml:space="preserve">
+    <value>Body</value>
+  </data>
+  <data name="HttpContentTarget_Headers" xml:space="preserve">
+    <value>Headers</value>
+  </data>
+  <data name="EnterValidHttpStatusCodes" xml:space="preserve">
+    <value>Enter valid status codes between 100 and 599 (e.g. 200-299; 301)!</value>
+  </data>
+  <data name="HelpMessage_PingMonitorHTTPStatusCodes" xml:space="preserve">
+    <value>Status codes of the response that count as up, separated by ";" (e.g. 200-299; 301; 401). With "Follow redirects", the status code of the final response is checked.</value>
+  </data>
+  <data name="HelpMessage_PingMonitorContentCheck" xml:space="preserve">
+    <value>Optional. Searches the body or the headers ("Name: Value") of the response for a text, case-insensitive. Example: "Maintenance" must not be in the page that a proxy returns with status 200 during maintenance. A HEAD request has no body, only the headers can be searched. Leave the text empty to not check the content.</value>
+  </data>
+  <data name="HttpOptions" xml:space="preserve">
+    <value>HTTP options</value>
+  </data>
+  <data name="HttpBodyContainsX" xml:space="preserve">
+    <value>Body contains "{0}"</value>
+  </data>
+  <data name="HttpBodyDoesNotContainX" xml:space="preserve">
+    <value>Body doesn't contain "{0}"</value>
+  </data>
+  <data name="HttpHeadersContainX" xml:space="preserve">
+    <value>Headers contain "{0}"</value>
+  </data>
+  <data name="HttpHeadersDoNotContainX" xml:space="preserve">
+    <value>Headers don't contain "{0}"</value>
+  </data>
+  <data name="SecureConnectionCouldNotBeEstablishedX" xml:space="preserve">
+    <value>The secure connection (TLS) could not be established: {0}</value>
+  </data>
+  <data name="ConnectionViaProxyFailedX" xml:space="preserve">
+    <value>The connection via the proxy server failed: {0}</value>
+  </data>
+  <data name="EnterValidUrls" xml:space="preserve">
+    <value>Enter valid http or https URLs (e.g. https://borntoberoot.net/health)!</value>
+  </data>
+  <data name="PortIsPartOfTheUrlMessage" xml:space="preserve">
+    <value>The port is part of the URL (e.g. https://borntoberoot.net:8443/health)!</value>
+  </data>
+  <data name="HelpMessage_PingMonitorICMPTimeout" xml:space="preserve">
+    <value>Time to wait for a reply before the ping counts as lost (100 - 15,000 ms). Increase it for hosts on a slow link, e.g. via VPN or mobile network.</value>
+  </data>
+  <data name="HelpMessage_PingMonitorICMPWaitTime" xml:space="preserve">
+    <value>Time between two pings of a host (100 - 15,000 ms). With many hosts, a short time sends many packets (e.g. 256 hosts every 100 ms = 2,560 pings per second): use 1,000 ms or more.</value>
+  </data>
+  <data name="HelpMessage_PingMonitorTCPTimeout" xml:space="preserve">
+    <value>Time to wait for the connection before the check counts as lost (100 - 15,000 ms), e.g. if a firewall drops the connection request. A closed port answers at once.</value>
+  </data>
+  <data name="HelpMessage_PingMonitorTCPWaitTime" xml:space="preserve">
+    <value>Time between two TCP checks of a host (100 - 15,000 ms). Every check opens a connection: frequent connections can be logged or blocked as a port scan by security systems. For servers of others, use 5,000 ms or more.</value>
+  </data>
+  <data name="HelpMessage_PingMonitorHTTPTimeout" xml:space="preserve">
+    <value>Time to wait for the response, and the body of a content check, before the check counts as lost (1 - 60 s). Increase it for slow pages.</value>
+  </data>
+  <data name="HelpMessage_PingMonitorHTTPWaitTime" xml:space="preserve">
+    <value>Time between two requests to a URL (1 - 3,600 s = 1 hour). Web servers, CDNs and firewalls can limit or block frequent requests (rate limit, e.g. HTTP 429 Too Many Requests). For servers of others, use 30 s or more.</value>
+  </data>
+  <data name="TimeSToWaitBetweenEachCheck" xml:space="preserve">
+    <value>Time (s) to wait between each check</value>
+  </data>
+  <data name="HeadRequestHasNoBodyMessage" xml:space="preserve">
+    <value>A HEAD request has no body: search the headers or use GET!</value>
+  </data>
+  <data name="HostsAndUrlsCannotBeMixedMessage" xml:space="preserve">
+    <value>Hosts and URLs can't be mixed: enter hosts (ICMP / TCP) or http(s) URLs (HTTP(S))!</value>
+  </data>
+  <data name="IcmpHasNoPortMessage" xml:space="preserve">
+    <value>ICMP has no port: remove the port or use tcp!</value>
+  </data>
+  <data name="HostCantBeUrlMessage" xml:space="preserve">
+    <value>A range, subnet or exclusion can't be a URL: enter hosts or URLs!</value>
+  </data>
+  <data name="RedirectNotFollowed" xml:space="preserve">
+    <value>Redirect not followed</value>
+  </data>
+  <data name="TcpOptions" xml:space="preserve">
+    <value>TCP options</value>
+  </data>
+  <data name="HelpMessage_PingMonitorProfileUrl" xml:space="preserve">
+    <value>Used for HTTP(S) checks: if the protocol of the profile or its group is HTTP(S), or if no protocol is set and the input of the Ping Monitor is HTTP(S).</value>
+  </data>
 </root>
