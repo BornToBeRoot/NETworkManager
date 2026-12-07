@@ -440,6 +440,9 @@ public partial class TracerouteMapControl
 
     private void RedrawHops()
     {
+        // The markers / arrows are drawn again: the hovered one is removed without MouseLeave
+        HideInfoPanel();
+
         // While collapsed, BorderHost is just the thin strip behind the toggle button (see
         // TracerouteView's CollapseMapRow) - fitting against that tiny size would compute a
         // _scale wildly more zoomed-out than the real one, badly distorting FitToHops' padding
