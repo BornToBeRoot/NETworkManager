@@ -111,8 +111,17 @@ public sealed class Traceroute
             var hostname = string.Empty;
 
             if (_options.ResolveHostname && ipAddressHop != null)
-                hostname = await DNSClient.GetInstance()
-                    .ResolvePtrOrEmptyAsync(ipAddressHop, cancellationToken).ConfigureAwait(false);
+            {
+                try
+                {
+                    hostname = await DNSClient.GetInstance()
+                        .ResolvePtrOrEmptyAsync(ipAddressHop, cancellationToken).ConfigureAwait(false);
+                }
+                catch (Exception) when (!cancellationToken.IsCancellationRequested)
+                {
+                    // E.g. the DNS client failed: the hop is shown without hostname, the trace goes on
+                }
+            }
 
             IPGeolocationResult ipGeolocationResult = null;
 
