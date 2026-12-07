@@ -57,21 +57,29 @@ public sealed class Traceroute
                     }
 
                     // Send 3 pings at the same time
-                    var probes = await Task.WhenAll(ProbeAsync(ipAddress, i), ProbeAsync(ipAddress, i),
-                        ProbeAsync(ipAddress, i)).ConfigureAwait(false);
+                    Task<TracerouteProbe>[] tasks = [ProbeAsync(ipAddress, i), ProbeAsync(ipAddress, i), ProbeAsync(ipAddress, i)];
+
+                    try
+                    {
+                        await Task.WhenAll(tasks).ConfigureAwait(false);
+                    }
+                    catch (PingException) when (tasks.Any(task => task.IsCompletedSuccessfully))
+                    {
+                        // A failed ping (e.g. a transmit error) is shown like a lost one. If all pings of the hop
+                        // failed (e.g. no network), the trace ends with the error.
+                    }
+
+                    var probes = tasks.Select(task =>
+                        task.IsCompletedSuccessfully ? task.Result : new TracerouteProbe(IPStatus.Unknown, null, 0)).ToArray();
 
                     var ipAddressHop = TracerouteHop.GetAddress(probes);
 
-                    // Resolve Hostname
+                    // Resolve hostname (empty without PTR record or on error)
                     var hostname = string.Empty;
 
                     if (_options.ResolveHostname && ipAddressHop != null)
-                    {
-                        var dnsResult = await DNSClient.GetInstance().ResolvePtrAsync(ipAddressHop).ConfigureAwait(false);
-
-                        if (!dnsResult.HasError)
-                            hostname = dnsResult.Value;
-                    }
+                        hostname = await DNSClient.GetInstance()
+                            .ResolvePtrOrEmptyAsync(ipAddressHop, CancellationToken.None).ConfigureAwait(false);
 
                     IPGeolocationResult ipGeolocationResult = null;
 
