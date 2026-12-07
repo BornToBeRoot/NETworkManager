@@ -189,4 +189,37 @@ public class TracerouteHopTests
 
         Assert.Equal(destination, TracerouteHop.GetAddress(probes));
     }
+
+    [Fact]
+    public void HasEchoReply()
+    {
+        Assert.True(TracerouteHop.HasEchoReply([
+            new TracerouteProbe(IPStatus.TimedOut, null, 0),
+            new TracerouteProbe(IPStatus.Success, IPAddress.Parse("203.0.113.5"), 4)
+        ]));
+        Assert.False(TracerouteHop.HasEchoReply([new TracerouteProbe(IPStatus.TtlExpired, Router1, 4)]));
+    }
+
+    [Theory]
+    [InlineData("1.1.1.1", true)]
+    [InlineData("2606:4700:4700::1111", true)]
+    [InlineData("::ffff:1.1.1.1", true)]
+    [InlineData("10.0.0.1", false)]
+    [InlineData("172.16.0.1", false)]
+    [InlineData("192.168.1.1", false)]
+    [InlineData("::ffff:192.168.1.1", false)]
+    [InlineData("127.0.0.1", false)]
+    [InlineData("169.254.1.1", false)]
+    [InlineData("100.64.0.1", false)]
+    [InlineData("224.0.0.1", false)]
+    [InlineData("0.0.0.0", false)]
+    [InlineData("::1", false)]
+    [InlineData("::", false)]
+    [InlineData("fe80::1%12", false)]
+    [InlineData("fd00::1", false)]
+    [InlineData("ff02::1", false)]
+    public void IsPublicAddress(string ipAddress, bool expected)
+    {
+        Assert.Equal(expected, TracerouteHop.IsPublicAddress(IPAddress.Parse(ipAddress)));
+    }
 }

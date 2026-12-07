@@ -127,6 +127,54 @@ public static class TracerouteHop
     }
 
     /// <summary>
+    ///     Checks if a probe of the hop got an echo reply: only the destination answers with it, also from another address
+    ///     than the one traced (e.g. a multihomed host or a load balancer). The trace ends there, like tracert.
+    /// </summary>
+    /// <param name="probes">Probes of the hop.</param>
+    /// <returns><see langword="true" /> if a probe got an echo reply.</returns>
+    public static bool HasEchoReply(IReadOnlyList<TracerouteProbe> probes)
+    {
+        foreach (var probe in probes)
+        {
+            if (probe.Status == IPStatus.Success)
+                return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    ///     Checks if the IP geolocation of a hop can be looked up: a public address, not a private (RFC 1918, ULA),
+    ///     loopback, link-local, shared (CGNAT, 100.64.0.0/10), multicast or unspecified one, also as IPv4-mapped IPv6
+    ///     address. Nothing else is sent to ip-api.com.
+    /// </summary>
+    /// <param name="ipAddress">Address of the hop.</param>
+    /// <returns><see langword="true" /> for a public address.</returns>
+    public static bool IsPublicAddress(IPAddress ipAddress)
+    {
+        if (ipAddress == null)
+            return false;
+
+        if (ipAddress.IsIPv4MappedToIPv6)
+            ipAddress = ipAddress.MapToIPv4();
+
+        if (IPAddress.IsLoopback(ipAddress))
+            return false;
+
+        var bytes = ipAddress.GetAddressBytes();
+
+        if (bytes.Length == 4)
+            return !(bytes[0] is 0 or 10 or 127 || bytes[0] >= 224 ||
+                     (bytes[0] == 100 && bytes[1] is >= 64 and <= 127) ||
+                     (bytes[0] == 169 && bytes[1] == 254) ||
+                     (bytes[0] == 172 && bytes[1] is >= 16 and <= 31) ||
+                     (bytes[0] == 192 && bytes[1] == 168));
+
+        return !(ipAddress.Equals(IPAddress.IPv6None) || ipAddress.IsIPv6LinkLocal || ipAddress.IsIPv6SiteLocal ||
+                 ipAddress.IsIPv6Multicast || (bytes[0] & 0xFE) == 0xFC);
+    }
+
+    /// <summary>
     ///     Error replies of a router or the destination that end the trace: the destination is unreachable, or the
     ///     packet can't be forwarded (e.g. "packet too big" if the buffer is larger than the MTU, fragmenting is not
     ///     allowed).

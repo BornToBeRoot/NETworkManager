@@ -117,8 +117,7 @@ public sealed class Traceroute
             IPGeolocationResult ipGeolocationResult = null;
 
             // Get IP geolocation info
-            if (_options.CheckIPApiIPGeolocation && !isIPGeolocationFailed && ipAddressHop != null &&
-                !IPAddressHelper.IsPrivateIPAddress(ipAddressHop))
+            if (_options.CheckIPApiIPGeolocation && !isIPGeolocationFailed && TracerouteHop.IsPublicAddress(ipAddressHop))
             {
                 ipGeolocationResult = await IPGeolocationService.GetInstance()
                     .GetIPGeolocationAsync($"{ipAddressHop}").WaitAsync(cancellationToken).ConfigureAwait(false);
@@ -141,7 +140,7 @@ public sealed class Traceroute
             if (TracerouteHop.GetUnreachableStatus(probes) is { } unreachableStatus)
                 return new TracerouteCompleteArgs(unreachableStatus: unreachableStatus);
 
-            if (TracerouteHop.IsDestinationReached(ipAddressHop, ipAddress))
+            if (TracerouteHop.IsDestinationReached(ipAddressHop, ipAddress) || TracerouteHop.HasEchoReply(probes))
                 return new TracerouteCompleteArgs();
         }
 
