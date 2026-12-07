@@ -147,6 +147,10 @@ Release date: **xx.xx.2026**
 - A new host is shown as pending until its status is known, instead of down. A lost ping shows `-/-` instead of `0 ms`. [#3753](https://github.com/BornToBeRoot/NETworkManager/pull/3753)
 - A typed hostname is kept instead of being replaced by its DNS name (PTR). [#3753](https://github.com/BornToBeRoot/NETworkManager/pull/3753)
 
+**Traceroute**
+
+- Fixed the application closing when a hop without reply was opened in another tool or looked up via DNS, and wrong values copied for the region, hosting, proxy and mobile. [#XXXX](https://github.com/BornToBeRoot/NETworkManager/pull/XXXX)
+
 **About**
 
 - Fixed the license of ControlzEx (it showed the one of Dragablz) and updated the license of MahApps.Metro. [#3717](https://github.com/BornToBeRoot/NETworkManager/pull/3717)
