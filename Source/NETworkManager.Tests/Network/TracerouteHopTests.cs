@@ -166,9 +166,10 @@ public class TracerouteHopTests
     }
 
     [Fact]
-    public void IsDestinationReachedComparesTheAddressFamily()
+    public void IsDestinationReachedOfAnIPv4MappedAddress()
     {
-        Assert.False(TracerouteHop.IsDestinationReached(IPAddress.Parse("::ffff:10.0.0.1"), IPAddress.Parse("10.0.0.1")));
+        Assert.True(TracerouteHop.IsDestinationReached(IPAddress.Parse("1.1.1.1"), IPAddress.Parse("::ffff:1.1.1.1")));
+        Assert.False(TracerouteHop.IsDestinationReached(IPAddress.Parse("::1"), IPAddress.Parse("0.0.0.1")));
         Assert.False(TracerouteHop.IsDestinationReached(Router1, null));
     }
 }

@@ -45,8 +45,18 @@ public static class TracerouteHop
     /// <returns><see langword="true" /> if the hop is the destination.</returns>
     public static bool IsDestinationReached(IPAddress hopAddress, IPAddress destination)
     {
+        if (hopAddress == null || destination == null)
+            return false;
+
+        // An IPv4-mapped IPv6 address (::ffff:1.1.1.1) is answered by the IPv4 address
+        if (hopAddress.IsIPv4MappedToIPv6)
+            hopAddress = hopAddress.MapToIPv4();
+
+        if (destination.IsIPv4MappedToIPv6)
+            destination = destination.MapToIPv4();
+
         // Without the scope (zone) of an IPv6 link-local address: the reply has none (fe80::1 vs. fe80::1%12)
-        return hopAddress != null && destination != null && hopAddress.AddressFamily == destination.AddressFamily &&
+        return hopAddress.AddressFamily == destination.AddressFamily &&
                hopAddress.GetAddressBytes().AsSpan().SequenceEqual(destination.GetAddressBytes());
     }
 
