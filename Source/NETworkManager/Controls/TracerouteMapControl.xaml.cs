@@ -208,6 +208,9 @@ public partial class TracerouteMapControl
     // size available.
     private bool _hopsRedrawPending;
 
+    // Marker or arrow whose info is shown in the info panel
+    private UIElement _infoPanelOwner;
+
     private static void OnIsExpandedChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         var view = (TracerouteMapControl)d;
@@ -441,10 +444,6 @@ public partial class TracerouteMapControl
 
     private void RedrawHops()
     {
-        // The markers / arrows are drawn again: the hovered one is removed without MouseLeave (shown again for the new
-        // marker under the mouse at the end)
-        HideInfoPanel();
-
         // While collapsed, BorderHost is just the thin strip behind the toggle button (see
         // TracerouteView's CollapseMapRow) - fitting against that tiny size would compute a
         // _scale wildly more zoomed-out than the real one, badly distorting FitToHops' padding
@@ -581,9 +580,15 @@ public partial class TracerouteMapControl
             };
         }
 
-        // The info panel was hidden above: once the new markers are laid out, a marker under the (not moving)
-        // mouse gets MouseEnter again and shows its info
-        Dispatcher.BeginInvoke(Mouse.Synchronize, DispatcherPriority.Loaded);
+        // The hovered marker / arrow was removed without MouseLeave: once the new ones are laid out, the one under the
+        // (not moving) mouse gets MouseEnter and shows its info, otherwise the info is hidden (no flicker on every hop)
+        Dispatcher.BeginInvoke(() =>
+        {
+            Mouse.Synchronize();
+
+            if (_infoPanelOwner is not { IsMouseOver: true })
+                HideInfoPanel();
+        }, DispatcherPriority.Loaded);
     }
 
     // Tuning for AssignClusterOffsets: N=2 gets a small, tight ring; each additional member grows
@@ -753,13 +758,16 @@ public partial class TracerouteMapControl
         hitTarget.MouseEnter += (_, _) =>
         {
             SetHighlighted(true);
-            ShowInfoPanel(tooltip);
+            ShowInfoPanel(tooltip, hitTarget);
         };
 
         hitTarget.MouseLeave += (_, _) =>
         {
             SetHighlighted(false);
-            HideInfoPanel();
+
+            // Only its own info (not the one of a marker shown since)
+            if (_infoPanelOwner == hitTarget)
+                HideInfoPanel();
         };
 
         return (SetHighlighted, hitTarget);
@@ -1085,13 +1093,15 @@ public partial class TracerouteMapControl
         hitPath.MouseEnter += (_, _) =>
         {
             SetHighlighted(true);
-            ShowInfoPanel(tooltip);
+            ShowInfoPanel(tooltip, hitPath);
         };
 
         hitPath.MouseLeave += (_, _) =>
         {
             SetHighlighted(false);
-            HideInfoPanel();
+
+            if (_infoPanelOwner == hitPath)
+                HideInfoPanel();
         };
 
         return SetHighlighted;
@@ -1188,13 +1198,14 @@ public partial class TracerouteMapControl
     /// Shows the fixed info panel (bottom-right) with the given text - see the XAML comment on
     /// InfoPanel for why this replaces a WPF ToolTip popup for hop markers/arrows.
     /// </summary>
-    private void ShowInfoPanel(string text)
+    private void ShowInfoPanel(string text, UIElement owner)
     {
-        ShowInfoPanel(text.Split('\n').Select(line => new InfoLine(line)).ToList());
+        ShowInfoPanel(text.Split('\n').Select(line => new InfoLine(line)).ToList(), owner);
     }
 
-    private void ShowInfoPanel(List<InfoLine> lines)
+    private void ShowInfoPanel(List<InfoLine> lines, UIElement owner)
     {
+        _infoPanelOwner = owner;
         InfoPanelText.Inlines.Clear();
 
         for (var i = 0; i < lines.Count; i++)
@@ -1218,6 +1229,7 @@ public partial class TracerouteMapControl
 
     private void HideInfoPanel()
     {
+        _infoPanelOwner = null;
         InfoPanel.Visibility = Visibility.Collapsed;
     }
 
