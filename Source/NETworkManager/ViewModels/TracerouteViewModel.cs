@@ -605,7 +605,13 @@ public class TracerouteViewModel : ViewModelBase
             if (e.IsCanceled)
                 DisplayStatusMessage(Strings.CanceledByUserMessage, StatusLevel.None);
             else if (e.Exception != null)
-                DisplayStatusMessage(e.Exception.Message);
+            {
+                Log.Error("Error while tracing the route", e.Exception);
+
+                // E.g. a PingException ("An exception occurred during a Ping request."): the error of Windows below
+                // it (e.g. "General failure.") is the one that helps
+                DisplayStatusMessage(e.Exception.GetBaseException().Message);
+            }
             else if (e.MaximumHopsReached > 0)
                 DisplayStatusMessage(string.Format(Strings.MaximumNumberOfHopsReached, e.MaximumHopsReached),
                     StatusLevel.Warning);
