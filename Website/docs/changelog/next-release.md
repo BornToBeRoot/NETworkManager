@@ -149,7 +149,7 @@ Release date: **xx.xx.2026**
 
 **Traceroute**
 
-- Fixed the application closing when a hop without reply was opened in another tool or looked up via DNS, wrong values copied for the region, hosting, proxy and mobile, and a tab without title for an empty host. [#XXXX](https://github.com/BornToBeRoot/NETworkManager/pull/XXXX)
+- Fixed the application closing when a hop without reply was opened in another tool or looked up via DNS, wrong values copied for the region, hosting, proxy and mobile, and a tab without title for an empty host. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
 
 **About**
 
