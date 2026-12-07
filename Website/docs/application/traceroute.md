@@ -132,7 +132,7 @@ Resolve the hostname of the IP address (PTR lookup) for each hop.
 
 ### Check IP geolocation
 
-Enables or disables the resolution of the IP geolocation for each hop via [`ip-api.com`](https://ip-api.com/).
+Enables or disables the resolution of the IP geolocation for each hop via [`ip-api.com`](https://ip-api.com/). `ip-api.com` receives the IP addresses of the public hops (`http`, not encrypted).
 
 :::note
 

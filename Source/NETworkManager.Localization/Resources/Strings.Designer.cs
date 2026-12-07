@@ -7081,6 +7081,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Requests the location and the internet provider of every public hop from ip-api.com. ip-api.com receives the IP addresses of the hops (http, not encrypted)..
+        /// </summary>
+        public static string HelpMessage_TracerouteCheckIPGeolocation {
+            get {
+                return ResourceManager.GetString("HelpMessage_TracerouteCheckIPGeolocation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Makes the main window, the windows of dragged-out tabs, the status window and the notifications transparent, so you can see what is behind them..
         /// </summary>
         public static string HelpMessage_Transparency {
