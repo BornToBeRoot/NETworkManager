@@ -502,10 +502,12 @@ public class TracerouteViewModel : ViewModelBase
         }
         catch (Exception ex) // This will catch any exception
         {
+            Log.Error("Error while starting the trace", ex);
+
             IsCanceling = false;
             IsRunning = false;
 
-            DisplayStatusMessage(ex.Message);
+            DisplayStatusMessage(ex.GetBaseException().Message);
         }
     }
 
