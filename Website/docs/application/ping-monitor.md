@@ -37,11 +37,11 @@ An HTTP(S) check requests a URL (e.g. `https://borntoberoot.net/health`) like a 
 
 :::note
 
-Multiple inputs can be combined with a semicolon (`;`). A column pasted from Excel (one entry per line) is converted to the semicolon-separated form automatically, a pasted URL (e.g. `https://borntoberoot.net/docs`) to its host - except with the protocol `HTTP(S)`, which takes URLs (see [Protocol and port](#protocol-and-port)).
+Multiple inputs can be combined with a semicolon (`;`). A column pasted from Excel (one entry per line) is converted to the semicolon-separated form automatically, a pasted URL (e.g. `https://borntoberoot.net/docs`) to its host (with `HTTP(S)`, URLs are kept).
 
 An input starting with `!` excludes its IP addresses from the other inputs, e.g. `10.0.0.0/24; !10.0.0.1; !10.0.0.200-254` (a hostname excludes all its IPv4 and IPv6 addresses). At least one input without `!` is required. If the hostname of an exclusion can't be resolved, nothing is added.
 
-Every IP address is added as its own host (a `/24` adds 256 hosts) to the group **Hosts**, or to the group of the profile. A host that is already monitored in the same group (same IP address, protocol and port) is skipped. More than `256` hosts must be confirmed, more than `4,096` can't be added at once (counted without the exclusions and the skipped hosts).
+Every IP address is added as its own host (a `/24` adds 256 hosts) to the group **Hosts**, or to the group of the profile. A host that is already monitored in the same group (same IP address, protocol and port, or same URL) is skipped. More than `256` hosts must be confirmed, more than `4,096` can't be added at once (counted without the exclusions and the skipped hosts).
 
 :::
 
@@ -69,11 +69,17 @@ The **Protocol** drop-down of the input row selects how the added hosts are chec
 | `TCP` | The port is open, the time is the time to connect | The port is closed (**Port closed** in the tooltip of the status icon) or doesn't answer (timeout, filtered port, host unreachable) |
 | `HTTP(S)` | The status code is one of the [success status codes](#settings-http-success-status-codes) (default `200-399`) and the [content check](#settings-http-content-check) passes, the time is the time to the response headers | Another status code (e.g. `HTTP 503 Service Unavailable` in the tooltip of the status icon), the content check fails, no response within the [timeout](#settings-http-timeout), or an error (name not resolved, connection refused, certificate error - error icon with the reason) |
 
-For HTTP(S), the input takes one or more URLs (`http://` or `https://`, e.g. `https://borntoberoot.net/health; http://10.0.0.1:8080`); the port is part of the URL. A `;` separates the URLs, also within a URL; only a parameter with a value stays part of the URL (e.g. `https://borntoberoot.net/cart;jsessionid=1`), write any other `;` in a URL as `%3B`. The URL is the title of the host (shortened if there is not enough space, e.g. `https://borntoberoot.net/…/health`, the full URL in its tooltip) and the tag is `https` or `http`. The tooltip of the status icon shows the status code of the last response and the check (e.g. `GET · 200-399 · Follow redirects`). The options of the checks are set in the [settings](#settings-http), or per [profile](#http-options) / [group](#group-http-options). The name of a URL is resolved by the request (on every new connection, with the system proxy), not when it is added; the tooltip of the title shows the IP address of the connection that answered the last check (e.g. the load balancer; after a redirect the one of its target; the proxy if one is used), which is also exported per check and copied with **Copy > IP address**. The connection is kept open between the checks, so the first check (with the TCP and TLS setup) takes longer than the next ones; with `GET`, a page larger than 1 MB closes it (every check connects again), use `HEAD` for large pages. A URL that is already monitored in the same group is skipped. The export of an HTTP(S) host has the columns `Url`, `HttpStatusCode`, `HttpReasonPhrase` and `ContentCheckFailed` instead of `TTL` and `Bytes`.
+For HTTP(S), the input takes URLs (`http://` or `https://`, e.g. `https://borntoberoot.net/health; http://10.0.0.1:8080`), the port is part of the URL. The options of the checks are set in the [settings](#settings-http), or per [profile](#http-options) / [group](#group-http-options).
 
-Switching the protocol converts the input if every entry can be converted: hosts become URLs (`server-01` -> `https://server-01`, from TCP port `80` -> `http://`; another TCP port is not used, e.g. `22` of SSH), URLs become their hosts (and the port of the URLs for TCP). Ranges, subnets and exclusions can't be URLs and are kept.
+- The URL is the title of the host (the full URL in its tooltip), the tag is `https` or `http`.
+- The tooltip of the status icon shows the last status code and the check (e.g. `GET · 200-399 · Follow redirects`), the tooltip of the title the IP address that answered (e.g. the load balancer or the proxy).
+- The name is resolved with every new connection (with the system proxy), not when the URL is added. The connection is kept open, so the first check takes longer.
+- `;` separates URLs: write it as `%3B` within a URL (a parameter with a value, e.g. `;jsessionid=1`, is kept).
+- The export has the columns `Url`, `HttpStatusCode`, `HttpReasonPhrase` and `ContentCheckFailed` instead of `TTL` and `Bytes`.
 
-For TCP, the **Port** input takes one port (`443` or `443/tcp`) or the name of a [port profile](#settings-port-profiles), with the recently used ports and `Tab` to complete a name. One port per host: to check several ports of a host, add it once per port. The tag of a host shows its check (`icmp` or `443/tcp`); the export of a TCP host has a `Port` column instead of `TTL` and `Bytes`. A profile without a [protocol](#protocol) uses the protocol of the input: with TCP the port of its [TCP options](#tcp-options) (or the ones of its group, otherwise the port of the input), with HTTP(S) its [URL](#url).
+Switching the protocol converts the input: hosts become URLs (`server-01` -> `https://server-01`, `http://` from TCP port `80`), URLs become their hosts (with TCP, the port of the URL). Ranges, subnets and exclusions are kept.
+
+For TCP, the **Port** input takes one port (`443` or `443/tcp`) or the name of a [port profile](#settings-port-profiles), with the recently used ports and `Tab` to complete a name. One port per host: to check several ports of a host, add it once per port. The tag of a host shows its check (`icmp` or `443/tcp`); the export of a TCP host has a `Port` column instead of `TTL` and `Bytes`.
 
 The last protocol and port are the defaults of the next input; a host picked from the history gets the protocol and port it was last added with.
 
@@ -144,12 +150,18 @@ Hosts and URLs can't be mixed without a protocol. A protocol sets it:
 | Protocol | Description |
 | -------- | ----------- |
 | `icmp` | The hosts of URLs are pinged (e.g. a pasted link), no port |
-| `tcp` | The hosts of URLs with the port (or the port of the URLs, e.g. `https://borntoberoot.net` = `443`) |
-| `http` / `https` | Hosts become URLs with the scheme and the port (e.g. `proxmox-01.internal https 8006` = `https://proxmox-01.internal:8006`), URLs get the scheme (path and port are kept). Ranges, subnets and exclusions can't be URLs |
+| `tcp` | Hosts with the port, URLs with their port (e.g. `https://borntoberoot.net` = `443`) |
+| `http` / `https` | Hosts become URLs (e.g. `proxmox-01.internal https 8006` = `https://proxmox-01.internal:8006`), URLs get the scheme. Not for ranges, subnets and exclusions |
 
-The protocols are matched before the port profiles: `https` is the protocol, not the port profile `HTTPS` (use `443`, `tcp 443` or `tcp https` for a TCP check - after `tcp`, `http` / `https` are the port profiles). The port profiles and protocols are suggested after the host, and the values are shown below the input as they are checked (e.g. `Hosts: 10.0.0.1 · Port: 443 · Protocol: tcp`, `ping proxmox-01 https 8006` → `URL: https://proxmox-01:8006 · Protocol: https`). Port profiles named like a protocol (e.g. `HTTPS`) are only suggested after `tcp`. A profile (`@profile`) uses the [protocol](#protocol) of the profile or of its [group](#group), otherwise the one of the input; with TCP the port of the [TCP options](#tcp-options) of the profile or group, otherwise the port of the input.
+The protocols are matched before the port profiles: `https` is the protocol, for a TCP check use `443` or `tcp https`. The values are shown below the input as they are checked (e.g. `URL: https://proxmox-01:8006 · Protocol: https`). A profile (`@profile`) is checked like when it is selected (see [Profile](#profile)).
 
 ## Profile
+
+:::note
+
+**Protocol**, **TCP options** and **HTTP options** are only used if their checkbox is enabled. Each falls back on its own: profile -> [group](#group) -> input (protocol, port) or [settings](#settings-http) (HTTP options). The TCP / HTTP options apply whenever the host is checked with that protocol, also if the protocol comes from the group or the input. HTTP options are used as a whole, not merged.
+
+:::
 
 ### Inherit host from general
 
@@ -180,7 +192,7 @@ Hostname, IP address or range to ping (same formats as the [input](#example-inpu
 
 ### URL
 
-URL of the HTTP(S) checks: used if the [protocol](#protocol) of the profile or its group is `HTTP(S)`, or if no protocol is set and the input is `HTTP(S)` (also when the input is switched to `HTTP(S)` after the profile was selected). `{{Host}}` can be used to insert the [Host](#host) (with [Inherit host from general](#inherit-host-from-general) the host from the general settings), e.g. `https://{{Host}}:8006/api/health`; a host with several entries (`server-01; server-02`) adds one URL per host.
+URL of the HTTP(S) checks. `{{Host}}` inserts the [Host](#host), e.g. `https://{{Host}}:8006/api/health`; several hosts (`server-01; server-02`) add one URL each.
 
 **Type:** `String`
 
@@ -193,7 +205,7 @@ URL of the HTTP(S) checks: used if the [protocol](#protocol) of the profile or i
 
 ### Protocol
 
-Protocol of the checks. Only used if the checkbox is enabled, otherwise the [protocol of the group](#protocol-1) is used (if set there), otherwise the protocol of the input. For TCP, the port comes from the [TCP options](#tcp-options).
+Protocol of the checks. Not set: the [protocol of the group](#protocol-1), otherwise the protocol of the input.
 
 **Type:** `NETworkManager.Models.Network.HostMonitorMethod`
 
@@ -207,7 +219,7 @@ Protocol of the checks. Only used if the checkbox is enabled, otherwise the [pro
 
 ### TCP options {#tcp-options}
 
-**Port** of the TCP checks of the profile: a port (`443` or `443/tcp`) or the name of a [port profile](#settings-port-profiles) (selectable in the list). Used if the host is checked with `TCP`, independent of the [protocol](#protocol) of the profile (e.g. no protocol and the input is `TCP`, or the protocol of the group is `TCP`). Only used if the checkbox is enabled (then the port is required), otherwise the [TCP options of the group](#group-tcp-options) are used (if set there), otherwise the port of the input.
+**Port** of the TCP checks: a port (`443` or `443/tcp`) or the name of a [port profile](#settings-port-profiles) (selectable in the list). Required if the checkbox is enabled.
 
 **Type:** `String`
 
@@ -227,7 +239,7 @@ A port profile is referenced by the profile, so changes to the port profile appl
 
 ### HTTP options {#http-options}
 
-Options of the HTTP(S) checks of the profile. Used if the host is checked with `HTTP(S)`, independent of the [protocol](#protocol) of the profile. Only used if the checkbox is enabled, otherwise the [HTTP options of the group](#group-http-options) are used (if set there), otherwise the [settings](#settings-http) are used. The options are used as a whole (not merged with the ones of the group or the settings). The fields are the same as in the [settings](#settings-http): **Request method**, **Success status codes**, **Follow redirects**, **Ignore certificate errors** and the **Content check** (**Must contain** / **Must not contain** and **Body** / **Headers**, the text below).
+Options of the HTTP(S) checks, the same fields as in the [settings](#settings-http): **Request method**, **Success status codes**, **Follow redirects**, **Ignore certificate errors** and **Content check**.
 
 **Default:** `Disabled` (`GET`, `200-399`, follow redirects, no content check)
 
@@ -235,7 +247,7 @@ Options of the HTTP(S) checks of the profile. Used if the host is checked with `
 
 ### Protocol
 
-Protocol of the checks for the profiles of the group that don't override it. If neither the profile nor the group overrides the protocol, the protocol of the input is used. For TCP, the port comes from the [TCP options](#group-tcp-options).
+Protocol of the checks for the profiles of the group that don't set their own.
 
 **Type:** `NETworkManager.Models.Network.HostMonitorMethod`
 
@@ -249,7 +261,7 @@ Protocol of the checks for the profiles of the group that don't override it. If 
 
 ### TCP options {#group-tcp-options}
 
-**Port** of the TCP checks for the profiles of the group that don't set their own [TCP options](#tcp-options): a port or the name of a [port profile](#settings-port-profiles). Used if the host is checked with `TCP`, independent of the [protocol of the group](#protocol-1) (e.g. a group with `ICMP` and a profile with `TCP`). Only used if the checkbox is enabled (then the port is required), otherwise the port of the input.
+**Port** of the TCP checks for the profiles of the group that don't set their own, like the [TCP options of a profile](#tcp-options).
 
 **Type:** `String`
 
@@ -262,7 +274,7 @@ Protocol of the checks for the profiles of the group that don't override it. If 
 
 ### HTTP options {#group-http-options}
 
-Options of the HTTP(S) checks of the profiles of the group that don't override them, independent of the protocol of the group (e.g. a group with `TCP` and a profile with `HTTP(S)`). Only used if the checkbox is enabled, otherwise the [settings](#settings-http) are used. The options are used as a whole (not merged with the ones of the settings). The fields are the same as in the [settings](#settings-http): **Request method**, **Success status codes**, **Follow redirects**, **Ignore certificate errors** and the **Content check** (**Must contain** / **Must not contain** and **Body** / **Headers**, the text below).
+Options of the HTTP(S) checks for the profiles of the group that don't set their own, like the [HTTP options of a profile](#http-options).
 
 **Default:** `Disabled` (`GET`, `200-399`, follow redirects, no content check)
 
@@ -360,7 +372,7 @@ Time in seconds to wait between each HTTP(S) check. Keep it high for servers of 
 
 #### Request method {#settings-http-request-method}
 
-`GET` requests the page like a browser (the whole page is transferred, its body is only checked with a content check of the body). `HEAD` only requests the headers (less traffic for large pages), but some servers reject it (e.g. `405 Method Not Allowed`) although the page works, and the body can't be checked.
+`GET` requests the whole page like a browser. `HEAD` only requests the headers (less traffic, use it for pages larger than 1 MB), but some servers reject it (e.g. `405 Method Not Allowed`) and the body can't be checked.
 
 **Type:** `NETworkManager.Models.Network.HttpCheckMethod`
 
@@ -386,7 +398,7 @@ Status codes of the response that count as up: codes and ranges separated by `;`
 
 #### Follow redirects {#settings-http-follow-redirects}
 
-Follow redirects (e.g. `http://` -> `https://`, at most 10, not from https to http) and check the final response. A redirect that is not followed (more than 10, e.g. a loop, or from https to http) is down. Disabled, the redirect itself is checked: with the success status codes `200-299` an unexpected redirect (e.g. to a maintenance or login page) is down.
+Follow redirects (e.g. `http://` -> `https://`, at most 10, not from https to http) and check the final response; a redirect that isn't followed is down. Disabled, the redirect itself is checked, e.g. with `200-299` a redirect to a maintenance or login page is down.
 
 **Type:** `Boolean`
 
@@ -484,7 +496,7 @@ Time in seconds the notification popup is shown before it closes automatically.
 - A TCP check of a port that a firewall drops (no answer) is down after the [TCP timeout](#settings-tcp-timeout); a closed port (the host answers with a reset) is down at once and shown as **Port closed**.
 - A hostname is resolved once when it is added (see [preferred protocol](../settings/network.md#preffered-protocol-when-resolving-hostnames)); a later DNS change is not noticed - add the host again. The hostname is shown as entered; the DNS name (PTR) is only looked up for an IP address.
 - A ping that fails with an error (e.g. the network adapter is disabled) counts as lost; the host keeps being pinged.
-- An HTTP(S) check uses the system proxy. A name that can't be resolved is down with the error icon ("Could not resolve ip address for ..."); with a proxy, the proxy resolves it. A URL with credentials (`https://user:password@host`) is not accepted.
+- An HTTP(S) check uses the system proxy (which then resolves the name). A URL with credentials (`https://user:password@host`) is not accepted.
 - An HTTP(S) check that is down because of the certificate (self-signed device) can be up with [Ignore certificate errors](#settings-http-ignore-certificate-errors) in the settings or the [profile](#http-options).
 - A host on a slow link (e.g. VPN, mobile) may need a higher [timeout](#settings-icmp-timeout); brief losses only cause a notification after the [Failure threshold](#failure-threshold).
 - With [Don't fragment](#dont-fragment), a [Buffer](#buffer) larger than the MTU of the path (e.g. above `1472` bytes with an MTU of `1500`) gets no reply.
