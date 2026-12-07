@@ -172,12 +172,25 @@
                                       SelectedItemsList="{Binding SelectedResults, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                       wpfHelpers:DataGridHelper.FillRemainingWidth="True">
             <controls:MultiSelectDataGrid.Resources>
-                <!-- Timed out hops have no IP address (and no hostname): nothing to open in another tool -->
-                <!-- Copy items of the IP geolocation, only shown if it is checked -->
+                <!-- Copy items of the IP geolocation: only shown if it is checked, disabled for hops without one -->
                 <Style x:Key="GeolocationCopyMenuItem" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource CopyMenuItem}">
                     <Setter Property="Visibility"
                             Value="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding SelectedResult.IPGeolocationResult.Info}" Value="{x:Null}">
+                            <Setter Property="IsEnabled" Value="False" />
+                        </DataTrigger>
+                    </Style.Triggers>
                 </Style>
+                <!-- Timed out hops have no IP address (and no hostname): nothing to copy -->
+                <Style x:Key="HopIPAddressCopyMenuItem" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource CopyMenuItem}">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding SelectedResult.IPAddress}" Value="{x:Null}">
+                            <Setter Property="IsEnabled" Value="False" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+                <!-- Timed out hops have no IP address (and no hostname): nothing to open in another tool -->
                 <Style x:Key="HopIPAddressMenuItem" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource DefaultMenuItem}">
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding SelectedResult.IPAddress}" Value="{x:Null}">
@@ -393,10 +406,11 @@
                         <MenuItem Header="{x:Static Member=localization:Strings.IPAddress}"
                                   Command="{Binding Path=CopyDataToClipboardCommand}"
                                   CommandParameter="{Binding Path=SelectedResult.IPAddress}"
-                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                                  Style="{StaticResource HopIPAddressCopyMenuItem}" />
                         <MenuItem Header="{x:Static Member=localization:Strings.Hostname}"
                                   Command="{Binding Path=CopyDataToClipboardCommand}"
                                   CommandParameter="{Binding Path=SelectedResult.Hostname}"
+                                  IsEnabled="{Binding SelectedResult.Hostname, Converter={StaticResource ResourceKey=StringIsNotNullOrEmptyToBooleanConverter}}"
                                   Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_ResolveHostname, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
                                   Style="{StaticResource ResourceKey=CopyMenuItem}" />
                         <MenuItem Header="{x:Static Member=localization:Strings.Continent}"
