@@ -15,6 +15,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Shapes;
@@ -872,7 +873,16 @@ public partial class TracerouteMapControl
         return Enumerable.Range(0, entries.Count).Select(Find).ToList();
     }
 
-    private static string BuildHopTooltip(List<TracerouteHopInfo> hops, IPGeolocationInfo info)
+    /// <summary>
+    /// A line of the info panel; technical values (hostname, IP address) are shown in the mono
+    /// font like in the grid, the suffix (e.g. "(+2 more)") in the UI font.
+    /// </summary>
+    private readonly record struct InfoLine(string Text, bool IsTechnical = false, string Suffix = null);
+
+    /// <summary>
+    /// Lines of the info panel of a marker.
+    /// </summary>
+    private static List<InfoLine> BuildHopTooltip(List<TracerouteHopInfo> hops, IPGeolocationInfo info)
     {
         var firstHop = hops[0];
 
@@ -880,30 +890,26 @@ public partial class TracerouteMapControl
             ? $"{Strings.Hop} {firstHop.Hop}"
             : $"{Strings.Hops} {firstHop.Hop}–{hops[^1].Hop}";
 
-        var lines = new List<string> { hopLabel, FormatLocation(info, includeRegion: true) };
+        var lines = new List<InfoLine> { new(hopLabel), new(FormatLocation(info, includeRegion: true)) };
 
         if (!string.IsNullOrEmpty(info.Isp))
-            lines.Add(info.Isp);
+            lines.Add(new InfoLine(info.Isp));
 
         if (!string.IsNullOrEmpty(info.As))
-            lines.Add(info.As);
+            lines.Add(new InfoLine(info.As));
 
         if (!string.IsNullOrEmpty(firstHop.Hostname))
-            lines.Add(firstHop.Hostname);
+            lines.Add(new InfoLine(firstHop.Hostname, IsTechnical: true));
 
-        var ipLine = firstHop.IPAddress?.ToString() ?? "-";
-
-        if (hops.Count > 1)
-            ipLine += " " + string.Format(Strings.PlusXMore, hops.Count - 1);
-
-        lines.Add(ipLine);
+        lines.Add(new InfoLine(firstHop.IPAddress?.ToString() ?? "-", IsTechnical: true,
+            Suffix: hops.Count > 1 ? " " + string.Format(Strings.PlusXMore, hops.Count - 1) : null));
 
         var averageRoundTripTime = GetAverageRoundTripTime(hops);
 
         if (averageRoundTripTime.HasValue)
-            lines.Add($"Ø {averageRoundTripTime.Value:F0} ms");
+            lines.Add(new InfoLine($"Ø {averageRoundTripTime.Value:F0} ms"));
 
-        return string.Join("\n", lines);
+        return lines;
     }
 
     /// <summary>
@@ -1179,7 +1185,29 @@ public partial class TracerouteMapControl
     /// </summary>
     private void ShowInfoPanel(string text)
     {
-        InfoPanelText.Text = text;
+        ShowInfoPanel(text.Split('\n').Select(line => new InfoLine(line)).ToList());
+    }
+
+    private void ShowInfoPanel(List<InfoLine> lines)
+    {
+        InfoPanelText.Inlines.Clear();
+
+        for (var i = 0; i < lines.Count; i++)
+        {
+            if (i > 0)
+                InfoPanelText.Inlines.Add(new LineBreak());
+
+            var run = new Run(lines[i].Text);
+
+            if (lines[i].IsTechnical)
+                run.SetResourceReference(TextElement.FontFamilyProperty, "Fonts.Family.Mono");
+
+            InfoPanelText.Inlines.Add(run);
+
+            if (lines[i].Suffix != null)
+                InfoPanelText.Inlines.Add(new Run(lines[i].Suffix));
+        }
+
         InfoPanel.Visibility = Visibility.Visible;
     }
 
