@@ -104,7 +104,7 @@ public sealed class Traceroute
                         probes[0].Status, probes[0].Time,
                         probes[1].Status, probes[1].Time,
                         probes[2].Status, probes[2].Time,
-                        ipAddressHop, hostname, ipGeolocationResult ?? new IPGeolocationResult())));
+                        ipAddressHop, hostname, TracerouteHop.GetIPGeolocationResult(ipGeolocationResult))));
 
                     if (TracerouteHop.IsDestinationReached(ipAddressHop, ipAddress))
                     {

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Net;
 using System.Net.NetworkInformation;
+using NETworkManager.Models.IPApi;
 
 namespace NETworkManager.Models.Network;
 
@@ -61,6 +62,25 @@ public static class TracerouteHop
         }
 
         return unreachableStatus;
+    }
+
+    /// <summary>
+    ///     Gets the IP geolocation result of the hop, with <see cref="IPGeolocationResult.Info" /> set to
+    ///     <see langword="null" /> if there is no geolocation (not checked, private address, error, rate limit or a failed
+    ///     query of ip-api.com). Otherwise the empty default info shows "No" for hosting, proxy and mobile.
+    /// </summary>
+    /// <param name="result">Result of ip-api.com, or <see langword="null" /> if it was not checked.</param>
+    /// <returns>Result of the hop (never <see langword="null" />).</returns>
+    public static IPGeolocationResult GetIPGeolocationResult(IPGeolocationResult result)
+    {
+        result ??= new IPGeolocationResult();
+
+        if (result.HasError || result.RateLimitIsReached || result.Info == null ||
+            string.IsNullOrEmpty(result.Info.Status) ||
+            string.Equals(result.Info.Status, "fail", System.StringComparison.OrdinalIgnoreCase))
+            result.Info = null;
+
+        return result;
     }
 
     private static bool IsUnreachable(IPStatus status)

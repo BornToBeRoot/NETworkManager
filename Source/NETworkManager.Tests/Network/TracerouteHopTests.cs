@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.NetworkInformation;
+using NETworkManager.Models.IPApi;
 using NETworkManager.Models.Network;
 using Xunit;
 
@@ -91,5 +92,41 @@ public class TracerouteHopTests
             new TracerouteProbe(IPStatus.DestinationHostUnreachable, Router2, 3),
             new TracerouteProbe(IPStatus.TtlExpired, Router1, 6)
         ]));
+    }
+
+    [Fact]
+    public void GetIPGeolocationResultWithoutCheckHasNoInfo()
+    {
+        Assert.Null(TracerouteHop.GetIPGeolocationResult(null).Info);
+    }
+
+    [Fact]
+    public void GetIPGeolocationResultOfAnErrorHasNoInfo()
+    {
+        var result = TracerouteHop.GetIPGeolocationResult(new IPGeolocationResult(new System.Exception("error")));
+
+        Assert.True(result.HasError);
+        Assert.Null(result.Info);
+    }
+
+    [Fact]
+    public void GetIPGeolocationResultOfTheRateLimitHasNoInfo()
+    {
+        Assert.Null(TracerouteHop.GetIPGeolocationResult(new IPGeolocationResult(true, 30)).Info);
+    }
+
+    [Fact]
+    public void GetIPGeolocationResultOfAFailedQueryHasNoInfo()
+    {
+        Assert.Null(TracerouteHop.GetIPGeolocationResult(
+            new IPGeolocationResult(new IPGeolocationInfo { Status = "fail", Message = "reserved range" })).Info);
+    }
+
+    [Fact]
+    public void GetIPGeolocationResultKeepsTheInfo()
+    {
+        var info = new IPGeolocationInfo { Status = "success", Country = "Germany", Hosting = true };
+
+        Assert.Same(info, TracerouteHop.GetIPGeolocationResult(new IPGeolocationResult(info)).Info);
     }
 }
