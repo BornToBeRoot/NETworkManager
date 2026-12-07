@@ -436,9 +436,25 @@ public class TracerouteViewModel : ViewModelBase
         // Try to parse the string into an IP-Address
         if (!IPAddress.TryParse(Host, out var ipAddress))
         {
-            var dnsResult =
-                await DNSClientHelper.ResolveAorAaaaAsync(Host,
-                    SettingsManager.Current.Network_ResolveHostnamePreferIPv4);
+            var dnsTask = DNSClientHelper.ResolveAorAaaaAsync(Host,
+                SettingsManager.Current.Network_ResolveHostnamePreferIPv4);
+
+            try
+            {
+                // Cancel doesn't wait for the DNS timeout (the lookup itself can't be canceled)
+                await dnsTask.WaitAsync(_cancellationTokenSource.Token);
+            }
+            catch (OperationCanceledException)
+            {
+                DisplayStatusMessage(Strings.CanceledByUserMessage, StatusLevel.None);
+
+                IsCanceling = false;
+                IsRunning = false;
+
+                return;
+            }
+
+            var dnsResult = dnsTask.Result;
 
             if (dnsResult.HasError)
             {
