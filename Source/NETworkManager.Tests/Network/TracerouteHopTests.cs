@@ -218,6 +218,13 @@ public class TracerouteHopTests
     [InlineData("fe80::1%12", false)]
     [InlineData("fd00::1", false)]
     [InlineData("ff02::1", false)]
+    [InlineData("192.0.2.1", false)]
+    [InlineData("198.18.0.1", false)]
+    [InlineData("198.51.100.1", false)]
+    [InlineData("203.0.113.1", false)]
+    [InlineData("2001:db8::1", false)]
+    [InlineData("64:ff9b::a00:1", false)]
+    [InlineData("64:ff9b::101:101", true)]
     public void IsPublicAddress(string ipAddress, bool expected)
     {
         Assert.Equal(expected, TracerouteHop.IsPublicAddress(IPAddress.Parse(ipAddress)));

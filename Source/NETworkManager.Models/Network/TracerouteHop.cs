@@ -145,8 +145,8 @@ public static class TracerouteHop
 
     /// <summary>
     ///     Checks if the IP geolocation of a hop can be looked up: a public address, not a private (RFC 1918, ULA),
-    ///     loopback, link-local, shared (CGNAT, 100.64.0.0/10), multicast or unspecified one, also as IPv4-mapped IPv6
-    ///     address. Nothing else is sent to ip-api.com.
+    ///     loopback, link-local, shared (CGNAT, 100.64.0.0/10), documentation, benchmarking, multicast or unspecified one,
+    ///     also as IPv4-mapped or NAT64 IPv6 address. Nothing else is sent to ip-api.com.
     /// </summary>
     /// <param name="ipAddress">Address of the hop.</param>
     /// <returns><see langword="true" /> for a public address.</returns>
@@ -168,10 +168,22 @@ public static class TracerouteHop
                      (bytes[0] == 100 && bytes[1] is >= 64 and <= 127) ||
                      (bytes[0] == 169 && bytes[1] == 254) ||
                      (bytes[0] == 172 && bytes[1] is >= 16 and <= 31) ||
-                     (bytes[0] == 192 && bytes[1] == 168));
+                     (bytes[0] == 192 && bytes[1] == 168) ||
+                     // Special use (192.0.0.0/24), documentation (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24)
+                     // and benchmarking (198.18.0.0/15)
+                     (bytes[0] == 192 && bytes[1] == 0 && bytes[2] is 0 or 2) ||
+                     (bytes[0] == 198 && (bytes[1] is 18 or 19 || (bytes[1] == 51 && bytes[2] == 100))) ||
+                     (bytes[0] == 203 && bytes[1] == 0 && bytes[2] == 113));
+
+        // NAT64 (64:ff9b::/96): the IPv4 address in the last 4 bytes decides
+        if (bytes[0] == 0x00 && bytes[1] == 0x64 && bytes[2] == 0xFF && bytes[3] == 0x9B &&
+            bytes[4..12].AsSpan().IndexOfAnyExcept((byte)0) < 0)
+            return IsPublicAddress(new IPAddress(bytes[12..]));
 
         return !(ipAddress.Equals(IPAddress.IPv6None) || ipAddress.IsIPv6LinkLocal || ipAddress.IsIPv6SiteLocal ||
-                 ipAddress.IsIPv6Multicast || (bytes[0] & 0xFE) == 0xFC);
+                 ipAddress.IsIPv6Multicast || (bytes[0] & 0xFE) == 0xFC ||
+                 // Documentation (2001:db8::/32)
+                 (bytes[0] == 0x20 && bytes[1] == 0x01 && bytes[2] == 0x0D && bytes[3] == 0xB8));
     }
 
     /// <summary>
