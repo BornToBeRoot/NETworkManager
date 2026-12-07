@@ -38,9 +38,12 @@ public class TracerouteTests
         var traceroute = new Traceroute(new TracerouteOptions(4000, 32, 30, true, false, false));
         var count = 0;
 
+        var raised = new TaskCompletionSource();
+
         traceroute.TraceComplete += (_, _) =>
         {
             Interlocked.Increment(ref count);
+            raised.TrySetResult();
             throw new System.InvalidOperationException("subscriber");
         };
 
@@ -49,7 +52,9 @@ public class TracerouteTests
 
         traceroute.TraceAsync(IPAddress.Loopback, cancellationTokenSource.Token);
 
-        await Task.Delay(500, TestContext.Current.CancellationToken);
+        // Wait for the first raise (no fixed delay on slow build agents), then give a second raise time to happen
+        await raised.Task.WaitAsync(TestContext.Current.CancellationToken);
+        await Task.Delay(200, TestContext.Current.CancellationToken);
 
         Assert.Equal(1, count);
     }
