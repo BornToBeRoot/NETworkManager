@@ -151,7 +151,7 @@ Release date: **xx.xx.2026**
 **Traceroute**
 
 - Fixed the application closing when a hop without reply was opened in another tool or looked up via DNS, and wrong values copied for the region, hosting, proxy and mobile. Copy items without a value (e.g. a timed out hop) are disabled, hops without geolocation no longer show "No" for hosting, proxy and mobile. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
-- The map shows the IP address and hostname of a hop in the mono font and no longer keeps the info of a removed marker; the setting **Check IP geolocation** explains which data is sent to ip-api.com. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
+- The map draws the known path with solid arrows and gaps (hops without geolocation) with dashed gray ones, new hops fade in, and IP address and hostname are shown in the mono font; the setting **Check IP geolocation** explains which data is sent to ip-api.com. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
 - Fixed the **Trace** button staying disabled after **Cancel**, **Cancel** taking up to several seconds, and a single failed ping ending the trace; the reason of an error is shown. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
 - A "destination unreachable" answer ends the trace at this hop (like `tracert`) instead of continuing to the maximum number of hops, and hops no longer wait for ip-api.com after it failed once. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
 

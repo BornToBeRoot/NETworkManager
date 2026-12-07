@@ -48,7 +48,7 @@ Actions are disabled if the hop has no IP address (timed out), no hostname (no `
 
 ### Map
 
-Below the hop list, a **Map** visualizes each resolved hop's geolocation on an offline world map. Consecutive hops are connected with curved, directional arrows showing the path the trace took.
+Below the hop list, a **Map** visualizes each resolved hop's geolocation on an offline world map. Consecutive hops are connected with curved, directional arrows showing the path the trace took. A dashed gray arrow skips hops without a geolocation (e.g. private addresses or timed out hops), so the route between them is unknown. New hops fade in while the trace runs (if animations are enabled).
 
 :::note
 

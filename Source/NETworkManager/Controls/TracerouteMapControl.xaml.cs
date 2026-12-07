@@ -18,6 +18,7 @@ using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 using NETworkManager.ViewModels;
@@ -210,6 +211,11 @@ public partial class TracerouteMapControl
 
     // Marker or arrow whose info is shown in the info panel
     private UIElement _infoPanelOwner;
+
+    // Last hop on the map, the hops after it fade in (see FadeIn)
+    private int _lastDrawnHop;
+
+    private static readonly Duration FadeInDuration = new(TimeSpan.FromMilliseconds(200));
 
     private static void OnIsExpandedChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
@@ -540,20 +546,37 @@ public partial class TracerouteMapControl
         var markerHighlighters = new List<Action<bool>>();
         var markerHitTargets = new List<UIElement>();
 
+        // Hops that arrived since the last redraw fade in (the map is redrawn completely on every
+        // hop, the others stay as they are). A new trace starts again at 0.
+        var lastDrawnHop = groups.Count > 0 && groups[^1].Hops[^1].Hop >= _lastDrawnHop ? _lastDrawnHop : 0;
+        _lastDrawnHop = groups.Count > 0 ? groups[^1].Hops[^1].Hop : 0;
+
         for (var i = 0; i < groups.Count; i++)
         {
+            var firstChild = HopsCanvas.Children.Count;
+
             var (highlighter, hitTarget) = DrawHopMarker(groups[i].Hops, groups[i].Info, positions[i]);
             markerHighlighters.Add(highlighter);
             markerHitTargets.Add(hitTarget);
+
+            if (groups[i].Hops[0].Hop > lastDrawnHop)
+                FadeIn(firstChild);
         }
 
         var arrowHighlighters = new List<Action<bool>>();
 
         for (var i = 0; i < groups.Count - 1; i++)
+        {
+            var firstChild = HopsCanvas.Children.Count;
+
             arrowHighlighters.Add(DrawArrow(
                 (groups[i].Hops, positions[i], groups[i].Info),
                 (groups[i + 1].Hops, positions[i + 1], groups[i + 1].Info),
                 markerHighlighters[i], markerHighlighters[i + 1]));
+
+            if (groups[i + 1].Hops[0].Hop > lastDrawnHop)
+                FadeIn(firstChild);
+        }
 
         // Wires each marker to also highlight its adjacent arrow(s) when hovered, now that both
         // markers and arrows (and their highlight callbacks) exist.
@@ -1029,9 +1052,9 @@ public partial class TracerouteMapControl
         var path = new Path
         {
             Data = geometry,
-            StrokeDashArray = [3, 2.2],
-            // Rounded dash caps/joins read softer/more modern than the default hard rectangular
-            // ends on each dash segment.
+            // Solid for an observed segment, dashed (like an assumed route on a map) for a gap -
+            // readable without the color. Rounded caps read softer than the default hard ends.
+            StrokeDashArray = isGap ? new DoubleCollection { 3, 2.2 } : null,
             StrokeStartLineCap = PenLineCap.Round,
             StrokeEndLineCap = PenLineCap.Round,
             StrokeDashCap = PenLineCap.Round,
@@ -1198,6 +1221,28 @@ public partial class TracerouteMapControl
     /// Shows the fixed info panel (bottom-right) with the given text - see the XAML comment on
     /// InfoPanel for why this replaces a WPF ToolTip popup for hop markers/arrows.
     /// </summary>
+    /// <summary>
+    /// Fades in the elements of the canvas from the given index on (a new marker or arrow), 200 ms,
+    /// only the opacity, if animations are enabled. Stops at the end, so hover can change the
+    /// opacity again.
+    /// </summary>
+    private void FadeIn(int firstChild)
+    {
+        if (!AppearanceManager.AnimationsEnabled)
+            return;
+
+        for (var i = firstChild; i < HopsCanvas.Children.Count; i++)
+        {
+            var element = HopsCanvas.Children[i];
+
+            element.BeginAnimation(OpacityProperty, new DoubleAnimation(0, element.Opacity, FadeInDuration)
+            {
+                EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut },
+                FillBehavior = FillBehavior.Stop
+            });
+        }
+    }
+
     private void ShowInfoPanel(string text, UIElement owner)
     {
         ShowInfoPanel(text.Split('\n').Select(line => new InfoLine(line)).ToList(), owner);
