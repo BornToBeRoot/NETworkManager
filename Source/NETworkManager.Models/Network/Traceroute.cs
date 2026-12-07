@@ -131,12 +131,13 @@ public sealed class Traceroute
                 probes[2].Status, probes[2].Time,
                 ipAddressHop, hostname, TracerouteHop.GetIPGeolocationResult(ipGeolocationResult))));
 
-            if (TracerouteHop.IsDestinationReached(ipAddressHop, ipAddress))
-                return new TracerouteCompleteArgs();
-
-            // E.g. "destination host unreachable" from a router: the trace ends there, like tracert
+            // E.g. "destination host unreachable" from a router, or the target rejects the ping (e.g. a firewall): the trace
+            // ends there like tracert, with the reason. Checked first, the target can answer with its own address.
             if (TracerouteHop.GetUnreachableStatus(probes) is { } unreachableStatus)
                 return new TracerouteCompleteArgs(unreachableStatus: unreachableStatus);
+
+            if (TracerouteHop.IsDestinationReached(ipAddressHop, ipAddress))
+                return new TracerouteCompleteArgs();
         }
 
         // Canceled during the last hop, otherwise the destination wasn't reached
