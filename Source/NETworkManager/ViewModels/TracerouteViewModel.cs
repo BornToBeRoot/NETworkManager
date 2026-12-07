@@ -324,7 +324,8 @@ public class TracerouteViewModel : ViewModelBase
 
     private void RedirectDataToApplicationAction(object name)
     {
-        if (name is not ApplicationName applicationName)
+        // Timed out hops have no IP address (the menu items are disabled)
+        if (name is not ApplicationName applicationName || SelectedResult?.IPAddress == null)
             return;
 
         var host = !string.IsNullOrEmpty(SelectedResult.Hostname)
