@@ -175,7 +175,7 @@ Only takes effect if [Check IP geolocation](#check-ip-geolocation) is also enabl
 ## Troubleshooting and limits
 
 - Every hop is probed with three ICMP echo requests (no UDP or TCP traceroute). A hop without answer (shown as timed out) is a router that doesn't send ICMP "time exceeded" messages or rate-limits them, the trace still continues. If the target drops ICMP, the last hops time out until [Maximum hops](#maximum-hops) is reached.
-- If a router or the target answers that the destination is unreachable (e.g. `Destination host unreachable.`, a firewall that rejects ICMP), the trace ends at this hop like `tracert` and the reason is shown below the input.
+- If a router or the target answers that the destination is unreachable (e.g. `Destination host unreachable.`, a firewall that rejects ICMP) or the packet can't be forwarded (e.g. `Packet too big.` if the [Buffer](#buffer) is larger than the MTU of a link, packets are not fragmented), the trace ends at this hop like `tracert` and the reason is shown below the input.
 - The time of a hop is the time of its ICMP reply. Routers answer with a low priority, so a high time on one hop (but not on the following ones) is not a problem of the path.
 - A hop without hostname has no `PTR` record in DNS.
 - The geolocation is only looked up for public IP addresses (not for private ones). The free endpoint of `ip-api.com` allows 45 requests per minute: the lookups stop shortly before the limit and continue after it is reset, so on long or repeated traces some hops have no geolocation (and no marker on the map). It is only used if [Check IP geolocation](#check-ip-geolocation) is enabled; the request is sent via `http`.

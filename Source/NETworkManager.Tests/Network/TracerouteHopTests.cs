@@ -68,6 +68,9 @@ public class TracerouteHopTests
     [InlineData(IPStatus.DestinationProtocolUnreachable)]
     [InlineData(IPStatus.DestinationPortUnreachable)]
     [InlineData(IPStatus.DestinationUnreachable)]
+    [InlineData(IPStatus.PacketTooBig)]
+    [InlineData(IPStatus.ParameterProblem)]
+    [InlineData(IPStatus.DestinationScopeMismatch)]
     public void GetUnreachableStatusEndsTheTrace(IPStatus status)
     {
         Assert.Equal(status,

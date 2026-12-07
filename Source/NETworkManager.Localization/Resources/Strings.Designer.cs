@@ -7952,11 +7952,38 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Destination scope mismatch..
+        /// </summary>
+        public static string IPStatus_DestinationScopeMismatch {
+            get {
+                return ResourceManager.GetString("IPStatus_DestinationScopeMismatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Destination unreachable..
         /// </summary>
         public static string IPStatus_DestinationUnreachable {
             get {
                 return ResourceManager.GetString("IPStatus_DestinationUnreachable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Packet too big..
+        /// </summary>
+        public static string IPStatus_PacketTooBig {
+            get {
+                return ResourceManager.GetString("IPStatus_PacketTooBig", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Parameter problem..
+        /// </summary>
+        public static string IPStatus_ParameterProblem {
+            get {
+                return ResourceManager.GetString("IPStatus_ParameterProblem", resourceCulture);
             }
         }
         
