@@ -31,4 +31,26 @@ public class TracerouteTests
         Assert.Equal(0, args.MaximumHopsReached);
         Assert.Equal(0, hops);
     }
+
+    [Fact]
+    public async Task TraceCompleteIsRaisedOnceIfASubscriberThrows()
+    {
+        var traceroute = new Traceroute(new TracerouteOptions(4000, 32, 30, true, false, false));
+        var count = 0;
+
+        traceroute.TraceComplete += (_, _) =>
+        {
+            Interlocked.Increment(ref count);
+            throw new System.InvalidOperationException("subscriber");
+        };
+
+        using var cancellationTokenSource = new CancellationTokenSource();
+        await cancellationTokenSource.CancelAsync();
+
+        traceroute.TraceAsync(IPAddress.Loopback, cancellationTokenSource.Token);
+
+        await Task.Delay(500, TestContext.Current.CancellationToken);
+
+        Assert.Equal(1, count);
+    }
 }
