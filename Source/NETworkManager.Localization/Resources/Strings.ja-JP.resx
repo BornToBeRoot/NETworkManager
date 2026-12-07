@@ -5966,4 +5966,13 @@ Windows の設定 &gt; プライバシーとセキュリティ &gt; 位置情報
   <data name="Actions" xml:space="preserve">
     <value>操作</value>
   </data>
+  <data name="Transparency" xml:space="preserve">
+    <value>透明度</value>
+  </data>
+  <data name="EnableTransparency" xml:space="preserve">
+    <value>透明度を有効化</value>
+  </data>
+  <data name="HelpMessage_Transparency" xml:space="preserve">
+    <value>メインウィンドウ、ドラッグして切り離されたタブのウィンドウ、ステータスウィンドウ、および通知を透過させ、その背後にあるものが見えるようにします。</value>
+  </data>
 </root>
