@@ -111,6 +111,7 @@ Release date: **xx.xx.2026**
 
 - Fixed several problems when dragging tabs, e.g. a tab and its session being lost, a crash, wrong drop positions with display scaling, and embedded windows covering the drop zones. [#3717](https://github.com/BornToBeRoot/NETworkManager/pull/3717)
 - The tab headers show the focus ring of the application, and the tabs no longer slide while dragging if animations are disabled. [#3717](https://github.com/BornToBeRoot/NETworkManager/pull/3717)
+- Fixed a tab without title when a tool (Traceroute, DNS Lookup, IP Geolocation, RDAP, SNMP, Whois) was opened with an empty host, e.g. from a profile. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
 
 **Network Interface**
 
@@ -149,7 +150,8 @@ Release date: **xx.xx.2026**
 
 **Traceroute**
 
-- Fixed the application closing when a hop without reply was opened in another tool or looked up via DNS, wrong values copied for the region, hosting, proxy and mobile, and a tab without title for an empty host. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
+- Fixed the application closing when a hop without reply was opened in another tool or looked up via DNS, and wrong values copied for the region, hosting, proxy and mobile. Copy items without a value (e.g. a timed out hop) are disabled, hops without geolocation no longer show "No" for hosting, proxy and mobile. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
+- The map shows the IP address and hostname of a hop in the mono font and no longer keeps the info of a removed marker; the setting **Check IP geolocation** explains which data is sent to ip-api.com. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
 - Fixed the **Trace** button staying disabled after **Cancel**, **Cancel** taking up to several seconds, and a single failed ping ending the trace; the reason of an error is shown. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
 - A "destination unreachable" answer ends the trace at this hop (like `tracert`) instead of continuing to the maximum number of hops, and hops no longer wait for ip-api.com after it failed once. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
 
