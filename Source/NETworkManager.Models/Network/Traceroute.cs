@@ -42,47 +42,19 @@ public sealed class Traceroute
             {
                 for (var i = 1; i < _options.MaximumHops + 1; i++)
                 {
-                    var tasks = new List<Task<TracerouteProbe>>();
-
-                    // Send 3 pings
-                    for (var y = 0; y < 3; y++)
-                    {
-                        var i1 = i;
-
-                        tasks.Add(Task.Run(() =>
-                        {
-                            var stopwatch = new Stopwatch();
-
-                            PingReply pingReply;
-
-                            using (var ping = new System.Net.NetworkInformation.Ping())
-                            {
-                                stopwatch.Start();
-
-                                pingReply = ping.Send(ipAddress, _options.Timeout, _buffer,
-                                    new PingOptions { Ttl = i1, DontFragment = _options.DontFragment });
-
-                                stopwatch.Stop();
-                            }
-
-                            return new TracerouteProbe(pingReply.Status, pingReply.Address,
-                                stopwatch.ElapsedMilliseconds);
-                        }, cancellationToken));
-                    }
+                    // Send 3 pings at the same time
+                    TracerouteProbe[] probes;
 
                     try
                     {
-                        Task.WaitAll(tasks.ToArray());
+                        probes = await Task.WhenAll(ProbeAsync(ipAddress, i), ProbeAsync(ipAddress, i),
+                            ProbeAsync(ipAddress, i)).ConfigureAwait(false);
                     }
-                    catch (AggregateException ex)
+                    catch (Exception ex)
                     {
-                        // Remove duplicate messages
-                        OnTraceError(new TracerouteErrorArgs(string.Join(", ",
-                            ex.Flatten().InnerExceptions.Select(s => s.Message).Distinct())));
+                        OnTraceError(new TracerouteErrorArgs(ex.Message));
                         return;
                     }
-
-                    var probes = tasks.Select(task => task.Result).ToArray();
 
                     var ipAddressHop = TracerouteHop.GetAddress(probes);
 
@@ -91,7 +63,7 @@ public sealed class Traceroute
 
                     if (_options.ResolveHostname && ipAddressHop != null)
                     {
-                        var dnsResult = await DNSClient.GetInstance().ResolvePtrAsync(ipAddressHop);
+                        var dnsResult = await DNSClient.GetInstance().ResolvePtrAsync(ipAddressHop).ConfigureAwait(false);
 
                         if (!dnsResult.HasError)
                             hostname = dnsResult.Value;
@@ -102,8 +74,8 @@ public sealed class Traceroute
                     // Get IP geolocation info
                     if (_options.CheckIPApiIPGeolocation && ipAddressHop != null &&
                         !IPAddressHelper.IsPrivateIPAddress(ipAddressHop))
-                        ipGeolocationResult =
-                            await IPGeolocationService.GetInstance().GetIPGeolocationAsync($"{ipAddressHop}");
+                        ipGeolocationResult = await IPGeolocationService.GetInstance()
+                            .GetIPGeolocationAsync($"{ipAddressHop}").ConfigureAwait(false);
 
                     OnHopReceived(new TracerouteHopReceivedArgs(new TracerouteHopInfo(i,
                         probes[0].Status, probes[0].Time,
@@ -134,6 +106,27 @@ public sealed class Traceroute
                 OnTraceError(new TracerouteErrorArgs(ex.Message));
             }
         }, cancellationToken);
+    }
+
+    /// <summary>
+    ///     Sends one ICMP echo request with the TTL of the hop.
+    /// </summary>
+    /// <param name="ipAddress">IP address of the destination.</param>
+    /// <param name="ttl">TTL (hop) of the echo request.</param>
+    /// <returns>Status, address and time of the reply.</returns>
+    private async Task<TracerouteProbe> ProbeAsync(IPAddress ipAddress, int ttl)
+    {
+        using var ping = new System.Net.NetworkInformation.Ping();
+
+        // The time is measured: the round-trip time of the reply is 0 for "TTL expired"
+        var stopwatch = Stopwatch.StartNew();
+
+        var pingReply = await ping.SendPingAsync(ipAddress, TimeSpan.FromMilliseconds(_options.Timeout), _buffer,
+            new PingOptions { Ttl = ttl, DontFragment = _options.DontFragment }).ConfigureAwait(false);
+
+        stopwatch.Stop();
+
+        return new TracerouteProbe(pingReply.Status, pingReply.Address, stopwatch.ElapsedMilliseconds);
     }
 
     #endregion
