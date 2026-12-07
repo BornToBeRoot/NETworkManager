@@ -108,7 +108,7 @@ public class WhoisHostViewModel : ProfileHostViewModelBase
     {
         var tabId = Guid.NewGuid();
 
-        TabItems.Add(new DragablzTabItem(domain ?? Strings.NewTab, new WhoisView(tabId, domain, start),
+        TabItems.Add(new DragablzTabItem(string.IsNullOrEmpty(domain) ? Strings.NewTab : domain, new WhoisView(tabId, domain, start),
             tabId));
 
         SelectedTabIndex = TabItems.Count - 1;

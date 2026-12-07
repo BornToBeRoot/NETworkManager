@@ -121,7 +121,7 @@ public class RDAPHostViewModel : ProfileHostViewModelBase
 
         var tabId = Guid.NewGuid();
 
-        TabItems.Add(new DragablzTabItem(query ?? Strings.NewTab, new RDAPView(tabId, query, queryType, start),
+        TabItems.Add(new DragablzTabItem(string.IsNullOrEmpty(query) ? Strings.NewTab : query, new RDAPView(tabId, query, queryType, start),
             tabId));
 
         SelectedTabIndex = TabItems.Count - 1;
