@@ -92,7 +92,7 @@
                                              Value="True">
                                     <Setter Property="IsEnabled" Value="False" />
                                 </DataTrigger>
-                                <DataTrigger Binding="{Binding Path=CancelTrace}" Value="True">
+                                <DataTrigger Binding="{Binding Path=IsCanceling}" Value="True">
                                     <Setter Property="IsEnabled" Value="False" />
                                 </DataTrigger>
                             </Style.Triggers>

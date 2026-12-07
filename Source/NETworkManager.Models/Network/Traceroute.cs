@@ -34,27 +34,31 @@ public sealed class Traceroute
 
     #region Methods
 
+    /// <summary>
+    ///     Traces the route to the IP address in the background. Raises <see cref="HopReceived" /> for every hop and
+    ///     <see cref="TraceComplete" /> exactly once at the end (destination reached, maximum hops reached, canceled or
+    ///     failed).
+    /// </summary>
+    /// <param name="ipAddress">IP address of the destination.</param>
+    /// <param name="cancellationToken">Token to cancel the trace (checked before every hop).</param>
     public void TraceAsync(IPAddress ipAddress, CancellationToken cancellationToken)
     {
+        // Not started with the token: a trace canceled before it started still raises TraceComplete
         Task.Run(async () =>
         {
             try
             {
                 for (var i = 1; i < _options.MaximumHops + 1; i++)
                 {
-                    // Send 3 pings at the same time
-                    TracerouteProbe[] probes;
-
-                    try
+                    if (cancellationToken.IsCancellationRequested)
                     {
-                        probes = await Task.WhenAll(ProbeAsync(ipAddress, i), ProbeAsync(ipAddress, i),
-                            ProbeAsync(ipAddress, i)).ConfigureAwait(false);
-                    }
-                    catch (Exception ex)
-                    {
-                        OnTraceError(new TracerouteErrorArgs(ex.Message));
+                        OnTraceComplete(new TracerouteCompleteArgs(isCanceled: true));
                         return;
                     }
+
+                    // Send 3 pings at the same time
+                    var probes = await Task.WhenAll(ProbeAsync(ipAddress, i), ProbeAsync(ipAddress, i),
+                        ProbeAsync(ipAddress, i)).ConfigureAwait(false);
 
                     var ipAddressHop = TracerouteHop.GetAddress(probes);
 
@@ -83,29 +87,23 @@ public sealed class Traceroute
                         probes[2].Status, probes[2].Time,
                         ipAddressHop, hostname, ipGeolocationResult ?? new IPGeolocationResult())));
 
-                    // Check if finished
                     if (TracerouteHop.IsDestinationReached(ipAddressHop, ipAddress))
                     {
-                        OnTraceComplete();
+                        OnTraceComplete(new TracerouteCompleteArgs());
                         return;
                     }
-
-                    // Check for cancel
-                    if (!cancellationToken.IsCancellationRequested)
-                        continue;
-
-                    OnUserHasCanceled();
-                    return;
                 }
 
-                // Max hops reached...
-                OnMaximumHopsReached(new MaximumHopsReachedArgs(_options.MaximumHops));
+                // Canceled during the last hop, otherwise the destination wasn't reached
+                OnTraceComplete(cancellationToken.IsCancellationRequested
+                    ? new TracerouteCompleteArgs(isCanceled: true)
+                    : new TracerouteCompleteArgs(maximumHopsReached: _options.MaximumHops));
             }
             catch (Exception ex)
             {
-                OnTraceError(new TracerouteErrorArgs(ex.Message));
+                OnTraceComplete(new TracerouteCompleteArgs(exception: ex));
             }
-        }, cancellationToken);
+        });
     }
 
     /// <summary>
@@ -140,32 +138,11 @@ public sealed class Traceroute
         HopReceived?.Invoke(this, e);
     }
 
-    public event EventHandler TraceComplete;
+    public event EventHandler<TracerouteCompleteArgs> TraceComplete;
 
-    private void OnTraceComplete()
+    private void OnTraceComplete(TracerouteCompleteArgs e)
     {
-        TraceComplete?.Invoke(this, EventArgs.Empty);
-    }
-
-    public event EventHandler<MaximumHopsReachedArgs> MaximumHopsReached;
-
-    private void OnMaximumHopsReached(MaximumHopsReachedArgs e)
-    {
-        MaximumHopsReached?.Invoke(this, e);
-    }
-
-    public event EventHandler<TracerouteErrorArgs> TraceError;
-
-    private void OnTraceError(TracerouteErrorArgs e)
-    {
-        TraceError?.Invoke(this, e);
-    }
-
-    public event EventHandler UserHasCanceled;
-
-    private void OnUserHasCanceled()
-    {
-        UserHasCanceled?.Invoke(this, EventArgs.Empty);
+        TraceComplete?.Invoke(this, e);
     }
 
     #endregion

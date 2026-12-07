@@ -80,9 +80,9 @@ public class TracerouteViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether the trace should be cancelled.
+    /// Gets or sets a value indicating whether the trace is being canceled (until it has ended).
     /// </summary>
-    public bool CancelTrace
+    public bool IsCanceling
     {
         get;
         set
@@ -411,7 +411,7 @@ public class TracerouteViewModel : ViewModelBase
 
     private void StopTrace()
     {
-        CancelTrace = true;
+        IsCanceling = true;
         _cancellationTokenSource.Cancel();
     }
 
@@ -442,6 +442,7 @@ public class TracerouteViewModel : ViewModelBase
             {
                 DisplayStatusMessage(DNSClientHelper.FormatDNSClientResultError(Host, dnsResult));
 
+                IsCanceling = false;
                 IsRunning = false;
 
                 return;
@@ -463,10 +464,8 @@ public class TracerouteViewModel : ViewModelBase
 
             traceroute.HopReceived += Traceroute_HopReceived;
             traceroute.TraceComplete += Traceroute_TraceComplete;
-            traceroute.MaximumHopsReached += Traceroute_MaximumHopsReached;
-            traceroute.TraceError += Traceroute_TraceError;
-            traceroute.UserHasCanceled += Traceroute_UserHasCanceled;
 
+            // Canceled while the host name was resolved: the trace ends right away (TraceComplete)
             traceroute.TraceAsync(ipAddress, _cancellationTokenSource.Token);
 
             // Add the host to history
@@ -475,6 +474,7 @@ public class TracerouteViewModel : ViewModelBase
         }
         catch (Exception ex) // This will catch any exception
         {
+            IsCanceling = false;
             IsRunning = false;
 
             DisplayStatusMessage(ex.Message);
@@ -587,27 +587,27 @@ public class TracerouteViewModel : ViewModelBase
         }));
     }
 
-    private void Traceroute_MaximumHopsReached(object sender, MaximumHopsReachedArgs e)
+    /// <summary>
+    /// Handles the end of the trace (completed, canceled, failed or maximum hops reached). This is the only place where a
+    /// trace ends.
+    /// </summary>
+    private void Traceroute_TraceComplete(object sender, TracerouteCompleteArgs e)
     {
-        DisplayStatusMessage(string.Format(Strings.MaximumNumberOfHopsReached, e.Hops), StatusLevel.Warning);
-        IsRunning = false;
-    }
+        if (sender is Traceroute traceroute)
+        {
+            traceroute.HopReceived -= Traceroute_HopReceived;
+            traceroute.TraceComplete -= Traceroute_TraceComplete;
+        }
 
-    private void Traceroute_UserHasCanceled(object sender, EventArgs e)
-    {
-        DisplayStatusMessage(Strings.CanceledByUserMessage, StatusLevel.None);
-        CancelTrace = false;
-        IsRunning = false;
-    }
+        if (e.IsCanceled)
+            DisplayStatusMessage(Strings.CanceledByUserMessage, StatusLevel.None);
+        else if (e.Exception != null)
+            DisplayStatusMessage(e.Exception.Message);
+        else if (e.MaximumHopsReached > 0)
+            DisplayStatusMessage(string.Format(Strings.MaximumNumberOfHopsReached, e.MaximumHopsReached),
+                StatusLevel.Warning);
 
-    private void Traceroute_TraceError(object sender, TracerouteErrorArgs e)
-    {
-        DisplayStatusMessage(e.ErrorMessage);
-        IsRunning = false;
-    }
-
-    private void Traceroute_TraceComplete(object sender, EventArgs e)
-    {
+        IsCanceling = false;
         IsRunning = false;
     }
 
