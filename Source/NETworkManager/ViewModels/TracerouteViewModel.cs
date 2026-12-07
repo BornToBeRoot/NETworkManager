@@ -485,7 +485,7 @@ public class TracerouteViewModel : ViewModelBase
                 SettingsManager.Current.Traceroute_Timeout,
                 GlobalStaticConfiguration.LimitICMPBuffer(SettingsManager.Current.Traceroute_Buffer),
                 SettingsManager.Current.Traceroute_MaximumHops,
-                true,
+                SettingsManager.Current.Traceroute_DontFragment,
                 SettingsManager.Current.Traceroute_ResolveHostname,
                 SettingsManager.Current.Traceroute_CheckIPApiIPGeolocation
             ));

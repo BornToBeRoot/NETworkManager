@@ -369,6 +369,7 @@ public static class GlobalStaticConfiguration
     public static int Traceroute_MaximumHops => 30;
     public static int Traceroute_Timeout => 4000; // ms
     public static int Traceroute_Buffer => 32; // bytes
+    public static bool Traceroute_DontFragment => true;
     public static bool Traceroute_ResolveHostname => true;
     public static bool Traceroute_CheckIPApiIPGeolocation => false;
     public static bool Traceroute_ShowMap => true;

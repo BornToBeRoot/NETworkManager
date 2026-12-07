@@ -2795,6 +2795,19 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = GlobalStaticConfiguration.Traceroute_Buffer;
 
+    public bool Traceroute_DontFragment
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.Traceroute_DontFragment;
+
     public bool Traceroute_ResolveHostname
     {
         get;
