@@ -448,10 +448,15 @@ public class TracerouteViewModel : ViewModelBase
             {
                 // Canceled, or the lookup failed instead of returning an error (e.g. a broken resolver): the trace
                 // must not stay running
-                if (ex is OperationCanceledException)
+                if (_cancellationTokenSource.IsCancellationRequested)
+                {
                     DisplayStatusMessage(Strings.CanceledByUserMessage, StatusLevel.None);
+                }
                 else
-                    DisplayStatusMessage(ex.Message);
+                {
+                    Log.Error("Error while resolving the host of the trace", ex);
+                    DisplayStatusMessage(ex.GetBaseException().Message);
+                }
 
                 IsCanceling = false;
                 IsRunning = false;
