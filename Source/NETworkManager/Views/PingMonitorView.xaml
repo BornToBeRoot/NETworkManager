@@ -10,6 +10,7 @@
              xmlns:models="clr-namespace:NETworkManager.Models;assembly=NETworkManager.Models"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
              xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+             xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.Utilities.WPF"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:PingMonitorViewModel}">
     <UserControl.Resources>
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
@@ -134,6 +135,18 @@
                         </Rectangle>
                     </MenuItem.Icon>
                 </MenuItem>
+                <MenuItem Header="{x:Static localization:Strings.WebConsole}"
+                          Command="{Binding RedirectDataToApplicationCommand}"
+                          CommandParameter="{x:Static models:ApplicationName.WebConsole}"
+                          Visibility="{Binding IsHttp, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                    <MenuItem.Icon>
+                        <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                            <Rectangle.OpacityMask>
+                                <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=AppWindow}" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                    </MenuItem.Icon>
+                </MenuItem>
                 <Separator />
                 <MenuItem Header="{x:Static localization:Strings.CopyDots}">
                     <MenuItem.Icon>
@@ -143,14 +156,29 @@
                             </Rectangle.OpacityMask>
                         </Rectangle>
                     </MenuItem.Icon>
+                    <MenuItem Header="{x:Static localization:Strings.URL}"
+                              Command="{Binding CopyDataToClipboardCommand}"
+                              CommandParameter="{Binding UrlText}"
+                              Visibility="{Binding IsHttp, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
+                              Style="{StaticResource ResourceKey=CopyMenuItem}" />
                     <MenuItem Header="{x:Static localization:Strings.Hostname}"
                               Command="{Binding CopyDataToClipboardCommand}"
                               CommandParameter="{Binding Hostname}"
                               Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                    <!-- Hidden while an HTTP(S) host has no IP address (no connection yet) -->
                     <MenuItem Header="{x:Static localization:Strings.IPAddress}"
                               Command="{Binding CopyDataToClipboardCommand}"
-                              CommandParameter="{Binding IPAddress}"
-                              Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                              CommandParameter="{Binding ShownIPAddress}">
+                        <MenuItem.Style>
+                            <Style TargetType="{x:Type MenuItem}" BasedOn="{StaticResource CopyMenuItem}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ShownIPAddress}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </MenuItem.Style>
+                    </MenuItem>
                     <MenuItem Header="{x:Static localization:Strings.StatusChange}"
                               Command="{Binding CopyDataToClipboardCommand}"
                               CommandParameter="{Binding StatusTimeText}"
@@ -216,7 +244,7 @@
                 </Grid.ColumnDefinitions>
                 <Rectangle Grid.Column="0" Grid.Row="0"
                            Width="24" Height="24"
-                           ToolTip="{Binding ErrorMessage}"
+                           ToolTip="{Binding ErrorToolTip}"
                            Style="{StaticResource ErrorImageRectangle}"
                            Visibility="{Binding IsErrorMessageDisplayed, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
                 <Rectangle Grid.Column="0" Grid.Row="0"
@@ -271,7 +299,17 @@
                 <TextBlock Grid.Column="2" Grid.Row="0"
                            Text="{Binding Title}"
                            VerticalAlignment="Center"
-                           Style="{StaticResource DefaultTextBlock}" />
+                           Style="{StaticResource DefaultTextBlock}"
+                           Visibility="{Binding IsHttp, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}" />
+                <!-- HTTP: the URL, shortened by the available width ("https://example.com/…/healthz", otherwise trimmed at
+                     the end), the full URL in the tooltip -->
+                <TextBlock Grid.Column="2" Grid.Row="0"
+                           wpfHelpers:UrlTextTrimmingHelper.Url="{Binding Title}"
+                           TextTrimming="CharacterEllipsis"
+                           ToolTip="{Binding TitleToolTip}"
+                           VerticalAlignment="Center"
+                           Style="{StaticResource DefaultTextBlock}"
+                           Visibility="{Binding IsHttp, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
                 <TextBlock Grid.Column="4" Grid.Row="0"
                            VerticalAlignment="Center"
                            Style="{StaticResource DefaultTextBlock}"

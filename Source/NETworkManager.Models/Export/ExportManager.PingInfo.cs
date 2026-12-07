@@ -34,6 +34,23 @@ public static partial class ExportManager
     ];
 
     /// <summary>
+    ///     Exported fields of an HTTP check of a <see cref="PingInfo" /> (URL, status code, reason phrase and content
+    ///     check instead of TTL / bytes). The time is the time to the response headers, empty without a response.
+    /// </summary>
+    private static readonly ExportField<PingInfo>[] PingInfoHTTPExportFields =
+    [
+        new(nameof(PingInfo.Timestamp), x => x.Timestamp),
+        new(nameof(PingInfo.Url), x => x.Url, true),
+        new(nameof(PingInfo.IPAddress), x => x.IPAddress),
+        new(nameof(PingInfo.Hostname), x => x.Hostname, true),
+        new(nameof(PingInfo.Status), x => x.Status),
+        new(nameof(PingInfo.HttpStatusCode), x => x.HttpStatusCode),
+        new(nameof(PingInfo.HttpReasonPhrase), x => x.HttpReasonPhrase, true),
+        new(nameof(PingInfo.ContentCheckFailed), x => x.ContentCheckFailed),
+        new(nameof(PingInfo.Time), x => x.HttpStatusCode != null ? x.Time : null)
+    ];
+
+    /// <summary>
     ///     Method to export objects from type <see cref="PingInfo" /> to a file.
     /// </summary>
     /// <param name="filePath">Path to the export file.</param>
@@ -43,8 +60,12 @@ public static partial class ExportManager
     public static void Export(string filePath, ExportFileType fileType, IReadOnlyList<PingInfo> collection,
         HostMonitorMethod method = HostMonitorMethod.ICMP)
     {
-        Export(filePath, fileType, collection,
-            method == HostMonitorMethod.TCP ? PingInfoTCPExportFields : PingInfoExportFields,
+        Export(filePath, fileType, collection, method switch
+            {
+                HostMonitorMethod.TCP => PingInfoTCPExportFields,
+                HostMonitorMethod.HTTP => PingInfoHTTPExportFields,
+                _ => PingInfoExportFields
+            },
             ApplicationName.PingMonitor);
     }
 }

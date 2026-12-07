@@ -14,6 +14,14 @@ public partial class PingMonitorHostView : IApplicationRequestHandler
         InitializeComponent();
         DataContext = _viewModel;
 
+        // The text as shown, also if it is invalid for the protocol (converted when the protocol is switched)
+        ComboBoxHost.AddHandler(System.Windows.Controls.Primitives.TextBoxBase.TextChangedEvent,
+            new TextChangedEventHandler((_, e) =>
+            {
+                if (e.OriginalSource is TextBox textBox)
+                    _viewModel.SetHostText(textBox.Text);
+            }));
+
         // A host picked from the history gets the options it was last used with (not a typed host)
         ComboBoxPickHelper.OnItemPicked(ComboBoxHost, item =>
         {

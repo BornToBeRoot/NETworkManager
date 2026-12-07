@@ -184,6 +184,26 @@ public class PingInfo
     public int? Port { get; set; }
 
     /// <summary>
+    ///     URL of an HTTP check (Ping Monitor), null for other methods.
+    /// </summary>
+    public string Url { get; set; }
+
+    /// <summary>
+    ///     Status code of the response of an HTTP check, null without a response.
+    /// </summary>
+    public int? HttpStatusCode { get; set; }
+
+    /// <summary>
+    ///     Reason phrase of the response of an HTTP check (e.g. "Service Unavailable"), null without a response.
+    /// </summary>
+    public string HttpReasonPhrase { get; set; }
+
+    /// <summary>
+    ///     True if the content check of an HTTP check failed (the status code was in the success list).
+    /// </summary>
+    public bool ContentCheckFailed { get; set; }
+
+    /// <summary>
     ///     IP address as an integer.
     /// </summary>
     public int IPAddressInt32 => IPAddress is { AddressFamily: AddressFamily.InterNetwork }

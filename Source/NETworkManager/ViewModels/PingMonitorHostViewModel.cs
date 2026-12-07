@@ -246,30 +246,164 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     ///     Gets the methods to check the hosts with (drop-down of the input).
     /// </summary>
     public IReadOnlyList<HostMonitorMethod> HostMonitorMethods { get; } =
-        [HostMonitorMethod.ICMP, HostMonitorMethod.TCP];
+        [HostMonitorMethod.ICMP, HostMonitorMethod.TCP, HostMonitorMethod.HTTP];
+
+    private HostMonitorMethod _method = SettingsManager.Current.PingMonitor_Method;
 
     /// <summary>
     ///     Gets or sets the method of the checks of the hosts to add. The method used to add the hosts is remembered
-    ///     (setting), it is the default of the next input.
+    ///     (setting), it is the default of the next input. Switched by the user (drop-down), the input follows: hosts
+    ///     become URLs for HTTP(S) and URLs hosts for ICMP / TCP (see <see cref="SetMethod" />).
     /// </summary>
     public HostMonitorMethod Method
     {
-        get;
-        set
-        {
-            if (value == field)
-                return;
+        get => _method;
+        set => SetMethod(value, true);
+    }
 
-            field = value;
-            OnPropertyChanged();
-            OnPropertyChanged(nameof(IsTcp));
+    /// <summary>
+    ///     Sets the method of the checks.
+    /// </summary>
+    /// <param name="value">Method.</param>
+    /// <param name="convertInput">Convert the input to the method (switched by the user), false if the input is set
+    ///     with the method (profile, history, other tools).</param>
+    private void SetMethod(HostMonitorMethod value, bool convertInput)
+    {
+        if (value == _method)
+            return;
+
+        var previous = _method;
+
+        // The input as shown (an input that is invalid for the previous protocol never reached Host)
+        var input = _hostText ?? Host;
+
+        _method = value;
+        OnPropertyChanged(nameof(Method));
+        OnPropertyChanged(nameof(IsTcp));
+        OnPropertyChanged(nameof(IsHttp));
+
+        // Only if every entry converts (e.g. not a subnet), not while hosts are added
+        // The input of a profile switched to HTTP(S): the URL of the profile
+        if (convertInput && !IsRunning && !IsCanceling && value == HostMonitorMethod.HTTP &&
+            _profileUrl is { } profileUrl && profileUrl.Host == input && !string.IsNullOrEmpty(profileUrl.Url))
+        {
+            if (_groupHost == input)
+                _groupHost = profileUrl.Url;
+
+            if (_profileHttpOptions is { } options && options.Host == input)
+                _profileHttpOptions = (profileUrl.Url, options.Options);
+
+            if (_profilePort is { } profilePort && profilePort.Host == input)
+                _profilePort = (profileUrl.Url, profilePort.Port);
+
+            Host = profileUrl.Url;
+
+            return;
         }
-    } = SettingsManager.Current.PingMonitor_Method;
+
+        if (convertInput && !IsRunning && !IsCanceling &&
+            PingMonitorHostHelper.TryConvertInput(input, previous, value,
+                previous == HostMonitorMethod.TCP &&
+                PingMonitorPortProfile.TryResolvePort(Port, SettingsManager.Current.PingMonitor_PortProfiles,
+                    out var tcpPort)
+                    ? tcpPort
+                    : null, out var converted, out var port))
+        {
+            // The group, the URL and the HTTP options of a profile stay with its converted input (e.g. its URL
+            // "https://pve-01:8006/health" -> ICMP "pve-01" -> HTTP(S) the URL again, not "https://pve-01")
+            if (_groupHost == input)
+                _groupHost = converted;
+
+            if (_profileUrl is { } profileUrlToConvert &&
+                (profileUrlToConvert.Host == input ||
+                 previous == HostMonitorMethod.HTTP && profileUrlToConvert.Url == input))
+                _profileUrl = (converted, profileUrlToConvert.Url);
+
+            if (_profileHttpOptions is { } profileOptions && profileOptions.Host == input)
+                _profileHttpOptions = (converted, profileOptions.Options);
+
+            if (_profilePort is { } profilePortToConvert && profilePortToConvert.Host == input)
+                _profilePort = (converted, profilePortToConvert.Port);
+
+            if (_portWarning is { } portWarningToConvert && portWarningToConvert.Host == input)
+                _portWarning = (converted, portWarningToConvert.Port, portWarningToConvert.Message);
+
+            Host = converted;
+
+            if (port is { } urlPort)
+                Port = urlPort.ToString(CultureInfo.InvariantCulture);
+
+            SetProfilePort(value, converted);
+
+            return;
+        }
+
+        // Switched by the user: the input as shown is validated for the method (hosts or URLs) - not the last valid
+        // input. Set by code (profile, history, other tools): the input was just set, it is only validated again.
+        if (convertInput && Host != input)
+            Host = input;
+        else
+            OnPropertyChanged(nameof(Host));
+
+        if (convertInput && !IsRunning && !IsCanceling)
+            SetProfilePort(value, input);
+    }
+
+    /// <summary>
+    ///     Sets the port of the TCP options of the profile (or its group) if the protocol of its input was switched to
+    ///     TCP (it wins over the port of a converted URL).
+    /// </summary>
+    /// <param name="method">Method the protocol was switched to.</param>
+    /// <param name="host">Input after the switch.</param>
+    private void SetProfilePort(HostMonitorMethod method, string host)
+    {
+        if (method == HostMonitorMethod.TCP && _profilePort is { } profilePort && profilePort.Host == host)
+            Port = profilePort.Port;
+    }
 
     /// <summary>
     ///     Gets whether the hosts are checked with TCP (the ports input is enabled).
     /// </summary>
     public bool IsTcp => Method == HostMonitorMethod.TCP;
+
+    /// <summary>
+    ///     Gets whether URLs are checked with HTTP(S) (the input takes URLs, a pasted URL is not converted to its host).
+    /// </summary>
+    public bool IsHttp => Method == HostMonitorMethod.HTTP;
+
+    /// <summary>
+    ///     Text of the host input as shown, also if it is invalid for the protocol (the binding of <see cref="Host" />
+    ///     only gets valid input). Set by the view; used when the protocol is switched, so the shown text is converted
+    ///     (not the last valid input, e.g. "https" while "https://example.com" is typed with ICMP).
+    /// </summary>
+    private string _hostText;
+
+    /// <summary>
+    ///     Sets the text of the host input as shown (see <see cref="_hostText" />).
+    /// </summary>
+    /// <param name="text">Text of the input.</param>
+    public void SetHostText(string text)
+    {
+        _hostText = text;
+    }
+
+    /// <summary>
+    ///     Options of the HTTP checks of the profile (or its group) for the next start, null for the settings. Only used
+    ///     while the input of the profile is unchanged; cleared when another input is set.
+    /// </summary>
+    private (string Host, HttpCheckOptions Options)? _profileHttpOptions;
+
+    /// <summary>
+    ///     URL of the profile that was added with ICMP / TCP (its host in the input), used if the protocol is switched to
+    ///     HTTP(S) (e.g. "https://{{Host}}:8006/health" -> "https://pve-01:8006/health" instead of "https://pve-01").
+    /// </summary>
+    private (string Host, string Url)? _profileUrl;
+
+    /// <summary>
+    ///     Port of the TCP options of the profile (or its group) for its input, used for TCP, also if the protocol is
+    ///     switched to TCP after the profile was selected. Cleared when another input is set.
+    /// </summary>
+    private (string Host, string Port)? _profilePort;
 
     private readonly InputSuggestions _portSuggestions = InputSuggestions.ForPingMonitorPort();
 
@@ -700,7 +834,7 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     private bool MatchesFilter(PingMonitorViewModel host)
     {
         return PingMonitorHostFilter.Matches(host, ShowUp, ShowDown, ShowPaused, HostsSearch, host.Title,
-            host.IPAddress.ToString(), host.Hostname, host.Group, host.MethodText);
+            host.ShownIPAddress?.ToString(), host.Hostname, host.Group, host.MethodText);
     }
 
     /// <summary>
@@ -786,14 +920,15 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         if (!SetHost(host))
             return;
 
-        if (string.IsNullOrWhiteSpace(port))
+        // A port: TCP; only http(s) URLs (e.g. "ping https://borntoberoot.net/health"): HTTP(S); otherwise ICMP
+        if (!string.IsNullOrWhiteSpace(port))
         {
-            Method = HostMonitorMethod.ICMP;
+            SetMethod(HostMonitorMethod.TCP, false);
+            Port = port;
         }
         else
         {
-            Method = HostMonitorMethod.TCP;
-            Port = port;
+            SetMethod(HttpUrlHelper.TryParseList(host, out _) ? HostMonitorMethod.HTTP : HostMonitorMethod.ICMP, false);
         }
 
         if (start)
@@ -807,24 +942,45 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     /// <param name="start">Starts the ping monitor. If false, the host is only filled in.</param>
     public void AddHost(ProfileInfo profile, bool start = true)
     {
-        if (!SetHost(profile.PingMonitor_Host, profile.Group))
+        // Protocol of the profile or of its group (if overridden), otherwise the input is kept (like the DNS server of
+        // DNS Lookup)
+        var method = NETworkManager.Profiles.Application.PingMonitor.GetMethod(profile);
+
+        // HTTP(S): the URL of the profile ("https://" + the host if it has none)
+        var isHttp = (method ?? Method) == HostMonitorMethod.HTTP;
+
+        if (!SetHost(isHttp ? NETworkManager.Profiles.Application.PingMonitor.GetUrl(profile) : profile.PingMonitor_Host,
+                profile.Group))
             return;
 
-        // Protocol and port of the profile or of its group (if overridden), otherwise the input is kept (like the DNS
-        // server of DNS Lookup)
-        var (method, port) =
-            NETworkManager.Profiles.Application.PingMonitor.GetMethodAndPort(profile, out var portProfileNotFound);
-
         if (method is { } profileMethod)
-            Method = profileMethod;
+            SetMethod(profileMethod, false);
 
-        // TCP without a port (port profile not found and no saved port): the port has to be entered (validation)
-        if (method == HostMonitorMethod.TCP)
-            Port = port ?? string.Empty;
+        // Its URL if the protocol is switched to HTTP(S) before the start, also back to HTTP(S) after a switch to ICMP /
+        // TCP (the host of a converted URL is set in SetMethod)
+        _profileUrl = (isHttp ? null : Host, NETworkManager.Profiles.Application.PingMonitor.GetUrl(profile));
+
+        // Options of the HTTP checks of the profile or its group, otherwise the settings (also if the protocol is
+        // switched to HTTP(S) before the start, see SetMethod)
+        if (NETworkManager.Profiles.Application.PingMonitor.GetHttpOptionsOverride(profile) is { } httpOptions)
+            _profileHttpOptions = (Host, httpOptions);
+
+        // Port of the TCP options of the profile or its group, otherwise the port of the input is kept (also with the
+        // protocol TCP). Used for TCP, also if the protocol is switched to TCP before the start (see SetMethod). A port
+        // profile that can't be found and no saved port: the port has to be entered (validation)
+        var port = NETworkManager.Profiles.Application.PingMonitor.GetPort(profile, out var portProfileNotFound);
+
+        if (port != null || portProfileNotFound)
+        {
+            _profilePort = (Host, port ?? string.Empty);
+
+            if (Method == HostMonitorMethod.TCP)
+                Port = port ?? string.Empty;
+        }
 
         // The saved port is used: say so
         _portWarning = portProfileNotFound && port != null
-            ? (Host, Port, Strings.PingMonitorPortProfileOfProfileNotFoundMessage)
+            ? (Host, port, Strings.PingMonitorPortProfileOfProfileNotFoundMessage)
             : null;
 
         if (start)
@@ -865,7 +1021,12 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         if (HostHistoryOptions.Find(SettingsManager.Current.PingMonitor_HostHistoryOptions, host) is not { } options)
             return;
 
-        Method = options.Method;
+        // The picked entry (e.g. a URL picked while the protocol is ICMP): the binding doesn't set an input that is
+        // invalid for the current protocol, so it is set here, then validated with its protocol
+        _hostText = host;
+        Host = host;
+
+        SetMethod(options.Method, false);
 
         // A port profile that was renamed or deleted since keeps the current port
         if (options.Method == HostMonitorMethod.TCP &&
@@ -893,10 +1054,15 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
         _group = group;
         _groupHost = host;
 
-        // A warning of a previous profile doesn't apply to the new input (set again by AddHost(ProfileInfo))
+        // A warning / HTTP options of a previous profile don't apply to the new input (set again by
+        // AddHost(ProfileInfo))
         _portWarning = null;
+        _profileHttpOptions = null;
+        _profileUrl = null;
+        _profilePort = null;
 
         Host = host;
+        _hostText = host;
 
         return true;
     }
@@ -933,6 +1099,19 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
             ? warning.Message
             : null;
         _portWarning = null;
+
+        // HTTP(S): URLs instead of hosts
+        if (method == HostMonitorMethod.HTTP)
+        {
+            var httpOptions = _profileHttpOptions is { } profileOptions && profileOptions.Host == input
+                ? profileOptions.Options
+                : null;
+            _profileHttpOptions = null;
+
+            await StartHttp(input, group, httpOptions);
+
+            return;
+        }
 
         // TCP: one port (a port profile is replaced by its port); ICMP has no port (0). The input is validated, but a
         // port profile may have been renamed or deleted since.
@@ -1106,10 +1285,139 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
             await Task.Delay(25);
         }
 
-        // Also if every host was already monitored (nothing to correct)
+        // Also if every host was already monitored (nothing to correct). The URL and HTTP options of the profile are
+        // used up with its input.
         Host = string.Empty;
         _group = null;
         _groupHost = null;
+        _profileUrl = null;
+        _profilePort = null;
+        _profileHttpOptions = null;
+
+        IsCanceling = false;
+        IsRunning = false;
+    }
+
+    /// <summary>
+    ///     Adds the URL(s) of the input (HTTP checks) and starts them. The names are not resolved here: the HTTP client
+    ///     resolves them on every new connection, the IP address it connected to is shown by the host.
+    /// </summary>
+    /// <param name="input">URL(s) of the input.</param>
+    /// <param name="group">Group to add the hosts to.</param>
+    /// <param name="httpOptions">Options of the profile or its group, null for the settings.</param>
+    private async Task StartHttp(string input, string group, HttpCheckOptions httpOptions)
+    {
+        if (!HttpUrlHelper.TryParseList(input, out var urls))
+        {
+            StatusMessage = Strings.EnterValidUrls;
+            StatusMessageLevel = StatusLevel.Error;
+            IsStatusMessageDisplayed = true;
+
+            return;
+        }
+
+        IsStatusMessageDisplayed = false;
+        IsRunning = true;
+
+        _cancellationTokenSource?.Dispose();
+        _cancellationTokenSource = new CancellationTokenSource();
+
+        // URLs already monitored in the group are skipped (the same URL in another group is added)
+        var (urlsToAdd, alreadyMonitored) = PingMonitorHostHelper.SplitAlreadyMonitored(urls,
+            Hosts.Where(x => x.Group == group && x.ViewModel.Url != null).Select(x => x.ViewModel.Url));
+
+        if (urlsToAdd.Count > GlobalStaticConfiguration.PingMonitor_MaxHostCount)
+        {
+            ShowTooManyHostsMessage(urlsToAdd.Count);
+
+            // The input is kept to be corrected: so are the options of its profile (like on cancel below)
+            if (httpOptions != null)
+                _profileHttpOptions = (input, httpOptions);
+
+            IsRunning = false;
+
+            return;
+        }
+
+        if (alreadyMonitored.Count > 0)
+            AddStatusMessage(
+                $"{Strings.TheFollowingHostsAreAlreadyMonitoredInThisGroup} {string.Join(", ", alreadyMonitored)}",
+                StatusLevel.None);
+
+        // No name resolution here: the request resolves the name (also a name only the proxy can resolve), the IP
+        // address it connected to is shown by the host (tooltip of the title)
+        var toAdd = urlsToAdd.Select(url => (url, hostname: url.HostNameType == UriHostNameType.IPv6
+            ? url.IdnHost.Trim('[', ']')
+            : url.IdnHost)).ToList();
+
+        // Every URL is already monitored: nothing to add, nothing to correct
+        if (toAdd.Count == 0)
+        {
+            Host = string.Empty;
+            _group = null;
+            _groupHost = null;
+            _profileUrl = null;
+            _profilePort = null;
+
+            IsCanceling = false;
+            IsRunning = false;
+
+            return;
+        }
+
+        // Ask before adding many URLs, like many hosts (the ping command can't be executed while the dialog is open)
+        if (toAdd.Count > GlobalStaticConfiguration.PingMonitor_ConfirmHostCount &&
+            !await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow, Strings.PingMonitor,
+                string.Format(Strings.PingMonitorManyHostsMessage, toAdd.Count.ToString("N0")),
+                ChildWindowIcon.Warn, Strings.Add))
+        {
+            if (httpOptions != null)
+                _profileHttpOptions = (input, httpOptions);
+
+            IsCanceling = false;
+            IsRunning = false;
+
+            return;
+        }
+
+        // Add the URL(s) to the history, with the protocol (restored when the entry is selected from the history)
+        ListHelper.Modify(SettingsManager.Current.PingMonitor_HostHistory, input,
+            SettingsManager.Current.General_HistoryListEntries);
+
+        HostHistoryOptions.Set(SettingsManager.Current.PingMonitor_HostHistoryOptions,
+            SettingsManager.Current.PingMonitor_HostHistory,
+            new PingMonitorHostHistoryInfo(input, HostMonitorMethod.HTTP, null));
+
+        SettingsManager.Current.PingMonitor_Method = HostMonitorMethod.HTTP;
+
+        foreach (var (url, hostname) in toAdd)
+        {
+            if (_cancellationTokenSource.IsCancellationRequested)
+            {
+                // The input is kept: the rest is added with the options of its profile on the next start
+                if (httpOptions != null)
+                    _profileHttpOptions = (input, httpOptions);
+
+                UserHasCanceled();
+
+                return;
+            }
+
+            // Without an IP address (see above); the host of the URL as hostname (no PTR lookup)
+            var hostView = new PingMonitorView(Guid.NewGuid(), RemoveHostByGuid, (null, hostname), group,
+                HostMonitorMethod.HTTP, 0, url, httpOptions);
+
+            Hosts.Add(hostView);
+            hostView.Start();
+
+            await Task.Delay(25);
+        }
+
+        Host = string.Empty;
+        _group = null;
+        _groupHost = null;
+        _profileUrl = null;
+        _profilePort = null;
 
         IsCanceling = false;
         IsRunning = false;
@@ -1234,7 +1542,9 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
                 ScheduleStatusUpdate();
                 break;
             // The PTR record was resolved after the host was added: the search may match it now
-            case nameof(PingMonitorViewModel.Title) or nameof(PingMonitorViewModel.Hostname):
+            // An HTTP host gets its IP address with the first connection
+            case nameof(PingMonitorViewModel.Title) or nameof(PingMonitorViewModel.Hostname)
+                or nameof(PingMonitorViewModel.ShownIPAddress):
                 if (!string.IsNullOrWhiteSpace(HostsSearch) && !_refilterTimer.IsEnabled)
                     _refilterTimer.Start();
                 break;
@@ -1334,13 +1644,21 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
             // The hosts that are down first (what needs attention), then by IP address
             changes.Sort((x, y) => x.IsUp != y.IsUp
                 ? x.IsUp.CompareTo(y.IsUp)
-                : IPAddressHelper.CompareIPAddresses(x.Host.IPAddress, y.Host.IPAddress));
+                : x.Host.IPAddress != null && y.Host.IPAddress != null
+                    ? IPAddressHelper.CompareIPAddresses(x.Host.IPAddress, y.Host.IPAddress)
+                    // HTTP (no fixed IP address): by the URL, after the hosts
+                    : (x.Host.IPAddress == null).CompareTo(y.Host.IPAddress == null) is var order and not 0
+                        ? order
+                        : string.Compare(x.Host.NotificationHostDisplay, y.Host.NotificationHostDisplay,
+                            StringComparison.OrdinalIgnoreCase));
 
             // "10.0.0.5 (server) · Down", the hosts that don't fit as "(+47 more) · Down"
             var lines = changes.Select(x => GetNotificationLine(
-                JoinNotificationText(
-                    NotificationLine.FormatHost(x.Host.IPAddress, DNSClientHelper.SanitizeHostname(x.Host.Hostname)),
-                    x.Host.NotificationPort),
+                x.Host.Url != null
+                    ? x.Host.UrlText
+                    : JoinNotificationText(
+                        NotificationLine.FormatHost(x.Host.IPAddress, DNSClientHelper.SanitizeHostname(x.Host.Hostname)),
+                        x.Host.NotificationPort),
                 x.IsUp)).ToList();
 
             // The group if all hosts are in the same group, otherwise the tool

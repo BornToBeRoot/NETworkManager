@@ -20,7 +20,7 @@ command @profile
 ```
 
 - **Command:** Name or alias of the feature (e.g. `dnslookup` or `dns`), see [Commands](#commands). Without a target, the feature is only opened.
-- **Target:** Host(s), IP range, query or URL, depending on the feature. Lists are separated with `;` as everywhere in NETworkManager, spaces around `;` are allowed (e.g. `ping 10.0.0.1; 10.0.0.2`). A URL as target of a command that takes a host is converted to its host (e.g. `trace https://borntoberoot.net/docs` traces `borntoberoot.net`).
+- **Target:** Host(s), IP range, query or URL, depending on the feature. Lists are separated with `;` as everywhere in NETworkManager, spaces around `;` are allowed (e.g. `ping 10.0.0.1; 10.0.0.2`). A URL as target of a command that takes a host is converted to its host (e.g. `trace https://borntoberoot.net/docs` traces `borntoberoot.net`) - except http(s) URLs for the Ping Monitor, which checks them with HTTP(S) (`ping https://borntoberoot.net/health`, or its host with `ping https://borntoberoot.net/health icmp`).
 - **Argument** and **type:** Additional values of some features (e.g. DNS server and record type of the DNS lookup), in any order after the target. A value with spaces is written in quotes (e.g. `dns borntoberoot.net "Google Public DNS" aaaa`).
 - **Profile:** `@` at the beginning of the target, followed by the name of a profile, runs the profile with its settings (e.g. `rdp @server-01`). Only profiles that are enabled for the feature can be used. The name can contain spaces (e.g. `rdp @Web Server 01`). If several profiles have the same name, an error is shown; select the profile in the [suggestions](#suggestions), which show its group.
 
@@ -33,7 +33,7 @@ The input is validated like the input field of the feature (e.g. a valid host or
 | [`networkinterface`](./application/network-interface.md#run-command) |                    | `[@profile]`                        | `networkinterface @home`                 |
 | [`ipscanner`](./application/ip-scanner.md#run-command)               | `ipscan`           | `<range>`                           | `ipscan 10.0.0.0/24`                     |
 | [`portscanner`](./application/port-scanner.md#run-command)           | `portscan`         | `<hosts> <ports\|port profiles>`    | `portscan 10.0.0.1 webserver;22`         |
-| [`pingmonitor`](./application/ping-monitor.md#run-command)           | `ping`             | `<hosts> [<port>\|<port profile>]`   | `ping 10.0.0.1; 10.0.0.2`, `ping 10.0.0.1 443`, `ping 10.0.0.1 https` |
+| [`pingmonitor`](./application/ping-monitor.md#run-command)           | `ping`             | `<hosts\|URL> [<port>\|<port profile>] [icmp\|tcp\|http\|https]`   | `ping 10.0.0.1; 10.0.0.2`, `ping 10.0.0.1 443`, `ping https://borntoberoot.net/health`, `ping proxmox-01 https 8006` |
 | [`traceroute`](./application/traceroute.md#run-command)              | `trace`, `tracert` | `<host>`                            | `trace borntoberoot.net`                 |
 | [`dnslookup`](./application/dns-lookup.md#run-command)               | `dns`, `nslookup`  | `<hosts> [server] [type]`           | `dns borntoberoot.net 1.1.1.1 aaaa`      |
 | [`remotedesktop`](./application/remote-desktop.md#run-command)       | `rdp`, `mstsc`     | `<host[:port]>`                     | `rdp server-01`                          |
@@ -79,7 +79,7 @@ A command always has priority (e.g. `web` is the Web Console). A list (e.g. `10.
 
 - **Icon:** The icon of the recognized feature is shown in front of the input.
 - **Syntax:** Below the input, the syntax of the command is shown; the part that is being typed is highlighted (e.g. `[DNS server]`). After the target, the argument comes before the type (e.g. DNS server, then record type), unless a complete type is typed (e.g. `aaaa`).
-- **Values:** The values as they were understood are shown (e.g. `Hosts: borntoberoot.net` · `DNS server: 1.1.1.1` · `Type: AAAA`). The Ping Monitor also shows the protocol that follows from the port, which is not typed (`ping 1.1.1.1` → `Protocol: icmp`, `ping 1.1.1.1 443` → `Protocol: tcp`).
+- **Values:** The values as they were understood are shown (e.g. `Hosts: borntoberoot.net` · `DNS server: 1.1.1.1` · `Type: AAAA`). The Ping Monitor also shows the protocol that follows from the input if none is typed (`ping 1.1.1.1` → `Protocol: icmp`, `ping 1.1.1.1 443` → `Protocol: tcp`, `ping https://borntoberoot.net` → `URL: https://borntoberoot.net · Protocol: https`).
 - **Validation:** While typing, what `Enter` runs is validated: a green check mark for valid input, or a red warning icon with the error as tooltip (e.g. an invalid host). If `Enter` is pressed with an invalid input, the dialog stays open and the tooltip with the error is shown until the next key.
 - **Size:** The dialog and the suggestions use more space in a large window.
 

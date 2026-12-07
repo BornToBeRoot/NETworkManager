@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Buffers;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -66,7 +68,7 @@ public static partial class WebPageResolver
     {
         // The timeout of each request is set with its cancellation token
         Timeout = Timeout.InfiniteTimeSpan,
-        DefaultRequestHeaders = { { "User-Agent", "NETworkManager" } }
+        DefaultRequestHeaders = { { "User-Agent", HttpClientHelper.UserAgent } }
     };
 
     /// <summary>
@@ -213,7 +215,7 @@ public static partial class WebPageResolver
                         CleanHeaderValue(location.ToString()), certificate);
                 }
 
-                var content = await ReadContentAsync(response, linkedCts.Token).ConfigureAwait(false);
+                var content = await ReadContentAsync(response, MaxContentLength, linkedCts.Token).ConfigureAwait(false);
 
                 var title = ParseTitle(Decode(content, response.Content.Headers.ContentType?.CharSet));
 
@@ -267,27 +269,45 @@ public static partial class WebPageResolver
     }
 
     /// <summary>
-    ///     Reads the content of the response, at most <see cref="MaxContentLength" /> bytes.
+    ///     Reads the content of the response, at most <paramref name="maxLength" /> bytes (also used by the HTTP check
+    ///     of the Ping Monitor, see <see cref="HTTPHostMonitorProbe" />).
     /// </summary>
-    private static async Task<byte[]> ReadContentAsync(HttpResponseMessage response,
+    /// <param name="response">Response to read the content of.</param>
+    /// <param name="maxLength">Maximum number of bytes to read, the rest is ignored.</param>
+    /// <param name="cancellationToken">Token to cancel the read.</param>
+    /// <returns>Content, at most <paramref name="maxLength" /> bytes.</returns>
+    internal static async Task<byte[]> ReadContentAsync(HttpResponseMessage response, int maxLength,
         CancellationToken cancellationToken)
     {
         await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
 
-        var buffer = new byte[MaxContentLength];
-        var length = 0;
+        // Grows with the content, up to maxLength: the length is often unknown (chunked, or a compressed response that
+        // is decompressed), and a small health page checked every few seconds shouldn't allocate maxLength each time
+        using var content = new MemoryStream(response.Content.Headers.ContentLength is { } contentLength and >= 0
+            ? (int)Math.Min(contentLength, maxLength)
+            : 0);
+        var buffer = ArrayPool<byte>.Shared.Rent(16 * 1024);
 
-        while (length < buffer.Length)
+        try
         {
-            var read = await stream.ReadAsync(buffer.AsMemory(length), cancellationToken).ConfigureAwait(false);
+            while (content.Length < maxLength)
+            {
+                var read = await stream
+                    .ReadAsync(buffer.AsMemory(0, (int)Math.Min(buffer.Length, maxLength - content.Length)),
+                        cancellationToken).ConfigureAwait(false);
 
-            if (read == 0)
-                break;
+                if (read == 0)
+                    break;
 
-            length += read;
+                content.Write(buffer, 0, read);
+            }
+        }
+        finally
+        {
+            ArrayPool<byte>.Shared.Return(buffer);
         }
 
-        return buffer[..length];
+        return content.ToArray();
     }
 
     /// <summary>

@@ -9,6 +9,10 @@ public abstract class ViewModelBase : PropertyChangedBase
 
     private static void CopyDataToClipboardAction(object data)
     {
+        // E.g. a value that isn't known yet
+        if (data == null)
+            return;
+
         ClipboardHelper.SetClipboard(data.ToString());
     }
 }

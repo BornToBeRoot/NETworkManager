@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using System.Net;
 using NETworkManager.Models.Network;
@@ -65,5 +66,91 @@ public class PingMonitorHostHelperTests
         var (hostsToAdd, _) = PingMonitorHostHelper.SplitAlreadyMonitored([(A, "a"), (A, "alias")], [B]);
 
         Assert.Equal(2, hostsToAdd.Count);
+    }
+
+    [Fact]
+    public void Urls_MonitoredUrlIsSkippedAndInputDuplicatesAreAddedOnce()
+    {
+        var (urlsToAdd, alreadyMonitored) = PingMonitorHostHelper.SplitAlreadyMonitored(
+            [new Uri("https://example.com/"), new Uri("https://example.com/api"), new Uri("HTTPS://EXAMPLE.com/api")],
+            [new Uri("https://example.com")]);
+
+        Assert.Equal([new Uri("https://example.com/api")], urlsToAdd);
+        Assert.Equal([new Uri("https://example.com/")], alreadyMonitored);
+    }
+
+    [Fact]
+    public void Urls_TrailingSlashOfAPathIsAnotherUrl()
+    {
+        // "/health" and "/health/" can be different resources
+        var (urlsToAdd, alreadyMonitored) = PingMonitorHostHelper.SplitAlreadyMonitored(
+            [new Uri("https://example.com/health/")], [new Uri("https://example.com/health")]);
+
+        Assert.Equal([new Uri("https://example.com/health/")], urlsToAdd);
+        Assert.Empty(alreadyMonitored);
+    }
+
+    [Fact]
+    public void Urls_SameHostOtherPathOrPortIsAdded()
+    {
+        var (urlsToAdd, alreadyMonitored) = PingMonitorHostHelper.SplitAlreadyMonitored(
+            [new Uri("https://example.com:8006/"), new Uri("http://example.com/")], [new Uri("https://example.com")]);
+
+        Assert.Equal(2, urlsToAdd.Count);
+        Assert.Empty(alreadyMonitored);
+    }
+
+    [Theory]
+    [InlineData("server-01", HostMonitorMethod.ICMP, null, "https://server-01")]
+    [InlineData("10.0.0.1; server-01", HostMonitorMethod.ICMP, null, "https://10.0.0.1; https://server-01")]
+    [InlineData("2001:db8::1", HostMonitorMethod.ICMP, null, "https://[2001:db8::1]")]
+    [InlineData("server-01", HostMonitorMethod.TCP, 80, "http://server-01")]
+    [InlineData("server-01", HostMonitorMethod.TCP, 443, "https://server-01")]
+    [InlineData("server-01", HostMonitorMethod.TCP, 8006, "https://server-01")]
+    [InlineData("server-01", HostMonitorMethod.TCP, 22, "https://server-01")]
+    public void ConvertInput_HostsToUrls(string input, HostMonitorMethod from, int? tcpPort, string expected)
+    {
+        Assert.True(PingMonitorHostHelper.TryConvertInput(input, from, HostMonitorMethod.HTTP, tcpPort, out var converted,
+            out _));
+        Assert.Equal(expected, converted);
+    }
+
+    [Theory]
+    [InlineData("10.0.0.0/24")]
+    [InlineData("10.0.0.1-10")]
+    [InlineData("server-01; !10.0.0.1")]
+    [InlineData("10.0.[0-1].1")]
+    public void ConvertInput_RangesAreKept(string input)
+    {
+        Assert.False(PingMonitorHostHelper.TryConvertInput(input, HostMonitorMethod.ICMP, HostMonitorMethod.HTTP, null,
+            out _, out _));
+    }
+
+    [Fact]
+    public void ConvertInput_UrlsToHostsAndPort()
+    {
+        Assert.True(PingMonitorHostHelper.TryConvertInput("https://example.com:8006/test; https://EXAMPLE.com:8006/x",
+            HostMonitorMethod.HTTP, HostMonitorMethod.TCP, null, out var converted, out var port));
+        Assert.Equal("example.com", converted);
+        Assert.Equal(8006, port);
+
+        Assert.True(PingMonitorHostHelper.TryConvertInput("https://a.example; http://b.example", HostMonitorMethod.HTTP,
+            HostMonitorMethod.TCP, null, out converted, out port));
+        Assert.Equal("a.example; b.example", converted);
+        Assert.Null(port);
+
+        Assert.True(PingMonitorHostHelper.TryConvertInput("https://[2001:db8::1]/", HostMonitorMethod.HTTP,
+            HostMonitorMethod.ICMP, null, out converted, out port));
+        Assert.Equal("2001:db8::1", converted);
+        Assert.Null(port);
+    }
+
+    [Fact]
+    public void ConvertInput_IcmpTcpAndInvalidUrlsAreKept()
+    {
+        Assert.False(PingMonitorHostHelper.TryConvertInput("server-01", HostMonitorMethod.ICMP, HostMonitorMethod.TCP, 443,
+            out _, out _));
+        Assert.False(PingMonitorHostHelper.TryConvertInput("https://a.example; server-01", HostMonitorMethod.HTTP,
+            HostMonitorMethod.ICMP, null, out _, out _));
     }
 }

@@ -13,5 +13,10 @@ public enum HostMonitorMethod
     /// <summary>
     ///     TCP connect to a port (TCP ping), e.g. for hosts that block ICMP.
     /// </summary>
-    TCP
+    TCP,
+
+    /// <summary>
+    ///     HTTP(S) request to a URL, e.g. to check a web service.
+    /// </summary>
+    HTTP
 }

@@ -21,6 +21,7 @@
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:PingMonitorHostViewModel}">
     <UserControl.Resources>
         <converters:BooleanReverseConverter x:Key="BooleanReverseConverter" />
+        <converters:HostMonitorMethodToStringConverter x:Key="HostMonitorMethodToStringConverter" />
         <converters:PingMonitorProfileCheckConverter x:Key="PingMonitorProfileCheckConverter" />
         <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
@@ -195,23 +196,46 @@
                                         <ColumnDefinition Width="Auto" />
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Grid.Row="0"
-                                               Text="{x:Static Member=localization:Strings.Host}"
-                                               Style="{DynamicResource ResourceKey=DefaultTextBlock}"
-                                               VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="0" Grid.Row="0" VerticalAlignment="Center">
+                                        <TextBlock.Style>
+                                            <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource ResourceKey=DefaultTextBlock}">
+                                                <Setter Property="Text" Value="{x:Static Member=localization:Strings.Host}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Path=IsHttp}" Value="True">
+                                                        <Setter Property="Text" Value="{x:Static Member=localization:Strings.URL}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                    <!-- Hosts for ICMP / TCP, URLs for HTTP(S): validation, watermark and the conversion of a pasted URL follow the protocol -->
                                     <ComboBox Grid.Column="1" Grid.Row="0" Margin="10,0"
-                                              controls:PasteBehavior.ConvertUrlsToHosts="True"
+                                              controls:PasteBehavior.ConvertUrlsToHosts="{Binding Path=IsHttp, Converter={StaticResource BooleanReverseConverter}}"
                                               x:Name="ComboBoxHost"
                                               ItemsSource="{Binding Path=HostHistoryView}"
-                                              mah:TextBoxHelper.Watermark="{x:Static Member=localization:StaticStrings.ExampleHostRange}" FontFamily="{StaticResource Fonts.Family.Mono}"
+                                              FontFamily="{StaticResource Fonts.Family.Mono}"
                                               IsReadOnly="{Binding Path=IsRunning}"
-                                              controls:PasteBehavior.ConvertMultilineToSemicolon="True"
-                                              Style="{StaticResource ResourceKey=HistoryComboBox}">
+                                              controls:PasteBehavior.ConvertMultilineToSemicolon="True">
+                                        <ComboBox.Style>
+                                            <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource ResourceKey=HistoryComboBox}">
+                                                <Setter Property="mah:TextBoxHelper.Watermark" Value="{x:Static Member=localization:StaticStrings.ExampleHostRange}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Path=IsHttp}" Value="True">
+                                                        <Setter Property="mah:TextBoxHelper.Watermark" Value="{x:Static Member=localization:StaticStrings.ExampleHttpUrls}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ComboBox.Style>
                                         <ComboBox.Text>
                                             <Binding Path="Host" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                                                 <Binding.ValidationRules>
                                                     <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
-                                                    <validators:MultipleHostsRangeValidator ValidatesOnTargetUpdated="True" />
+                                                    <validators:PingMonitorHostValidator ValidatesOnTargetUpdated="True">
+                                                        <validators:PingMonitorHostValidator.Wrapper>
+                                                            <validators:PingMonitorHostDependencyObjectWrapper
+                                                                Method="{Binding Path=Data.Method, Source={StaticResource ResourceKey=BindingProxy}}" />
+                                                        </validators:PingMonitorHostValidator.Wrapper>
+                                                    </validators:PingMonitorHostValidator>
                                                 </Binding.ValidationRules>
                                             </Binding>
                                         </ComboBox.Text>
@@ -259,7 +283,13 @@
                                                   SelectedItem="{Binding Path=Method}"
                                                   IsReadOnly="{Binding Path=IsRunning}"
                                                   controls:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
-                                                  Style="{StaticResource DefaultComboBox}" />
+                                                  Style="{StaticResource DefaultComboBox}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding Converter={StaticResource HostMonitorMethodToStringConverter}}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
                                     </StackPanel>
                                     <Button Grid.Column="4" Grid.Row="0"
                                             Command="{Binding Path=PingCommand}"

@@ -7,6 +7,8 @@ public enum ResourceIdentifier
     AnimationMode,
     ApplicationName,
     ConnectionCheckReason,
+    HttpContentMode,
+    HttpContentTarget,
     LLDPCDPProtocol,
     IPStatus,
     PortState,

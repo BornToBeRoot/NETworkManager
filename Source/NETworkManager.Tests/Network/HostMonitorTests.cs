@@ -20,7 +20,14 @@ public class HostMonitorTests
     {
         private int _calls;
 
+        public int DisposeCount { get; private set; }
+
         public string Name => "Fake";
+
+        public void Dispose()
+        {
+            DisposeCount++;
+        }
 
         public Task<PingInfo> ProbeAsync(CancellationToken cancellationToken)
         {
@@ -81,6 +88,45 @@ public class HostMonitorTests
 
         Assert.Equal(1, stopped);
         Assert.Null(monitor.StopErrorMessage);
+
+        // The exception of the failed check is passed on (e.g. for a localized message)
+        Assert.IsType<InvalidOperationException>(received[0].Error);
+        Assert.Null(received[1].Error);
+
+        Assert.Equal(1, probe.DisposeCount);
+    }
+
+    [Fact]
+    public async Task ProbeIsDisposedOnceBeforeStopped()
+    {
+        var probe = new FakeProbe(Success);
+        var monitor = new HostMonitor(Address, "server", probe) { WaitTime = 1 };
+
+        using var cts = new CancellationTokenSource();
+        var disposedBeforeStopped = false;
+
+        monitor.PingReceived += (_, _) => cts.Cancel();
+        monitor.Stopped += (_, _) => disposedBeforeStopped = probe.DisposeCount == 1;
+
+        await monitor.RunAsync(cts.Token).WaitAsync(TimeSpan.FromSeconds(10));
+
+        Assert.True(disposedBeforeStopped);
+        Assert.Equal(1, probe.DisposeCount);
+    }
+
+    [Fact]
+    public async Task ProbeIsDisposedOnAnUnexpectedError()
+    {
+        var probe = new FakeProbe(Success);
+        var monitor = new HostMonitor(Address, "server", probe) { WaitTime = 1 };
+
+        // An exception of an event handler stops the monitor (unexpected error)
+        monitor.PingReceived += (_, _) => throw new InvalidOperationException("Handler failed");
+
+        await monitor.RunAsync(CancellationToken.None).WaitAsync(TimeSpan.FromSeconds(10));
+
+        Assert.Equal("Handler failed", monitor.StopErrorMessage);
+        Assert.Equal(1, probe.DisposeCount);
     }
 
     [Fact]

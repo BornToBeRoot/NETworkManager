@@ -25,7 +25,8 @@ public sealed class HostMonitor
     /// <summary>
     ///     Creates a new monitor for a host.
     /// </summary>
-    /// <param name="ipAddress">IP address of the host.</param>
+    /// <param name="ipAddress">IP address of the host, null if the probe connects by name (HTTP: the address it connected
+    ///     to is reported by the probe).</param>
     /// <param name="hostname">Known hostname (e.g. typed by the user), null or empty to resolve the PTR record.</param>
     /// <param name="probe">Check of the host (e.g. <see cref="ICMPHostMonitorProbe" />).</param>
     public HostMonitor(IPAddress ipAddress, string hostname, IHostMonitorProbe probe)
@@ -96,7 +97,7 @@ public sealed class HostMonitor
     {
         try
         {
-            if (string.IsNullOrEmpty(Hostname))
+            if (string.IsNullOrEmpty(Hostname) && IPAddress != null)
                 await ResolveHostnameAsync().ConfigureAwait(false);
 
             while (!cancellationToken.IsCancellationRequested)
@@ -105,6 +106,7 @@ public sealed class HostMonitor
 
                 PingInfo pingInfo;
                 string errorMessage = null;
+                Exception error = null;
 
                 try
                 {
@@ -116,16 +118,21 @@ public sealed class HostMonitor
                 }
                 catch (Exception ex)
                 {
-                    // E.g. a PingException while the network adapter / VPN is gone: counted as lost, keep checking
+                    // E.g. a PingException while the network adapter / VPN is gone, a TLS error of an HTTP check:
+                    // counted as lost, keep checking
                     pingInfo = new PingInfo(timestamp, IPAddress, IPStatus.Unknown);
                     errorMessage = GetErrorMessage(ex);
+                    error = ex;
                 }
 
-                // One IP address instance for the whole history, with the hostname of the host
-                pingInfo.IPAddress = IPAddress;
+                // One IP address instance for the whole history, with the hostname of the host. Without an IP address
+                // (HTTP check), the address of the probe is kept (the one it connected to)
+                if (IPAddress != null)
+                    pingInfo.IPAddress = IPAddress;
+
                 pingInfo.Hostname = Hostname;
 
-                PingReceived?.Invoke(this, new PingReceivedArgs(pingInfo, errorMessage));
+                PingReceived?.Invoke(this, new PingReceivedArgs(pingInfo, errorMessage, error));
 
                 await Task.Delay(WaitTime, cancellationToken).ConfigureAwait(false);
             }
@@ -136,15 +143,30 @@ public sealed class HostMonitor
         }
         catch (Exception ex)
         {
-            Log.Error($"Host monitor of {IPAddress} stopped because of an unexpected error", ex);
+            Log.Error($"Host monitor of {LogName} stopped because of an unexpected error", ex);
 
             StopErrorMessage = ex.Message;
         }
         finally
         {
+            // E.g. the HTTP client of the probe (a new probe is created on every start)
+            try
+            {
+                _probe.Dispose();
+            }
+            catch (Exception ex)
+            {
+                Log.Warn($"Could not dispose the probe of the host monitor of {LogName}", ex);
+            }
+
             Stopped?.Invoke(this, EventArgs.Empty);
         }
     }
+
+    /// <summary>
+    ///     Host in log messages: the IP address, the hostname without one (HTTP check).
+    /// </summary>
+    private string LogName => IPAddress?.ToString() ?? $"{Hostname} ({_probe.Name})";
 
     /// <summary>
     ///     Resolves the PTR record of the host. A failed lookup is ignored (the host is shown without hostname).
@@ -170,10 +192,17 @@ public sealed class HostMonitor
 
     /// <summary>
     ///     Message of a failed check. The message of a <see cref="PingException" /> is generic ("An exception occurred
-    ///     during a Ping request."), the inner exception has the reason.
+    ///     during a Ping request."), the inner exception has the reason. The innermost exception of an
+    ///     <see cref="System.Net.Http.HttpRequestException" /> has the reason too (e.g. the certificate error instead of
+    ///     "The SSL connection could not be established, see inner exception.").
     /// </summary>
     private static string GetErrorMessage(Exception ex)
     {
-        return ex is PingException { InnerException: not null } ? ex.InnerException.Message : ex.Message;
+        return ex switch
+        {
+            PingException { InnerException: not null } => ex.InnerException.Message,
+            System.Net.Http.HttpRequestException { InnerException: not null } => ex.GetBaseException().Message,
+            _ => ex.Message
+        };
     }
 }

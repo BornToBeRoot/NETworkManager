@@ -53,4 +53,10 @@ public sealed class ICMPHostMonitorProbe : IHostMonitorProbe
 
         return pingInfo;
     }
+
+    /// <inheritdoc />
+    public void Dispose()
+    {
+        // Nothing to release
+    }
 }

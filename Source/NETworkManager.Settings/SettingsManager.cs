@@ -223,6 +223,17 @@ public static class SettingsManager
                 // Reset change tracking
                 Current.SettingsChanged = false;
 
+                // Ping Monitor - port profiles have an internal ID: profiles and groups reference them by it (without one,
+                // only the port is saved and a profile shows the port instead of the port profile). Repaired on every
+                // load, not only in an upgrade step: settings of a development build (same version) can have port
+                // profiles from before the ID.
+                foreach (var portProfile in (Current.PingMonitor_PortProfiles ?? []).Where(x => x.Id == Guid.Empty))
+                {
+                    Log.Info($"Add an ID to the Ping Monitor port profile \"{portProfile.Name}\"...");
+                    portProfile.Id = Guid.NewGuid();
+                    Current.SettingsChanged = true;
+                }
+
                 return;
             }
             catch (Exception ex)

@@ -10,6 +10,7 @@ using System.Runtime.ExceptionServices;
 using System.Threading;
 using System.Threading.Tasks;
 using log4net;
+using NETworkManager.Utilities;
 using Newtonsoft.Json;
 
 namespace NETworkManager.Models.Cloudflare;
@@ -122,7 +123,7 @@ public class SpeedTestService
     {
         var client = new HttpClient { Timeout = Timeout.InfiniteTimeSpan };
         client.DefaultRequestHeaders.Add("Origin", Origin);
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("NETworkManager");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd(HttpClientHelper.UserAgent);
         return client;
     }
 

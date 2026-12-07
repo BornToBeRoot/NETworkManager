@@ -94,10 +94,23 @@ public static class ProfileDialogManager
             PingMonitor_Port = pingMonitorPort,
             PingMonitor_PortInput = pingMonitorPortInput,
             PingMonitor_OverrideMethod = instance.PingMonitor_OverrideMethod,
+            PingMonitor_OverrideTcpOptions = instance.PingMonitor_OverrideTcpOptions,
             PingMonitor_InheritHost = instance.PingMonitor_InheritHost,
             PingMonitor_Host = instance.PingMonitor_InheritHost
                 ? instance.Host?.Trim()
                 : instance.PingMonitor_Host?.Trim(),
+            // {{Host}} is replaced by the host when the URL is checked (see PingMonitor.GetUrl)
+            PingMonitor_Url = instance.PingMonitor_Url?.Trim(),
+            PingMonitor_OverrideHttpOptions = instance.PingMonitor_OverrideHttpOptions,
+            PingMonitor_HttpMethod = instance.PingMonitor_HttpMethod,
+            PingMonitor_HttpStatusCodes = instance.PingMonitor_HttpStatusCodes?.Trim(),
+            PingMonitor_HttpFollowRedirects = instance.PingMonitor_HttpFollowRedirects,
+            PingMonitor_HttpIgnoreCertificateErrors = instance.PingMonitor_HttpIgnoreCertificateErrors,
+            PingMonitor_HttpContent = string.IsNullOrEmpty(instance.PingMonitor_HttpContent)
+                ? null
+                : instance.PingMonitor_HttpContent,
+            PingMonitor_HttpContentMode = instance.PingMonitor_HttpContentMode,
+            PingMonitor_HttpContentTarget = instance.PingMonitor_HttpContentTarget,
 
             // Traceroute
             Traceroute_Enabled = instance.Traceroute_Enabled,
@@ -361,8 +374,19 @@ public static class ProfileDialogManager
             // Ping Monitor
             PingMonitor_OverrideMethod = instance.PingMonitor_OverrideMethod,
             PingMonitor_Method = instance.PingMonitor_Method,
+            PingMonitor_OverrideTcpOptions = instance.PingMonitor_OverrideTcpOptions,
             PingMonitor_Port = pingMonitorPort,
             PingMonitor_PortInput = pingMonitorPortInput,
+            PingMonitor_OverrideHttpOptions = instance.PingMonitor_OverrideHttpOptions,
+            PingMonitor_HttpMethod = instance.PingMonitor_HttpMethod,
+            PingMonitor_HttpStatusCodes = instance.PingMonitor_HttpStatusCodes?.Trim(),
+            PingMonitor_HttpFollowRedirects = instance.PingMonitor_HttpFollowRedirects,
+            PingMonitor_HttpIgnoreCertificateErrors = instance.PingMonitor_HttpIgnoreCertificateErrors,
+            PingMonitor_HttpContent = string.IsNullOrEmpty(instance.PingMonitor_HttpContent)
+                ? null
+                : instance.PingMonitor_HttpContent,
+            PingMonitor_HttpContentMode = instance.PingMonitor_HttpContentMode,
+            PingMonitor_HttpContentTarget = instance.PingMonitor_HttpContentTarget,
 
             // DNS Lookup
             DNSLookup_OverrideDNSServer = instance.DNSLookup_OverrideDNSServer,

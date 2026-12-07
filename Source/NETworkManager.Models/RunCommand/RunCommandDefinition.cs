@@ -42,6 +42,14 @@ public sealed class RunCommandDefinition
     public bool TargetIsHost { get; init; }
 
     /// <summary>
+    ///     The target is kept as typed (not converted to its hosts, see <see cref="TargetIsHost" />): the application
+    ///     resolves it with the type, e.g. the Ping Monitor checks "ping https://borntoberoot.net/health" with HTTP(S)
+    ///     and "ping https://borntoberoot.net/health icmp" the host with ICMP (see
+    ///     <see cref="NETworkManager.Models.Network.PingMonitorTarget" />).
+    /// </summary>
+    public bool TargetKeepsHttpUrls { get; init; }
+
+    /// <summary>
     ///     The command accepts a profile ("@name") instead of a target.
     /// </summary>
     public bool SupportsProfile { get; init; }
@@ -55,6 +63,13 @@ public sealed class RunCommandDefinition
     ///     Type keywords that can follow the target (lowercase, e.g. "a", "aaaa" for the DNS lookup).
     /// </summary>
     public IReadOnlyList<string> Types { get; init; } = [];
+
+    /// <summary>
+    ///     Type keywords after which another type keyword is the second argument (lowercase): the type is already set, so
+    ///     the word can only be the argument, e.g. "tcp" of the Ping Monitor: "ping 10.0.0.1 tcp https" checks the port
+    ///     profile "HTTPS" with TCP ("ping 10.0.0.1 https" is the protocol HTTPS).
+    /// </summary>
+    public IReadOnlyList<string> TypesWithKeywordArgument { get; init; } = [];
 
     /// <summary>
     ///     The type keyword is required and is the first word after the command (e.g. "lookup port 22"). The rest of the

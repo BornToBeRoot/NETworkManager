@@ -126,7 +126,7 @@ public class GroupViewModel : ViewModelBase
     #region Ping Monitor
 
     /// <summary>
-    /// Gets or sets whether the protocol and port override the input of the Ping Monitor for the profiles of the group.
+    /// Gets or sets whether the protocol overrides the input of the Ping Monitor for the profiles of the group.
     /// </summary>
     public bool PingMonitor_OverrideMethod
     {
@@ -138,12 +138,11 @@ public class GroupViewModel : ViewModelBase
 
             field = value;
             OnPropertyChanged();
-            OnPropertyChanged(nameof(PingMonitor_IsPortEnabled));
         }
     }
 
     public IReadOnlyList<HostMonitorMethod> PingMonitor_MethodItems { get; } =
-        [HostMonitorMethod.ICMP, HostMonitorMethod.TCP];
+        [HostMonitorMethod.ICMP, HostMonitorMethod.TCP, HostMonitorMethod.HTTP];
 
     public HostMonitorMethod PingMonitor_Method
     {
@@ -155,20 +154,25 @@ public class GroupViewModel : ViewModelBase
 
             field = value;
             OnPropertyChanged();
-            OnPropertyChanged(nameof(PingMonitor_IsPortEnabled));
-            OnPropertyChanged(nameof(PingMonitor_IsPortVisible));
         }
     }
 
     /// <summary>
-    /// Gets whether the port is shown: only for TCP (ICMP has no port); disabled while the protocol is not overridden.
+    /// Gets or sets whether the TCP options (port) override the ones of the input of the Ping Monitor for the profiles of the group, if the host is checked
+    /// with TCP (independent of the protocol).
     /// </summary>
-    public bool PingMonitor_IsPortVisible => PingMonitor_Method == HostMonitorMethod.TCP;
+    public bool PingMonitor_OverrideTcpOptions
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
 
-    /// <summary>
-    /// Gets whether the port can be changed: the protocol is overridden and it is TCP (ICMP has no port).
-    /// </summary>
-    public bool PingMonitor_IsPortEnabled => PingMonitor_OverrideMethod && PingMonitor_Method == HostMonitorMethod.TCP;
+            field = value;
+            OnPropertyChanged();
+        }
+    }
 
     /// <summary>
     /// Gets or sets the port input: a port ("443" or "443/tcp") or the name of a port profile of the Ping Monitor.
@@ -197,6 +201,163 @@ public class GroupViewModel : ViewModelBase
     /// Gets the names of the port profiles for the Tab completion of the port input of the Ping Monitor.
     /// </summary>
     public IEnumerable<string> PingMonitor_PortProfileNames => _pingMonitorPortSuggestions.ProfileNames;
+
+    // Where the content was searched before HEAD switched it to the headers (restored with GET)
+    private HttpContentTarget? _pingMonitorContentTargetBeforeHead;
+
+    /// <summary>
+    /// Gets or sets whether the options of the HTTP checks override the ones of the settings.
+    /// </summary>
+    public bool PingMonitor_OverrideHttpOptions
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public IReadOnlyList<HttpCheckMethod> PingMonitor_HttpMethods { get; } = Enum.GetValues<HttpCheckMethod>();
+
+    /// <summary>
+    /// Gets or sets the request method of the HTTP checks.
+    /// </summary>
+    public HttpCheckMethod PingMonitor_HttpMethod
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(PingMonitor_HttpContentTargets));
+
+            // A HEAD request has no body: the content is searched in the headers (the drop-down only offers them);
+            // back to GET, a body check that was switched is a body check again
+            if (!HttpCheckOptions.GetContentTargets(value).Contains(PingMonitor_HttpContentTarget))
+            {
+                _pingMonitorContentTargetBeforeHead = PingMonitor_HttpContentTarget;
+                PingMonitor_HttpContentTarget = HttpContentTarget.Headers;
+            }
+            else if (value == HttpCheckMethod.GET && _pingMonitorContentTargetBeforeHead is { } target)
+            {
+                PingMonitor_HttpContentTarget = target;
+            }
+
+            if (value == HttpCheckMethod.GET)
+                _pingMonitorContentTargetBeforeHead = null;
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets the status codes of the HTTP checks that count as success.
+    /// </summary>
+    public string PingMonitor_HttpStatusCodes
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets whether the HTTP checks follow redirects.
+    /// </summary>
+    public bool PingMonitor_HttpFollowRedirects
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets whether the HTTP checks ignore certificate errors.
+    /// </summary>
+    public bool PingMonitor_HttpIgnoreCertificateErrors
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets the text of the content check (empty = not checked).
+    /// </summary>
+    public string PingMonitor_HttpContent
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public IReadOnlyList<HttpContentMode> PingMonitor_HttpContentModes { get; } = Enum.GetValues<HttpContentMode>();
+
+    /// <summary>
+    /// Gets or sets how the text of the content check is matched.
+    /// </summary>
+    public HttpContentMode PingMonitor_HttpContentMode
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets where the content can be searched with the request method (HEAD: only the headers).
+    /// </summary>
+    public IReadOnlyList<HttpContentTarget> PingMonitor_HttpContentTargets =>
+        HttpCheckOptions.GetContentTargets(PingMonitor_HttpMethod);
+
+    /// <summary>
+    /// Gets or sets where the text of the content check is searched.
+    /// </summary>
+    public HttpContentTarget PingMonitor_HttpContentTarget
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
 
     #endregion
 
@@ -1543,8 +1704,19 @@ public class GroupViewModel : ViewModelBase
         // Ping Monitor
         PingMonitor_OverrideMethod = groupInfo.PingMonitor_OverrideMethod;
         PingMonitor_Method = groupInfo.PingMonitor_Method;
+        PingMonitor_OverrideTcpOptions = groupInfo.PingMonitor_OverrideTcpOptions;
         PingMonitor_Port = PingMonitorPortProfile.Decode(groupInfo.PingMonitor_Port, groupInfo.PingMonitor_PortInput,
             SettingsManager.Current.PingMonitor_PortProfiles, out _);
+        PingMonitor_OverrideHttpOptions = groupInfo.PingMonitor_OverrideHttpOptions;
+        // The target before the method: HEAD would otherwise remember the default (Body) to restore it with GET
+        PingMonitor_HttpContentTarget = groupInfo.PingMonitor_HttpContentTarget;
+        PingMonitor_HttpMethod = groupInfo.PingMonitor_HttpMethod;
+        _pingMonitorContentTargetBeforeHead = null;
+        PingMonitor_HttpStatusCodes = groupInfo.PingMonitor_HttpStatusCodes;
+        PingMonitor_HttpFollowRedirects = groupInfo.PingMonitor_HttpFollowRedirects;
+        PingMonitor_HttpIgnoreCertificateErrors = groupInfo.PingMonitor_HttpIgnoreCertificateErrors;
+        PingMonitor_HttpContent = groupInfo.PingMonitor_HttpContent;
+        PingMonitor_HttpContentMode = groupInfo.PingMonitor_HttpContentMode;
 
         // DNS Lookup
         DNSLookup_OverrideDNSServer = groupInfo.DNSLookup_OverrideDNSServer;
