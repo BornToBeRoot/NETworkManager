@@ -138,7 +138,7 @@ Buffer size of the ICMP packet.
 
 ### Don't fragment
 
-Don't fragment the ICMP packet. If the [Buffer](#buffer) is larger than the MTU of a link, the router answers `Packet too big.` and the trace ends there (to find the link with the smaller MTU); disabled, the packet is fragmented and the trace continues.
+Don't fragment the ICMP packet. If the [Buffer](#buffer) is larger than the MTU of a link, the router answers `Packet too big.` and the trace ends there (to find the link with the smaller MTU); disabled, the packet is fragmented and the trace continues. Only for IPv4: IPv6 routers never fragment, an IPv6 trace always ends with `Packet too big.` on such a link.
 
 **Type:** `Boolean`
 

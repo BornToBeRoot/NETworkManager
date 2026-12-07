@@ -96,7 +96,7 @@ Release date: **xx.xx.2026**
 
 **Traceroute**
 
-- New setting **Don't fragment** (enabled by default, like before): disabled, a buffer larger than the MTU of a link is fragmented instead of ending the trace with "Packet too big". See [Don't fragment](../application/traceroute.md#dont-fragment) [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
+- New setting **Don't fragment** (enabled by default, like before): disabled, a buffer larger than the MTU of a link is fragmented instead of ending the trace with "Packet too big" (IPv4 only). See [Don't fragment](../application/traceroute.md#dont-fragment) [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
 
 **Whois**
 
