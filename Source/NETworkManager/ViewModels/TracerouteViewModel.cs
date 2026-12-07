@@ -593,22 +593,26 @@ public class TracerouteViewModel : ViewModelBase
     /// </summary>
     private void Traceroute_TraceComplete(object sender, TracerouteCompleteArgs e)
     {
-        if (sender is Traceroute traceroute)
+        // Raised on the thread of the trace: on the UI thread, after the hops (queued with the same priority)
+        Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal, new Action(delegate
         {
-            traceroute.HopReceived -= Traceroute_HopReceived;
-            traceroute.TraceComplete -= Traceroute_TraceComplete;
-        }
+            if (sender is Traceroute traceroute)
+            {
+                traceroute.HopReceived -= Traceroute_HopReceived;
+                traceroute.TraceComplete -= Traceroute_TraceComplete;
+            }
 
-        if (e.IsCanceled)
-            DisplayStatusMessage(Strings.CanceledByUserMessage, StatusLevel.None);
-        else if (e.Exception != null)
-            DisplayStatusMessage(e.Exception.Message);
-        else if (e.MaximumHopsReached > 0)
-            DisplayStatusMessage(string.Format(Strings.MaximumNumberOfHopsReached, e.MaximumHopsReached),
-                StatusLevel.Warning);
+            if (e.IsCanceled)
+                DisplayStatusMessage(Strings.CanceledByUserMessage, StatusLevel.None);
+            else if (e.Exception != null)
+                DisplayStatusMessage(e.Exception.Message);
+            else if (e.MaximumHopsReached > 0)
+                DisplayStatusMessage(string.Format(Strings.MaximumNumberOfHopsReached, e.MaximumHopsReached),
+                    StatusLevel.Warning);
 
-        IsCanceling = false;
-        IsRunning = false;
+            IsCanceling = false;
+            IsRunning = false;
+        }));
     }
 
     /// <summary>
