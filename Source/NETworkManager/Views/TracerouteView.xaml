@@ -231,7 +231,8 @@
                         </MenuItem.Icon>
                         <MenuItem Header="{x:Static Member=localization:Strings.IPAddress}"
                                   Command="{Binding Path=PerformDNSLookupCommand}"
-                                  CommandParameter="{Binding SelectedResult.IPAddress}">
+                                  CommandParameter="{Binding SelectedResult.IPAddress}"
+                                  Style="{StaticResource HopIPAddressMenuItem}">
                             <MenuItem.Icon>
                                 <Rectangle Width="16" Height="16"
                                            Fill="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}">
@@ -265,17 +266,8 @@
                         </MenuItem.Icon>
                         <MenuItem Header="{x:Static Member=localization:Strings.IPAddress}"
                                   Command="{Binding Path=PerformRDAPQueryCommand}"
-                                  CommandParameter="{Binding SelectedResult.IPAddress}">
-                            <MenuItem.Style>
-                                <Style TargetType="{x:Type MenuItem}" BasedOn="{StaticResource DefaultMenuItem}">
-                                    <Style.Triggers>
-                                        <!-- Timed out hops have no IP address -->
-                                        <DataTrigger Binding="{Binding SelectedResult.IPAddress}" Value="{x:Null}">
-                                            <Setter Property="IsEnabled" Value="False" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </MenuItem.Style>
+                                  CommandParameter="{Binding SelectedResult.IPAddress}"
+                                  Style="{StaticResource HopIPAddressMenuItem}">
                             <MenuItem.Icon>
                                 <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
                                     <Rectangle.OpacityMask>

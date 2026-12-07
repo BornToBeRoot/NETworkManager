@@ -342,6 +342,10 @@ public class TracerouteViewModel : ViewModelBase
 
     private void PerformDNSLookupAction(object data)
     {
+        // E.g. the IP address of a timed out hop (the menu item is disabled)
+        if (data == null)
+            return;
+
         NavigationManager.Open(new DNSLookupRequest { Target = data.ToString() });
     }
 
@@ -353,6 +357,9 @@ public class TracerouteViewModel : ViewModelBase
 
     private void PerformRDAPQueryAction(object data)
     {
+        if (data == null)
+            return;
+
         NavigationManager.Open(new RDAPRequest { Target = data.ToString() });
     }
 
