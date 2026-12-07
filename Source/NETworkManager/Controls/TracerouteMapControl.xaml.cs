@@ -180,6 +180,10 @@ public partial class TracerouteMapControl
 
     private void Hops_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
     {
+        // A new trace (cleared also while the map is collapsed and not redrawn): its hops fade in from hop 1
+        if (e.Action == NotifyCollectionChangedAction.Reset)
+            _lastDrawnHop = 0;
+
         RedrawHops();
     }
 
