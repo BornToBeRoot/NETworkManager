@@ -82,4 +82,14 @@ public class TracerouteHopTests
             new TracerouteProbe(IPStatus.Success, Destination, 9)
         ]));
     }
+
+    [Fact]
+    public void GetUnreachableStatusIsNullIfAnotherProbePassedTheRouter()
+    {
+        Assert.Null(TracerouteHop.GetUnreachableStatus([
+            new TracerouteProbe(IPStatus.TtlExpired, Router1, 5),
+            new TracerouteProbe(IPStatus.DestinationHostUnreachable, Router2, 3),
+            new TracerouteProbe(IPStatus.TtlExpired, Router1, 6)
+        ]));
+    }
 }

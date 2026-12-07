@@ -42,16 +42,25 @@ public static class TracerouteHop
     ///     "destination host unreachable"). The trace ends there, like tracert.
     /// </summary>
     /// <param name="probes">Probes of the hop.</param>
-    /// <returns>Status of the first "unreachable" reply, or <see langword="null" />.</returns>
+    /// <returns>
+    ///     Status of the first "unreachable" reply, or <see langword="null" /> if there is none or another probe got a
+    ///     reply of a router or the destination.
+    /// </returns>
     public static IPStatus? GetUnreachableStatus(IReadOnlyList<TracerouteProbe> probes)
     {
+        IPStatus? unreachableStatus = null;
+
         foreach (var probe in probes)
         {
+            // Another probe passed a router (e.g. load balancing, a short outage of one path): the trace goes on
+            if (probe.Status is IPStatus.TtlExpired or IPStatus.Success)
+                return null;
+
             if (IsUnreachable(probe.Status))
-                return probe.Status;
+                unreachableStatus ??= probe.Status;
         }
 
-        return null;
+        return unreachableStatus;
     }
 
     private static bool IsUnreachable(IPStatus status)
