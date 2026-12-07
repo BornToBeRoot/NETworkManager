@@ -1,0 +1,56 @@
+using System.Net;
+using System.Net.NetworkInformation;
+using NETworkManager.Models.Network;
+using Xunit;
+
+namespace NETworkManager.Tests.Network;
+
+public class TracerouteHopTests
+{
+    private static readonly IPAddress Router1 = IPAddress.Parse("10.0.0.1");
+    private static readonly IPAddress Router2 = IPAddress.Parse("10.0.0.2");
+    private static readonly IPAddress Destination = IPAddress.Parse("1.1.1.1");
+
+    private static TracerouteProbe TimedOut() => new(IPStatus.TimedOut, null, 4000);
+
+    [Fact]
+    public void GetAddressWithoutReplyIsNull()
+    {
+        Assert.Null(TracerouteHop.GetAddress([TimedOut(), TimedOut(), TimedOut()]));
+    }
+
+    [Fact]
+    public void GetAddressIsTheFirstRouterThatAnswered()
+    {
+        // Load balancing: the probes of one hop may be answered by different routers
+        var address = TracerouteHop.GetAddress([
+            TimedOut(),
+            new TracerouteProbe(IPStatus.TtlExpired, Router1, 5),
+            new TracerouteProbe(IPStatus.TtlExpired, Router2, 6)
+        ]);
+
+        Assert.Equal(Router1, address);
+    }
+
+    [Fact]
+    public void GetAddressOfTheDestination()
+    {
+        Assert.Equal(Destination,
+            TracerouteHop.GetAddress([TimedOut(), new TracerouteProbe(IPStatus.Success, Destination, 12), TimedOut()]));
+    }
+
+    [Fact]
+    public void IsDestinationReached()
+    {
+        Assert.True(TracerouteHop.IsDestinationReached(IPAddress.Parse("1.1.1.1"), Destination));
+        Assert.False(TracerouteHop.IsDestinationReached(Router1, Destination));
+        Assert.False(TracerouteHop.IsDestinationReached(null, Destination));
+    }
+
+    [Fact]
+    public void IsDestinationReachedWithAnotherIPv6Notation()
+    {
+        Assert.True(TracerouteHop.IsDestinationReached(IPAddress.Parse("2001:db8::1"),
+            IPAddress.Parse("2001:0db8:0000:0000:0000:0000:0000:0001")));
+    }
+}

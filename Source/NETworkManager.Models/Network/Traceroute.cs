@@ -42,7 +42,7 @@ public sealed class Traceroute
             {
                 for (var i = 1; i < _options.MaximumHops + 1; i++)
                 {
-                    var tasks = new List<Task<Tuple<PingReply, long>>>();
+                    var tasks = new List<Task<TracerouteProbe>>();
 
                     // Send 3 pings
                     for (var y = 0; y < 3; y++)
@@ -65,7 +65,8 @@ public sealed class Traceroute
                                 stopwatch.Stop();
                             }
 
-                            return Tuple.Create(pingReply, stopwatch.ElapsedMilliseconds);
+                            return new TracerouteProbe(pingReply.Status, pingReply.Address,
+                                stopwatch.ElapsedMilliseconds);
                         }, cancellationToken));
                     }
 
@@ -81,11 +82,9 @@ public sealed class Traceroute
                         return;
                     }
 
-                    // Check results -> Get IP on success or TTL expired
-                    var ipAddressHop = (from task in tasks
-                                        where task.Result.Item1.Status != IPStatus.TimedOut
-                                        where task.Result.Item1.Status is IPStatus.TtlExpired or IPStatus.Success
-                                        select task.Result.Item1.Address).FirstOrDefault();
+                    var probes = tasks.Select(task => task.Result).ToArray();
+
+                    var ipAddressHop = TracerouteHop.GetAddress(probes);
 
                     // Resolve Hostname
                     var hostname = string.Empty;
@@ -107,13 +106,13 @@ public sealed class Traceroute
                             await IPGeolocationService.GetInstance().GetIPGeolocationAsync($"{ipAddressHop}");
 
                     OnHopReceived(new TracerouteHopReceivedArgs(new TracerouteHopInfo(i,
-                        tasks[0].Result.Item1.Status, tasks[0].Result.Item2,
-                        tasks[1].Result.Item1.Status, tasks[1].Result.Item2,
-                        tasks[2].Result.Item1.Status, tasks[2].Result.Item2,
+                        probes[0].Status, probes[0].Time,
+                        probes[1].Status, probes[1].Time,
+                        probes[2].Status, probes[2].Time,
                         ipAddressHop, hostname, ipGeolocationResult ?? new IPGeolocationResult())));
 
                     // Check if finished
-                    if (ipAddressHop != null && ipAddress.ToString() == ipAddressHop.ToString())
+                    if (TracerouteHop.IsDestinationReached(ipAddressHop, ipAddress))
                     {
                         OnTraceComplete();
                         return;

@@ -1,0 +1,38 @@
+using System.Collections.Generic;
+using System.Net;
+using System.Net.NetworkInformation;
+
+namespace NETworkManager.Models.Network;
+
+/// <summary>
+///     Decisions of a <see cref="Traceroute" /> based on the probes of one hop.
+/// </summary>
+public static class TracerouteHop
+{
+    /// <summary>
+    ///     Gets the address of the hop: the first router (TTL expired) or the destination (echo reply) that answered.
+    /// </summary>
+    /// <param name="probes">Probes of the hop.</param>
+    /// <returns>Address of the hop, or <see langword="null" /> if no probe got a reply.</returns>
+    public static IPAddress GetAddress(IReadOnlyList<TracerouteProbe> probes)
+    {
+        foreach (var probe in probes)
+        {
+            if (probe.Status is IPStatus.TtlExpired or IPStatus.Success)
+                return probe.Address;
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    ///     Checks if the hop is the destination of the trace.
+    /// </summary>
+    /// <param name="hopAddress">Address of the hop, see <see cref="GetAddress" />.</param>
+    /// <param name="destination">Address of the destination.</param>
+    /// <returns><see langword="true" /> if the hop is the destination.</returns>
+    public static bool IsDestinationReached(IPAddress hopAddress, IPAddress destination)
+    {
+        return hopAddress != null && hopAddress.Equals(destination);
+    }
+}
