@@ -53,4 +53,33 @@ public class TracerouteHopTests
         Assert.True(TracerouteHop.IsDestinationReached(IPAddress.Parse("2001:db8::1"),
             IPAddress.Parse("2001:0db8:0000:0000:0000:0000:0000:0001")));
     }
+
+    [Fact]
+    public void GetAddressOfARouterThatReportsTheDestinationUnreachable()
+    {
+        Assert.Equal(Router1,
+            TracerouteHop.GetAddress([TimedOut(), new TracerouteProbe(IPStatus.DestinationHostUnreachable, Router1, 3)]));
+    }
+
+    [Theory]
+    [InlineData(IPStatus.DestinationHostUnreachable)]
+    [InlineData(IPStatus.DestinationNetworkUnreachable)]
+    [InlineData(IPStatus.DestinationProtocolUnreachable)]
+    [InlineData(IPStatus.DestinationPortUnreachable)]
+    [InlineData(IPStatus.DestinationUnreachable)]
+    public void GetUnreachableStatusEndsTheTrace(IPStatus status)
+    {
+        Assert.Equal(status,
+            TracerouteHop.GetUnreachableStatus([TimedOut(), new TracerouteProbe(status, Router1, 3), TimedOut()]));
+    }
+
+    [Fact]
+    public void GetUnreachableStatusOfRoutersAndTimeoutsIsNull()
+    {
+        Assert.Null(TracerouteHop.GetUnreachableStatus([TimedOut(), TimedOut(), TimedOut()]));
+        Assert.Null(TracerouteHop.GetUnreachableStatus([
+            new TracerouteProbe(IPStatus.TtlExpired, Router1, 5), TimedOut(),
+            new TracerouteProbe(IPStatus.Success, Destination, 9)
+        ]));
+    }
 }

@@ -2,6 +2,7 @@
 using MahApps.Metro.Controls;
 using MahApps.Metro.SimpleChildWindow;
 using NETworkManager.Controls;
+using NETworkManager.Localization;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.Export;
@@ -588,8 +589,8 @@ public class TracerouteViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Handles the end of the trace (completed, canceled, failed or maximum hops reached). This is the only place where a
-    /// trace ends.
+    /// Handles the end of the trace (completed, destination unreachable, canceled, failed or maximum hops reached). This
+    /// is the only place where a trace ends.
     /// </summary>
     private void Traceroute_TraceComplete(object sender, TracerouteCompleteArgs e)
     {
@@ -612,6 +613,9 @@ public class TracerouteViewModel : ViewModelBase
                 // it (e.g. "General failure.") is the one that helps
                 DisplayStatusMessage(e.Exception.GetBaseException().Message);
             }
+            else if (e.UnreachableStatus is { } unreachableStatus)
+                DisplayStatusMessage(ResourceTranslator.Translate(ResourceIdentifier.IPStatus, unreachableStatus),
+                    StatusLevel.Warning);
             else if (e.MaximumHopsReached > 0)
                 DisplayStatusMessage(string.Format(Strings.MaximumNumberOfHopsReached, e.MaximumHopsReached),
                     StatusLevel.Warning);

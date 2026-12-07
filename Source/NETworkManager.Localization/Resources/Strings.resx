@@ -1616,6 +1616,12 @@ Profile files are not affected!</value>
   <data name="IPStatus_DestinationPortUnreachable" xml:space="preserve">
     <value>Destination port unreachable.</value>
   </data>
+  <data name="IPStatus_DestinationProtocolUnreachable" xml:space="preserve">
+    <value>Destination protocol unreachable.</value>
+  </data>
+  <data name="IPStatus_DestinationUnreachable" xml:space="preserve">
+    <value>Destination unreachable.</value>
+  </data>
   <data name="IPStatus_Success" xml:space="preserve">
     <value>Success</value>
   </data>

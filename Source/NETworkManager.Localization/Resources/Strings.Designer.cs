@@ -7934,6 +7934,24 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Destination protocol unreachable..
+        /// </summary>
+        public static string IPStatus_DestinationProtocolUnreachable {
+            get {
+                return ResourceManager.GetString("IPStatus_DestinationProtocolUnreachable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Destination unreachable..
+        /// </summary>
+        public static string IPStatus_DestinationUnreachable {
+            get {
+                return ResourceManager.GetString("IPStatus_DestinationUnreachable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Success.
         /// </summary>
         public static string IPStatus_Success {

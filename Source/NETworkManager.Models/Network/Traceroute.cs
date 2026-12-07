@@ -36,8 +36,8 @@ public sealed class Traceroute
 
     /// <summary>
     ///     Traces the route to the IP address in the background. Raises <see cref="HopReceived" /> for every hop and
-    ///     <see cref="TraceComplete" /> exactly once at the end (destination reached, maximum hops reached, canceled or
-    ///     failed).
+    ///     <see cref="TraceComplete" /> exactly once at the end (destination reached or unreachable, maximum hops reached,
+    ///     canceled or failed).
     /// </summary>
     /// <param name="ipAddress">IP address of the destination.</param>
     /// <param name="cancellationToken">Token to cancel the trace (also the pings and lookups of the running hop).</param>
@@ -109,6 +109,13 @@ public sealed class Traceroute
                     if (TracerouteHop.IsDestinationReached(ipAddressHop, ipAddress))
                     {
                         OnTraceComplete(new TracerouteCompleteArgs());
+                        return;
+                    }
+
+                    // E.g. "destination host unreachable" from a router: the trace ends there, like tracert
+                    if (TracerouteHop.GetUnreachableStatus(probes) is { } unreachableStatus)
+                    {
+                        OnTraceComplete(new TracerouteCompleteArgs(unreachableStatus: unreachableStatus));
                         return;
                     }
                 }

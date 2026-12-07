@@ -10,7 +10,8 @@ namespace NETworkManager.Models.Network;
 public static class TracerouteHop
 {
     /// <summary>
-    ///     Gets the address of the hop: the first router (TTL expired) or the destination (echo reply) that answered.
+    ///     Gets the address of the hop: the first router (TTL expired, destination unreachable) or the destination (echo
+    ///     reply) that answered.
     /// </summary>
     /// <param name="probes">Probes of the hop.</param>
     /// <returns>Address of the hop, or <see langword="null" /> if no probe got a reply.</returns>
@@ -18,7 +19,7 @@ public static class TracerouteHop
     {
         foreach (var probe in probes)
         {
-            if (probe.Status is IPStatus.TtlExpired or IPStatus.Success)
+            if (probe.Status is IPStatus.TtlExpired or IPStatus.Success || IsUnreachable(probe.Status))
                 return probe.Address;
         }
 
@@ -34,5 +35,29 @@ public static class TracerouteHop
     public static bool IsDestinationReached(IPAddress hopAddress, IPAddress destination)
     {
         return hopAddress != null && hopAddress.Equals(destination);
+    }
+
+    /// <summary>
+    ///     Gets the status if a router or the destination answered that the destination can't be reached (e.g.
+    ///     "destination host unreachable"). The trace ends there, like tracert.
+    /// </summary>
+    /// <param name="probes">Probes of the hop.</param>
+    /// <returns>Status of the first "unreachable" reply, or <see langword="null" />.</returns>
+    public static IPStatus? GetUnreachableStatus(IReadOnlyList<TracerouteProbe> probes)
+    {
+        foreach (var probe in probes)
+        {
+            if (IsUnreachable(probe.Status))
+                return probe.Status;
+        }
+
+        return null;
+    }
+
+    private static bool IsUnreachable(IPStatus status)
+    {
+        return status is IPStatus.DestinationNetworkUnreachable or IPStatus.DestinationHostUnreachable
+            or IPStatus.DestinationProtocolUnreachable or IPStatus.DestinationPortUnreachable
+            or IPStatus.DestinationUnreachable;
     }
 }
