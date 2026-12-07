@@ -95,10 +95,11 @@ public sealed class Traceroute
             {
                 await Task.WhenAll(tasks).ConfigureAwait(false);
             }
-            catch (PingException) when (tasks.Any(task => task.IsCompletedSuccessfully))
+            catch (Exception) when (!cancellationToken.IsCancellationRequested &&
+                                    tasks.Any(task => task.IsCompletedSuccessfully))
             {
-                // A failed ping (e.g. a transmit error) is shown like a lost one. If all pings of the hop
-                // failed (e.g. no network), the trace ends with the error.
+                // A failed ping (e.g. a transmit error, any exception) is shown like a lost one. If all pings of the
+                // hop failed (e.g. no network), the trace ends with the error.
             }
 
             var probes = tasks.Select(task =>
