@@ -46,6 +46,10 @@ public sealed class Traceroute
         // Not started with the token: a trace canceled before it started still raises TraceComplete
         Task.Run(async () =>
         {
+            // ip-api.com failed (e.g. not reachable): not asked again for the following hops, each request would wait
+            // for the timeout
+            var isIPGeolocationFailed = false;
+
             try
             {
                 for (var i = 1; i < _options.MaximumHops + 1; i++)
@@ -87,10 +91,14 @@ public sealed class Traceroute
                     IPGeolocationResult ipGeolocationResult = null;
 
                     // Get IP geolocation info
-                    if (_options.CheckIPApiIPGeolocation && ipAddressHop != null &&
+                    if (_options.CheckIPApiIPGeolocation && !isIPGeolocationFailed && ipAddressHop != null &&
                         !IPAddressHelper.IsPrivateIPAddress(ipAddressHop))
+                    {
                         ipGeolocationResult = await IPGeolocationService.GetInstance()
                             .GetIPGeolocationAsync($"{ipAddressHop}").WaitAsync(cancellationToken).ConfigureAwait(false);
+
+                        isIPGeolocationFailed = ipGeolocationResult.HasError;
+                    }
 
                     OnHopReceived(new TracerouteHopReceivedArgs(new TracerouteHopInfo(i,
                         probes[0].Status, probes[0].Time,
