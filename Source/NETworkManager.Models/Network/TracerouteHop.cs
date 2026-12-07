@@ -12,16 +12,24 @@ namespace NETworkManager.Models.Network;
 public static class TracerouteHop
 {
     /// <summary>
-    ///     Gets the address of the hop: the first router (TTL expired, destination unreachable) or the destination (echo
-    ///     reply) that answered.
+    ///     Gets the address of the hop: the first router (TTL expired) or the destination (echo reply) that answered,
+    ///     otherwise the first router that answered "destination unreachable".
     /// </summary>
     /// <param name="probes">Probes of the hop.</param>
     /// <returns>Address of the hop, or <see langword="null" /> if no probe got a reply.</returns>
     public static IPAddress GetAddress(IReadOnlyList<TracerouteProbe> probes)
     {
+        // A reply of a router or the destination first: an "unreachable" answer of one probe must not hide that another
+        // probe passed (or reached the destination), see GetUnreachableStatus
         foreach (var probe in probes)
         {
-            if (Ping.HasReply(probe.Status) || IsUnreachable(probe.Status))
+            if (Ping.HasReply(probe.Status))
+                return probe.Address;
+        }
+
+        foreach (var probe in probes)
+        {
+            if (IsUnreachable(probe.Status))
                 return probe.Address;
         }
 

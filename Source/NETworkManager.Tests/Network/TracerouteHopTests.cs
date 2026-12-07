@@ -142,4 +142,20 @@ public class TracerouteHopTests
     {
         Assert.Equal(expected, TracerouteHop.GetASN(ipGeolocationAs));
     }
+
+    [Fact]
+    public void GetAddressPrefersAReplyOverUnreachable()
+    {
+        var destination = IPAddress.Parse("1.1.1.1");
+        TracerouteProbe[] probes =
+        [
+            new(IPStatus.DestinationHostUnreachable, Router1, 3),
+            new(IPStatus.Success, destination, 12),
+            new(IPStatus.TimedOut, null, 0)
+        ];
+
+        Assert.Equal(destination, TracerouteHop.GetAddress(probes));
+        Assert.True(TracerouteHop.IsDestinationReached(TracerouteHop.GetAddress(probes), destination));
+        Assert.Null(TracerouteHop.GetUnreachableStatus(probes));
+    }
 }
