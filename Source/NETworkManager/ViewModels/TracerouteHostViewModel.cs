@@ -108,7 +108,7 @@ public class TracerouteHostViewModel : ProfileHostViewModelBase
     {
         var tabId = Guid.NewGuid();
 
-        TabItems.Add(new DragablzTabItem(host ?? Strings.NewTab, new TracerouteView(tabId, host, start),
+        TabItems.Add(new DragablzTabItem(string.IsNullOrEmpty(host) ? Strings.NewTab : host, new TracerouteView(tabId, host, start),
             tabId));
 
         SelectedTabIndex = TabItems.Count - 1;
