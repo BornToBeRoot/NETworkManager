@@ -1110,6 +1110,10 @@ public partial class TracerouteMapControl
         void SetHighlighted(bool highlighted)
         {
             var opacity = highlighted ? 1 : ArrowDefaultOpacity;
+
+            // Stops a running fade-in (see FadeIn), it would hide the highlight until it ends
+            path.BeginAnimation(OpacityProperty, null);
+            arrowHead.BeginAnimation(OpacityProperty, null);
             path.Opacity = opacity;
             arrowHead.Opacity = opacity;
             highlightFromMarker(highlighted);
