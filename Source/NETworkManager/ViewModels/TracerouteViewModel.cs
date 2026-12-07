@@ -483,12 +483,12 @@ public class TracerouteViewModel : ViewModelBase
             traceroute.HopReceived += Traceroute_HopReceived;
             traceroute.TraceComplete += Traceroute_TraceComplete;
 
-            // Canceled while the host name was resolved: the trace ends right away (TraceComplete)
-            traceroute.TraceAsync(ipAddress, _cancellationTokenSource.Token);
-
-            // Add the host to history
+            // Add the host to history (before the start: an error here must not end a running trace in the UI)
             ListHelper.Modify(SettingsManager.Current.Traceroute_HostHistory, Host,
                 SettingsManager.Current.General_HistoryListEntries);
+
+            // Canceled while the host name was resolved: the trace ends right away (TraceComplete)
+            traceroute.TraceAsync(ipAddress, _cancellationTokenSource.Token);
         }
         catch (Exception ex) // This will catch any exception
         {
