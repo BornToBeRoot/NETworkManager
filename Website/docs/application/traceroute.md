@@ -29,8 +29,22 @@ Right-clicking a hop allows forwarding it to another tool (e.g. [Port Scanner](.
 
 | Action | Description |
 |--------|-------------|
-| **Copy** | Copies the selected information to the clipboard |
+| **IP Scanner** / **Port Scanner** / **Ping Monitor** | Opens the IP address of the hop in the tool |
+| **DNS lookup...** > **IP address** / **Hostname** | Looks up the IP address (`PTR`) or the hostname in [DNS Lookup](./dns-lookup) |
+| **RDAP...** > **IP address** / **Hostname** / **ASN** | Queries the registration data of the IP address, the registered domain of the hostname or the AS number (from the IP geolocation) in [RDAP](./rdap) |
+| **Remote Desktop** / **PowerShell** / **PuTTY** / **TigerVNC** / **SNMP** | Opens the IP address of the hop in the tool |
+| **Copy...** | Copies a value of the hop (hop, times, IP address, hostname, IP geolocation) to the clipboard |
 | **Export...** | Exports the results shown (all or the selected ones) to a file in the order shown, see [Export format](../faq/export-format.md) |
+
+Actions that need a value the hop doesn't have are disabled (e.g. a timed out hop has no IP address, a hop without `PTR` record no hostname). If multiple hops are selected, only **Export...** is available.
+
+### Keyboard shortcuts
+
+| Key      | Action                          |
+| -------- | ------------------------------- |
+| `Enter`  | Start the trace                 |
+| `Esc`    | Cancel the running trace        |
+| `Ctrl+T` | Open a new tab                  |
 
 ### Map
 
