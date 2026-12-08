@@ -6071,4 +6071,109 @@ Vuoi chiudere tutti gli host?</value>
   <data name="HelpMessage_Transparency" xml:space="preserve">
     <value>Rende trasparenti la finestra principale, le finestre delle schede trascinate, la finestra di stato e le notifiche, in modo da poter vedere cosa c'è dietro.</value>
   </data>
+  <data name="RequestMethod" xml:space="preserve">
+    <value>Metodo richiesta</value>
+  </data>
+  <data name="SuccessStatusCodes" xml:space="preserve">
+    <value>Codici stato successo</value>
+  </data>
+  <data name="FollowRedirects" xml:space="preserve">
+    <value>Segui reindirizzamenti</value>
+  </data>
+  <data name="IgnoreCertificateErrors" xml:space="preserve">
+    <value>Ignora errori certificato</value>
+  </data>
+  <data name="ContentCheck" xml:space="preserve">
+    <value>Controllo contenuto</value>
+  </data>
+  <data name="HttpContentMode_Contains" xml:space="preserve">
+    <value>Deve contenere</value>
+  </data>
+  <data name="HttpContentMode_NotContains" xml:space="preserve">
+    <value>Non deve contenere</value>
+  </data>
+  <data name="HttpContentTarget_Body" xml:space="preserve">
+    <value>Corpo</value>
+  </data>
+  <data name="HttpContentTarget_Headers" xml:space="preserve">
+    <value>Intestazioni</value>
+  </data>
+  <data name="EnterValidHttpStatusCodes" xml:space="preserve">
+    <value>Inserisci codici di stato validi compresi tra 100 e 599 (ad esempio 200-299; 301)!</value>
+  </data>
+  <data name="HelpMessage_PingMonitorHTTPStatusCodes" xml:space="preserve">
+    <value>Codici di stato della risposta che contano come attivo, separati da ";" (es. 200-299; 301; 401). Con "Segui reindirizzamenti" viene controllato il codice di stato della risposta finale.</value>
+  </data>
+  <data name="HelpMessage_PingMonitorContentCheck" xml:space="preserve">
+    <value>Opzionale. Cerca un testo nel corpo o nelle intestazioni della risposta ("Nome: Valore"), senza distinzione tra maiuscole e minuscole. Esempio: "Manutenzione" non deve trovarsi nella pagina restituita da un proxy con lo stato 200 durante la manutenzione. Una richiesta HEAD non ha corpo, è possibile cercare solo le intestazioni. Per non controllare il contenuto lascia il testo vuoto.</value>
+  </data>
+  <data name="HttpOptions" xml:space="preserve">
+    <value>Opzioni HTTP</value>
+  </data>
+  <data name="HttpBodyContainsX" xml:space="preserve">
+    <value>Il corpo contiene '{0}'</value>
+  </data>
+  <data name="HttpBodyDoesNotContainX" xml:space="preserve">
+    <value>Il corpo non contiene '{0}'</value>
+  </data>
+  <data name="HttpHeadersContainX" xml:space="preserve">
+    <value>Le intestazioni contengono "{0}"</value>
+  </data>
+  <data name="HttpHeadersDoNotContainX" xml:space="preserve">
+    <value>Le intestazioni non contengono "{0}"</value>
+  </data>
+  <data name="SecureConnectionCouldNotBeEstablishedX" xml:space="preserve">
+    <value>Impossibile stabilire una connessione protetta (TLS): {0}</value>
+  </data>
+  <data name="ConnectionViaProxyFailedX" xml:space="preserve">
+    <value>La connessione tramite il server proxy non è riuscita: {0}</value>
+  </data>
+  <data name="EnterValidUrls" xml:space="preserve">
+    <value>Inserisci URL http o https validi (ad esempio https://borntoberoot.net/health)!</value>
+  </data>
+  <data name="PortIsPartOfTheUrlMessage" xml:space="preserve">
+    <value>La porta fa parte dell'URL (ad esempio https://borntoberoot.net:8443/health)!</value>
+  </data>
+  <data name="HelpMessage_PingMonitorICMPTimeout" xml:space="preserve">
+    <value>Tempo di attesa per una risposta prima che il ping venga considerato perso (100 - 15.000 ms). Aumentalo per gli host con un collegamento lento, ad es. tramite VPN o rete mobile.</value>
+  </data>
+  <data name="HelpMessage_PingMonitorICMPWaitTime" xml:space="preserve">
+    <value>Tempo tra due ping di un host (100 - 15.000 ms). Con molti host, in breve tempo invia molti pacchetti (ad esempio 256 host ogni 100 ms = 2.560 ping al secondo): usa 1.000 ms o più.</value>
+  </data>
+  <data name="HelpMessage_PingMonitorTCPTimeout" xml:space="preserve">
+    <value>Tempo di attesa della connessione prima che il controllo venga considerato perso (100 - 15.000 ms), ad es. se un firewall elimina la richiesta di connessione. Una porta chiusa risponde immediatamente.</value>
+  </data>
+  <data name="HelpMessage_PingMonitorTCPWaitTime" xml:space="preserve">
+    <value>Tempo tra due controlli TCP di un host (100 - 15.000 ms). Ogni controllo apre una connessione: le connessioni frequenti possono essere registrate o bloccate dai sistemi di sicurezza come scansione porte. Per i server di altri, usa 5.000 ms o più.</value>
+  </data>
+  <data name="HelpMessage_PingMonitorHTTPTimeout" xml:space="preserve">
+    <value>Tempo di attesa per la risposta e il corpo di un controllo del contenuto prima che il controllo venga considerato perso (1 - 60 s). Aumentalo per le pagine lente.</value>
+  </data>
+  <data name="HelpMessage_PingMonitorHTTPWaitTime" xml:space="preserve">
+    <value>Tempo tra due richieste a un URL (1 - 3.600 s = 1 ora). Server web, CDN e firewall possono limitare o bloccare le richieste frequenti (limite di velocità, ad es. HTTP 429 Too Many Requests). Per i server di altri, usa 30 s o più.</value>
+  </data>
+  <data name="TimeSToWaitBetweenEachCheck" xml:space="preserve">
+    <value>Tempo di attesa tra ogni controllo</value>
+  </data>
+  <data name="HeadRequestHasNoBodyMessage" xml:space="preserve">
+    <value>Una richiesta HEAD non ha corpo: cerca le intestazioni o usa GET!</value>
+  </data>
+  <data name="HostsAndUrlsCannotBeMixedMessage" xml:space="preserve">
+    <value>Host e URL non possono essere mischiati: inserisci host (ICMP / TCP) o URL http(s) (HTTP(S))!</value>
+  </data>
+  <data name="IcmpHasNoPortMessage" xml:space="preserve">
+    <value>ICMP non ha porta: rimuovi la porta o usa tcp!</value>
+  </data>
+  <data name="HostCantBeUrlMessage" xml:space="preserve">
+    <value>Un intervallo, una sottorete o un'esclusione non possono essere una URL: inserisci host o URL!</value>
+  </data>
+  <data name="RedirectNotFollowed" xml:space="preserve">
+    <value>Reindirizzamento non seguito</value>
+  </data>
+  <data name="TcpOptions" xml:space="preserve">
+    <value>Opzioni TCP</value>
+  </data>
+  <data name="HelpMessage_PingMonitorProfileUrl" xml:space="preserve">
+    <value>Usato per i controlli HTTP(S): se il protocollo del profilo o del suo gruppo è HTTP(S), o se non è impostato alcun protocollo e l'input del monitor ping è HTTP(S).</value>
+  </data>
 </root>
