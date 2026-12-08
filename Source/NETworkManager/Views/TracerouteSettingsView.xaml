@@ -41,6 +41,38 @@
             </Rectangle>
         </StackPanel>
         <mah:ToggleSwitch Header="{x:Static Member=localization:Strings.ShowMap}"
-                          IsOn="{Binding ShowMap}" IsEnabled="{Binding CheckIPApiIPGeolocation}" />
+                          IsOn="{Binding ShowMap}" IsEnabled="{Binding CheckIPApiIPGeolocation}" Margin="0,0,0,20" />
+        <!-- Continuous mode (MTR): one ping per hop, then the wait time; chart and history of each hop -->
+        <TextBlock Text="{x:Static Member=localization:Strings.Continuous}"
+                   Style="{StaticResource ResourceKey=HeaderTextBlock}" />
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="{x:Static Member=localization:Strings.TimeMSToWaitBetweenEachPing}"
+                       Style="{DynamicResource ResourceKey=DefaultTextBlock}" VerticalAlignment="Center" />
+            <Rectangle Width="24" Height="24" VerticalAlignment="Center"
+                       ToolTip="{x:Static Member=localization:Strings.HelpMessage_TracerouteWaitTime}"
+                       Style="{StaticResource ResourceKey=HelpImageRectangle}" Margin="10,0,0,0">
+                <Rectangle.Resources>
+                    <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource ResourceKey=HelpToolTip}" />
+                </Rectangle.Resources>
+            </Rectangle>
+        </StackPanel>
+        <mah:NumericUpDown Value="{Binding WaitTime}" Minimum="500" Maximum="15000" Interval="100" Margin="0,0,0,10" />
+        <TextBlock Text="{x:Static Member=localization:Strings.ChartTimeInSeconds}"
+                   Style="{StaticResource ResourceKey=CenterTextBlock}" Margin="0,0,0,10" />
+        <mah:NumericUpDown Value="{Binding ChartTime}" Minimum="30" Maximum="3600" Interval="30" Margin="0,0,0,10" />
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="{x:Static Member=localization:Strings.HistoryInHours}"
+                       Style="{DynamicResource ResourceKey=DefaultTextBlock}" VerticalAlignment="Center" />
+            <Rectangle Width="24" Height="24" VerticalAlignment="Center"
+                       ToolTip="{x:Static Member=localization:Strings.HelpMessage_TracerouteHistoryHours}"
+                       Style="{StaticResource ResourceKey=HelpImageRectangle}" Margin="10,0,0,0">
+                <Rectangle.Resources>
+                    <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource ResourceKey=HelpToolTip}" />
+                </Rectangle.Resources>
+            </Rectangle>
+        </StackPanel>
+        <mah:NumericUpDown Value="{Binding HistoryHours}" Minimum="1" Maximum="24" Interval="1" Margin="0,0,0,10" />
+        <mah:ToggleSwitch Header="{x:Static Member=localization:Strings.ExpandHopView}"
+                          IsOn="{Binding ExpandHopView}" />
     </StackPanel>
 </UserControl>

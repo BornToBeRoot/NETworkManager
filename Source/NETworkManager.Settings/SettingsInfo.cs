@@ -2899,6 +2899,71 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = GlobalStaticConfiguration.Traceroute_ExportFileType;
 
+    public TracerouteMode Traceroute_Mode
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.Traceroute_Mode;
+
+    public int Traceroute_WaitTime
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.Traceroute_WaitTime;
+
+    public int Traceroute_ChartTime
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.Traceroute_ChartTime;
+
+    public int Traceroute_HistoryHours
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.Traceroute_HistoryHours;
+
+    public bool Traceroute_ExpandHopView
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.Traceroute_ExpandHopView;
+
     #endregion
 
     #region DNS Lookup

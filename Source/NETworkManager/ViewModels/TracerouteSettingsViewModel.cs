@@ -120,6 +120,70 @@ public class TracerouteSettingsViewModel : ViewModelBase
         }
     }
 
+    public int WaitTime
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.Traceroute_WaitTime = value;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public int ChartTime
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.Traceroute_ChartTime = value;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public int HistoryHours
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.Traceroute_HistoryHours = value;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public bool ExpandHopView
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.Traceroute_ExpandHopView = value;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
     #endregion
 
     #region Constructor, load settings
@@ -142,6 +206,10 @@ public class TracerouteSettingsViewModel : ViewModelBase
         ResolveHostname = SettingsManager.Current.Traceroute_ResolveHostname;
         CheckIPApiIPGeolocation = SettingsManager.Current.Traceroute_CheckIPApiIPGeolocation;
         ShowMap = SettingsManager.Current.Traceroute_ShowMap;
+        WaitTime = SettingsManager.Current.Traceroute_WaitTime;
+        ChartTime = SettingsManager.Current.Traceroute_ChartTime;
+        HistoryHours = SettingsManager.Current.Traceroute_HistoryHours;
+        ExpandHopView = SettingsManager.Current.Traceroute_ExpandHopView;
     }
 
     #endregion
