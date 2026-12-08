@@ -126,15 +126,14 @@
                 <Rectangle Width="16" Height="16"
                            VerticalAlignment="Center">
                     <Rectangle.Resources>
-                        <VisualBrush x:Key="VisualChevronUp" Stretch="Uniform" Visual="{icons:Lucide Kind=ChevronUp}" />
+                        <VisualBrush x:Key="VisualChevronRight" Stretch="Uniform" Visual="{icons:Lucide Kind=ChevronRight}" />
                         <VisualBrush x:Key="VisualChevronDown" Stretch="Uniform" Visual="{icons:Lucide Kind=ChevronDown}" />
                     </Rectangle.Resources>
                     <Rectangle.Style>
                         <Style TargetType="{x:Type TypeName=Rectangle}">
-                            <!-- Matches the chevron-direction convention already used by the
-                                 app's other Expanders (see ExpanderDownHeader in
-                                 ExpanderStyles.xaml): up while collapsed, down while expanded. -->
-                            <Setter Property="OpacityMask" Value="{StaticResource ResourceKey=VisualChevronUp}" />
+                            <!-- Like the app's other expanders (ExpanderDownHeader in ExpanderStyles.xaml):
+                                 right while collapsed, down while expanded. -->
+                            <Setter Property="OpacityMask" Value="{StaticResource ResourceKey=VisualChevronRight}" />
                             <Setter Property="Fill" Value="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}" />
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding Path=IsExpanded, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type TypeName=UserControl}}}" Value="True">
