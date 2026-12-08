@@ -142,7 +142,8 @@ SemiBold, `MessageTextBlock` 16 gray.
 the profiles; host views set `ViewLayoutHelper.HasOwnBoxes`. Cards (dashboard widgets, Ping Monitor hosts):
 `CardBorder`; groups: `SectionExpander`. Headers 36 high. Tabs (VS Code-like, Dragablz): change the tab look only in
 `DragablzStyles.xaml`; a single tab is shown as the view title; dragged-out tabs merge on the whole tab bar
-(`MergeTargetArea="HeaderPanel"`, `ShowMergeHint`) - features of our modified Dragablz. Data grids: rows 30 high.
+(`MergeTargetArea="HeaderPanel"`, `ShowMergeHint`) - features of our modified Dragablz. Data grids: rows 30 high; list design (chevron, details as part of the row): `ListDataGrid` (`ListDataGridStyles.xaml`,
+first used by the Traceroute).
 Windows have rounded corners on Windows 11 (`WindowCornerHelper.RoundCorners`).
 
 **Controls**:

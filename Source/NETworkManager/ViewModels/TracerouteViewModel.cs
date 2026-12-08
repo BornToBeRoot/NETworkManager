@@ -546,15 +546,13 @@ public class TracerouteViewModel : ViewModelBase
     }
 
     /// <summary>
-    ///     Gets the command to sort the hop list by a column (click on the header, parameter: path of the value). A
-    ///     second click sorts the other way around. The statistics are sorted descending first (the worst hop first),
+    ///     Sorts the hop list by a column (click on its header). A second click sorts the other way around. The statistics are sorted descending first (the worst hop first),
     ///     the other columns ascending.
     /// </summary>
-    public ICommand SortCommand => new RelayCommand(SortAction);
-
-    private void SortAction(object parameter)
+    /// <param name="path">Path of the value (sort member path of the column).</param>
+    public void SortBy(string path)
     {
-        if (parameter is not string path)
+        if (string.IsNullOrEmpty(path))
             return;
 
         if (path == SortPath)

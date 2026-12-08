@@ -124,6 +124,12 @@ Reference: `HostsFileEditorView.xaml`, `FirewallView.xaml`.
   Other users: `RunCommandViewModel.Suggestions`. Not yet used (same `Clear()` + `ForEach(Results.Add)` pattern on every
   refresh / auto refresh): `ConnectionsViewModel`, `ListenersViewModel`, `NeighborTableViewModel`,
   `HostsFileEditorViewModel` — report as a performance finding when reviewing them.
+- List design (opt-in, `Style="{StaticResource ListDataGrid}"`, `Resources/Styles/ListDataGridStyles.xaml`; reference:
+  `TracerouteView.xaml`): no grid lines, one line below a row and its details, headers in the normal weight, numbers
+  right aligned (`ListDataGridNumberColumnHeader` / `ListDataGridNumberTextBlock`), a chevron column
+  (`ListDataGridDetailsToggleButton`, `IsChecked` bound to the row view model, the row style binds `DetailsVisibility`)
+  and the details as part of the row (`ListDataGridDetailsGrid`: sections with `ListDataGridDetailsSectionTextBlock`,
+  `ListDataGridDetailsListView` / `ListDataGridDetailsRow` / `ListDataGridDetailsValueTextBox`, like the IP Scanner).
 - Column widths: no star (`Width="*"`) columns in a `DataGrid` — with a visible star column WPF only lets a column
   grow by taking the width from the columns to its right, so columns can't be made wider than the window (#3557).
   Use `wpfHelpers:DataGridHelper.FillRemainingWidth="True"` on the grid: the last visible column (or the one marked with
