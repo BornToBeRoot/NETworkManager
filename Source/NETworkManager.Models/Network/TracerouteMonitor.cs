@@ -1,0 +1,305 @@
+using System;
+using System.Collections.Concurrent;
+using System.Linq;
+using System.Net;
+using System.Net.NetworkInformation;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace NETworkManager.Models.Network;
+
+/// <summary>
+///     Continuous mode of the traceroute (like mtr): discovers the route with one ping per TTL sent at the same time,
+///     then pings every hop (TTL) on its own until it is canceled - one ping, then <see cref="WaitTime" />, so a hop that
+///     doesn't answer (timeout) doesn't slow the others. Hostname and IP geolocation are looked up once per address.
+/// </summary>
+/// <remarks>
+///     The events are raised on thread pool threads (<see cref="SampleReceived" /> concurrently for different hops).
+/// </remarks>
+public sealed class TracerouteMonitor
+{
+    #region Variables
+
+    private readonly TracerouteOptions _options;
+
+    // Data sent with the ping, created once (see TracerouteOptions.BufferSize)
+    private readonly byte[] _buffer;
+
+    private readonly TracerouteHopLookup _lookup;
+
+    // Addresses whose hostname / IP geolocation was looked up (or is being looked up) in this run
+    private readonly ConcurrentDictionary<IPAddress, byte> _knownAddresses = new();
+
+    // Lookups of new addresses: awaited before MonitorComplete, so no event follows it
+    private readonly ConcurrentDictionary<Task, byte> _lookups = new();
+
+    #endregion
+
+    #region Constructor
+
+    /// <summary>
+    ///     Creates a new monitor. One instance per run.
+    /// </summary>
+    /// <param name="options">Options of the traceroute (timeout, buffer, maximum hops, lookups).</param>
+    public TracerouteMonitor(TracerouteOptions options)
+    {
+        _options = options;
+        _buffer = new byte[options.BufferSize];
+        _lookup = new TracerouteHopLookup(options.ResolveHostname, options.CheckIPApiIPGeolocation);
+    }
+
+    #endregion
+
+    #region Properties
+
+    /// <summary>
+    ///     Time in milliseconds to wait after a ping of a hop before its next ping. Default is 1000 ms.
+    /// </summary>
+    public int WaitTime { get; init; } = 1000;
+
+    #endregion
+
+    #region Methods
+
+    /// <summary>
+    ///     Starts the monitor in the background. It runs until the token is canceled; <see cref="MonitorComplete" /> is
+    ///     raised exactly once at the end (canceled, failed or no hop answered the discovery).
+    /// </summary>
+    /// <param name="ipAddress">IP address of the destination.</param>
+    /// <param name="cancellationToken">Token to stop the monitor.</param>
+    public void Start(IPAddress ipAddress, CancellationToken cancellationToken)
+    {
+        // Not started with the token: a monitor canceled before it started still raises MonitorComplete
+        _ = Task.Run(() => RunAsync(ipAddress, cancellationToken), CancellationToken.None);
+    }
+
+    /// <summary>
+    ///     Runs the monitor until the token is canceled. Never throws; <see cref="MonitorComplete" /> is raised on every
+    ///     exit.
+    /// </summary>
+    /// <param name="ipAddress">IP address of the destination.</param>
+    /// <param name="cancellationToken">Token to stop the monitor.</param>
+    /// <returns>Task that completes when the monitor has stopped.</returns>
+    public async Task RunAsync(IPAddress ipAddress, CancellationToken cancellationToken)
+    {
+        TracerouteCompleteArgs completeArgs;
+
+        try
+        {
+            completeArgs = await MonitorAsync(ipAddress, cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception) when (cancellationToken.IsCancellationRequested)
+        {
+            completeArgs = new TracerouteCompleteArgs(isCanceled: true);
+        }
+        catch (Exception ex)
+        {
+            completeArgs = new TracerouteCompleteArgs(exception: ex);
+        }
+
+        // Lookups of new addresses end with the cancel (or fail): no event after MonitorComplete
+        try
+        {
+            await Task.WhenAll(_lookups.Keys).ConfigureAwait(false);
+        }
+        catch (Exception)
+        {
+            // Canceled or failed lookups are ignored (see LookupAddressAsync)
+        }
+
+        // Outside the try: an exception of a subscriber doesn't raise the event a second time
+        OnMonitorComplete(completeArgs);
+    }
+
+    /// <summary>
+    ///     Discovers the route, then pings the hops until the token is canceled.
+    /// </summary>
+    /// <param name="ipAddress">IP address of the destination.</param>
+    /// <param name="cancellationToken">Token to stop the monitor.</param>
+    /// <returns>Arguments of the end (only without hops; canceled throws).</returns>
+    private async Task<TracerouteCompleteArgs> MonitorAsync(IPAddress ipAddress, CancellationToken cancellationToken)
+    {
+        if (cancellationToken.IsCancellationRequested)
+            return new TracerouteCompleteArgs(isCanceled: true);
+
+        var timestamp = DateTime.Now;
+
+        // One ping per TTL, all at the same time: the route is known after one timeout (a trace hop by hop can take
+        // minutes if hops don't answer)
+        var tasks = Enumerable.Range(1, _options.MaximumHops).Select(ttl => SendAsync(ipAddress, ttl, cancellationToken))
+            .ToArray();
+
+        try
+        {
+            await Task.WhenAll(tasks).ConfigureAwait(false);
+        }
+        catch (Exception) when (!cancellationToken.IsCancellationRequested &&
+                                tasks.Any(task => task.IsCompletedSuccessfully))
+        {
+            // A failed ping is shown like a lost one. If all pings failed (e.g. no network), the monitor ends with the
+            // error (like the trace).
+        }
+
+        var probes = tasks.Select(task =>
+            task.IsCompletedSuccessfully ? task.Result : new TracerouteProbe(IPStatus.Unknown, null, 0)).ToArray();
+
+        var discoveryResult = TracerouteMonitorHelper.GetDiscoveryResult(probes, ipAddress);
+
+        // No hop answered (e.g. all pings are filtered): nothing to monitor, like a trace that reaches the maximum hops
+        if (discoveryResult.HopCount == 0)
+            return new TracerouteCompleteArgs(maximumHopsReached: _options.MaximumHops);
+
+        var hopProbes = probes.Take(discoveryResult.HopCount).ToArray();
+
+        // Hostname and IP geolocation of each address once, all at the same time
+        var lookups = hopProbes.Select(TracerouteMonitorHelper.GetAddress).Where(x => x != null).Distinct()
+            .Where(x => _knownAddresses.TryAdd(x, 0))
+            .ToDictionary(x => x, x => _lookup.LookupAsync(x, cancellationToken));
+
+        await Task.WhenAll(lookups.Values).ConfigureAwait(false);
+
+        cancellationToken.ThrowIfCancellationRequested();
+
+        var hops = hopProbes.Select((probe, index) =>
+        {
+            var address = TracerouteMonitorHelper.GetAddress(probe);
+            var (hostname, ipGeolocationResult) = address != null
+                ? lookups[address].Result
+                : (string.Empty, TracerouteHop.GetIPGeolocationResult(null));
+
+            // The discovery sends one ping per hop: the other two are not sent
+            return new TracerouteHopInfo(index + 1, probe.Status, probe.Time, IPStatus.Unknown, 0, IPStatus.Unknown, 0,
+                address, hostname, ipGeolocationResult);
+        }).ToArray();
+
+        OnHopsDiscovered(new TracerouteHopsDiscoveredArgs(hops, discoveryResult));
+
+        // The ping of the discovery is the first one of each hop
+        for (var i = 0; i < hopProbes.Length; i++)
+            OnSampleReceived(new TracerouteSampleReceivedArgs(i + 1, hopProbes[i], timestamp));
+
+        // Until canceled (the loops throw OperationCanceledException)
+        await Task.WhenAll(Enumerable.Range(1, hopProbes.Length)
+            .Select(hop => MonitorHopAsync(ipAddress, hop, cancellationToken))).ConfigureAwait(false);
+
+        return new TracerouteCompleteArgs(isCanceled: true);
+    }
+
+    /// <summary>
+    ///     Pings one hop until the token is canceled: wait, ping, report.
+    /// </summary>
+    /// <param name="ipAddress">IP address of the destination.</param>
+    /// <param name="hop">Hop (TTL).</param>
+    /// <param name="cancellationToken">Token to stop the monitor.</param>
+    private async Task MonitorHopAsync(IPAddress ipAddress, int hop, CancellationToken cancellationToken)
+    {
+        while (true)
+        {
+            await Task.Delay(WaitTime, cancellationToken).ConfigureAwait(false);
+
+            var timestamp = DateTime.Now;
+
+            TracerouteProbe probe;
+            Exception error = null;
+
+            try
+            {
+                probe = await SendAsync(ipAddress, hop, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
+            {
+                // E.g. a PingException while the network adapter / VPN is gone: counted as lost, keep pinging
+                probe = new TracerouteProbe(IPStatus.Unknown, null, 0);
+                error = ex;
+            }
+
+            OnSampleReceived(new TracerouteSampleReceivedArgs(hop, probe, timestamp, error));
+
+            var address = TracerouteMonitorHelper.GetAddress(probe);
+
+            if (address != null && _knownAddresses.TryAdd(address, 0))
+                TrackLookup(LookupAddressAsync(hop, address, cancellationToken));
+        }
+    }
+
+    /// <summary>
+    ///     Looks up the hostname and IP geolocation of a new address and raises <see cref="AddressResolved" />.
+    /// </summary>
+    private async Task LookupAddressAsync(int hop, IPAddress ipAddress, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var (hostname, ipGeolocationResult) =
+                await _lookup.LookupAsync(ipAddress, cancellationToken).ConfigureAwait(false);
+
+            if (!cancellationToken.IsCancellationRequested)
+                OnAddressResolved(new TracerouteAddressResolvedArgs(hop, ipAddress, hostname, ipGeolocationResult));
+        }
+        catch (Exception)
+        {
+            // Canceled, or the lookup failed: the address is shown without hostname / IP geolocation
+        }
+    }
+
+    /// <summary>
+    ///     Keeps a running lookup until it ends, so <see cref="RunAsync" /> can wait for it.
+    /// </summary>
+    private void TrackLookup(Task task)
+    {
+        _lookups.TryAdd(task, 0);
+
+        task.ContinueWith(t => _lookups.TryRemove(t, out _), TaskScheduler.Default);
+    }
+
+    private Task<TracerouteProbe> SendAsync(IPAddress ipAddress, int ttl, CancellationToken cancellationToken)
+    {
+        return TracerouteProbe.SendAsync(ipAddress, ttl, _options.Timeout, _buffer, _options.DontFragment,
+            cancellationToken);
+    }
+
+    #endregion
+
+    #region Events
+
+    /// <summary>
+    ///     Occurs once after the discovery, before the first <see cref="SampleReceived" />.
+    /// </summary>
+    public event EventHandler<TracerouteHopsDiscoveredArgs> HopsDiscovered;
+
+    private void OnHopsDiscovered(TracerouteHopsDiscoveredArgs e)
+    {
+        HopsDiscovered?.Invoke(this, e);
+    }
+
+    /// <summary>
+    ///     Occurs after every ping of a hop (also the ping of the discovery).
+    /// </summary>
+    public event EventHandler<TracerouteSampleReceivedArgs> SampleReceived;
+
+    private void OnSampleReceived(TracerouteSampleReceivedArgs e)
+    {
+        SampleReceived?.Invoke(this, e);
+    }
+
+    /// <summary>
+    ///     Occurs when the hostname and IP geolocation of an address that answered for the first time are known.
+    /// </summary>
+    public event EventHandler<TracerouteAddressResolvedArgs> AddressResolved;
+
+    private void OnAddressResolved(TracerouteAddressResolvedArgs e)
+    {
+        AddressResolved?.Invoke(this, e);
+    }
+
+    /// <summary>
+    ///     Occurs exactly once when the monitor has stopped. Always the last event.
+    /// </summary>
+    public event EventHandler<TracerouteCompleteArgs> MonitorComplete;
+
+    private void OnMonitorComplete(TracerouteCompleteArgs e)
+    {
+        MonitorComplete?.Invoke(this, e);
+    }
+
+    #endregion
+}

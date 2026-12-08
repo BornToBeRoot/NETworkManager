@@ -106,6 +106,8 @@ public class ProfileInfo
         Traceroute_Enabled = profile.Traceroute_Enabled;
         Traceroute_InheritHost = profile.Traceroute_InheritHost;
         Traceroute_Host = profile.Traceroute_Host;
+        Traceroute_OverrideMode = profile.Traceroute_OverrideMode;
+        Traceroute_Mode = profile.Traceroute_Mode;
 
         // DNS Lookup
         DNSLookup_Enabled = profile.DNSLookup_Enabled;
@@ -501,6 +503,17 @@ public class ProfileInfo
     public bool Traceroute_Enabled { get; set; }
     public bool Traceroute_InheritHost { get; set; } = true;
     public string Traceroute_Host { get; set; }
+
+    /// <summary>
+    ///     Use the mode (<see cref="Traceroute_Mode" />) of the profile instead of the one of its group (or of the
+    ///     Traceroute).
+    /// </summary>
+    public bool Traceroute_OverrideMode { get; set; }
+
+    /// <summary>
+    ///     Mode of the traceroute (trace once or continuous).
+    /// </summary>
+    public TracerouteMode Traceroute_Mode { get; set; } = TracerouteMode.Trace;
 
     public bool DNSLookup_Enabled { get; set; }
     public bool DNSLookup_InheritHost { get; set; } = true;

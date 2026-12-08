@@ -76,6 +76,10 @@ public class GroupInfo
         PingMonitor_HttpContentMode = group.PingMonitor_HttpContentMode;
         PingMonitor_HttpContentTarget = group.PingMonitor_HttpContentTarget;
 
+        // Traceroute
+        Traceroute_OverrideMode = group.Traceroute_OverrideMode;
+        Traceroute_Mode = group.Traceroute_Mode;
+
         // DNS Lookup
         DNSLookup_OverrideDNSServer = group.DNSLookup_OverrideDNSServer;
         DNSLookup_DNSServer = group.DNSLookup_DNSServer;
@@ -318,6 +322,17 @@ public class GroupInfo
     ///     Where the text of the content check is searched.
     /// </summary>
     public HttpContentTarget PingMonitor_HttpContentTarget { get; set; } = HttpContentTarget.Body;
+
+    /// <summary>
+    ///     Use the mode (<see cref="Traceroute_Mode" />) of the group for its profiles (a profile can override it),
+    ///     otherwise the mode of the Traceroute.
+    /// </summary>
+    public bool Traceroute_OverrideMode { get; set; }
+
+    /// <summary>
+    ///     Mode of the traceroute (trace once or continuous).
+    /// </summary>
+    public TracerouteMode Traceroute_Mode { get; set; } = TracerouteMode.Trace;
 
     /// <summary>
     ///     Ports to scan (ports and port ranges) for the profiles of the group, see

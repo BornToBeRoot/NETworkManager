@@ -1,0 +1,143 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.NetworkInformation;
+using NETworkManager.Models.Network;
+using Xunit;
+
+namespace NETworkManager.Tests.Network;
+
+public class TracerouteMonitorHelperTests
+{
+    private static readonly IPAddress Router1 = IPAddress.Parse("10.0.0.1");
+    private static readonly IPAddress Router2 = IPAddress.Parse("10.0.0.2");
+    private static readonly IPAddress Destination = IPAddress.Parse("1.1.1.1");
+
+    private static TracerouteProbe TimedOut() => new(IPStatus.TimedOut, null, 4000);
+    private static TracerouteProbe Router(IPAddress address) => new(IPStatus.TtlExpired, address, 5);
+    private static TracerouteProbe Reply(IPAddress address) => new(IPStatus.Success, address, 10);
+
+    [Fact]
+    public void DiscoveryEndsAtTheDestination()
+    {
+        // The pings with a higher TTL than the destination are answered by the destination too
+        var result = TracerouteMonitorHelper.GetDiscoveryResult(
+            [Router(Router1), TimedOut(), Router(Router2), Reply(Destination), Reply(Destination)], Destination);
+
+        Assert.Equal(new TracerouteDiscoveryResult(4, true, null), result);
+    }
+
+    [Fact]
+    public void DiscoveryEndsAtAnEchoReplyFromAnotherAddress()
+    {
+        // E.g. a multihomed host or a load balancer
+        var result = TracerouteMonitorHelper.GetDiscoveryResult([Router(Router1), Reply(Router2)], Destination);
+
+        Assert.Equal(new TracerouteDiscoveryResult(2, true, null), result);
+    }
+
+    [Fact]
+    public void DiscoveryEndsAtAnUnreachableReply()
+    {
+        var result = TracerouteMonitorHelper.GetDiscoveryResult(
+            [Router(Router1), new TracerouteProbe(IPStatus.DestinationHostUnreachable, Router2, 7), TimedOut()],
+            Destination);
+
+        Assert.Equal(new TracerouteDiscoveryResult(2, false, IPStatus.DestinationHostUnreachable), result);
+    }
+
+    [Fact]
+    public void DiscoveryWithoutDestinationEndsAtTheLastHopThatAnswered()
+    {
+        // The destination drops pings: the silent hops behind the last router are not monitored
+        var result = TracerouteMonitorHelper.GetDiscoveryResult(
+            [Router(Router1), TimedOut(), Router(Router2), TimedOut(), TimedOut()], Destination);
+
+        Assert.Equal(new TracerouteDiscoveryResult(3, false, null), result);
+    }
+
+    [Fact]
+    public void DiscoveryWithoutReplyHasNoHops()
+    {
+        var result = TracerouteMonitorHelper.GetDiscoveryResult([TimedOut(), TimedOut()], Destination);
+
+        Assert.Equal(0, result.HopCount);
+    }
+
+    [Fact]
+    public void GetAddressOnlyForAReply()
+    {
+        Assert.Equal(Router1, TracerouteMonitorHelper.GetAddress(Router(Router1)));
+        Assert.Equal(Router1,
+            TracerouteMonitorHelper.GetAddress(new TracerouteProbe(IPStatus.DestinationNetworkUnreachable, Router1, 3)));
+        Assert.Null(TracerouteMonitorHelper.GetAddress(TimedOut()));
+        // E.g. a failed ping with an address
+        Assert.Null(TracerouteMonitorHelper.GetAddress(new TracerouteProbe(IPStatus.Unknown, Router1, 0)));
+    }
+
+    /// <summary>
+    ///     Statistics of a hop with the given replies (true) and lost pings (false).
+    /// </summary>
+    private static TracerouteHopStatistics Hop(params bool[] replies)
+    {
+        var statistics = new TracerouteHopStatistics();
+
+        foreach (var reply in replies)
+            statistics.Add(reply ? Router(Router1) : TimedOut());
+
+        return statistics;
+    }
+
+    private static TracerouteHopState[] GetStates(IReadOnlyList<TracerouteHopStatistics> hops) =>
+        Enumerable.Range(0, hops.Count).Select(i => TracerouteMonitorHelper.GetHopState(hops, i)).ToArray();
+
+    [Fact]
+    public void HopStateWithoutLoss()
+    {
+        Assert.Equal([TracerouteHopState.None, TracerouteHopState.Ok], GetStates([Hop(), Hop(true, true)]));
+    }
+
+    [Fact]
+    public void LossOnlyOnOneRouterIsRateLimiting()
+    {
+        // Hop 2 loses 50 %, hop 3 and the destination nothing: the router limits its ICMP replies
+        var states = GetStates([Hop(true, true), Hop(true, false), Hop(true, true), Hop(true, true)]);
+
+        Assert.Equal(
+            [TracerouteHopState.Ok, TracerouteHopState.RateLimited, TracerouteHopState.Ok, TracerouteHopState.Ok],
+            states);
+    }
+
+    [Fact]
+    public void LossThatContinuesToTheDestinationIsLoss()
+    {
+        var states = GetStates([Hop(true, true), Hop(true, false), Hop(true, false)]);
+
+        Assert.Equal([TracerouteHopState.Ok, TracerouteHopState.Loss, TracerouteHopState.Loss], states);
+    }
+
+    [Fact]
+    public void RouterThatNeverAnswersIsNoReply()
+    {
+        var states = GetStates([Hop(true), Hop(false, false), Hop(true, true)]);
+
+        Assert.Equal([TracerouteHopState.Ok, TracerouteHopState.NoReply, TracerouteHopState.Ok], states);
+    }
+
+    [Fact]
+    public void DestinationThatNeverAnswersIsDown()
+    {
+        var states = GetStates([Hop(true), Hop(false, false)]);
+
+        Assert.Equal([TracerouteHopState.Ok, TracerouteHopState.Down], states);
+    }
+
+    [Fact]
+    public void HopsWithoutPingsDontHideTheLoss()
+    {
+        // A hop without pings yet (e.g. just discovered) has no loss, but is no proof that the traffic is forwarded
+        var states = GetStates([Hop(true, false), Hop()]);
+
+        Assert.Equal(TracerouteHopState.Loss, states[0]);
+    }
+}

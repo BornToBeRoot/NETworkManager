@@ -1,13 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Net;
 using System.Net.NetworkInformation;
 using System.Threading;
 using System.Threading.Tasks;
-using NETworkManager.Models.IPApi;
-using NETworkManager.Utilities;
 
 namespace NETworkManager.Models.Network;
 
@@ -76,9 +72,7 @@ public sealed class Traceroute
     /// <returns>Arguments of the end of the trace.</returns>
     private async Task<TracerouteCompleteArgs> TraceHopsAsync(IPAddress ipAddress, CancellationToken cancellationToken)
     {
-        // ip-api.com failed (e.g. not reachable): not asked again for the following hops, each request would wait
-        // for the timeout
-        var isIPGeolocationFailed = false;
+        var lookup = new TracerouteHopLookup(_options.ResolveHostname, _options.CheckIPApiIPGeolocation);
 
         for (var i = 1; i < _options.MaximumHops + 1; i++)
         {
@@ -107,32 +101,9 @@ public sealed class Traceroute
 
             var ipAddressHop = TracerouteHop.GetAddress(probes);
 
-            // Resolve hostname (empty without PTR record or on error)
-            var hostname = string.Empty;
-
-            if (_options.ResolveHostname && ipAddressHop != null)
-            {
-                try
-                {
-                    hostname = await DNSClient.GetInstance()
-                        .ResolvePtrOrEmptyAsync(ipAddressHop, cancellationToken).ConfigureAwait(false);
-                }
-                catch (Exception) when (!cancellationToken.IsCancellationRequested)
-                {
-                    // E.g. the DNS client failed: the hop is shown without hostname, the trace goes on
-                }
-            }
-
-            IPGeolocationResult ipGeolocationResult = null;
-
-            // Get IP geolocation info
-            if (_options.CheckIPApiIPGeolocation && !isIPGeolocationFailed && TracerouteHop.IsPublicAddress(ipAddressHop))
-            {
-                ipGeolocationResult = await IPGeolocationService.GetInstance()
-                    .GetIPGeolocationAsync($"{ipAddressHop}").WaitAsync(cancellationToken).ConfigureAwait(false);
-
-                isIPGeolocationFailed = ipGeolocationResult.HasError;
-            }
+            // Hostname (empty without PTR record or on error) and IP geolocation
+            var (hostname, ipGeolocationResult) =
+                await lookup.LookupAsync(ipAddressHop, cancellationToken).ConfigureAwait(false);
 
             // Canceled after the pings (e.g. no lookup ran, or one ended without throwing): no hop after the cancel
             if (cancellationToken.IsCancellationRequested)
@@ -142,7 +113,7 @@ public sealed class Traceroute
                 probes[0].Status, probes[0].Time,
                 probes[1].Status, probes[1].Time,
                 probes[2].Status, probes[2].Time,
-                ipAddressHop, hostname, TracerouteHop.GetIPGeolocationResult(ipGeolocationResult))));
+                ipAddressHop, hostname, ipGeolocationResult)));
 
             // E.g. "destination host unreachable" from a router, or the target rejects the ping (e.g. a firewall): the trace
             // ends there like tracert, with the reason. Checked first, the target can answer with its own address.
@@ -166,19 +137,10 @@ public sealed class Traceroute
     /// <param name="ttl">TTL (hop) of the echo request.</param>
     /// <param name="cancellationToken">Token to cancel the echo request.</param>
     /// <returns>Status, address and time of the reply.</returns>
-    private async Task<TracerouteProbe> ProbeAsync(IPAddress ipAddress, int ttl, CancellationToken cancellationToken)
+    private Task<TracerouteProbe> ProbeAsync(IPAddress ipAddress, int ttl, CancellationToken cancellationToken)
     {
-        using var ping = new System.Net.NetworkInformation.Ping();
-
-        // The time is measured: the round-trip time of the reply is 0 for "TTL expired"
-        var stopwatch = Stopwatch.StartNew();
-
-        var pingReply = await ping.SendPingAsync(ipAddress, TimeSpan.FromMilliseconds(_options.Timeout), _buffer,
-            new PingOptions { Ttl = ttl, DontFragment = _options.DontFragment }, cancellationToken).ConfigureAwait(false);
-
-        stopwatch.Stop();
-
-        return new TracerouteProbe(pingReply.Status, pingReply.Address, stopwatch.ElapsedMilliseconds);
+        return TracerouteProbe.SendAsync(ipAddress, ttl, _options.Timeout, _buffer, _options.DontFragment,
+            cancellationToken);
     }
 
     #endregion

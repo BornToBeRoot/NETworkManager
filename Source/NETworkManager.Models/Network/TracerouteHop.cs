@@ -187,11 +187,13 @@ public static class TracerouteHop
     }
 
     /// <summary>
-    ///     Error replies of a router or the destination that end the trace: the destination is unreachable, or the
-    ///     packet can't be forwarded (e.g. "packet too big" if the buffer is larger than the MTU, fragmenting is not
-    ///     allowed).
+    ///     Checks if the status is an error reply of a router or the destination that ends the trace: the destination is
+    ///     unreachable, or the packet can't be forwarded (e.g. "packet too big" if the buffer is larger than the MTU,
+    ///     fragmenting is not allowed).
     /// </summary>
-    private static bool IsUnreachable(IPStatus status)
+    /// <param name="status">Status of the reply.</param>
+    /// <returns><see langword="true" /> for an "unreachable" reply.</returns>
+    public static bool IsUnreachable(IPStatus status)
     {
         return status is IPStatus.DestinationNetworkUnreachable or IPStatus.DestinationHostUnreachable
             or IPStatus.DestinationProtocolUnreachable or IPStatus.DestinationPortUnreachable

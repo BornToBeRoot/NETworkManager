@@ -1,0 +1,92 @@
+using System.Collections.Generic;
+using System.Net;
+using System.Net.NetworkInformation;
+
+namespace NETworkManager.Models.Network;
+
+/// <summary>
+///     Decisions of the continuous mode of the traceroute (<see cref="TracerouteMonitor" />).
+/// </summary>
+public static class TracerouteMonitorHelper
+{
+    /// <summary>
+    ///     Gets the address that answered a ping: a router (TTL expired), the destination (echo reply) or an "unreachable"
+    ///     reply.
+    /// </summary>
+    /// <param name="probe">Result of the ping.</param>
+    /// <returns>Address, <see langword="null" /> without a reply.</returns>
+    public static IPAddress GetAddress(TracerouteProbe probe)
+    {
+        return probe.Address != null && (Ping.HasReply(probe.Status) || TracerouteHop.IsUnreachable(probe.Status))
+            ? probe.Address
+            : null;
+    }
+
+    /// <summary>
+    ///     Gets the hops to monitor from the discovery (one ping per TTL, sent at the same time): up to the first hop
+    ///     that is the destination (echo reply, also from another address of a multihomed host) or answered
+    ///     "unreachable" (the path ends there, like tracert). If neither answered (e.g. the destination drops pings): up
+    ///     to the last hop that answered, the silent hops behind it are not monitored.
+    /// </summary>
+    /// <param name="probes">Result of the ping of each TTL, the first is TTL 1.</param>
+    /// <param name="destination">Address of the destination.</param>
+    /// <returns>Hops to monitor and how the path ends.</returns>
+    public static TracerouteDiscoveryResult GetDiscoveryResult(IReadOnlyList<TracerouteProbe> probes,
+        IPAddress destination)
+    {
+        var lastReply = 0;
+
+        for (var i = 0; i < probes.Count; i++)
+        {
+            var probe = probes[i];
+
+            // Checked first, the destination can reject the ping with its own address (see Traceroute)
+            if (TracerouteHop.IsUnreachable(probe.Status))
+                return new TracerouteDiscoveryResult(i + 1, false, probe.Status);
+
+            if (probe.Status == IPStatus.Success ||
+                (Ping.HasReply(probe.Status) && TracerouteHop.IsDestinationReached(probe.Address, destination)))
+                return new TracerouteDiscoveryResult(i + 1, true, null);
+
+            if (Ping.HasReply(probe.Status))
+                lastReply = i + 1;
+        }
+
+        return new TracerouteDiscoveryResult(lastReply, false, null);
+    }
+
+    /// <summary>
+    ///     Gets the state of a hop. Loss on a hop that a following hop doesn't have (fewer lost pings) is not a problem
+    ///     of the path: routers limit their ICMP replies (control plane) but forward the traffic. Loss that continues to
+    ///     the following hops is a problem from the hop where it starts.
+    /// </summary>
+    /// <param name="hops">Statistics of all hops, the first is hop 1.</param>
+    /// <param name="index">Index of the hop.</param>
+    /// <returns>State of the hop.</returns>
+    public static TracerouteHopState GetHopState(IReadOnlyList<TracerouteHopStatistics> hops, int index)
+    {
+        var hop = hops[index];
+
+        if (hop.Sent == 0)
+            return TracerouteHopState.None;
+
+        if (hop.Lost == 0)
+            return TracerouteHopState.Ok;
+
+        var isForwarded = false;
+
+        for (var i = index + 1; i < hops.Count; i++)
+        {
+            if (hops[i].Sent == 0 || hops[i].PacketLoss >= hop.PacketLoss)
+                continue;
+
+            isForwarded = true;
+            break;
+        }
+
+        if (hop.Received == 0)
+            return isForwarded ? TracerouteHopState.NoReply : TracerouteHopState.Down;
+
+        return isForwarded ? TracerouteHopState.RateLimited : TracerouteHopState.Loss;
+    }
+}
