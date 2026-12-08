@@ -1,4 +1,6 @@
 using LiveChartsCore;
+using LiveChartsCore.Drawing;
+using LiveChartsCore.Kernel;
 using LiveChartsCore.SkiaSharpView;
 using log4net;
 using MahApps.Metro.SimpleChildWindow;
@@ -11,6 +13,7 @@ using NETworkManager.Utilities;
 using NETworkManager.Views;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Linq;
 using System.Net;
@@ -68,12 +71,7 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         Method = method;
         Port = port;
 
-        _chart = new PingTimeChart(() => SettingsManager.Current.PingMonitor_ChartTime);
-        _chart.PropertyChanged += (_, args) =>
-        {
-            if (args.PropertyName == nameof(PingTimeChart.IsLiveMode))
-                OnPropertyChanged(nameof(IsLiveMode));
-        };
+        InitialTimeChart();
 
         ExpandHostView = SettingsManager.Current.PingMonitor_ExpandHostView;
 
@@ -88,7 +86,8 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
 
     private CancellationTokenSource _cancellationTokenSource;
     private HostMonitor _hostMonitor;
-    private readonly PingTimeChart _chart;
+    private int _maxPingValues;
+    private bool _updatingAxisFromCode;
 
     public readonly Guid HostId;
     private readonly Action<Guid> _removeHostByGuid;
@@ -612,25 +611,114 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     /// </summary>
     public event EventHandler StatusChanged;
 
+    private ObservableCollection<LvlChartsDefaultInfo> _pingValues;
+
+    /// <summary>
+    /// Initializes the time chart configuration.
+    /// </summary>
+    private void InitialTimeChart()
+    {
+        _pingValues = [];
+
+        var chartColor = ChartColors.Primary;
+
+        Series =
+        [
+            new LineSeries<LvlChartsDefaultInfo>
+            {
+                Name = Strings.Time,
+                Values = _pingValues,
+                Mapping = (info, _) => double.IsNaN(info.Value)
+                    ? Coordinate.Empty
+                    : new((info.DateTime - _sessionStartTime).TotalSeconds, info.Value),
+                GeometrySize = 0,
+                LineSmoothness = 0.3,
+                DataPadding = new LvcPoint(0, 0),
+                Stroke = ChartColors.LineStroke(chartColor),
+                Fill = ChartColors.AreaFill(chartColor)
+            }
+        ];
+
+        PingXAxes =
+        [
+            new Axis
+            {
+                Labeler = value => DateTimeHelper.DateTimeToTimeString(
+                    _sessionStartTime.AddSeconds(value)),
+                TextSize = 10,
+                Padding = new Padding(0, 4, 0, 0),
+                LabelsPaint = ChartColors.LabelPaint(),
+                SeparatorsPaint = ChartColors.SeparatorPaint(),
+                MinStep = SettingsManager.Current.PingMonitor_ChartTime / 4.0,
+                ForceStepToMin = true
+            }
+        ];
+
+        PingYAxes =
+        [
+            new Axis
+            {
+                MinLimit = 0,
+                MinStep = 25,
+                ForceStepToMin = true,
+                Labeler = value => $"{value} ms",
+                TextSize = 11,
+                Padding = new Padding(4, 0),
+                LabelsPaint = ChartColors.LabelPaint(),
+                SeparatorsPaint = ChartColors.SeparatorPaint()
+            }
+        ];
+
+        PingXAxes[0].PropertyChanged += (_, args) =>
+        {
+            if (_updatingAxisFromCode)
+                return;
+
+            if (args.PropertyName is not (nameof(Axis.MinLimit) or nameof(Axis.MaxLimit)))
+                return;
+
+            IsLiveMode = false;
+
+            var axis = PingXAxes[0];
+            if (axis.MinLimit.HasValue && axis.MaxLimit.HasValue)
+            {
+                _updatingAxisFromCode = true;
+                axis.MinStep = (axis.MaxLimit.Value - axis.MinLimit.Value) / 4.0;
+                _updatingAxisFromCode = false;
+            }
+        };
+    }
+
     /// <summary>
     /// Gets or sets the series collection for the chart.
     /// </summary>
-    public ISeries[] Series => _chart.Series;
+    public ISeries[] Series { get; private set; }
 
     /// <summary>
     /// Gets the X-axes configuration for the ping time chart.
     /// </summary>
-    public Axis[] PingXAxes => _chart.XAxes;
+    public Axis[] PingXAxes { get; private set; }
 
     /// <summary>
     /// Gets the Y-axes configuration for the ping time chart.
     /// </summary>
-    public Axis[] PingYAxes => _chart.YAxes;
+    public Axis[] PingYAxes { get; private set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether the chart is in live (auto-scrolling) mode.
     /// </summary>
-    public bool IsLiveMode => _chart.IsLiveMode;
+    public bool IsLiveMode
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
 
     /// <summary>
     /// Gets the error message of the last ping, if it failed with an error (e.g. no network). Cleared by the next ping
@@ -758,9 +846,20 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
 
     private void GoLiveAction()
     {
-        // Samples received while inspecting were not added to the chart: shown from the history
-        _chart.GoLive(_pingInfoList.Select(info => new LvlChartsDefaultInfo(
-            info.Timestamp, info.Status == IPStatus.Success ? info.Time : double.NaN)));
+        IsLiveMode = true;
+
+        // Samples received while inspecting were not added to the chart, so rebuild the
+        // rolling buffer from the most recent history to resume at the current time.
+        var recent = _pingInfoList
+            .Skip(Math.Max(0, _pingInfoList.Count - _maxPingValues))
+            .Select(info => new LvlChartsDefaultInfo(
+                info.Timestamp, info.Status == IPStatus.Success ? info.Time : double.NaN));
+
+        _pingValues = new ObservableCollection<LvlChartsDefaultInfo>(recent);
+        ((LineSeries<LvlChartsDefaultInfo>)Series[0]).Values = _pingValues;
+
+        UpdateXAxisWindow(DateTime.Now);
+        UpdateYAxis();
     }
 
     #endregion
@@ -780,6 +879,7 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         ErrorMessage = null;
         StatusText = null;
         IsRunning = true;
+        IsLiveMode = true;
 
         // Reset history
         _pingInfoList = [];
@@ -810,10 +910,13 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         };
 
         // Reset chart
-        _chart.Start(DateTime.Now, _waitTime);
+        _sessionStartTime = DateTime.Now;
+        ResetTimeChart();
 
         _cancellationTokenSource?.Dispose();
         _cancellationTokenSource = new CancellationTokenSource();
+
+        UpdateMaxPingValues();
 
         // HTTP: the options of the profile / group, otherwise the current settings (shown in the status tooltip)
         _runningHttpOptions = Url != null
@@ -911,6 +1014,29 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         // icon, not the error icon. An error that stopped the monitor (HostMonitor_Stopped) or the start is kept.
         IsErrorMessageDisplayed = false;
         ErrorMessage = null;
+    }
+
+    private DateTime _sessionStartTime;
+
+    private void ResetTimeChart()
+    {
+        if (_pingValues == null)
+            return;
+
+        _pingValues.Clear();
+        UpdateXAxisWindow(DateTime.Now);
+    }
+
+    private void UpdateXAxisWindow(DateTime now)
+    {
+        _updatingAxisFromCode = true;
+        var axis = PingXAxes[0];
+        var chartTime = SettingsManager.Current.PingMonitor_ChartTime;
+        var elapsed = (now - _sessionStartTime).TotalSeconds;
+        axis.MinStep = chartTime / 4.0;
+        axis.MinLimit = elapsed - chartTime;
+        axis.MaxLimit = elapsed;
+        _updatingAxisFromCode = false;
     }
 
     /// <summary>
@@ -1075,7 +1201,15 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         // the chart frozen: ignore new samples here so the view does not move and the
         // buffer does not grow. The sample is still recorded in the history above and
         // becomes visible again when the user returns to live mode (see GoLiveAction).
-        _chart.Add(timeInfo.DateTime, timeInfo.Value);
+        if (!IsLiveMode)
+            return;
+
+        _pingValues.Add(timeInfo);
+        if (_pingValues.Count > _maxPingValues)
+            _pingValues.RemoveAt(0);
+
+        UpdateXAxisWindow(timeInfo.DateTime);
+        UpdateYAxis();
     }
 
     /// <summary>
@@ -1141,7 +1275,16 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     /// </summary>
     private void AppearanceManager_ThemeResourcesChanged(object sender, EventArgs e)
     {
-        _chart.ApplyColors();
+        var chartColor = ChartColors.Primary;
+
+        if (Series[0] is LineSeries<LvlChartsDefaultInfo> series)
+        {
+            series.Stroke = ChartColors.LineStroke(chartColor);
+            series.Fill = ChartColors.AreaFill(chartColor);
+        }
+
+        ChartColors.ApplyAxisColors(PingXAxes[0]);
+        ChartColors.ApplyAxisColors(PingYAxes[0]);
     }
 
     private void SettingsManager_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
@@ -1149,9 +1292,42 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         switch (e.PropertyName)
         {
             case nameof(SettingsInfo.PingMonitor_ChartTime):
-                _chart.UpdateChartTime(IsRunning);
+                UpdateMaxPingValues();
+                if (IsRunning && IsLiveMode)
+                    UpdateXAxisWindow(DateTime.Now);
                 break;
         }
+    }
+
+    /// <summary>
+    /// Extra share of samples kept beyond the visible window so the chart has a little
+    /// off-screen history (smoother left edge while live + minor pan-back headroom).
+    /// </summary>
+    private const double PingValuesHeadroom = 1.1;
+
+    private void UpdateMaxPingValues()
+    {
+        // With the wait time of the running pings (a changed setting applies when the host is started again)
+        var visibleValues = (double)SettingsManager.Current.PingMonitor_ChartTime * 1000 / _waitTime;
+
+        _maxPingValues = (int)Math.Ceiling(visibleValues * PingValuesHeadroom);
+    }
+
+    /// <summary>
+    /// Rescales the Y axis to the current values. The step is derived from a 20% padded
+    /// max and MaxLimit is set to step * 3, so the 4th label lands exactly on MaxLimit and
+    /// is never cut off by rounding.
+    /// </summary>
+    private void UpdateYAxis()
+    {
+        var maxVal = _pingValues.Where(p => !double.IsNaN(p.Value)).Select(p => p.Value).DefaultIfEmpty(0).Max();
+        if (!(maxVal > 0))
+            return;
+
+        var yAxis = PingYAxes[0];
+        var step = Math.Ceiling(maxVal * 1.2 / 3.0);
+        yAxis.MinStep = step;
+        yAxis.MaxLimit = step * 3;
     }
 
     #endregion
