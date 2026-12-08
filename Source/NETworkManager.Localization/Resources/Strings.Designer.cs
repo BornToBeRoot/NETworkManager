@@ -7117,15 +7117,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Pings older than this are removed from the history of a hop in the continuous mode (chart). The statistics (sent, received, packet loss, times) include all pings since the start..
-        /// </summary>
-        public static string HelpMessage_TracerouteHistoryHours {
-            get {
-                return ResourceManager.GetString("HelpMessage_TracerouteHistoryHours", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Time between two pings of a hop in the continuous mode (500 - 15,000 ms). Routers limit their ICMP replies: a shorter time can show packet loss on a hop that is not a problem of the path..
         /// </summary>
         public static string HelpMessage_TracerouteWaitTime {

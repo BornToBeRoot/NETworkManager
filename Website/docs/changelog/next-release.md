@@ -52,7 +52,7 @@ Release date: **xx.xx.2026**
 **Traceroute**
 
 - New **Continuous** mode (like `mtr`): monitors every hop of the route until it is stopped, with packet loss, round-trip times, jitter and a chart per hop; loss caused by ICMP rate limiting of a router is shown apart from real loss. The mode can be set in profiles, groups and the run command (`trace 1.1.1.1 continuous`). See [Modes](../application/traceroute.md#modes). [#3708](https://github.com/BornToBeRoot/NETworkManager/issues/3708)
-- New hop list instead of the table: compact rows with location, ISP and AS number, details (IP geolocation, chart), sorting by a click on a column header, selection by dragging, `Ctrl+C` and the selected hops highlighted on the map. See [Hop list](../application/traceroute.md#hop-list). [#3708](https://github.com/BornToBeRoot/NETworkManager/issues/3708)
+- New hop list instead of the table: compact rows with location, ISP and AS number, details (IP geolocation, addresses), sorting by a click on a column header, selection by dragging, `Ctrl+C` and the selected hops highlighted on the map. See [Hop list](../application/traceroute.md#hop-list). [#3708](https://github.com/BornToBeRoot/NETworkManager/issues/3708)
 
 ## Improvements
 

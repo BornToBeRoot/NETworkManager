@@ -2938,19 +2938,6 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = GlobalStaticConfiguration.Traceroute_ChartTime;
 
-    public int Traceroute_HistoryHours
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-            field = value;
-            OnPropertyChanged();
-        }
-    } = GlobalStaticConfiguration.Traceroute_HistoryHours;
-
     public bool Traceroute_ExpandHopView
     {
         get;

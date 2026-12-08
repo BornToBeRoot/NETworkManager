@@ -54,7 +54,7 @@ The hops are discovered once when the continuous mode starts: the path is fixed 
 
 Every hop is a row. A click selects it; `Ctrl` / `Shift` or dragging with the left mouse button selects multiple hops, `Ctrl+C` copies the selected hops (one line per hop, the values separated by tabs). The selected hops are highlighted on the [Map](#map).
 
-In the continuous mode, a row also shows the round-trip times of the last minute as a small chart. With [Check IP geolocation](#check-ip-geolocation) enabled, a row shows the location (continent › country, **Local** for a private address), the ISP and the AS number. The arrow at the start of a row shows its details: the IP geolocation and, in the continuous mode, the addresses that answered for the hop and a chart of its round-trip times (zoom and pan with the mouse, **Live** returns to the current time).
+In the continuous mode, a row also shows the round-trip times as a small chart ([Chart time](#chart-time-seconds), hover for the time and round-trip time). With [Check IP geolocation](#check-ip-geolocation) enabled, a row shows the location (continent › country, **Local** for a private address), the ISP and the AS number. The arrow at the start of a row shows its details: the IP geolocation and, in the continuous mode, the addresses that answered for the hop.
 
 A click on a column header sorts the hops by the column, a second click the other way around (the statistics sort the highest first). The sort is per tab and not saved; **Hop** is the order of the route.
 
@@ -273,23 +273,15 @@ Continuous mode: time in milliseconds to wait after a ping of a hop before its n
 
 ### Chart time (seconds)
 
-Continuous mode: time range of the chart of a hop in seconds.
+Continuous mode: time range of the chart in the row of a hop in seconds. A change applies to the next start.
 
 **Type:** `Integer` [Min `30`, Max `3600`]
 
 **Default:** `120`
 
-### History (hours)
-
-Continuous mode: hours the round-trip times of a hop are kept for the chart (when returning to live mode or showing the details of a hop). Older values are removed; the statistics include all pings since the start.
-
-**Type:** `Integer` [Min `1`, Max `24`]
-
-**Default:** `1`
-
 ### Expand hop view
 
-Show the details of a hop (IP geolocation, chart) when it is added. **Expand all** / **Collapse all** change the shown hops only.
+Show the details of a hop (IP geolocation, addresses) when it is added. **Expand all** / **Collapse all** change the shown hops only.
 
 **Type:** `Boolean`
 

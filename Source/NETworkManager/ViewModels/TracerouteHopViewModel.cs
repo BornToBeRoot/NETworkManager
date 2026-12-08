@@ -5,33 +5,16 @@ using NETworkManager.Utilities;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Windows.Input;
 
 namespace NETworkManager.ViewModels;
 
 /// <summary>
-///     A hop in the hop list of the Traceroute: the hop of a trace or, in the continuous mode, its statistics, state, a
-///     small chart of the last minute in the row (<see cref="LiveTimeChart" />, like the dashboard) and the chart of the
-///     details (<see cref="PingTimeChart" />, like the Ping Monitor; created when the hop is expanded for the first
-///     time).
+///     A hop in the hop list of the Traceroute: the hop of a trace or, in the continuous mode, its statistics, state and
+///     a small chart of the round-trip times in the row (<see cref="LiveTimeChart" />, like the dashboard).
 /// </summary>
 public class TracerouteHopViewModel : ViewModelBase
 {
     #region Variables
-
-    /// <summary>
-    ///     Time window of the chart in the row.
-    /// </summary>
-    private static readonly TimeSpan SparklineWindow = TimeSpan.FromSeconds(60);
-
-    // Round-trip times of the continuous mode (NaN = lost), limited by age (Traceroute_HistoryHours)
-    private readonly List<LvlChartsDefaultInfo> _history = [];
-
-    // Start of the continuous mode (X axis of the chart in seconds since the start)
-    private readonly DateTime _sessionStartTime;
-
-    // Wait time of the running monitor (number of values in the chart window)
-    private readonly int _waitTime;
 
     private bool _isClosed;
 
@@ -63,8 +46,7 @@ public class TracerouteHopViewModel : ViewModelBase
     }
 
     /// <summary>
-    ///     Gets or sets whether the details (IP geolocation, chart) are shown. The chart is created when the hop is
-    ///     expanded for the first time.
+    ///     Gets or sets whether the details (IP geolocation, addresses) are shown.
     /// </summary>
     public bool IsExpanded
     {
@@ -75,29 +57,13 @@ public class TracerouteHopViewModel : ViewModelBase
                 return;
 
             field = value;
-
-            if (value && IsContinuous)
-                ShowChart();
-
             OnPropertyChanged();
         }
     }
 
     /// <summary>
-    ///     Gets the chart of the details (continuous mode), <see langword="null" /> until the hop is expanded.
-    /// </summary>
-    public PingTimeChart Chart
-    {
-        get;
-        private set
-        {
-            field = value;
-            OnPropertyChanged();
-        }
-    }
-
-    /// <summary>
-    ///     Gets the chart of the last minute in the row (continuous mode), <see langword="null" /> for a trace.
+    ///     Gets the chart of the round-trip times in the row (continuous mode, time range Traceroute_ChartTime when the
+    ///     hop is added), <see langword="null" /> for a trace.
     /// </summary>
     public LiveTimeChart Sparkline { get; }
 
@@ -129,23 +95,19 @@ public class TracerouteHopViewModel : ViewModelBase
     ///     Creates a hop of the hop list.
     /// </summary>
     /// <param name="info">Hop of the trace or the continuous mode (with <see cref="TracerouteHopInfo.Statistics" />).</param>
-    /// <param name="sessionStartTime">Start of the continuous mode.</param>
-    /// <param name="waitTime">Wait time between the pings of the continuous mode in milliseconds.</param>
-    public TracerouteHopViewModel(TracerouteHopInfo info, DateTime sessionStartTime = default, int waitTime = 1000)
+    public TracerouteHopViewModel(TracerouteHopInfo info)
     {
         Info = info;
-        _sessionStartTime = sessionStartTime;
-        _waitTime = Math.Max(1, waitTime);
 
         // Hostname / IP geolocation of the continuous mode arrive after the hop is shown
         Info.PropertyChanged += Info_PropertyChanged;
 
         if (IsContinuous)
         {
-            Sparkline = new LiveTimeChart(Strings.Time, SparklineWindow);
+            Sparkline = new LiveTimeChart(Strings.Time,
+                TimeSpan.FromSeconds(SettingsManager.Current.Traceroute_ChartTime));
 
             AppearanceManager.ThemeResourcesChanged += AppearanceManager_ThemeResourcesChanged;
-            SettingsManager.Current.PropertyChanged += SettingsManager_PropertyChanged;
         }
 
         IsExpanded = SettingsManager.Current.Traceroute_ExpandHopView;
@@ -153,20 +115,11 @@ public class TracerouteHopViewModel : ViewModelBase
 
     #endregion
 
-    #region ICommands & Actions
-
-    /// <summary>
-    ///     Gets the command to return the chart of the details to the live mode.
-    /// </summary>
-    public ICommand GoLiveCommand => new RelayCommand(_ => Chart?.GoLive(_history));
-
-    #endregion
-
     #region Methods
 
     /// <summary>
-    ///     Adds a ping of the continuous mode to the statistics (shown with <see cref="NotifyChanged" />), the history and
-    ///     the charts. Called on the UI thread.
+    ///     Adds a ping of the continuous mode to the statistics (shown with <see cref="NotifyChanged" />) and the chart.
+    ///     Called on the UI thread.
     /// </summary>
     /// <param name="probe">Result of the ping.</param>
     /// <param name="timestamp">Time of the ping.</param>
@@ -174,18 +127,9 @@ public class TracerouteHopViewModel : ViewModelBase
     public bool AddSample(TracerouteProbe probe, DateTime timestamp)
     {
         var isNewAddress = Info.Statistics.Add(probe);
-        var hasReply = Ping.HasReply(probe.Status);
 
-        var value = new LvlChartsDefaultInfo(timestamp, hasReply ? probe.Time : double.NaN);
-
-        _history.Add(value);
-        TrimHistory(timestamp);
-
-        // The window of the row chart is in UTC (see LiveTimeChart)
-        Sparkline.Add(timestamp.ToUniversalTime(), hasReply ? probe.Time : null);
-
-        // Ignored while the user inspects the chart (see GoLiveCommand)
-        Chart?.Add(value.DateTime, value.Value);
+        // The time window of the chart is in UTC (see LiveTimeChart), a lost ping is a gap
+        Sparkline.Add(timestamp.ToUniversalTime(), Ping.HasReply(probe.Status) ? probe.Time : null);
 
         return isNewAddress;
     }
@@ -229,42 +173,6 @@ public class TracerouteHopViewModel : ViewModelBase
         return string.Join("\t", values);
     }
 
-    /// <summary>
-    ///     Removes the values older than the history (Traceroute_HistoryHours), not on every ping (see
-    ///     <see cref="PingMonitorHistory.Trim" />).
-    /// </summary>
-    private void TrimHistory(DateTime now)
-    {
-        var maxAge = TimeSpan.FromHours(SettingsManager.Current.Traceroute_HistoryHours);
-        var cutoff = now - maxAge;
-
-        if (_history.Count == 0 || _history[0].DateTime >= cutoff - maxAge / 100)
-            return;
-
-        var count = 0;
-
-        while (count < _history.Count && _history[count].DateTime < cutoff)
-            count++;
-
-        _history.RemoveRange(0, count);
-    }
-
-    /// <summary>
-    ///     Creates the chart of the details when the hop is expanded for the first time (with the history).
-    /// </summary>
-    private void ShowChart()
-    {
-        if (Chart != null || _isClosed)
-            return;
-
-        var chart = new PingTimeChart(() => SettingsManager.Current.Traceroute_ChartTime);
-
-        chart.Start(_sessionStartTime, _waitTime);
-        chart.GoLive(_history);
-
-        Chart = chart;
-    }
-
     private void Info_PropertyChanged(object sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName is not (nameof(TracerouteHopInfo.IPAddress) or nameof(TracerouteHopInfo.IPGeolocationResult)))
@@ -275,22 +183,15 @@ public class TracerouteHopViewModel : ViewModelBase
     }
 
     /// <summary>
-    ///     Colors of the charts for the new theme (the paints don't follow the theme).
+    ///     Colors of the chart for the new theme (the paints don't follow the theme).
     /// </summary>
     private void AppearanceManager_ThemeResourcesChanged(object sender, EventArgs e)
     {
         Sparkline?.ApplyColors();
-        Chart?.ApplyColors();
-    }
-
-    private void SettingsManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
-    {
-        if (e.PropertyName == nameof(SettingsInfo.Traceroute_ChartTime))
-            Chart?.UpdateChartTime(true);
     }
 
     /// <summary>
-    ///     Detaches the hop from the theme, the settings and its info (the hop is removed from the list or the tab is
+    ///     Detaches the hop from the theme and its info (the hop is removed from the list or the tab is
     ///     closed).
     /// </summary>
     public void Close()
@@ -306,7 +207,6 @@ public class TracerouteHopViewModel : ViewModelBase
             return;
 
         AppearanceManager.ThemeResourcesChanged -= AppearanceManager_ThemeResourcesChanged;
-        SettingsManager.Current.PropertyChanged -= SettingsManager_PropertyChanged;
     }
 
     #endregion

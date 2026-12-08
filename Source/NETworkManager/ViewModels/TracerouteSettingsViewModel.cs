@@ -152,22 +152,6 @@ public class TracerouteSettingsViewModel : ViewModelBase
         }
     }
 
-    public int HistoryHours
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-            if (!_isLoading)
-                SettingsManager.Current.Traceroute_HistoryHours = value;
-
-            field = value;
-            OnPropertyChanged();
-        }
-    }
-
     public bool ExpandHopView
     {
         get;
@@ -208,7 +192,6 @@ public class TracerouteSettingsViewModel : ViewModelBase
         ShowMap = SettingsManager.Current.Traceroute_ShowMap;
         WaitTime = SettingsManager.Current.Traceroute_WaitTime;
         ChartTime = SettingsManager.Current.Traceroute_ChartTime;
-        HistoryHours = SettingsManager.Current.Traceroute_HistoryHours;
         ExpandHopView = SettingsManager.Current.Traceroute_ExpandHopView;
     }
 

@@ -923,12 +923,9 @@ public class TracerouteViewModel : ViewModelBase
     /// </summary>
     private void Monitor_HopsDiscovered(object sender, TracerouteHopsDiscoveredArgs e)
     {
-        var sessionStartTime = DateTime.Now;
-        var waitTime = (sender as TracerouteMonitor)?.WaitTime ?? SettingsManager.Current.Traceroute_WaitTime;
-
         Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal, new Action(delegate
         {
-            var hops = e.Hops.Select(x => new TracerouteHopViewModel(x, sessionStartTime, waitTime)).ToArray();
+            var hops = e.Hops.Select(x => new TracerouteHopViewModel(x)).ToArray();
 
             foreach (var hop in hops)
             {

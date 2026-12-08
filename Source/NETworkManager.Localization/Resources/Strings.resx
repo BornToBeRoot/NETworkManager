@@ -6107,9 +6107,6 @@ Do you want to close all hosts?</value>
   <data name="HelpMessage_TracerouteWaitTime" xml:space="preserve">
     <value>Time between two pings of a hop in the continuous mode (500 - 15,000 ms). Routers limit their ICMP replies: a shorter time can show packet loss on a hop that is not a problem of the path.</value>
   </data>
-  <data name="HelpMessage_TracerouteHistoryHours" xml:space="preserve">
-    <value>Pings older than this are removed from the history of a hop in the continuous mode (chart). The statistics (sent, received, packet loss, times) include all pings since the start.</value>
-  </data>
   <data name="TracerouteDestinationDidNotReplyMessage" xml:space="preserve">
     <value>The destination did not reply. The hops up to the last hop that replied are monitored.</value>
   </data>
