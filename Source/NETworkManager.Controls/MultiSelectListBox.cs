@@ -111,9 +111,11 @@ public class MultiSelectListBox : ListBox
         _dragAnchor = null;
         _dragCurrent = null;
 
-        // Not with Ctrl / Shift (handled by the list box) or on a button in the item (e.g. expand)
+        // Not with Ctrl / Shift (handled by the list box), on a button in the item (e.g. expand) or in a text box (select
+        // text of the details)
         if (SelectionMode != SelectionMode.Extended || Keyboard.Modifiers != ModifierKeys.None ||
-            FindAncestor<ButtonBase>(e.OriginalSource as DependencyObject) != null)
+            FindAncestor<ButtonBase>(e.OriginalSource as DependencyObject) != null ||
+            FindAncestor<TextBoxBase>(e.OriginalSource as DependencyObject) != null)
             return;
 
         _dragAnchor = GetItemAt(e.GetPosition(this));

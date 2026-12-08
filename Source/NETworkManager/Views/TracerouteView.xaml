@@ -87,14 +87,6 @@
             <Setter Property="MinWidth" Value="50" />
             <Setter Property="Margin" Value="16,0,0,0" />
         </Style>
-        <Style x:Key="HopDetailLabelTextBlock" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource DefaultTextBlock}">
-            <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray5}" />
-            <Setter Property="Margin" Value="0,2,0,2" />
-        </Style>
-        <Style x:Key="HopDetailValueTextBlock" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource DefaultTextBlock}">
-            <Setter Property="TextWrapping" Value="Wrap" />
-            <Setter Property="Margin" Value="0,2,0,2" />
-        </Style>
         <Style x:Key="ToolbarIconRectangle" TargetType="{x:Type Rectangle}">
             <Setter Property="Width" Value="16" />
             <Setter Property="Height" Value="16" />
@@ -250,81 +242,184 @@
                                ToolTip="{Binding Info.IPGeolocationResult.Info.As}"
                                Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
         </Grid>
-        <!-- Details: IP geolocation and the addresses (continuous mode) -->
-                <StackPanel Grid.Row="1" Margin="24,0,0,10"
-                            Visibility="{Binding IsExpanded, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
-                    <Grid Margin="0,4,0,0" Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
+                <!-- Details like the IP Scanner: sections with label / value (selectable, copy in the context menu) -->
+                <Border Grid.Row="1" Margin="24,0,0,6" BorderThickness="1" BorderBrush="{DynamicResource Brushes.Surface.Border}"
+                        Background="{DynamicResource MahApps.Brushes.Window.Background}"
+                        Visibility="{Binding IsExpanded, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
+                    <Grid Margin="20">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="1*" />
                             <ColumnDefinition Width="10" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="20" />
-                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="1*" />
                             <ColumnDefinition Width="10" />
-                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="1*" />
                         </Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-                                <TextBlock Grid.Column="0" Grid.Row="0" Text="{x:Static Member=localization:Strings.Continent}" Style="{StaticResource HopDetailLabelTextBlock}" />
-                                <TextBlock Grid.Column="2" Grid.Row="0" Style="{StaticResource HopDetailValueTextBlock}"
-                                           Text="{Binding Info.IPGeolocationResult.Info.Continent, Converter={StaticResource ResourceKey=StringNullOrEmptyToStringConverter}}" />
-                                <TextBlock Grid.Column="0" Grid.Row="1" Text="{x:Static Member=localization:Strings.Country}" Style="{StaticResource HopDetailLabelTextBlock}" />
-                                <TextBlock Grid.Column="2" Grid.Row="1" Style="{StaticResource HopDetailValueTextBlock}"
-                                           Text="{Binding Info.IPGeolocationResult.Info.Country, Converter={StaticResource ResourceKey=StringNullOrEmptyToStringConverter}}" />
-                                <TextBlock Grid.Column="0" Grid.Row="2" Text="{x:Static Member=localization:Strings.Region}" Style="{StaticResource HopDetailLabelTextBlock}" />
-                                <TextBlock Grid.Column="2" Grid.Row="2" Style="{StaticResource HopDetailValueTextBlock}"
-                                           Text="{Binding Info.IPGeolocationResult.Info.RegionName, Converter={StaticResource ResourceKey=StringNullOrEmptyToStringConverter}}" />
-                                <TextBlock Grid.Column="0" Grid.Row="3" Text="{x:Static Member=localization:Strings.City}" Style="{StaticResource HopDetailLabelTextBlock}" />
-                                <TextBlock Grid.Column="2" Grid.Row="3" Style="{StaticResource HopDetailValueTextBlock}"
-                                           Text="{Binding Info.IPGeolocationResult.Info.City, Converter={StaticResource ResourceKey=StringNullOrEmptyToStringConverter}}" />
-                                <TextBlock Grid.Column="0" Grid.Row="4" Text="{x:Static Member=localization:Strings.District}" Style="{StaticResource HopDetailLabelTextBlock}" />
-                                <TextBlock Grid.Column="2" Grid.Row="4" Style="{StaticResource HopDetailValueTextBlock}"
-                                           Text="{Binding Info.IPGeolocationResult.Info.District, Converter={StaticResource ResourceKey=StringNullOrEmptyToStringConverter}}" />
-                                <TextBlock Grid.Column="0" Grid.Row="5" Text="{x:Static Member=localization:Strings.ISP}" Style="{StaticResource HopDetailLabelTextBlock}" />
-                                <TextBlock Grid.Column="2" Grid.Row="5" Style="{StaticResource HopDetailValueTextBlock}"
-                                           Text="{Binding Info.IPGeolocationResult.Info.Isp, Converter={StaticResource ResourceKey=StringNullOrEmptyToStringConverter}}" />
-                                <TextBlock Grid.Column="4" Grid.Row="0" Text="{x:Static Member=localization:Strings.Organization}" Style="{StaticResource HopDetailLabelTextBlock}" />
-                                <TextBlock Grid.Column="6" Grid.Row="0" Style="{StaticResource HopDetailValueTextBlock}"
-                                           Text="{Binding Info.IPGeolocationResult.Info.Org, Converter={StaticResource ResourceKey=StringNullOrEmptyToStringConverter}}" />
-                                <TextBlock Grid.Column="4" Grid.Row="1" Text="{x:Static Member=localization:Strings.ASN}" Style="{StaticResource HopDetailLabelTextBlock}" />
-                                <TextBlock Grid.Column="6" Grid.Row="1" Style="{StaticResource HopDetailValueTextBlock}"
-                                           Text="{Binding Info.IPGeolocationResult.Info.As, Converter={StaticResource ResourceKey=StringNullOrEmptyToStringConverter}}" />
-                                <TextBlock Grid.Column="4" Grid.Row="2" Text="{x:Static Member=localization:Strings.ASName}" Style="{StaticResource HopDetailLabelTextBlock}" />
-                                <TextBlock Grid.Column="6" Grid.Row="2" Style="{StaticResource HopDetailValueTextBlock}"
-                                           Text="{Binding Info.IPGeolocationResult.Info.Asname, Converter={StaticResource ResourceKey=StringNullOrEmptyToStringConverter}}" />
-                                <TextBlock Grid.Column="4" Grid.Row="3" Text="{x:Static Member=localization:Strings.Hosting}" Style="{StaticResource HopDetailLabelTextBlock}" />
-                                <TextBlock Grid.Column="6" Grid.Row="3" Style="{StaticResource HopDetailValueTextBlock}"
-                                           Text="{Binding Info.IPGeolocationResult.Info.Hosting, Converter={StaticResource ResourceKey=BooleanToStringConverter}}" />
-                                <TextBlock Grid.Column="4" Grid.Row="4" Text="{x:Static Member=localization:Strings.Proxy}" Style="{StaticResource HopDetailLabelTextBlock}" />
-                                <TextBlock Grid.Column="6" Grid.Row="4" Style="{StaticResource HopDetailValueTextBlock}"
-                                           Text="{Binding Info.IPGeolocationResult.Info.Proxy, Converter={StaticResource ResourceKey=BooleanToStringConverter}}" />
-                                <TextBlock Grid.Column="4" Grid.Row="5" Text="{x:Static Member=localization:Strings.Mobile}" Style="{StaticResource HopDetailLabelTextBlock}" />
-                                <TextBlock Grid.Column="6" Grid.Row="5" Style="{StaticResource HopDetailValueTextBlock}"
-                                           Text="{Binding Info.IPGeolocationResult.Info.Mobile, Converter={StaticResource ResourceKey=BooleanToStringConverter}}" />
+                        <Grid.Resources>
+                            <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource CenterTextBlock}">
+                                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+                            </Style>
+                            <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource TextBlockAsTextBox}">
+                                <Setter Property="ContextMenu" Value="{StaticResource CopyContextMenu}" />
+                            </Style>
+                            <!-- List of a section: no selection or hover, no border (like the IP Scanner) -->
+                            <Style x:Key="HopDetailsListView" TargetType="{x:Type ListView}"
+                                   BasedOn="{StaticResource MahApps.Styles.ListView}">
+                                <Setter Property="Background" Value="Transparent" />
+                                <Setter Property="ItemContainerStyle">
+                                    <Setter.Value>
+                                        <Style TargetType="{x:Type ListViewItem}"
+                                               BasedOn="{StaticResource MahApps.Styles.ListViewItem}">
+                                            <Setter Property="mah:ItemHelper.HoverBackgroundBrush" Value="Transparent" />
+                                            <Setter Property="mah:ItemHelper.HoverSelectedBackgroundBrush" Value="Transparent" />
+                                            <Setter Property="mah:ItemHelper.SelectedBackgroundBrush" Value="Transparent" />
+                                            <Setter Property="mah:ItemHelper.ActiveSelectionBackgroundBrush" Value="Transparent" />
+                                            <Setter Property="Background" Value="Transparent" />
+                                        </Style>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="{x:Type ListView}">
+                                            <ItemsPresenter />
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                            <!-- Line of a section: label (header) and value (content) -->
+                            <Style x:Key="HopDetailsRow" TargetType="{x:Type HeaderedContentControl}">
+                                <Setter Property="Focusable" Value="False" />
+                                <Setter Property="IsTabStop" Value="False" />
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="{x:Type HeaderedContentControl}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition MinWidth="120" Width="Auto" />
+                                                    <ColumnDefinition Width="10" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <!-- Style of the labels above (implicit styles don't apply in a template) -->
+                                                <TextBlock Grid.Column="0"
+                                                           Style="{StaticResource {x:Type TextBlock}}"
+                                                           Text="{Binding Header, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <ContentPresenter Grid.Column="2" />
+                                            </Grid>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </Grid.Resources>
+                        <!-- Location -->
+                        <Grid Grid.Column="0"
+                              Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="10" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Text="{x:Static Member=localization:Strings.Location}"
+                                       Style="{StaticResource BoldTextBlock}" Foreground="{DynamicResource MahApps.Brushes.Gray5}"
+                                       VerticalAlignment="Center" MinHeight="24" />
+                            <ListView Grid.Row="2" Style="{StaticResource HopDetailsListView}">
+                                    <ListViewItem>
+                                        <HeaderedContentControl Header="{x:Static Member=localization:Strings.Continent}" Style="{StaticResource HopDetailsRow}">
+                                            <TextBox Text="{Binding Info.IPGeolocationResult.Info.Continent, Mode=OneWay, Converter={StaticResource ResourceKey=StringNullOrEmptyToStringConverter}}" />
+                                        </HeaderedContentControl>
+                                    </ListViewItem>
+                                    <ListViewItem>
+                                        <HeaderedContentControl Header="{x:Static Member=localization:Strings.Country}" Style="{StaticResource HopDetailsRow}">
+                                            <TextBox Text="{Binding Info.IPGeolocationResult.Info.Country, Mode=OneWay, Converter={StaticResource ResourceKey=StringNullOrEmptyToStringConverter}}" />
+                                        </HeaderedContentControl>
+                                    </ListViewItem>
+                                    <ListViewItem>
+                                        <HeaderedContentControl Header="{x:Static Member=localization:Strings.Region}" Style="{StaticResource HopDetailsRow}">
+                                            <TextBox Text="{Binding Info.IPGeolocationResult.Info.RegionName, Mode=OneWay, Converter={StaticResource ResourceKey=StringNullOrEmptyToStringConverter}}" />
+                                        </HeaderedContentControl>
+                                    </ListViewItem>
+                                    <ListViewItem>
+                                        <HeaderedContentControl Header="{x:Static Member=localization:Strings.City}" Style="{StaticResource HopDetailsRow}">
+                                            <TextBox Text="{Binding Info.IPGeolocationResult.Info.City, Mode=OneWay, Converter={StaticResource ResourceKey=StringNullOrEmptyToStringConverter}}" />
+                                        </HeaderedContentControl>
+                                    </ListViewItem>
+                                    <ListViewItem>
+                                        <HeaderedContentControl Header="{x:Static Member=localization:Strings.District}" Style="{StaticResource HopDetailsRow}">
+                                            <TextBox Text="{Binding Info.IPGeolocationResult.Info.District, Mode=OneWay, Converter={StaticResource ResourceKey=StringNullOrEmptyToStringConverter}}" />
+                                        </HeaderedContentControl>
+                                    </ListViewItem>
+                            </ListView>
+                        </Grid>
+                        <!-- Network -->
+                        <Grid Grid.Column="2"
+                              Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="10" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Text="{x:Static Member=localization:Strings.Network}"
+                                       Style="{StaticResource BoldTextBlock}" Foreground="{DynamicResource MahApps.Brushes.Gray5}"
+                                       VerticalAlignment="Center" MinHeight="24" />
+                            <ListView Grid.Row="2" Style="{StaticResource HopDetailsListView}">
+                                    <ListViewItem>
+                                        <HeaderedContentControl Header="{x:Static Member=localization:Strings.ISP}" Style="{StaticResource HopDetailsRow}">
+                                            <TextBox Text="{Binding Info.IPGeolocationResult.Info.Isp, Mode=OneWay, Converter={StaticResource ResourceKey=StringNullOrEmptyToStringConverter}}" />
+                                        </HeaderedContentControl>
+                                    </ListViewItem>
+                                    <ListViewItem>
+                                        <HeaderedContentControl Header="{x:Static Member=localization:Strings.Organization}" Style="{StaticResource HopDetailsRow}">
+                                            <TextBox Text="{Binding Info.IPGeolocationResult.Info.Org, Mode=OneWay, Converter={StaticResource ResourceKey=StringNullOrEmptyToStringConverter}}" />
+                                        </HeaderedContentControl>
+                                    </ListViewItem>
+                                    <ListViewItem>
+                                        <HeaderedContentControl Header="{x:Static Member=localization:Strings.ASN}" Style="{StaticResource HopDetailsRow}">
+                                            <TextBox Text="{Binding Info.IPGeolocationResult.Info.As, Mode=OneWay, Converter={StaticResource ResourceKey=StringNullOrEmptyToStringConverter}}" FontFamily="{StaticResource Fonts.Family.Mono}" />
+                                        </HeaderedContentControl>
+                                    </ListViewItem>
+                                    <ListViewItem>
+                                        <HeaderedContentControl Header="{x:Static Member=localization:Strings.ASName}" Style="{StaticResource HopDetailsRow}">
+                                            <TextBox Text="{Binding Info.IPGeolocationResult.Info.Asname, Mode=OneWay, Converter={StaticResource ResourceKey=StringNullOrEmptyToStringConverter}}" />
+                                        </HeaderedContentControl>
+                                    </ListViewItem>
+                                    <ListViewItem>
+                                        <HeaderedContentControl Header="{x:Static Member=localization:Strings.Hosting}" Style="{StaticResource HopDetailsRow}">
+                                            <TextBox Text="{Binding Info.IPGeolocationResult.Info.Hosting, Mode=OneWay, Converter={StaticResource ResourceKey=BooleanToStringConverter}}" />
+                                        </HeaderedContentControl>
+                                    </ListViewItem>
+                                    <ListViewItem>
+                                        <HeaderedContentControl Header="{x:Static Member=localization:Strings.Proxy}" Style="{StaticResource HopDetailsRow}">
+                                            <TextBox Text="{Binding Info.IPGeolocationResult.Info.Proxy, Mode=OneWay, Converter={StaticResource ResourceKey=BooleanToStringConverter}}" />
+                                        </HeaderedContentControl>
+                                    </ListViewItem>
+                                    <ListViewItem>
+                                        <HeaderedContentControl Header="{x:Static Member=localization:Strings.Mobile}" Style="{StaticResource HopDetailsRow}">
+                                            <TextBox Text="{Binding Info.IPGeolocationResult.Info.Mobile, Mode=OneWay, Converter={StaticResource ResourceKey=BooleanToStringConverter}}" />
+                                        </HeaderedContentControl>
+                                    </ListViewItem>
+                            </ListView>
+                        </Grid>
+                        <!-- Addresses -->
+                        <Grid Grid.Column="4"
+                              Visibility="{Binding IsContinuous, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="10" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Text="{x:Static Member=localization:Strings.Addresses}"
+                                       Style="{StaticResource BoldTextBlock}" Foreground="{DynamicResource MahApps.Brushes.Gray5}"
+                                       VerticalAlignment="Center" MinHeight="24" />
+                            <!-- Addresses that answered for the hop (load balancing: several) -->
+                            <ItemsControl Grid.Row="2" ItemsSource="{Binding Info.Statistics.Addresses}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBox Text="{Binding Mode=OneWay, Converter={StaticResource ResourceKey=IPAddressToStringConverter}}"
+                                                 FontFamily="{StaticResource Fonts.Family.Mono}" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Grid>
                     </Grid>
-                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0" Visibility="{Binding IsContinuous, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
-                        <TextBlock Text="{x:Static Member=localization:Strings.Addresses}" Style="{StaticResource HopDetailLabelTextBlock}" Margin="0,0,10,0" />
-                        <ItemsControl ItemsSource="{Binding Info.Statistics.Addresses}">
-                            <ItemsControl.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <WrapPanel />
-                                </ItemsPanelTemplate>
-                            </ItemsControl.ItemsPanel>
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <TextBlock Text="{Binding Converter={StaticResource ResourceKey=IPAddressToStringConverter}}"
-                                               Style="{StaticResource HopDetailValueTextBlock}" Margin="0,0,10,0" />
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                    </StackPanel>
-                </StackPanel>
+                </Border>
             </Grid>
         </DataTemplate>
     </UserControl.Resources>
