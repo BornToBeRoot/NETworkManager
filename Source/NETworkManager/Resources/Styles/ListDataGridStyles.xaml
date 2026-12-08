@@ -27,6 +27,12 @@
     </Style>
 
     <Style x:Key="ListDataGrid" TargetType="{x:Type DataGrid}" BasedOn="{StaticResource DefaultDataGrid}">
+        <!-- Header style as an implicit style of the grid, not with the ColumnHeaderStyle setter: the implicit
+             DataGridColumnHeader style of the app (DataGridStyles.xaml) has a higher priority than a ColumnHeaderStyle set
+             by a style, the headers without an own HeaderStyle (text columns) would stay white / bold. -->
+        <Style.Resources>
+            <Style TargetType="{x:Type DataGridColumnHeader}" BasedOn="{StaticResource ListDataGridColumnHeader}" />
+        </Style.Resources>
         <Setter Property="GridLinesVisibility" Value="None" />
         <Setter Property="HeadersVisibility" Value="Column" />
         <Setter Property="SelectionMode" Value="Extended" />
@@ -36,7 +42,6 @@
         <Setter Property="RowDetailsVisibilityMode" Value="Visible" />
         <!-- A bit higher than the other data grids: the rows of a list (chevron, status dot, chart) -->
         <Setter Property="MinRowHeight" Value="36" />
-        <Setter Property="ColumnHeaderStyle" Value="{StaticResource ListDataGridColumnHeader}" />
         <Setter Property="RowStyle" Value="{StaticResource ListDataGridRow}" />
     </Style>
 
