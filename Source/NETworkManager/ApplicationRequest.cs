@@ -124,6 +124,18 @@ public sealed record LookupRequest() : ApplicationRequest(ApplicationName.Lookup
 }
 
 /// <summary>
+///     Opens the Traceroute with the mode (e.g. "trace 1.1.1.1 continuous"). Without a mode, the mode of the Traceroute
+///     (last used) is used.
+/// </summary>
+public sealed record TracerouteRequest() : ApplicationRequest(ApplicationName.Traceroute)
+{
+    /// <summary>
+    ///     Mode of the traceroute, null for the mode of the Traceroute.
+    /// </summary>
+    public TracerouteMode? Mode { get; init; }
+}
+
+/// <summary>
 ///     Request to open the Ping Monitor with a TCP check (the run command "ping host 443").
 /// </summary>
 public sealed record PingMonitorRequest() : ApplicationRequest(ApplicationName.PingMonitor)

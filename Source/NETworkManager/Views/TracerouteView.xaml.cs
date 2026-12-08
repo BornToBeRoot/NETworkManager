@@ -19,11 +19,12 @@ public partial class TracerouteView : IDragablzTabItem
     // window size.
     private const double MapRowMaxHeightFraction = 2.0 / 3.0;
 
-    public TracerouteView(Guid tabId, string host = null, bool start = true)
+    public TracerouteView(Guid tabId, string host = null, bool start = true,
+        NETworkManager.Models.Network.TracerouteMode? mode = null)
     {
         InitializeComponent();
 
-        _viewModel = new TracerouteViewModel(tabId, host, start);
+        _viewModel = new TracerouteViewModel(tabId, host, start, mode);
 
         DataContext = _viewModel;
 

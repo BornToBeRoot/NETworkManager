@@ -77,9 +77,12 @@ trace 1.1.1.1
 trace borntoberoot.net
 tracert 10.0.0.1
 trace @server-01
+trace 1.1.1.1 continuous
 ```
 
-Every command opens a new tab, a trace running in another tab continues. With `Shift+Enter` (only fill in), the host is filled in without starting the trace. A profile (`@profile`) traces its host.
+Every command opens a new tab, a trace running in another tab continues. With `Shift+Enter` (only fill in), the host is filled in without starting the trace. A profile (`@profile`) traces its host with its mode (or the one of its group).
+
+Add `continuous` to monitor the route continuously, `trace` (default) traces it once - also if the last used mode in the tool is continuous.
 
 ## Profile
 

@@ -15,6 +15,7 @@ using NETworkManager.Utilities.WPF;
 using NETworkManager.Views;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
@@ -63,6 +64,34 @@ public class TracerouteViewModel : ViewModelBase
     /// Gets the collection view for the host history.
     /// </summary>
     public ICollectionView HostHistoryView { get; }
+
+    // Mode of the profile, group or run command (see LoadSettings)
+    private readonly TracerouteMode? _initialMode;
+
+    /// <summary>
+    ///     Modes of the drop-down.
+    /// </summary>
+    public IReadOnlyList<TracerouteMode> Modes { get; } = [TracerouteMode.Trace, TracerouteMode.Continuous];
+
+    /// <summary>
+    ///     Mode of the tab: trace once or continuously (read-only while running). A mode selected by the user is the
+    ///     default of new tabs (last used).
+    /// </summary>
+    public TracerouteMode Mode
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.Traceroute_Mode = value;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
 
     /// <summary>
     /// Gets or sets a value indicating whether a traceroute is currently running.
@@ -242,9 +271,11 @@ public class TracerouteViewModel : ViewModelBase
     /// <param name="tabId">The unique identifier for the tab.</param>
     /// <param name="host">The initial host to trace.</param>
     /// <param name="start">Starts it on the first load. If false, the input is only filled in.</param>
-    public TracerouteViewModel(Guid tabId, string host, bool start = true)
+    /// <param name="mode">Mode of the tab (profile, group or run command), null for the last used mode.</param>
+    public TracerouteViewModel(Guid tabId, string host, bool start = true, TracerouteMode? mode = null)
     {
         _firstLoad = start;
+        _initialMode = mode;
 
         ConfigurationManager.Current.TracerouteTabCount++;
 
@@ -294,6 +325,7 @@ public class TracerouteViewModel : ViewModelBase
     private void LoadSettings()
     {
         ExpandMapView = SettingsManager.Current.Traceroute_ExpandMapView;
+        Mode = _initialMode ?? SettingsManager.Current.Traceroute_Mode;
     }
 
     #endregion

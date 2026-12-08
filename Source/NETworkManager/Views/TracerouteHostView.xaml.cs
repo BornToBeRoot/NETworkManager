@@ -17,7 +17,7 @@ public partial class TracerouteHostView : IApplicationRequestHandler
         if (request.Profile != null)
             _viewModel.AddTab(request.Profile, request.Start);
         else
-            _viewModel.AddTab(request.Target, start: request.Start);
+            _viewModel.AddTab(request.Target, request.Start, (request as TracerouteRequest)?.Mode);
     }
 
     public void OnViewHide()

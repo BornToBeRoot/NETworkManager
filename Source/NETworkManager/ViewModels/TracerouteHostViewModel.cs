@@ -2,12 +2,14 @@ using Dragablz;
 using NETworkManager.Controls;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
+using NETworkManager.Models.Network;
 using NETworkManager.Profiles;
 using NETworkManager.Utilities;
 using NETworkManager.Views;
 using System;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
+using TracerouteProfile = NETworkManager.Profiles.Application.Traceroute;
 
 namespace NETworkManager.ViewModels;
 
@@ -104,19 +106,26 @@ public class TracerouteHostViewModel : ProfileHostViewModelBase
 
     #region Methods
 
-    public void AddTab(string host = null, bool start = true)
+    /// <summary>
+    ///     Adds a tab.
+    /// </summary>
+    /// <param name="host">Host to trace, null for an empty tab.</param>
+    /// <param name="start">Starts it. If false, the input is only filled in.</param>
+    /// <param name="mode">Mode of the tab, null for the last used mode.</param>
+    public void AddTab(string host = null, bool start = true, TracerouteMode? mode = null)
     {
         var tabId = Guid.NewGuid();
 
-        TabItems.Add(new DragablzTabItem(string.IsNullOrEmpty(host) ? Strings.NewTab : host, new TracerouteView(tabId, host, start),
-            tabId));
+        TabItems.Add(new DragablzTabItem(string.IsNullOrEmpty(host) ? Strings.NewTab : host,
+            new TracerouteView(tabId, host, start, mode), tabId));
 
         SelectedTabIndex = TabItems.Count - 1;
     }
 
     public void AddTab(ProfileInfo profile, bool start = true)
     {
-        AddTab(profile.Traceroute_Host, start: start);
+        // The mode of the profile or its group, otherwise the last used one
+        AddTab(profile.Traceroute_Host, start, TracerouteProfile.GetMode(profile));
     }
 
     #endregion
