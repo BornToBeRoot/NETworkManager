@@ -809,8 +809,9 @@
             <controls:MultiSelectDataGrid.RowDetailsTemplate>
                 <DataTemplate>
                     <!-- Like the details of the IP Scanner, as part of the row: location, network, addresses (continuous mode) -->
-                    <Grid Style="{StaticResource ListDataGridDetailsGrid}"
-                          Visibility="{Binding IsDetailsVisible, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
+                    <Border Style="{StaticResource ListDataGridDetailsBorder}"
+                            Visibility="{Binding IsDetailsVisible, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
+                    <Grid Style="{StaticResource ListDataGridDetailsGrid}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="1*" />
                         <ColumnDefinition Width="20" />
@@ -916,6 +917,7 @@
                         </ItemsControl>
                     </StackPanel>
                     </Grid>
+                    </Border>
                 </DataTemplate>
             </controls:MultiSelectDataGrid.RowDetailsTemplate>
             </controls:MultiSelectDataGrid>

@@ -88,8 +88,14 @@
     </Style>
 
     <!-- Details of a row: no box of their own (part of the row), starting after the chevron column -->
+    <!-- Background of the details (like the IP Scanner): sets them apart from the rows, easier to read. Root of the
+         RowDetailsTemplate, with the ListDataGridDetailsGrid inside -->
+    <Style x:Key="ListDataGridDetailsBorder" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Window.Background}" />
+    </Style>
+
     <Style x:Key="ListDataGridDetailsGrid" TargetType="{x:Type Grid}">
-        <Setter Property="Margin" Value="32,4,20,14" />
+        <Setter Property="Margin" Value="32,14,20,14" />
     </Style>
 
     <!-- Heading of a section of the details (like the IP Scanner) -->

@@ -130,7 +130,7 @@ Reference: `HostsFileEditorView.xaml`, `FirewallView.xaml`.
   `TracerouteView.xaml`): no grid lines, one line below a row and its details, headers in the normal weight, numbers
   right aligned (`ListDataGridNumberColumnHeader` / `ListDataGridNumberTextBlock`), a chevron column
   (`ListDataGridDetailsToggleButton`, `IsChecked` bound to the row view model; the details are always "visible", the root of
-  the `RowDetailsTemplate` binds its `Visibility` - a binding of `DataGridRow.DetailsVisibility` isn't reliable)
+  the `RowDetailsTemplate` (`ListDataGridDetailsBorder`, background like the IP Scanner) binds its `Visibility` - a binding of `DataGridRow.DetailsVisibility` isn't reliable)
   and the details as part of the row (`ListDataGridDetailsGrid`: sections with `ListDataGridDetailsSectionTextBlock`,
   `ListDataGridDetailsListView` / `ListDataGridDetailsRow` / `ListDataGridDetailsValueTextBox`, like the IP Scanner).
 - Column widths: no star (`Width="*"`) columns in a `DataGrid` — with a visible star column WPF only lets a column
