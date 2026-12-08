@@ -29,6 +29,7 @@
         <converters:VisualToVisualBrushConverter x:Key="VisualToVisualBrushConverter" />
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
         <converters:HostMonitorMethodToStringConverter x:Key="HostMonitorMethodToStringConverter" />
+        <converters:TracerouteModeToStringConverter x:Key="TracerouteModeToStringConverter" />
         <converters:HttpContentModeToStringConverter x:Key="HttpContentModeToStringConverter" />
         <converters:HttpContentTargetToStringConverter x:Key="HttpContentTargetToStringConverter" />
         <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
@@ -909,6 +910,48 @@
                                              mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleHttpContent}"
                                              Style="{StaticResource DefaultTextBox}" />
                                 </Grid>
+                            </Grid>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+                <TabItem Header="{x:Static localization:Strings.Traceroute}" Tag="{x:Static profiles:GroupViewName.Traceroute}">
+                    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Margin="0,0,0,20">
+                            <!-- Mode of the profiles of the group (a profile can override it) instead of the one of the Traceroute -->
+                            <Grid>
+                                <Grid.Resources>
+                                    <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource CenterTextBlock}" />
+                                </Grid.Resources>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="10" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="10" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1*" />
+                                    <ColumnDefinition Width="10" />
+                                    <ColumnDefinition Width="1*" />
+                                    <ColumnDefinition Width="34" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="4"
+                                           Text="{x:Static localization:Strings.OverrideDefaultSettings}"
+                                           Style="{StaticResource HeaderTextBlock}" Margin="0" />
+                                <Separator Grid.Column="0" Grid.Row="2" Grid.ColumnSpan="4"
+                                           Background="{DynamicResource Brushes.Surface.Border}" Margin="0,0,0,10" />
+                                <CheckBox Grid.Column="0" Grid.Row="4" Content="{x:Static localization:Strings.Mode}"
+                                          IsChecked="{Binding Traceroute_OverrideMode}"
+                                          Style="{StaticResource DefaultCheckBox}" />
+                                <ComboBox Grid.Column="2" Grid.Row="4" ItemsSource="{Binding Traceroute_ModeItems}"
+                                          SelectedItem="{Binding Traceroute_Mode}"
+                                          IsEnabled="{Binding Traceroute_OverrideMode}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Converter={StaticResource TracerouteModeToStringConverter}}" />
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
                             </Grid>
                         </StackPanel>
                     </ScrollViewer>

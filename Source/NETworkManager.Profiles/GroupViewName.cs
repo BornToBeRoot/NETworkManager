@@ -6,6 +6,7 @@ public enum GroupViewName
     IPScanner,
     PortScanner,
     PingMonitor,
+    Traceroute,
     DNSLookup,
     RemoteDesktop,
     PowerShell,
