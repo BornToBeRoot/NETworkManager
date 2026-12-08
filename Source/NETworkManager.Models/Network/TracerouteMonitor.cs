@@ -151,33 +151,24 @@ public sealed class TracerouteMonitor
 
         var hopProbes = probes.Take(discoveryResult.HopCount).ToArray();
 
-        // Hostname and IP geolocation of each address once, all at the same time
-        var lookups = hopProbes.Select(TracerouteMonitorHelper.GetAddress).Where(x => x != null).Distinct()
-            .Where(x => _knownAddresses.TryAdd(x, 0))
-            .ToDictionary(x => x, x => _lookup.LookupAsync(x, cancellationToken));
-
-        await Task.WhenAll(lookups.Values).ConfigureAwait(false);
-
-        cancellationToken.ThrowIfCancellationRequested();
-
+        // Shown right away: hostname and IP geolocation follow with AddressResolved (ip-api.com one after the other,
+        // see TracerouteHopLookup)
         var hops = hopProbes.Select((probe, index) =>
-        {
-            var address = TracerouteMonitorHelper.GetAddress(probe);
-            var (hostname, ipGeolocationResult) = address != null
-                ? lookups[address].Result
-                : (string.Empty, TracerouteHop.GetIPGeolocationResult(null));
-
             // The discovery sends one ping per hop: the other two are not sent. The statistics are filled by the
             // receiver of the samples (on its thread, e.g. the UI).
-            return new TracerouteHopInfo(index + 1, probe.Status, probe.Time, IPStatus.Unknown, 0, IPStatus.Unknown, 0,
-                address, hostname, ipGeolocationResult) { Statistics = new TracerouteHopStatistics() };
-        }).ToArray();
+            new TracerouteHopInfo(index + 1, probe.Status, probe.Time, IPStatus.Unknown, 0, IPStatus.Unknown, 0,
+                    TracerouteMonitorHelper.GetAddress(probe), string.Empty, TracerouteHop.GetIPGeolocationResult(null))
+                { Statistics = new TracerouteHopStatistics() }).ToArray();
 
         OnHopsDiscovered(new TracerouteHopsDiscoveredArgs(hops, discoveryResult));
 
         // The ping of the discovery is the first one of each hop
         for (var i = 0; i < hopProbes.Length; i++)
             OnSampleReceived(new TracerouteSampleReceivedArgs(i + 1, hopProbes[i], timestamp));
+
+        // Hostname and IP geolocation of each address once, in the order of the hops
+        foreach (var hop in hops.Where(x => x.IPAddress != null && _knownAddresses.TryAdd(x.IPAddress, 0)))
+            TrackLookup(LookupAddressAsync(hop.Hop, hop.IPAddress, cancellationToken));
 
         // Until canceled (the loops throw OperationCanceledException)
         await Task.WhenAll(Enumerable.Range(1, hopProbes.Length)

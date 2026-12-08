@@ -9,12 +9,17 @@ namespace NETworkManager.Models.Network;
 
 /// <summary>
 ///     Hostname (PTR record) and IP geolocation of the hops of one trace or monitor run. After the first error of
-///     ip-api.com (e.g. not reachable) no further hop is looked up: each request would wait for the timeout.
+///     ip-api.com (e.g. not reachable) no further hop is looked up: each request would wait for the timeout. The requests
+///     to ip-api.com are sent one after the other (also of different runs): many at the same time (the hops of the
+///     continuous mode) fail with "could not connect".
 /// </summary>
 /// <param name="resolveHostname">Resolve the hostname of a hop.</param>
 /// <param name="checkIPGeolocation">Check the IP geolocation of a public hop via ip-api.com.</param>
 public sealed class TracerouteHopLookup(bool resolveHostname, bool checkIPGeolocation)
 {
+    // One request to ip-api.com at a time, see the class
+    private static readonly SemaphoreSlim IPGeolocationLock = new(1, 1);
+
     // Set by concurrent lookups of the monitor
     private volatile bool _isIPGeolocationFailed;
 
@@ -49,11 +54,24 @@ public sealed class TracerouteHopLookup(bool resolveHostname, bool checkIPGeoloc
 
         if (checkIPGeolocation && !_isIPGeolocationFailed && TracerouteHop.IsPublicAddress(ipAddress))
         {
-            ipGeolocationResult = await IPGeolocationService.GetInstance()
-                .GetIPGeolocationAsync($"{ipAddress}").WaitAsync(cancellationToken).ConfigureAwait(false);
+            await IPGeolocationLock.WaitAsync(cancellationToken).ConfigureAwait(false);
 
-            if (ipGeolocationResult.HasError)
-                _isIPGeolocationFailed = true;
+            try
+            {
+                // Failed while this lookup waited: no request that waits for the timeout again
+                if (!_isIPGeolocationFailed)
+                {
+                    ipGeolocationResult = await IPGeolocationService.GetInstance()
+                        .GetIPGeolocationAsync($"{ipAddress}").WaitAsync(cancellationToken).ConfigureAwait(false);
+
+                    if (ipGeolocationResult.HasError)
+                        _isIPGeolocationFailed = true;
+                }
+            }
+            finally
+            {
+                IPGeolocationLock.Release();
+            }
         }
 
         return (hostname, TracerouteHop.GetIPGeolocationResult(ipGeolocationResult));
