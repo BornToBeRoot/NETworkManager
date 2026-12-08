@@ -7,8 +7,11 @@
         details), headers in the normal font weight, a chevron to show the details of a row and the details as part of
         the row (sections with label / value). Opt-in with Style="{StaticResource ListDataGrid}" on the grid.
     -->
-    <!-- The line below the row also closes its details: row and details look like one item -->
-    <Style x:Key="ListDataGridRow" TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource MahApps.Styles.DataGridRow}">
+    <Style x:Key="ListDataGridRow" TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource MahApps.Styles.DataGridRow}" />
+
+    <!-- The line between the rows is below the cells (not the row): with the details shown, it is the top of their frame
+         (ListDataGridDetailsBorder: left, right, bottom), like the IP Scanner -->
+    <Style x:Key="ListDataGridCell" TargetType="{x:Type DataGridCell}" BasedOn="{StaticResource MahApps.Styles.DataGridCell}">
         <Setter Property="BorderThickness" Value="0,0,0,1" />
         <Setter Property="BorderBrush" Value="{DynamicResource Brushes.Surface.Border}" />
     </Style>
@@ -43,6 +46,7 @@
         <!-- A bit higher than the other data grids: the rows of a list (chevron, status dot, chart) -->
         <Setter Property="MinRowHeight" Value="36" />
         <Setter Property="RowStyle" Value="{StaticResource ListDataGridRow}" />
+        <Setter Property="CellStyle" Value="{StaticResource ListDataGridCell}" />
     </Style>
 
     <!-- Cell with a number (times, counts, percent): right aligned, so the digits line up -->
@@ -92,8 +96,8 @@
          RowDetailsTemplate, with the ListDataGridDetailsGrid inside -->
     <Style x:Key="ListDataGridDetailsBorder" TargetType="{x:Type Border}">
         <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Window.Background}" />
-        <!-- Framed like the IP Scanner: lines left and right, the line below the row (ListDataGridRow) closes it -->
-        <Setter Property="BorderThickness" Value="1,0,1,0" />
+        <!-- Framed like the IP Scanner: the line below the cells (ListDataGridCell) is the top -->
+        <Setter Property="BorderThickness" Value="1,0,1,1" />
         <Setter Property="BorderBrush" Value="{DynamicResource Brushes.Surface.Border}" />
     </Style>
 
