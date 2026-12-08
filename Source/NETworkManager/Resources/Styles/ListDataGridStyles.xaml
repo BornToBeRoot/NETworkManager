@@ -7,11 +7,8 @@
         details), headers in the normal font weight, a chevron to show the details of a row and the details as part of
         the row (sections with label / value). Opt-in with Style="{StaticResource ListDataGrid}" on the grid.
     -->
-    <Style x:Key="ListDataGridRow" TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource MahApps.Styles.DataGridRow}" />
-
-    <!-- The line between the rows is below the cells (not the row): with the details shown, it is the top of their frame
-         (ListDataGridDetailsBorder: left, right, bottom), like the IP Scanner -->
-    <Style x:Key="ListDataGridCell" TargetType="{x:Type DataGridCell}" BasedOn="{StaticResource MahApps.Styles.DataGridCell}">
+    <!-- The line below the row is also below its details: row and details are one item -->
+    <Style x:Key="ListDataGridRow" TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource MahApps.Styles.DataGridRow}">
         <Setter Property="BorderThickness" Value="0,0,0,1" />
         <Setter Property="BorderBrush" Value="{DynamicResource Brushes.Surface.Border}" />
     </Style>
@@ -46,7 +43,6 @@
         <!-- A bit higher than the other data grids: the rows of a list (chevron, status dot, chart) -->
         <Setter Property="MinRowHeight" Value="36" />
         <Setter Property="RowStyle" Value="{StaticResource ListDataGridRow}" />
-        <Setter Property="CellStyle" Value="{StaticResource ListDataGridCell}" />
     </Style>
 
     <!-- Cell with a number (times, counts, percent): right aligned, so the digits line up -->
@@ -92,17 +88,16 @@
     </Style>
 
     <!-- Details of a row: no box of their own (part of the row), starting after the chevron column -->
-    <!-- Background of the details (like the IP Scanner): sets them apart from the rows, easier to read. Root of the
-         RowDetailsTemplate, with the ListDataGridDetailsGrid inside -->
+    <!-- Details as a rounded panel with its own background, no lines (easier to read, belongs to the row above): starts
+         after the chevron column (32). Root of the RowDetailsTemplate, with the ListDataGridDetailsGrid inside -->
     <Style x:Key="ListDataGridDetailsBorder" TargetType="{x:Type Border}">
         <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Window.Background}" />
-        <!-- Framed like the IP Scanner: the line below the cells (ListDataGridCell) is the top -->
-        <Setter Property="BorderThickness" Value="1,0,1,1" />
-        <Setter Property="BorderBrush" Value="{DynamicResource Brushes.Surface.Border}" />
+        <Setter Property="CornerRadius" Value="{StaticResource CornerRadius.Control}" />
+        <Setter Property="Margin" Value="32,0,10,10" />
     </Style>
 
     <Style x:Key="ListDataGridDetailsGrid" TargetType="{x:Type Grid}">
-        <Setter Property="Margin" Value="32,14,20,14" />
+        <Setter Property="Margin" Value="14,12,14,12" />
     </Style>
 
     <!-- Heading of a section of the details (like the IP Scanner) -->
