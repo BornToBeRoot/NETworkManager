@@ -30,7 +30,10 @@
         <Setter Property="GridLinesVisibility" Value="None" />
         <Setter Property="HeadersVisibility" Value="Column" />
         <Setter Property="SelectionMode" Value="Extended" />
-        <Setter Property="RowDetailsVisibilityMode" Value="Collapsed" />
+        <!-- The details of every row are "shown": their content collapses with the row view model (bind the Visibility of
+             the root of the RowDetailsTemplate, e.g. to IsDetailsVisible). DetailsVisibility of a row is managed by the
+             data grid (selection, recycling) and doesn't follow a binding reliably. -->
+        <Setter Property="RowDetailsVisibilityMode" Value="Visible" />
         <!-- A bit higher than the other data grids: the rows of a list (chevron, status dot, chart) -->
         <Setter Property="MinRowHeight" Value="36" />
         <Setter Property="ColumnHeaderStyle" Value="{StaticResource ListDataGridColumnHeader}" />
@@ -43,7 +46,8 @@
         <Setter Property="HorizontalAlignment" Value="Right" />
     </Style>
 
-    <!-- Chevron in the first column: shows / hides the details of the row (bind IsChecked to the row view model) -->
+    <!-- Chevron in the first column: shows / hides the details of the row (bind IsChecked to the row view model, see
+         RowDetailsVisibilityMode of ListDataGrid) -->
     <Style x:Key="ListDataGridDetailsToggleButton" TargetType="{x:Type ToggleButton}">
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Cursor" Value="Hand" />

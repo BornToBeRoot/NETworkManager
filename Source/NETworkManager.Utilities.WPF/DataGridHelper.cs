@@ -330,36 +330,4 @@ public static class DataGridHelper
 
     #endregion
 
-    #region DetailsVisible
-
-    /// <summary>
-    /// Shows / hides the details of a <see cref="DataGridRow"/>, bound to the row view model in the row style (e.g.
-    /// <c>IsExpanded</c>, see the list design of the data grids). A style setter of <see cref="DataGridRow.DetailsVisibility"/>
-    /// is ignored (the data grid coerces it with its <see cref="DataGrid.RowDetailsVisibilityMode"/>), this sets it as a
-    /// local value.
-    /// </summary>
-    public static readonly DependencyProperty DetailsVisibleProperty =
-        DependencyProperty.RegisterAttached(
-            "DetailsVisible",
-            typeof(bool),
-            typeof(DataGridHelper),
-            new PropertyMetadata(false, OnDetailsVisibleChanged));
-
-    public static bool GetDetailsVisible(DependencyObject element)
-    {
-        return (bool)element.GetValue(DetailsVisibleProperty);
-    }
-
-    public static void SetDetailsVisible(DependencyObject element, bool value)
-    {
-        element.SetValue(DetailsVisibleProperty, value);
-    }
-
-    private static void OnDetailsVisibleChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
-    {
-        if (d is DataGridRow row)
-            row.DetailsVisibility = (bool)e.NewValue ? Visibility.Visible : Visibility.Collapsed;
-    }
-
-    #endregion
 }

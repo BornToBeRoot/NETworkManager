@@ -640,7 +640,6 @@
             </controls:MultiSelectDataGrid.Resources>
             <controls:MultiSelectDataGrid.RowStyle>
                 <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource ListDataGridRow}">
-                    <Setter Property="wpfHelpers:DataGridHelper.DetailsVisible" Value="{Binding IsDetailsVisible}" />
                     <Setter Property="ContextMenu" Value="{StaticResource ResourceKey=MultiRowContextMenu}" />
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding SelectedItems.Count, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type DataGrid}}}"
@@ -808,7 +807,8 @@
             <controls:MultiSelectDataGrid.RowDetailsTemplate>
                 <DataTemplate>
                     <!-- Like the details of the IP Scanner, as part of the row: location, network, addresses (continuous mode) -->
-                    <Grid Style="{StaticResource ListDataGridDetailsGrid}">
+                    <Grid Style="{StaticResource ListDataGridDetailsGrid}"
+                          Visibility="{Binding IsDetailsVisible, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="1*" />
                         <ColumnDefinition Width="20" />
