@@ -273,6 +273,22 @@ public class TracerouteViewModel : ViewModelBase
         SettingsManager.Current.Traceroute_CheckIPApiIPGeolocation && SettingsManager.Current.Traceroute_ShowMap;
 
     /// <summary>
+    ///     Gets whether the continuous mode monitors the discovered hops (no progress bar: the hops show it is running).
+    /// </summary>
+    public bool IsMonitoring
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
     ///     Gets whether the hops in the list are from the continuous mode (statistics instead of the times of a trace).
     ///     Set when a run starts, so the columns don't change when the mode is changed afterwards.
     /// </summary>
@@ -581,6 +597,7 @@ public class TracerouteViewModel : ViewModelBase
         IsRunning = true;
 
         _sampleErrorIsShown = false;
+        IsMonitoring = false;
         ClearResults();
         IsContinuousResult = Mode == TracerouteMode.Continuous;
 
@@ -934,6 +951,7 @@ public class TracerouteViewModel : ViewModelBase
             }
 
             _monitoredHops = hops;
+            IsMonitoring = true;
 
             // The path ends with an "unreachable" reply, or the destination didn't answer (the hops up to the last one
             // that answered are monitored)

@@ -244,12 +244,11 @@
                                Text="{Binding Info.IPGeolocationResult.Info.Isp}"
                                ToolTip="{Binding Info.IPGeolocationResult.Info.Org}"
                                Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
-                    <Grid Grid.Column="19" MinWidth="60" Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
-                        <TextBlock Style="{StaticResource TagTextBlock}" HorizontalAlignment="Left"
-                                   Text="{Binding ASN}"
-                                   ToolTip="{Binding Info.IPGeolocationResult.Info.As}"
-                                   Visibility="{Binding ASN, Converter={StaticResource ResourceKey=StringIsNotNullOrEmptyToVisibilityCollapsedConverter}}" />
-                    </Grid>
+                    <TextBlock Grid.Column="19" Style="{StaticResource HopCellTextBlock}" TextAlignment="Left" Margin="0"
+                               MinWidth="60" FontFamily="{StaticResource Fonts.Family.Mono}"
+                               Text="{Binding ASN}"
+                               ToolTip="{Binding Info.IPGeolocationResult.Info.As}"
+                               Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
         </Grid>
         <!-- Details: IP geolocation and the addresses (continuous mode) -->
                 <StackPanel Grid.Row="1" Margin="24,0,0,10"
@@ -480,9 +479,23 @@
                     </Button.Content>
                 </Button>
             </Grid>
-            <mahAppsControls:MetroProgressBar Grid.Row="1" Margin="0,10,0,0"
-                                              Visibility="{Binding IsRunning, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
-                                              IsIndeterminate="True" />
+            <!-- While a trace runs or the continuous mode discovers the route: the monitored hops show it is running -->
+            <mahAppsControls:MetroProgressBar Grid.Row="1" Margin="0,10,0,0" IsIndeterminate="True">
+                <mahAppsControls:MetroProgressBar.Style>
+                    <Style TargetType="{x:Type mahAppsControls:MetroProgressBar}" BasedOn="{StaticResource DefaultMetroProgressBar}">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding Path=IsRunning}" Value="True" />
+                                    <Condition Binding="{Binding Path=IsMonitoring}" Value="False" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Visibility" Value="Visible" />
+                            </MultiDataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </mahAppsControls:MetroProgressBar.Style>
+            </mahAppsControls:MetroProgressBar>
             <icons:StatusMessageText Level="{Binding StatusMessageLevel}" Grid.Row="2"
                        Text="{Binding Path=StatusMessage}"
                        Visibility="{Binding IsStatusMessageDisplayed, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
