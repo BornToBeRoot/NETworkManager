@@ -92,6 +92,9 @@
          RowDetailsTemplate, with the ListDataGridDetailsGrid inside -->
     <Style x:Key="ListDataGridDetailsBorder" TargetType="{x:Type Border}">
         <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Window.Background}" />
+        <!-- Framed like the IP Scanner: lines left and right, the line below the row (ListDataGridRow) closes it -->
+        <Setter Property="BorderThickness" Value="1,0,1,0" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brushes.Surface.Border}" />
     </Style>
 
     <Style x:Key="ListDataGridDetailsGrid" TargetType="{x:Type Grid}">
