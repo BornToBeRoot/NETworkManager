@@ -772,6 +772,11 @@ public class RunCommandViewModel : ViewModelBase
             {
                 RunCommandSyntaxPartKind.Target => _result.Target,
                 RunCommandSyntaxPartKind.Argument => _result.Argument,
+                // Traceroute with a host and without a mode: the default (trace), like the protocol of the Ping
+                // Monitor. A profile runs with its own mode.
+                RunCommandSyntaxPartKind.Type when _result.Type == null && _result.Target != null &&
+                                                   command.Application == ApplicationName.Traceroute =>
+                    RunCommandManager.GetTracerouteModeType(TracerouteMode.Trace),
                 RunCommandSyntaxPartKind.Type => isLowercaseType
                     ? _result.Type?.ToLowerInvariant()
                     : _result.Type?.ToUpperInvariant(),

@@ -137,6 +137,16 @@ public static class RunCommandManager
     /// <param name="target">Target (hosts or http(s) URLs).</param>
     /// <param name="port">Port argument, null if none.</param>
     /// <returns>Protocol.</returns>
+    /// <summary>
+    ///     Gets the type keyword of a Traceroute mode (e.g. "trace"), shown as chip when no type is entered.
+    /// </summary>
+    /// <param name="mode">Mode of the Traceroute.</param>
+    /// <returns>Type keyword of the mode.</returns>
+    public static string GetTracerouteModeType(TracerouteMode mode)
+    {
+        return TracerouteModeTypes.First(x => x.Value == mode).Key;
+    }
+
     public static string GetPingMonitorProtocol(string target, string port)
     {
         if (PingMonitorTarget.TryResolve(target, port, null, SettingsManager.Current.PingMonitor_PortProfiles,
