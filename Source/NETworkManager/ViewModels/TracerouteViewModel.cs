@@ -15,6 +15,7 @@ using NETworkManager.Utilities.WPF;
 using NETworkManager.Views;
 using System;
 using System.Collections;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -38,6 +39,16 @@ public class TracerouteViewModel : ViewModelBase
     private static readonly ILog Log = LogManager.GetLogger(typeof(TracerouteViewModel));
 
     private CancellationTokenSource _cancellationTokenSource;
+
+    // Continuous mode: pings of the hops (thread pool), shown by the timer once per interval (not per ping)
+    private readonly ConcurrentQueue<TracerouteSampleReceivedArgs> _samples = new();
+    private DispatcherTimer _flushTimer;
+
+    // Hops of the continuous mode by hop number - 1 (the route is fixed after the discovery)
+    private TracerouteHopViewModel[] _monitoredHops = [];
+
+    // The error of a failed ping was shown (once per run, e.g. not every second while the network is gone)
+    private bool _sampleErrorIsShown;
 
     private readonly Guid _tabId;
     private bool _firstLoad = true;
@@ -128,7 +139,7 @@ public class TracerouteViewModel : ViewModelBase
     /// <summary>
     /// Gets or sets the collection of traceroute hop results.
     /// </summary>
-    public ObservableCollection<TracerouteHopInfo> Results
+    public ObservableCollection<TracerouteHopViewModel> Results
     {
         get;
         set
@@ -149,7 +160,7 @@ public class TracerouteViewModel : ViewModelBase
     /// <summary>
     /// Gets or sets the currently selected traceroute result hop.
     /// </summary>
-    public TracerouteHopInfo SelectedResult
+    public TracerouteHopViewModel SelectedResult
     {
         get;
         set
@@ -261,6 +272,40 @@ public class TracerouteViewModel : ViewModelBase
     public bool ShowMap =>
         SettingsManager.Current.Traceroute_CheckIPApiIPGeolocation && SettingsManager.Current.Traceroute_ShowMap;
 
+    /// <summary>
+    ///     Gets whether the hops in the list are from the continuous mode (statistics instead of the times of a trace).
+    ///     Set when a run starts, so the columns don't change when the mode is changed afterwards.
+    /// </summary>
+    public bool IsContinuousResult
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    ///     Gets the sort order of the hop list (per tab, not saved). The statistics are only available in the continuous
+    ///     mode.
+    /// </summary>
+    public TracerouteHopSortOrder SortOrder
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
     #endregion
 
     #region Constructor, load settings
@@ -287,8 +332,7 @@ public class TracerouteViewModel : ViewModelBase
 
         // Result view
         ResultsView = CollectionViewSource.GetDefaultView(Results);
-        ResultsView.SortDescriptions.Add(new SortDescription(nameof(TracerouteHopInfo.Hop),
-            ListSortDirection.Ascending));
+        ApplySortOrder();
 
         _isLoading = true;
 
@@ -358,12 +402,12 @@ public class TracerouteViewModel : ViewModelBase
     private void RedirectDataToApplicationAction(object name)
     {
         // Timed out hops have no IP address (the menu items are disabled)
-        if (name is not ApplicationName applicationName || SelectedResult?.IPAddress == null)
+        if (name is not ApplicationName applicationName || SelectedResult?.Info.IPAddress == null)
             return;
 
-        var host = !string.IsNullOrEmpty(SelectedResult.Hostname)
-            ? SelectedResult.Hostname
-            : SelectedResult.IPAddress.ToString();
+        var host = !string.IsNullOrEmpty(SelectedResult.Info.Hostname)
+            ? SelectedResult.Info.Hostname
+            : SelectedResult.Info.IPAddress.ToString();
 
         NavigationManager.Open(new ApplicationRequest(applicationName) { Target = host });
     }
@@ -418,15 +462,51 @@ public class TracerouteViewModel : ViewModelBase
 
     private void CopyTimeToClipboardAction(object timeIdentifier)
     {
+        var hop = SelectedResult?.Info;
+
+        if (hop == null)
+            return;
+
         var time = timeIdentifier switch
         {
-            "1" => Ping.TimeToString(SelectedResult.Status1, SelectedResult.Time1),
-            "2" => Ping.TimeToString(SelectedResult.Status2, SelectedResult.Time2),
-            "3" => Ping.TimeToString(SelectedResult.Status3, SelectedResult.Time3),
+            "1" => Ping.TimeToString(hop.Status1, hop.Time1),
+            "2" => Ping.TimeToString(hop.Status2, hop.Time2),
+            "3" => Ping.TimeToString(hop.Status3, hop.Time3),
             _ => "-/-"
         };
 
         ClipboardHelper.SetClipboard(time);
+    }
+
+    /// <summary>
+    ///     Gets the command to sort the hop list (parameter: <see cref="TracerouteHopSortOrder" />).
+    /// </summary>
+    public ICommand SortCommand => new RelayCommand(SortAction);
+
+    private void SortAction(object parameter)
+    {
+        if (parameter is not TracerouteHopSortOrder sortOrder)
+            return;
+
+        SortOrder = sortOrder;
+
+        ApplySortOrder();
+    }
+
+    /// <summary>
+    ///     Gets the command to expand all hops.
+    /// </summary>
+    public ICommand ExpandAllCommand => new RelayCommand(_ => SetIsExpanded(true));
+
+    /// <summary>
+    ///     Gets the command to collapse all hops.
+    /// </summary>
+    public ICommand CollapseAllCommand => new RelayCommand(_ => SetIsExpanded(false));
+
+    private void SetIsExpanded(bool isExpanded)
+    {
+        foreach (var hop in Results)
+            hop.IsExpanded = isExpanded;
     }
 
     /// <summary>
@@ -458,7 +538,9 @@ public class TracerouteViewModel : ViewModelBase
         IsStatusMessageDisplayed = false;
         IsRunning = true;
 
-        Results.Clear();
+        _sampleErrorIsShown = false;
+        ClearResults();
+        IsContinuousResult = Mode == TracerouteMode.Continuous;
 
         DragablzTabItem.SetTabHeader(_tabId, Host);
 
@@ -513,24 +595,25 @@ public class TracerouteViewModel : ViewModelBase
 
         try
         {
-            var traceroute = new Traceroute(new TracerouteOptions(
-                SettingsManager.Current.Traceroute_Timeout,
-                GlobalStaticConfiguration.LimitICMPBuffer(SettingsManager.Current.Traceroute_Buffer),
-                SettingsManager.Current.Traceroute_MaximumHops,
-                SettingsManager.Current.Traceroute_DontFragment,
-                SettingsManager.Current.Traceroute_ResolveHostname,
-                SettingsManager.Current.Traceroute_CheckIPApiIPGeolocation
-            ));
-
-            traceroute.HopReceived += Traceroute_HopReceived;
-            traceroute.TraceComplete += Traceroute_TraceComplete;
-
             // Add the host to history (before the start: an error here must not end a running trace in the UI)
             ListHelper.Modify(SettingsManager.Current.Traceroute_HostHistory, Host,
                 SettingsManager.Current.General_HistoryListEntries);
 
-            // Canceled while the host name was resolved: the trace ends right away (TraceComplete)
-            traceroute.TraceAsync(ipAddress, _cancellationTokenSource.Token);
+            // Canceled while the host name was resolved: the trace / monitor ends right away (TraceComplete /
+            // MonitorComplete)
+            if (IsContinuousResult)
+            {
+                StartMonitor(ipAddress);
+            }
+            else
+            {
+                var traceroute = new Traceroute(CreateOptions());
+
+                traceroute.HopReceived += Traceroute_HopReceived;
+                traceroute.TraceComplete += Traceroute_TraceComplete;
+
+                traceroute.TraceAsync(ipAddress, _cancellationTokenSource.Token);
+            }
         }
         catch (Exception ex) // This will catch any exception
         {
@@ -541,6 +624,138 @@ public class TracerouteViewModel : ViewModelBase
 
             DisplayStatusMessage(ex.GetBaseException().Message);
         }
+    }
+
+    private static TracerouteOptions CreateOptions()
+    {
+        return new TracerouteOptions(
+            SettingsManager.Current.Traceroute_Timeout,
+            GlobalStaticConfiguration.LimitICMPBuffer(SettingsManager.Current.Traceroute_Buffer),
+            SettingsManager.Current.Traceroute_MaximumHops,
+            SettingsManager.Current.Traceroute_DontFragment,
+            SettingsManager.Current.Traceroute_ResolveHostname,
+            SettingsManager.Current.Traceroute_CheckIPApiIPGeolocation
+        );
+    }
+
+    /// <summary>
+    ///     Starts the continuous mode: discovers the route, then pings every hop until it is stopped. The pings are shown
+    ///     by a timer once per interval.
+    /// </summary>
+    /// <param name="ipAddress">IP address of the destination.</param>
+    private void StartMonitor(IPAddress ipAddress)
+    {
+        var waitTime = SettingsManager.Current.Traceroute_WaitTime;
+
+        var monitor = new TracerouteMonitor(CreateOptions()) { WaitTime = waitTime };
+
+        monitor.HopsDiscovered += Monitor_HopsDiscovered;
+        monitor.SampleReceived += Monitor_SampleReceived;
+        monitor.AddressResolved += Monitor_AddressResolved;
+        monitor.MonitorComplete += Monitor_MonitorComplete;
+
+        _samples.Clear();
+
+        _flushTimer?.Stop();
+        _flushTimer = new DispatcherTimer(TimeSpan.FromMilliseconds(Math.Clamp(waitTime, 250, 1000)),
+            DispatcherPriority.Background, (_, _) => FlushSamples(), Application.Current.Dispatcher);
+
+        monitor.Start(ipAddress, _cancellationTokenSource.Token);
+    }
+
+    /// <summary>
+    ///     Shows the pings received since the last update: statistics, chart, state of the hops and the sort order.
+    /// </summary>
+    private void FlushSamples()
+    {
+        // The hops are not shown yet (the samples of the discovery follow it)
+        if (_monitoredHops.Length == 0)
+            return;
+
+        var isChanged = false;
+
+        while (_samples.TryDequeue(out var sample))
+        {
+            if (sample.Hop < 1 || sample.Hop > _monitoredHops.Length)
+                continue;
+
+            var hop = _monitoredHops[sample.Hop - 1];
+
+            // A hop that didn't answer the discovery gets the first address that answers (hostname and IP geolocation
+            // follow with AddressResolved, or are taken from another hop with the same address)
+            if (hop.AddSample(sample.Probe, sample.Timestamp) && hop.Info.IPAddress == null)
+            {
+                var address = TracerouteMonitorHelper.GetAddress(sample.Probe);
+
+                hop.Info.IPAddress = address;
+
+                if (_monitoredHops.FirstOrDefault(x => x != hop && address.Equals(x.Info.IPAddress)) is { } other)
+                {
+                    hop.Info.Hostname = other.Info.Hostname;
+                    hop.Info.IPGeolocationResult = other.Info.IPGeolocationResult;
+                }
+            }
+
+            isChanged = true;
+
+            if (sample.Error == null || _sampleErrorIsShown)
+                continue;
+
+            // Counted as lost, the hops are pinged further. Shown once per run.
+            _sampleErrorIsShown = true;
+
+            Log.Error("Error while pinging a hop", sample.Error);
+            DisplayStatusMessage(sample.Error.GetBaseException().Message);
+        }
+
+        if (!isChanged)
+            return;
+
+        var statistics = _monitoredHops.Select(x => x.Info.Statistics).ToArray();
+
+        for (var i = 0; i < _monitoredHops.Length; i++)
+            _monitoredHops[i].NotifyChanged(TracerouteMonitorHelper.GetHopState(statistics, i));
+
+        // Sorted by a statistic: re-sorted once per update (not live, rows would jump with every ping)
+        if (SortOrder != TracerouteHopSortOrder.Hop)
+            ResultsView.Refresh();
+    }
+
+    /// <summary>
+    ///     Sorts the hop list by <see cref="SortOrder" />, the statistics descending, then by hop.
+    /// </summary>
+    private void ApplySortOrder()
+    {
+        var path = SortOrder switch
+        {
+            TracerouteHopSortOrder.PacketLoss => "Info.Statistics.PacketLoss",
+            TracerouteHopSortOrder.Average => "Info.Statistics.Average",
+            TracerouteHopSortOrder.Worst => "Info.Statistics.Maximum",
+            TracerouteHopSortOrder.Jitter => "Info.Statistics.Jitter",
+            _ => null
+        };
+
+        using (ResultsView.DeferRefresh())
+        {
+            ResultsView.SortDescriptions.Clear();
+
+            if (path != null)
+                ResultsView.SortDescriptions.Add(new SortDescription(path, ListSortDirection.Descending));
+
+            ResultsView.SortDescriptions.Add(new SortDescription("Info.Hop", ListSortDirection.Ascending));
+        }
+    }
+
+    /// <summary>
+    ///     Removes all hops (detaches their charts).
+    /// </summary>
+    private void ClearResults()
+    {
+        foreach (var hop in Results)
+            hop.Close();
+
+        Results.Clear();
+        _monitoredHops = [];
     }
 
     private Task Export()
@@ -558,9 +773,12 @@ public class TracerouteViewModel : ViewModelBase
             {
                 // The rows shown in the grid (search / filter) in the order shown (sorting). Copied on the UI thread,
                 // exported in the background
-                var results = ResultsView.GetItemsInViewOrder<TracerouteHopInfo>(instance.ExportAll, SelectedResults);
+                var results = ResultsView.GetItemsInViewOrder<TracerouteHopViewModel>(instance.ExportAll, SelectedResults);
+                var isContinuous = results.Count > 0 && results[0].IsContinuous;
+                var hops = results.Select(x => x.Info).ToList();
 
-                await Task.Run(() => ExportManager.Export(instance.FilePath, instance.FileType, results));
+                await Task.Run(() =>
+                    ExportManager.Export(instance.FilePath, instance.FileType, hops, isContinuous));
             }
             catch (Exception ex)
             {
@@ -605,6 +823,11 @@ public class TracerouteViewModel : ViewModelBase
         if (IsRunning)
             StopTrace();
 
+        _flushTimer?.Stop();
+
+        foreach (var hop in Results)
+            hop.Close();
+
         ConfigurationManager.Current.TracerouteTabCount--;
     }
 
@@ -616,36 +839,148 @@ public class TracerouteViewModel : ViewModelBase
     {
         Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal, new Action(delegate
         {
-            // Check error
-            if (e.Args.IPGeolocationResult.HasError)
+            CheckIPGeolocationResult(e.Args.IPGeolocationResult);
+
+            Results.Add(new TracerouteHopViewModel(e.Args));
+        }));
+    }
+
+    /// <summary>
+    ///     Shows an error or the rate limit of the IP geolocation (once per run).
+    /// </summary>
+    /// <param name="ipGeolocationResult">Result of the IP geolocation of a hop.</param>
+    private void CheckIPGeolocationResult(IPGeolocationResult ipGeolocationResult)
+    {
+        if (ipGeolocationResult == null)
+            return;
+
+        // Check error
+        if (ipGeolocationResult.HasError)
+        {
+            Log.Error(
+                $"ip-api.com error: {ipGeolocationResult.ErrorMessage}, error code: {ipGeolocationResult.ErrorCode}");
+
+            // Translated (the exception text of .NET is logged), like the IP geolocation widget of the dashboard
+            if (!_ipGeolocationErrorIsShown)
             {
-                Log.Error(
-                    $"ip-api.com error: {e.Args.IPGeolocationResult.ErrorMessage}, error code: {e.Args.IPGeolocationResult.ErrorCode}");
+                _ipGeolocationErrorIsShown = true;
 
-                // Translated (the exception text of .NET is logged), like the IP geolocation widget of the dashboard
-                if (!_ipGeolocationErrorIsShown)
-                {
-                    _ipGeolocationErrorIsShown = true;
+                DisplayStatusMessage(WebRequestErrorMessage.Get(IPGeolocationService.Host,
+                    IPGeolocationService.RequestTimeout, ipGeolocationResult.Error));
+            }
+        }
 
-                    DisplayStatusMessage(WebRequestErrorMessage.Get(IPGeolocationService.Host,
-                        IPGeolocationService.RequestTimeout, e.Args.IPGeolocationResult.Error));
-                }
+        // Check rate limit
+        if (!_ipGeolocationRateLimitIsReached && ipGeolocationResult.RateLimitIsReached)
+        {
+            _ipGeolocationRateLimitIsReached = true;
+
+            Log.Warn(
+                $"ip-api.com rate limit reached. Try again in {ipGeolocationResult.RateLimitRemainingTime} seconds.");
+
+            DisplayStatusMessage(
+                $"ip-api.com {string.Format(Strings.RateLimitReachedTryAgainInXSeconds, ipGeolocationResult.RateLimitRemainingTime)}",
+                StatusLevel.Warning);
+        }
+    }
+
+    /// <summary>
+    ///     Shows the hops of the continuous mode after the discovery.
+    /// </summary>
+    private void Monitor_HopsDiscovered(object sender, TracerouteHopsDiscoveredArgs e)
+    {
+        var sessionStartTime = DateTime.Now;
+        var waitTime = (sender as TracerouteMonitor)?.WaitTime ?? SettingsManager.Current.Traceroute_WaitTime;
+
+        Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal, new Action(delegate
+        {
+            var hops = e.Hops.Select(x => new TracerouteHopViewModel(x, sessionStartTime, waitTime)).ToArray();
+
+            foreach (var hop in hops)
+            {
+                CheckIPGeolocationResult(hop.Info.IPGeolocationResult);
+                Results.Add(hop);
             }
 
-            // Check rate limit 
-            if (!_ipGeolocationRateLimitIsReached && e.Args.IPGeolocationResult.RateLimitIsReached)
+            _monitoredHops = hops;
+
+            // The path ends with an "unreachable" reply, or the destination didn't answer (the hops up to the last one
+            // that answered are monitored)
+            if (e.DiscoveryResult.UnreachableStatus is { } unreachableStatus)
+                DisplayStatusMessage(ResourceTranslator.Translate(ResourceIdentifier.IPStatus, unreachableStatus),
+                    StatusLevel.Warning);
+            else if (!e.DiscoveryResult.IsDestinationReached)
+                DisplayStatusMessage(Strings.TracerouteDestinationDidNotReplyMessage, StatusLevel.Warning);
+        }));
+    }
+
+    private void Monitor_SampleReceived(object sender, TracerouteSampleReceivedArgs e)
+    {
+        // Shown by the timer (FlushSamples)
+        _samples.Enqueue(e);
+    }
+
+    /// <summary>
+    ///     Shows the hostname and IP geolocation of an address that answered for the first time (a hop that didn't answer
+    ///     the discovery). Another address of a hop (changed path, load balancing) is only listed in its details.
+    /// </summary>
+    private void Monitor_AddressResolved(object sender, TracerouteAddressResolvedArgs e)
+    {
+        Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal, new Action(delegate
+        {
+            CheckIPGeolocationResult(e.IPGeolocationResult);
+
+            if (e.Hop < 1 || e.Hop > _monitoredHops.Length)
+                return;
+
+            var hop = _monitoredHops[e.Hop - 1].Info;
+
+            // The address of the hop is set by FlushSamples, which may run before or after this
+            if (hop.IPAddress != null && !hop.IPAddress.Equals(e.IPAddress))
+                return;
+
+            hop.IPAddress = e.IPAddress;
+            hop.Hostname = e.Hostname;
+            hop.IPGeolocationResult = e.IPGeolocationResult;
+        }));
+    }
+
+    /// <summary>
+    ///     Handles the end of the continuous mode (stopped, failed or no hop answered the discovery).
+    /// </summary>
+    private void Monitor_MonitorComplete(object sender, TracerouteCompleteArgs e)
+    {
+        Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal, new Action(delegate
+        {
+            if (sender is TracerouteMonitor monitor)
             {
-                _ipGeolocationRateLimitIsReached = true;
+                monitor.HopsDiscovered -= Monitor_HopsDiscovered;
+                monitor.SampleReceived -= Monitor_SampleReceived;
+                monitor.AddressResolved -= Monitor_AddressResolved;
+                monitor.MonitorComplete -= Monitor_MonitorComplete;
+            }
 
-                Log.Warn(
-                    $"ip-api.com rate limit reached. Try again in {e.Args.IPGeolocationResult.RateLimitRemainingTime} seconds.");
+            _flushTimer?.Stop();
+            _flushTimer = null;
 
-                DisplayStatusMessage(
-                    $"ip-api.com {string.Format(Strings.RateLimitReachedTryAgainInXSeconds, e.Args.IPGeolocationResult.RateLimitRemainingTime)}",
+            // The pings since the last update
+            FlushSamples();
+
+            // Stopped by the user: no message (the continuous mode runs until it is stopped)
+            if (e.Exception != null)
+            {
+                Log.Error("Error while monitoring the route", e.Exception);
+
+                DisplayStatusMessage(e.Exception.GetBaseException().Message);
+            }
+            else if (e.MaximumHopsReached > 0)
+            {
+                DisplayStatusMessage(string.Format(Strings.MaximumNumberOfHopsReached, e.MaximumHopsReached),
                     StatusLevel.Warning);
             }
 
-            Results.Add(e.Args);
+            IsCanceling = false;
+            IsRunning = false;
         }));
     }
 

@@ -59,6 +59,16 @@ public partial class TracerouteView : IDragablzTabItem
             CollapseMapRowWithoutCapturingHeight();
     }
 
+    /// <summary>
+    ///     Opens the actions of the route (sort, expand / collapse, export) below the button, like the Ping Monitor.
+    /// </summary>
+    private void ActionsButton_Click(object sender, RoutedEventArgs e)
+    {
+        var button = (Button)sender;
+        button.ContextMenu.PlacementTarget = button;
+        button.ContextMenu.IsOpen = true;
+    }
+
     private void RouteMapGrid_SizeChanged(object sender, SizeChangedEventArgs e)
     {
         // Caps how far MapGridSplitter can grow MapRow, so the results grid above always keeps

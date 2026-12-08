@@ -844,6 +844,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Addresses.
+        /// </summary>
+        public static string Addresses {
+            get {
+                return ResourceManager.GetString("Addresses", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add rule.
         /// </summary>
         public static string AddRule {
@@ -8330,6 +8339,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Last.
+        /// </summary>
+        public static string Last {
+            get {
+                return ResourceManager.GetString("Last", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Last checked.
         /// </summary>
         public static string LastChecked {
@@ -14626,6 +14644,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Sent.
+        /// </summary>
+        public static string Sent {
+            get {
+                return ResourceManager.GetString("Sent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Serial.
         /// </summary>
         public static string Serial {
@@ -15476,6 +15503,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Sort by.
+        /// </summary>
+        public static string SortBy {
+            get {
+                return ResourceManager.GetString("SortBy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Source.
         /// </summary>
         public static string Source {
@@ -15581,6 +15617,15 @@ namespace NETworkManager.Localization.Resources {
         public static string StarForkProjectOnGitHub {
             get {
                 return ResourceManager.GetString("StarForkProjectOnGitHub", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start.
+        /// </summary>
+        public static string Start {
+            get {
+                return ResourceManager.GetString("Start", resourceCulture);
             }
         }
         
@@ -16517,6 +16562,60 @@ namespace NETworkManager.Localization.Resources {
         public static string Traceroute {
             get {
                 return ResourceManager.GetString("Traceroute", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The destination did not reply. The hops up to the last hop that replied are monitored..
+        /// </summary>
+        public static string TracerouteDestinationDidNotReplyMessage {
+            get {
+                return ResourceManager.GetString("TracerouteDestinationDidNotReplyMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No replies, also not from the following hops..
+        /// </summary>
+        public static string TracerouteHopStateDownMessage {
+            get {
+                return ResourceManager.GetString("TracerouteHopStateDownMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Packet loss that continues to the following hops..
+        /// </summary>
+        public static string TracerouteHopStateLossMessage {
+            get {
+                return ResourceManager.GetString("TracerouteHopStateLossMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No replies: the router does not reply to pings, but forwards the traffic..
+        /// </summary>
+        public static string TracerouteHopStateNoReplyMessage {
+            get {
+                return ResourceManager.GetString("TracerouteHopStateNoReplyMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No packet loss..
+        /// </summary>
+        public static string TracerouteHopStateOkMessage {
+            get {
+                return ResourceManager.GetString("TracerouteHopStateOkMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Packet loss only on this hop: the router limits its replies (ICMP rate limiting), but forwards the traffic..
+        /// </summary>
+        public static string TracerouteHopStateRateLimitedMessage {
+            get {
+                return ResourceManager.GetString("TracerouteHopStateRateLimitedMessage", resourceCulture);
             }
         }
         

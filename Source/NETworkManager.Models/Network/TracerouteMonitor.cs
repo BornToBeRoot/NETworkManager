@@ -167,9 +167,10 @@ public sealed class TracerouteMonitor
                 ? lookups[address].Result
                 : (string.Empty, TracerouteHop.GetIPGeolocationResult(null));
 
-            // The discovery sends one ping per hop: the other two are not sent
+            // The discovery sends one ping per hop: the other two are not sent. The statistics are filled by the
+            // receiver of the samples (on its thread, e.g. the UI).
             return new TracerouteHopInfo(index + 1, probe.Status, probe.Time, IPStatus.Unknown, 0, IPStatus.Unknown, 0,
-                address, hostname, ipGeolocationResult);
+                address, hostname, ipGeolocationResult) { Statistics = new TracerouteHopStatistics() };
         }).ToArray();
 
         OnHopsDiscovered(new TracerouteHopsDiscoveredArgs(hops, discoveryResult));

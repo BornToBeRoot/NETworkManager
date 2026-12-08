@@ -72,6 +72,7 @@ public class TracerouteMonitorTests
         Assert.True(discoveredArgs.DiscoveryResult.IsDestinationReached);
         Assert.Single(discoveredArgs.Hops);
         Assert.Equal(IPAddress.Loopback, discoveredArgs.Hops[0].IPAddress);
+        Assert.NotNull(discoveredArgs.Hops[0].Statistics);
 
         // The ping of the discovery and at least two more
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(TestContext.Current.CancellationToken);

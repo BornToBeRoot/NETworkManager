@@ -484,7 +484,15 @@ public partial class TracerouteMapControl
         {
             foreach (var item in Hops)
             {
-                if (item is not TracerouteHopInfo hop)
+                // The hops of the hop list (TracerouteHopViewModel) or the hops themselves
+                var hop = item switch
+                {
+                    TracerouteHopViewModel hopViewModel => hopViewModel.Info,
+                    TracerouteHopInfo hopInfo => hopInfo,
+                    _ => null
+                };
+
+                if (hop == null)
                     continue;
 
                 var info = hop.IPGeolocationResult?.Info;
