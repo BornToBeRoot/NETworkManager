@@ -16,6 +16,52 @@ Traceroute works by sending ICMP packets with incrementally increasing TTL (Time
 
 ![Traceroute](../img/traceroute.png)
 
+## Modes
+
+Select the mode in the drop-down next to the host (the last used mode is the default of a new tab):
+
+| Mode | Description |
+|------|-------------|
+| **Trace** | Traces the route once, hop by hop with three ICMP echo requests per hop (like `tracert`). Shows the three times of each hop. |
+| **Continuous** | Monitors the route until **Stop** (like `mtr`): discovers the hops with one ping per hop sent at the same time, then pings every hop on its own every [Time (ms) to wait between each ping](#time-ms-to-wait-between-each-ping). Shows the statistics of each hop since the start. |
+
+In the continuous mode, the hop list shows these values per hop:
+
+| Column | Description |
+|--------|-------------|
+| **Packet loss** | Lost pings in percent |
+| **Sent** / **Received** | Pings sent to the hop / answered by it |
+| **Last** | Round-trip time of the last ping |
+| **Average time** / **Minimum** / **Maximum** | Average, lowest and highest round-trip time |
+| **Jitter** | Average difference between consecutive round-trip times |
+
+The dot next to a hop shows its state (details in the tooltip):
+
+| State | Description |
+|-------|-------------|
+| Green | No packet loss |
+| Gray | Loss **only on this hop** (a following hop has less): the router limits its ICMP replies (rate limiting) or doesn't answer at all, but forwards the traffic - not a problem of the path |
+| Orange | Packet loss that continues to the following hops - the problem starts at this hop |
+| Red | No replies, also not from the following hops |
+
+:::note
+
+The hops are discovered once when the continuous mode starts: the path is fixed (a changed route shows up as other addresses of a hop, see the details). **Stop** and **Start** discovers the route again. If the destination doesn't reply, the hops up to the last hop that replied are monitored. Every hop is pinged on its own: 30 hops send about 30 pings per second (with the default wait time).
+
+:::
+
+### Hop list
+
+Every hop is a row, a click selects it (`Ctrl` / `Shift` for multiple hops). The arrow at the start of a row shows its details: the IP geolocation (if [Check IP geolocation](#check-ip-geolocation) is enabled) and, in the continuous mode, the addresses that answered for the hop and a chart of its round-trip times (zoom and pan with the mouse, **Live** returns to the current time).
+
+The menu (`⋮`) next to **Route** has the actions for all hops:
+
+| Action | Description |
+|--------|-------------|
+| **Sort by** | Sorts the hops by **Hop** (default) or, in the continuous mode, by **Packet loss**, **Average time**, **Maximum** or **Jitter** (the highest first). Per tab, not saved. |
+| **Expand all** / **Collapse all** | Shows or hides the details of all hops |
+| **Export...** | Exports the hops (all or the selected ones) in the order shown, see [Export format](../faq/export-format.md). The continuous mode exports the statistics instead of the times. |
+
 ### Example inputs
 
 - `server-01.borntoberoot.net`
@@ -33,7 +79,7 @@ Right-clicking a hop allows forwarding it to another tool (e.g. [Port Scanner](.
 | **DNS lookup...** > **IP address** / **Hostname** | Looks up the IP address (`PTR`) or the hostname in [DNS Lookup](./dns-lookup) |
 | **RDAP...** > **IP address** / **Hostname** / **ASN** | Queries the registration data of the IP address, the registered domain of the hostname or the AS number (from the IP geolocation) in [RDAP](./rdap) |
 | **Remote Desktop** / **PowerShell** / **PuTTY** / **TigerVNC** / **SNMP** | Opens the IP address of the hop in the tool |
-| **Copy...** | Copies a value of the hop (hop, times, IP address, hostname, IP geolocation) to the clipboard |
+| **Copy...** | Copies a value of the hop (hop, times of a trace, IP address, hostname, IP geolocation) to the clipboard |
 | **Export...** | Exports the results shown (all or the selected ones) to a file in the order shown, see [Export format](../faq/export-format.md) |
 
 Actions are disabled if the hop has no IP address (timed out), no hostname (no `PTR` record) or no IP geolocation. If multiple hops are selected, only **Export...** is available.
@@ -42,8 +88,8 @@ Actions are disabled if the hop has no IP address (timed out), no hostname (no `
 
 | Key      | Action                          |
 | -------- | ------------------------------- |
-| `Enter`  | Start the trace                 |
-| `Esc`    | Cancel the running trace        |
+| `Enter`  | Start the trace / the continuous mode |
+| `Esc`    | Cancel the running trace / stop the continuous mode |
 | `Ctrl+T` | Open a new tab                  |
 
 ### Map
@@ -112,6 +158,34 @@ Hostname or IP address to trace the route to.
 
 - `server-01.borntoberoot.net`
 - `1.1.1.1`
+
+### Mode {#profile-mode}
+
+Mode of the profile instead of the one of its group or the last used one (**Override default settings**).
+
+**Type:** `NETworkManager.Models.Network.TracerouteMode`
+
+**Default:** `Trace`
+
+**Possible values:**
+
+- `Trace`
+- `Continuous`
+
+## Group
+
+### Mode {#group-mode}
+
+Mode for the profiles of the group that don't set their own, instead of the last used one (**Override default settings**).
+
+**Type:** `NETworkManager.Models.Network.TracerouteMode`
+
+**Default:** `Trace`
+
+**Possible values:**
+
+- `Trace`
+- `Continuous`
 
 ## Settings
 
@@ -183,6 +257,38 @@ Only takes effect if [Check IP geolocation](#check-ip-geolocation) is also enabl
 
 **Default:** `Enabled`
 
+### Time (ms) to wait between each ping
+
+Continuous mode: time in milliseconds to wait after a ping of a hop before its next ping. Routers limit their ICMP replies, a short time shows more loss on hops that are not a problem.
+
+**Type:** `Integer` [Min `500`, Max `15000`]
+
+**Default:** `1000`
+
+### Chart time (seconds)
+
+Continuous mode: time range of the chart of a hop in seconds.
+
+**Type:** `Integer` [Min `30`, Max `3600`]
+
+**Default:** `120`
+
+### History (hours)
+
+Continuous mode: hours the round-trip times of a hop are kept for the chart (when returning to live mode or showing the details of a hop). Older values are removed; the statistics include all pings since the start.
+
+**Type:** `Integer` [Min `1`, Max `24`]
+
+**Default:** `1`
+
+### Expand hop view
+
+Show the details of a hop (IP geolocation, chart) when it is added. **Expand all** / **Collapse all** change the shown hops only.
+
+**Type:** `Boolean`
+
+**Default:** `Disabled`
+
 ## Troubleshooting and limits
 
 - Every hop is probed with three ICMP echo requests (no UDP or TCP traceroute). A hop without answer (shown as timed out) is a router that doesn't send ICMP "time exceeded" messages or rate-limits them, the trace still continues. If the target drops ICMP, the last hops time out until [Maximum hops](#maximum-hops) is reached.
@@ -190,4 +296,5 @@ Only takes effect if [Check IP geolocation](#check-ip-geolocation) is also enabl
 - The time of a hop is the time of its ICMP reply. Routers answer with a low priority, so a high time on one hop (but not on the following ones) is not a problem of the path.
 - A hop without hostname has no `PTR` record in DNS.
 - The geolocation is only looked up for public IP addresses (not for private ones). The free endpoint of `ip-api.com` allows 45 requests per minute: the lookups stop shortly before the limit and continue after it is reset, so on long or repeated traces some hops have no geolocation (and no marker on the map). It is only used if [Check IP geolocation](#check-ip-geolocation) is enabled; the request is sent via `http`.
-- The route may differ for every probe (load balancing), only one address per hop is shown.
+- The route may differ for every probe (load balancing). A trace shows one address per hop; the continuous mode lists all addresses that answered for a hop in its details.
+- In the continuous mode, loss on a single hop that the following hops don't have is ICMP rate limiting of the router, not loss of the traffic (gray dot). Only loss that continues to the destination is a problem.

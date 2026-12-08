@@ -49,6 +49,11 @@ Release date: **xx.xx.2026**
 - New **Latency** widget (opt-in): pings the gateway and up to five targets (default `1.1.1.1`, `8.8.8.8`) with a live chart of the last 60 seconds. See [Latency](../application/dashboard.md#latency). [#3746](https://github.com/BornToBeRoot/NETworkManager/pull/3746) [#3750](https://github.com/BornToBeRoot/NETworkManager/pull/3750)
 - Widgets can be hidden in **Settings > Dashboard**; a hidden widget doesn't check anything. [#3734](https://github.com/BornToBeRoot/NETworkManager/pull/3734)
 
+**Traceroute**
+
+- New **Continuous** mode (like `mtr`): monitors every hop of the route until it is stopped, with packet loss, round-trip times, jitter and a chart per hop; loss caused by ICMP rate limiting of a router is shown apart from real loss. The mode can be set in profiles, groups and the run command (`trace 1.1.1.1 continuous`). See [Modes](../application/traceroute.md#modes). [#3708](https://github.com/BornToBeRoot/NETworkManager/issues/3708)
+- New hop list instead of the table: compact rows with details (IP geolocation, chart) and a menu to sort, expand / collapse and export the hops. See [Hop list](../application/traceroute.md#hop-list). [#3708](https://github.com/BornToBeRoot/NETworkManager/issues/3708)
+
 ## Improvements
 
 - A URL pasted or dropped into a host input (tools, connect dialogs, profiles, hosts file entries) is converted to its host, e.g. `https://borntoberoot.net/docs` → `borntoberoot.net`. The run command does the same for commands that take a host (e.g. `trace https://borntoberoot.net/docs`). [#3759](https://github.com/BornToBeRoot/NETworkManager/pull/3759)
