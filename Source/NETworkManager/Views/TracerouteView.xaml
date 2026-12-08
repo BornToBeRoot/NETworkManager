@@ -654,8 +654,10 @@
                 <DataGridTemplateColumn Width="32" CanUserResize="False" CanUserSort="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <!-- Not for a trace without IP geolocation (no details) -->
-                            <ToggleButton IsChecked="{Binding IsExpanded}" Style="{StaticResource ListDataGridDetailsToggleButton}"
+                            <!-- Only for hops with details. UpdateSourceTrigger: a binding in a cell is part of the row's
+                                 binding group and would only update the hop when the row is committed (another row
+                                 selected) -->
+                            <ToggleButton IsChecked="{Binding IsExpanded, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ListDataGridDetailsToggleButton}"
                                           ToolTip="{x:Static Member=localization:Strings.Details}"
                                           Visibility="{Binding HasDetails, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
                         </DataTemplate>

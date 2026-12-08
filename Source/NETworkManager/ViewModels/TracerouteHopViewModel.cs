@@ -46,10 +46,11 @@ public class TracerouteHopViewModel : ViewModelBase
     }
 
     /// <summary>
-    ///     Gets whether the hop has details: the IP geolocation (if checked) or the addresses of the continuous mode.
-    ///     Without (a trace without IP geolocation) the hop can't be expanded.
+    ///     Gets whether the hop has details: the IP geolocation (if checked) or, in the continuous mode, several addresses
+    ///     (load balancing, a changed path - a single one is already in the row). Without, the hop can't be expanded.
     /// </summary>
-    public bool HasDetails => IsContinuous || SettingsManager.Current.Traceroute_CheckIPApiIPGeolocation;
+    public bool HasDetails => SettingsManager.Current.Traceroute_CheckIPApiIPGeolocation ||
+                              Info.Statistics?.Addresses.Count > 1;
 
     /// <summary>
     ///     Gets or sets whether the details (IP geolocation, addresses) are shown.
@@ -139,6 +140,13 @@ public class TracerouteHopViewModel : ViewModelBase
     public bool AddSample(TracerouteProbe probe, DateTime timestamp)
     {
         var isNewAddress = Info.Statistics.Add(probe);
+
+        // A second address: the hop has details
+        if (isNewAddress && Info.Statistics.Addresses.Count == 2)
+        {
+            OnPropertyChanged(nameof(HasDetails));
+            OnPropertyChanged(nameof(IsDetailsVisible));
+        }
 
         // The time window of the chart is in UTC (see LiveTimeChart), a lost ping is a gap
         Sparkline.Add(timestamp.ToUniversalTime(), Ping.HasReply(probe.Status) ? probe.Time : null);
