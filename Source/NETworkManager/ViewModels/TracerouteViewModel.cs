@@ -290,10 +290,26 @@ public class TracerouteViewModel : ViewModelBase
     }
 
     /// <summary>
-    ///     Gets the sort order of the hop list (per tab, not saved). The statistics are only available in the continuous
-    ///     mode.
+    ///     Path of the value the hop list is sorted by (a column, e.g. <c>Info.Statistics.PacketLoss</c>), per tab, not
+    ///     saved. Default: the hop.
     /// </summary>
-    public TracerouteHopSortOrder SortOrder
+    public string SortPath
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = HopSortPath;
+
+    /// <summary>
+    ///     Gets whether the hop list is sorted descending (arrow of the sorted column).
+    /// </summary>
+    public bool SortDescending
     {
         get;
         private set
@@ -305,6 +321,8 @@ public class TracerouteViewModel : ViewModelBase
             OnPropertyChanged();
         }
     }
+
+    private const string HopSortPath = "Info.Hop";
 
     #endregion
 
@@ -479,18 +497,42 @@ public class TracerouteViewModel : ViewModelBase
     }
 
     /// <summary>
-    ///     Gets the command to sort the hop list (parameter: <see cref="TracerouteHopSortOrder" />).
+    ///     Gets the command to sort the hop list by a column (click on the header, parameter: path of the value). A
+    ///     second click sorts the other way around. The statistics are sorted descending first (the worst hop first),
+    ///     the other columns ascending.
     /// </summary>
     public ICommand SortCommand => new RelayCommand(SortAction);
 
     private void SortAction(object parameter)
     {
-        if (parameter is not TracerouteHopSortOrder sortOrder)
+        if (parameter is not string path)
             return;
 
-        SortOrder = sortOrder;
+        if (path == SortPath)
+        {
+            SortDescending = !SortDescending;
+        }
+        else
+        {
+            SortPath = path;
+            SortDescending = path.StartsWith("Info.Statistics.", StringComparison.Ordinal);
+        }
 
         ApplySortOrder();
+    }
+
+    /// <summary>
+    ///     Gets the command to copy the selected hops (Ctrl+C, context menu): one line per hop in the order shown, the
+    ///     values separated by tabs (like the data grids).
+    /// </summary>
+    public ICommand CopySelectedCommand => new RelayCommand(_ => CopySelectedAction(), _ => SelectedResults.Count > 0);
+
+    private void CopySelectedAction()
+    {
+        var hops = ResultsView.GetItemsInViewOrder<TracerouteHopViewModel>(false, SelectedResults);
+
+        if (hops.Count > 0)
+            ClipboardHelper.SetClipboard(string.Join(Environment.NewLine, hops.Select(x => x.ToCopyText())));
     }
 
     /// <summary>
@@ -717,32 +759,24 @@ public class TracerouteViewModel : ViewModelBase
             _monitoredHops[i].NotifyChanged(TracerouteMonitorHelper.GetHopState(statistics, i));
 
         // Sorted by a statistic: re-sorted once per update (not live, rows would jump with every ping)
-        if (SortOrder != TracerouteHopSortOrder.Hop)
+        if (SortPath != HopSortPath)
             ResultsView.Refresh();
     }
 
     /// <summary>
-    ///     Sorts the hop list by <see cref="SortOrder" />, the statistics descending, then by hop.
+    ///     Sorts the hop list by <see cref="SortPath" />, then by hop.
     /// </summary>
     private void ApplySortOrder()
     {
-        var path = SortOrder switch
-        {
-            TracerouteHopSortOrder.PacketLoss => "Info.Statistics.PacketLoss",
-            TracerouteHopSortOrder.Average => "Info.Statistics.Average",
-            TracerouteHopSortOrder.Worst => "Info.Statistics.Maximum",
-            TracerouteHopSortOrder.Jitter => "Info.Statistics.Jitter",
-            _ => null
-        };
+        var direction = SortDescending ? ListSortDirection.Descending : ListSortDirection.Ascending;
 
         using (ResultsView.DeferRefresh())
         {
             ResultsView.SortDescriptions.Clear();
+            ResultsView.SortDescriptions.Add(new SortDescription(SortPath, direction));
 
-            if (path != null)
-                ResultsView.SortDescriptions.Add(new SortDescription(path, ListSortDirection.Descending));
-
-            ResultsView.SortDescriptions.Add(new SortDescription("Info.Hop", ListSortDirection.Ascending));
+            if (SortPath != HopSortPath)
+                ResultsView.SortDescriptions.Add(new SortDescription(HopSortPath, ListSortDirection.Ascending));
         }
     }
 
@@ -930,18 +964,15 @@ public class TracerouteViewModel : ViewModelBase
         {
             CheckIPGeolocationResult(e.IPGeolocationResult);
 
-            if (e.Hop < 1 || e.Hop > _monitoredHops.Length)
-                return;
-
-            var hop = _monitoredHops[e.Hop - 1].Info;
-
-            // The address of the hop is set by FlushSamples, which may run before or after this
-            if (hop.IPAddress != null && !hop.IPAddress.Equals(e.IPAddress))
-                return;
-
-            hop.IPAddress = e.IPAddress;
-            hop.Hostname = e.Hostname;
-            hop.IPGeolocationResult = e.IPGeolocationResult;
+            // Every hop with the address (e.g. a router that answers for two hops) and the hop where it was seen first
+            // (its address is set by FlushSamples, which may run before or after this)
+            foreach (var hop in _monitoredHops.Select(x => x.Info).Where(x =>
+                         e.IPAddress.Equals(x.IPAddress) || (x.IPAddress == null && x.Hop == e.Hop)))
+            {
+                hop.IPAddress = e.IPAddress;
+                hop.Hostname = e.Hostname;
+                hop.IPGeolocationResult = e.IPGeolocationResult;
+            }
         }));
     }
 

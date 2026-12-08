@@ -8799,6 +8799,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Local.
+        /// </summary>
+        public static string Local {
+            get {
+                return ResourceManager.GetString("Local", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Local addresses.
         /// </summary>
         public static string LocalAddresses {
@@ -15499,15 +15508,6 @@ namespace NETworkManager.Localization.Resources {
         public static string Socket {
             get {
                 return ResourceManager.GetString("Socket", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Sort by.
-        /// </summary>
-        public static string SortBy {
-            get {
-                return ResourceManager.GetString("SortBy", resourceCulture);
             }
         }
         

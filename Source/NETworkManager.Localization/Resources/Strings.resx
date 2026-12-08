@@ -6134,13 +6134,13 @@ Do you want to close all hosts?</value>
   <data name="Last" xml:space="preserve">
     <value>Last</value>
   </data>
-  <data name="SortBy" xml:space="preserve">
-    <value>Sort by</value>
-  </data>
   <data name="Start" xml:space="preserve">
     <value>Start</value>
   </data>
   <data name="Addresses" xml:space="preserve">
     <value>Addresses</value>
+  </data>
+  <data name="Local" xml:space="preserve">
+    <value>Local</value>
   </data>
 </root>

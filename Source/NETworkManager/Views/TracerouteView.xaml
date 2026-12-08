@@ -33,6 +33,7 @@
         <converters:IntNotZeroToVisibilityCollapsedConverter x:Key="IntNotZeroToVisibilityCollapsedConverter" />
         <converters:StringIsNotNullOrEmptyToVisibilityCollapsedConverter x:Key="StringIsNotNullOrEmptyToVisibilityCollapsedConverter" />
         <converters:TracerouteModeToStringConverter x:Key="TracerouteModeToStringConverter" />
+        <converters:ValuesEqualToVisibilityCollapsedConverter x:Key="ValuesEqualToVisibilityCollapsedConverter" />
         <converters:TracerouteHopStateToStatusLevelConverter x:Key="TracerouteHopStateToStatusLevelConverter" />
         <converters:TracerouteHopStateToStringConverter x:Key="TracerouteHopStateToStringConverter" />
         <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />
@@ -44,6 +45,41 @@
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="MinWidth" Value="50" />
             <Setter Property="Margin" Value="16,0,0,0" />
+        </Style>
+        <!-- Header of a sortable column: text and the arrow of the sort direction -->
+        <Style x:Key="HopColumnHeaderButton" TargetType="{x:Type Button}">
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border Background="Transparent">
+                            <ContentPresenter />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="HopSortArrowRectangle" TargetType="{x:Type Rectangle}">
+            <Setter Property="Width" Value="12" />
+            <Setter Property="Height" Value="12" />
+            <Setter Property="Margin" Value="4,0,0,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+            <Setter Property="OpacityMask">
+                <Setter.Value>
+                    <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=ArrowUp}" />
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Path=SortDescending}" Value="True">
+                    <Setter Property="OpacityMask">
+                        <Setter.Value>
+                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=ArrowDown}" />
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+            </Style.Triggers>
         </Style>
         <Style x:Key="HopCellTextBlock" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource DefaultTextBlock}">
             <Setter Property="TextAlignment" Value="Right" />
@@ -105,25 +141,28 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
                 <Grid Grid.Row="0">
-                    <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" SharedSizeGroup="Expand" />
-                    <ColumnDefinition Width="Auto" SharedSizeGroup="Hop" />
-                    <ColumnDefinition Width="Auto" SharedSizeGroup="State" />
-                    <ColumnDefinition Width="Auto" SharedSizeGroup="IPAddress" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" SharedSizeGroup="Time1" />
-                    <ColumnDefinition Width="Auto" SharedSizeGroup="Time2" />
-                    <ColumnDefinition Width="Auto" SharedSizeGroup="Time3" />
-                    <ColumnDefinition Width="Auto" SharedSizeGroup="Loss" />
-                    <ColumnDefinition Width="Auto" SharedSizeGroup="Sent" />
-                    <ColumnDefinition Width="Auto" SharedSizeGroup="Received" />
-                    <ColumnDefinition Width="Auto" SharedSizeGroup="Last" />
-                    <ColumnDefinition Width="Auto" SharedSizeGroup="Average" />
-                    <ColumnDefinition Width="Auto" SharedSizeGroup="Minimum" />
-                    <ColumnDefinition Width="Auto" SharedSizeGroup="Maximum" />
-                    <ColumnDefinition Width="Auto" SharedSizeGroup="Jitter" />
-                    <ColumnDefinition Width="Auto" SharedSizeGroup="Location" />
-                    </Grid.ColumnDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" SharedSizeGroup="Expand" />
+                <ColumnDefinition Width="Auto" SharedSizeGroup="Hop" />
+                <ColumnDefinition Width="Auto" SharedSizeGroup="State" />
+                <ColumnDefinition Width="Auto" SharedSizeGroup="IPAddress" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" SharedSizeGroup="Time1" />
+                <ColumnDefinition Width="Auto" SharedSizeGroup="Time2" />
+                <ColumnDefinition Width="Auto" SharedSizeGroup="Time3" />
+                <ColumnDefinition Width="Auto" SharedSizeGroup="Loss" />
+                <ColumnDefinition Width="Auto" SharedSizeGroup="Sent" />
+                <ColumnDefinition Width="Auto" SharedSizeGroup="Received" />
+                <ColumnDefinition Width="Auto" SharedSizeGroup="Last" />
+                <ColumnDefinition Width="Auto" SharedSizeGroup="Average" />
+                <ColumnDefinition Width="Auto" SharedSizeGroup="Minimum" />
+                <ColumnDefinition Width="Auto" SharedSizeGroup="Maximum" />
+                <ColumnDefinition Width="Auto" SharedSizeGroup="Jitter" />
+                <ColumnDefinition Width="Auto" SharedSizeGroup="Graph" />
+                <ColumnDefinition Width="Auto" SharedSizeGroup="Location" />
+                <ColumnDefinition Width="Auto" SharedSizeGroup="ISP" />
+                <ColumnDefinition Width="Auto" SharedSizeGroup="ASN" />
+            </Grid.ColumnDefinitions>
                     <ToggleButton Grid.Column="0" IsChecked="{Binding IsExpanded}" Style="{StaticResource HopExpandToggleButton}"
                                   ToolTip="{x:Static Member=localization:Strings.Details}" />
                     <TextBlock Grid.Column="1" Style="{StaticResource HopCellTextBlock}" Text="{Binding Info.Hop}" />
@@ -182,12 +221,35 @@
                                Visibility="{Binding IsContinuous, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
                     <TextBlock Grid.Column="15" Style="{StaticResource HopCellTextBlock}" Text="{Binding Info.Statistics.JitterText}"
                                Visibility="{Binding IsContinuous, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
-                    <TextBlock Grid.Column="16" Style="{StaticResource TagTextBlock}" Margin="16,0,0,0" HorizontalAlignment="Right"
-                               Text="{Binding Info.IPGeolocationResult.Info.CountryCode}"
-                               ToolTip="{Binding Info.IPGeolocationResult.Info.Country}"
-                               Visibility="{Binding Info.IPGeolocationResult.Info.CountryCode, Converter={StaticResource ResourceKey=StringIsNotNullOrEmptyToVisibilityCollapsedConverter}}" />
-                </Grid>
-                <!-- Details: IP geolocation, addresses and the chart (continuous mode) -->
+                    <!-- Round-trip times of the last minute (like the latency widget of the dashboard), details: expand the hop -->
+                    <lvc:CartesianChart Grid.Column="16" Width="100" Height="24" Margin="16,0,0,0"
+                                        Background="Transparent"
+                                        Series="{Binding Sparkline.Series}"
+                                        XAxes="{Binding Sparkline.XAxes}"
+                                        YAxes="{Binding Sparkline.YAxes}"
+                                        DrawMarginFrame="{x:Null}"
+                                        TooltipPosition="Hidden"
+                                        AnimationsSpeed="00:00:00"
+                                        IsHitTestVisible="False"
+                                        RenderOptions.BitmapScalingMode="NearestNeighbor"
+                                        Visibility="{Binding IsContinuous, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
+                    <TextBlock Grid.Column="17" Style="{StaticResource HopCellTextBlock}" TextAlignment="Left" Margin="16,0,10,0"
+                               MinWidth="80" Text="{Binding LocationText}"
+                               ToolTip="{Binding Info.IPGeolocationResult.Info.City}"
+                               Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
+                    <TextBlock Grid.Column="18" Style="{StaticResource HopCellTextBlock}" TextAlignment="Left" Margin="0,0,10,0"
+                               MinWidth="80" MaxWidth="180" TextTrimming="CharacterEllipsis"
+                               Text="{Binding Info.IPGeolocationResult.Info.Isp}"
+                               ToolTip="{Binding Info.IPGeolocationResult.Info.Org}"
+                               Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
+                    <Grid Grid.Column="19" MinWidth="60" Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
+                        <TextBlock Style="{StaticResource TagTextBlock}" HorizontalAlignment="Left"
+                                   Text="{Binding ASN}"
+                                   ToolTip="{Binding Info.IPGeolocationResult.Info.As}"
+                                   Visibility="{Binding ASN, Converter={StaticResource ResourceKey=StringIsNotNullOrEmptyToVisibilityCollapsedConverter}}" />
+                    </Grid>
+        </Grid>
+        <!-- Details: IP geolocation, addresses and the chart (continuous mode) -->
                 <StackPanel Grid.Row="1" Margin="24,0,0,10"
                             Visibility="{Binding IsExpanded, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
                     <Grid Margin="0,4,0,0" Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
@@ -263,9 +325,9 @@
                     </StackPanel>
                     <Grid Height="150" Margin="0,10,0,0" Visibility="{Binding IsContinuous, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
                         <lvc:CartesianChart Background="Transparent"
-                                            Series="{Binding Series}"
-                                            XAxes="{Binding XAxes}"
-                                            YAxes="{Binding YAxes}"
+                                            Series="{Binding Chart.Series}"
+                                            XAxes="{Binding Chart.XAxes}"
+                                            YAxes="{Binding Chart.YAxes}"
                                             DrawMarginFrame="{x:Null}"
                                             EasingFunction="{x:Null}"
                                             ZoomMode="PanX, ZoomX, NoFit"
@@ -277,7 +339,7 @@
                         <Button HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,5,5,0"
                                 Command="{Binding GoLiveCommand}"
                                 Style="{StaticResource CleanButton}"
-                                Visibility="{Binding IsLiveMode, Converter={StaticResource ResourceKey=BooleanReverseToVisibilityCollapsedConverter}}">
+                                Visibility="{Binding Chart.IsLiveMode, FallbackValue=Collapsed, Converter={StaticResource ResourceKey=BooleanReverseToVisibilityCollapsedConverter}}">
                             <StackPanel Orientation="Horizontal">
                                 <Rectangle Style="{StaticResource ToolbarIconRectangle}">
                                     <Rectangle.OpacityMask>
@@ -472,96 +534,6 @@
                 </Rectangle>
                 <Button.ContextMenu>
                     <ContextMenu Style="{StaticResource ResourceKey=DefaultContextMenu}" MinWidth="150">
-                        <!-- Sorted per tab (not saved), the statistics only in the continuous mode -->
-                        <MenuItem Header="{x:Static Member=localization:Strings.SortBy}">
-                                <MenuItem.Icon>
-                                    <Rectangle Width="16" Height="16" Fill="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}">
-                                        <Rectangle.OpacityMask>
-                                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=ArrowDown}" />
-                                        </Rectangle.OpacityMask>
-                                    </Rectangle>
-                                </MenuItem.Icon>
-                                    <MenuItem Header="{x:Static Member=localization:Strings.Hop}"
-                                              Command="{Binding Path=Data.SortCommand, Source={StaticResource ResourceKey=BindingProxy}}"
-                                              CommandParameter="{x:Static Member=network:TracerouteHopSortOrder.Hop}">
-                                        <MenuItem.Style>
-                                            <Style TargetType="{x:Type MenuItem}" BasedOn="{StaticResource {x:Type MenuItem}}">
-                                                <Setter Property="IsChecked" Value="False" />
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding Path=Data.SortOrder, Source={StaticResource ResourceKey=BindingProxy}}"
-                                                                 Value="{x:Static Member=network:TracerouteHopSortOrder.Hop}">
-                                                        <Setter Property="IsChecked" Value="True" />
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </MenuItem.Style>
-                                    </MenuItem>
-                                    <MenuItem Header="{x:Static Member=localization:Strings.PacketLoss}"
-                                              Command="{Binding Path=Data.SortCommand, Source={StaticResource ResourceKey=BindingProxy}}"
-                                              CommandParameter="{x:Static Member=network:TracerouteHopSortOrder.PacketLoss}"
-                                              IsEnabled="{Binding Path=Data.IsContinuousResult, Source={StaticResource ResourceKey=BindingProxy}}">
-                                        <MenuItem.Style>
-                                            <Style TargetType="{x:Type MenuItem}" BasedOn="{StaticResource {x:Type MenuItem}}">
-                                                <Setter Property="IsChecked" Value="False" />
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding Path=Data.SortOrder, Source={StaticResource ResourceKey=BindingProxy}}"
-                                                                 Value="{x:Static Member=network:TracerouteHopSortOrder.PacketLoss}">
-                                                        <Setter Property="IsChecked" Value="True" />
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </MenuItem.Style>
-                                    </MenuItem>
-                                    <MenuItem Header="{x:Static Member=localization:Strings.AverageTime}"
-                                              Command="{Binding Path=Data.SortCommand, Source={StaticResource ResourceKey=BindingProxy}}"
-                                              CommandParameter="{x:Static Member=network:TracerouteHopSortOrder.Average}"
-                                              IsEnabled="{Binding Path=Data.IsContinuousResult, Source={StaticResource ResourceKey=BindingProxy}}">
-                                        <MenuItem.Style>
-                                            <Style TargetType="{x:Type MenuItem}" BasedOn="{StaticResource {x:Type MenuItem}}">
-                                                <Setter Property="IsChecked" Value="False" />
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding Path=Data.SortOrder, Source={StaticResource ResourceKey=BindingProxy}}"
-                                                                 Value="{x:Static Member=network:TracerouteHopSortOrder.Average}">
-                                                        <Setter Property="IsChecked" Value="True" />
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </MenuItem.Style>
-                                    </MenuItem>
-                                    <MenuItem Header="{x:Static Member=localization:Strings.Maximum}"
-                                              Command="{Binding Path=Data.SortCommand, Source={StaticResource ResourceKey=BindingProxy}}"
-                                              CommandParameter="{x:Static Member=network:TracerouteHopSortOrder.Worst}"
-                                              IsEnabled="{Binding Path=Data.IsContinuousResult, Source={StaticResource ResourceKey=BindingProxy}}">
-                                        <MenuItem.Style>
-                                            <Style TargetType="{x:Type MenuItem}" BasedOn="{StaticResource {x:Type MenuItem}}">
-                                                <Setter Property="IsChecked" Value="False" />
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding Path=Data.SortOrder, Source={StaticResource ResourceKey=BindingProxy}}"
-                                                                 Value="{x:Static Member=network:TracerouteHopSortOrder.Worst}">
-                                                        <Setter Property="IsChecked" Value="True" />
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </MenuItem.Style>
-                                    </MenuItem>
-                                    <MenuItem Header="{x:Static Member=localization:Strings.Jitter}"
-                                              Command="{Binding Path=Data.SortCommand, Source={StaticResource ResourceKey=BindingProxy}}"
-                                              CommandParameter="{x:Static Member=network:TracerouteHopSortOrder.Jitter}"
-                                              IsEnabled="{Binding Path=Data.IsContinuousResult, Source={StaticResource ResourceKey=BindingProxy}}">
-                                        <MenuItem.Style>
-                                            <Style TargetType="{x:Type MenuItem}" BasedOn="{StaticResource {x:Type MenuItem}}">
-                                                <Setter Property="IsChecked" Value="False" />
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding Path=Data.SortOrder, Source={StaticResource ResourceKey=BindingProxy}}"
-                                                                 Value="{x:Static Member=network:TracerouteHopSortOrder.Jitter}">
-                                                        <Setter Property="IsChecked" Value="True" />
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </MenuItem.Style>
-                                    </MenuItem>
-                        </MenuItem>
-                        <Separator />
                         <MenuItem Header="{x:Static Member=localization:Strings.ExpandAll}"
                                   Command="{Binding Path=Data.ExpandAllCommand, Source={StaticResource ResourceKey=BindingProxy}}">
                                 <MenuItem.Icon>
@@ -616,7 +588,7 @@
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
-                <!-- Column header, aligned with the hops (shared sizes) -->
+                <!-- Column header, aligned with the hops (shared sizes): a click sorts, a second click the other way around -->
                 <Border Grid.Row="0" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource Brushes.Surface.Border}" Padding="6,0,6,6"
                         Visibility="{Binding Path=Results.Count, Converter={StaticResource ResourceKey=IntNotZeroToVisibilityCollapsedConverter}}">
                     <Grid>
@@ -637,38 +609,271 @@
                             <ColumnDefinition Width="Auto" SharedSizeGroup="Minimum" />
                             <ColumnDefinition Width="Auto" SharedSizeGroup="Maximum" />
                             <ColumnDefinition Width="Auto" SharedSizeGroup="Jitter" />
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="Graph" />
                             <ColumnDefinition Width="Auto" SharedSizeGroup="Location" />
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="ISP" />
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="ASN" />
                         </Grid.ColumnDefinitions>
-                        <Border Grid.Column="0" Width="24" />
-                        <TextBlock Grid.Column="1" Text="{x:Static Member=localization:Strings.Hop}" Style="{StaticResource HopColumnHeaderTextBlock}" />
-                        <Border Grid.Column="2" Width="24" />
-                        <TextBlock Grid.Column="3" Text="{x:Static Member=localization:Strings.IPAddress}" Style="{StaticResource HopColumnHeaderTextBlock}" TextAlignment="Left" Margin="0,0,10,0" />
-                        <TextBlock Grid.Column="4" Text="{x:Static Member=localization:Strings.Hostname}" Style="{StaticResource HopColumnHeaderTextBlock}" TextAlignment="Left"
-                                   Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_ResolveHostname, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
-                        <TextBlock Grid.Column="5" Text="{x:Static Member=localization:Strings.Time1}" Style="{StaticResource HopColumnHeaderTextBlock}"
-                                   Visibility="{Binding IsContinuousResult, Converter={StaticResource ResourceKey=BooleanReverseToVisibilityCollapsedConverter}}" />
-                        <TextBlock Grid.Column="6" Text="{x:Static Member=localization:Strings.Time2}" Style="{StaticResource HopColumnHeaderTextBlock}"
-                                   Visibility="{Binding IsContinuousResult, Converter={StaticResource ResourceKey=BooleanReverseToVisibilityCollapsedConverter}}" />
-                        <TextBlock Grid.Column="7" Text="{x:Static Member=localization:Strings.Time3}" Style="{StaticResource HopColumnHeaderTextBlock}"
-                                   Visibility="{Binding IsContinuousResult, Converter={StaticResource ResourceKey=BooleanReverseToVisibilityCollapsedConverter}}" />
-                        <TextBlock Grid.Column="8" Text="{x:Static Member=localization:Strings.PacketLoss}" Style="{StaticResource HopColumnHeaderTextBlock}"
-                                   Visibility="{Binding IsContinuousResult, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
-                        <TextBlock Grid.Column="9" Text="{x:Static Member=localization:Strings.Sent}" Style="{StaticResource HopColumnHeaderTextBlock}"
-                                   Visibility="{Binding IsContinuousResult, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
-                        <TextBlock Grid.Column="10" Text="{x:Static Member=localization:Strings.Received}" Style="{StaticResource HopColumnHeaderTextBlock}"
-                                   Visibility="{Binding IsContinuousResult, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
-                        <TextBlock Grid.Column="11" Text="{x:Static Member=localization:Strings.Last}" Style="{StaticResource HopColumnHeaderTextBlock}"
-                                   Visibility="{Binding IsContinuousResult, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
-                        <TextBlock Grid.Column="12" Text="{x:Static Member=localization:Strings.AverageTime}" Style="{StaticResource HopColumnHeaderTextBlock}"
-                                   Visibility="{Binding IsContinuousResult, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
-                        <TextBlock Grid.Column="13" Text="{x:Static Member=localization:Strings.Minimum}" Style="{StaticResource HopColumnHeaderTextBlock}"
-                                   Visibility="{Binding IsContinuousResult, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
-                        <TextBlock Grid.Column="14" Text="{x:Static Member=localization:Strings.Maximum}" Style="{StaticResource HopColumnHeaderTextBlock}"
-                                   Visibility="{Binding IsContinuousResult, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
-                        <TextBlock Grid.Column="15" Text="{x:Static Member=localization:Strings.Jitter}" Style="{StaticResource HopColumnHeaderTextBlock}"
-                                   Visibility="{Binding IsContinuousResult, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
-                        <TextBlock Grid.Column="16" Text="{x:Static Member=localization:Strings.Location}" Style="{StaticResource HopColumnHeaderTextBlock}"
-                                   Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
+                    <Border Grid.Column="0" Width="24" />
+                    <Button Grid.Column="1" Style="{StaticResource HopColumnHeaderButton}"
+                            HorizontalAlignment="Right"
+                            Command="{Binding Path=SortCommand}" CommandParameter="Info.Hop">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static Member=localization:Strings.Hop}" Style="{StaticResource HopColumnHeaderTextBlock}" />
+                            <Rectangle Style="{StaticResource HopSortArrowRectangle}">
+                                <Rectangle.Visibility>
+                                    <MultiBinding Converter="{StaticResource ResourceKey=ValuesEqualToVisibilityCollapsedConverter}">
+                                        <Binding Path="SortPath" />
+                                        <Binding Source="Info.Hop" />
+                                    </MultiBinding>
+                                </Rectangle.Visibility>
+                            </Rectangle>
+                        </StackPanel>
+                    </Button>
+                    <Border Grid.Column="2" Width="24" />
+                    <TextBlock Grid.Column="3" Text="{x:Static Member=localization:Strings.IPAddress}" Style="{StaticResource HopColumnHeaderTextBlock}" TextAlignment="Left" Margin="0,0,10,0" />
+                    <Button Grid.Column="4" Style="{StaticResource HopColumnHeaderButton}"
+                            HorizontalAlignment="Left" Margin="0,0,10,0"
+                            Command="{Binding Path=SortCommand}" CommandParameter="Info.Hostname"
+                            Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_ResolveHostname, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static Member=localization:Strings.Hostname}" Style="{StaticResource HopColumnHeaderTextBlock}" TextAlignment="Left" Margin="0" />
+                            <Rectangle Style="{StaticResource HopSortArrowRectangle}">
+                                <Rectangle.Visibility>
+                                    <MultiBinding Converter="{StaticResource ResourceKey=ValuesEqualToVisibilityCollapsedConverter}">
+                                        <Binding Path="SortPath" />
+                                        <Binding Source="Info.Hostname" />
+                                    </MultiBinding>
+                                </Rectangle.Visibility>
+                            </Rectangle>
+                        </StackPanel>
+                    </Button>
+                    <Button Grid.Column="5" Style="{StaticResource HopColumnHeaderButton}"
+                            HorizontalAlignment="Right"
+                            Command="{Binding Path=SortCommand}" CommandParameter="Info.Time1"
+                            Visibility="{Binding IsContinuousResult, Converter={StaticResource ResourceKey=BooleanReverseToVisibilityCollapsedConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static Member=localization:Strings.Time1}" Style="{StaticResource HopColumnHeaderTextBlock}" />
+                            <Rectangle Style="{StaticResource HopSortArrowRectangle}">
+                                <Rectangle.Visibility>
+                                    <MultiBinding Converter="{StaticResource ResourceKey=ValuesEqualToVisibilityCollapsedConverter}">
+                                        <Binding Path="SortPath" />
+                                        <Binding Source="Info.Time1" />
+                                    </MultiBinding>
+                                </Rectangle.Visibility>
+                            </Rectangle>
+                        </StackPanel>
+                    </Button>
+                    <Button Grid.Column="6" Style="{StaticResource HopColumnHeaderButton}"
+                            HorizontalAlignment="Right"
+                            Command="{Binding Path=SortCommand}" CommandParameter="Info.Time2"
+                            Visibility="{Binding IsContinuousResult, Converter={StaticResource ResourceKey=BooleanReverseToVisibilityCollapsedConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static Member=localization:Strings.Time2}" Style="{StaticResource HopColumnHeaderTextBlock}" />
+                            <Rectangle Style="{StaticResource HopSortArrowRectangle}">
+                                <Rectangle.Visibility>
+                                    <MultiBinding Converter="{StaticResource ResourceKey=ValuesEqualToVisibilityCollapsedConverter}">
+                                        <Binding Path="SortPath" />
+                                        <Binding Source="Info.Time2" />
+                                    </MultiBinding>
+                                </Rectangle.Visibility>
+                            </Rectangle>
+                        </StackPanel>
+                    </Button>
+                    <Button Grid.Column="7" Style="{StaticResource HopColumnHeaderButton}"
+                            HorizontalAlignment="Right"
+                            Command="{Binding Path=SortCommand}" CommandParameter="Info.Time3"
+                            Visibility="{Binding IsContinuousResult, Converter={StaticResource ResourceKey=BooleanReverseToVisibilityCollapsedConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static Member=localization:Strings.Time3}" Style="{StaticResource HopColumnHeaderTextBlock}" />
+                            <Rectangle Style="{StaticResource HopSortArrowRectangle}">
+                                <Rectangle.Visibility>
+                                    <MultiBinding Converter="{StaticResource ResourceKey=ValuesEqualToVisibilityCollapsedConverter}">
+                                        <Binding Path="SortPath" />
+                                        <Binding Source="Info.Time3" />
+                                    </MultiBinding>
+                                </Rectangle.Visibility>
+                            </Rectangle>
+                        </StackPanel>
+                    </Button>
+                    <Button Grid.Column="8" Style="{StaticResource HopColumnHeaderButton}"
+                            HorizontalAlignment="Right"
+                            Command="{Binding Path=SortCommand}" CommandParameter="Info.Statistics.PacketLoss"
+                            Visibility="{Binding IsContinuousResult, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static Member=localization:Strings.PacketLoss}" Style="{StaticResource HopColumnHeaderTextBlock}" />
+                            <Rectangle Style="{StaticResource HopSortArrowRectangle}">
+                                <Rectangle.Visibility>
+                                    <MultiBinding Converter="{StaticResource ResourceKey=ValuesEqualToVisibilityCollapsedConverter}">
+                                        <Binding Path="SortPath" />
+                                        <Binding Source="Info.Statistics.PacketLoss" />
+                                    </MultiBinding>
+                                </Rectangle.Visibility>
+                            </Rectangle>
+                        </StackPanel>
+                    </Button>
+                    <Button Grid.Column="9" Style="{StaticResource HopColumnHeaderButton}"
+                            HorizontalAlignment="Right"
+                            Command="{Binding Path=SortCommand}" CommandParameter="Info.Statistics.Sent"
+                            Visibility="{Binding IsContinuousResult, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static Member=localization:Strings.Sent}" Style="{StaticResource HopColumnHeaderTextBlock}" />
+                            <Rectangle Style="{StaticResource HopSortArrowRectangle}">
+                                <Rectangle.Visibility>
+                                    <MultiBinding Converter="{StaticResource ResourceKey=ValuesEqualToVisibilityCollapsedConverter}">
+                                        <Binding Path="SortPath" />
+                                        <Binding Source="Info.Statistics.Sent" />
+                                    </MultiBinding>
+                                </Rectangle.Visibility>
+                            </Rectangle>
+                        </StackPanel>
+                    </Button>
+                    <Button Grid.Column="10" Style="{StaticResource HopColumnHeaderButton}"
+                            HorizontalAlignment="Right"
+                            Command="{Binding Path=SortCommand}" CommandParameter="Info.Statistics.Received"
+                            Visibility="{Binding IsContinuousResult, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static Member=localization:Strings.Received}" Style="{StaticResource HopColumnHeaderTextBlock}" />
+                            <Rectangle Style="{StaticResource HopSortArrowRectangle}">
+                                <Rectangle.Visibility>
+                                    <MultiBinding Converter="{StaticResource ResourceKey=ValuesEqualToVisibilityCollapsedConverter}">
+                                        <Binding Path="SortPath" />
+                                        <Binding Source="Info.Statistics.Received" />
+                                    </MultiBinding>
+                                </Rectangle.Visibility>
+                            </Rectangle>
+                        </StackPanel>
+                    </Button>
+                    <Button Grid.Column="11" Style="{StaticResource HopColumnHeaderButton}"
+                            HorizontalAlignment="Right"
+                            Command="{Binding Path=SortCommand}" CommandParameter="Info.Statistics.Last"
+                            Visibility="{Binding IsContinuousResult, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static Member=localization:Strings.Last}" Style="{StaticResource HopColumnHeaderTextBlock}" />
+                            <Rectangle Style="{StaticResource HopSortArrowRectangle}">
+                                <Rectangle.Visibility>
+                                    <MultiBinding Converter="{StaticResource ResourceKey=ValuesEqualToVisibilityCollapsedConverter}">
+                                        <Binding Path="SortPath" />
+                                        <Binding Source="Info.Statistics.Last" />
+                                    </MultiBinding>
+                                </Rectangle.Visibility>
+                            </Rectangle>
+                        </StackPanel>
+                    </Button>
+                    <Button Grid.Column="12" Style="{StaticResource HopColumnHeaderButton}"
+                            HorizontalAlignment="Right"
+                            Command="{Binding Path=SortCommand}" CommandParameter="Info.Statistics.Average"
+                            Visibility="{Binding IsContinuousResult, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static Member=localization:Strings.AverageTime}" Style="{StaticResource HopColumnHeaderTextBlock}" />
+                            <Rectangle Style="{StaticResource HopSortArrowRectangle}">
+                                <Rectangle.Visibility>
+                                    <MultiBinding Converter="{StaticResource ResourceKey=ValuesEqualToVisibilityCollapsedConverter}">
+                                        <Binding Path="SortPath" />
+                                        <Binding Source="Info.Statistics.Average" />
+                                    </MultiBinding>
+                                </Rectangle.Visibility>
+                            </Rectangle>
+                        </StackPanel>
+                    </Button>
+                    <Button Grid.Column="13" Style="{StaticResource HopColumnHeaderButton}"
+                            HorizontalAlignment="Right"
+                            Command="{Binding Path=SortCommand}" CommandParameter="Info.Statistics.Minimum"
+                            Visibility="{Binding IsContinuousResult, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static Member=localization:Strings.Minimum}" Style="{StaticResource HopColumnHeaderTextBlock}" />
+                            <Rectangle Style="{StaticResource HopSortArrowRectangle}">
+                                <Rectangle.Visibility>
+                                    <MultiBinding Converter="{StaticResource ResourceKey=ValuesEqualToVisibilityCollapsedConverter}">
+                                        <Binding Path="SortPath" />
+                                        <Binding Source="Info.Statistics.Minimum" />
+                                    </MultiBinding>
+                                </Rectangle.Visibility>
+                            </Rectangle>
+                        </StackPanel>
+                    </Button>
+                    <Button Grid.Column="14" Style="{StaticResource HopColumnHeaderButton}"
+                            HorizontalAlignment="Right"
+                            Command="{Binding Path=SortCommand}" CommandParameter="Info.Statistics.Maximum"
+                            Visibility="{Binding IsContinuousResult, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static Member=localization:Strings.Maximum}" Style="{StaticResource HopColumnHeaderTextBlock}" />
+                            <Rectangle Style="{StaticResource HopSortArrowRectangle}">
+                                <Rectangle.Visibility>
+                                    <MultiBinding Converter="{StaticResource ResourceKey=ValuesEqualToVisibilityCollapsedConverter}">
+                                        <Binding Path="SortPath" />
+                                        <Binding Source="Info.Statistics.Maximum" />
+                                    </MultiBinding>
+                                </Rectangle.Visibility>
+                            </Rectangle>
+                        </StackPanel>
+                    </Button>
+                    <Button Grid.Column="15" Style="{StaticResource HopColumnHeaderButton}"
+                            HorizontalAlignment="Right"
+                            Command="{Binding Path=SortCommand}" CommandParameter="Info.Statistics.Jitter"
+                            Visibility="{Binding IsContinuousResult, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static Member=localization:Strings.Jitter}" Style="{StaticResource HopColumnHeaderTextBlock}" />
+                            <Rectangle Style="{StaticResource HopSortArrowRectangle}">
+                                <Rectangle.Visibility>
+                                    <MultiBinding Converter="{StaticResource ResourceKey=ValuesEqualToVisibilityCollapsedConverter}">
+                                        <Binding Path="SortPath" />
+                                        <Binding Source="Info.Statistics.Jitter" />
+                                    </MultiBinding>
+                                </Rectangle.Visibility>
+                            </Rectangle>
+                        </StackPanel>
+                    </Button>
+                    <TextBlock Grid.Column="16" Text="{x:Static Member=localization:Strings.Latency}" Style="{StaticResource HopColumnHeaderTextBlock}"
+                               Visibility="{Binding IsContinuousResult, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
+                    <Button Grid.Column="17" Style="{StaticResource HopColumnHeaderButton}"
+                            HorizontalAlignment="Left" Margin="0,0,10,0"
+                            Command="{Binding Path=SortCommand}" CommandParameter="LocationText"
+                            Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static Member=localization:Strings.Location}" Style="{StaticResource HopColumnHeaderTextBlock}" TextAlignment="Left" Margin="0" />
+                            <Rectangle Style="{StaticResource HopSortArrowRectangle}">
+                                <Rectangle.Visibility>
+                                    <MultiBinding Converter="{StaticResource ResourceKey=ValuesEqualToVisibilityCollapsedConverter}">
+                                        <Binding Path="SortPath" />
+                                        <Binding Source="LocationText" />
+                                    </MultiBinding>
+                                </Rectangle.Visibility>
+                            </Rectangle>
+                        </StackPanel>
+                    </Button>
+                    <Button Grid.Column="18" Style="{StaticResource HopColumnHeaderButton}"
+                            HorizontalAlignment="Left" Margin="0,0,10,0"
+                            Command="{Binding Path=SortCommand}" CommandParameter="Info.IPGeolocationResult.Info.Isp"
+                            Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static Member=localization:Strings.ISP}" Style="{StaticResource HopColumnHeaderTextBlock}" TextAlignment="Left" Margin="0" />
+                            <Rectangle Style="{StaticResource HopSortArrowRectangle}">
+                                <Rectangle.Visibility>
+                                    <MultiBinding Converter="{StaticResource ResourceKey=ValuesEqualToVisibilityCollapsedConverter}">
+                                        <Binding Path="SortPath" />
+                                        <Binding Source="Info.IPGeolocationResult.Info.Isp" />
+                                    </MultiBinding>
+                                </Rectangle.Visibility>
+                            </Rectangle>
+                        </StackPanel>
+                    </Button>
+                    <Button Grid.Column="19" Style="{StaticResource HopColumnHeaderButton}"
+                            HorizontalAlignment="Left" Margin="0,0,10,0"
+                            Command="{Binding Path=SortCommand}" CommandParameter="ASN"
+                            Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{x:Static Member=localization:Strings.ASN}" Style="{StaticResource HopColumnHeaderTextBlock}" TextAlignment="Left" Margin="0" />
+                            <Rectangle Style="{StaticResource HopSortArrowRectangle}">
+                                <Rectangle.Visibility>
+                                    <MultiBinding Converter="{StaticResource ResourceKey=ValuesEqualToVisibilityCollapsedConverter}">
+                                        <Binding Path="SortPath" />
+                                        <Binding Source="ASN" />
+                                    </MultiBinding>
+                                </Rectangle.Visibility>
+                            </Rectangle>
+                        </StackPanel>
+                    </Button>
                     </Grid>
                 </Border>
                 <controls:MultiSelectListBox x:Name="ListBoxResults" Grid.Row="1"
@@ -681,6 +886,9 @@
                                              BorderThickness="0"
                                              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                              VirtualizingPanel.ScrollUnit="Pixel">
+                    <controls:MultiSelectListBox.InputBindings>
+                        <KeyBinding Key="C" Modifiers="Control" Command="{Binding Path=CopySelectedCommand}" />
+                    </controls:MultiSelectListBox.InputBindings>
                     <controls:MultiSelectListBox.Resources>
                 <!-- Copy items of the IP geolocation: only shown if it is checked, disabled for hops without one -->
                 <!-- x:Shared="False" like CopyMenuItem: every item needs its own icon (a visual has only one parent) -->
@@ -990,6 +1198,8 @@
                     </MenuItem>
                 </ContextMenu>
                 <ContextMenu x:Key="MultiRowContextMenu" DataContext="{Binding Data, Source={StaticResource BindingProxy}}" MinWidth="150">
+                    <MenuItem Header="{x:Static localization:Strings.Copy}" Command="{Binding CopySelectedCommand}"
+                              InputGestureText="Ctrl+C" Style="{StaticResource ResourceKey=CopyMenuItem}" />
                     <MenuItem Header="{x:Static localization:Strings.ExportDots}" Command="{Binding ExportCommand}">
                         <MenuItem.Icon>
                             <Rectangle Width="16" Height="16"
@@ -1049,6 +1259,7 @@
                  always-empty map (no IP geolocation to plot hops with) is hidden instead of shown. -->
             <internalControls:TracerouteMapControl x:Name="MapView" Grid.Row="2"
                                                     Hops="{Binding Results}"
+                                                    SelectedHops="{Binding SelectedItems, ElementName=ListBoxResults}"
                                                     IsExpanded="{Binding ExpandMapView, Mode=TwoWay}"
                                                     Visibility="{Binding ShowMap, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
         </Grid>

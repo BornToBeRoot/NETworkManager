@@ -7,6 +7,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Specialized;
+using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -175,6 +176,7 @@ public partial class TracerouteMapControl
         if (Hops is INotifyCollectionChanged newCollection)
             newCollection.CollectionChanged += Hops_CollectionChanged;
 
+        SubscribeHops();
         RedrawHops();
     }
 
@@ -184,7 +186,111 @@ public partial class TracerouteMapControl
         if (e.Action == NotifyCollectionChangedAction.Reset)
             _lastDrawnHop = 0;
 
+        SubscribeHops();
         RedrawHops();
+    }
+
+    // Hops whose IP geolocation is followed (see SubscribeHops)
+    private readonly List<TracerouteHopInfo> _subscribedHops = [];
+
+    // A redraw for a changed IP geolocation is queued (several hops at once are drawn once)
+    private bool _geolocationRedrawQueued;
+
+    /// <summary>
+    /// Follows the IP geolocation of the hops: in the continuous mode it arrives after the hops are shown (and a hop
+    /// that didn't answer the discovery gets one later).
+    /// </summary>
+    private void SubscribeHops()
+    {
+        foreach (var hop in _subscribedHops)
+            hop.PropertyChanged -= Hop_PropertyChanged;
+
+        _subscribedHops.Clear();
+
+        if (Hops == null)
+            return;
+
+        foreach (var item in Hops)
+        {
+            if (GetHopInfo(item) is not { } hop)
+                continue;
+
+            hop.PropertyChanged += Hop_PropertyChanged;
+            _subscribedHops.Add(hop);
+        }
+    }
+
+    private void Hop_PropertyChanged(object sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName != nameof(TracerouteHopInfo.IPGeolocationResult) || _geolocationRedrawQueued)
+            return;
+
+        _geolocationRedrawQueued = true;
+
+        Dispatcher.BeginInvoke(() =>
+        {
+            _geolocationRedrawQueued = false;
+            RedrawHops();
+        }, DispatcherPriority.Background);
+    }
+
+    /// <summary>
+    /// Gets the hop of an item of <see cref="Hops" />: a hop of the hop list (<see cref="TracerouteHopViewModel" />) or
+    /// the hop itself.
+    /// </summary>
+    private static TracerouteHopInfo GetHopInfo(object item)
+    {
+        return item switch
+        {
+            TracerouteHopViewModel hopViewModel => hopViewModel.Info,
+            TracerouteHopInfo hopInfo => hopInfo,
+            _ => null
+        };
+    }
+
+    /// <summary>
+    /// Gets or sets the selected hops (e.g. the selected items of the hop list): their markers are highlighted.
+    /// </summary>
+    public static readonly DependencyProperty SelectedHopsProperty = DependencyProperty.Register(
+        nameof(SelectedHops), typeof(IEnumerable), typeof(TracerouteMapControl),
+        new PropertyMetadata(null, OnSelectedHopsChanged));
+
+    public IEnumerable SelectedHops
+    {
+        get => (IEnumerable)GetValue(SelectedHopsProperty);
+        set => SetValue(SelectedHopsProperty, value);
+    }
+
+    private static void OnSelectedHopsChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        var view = (TracerouteMapControl)d;
+
+        if (e.OldValue is INotifyCollectionChanged oldCollection)
+            oldCollection.CollectionChanged -= view.SelectedHops_CollectionChanged;
+
+        if (e.NewValue is INotifyCollectionChanged newCollection)
+            newCollection.CollectionChanged += view.SelectedHops_CollectionChanged;
+
+        view.ApplySelection();
+    }
+
+    private void SelectedHops_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+    {
+        ApplySelection();
+    }
+
+    /// <summary>
+    /// Highlights the markers of the selected hops (without a redraw: the view doesn't move).
+    /// </summary>
+    private void ApplySelection()
+    {
+        var selected = SelectedHops?.Cast<object>().Select(GetHopInfo).Where(x => x != null).ToHashSet() ?? [];
+
+        foreach (var marker in _markers)
+        {
+            marker.IsSelected = marker.Hops.Any(selected.Contains);
+            marker.SetHighlighted(false);
+        }
     }
 
     /// <summary>
@@ -484,15 +590,7 @@ public partial class TracerouteMapControl
         {
             foreach (var item in Hops)
             {
-                // The hops of the hop list (TracerouteHopViewModel) or the hops themselves
-                var hop = item switch
-                {
-                    TracerouteHopViewModel hopViewModel => hopViewModel.Info,
-                    TracerouteHopInfo hopInfo => hopInfo,
-                    _ => null
-                };
-
-                if (hop == null)
+                if (GetHopInfo(item) is not { } hop)
                     continue;
 
                 var info = hop.IPGeolocationResult?.Info;
@@ -589,6 +687,9 @@ public partial class TracerouteMapControl
             if (groups[i + 1].Hops[0].Hop > lastDrawnHop)
                 FadeIn(firstChild);
         }
+
+        // Selected hops of the hop list keep their ring after the redraw
+        ApplySelection();
 
         // Wires each marker to also highlight its adjacent arrow(s) when hovered, now that both
         // markers and arrows (and their highlight callbacks) exist.
@@ -763,6 +864,7 @@ public partial class TracerouteMapControl
 
         var marker = new HopMarkerVisual
         {
+            Hops = hops,
             Position = position,
             HitTarget = hitTarget,
             Dot = ellipse,
@@ -779,8 +881,11 @@ public partial class TracerouteMapControl
         // Purely visual - deliberately does NOT touch the info panel itself, since this is also
         // invoked from RedrawHops when an *adjacent arrow* is hovered (cross-highlighting this
         // marker), and that shouldn't replace whatever info the arrow itself is showing.
+        // A selected hop (hop list) keeps the ring
         void SetHighlighted(bool highlighted)
         {
+            highlighted |= marker.IsSelected;
+
             // Fetched live (rather than a frozen field) so the ring keeps matching the current
             // theme even if the user switches theme while this view is still alive.
             ellipse.Stroke = highlighted
@@ -788,6 +893,8 @@ public partial class TracerouteMapControl
                 : null;
             ellipse.StrokeThickness = highlighted ? 2 : 0;
         }
+
+        marker.SetHighlighted = SetHighlighted;
 
         // Only this marker's own hover (not cross-highlighting) shows/hides its info.
         hitTarget.MouseEnter += (_, _) =>
@@ -1868,6 +1975,9 @@ public partial class TracerouteMapControl
     /// </summary>
     private sealed class HopMarkerVisual
     {
+        public List<TracerouteHopInfo> Hops { get; init; }
+        public bool IsSelected { get; set; }
+        public Action<bool> SetHighlighted { get; set; }
         public ClusteredPoint Position { get; init; }
         public Ellipse HitTarget { get; init; }
         public Ellipse Dot { get; init; }

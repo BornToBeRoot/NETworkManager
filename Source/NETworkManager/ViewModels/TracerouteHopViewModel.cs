@@ -1,45 +1,39 @@
-using LiveChartsCore;
-using LiveChartsCore.Drawing;
-using LiveChartsCore.Kernel;
-using LiveChartsCore.SkiaSharpView;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models.Network;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
+using System.ComponentModel;
 using System.Windows.Input;
 
 namespace NETworkManager.ViewModels;
 
 /// <summary>
-///     A hop in the hop list of the Traceroute: the hop of a trace or, in the continuous mode, its statistics, state and
-///     the chart of its round-trip times (created when the hop is expanded for the first time, like the chart of a host
-///     in the Ping Monitor).
+///     A hop in the hop list of the Traceroute: the hop of a trace or, in the continuous mode, its statistics, state, a
+///     small chart of the last minute in the row (<see cref="LiveTimeChart" />, like the dashboard) and the chart of the
+///     details (<see cref="PingTimeChart" />, like the Ping Monitor; created when the hop is expanded for the first
+///     time).
 /// </summary>
 public class TracerouteHopViewModel : ViewModelBase
 {
     #region Variables
 
+    /// <summary>
+    ///     Time window of the chart in the row.
+    /// </summary>
+    private static readonly TimeSpan SparklineWindow = TimeSpan.FromSeconds(60);
+
     // Round-trip times of the continuous mode (NaN = lost), limited by age (Traceroute_HistoryHours)
     private readonly List<LvlChartsDefaultInfo> _history = [];
 
-    // Start of the continuous mode (x axis of the chart in seconds since the start)
+    // Start of the continuous mode (X axis of the chart in seconds since the start)
     private readonly DateTime _sessionStartTime;
 
     // Wait time of the running monitor (number of values in the chart window)
     private readonly int _waitTime;
 
-    private ObservableCollection<LvlChartsDefaultInfo> _chartValues;
-    private int _maxChartValues;
-    private bool _updatingAxisFromCode;
-
-    /// <summary>
-    ///     Extra share of values kept beyond the visible window (like the Ping Monitor).
-    /// </summary>
-    private const double ChartValuesHeadroom = 1.1;
+    private bool _isClosed;
 
     /// <summary>
     ///     Gets the hop (address, hostname, IP geolocation, times of a trace, statistics of the continuous mode).
@@ -47,7 +41,7 @@ public class TracerouteHopViewModel : ViewModelBase
     public TracerouteHopInfo Info { get; }
 
     /// <summary>
-    ///     Gets whether the hop is pinged continuously (statistics and chart instead of the three times of a trace).
+    ///     Gets whether the hop is pinged continuously (statistics and charts instead of the three times of a trace).
     /// </summary>
     public bool IsContinuous => Info.Statistics != null;
 
@@ -90,9 +84,9 @@ public class TracerouteHopViewModel : ViewModelBase
     }
 
     /// <summary>
-    ///     Gets the series of the chart (continuous mode, after the hop was expanded).
+    ///     Gets the chart of the details (continuous mode), <see langword="null" /> until the hop is expanded.
     /// </summary>
-    public ISeries[] Series
+    public PingTimeChart Chart
     {
         get;
         private set
@@ -103,46 +97,29 @@ public class TracerouteHopViewModel : ViewModelBase
     }
 
     /// <summary>
-    ///     Gets the X axes of the chart.
+    ///     Gets the chart of the last minute in the row (continuous mode), <see langword="null" /> for a trace.
     /// </summary>
-    public Axis[] XAxes
+    public LiveTimeChart Sparkline { get; }
+
+    /// <summary>
+    ///     Gets the location of the hop: "continent › country" of the IP geolocation, "Local" for a private / local
+    ///     address (not looked up), empty without a geolocation.
+    /// </summary>
+    public string LocationText
     {
-        get;
-        private set
+        get
         {
-            field = value;
-            OnPropertyChanged();
+            if (Info.IPGeolocationResult?.Info is { } info)
+                return string.IsNullOrEmpty(info.Continent) ? info.Country : $"{info.Continent} › {info.Country}";
+
+            return Info.IPAddress != null && !TracerouteHop.IsPublicAddress(Info.IPAddress) ? Strings.Local : string.Empty;
         }
     }
 
     /// <summary>
-    ///     Gets the Y axes of the chart.
+    ///     Gets the AS number of the IP geolocation (e.g. "AS15169"), <see langword="null" /> without one.
     /// </summary>
-    public Axis[] YAxes
-    {
-        get;
-        private set
-        {
-            field = value;
-            OnPropertyChanged();
-        }
-    }
-
-    /// <summary>
-    ///     Gets whether the chart follows the new values (not while the user zooms / pans).
-    /// </summary>
-    public bool IsLiveMode
-    {
-        get;
-        private set
-        {
-            if (value == field)
-                return;
-
-            field = value;
-            OnPropertyChanged();
-        }
-    } = true;
+    public string ASN => TracerouteHop.GetASN(Info.IPGeolocationResult?.Info?.As);
 
     #endregion
 
@@ -160,6 +137,17 @@ public class TracerouteHopViewModel : ViewModelBase
         _sessionStartTime = sessionStartTime;
         _waitTime = Math.Max(1, waitTime);
 
+        // Hostname / IP geolocation of the continuous mode arrive after the hop is shown
+        Info.PropertyChanged += Info_PropertyChanged;
+
+        if (IsContinuous)
+        {
+            Sparkline = new LiveTimeChart(Strings.Time, SparklineWindow);
+
+            AppearanceManager.ThemeResourcesChanged += AppearanceManager_ThemeResourcesChanged;
+            SettingsManager.Current.PropertyChanged += SettingsManager_PropertyChanged;
+        }
+
         IsExpanded = SettingsManager.Current.Traceroute_ExpandHopView;
     }
 
@@ -168,16 +156,9 @@ public class TracerouteHopViewModel : ViewModelBase
     #region ICommands & Actions
 
     /// <summary>
-    ///     Gets the command to return the chart to the live mode.
+    ///     Gets the command to return the chart of the details to the live mode.
     /// </summary>
-    public ICommand GoLiveCommand => new RelayCommand(_ => GoLiveAction());
-
-    private void GoLiveAction()
-    {
-        IsLiveMode = true;
-
-        RebuildChartValues();
-    }
+    public ICommand GoLiveCommand => new RelayCommand(_ => Chart?.GoLive(_history));
 
     #endregion
 
@@ -185,7 +166,7 @@ public class TracerouteHopViewModel : ViewModelBase
 
     /// <summary>
     ///     Adds a ping of the continuous mode to the statistics (shown with <see cref="NotifyChanged" />), the history and
-    ///     the chart. Called on the UI thread.
+    ///     the charts. Called on the UI thread.
     /// </summary>
     /// <param name="probe">Result of the ping.</param>
     /// <param name="timestamp">Time of the ping.</param>
@@ -193,23 +174,18 @@ public class TracerouteHopViewModel : ViewModelBase
     public bool AddSample(TracerouteProbe probe, DateTime timestamp)
     {
         var isNewAddress = Info.Statistics.Add(probe);
+        var hasReply = Ping.HasReply(probe.Status);
 
-        var value = new LvlChartsDefaultInfo(timestamp, Ping.HasReply(probe.Status) ? probe.Time : double.NaN);
+        var value = new LvlChartsDefaultInfo(timestamp, hasReply ? probe.Time : double.NaN);
 
         _history.Add(value);
         TrimHistory(timestamp);
 
-        // Only expanded hops have a chart; frozen while the user inspects it (see GoLiveAction)
-        if (_chartValues == null || !IsExpanded || !IsLiveMode)
-            return isNewAddress;
+        // The window of the row chart is in UTC (see LiveTimeChart)
+        Sparkline.Add(timestamp.ToUniversalTime(), hasReply ? probe.Time : null);
 
-        _chartValues.Add(value);
-
-        if (_chartValues.Count > _maxChartValues)
-            _chartValues.RemoveAt(0);
-
-        UpdateXAxisWindow(timestamp);
-        UpdateYAxis();
+        // Ignored while the user inspects the chart (see GoLiveCommand)
+        Chart?.Add(value.DateTime, value.Value);
 
         return isNewAddress;
     }
@@ -222,6 +198,35 @@ public class TracerouteHopViewModel : ViewModelBase
     {
         Info.Statistics?.NotifyChanged();
         State = state;
+    }
+
+    /// <summary>
+    ///     Gets the values of the hop as one line separated by tabs (copy of the selected hops): hop, IP address,
+    ///     hostname, the times of a trace or the statistics of the continuous mode, location and AS number.
+    /// </summary>
+    public string ToCopyText()
+    {
+        var values = new List<string> { $"{Info.Hop}", Info.IPAddress?.ToString() ?? "-/-", Info.Hostname ?? string.Empty };
+
+        if (Info.Statistics is { } statistics)
+        {
+            values.AddRange([
+                $"{statistics.PacketLoss} %", $"{statistics.Sent}", $"{statistics.Received}", statistics.LastText,
+                statistics.AverageText, statistics.MinimumText, statistics.MaximumText, statistics.JitterText
+            ]);
+        }
+        else
+        {
+            values.AddRange([
+                Ping.TimeToString(Info.Status1, Info.Time1), Ping.TimeToString(Info.Status2, Info.Time2),
+                Ping.TimeToString(Info.Status3, Info.Time3)
+            ]);
+        }
+
+        if (SettingsManager.Current.Traceroute_CheckIPApiIPGeolocation)
+            values.AddRange([LocationText, Info.IPGeolocationResult?.Info?.Isp ?? string.Empty, ASN ?? string.Empty]);
+
+        return string.Join("\t", values);
     }
 
     /// <summary>
@@ -245,176 +250,59 @@ public class TracerouteHopViewModel : ViewModelBase
     }
 
     /// <summary>
-    ///     Creates the chart when the hop is expanded for the first time, otherwise shows the values received while it was
-    ///     collapsed.
+    ///     Creates the chart of the details when the hop is expanded for the first time (with the history).
     /// </summary>
     private void ShowChart()
     {
-        if (Series == null)
-            InitialChart();
-
-        IsLiveMode = true;
-
-        RebuildChartValues();
-    }
-
-    private void InitialChart()
-    {
-        _chartValues = [];
-
-        var chartColor = ChartColors.Primary;
-
-        Series =
-        [
-            new LineSeries<LvlChartsDefaultInfo>
-            {
-                Name = Strings.Time,
-                Values = _chartValues,
-                Mapping = (info, _) => double.IsNaN(info.Value)
-                    ? Coordinate.Empty
-                    : new Coordinate((info.DateTime - _sessionStartTime).TotalSeconds, info.Value),
-                GeometrySize = 0,
-                LineSmoothness = 0.3,
-                DataPadding = new LvcPoint(0, 0),
-                Stroke = ChartColors.LineStroke(chartColor),
-                Fill = ChartColors.AreaFill(chartColor)
-            }
-        ];
-
-        XAxes =
-        [
-            new Axis
-            {
-                Labeler = value => DateTimeHelper.DateTimeToTimeString(_sessionStartTime.AddSeconds(value)),
-                TextSize = 10,
-                Padding = new Padding(0, 4, 0, 0),
-                LabelsPaint = ChartColors.LabelPaint(),
-                SeparatorsPaint = ChartColors.SeparatorPaint(),
-                MinStep = SettingsManager.Current.Traceroute_ChartTime / 4.0,
-                ForceStepToMin = true
-            }
-        ];
-
-        YAxes =
-        [
-            new Axis
-            {
-                MinLimit = 0,
-                MinStep = 25,
-                ForceStepToMin = true,
-                Labeler = value => $"{value} ms",
-                TextSize = 11,
-                Padding = new Padding(4, 0),
-                LabelsPaint = ChartColors.LabelPaint(),
-                SeparatorsPaint = ChartColors.SeparatorPaint()
-            }
-        ];
-
-        // Zoom / pan by the user: stop following the new values until "Live"
-        XAxes[0].PropertyChanged += (_, args) =>
-        {
-            if (_updatingAxisFromCode)
-                return;
-
-            if (args.PropertyName is not (nameof(Axis.MinLimit) or nameof(Axis.MaxLimit)))
-                return;
-
-            IsLiveMode = false;
-
-            var axis = XAxes[0];
-
-            if (!axis.MinLimit.HasValue || !axis.MaxLimit.HasValue)
-                return;
-
-            _updatingAxisFromCode = true;
-            axis.MinStep = (axis.MaxLimit.Value - axis.MinLimit.Value) / 4.0;
-            _updatingAxisFromCode = false;
-        };
-
-        AppearanceManager.ThemeResourcesChanged += AppearanceManager_ThemeResourcesChanged;
-        SettingsManager.Current.PropertyChanged += SettingsManager_PropertyChanged;
-    }
-
-    /// <summary>
-    ///     Fills the chart with the latest values of the history (chart window of the settings).
-    /// </summary>
-    private void RebuildChartValues()
-    {
-        if (_chartValues == null)
+        if (Chart != null || _isClosed)
             return;
 
-        _maxChartValues = (int)Math.Ceiling(
-            (double)SettingsManager.Current.Traceroute_ChartTime * 1000 / _waitTime * ChartValuesHeadroom);
+        var chart = new PingTimeChart(() => SettingsManager.Current.Traceroute_ChartTime);
 
-        _chartValues = new ObservableCollection<LvlChartsDefaultInfo>(
-            _history.Skip(Math.Max(0, _history.Count - _maxChartValues)));
+        chart.Start(_sessionStartTime, _waitTime);
+        chart.GoLive(_history);
 
-        ((LineSeries<LvlChartsDefaultInfo>)Series[0]).Values = _chartValues;
-
-        UpdateXAxisWindow(_history.Count > 0 ? _history[^1].DateTime : DateTime.Now);
-        UpdateYAxis();
+        Chart = chart;
     }
 
-    private void UpdateXAxisWindow(DateTime now)
+    private void Info_PropertyChanged(object sender, PropertyChangedEventArgs e)
     {
-        _updatingAxisFromCode = true;
-
-        var axis = XAxes[0];
-        var chartTime = SettingsManager.Current.Traceroute_ChartTime;
-        var elapsed = (now - _sessionStartTime).TotalSeconds;
-
-        axis.MinStep = chartTime / 4.0;
-        axis.MinLimit = elapsed - chartTime;
-        axis.MaxLimit = elapsed;
-
-        _updatingAxisFromCode = false;
-    }
-
-    /// <summary>
-    ///     Rescales the Y axis to the values (like the Ping Monitor: 20 % above the maximum, 3 steps).
-    /// </summary>
-    private void UpdateYAxis()
-    {
-        var maxValue = _chartValues.Where(x => !double.IsNaN(x.Value)).Select(x => x.Value).DefaultIfEmpty(0).Max();
-
-        if (!(maxValue > 0))
+        if (e.PropertyName is not (nameof(TracerouteHopInfo.IPAddress) or nameof(TracerouteHopInfo.IPGeolocationResult)))
             return;
 
-        var step = Math.Ceiling(maxValue * 1.2 / 3.0);
-
-        YAxes[0].MinStep = step;
-        YAxes[0].MaxLimit = step * 3;
+        OnPropertyChanged(nameof(LocationText));
+        OnPropertyChanged(nameof(ASN));
     }
 
     /// <summary>
-    ///     Colors of the chart for the new theme (the paints don't follow the theme).
+    ///     Colors of the charts for the new theme (the paints don't follow the theme).
     /// </summary>
     private void AppearanceManager_ThemeResourcesChanged(object sender, EventArgs e)
     {
-        var chartColor = ChartColors.Primary;
-
-        if (Series[0] is LineSeries<LvlChartsDefaultInfo> series)
-        {
-            series.Stroke = ChartColors.LineStroke(chartColor);
-            series.Fill = ChartColors.AreaFill(chartColor);
-        }
-
-        ChartColors.ApplyAxisColors(XAxes[0]);
-        ChartColors.ApplyAxisColors(YAxes[0]);
+        Sparkline?.ApplyColors();
+        Chart?.ApplyColors();
     }
 
-    private void SettingsManager_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+    private void SettingsManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(SettingsInfo.Traceroute_ChartTime) && IsLiveMode)
-            RebuildChartValues();
+        if (e.PropertyName == nameof(SettingsInfo.Traceroute_ChartTime))
+            Chart?.UpdateChartTime(true);
     }
 
     /// <summary>
-    ///     Detaches the chart from the theme and the settings (the hop is removed from the list or the tab is closed).
+    ///     Detaches the hop from the theme, the settings and its info (the hop is removed from the list or the tab is
+    ///     closed).
     /// </summary>
     public void Close()
     {
-        if (Series == null)
+        if (_isClosed)
+            return;
+
+        _isClosed = true;
+
+        Info.PropertyChanged -= Info_PropertyChanged;
+
+        if (!IsContinuous)
             return;
 
         AppearanceManager.ThemeResourcesChanged -= AppearanceManager_ThemeResourcesChanged;
