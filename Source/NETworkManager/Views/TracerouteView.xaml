@@ -640,7 +640,7 @@
             </controls:MultiSelectDataGrid.Resources>
             <controls:MultiSelectDataGrid.RowStyle>
                 <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource ListDataGridRow}">
-                    <Setter Property="DetailsVisibility" Value="{Binding IsExpanded, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
+                    <Setter Property="wpfHelpers:DataGridHelper.DetailsVisible" Value="{Binding IsDetailsVisible}" />
                     <Setter Property="ContextMenu" Value="{StaticResource ResourceKey=MultiRowContextMenu}" />
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding SelectedItems.Count, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type DataGrid}}}"
@@ -655,8 +655,10 @@
                 <DataGridTemplateColumn Width="32" CanUserResize="False" CanUserSort="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
+                            <!-- Not for a trace without IP geolocation (no details) -->
                             <ToggleButton IsChecked="{Binding IsExpanded}" Style="{StaticResource ListDataGridDetailsToggleButton}"
-                                          ToolTip="{x:Static Member=localization:Strings.Details}" />
+                                          ToolTip="{x:Static Member=localization:Strings.Details}"
+                                          Visibility="{Binding HasDetails, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>

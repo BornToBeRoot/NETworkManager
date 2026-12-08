@@ -46,6 +46,12 @@ public class TracerouteHopViewModel : ViewModelBase
     }
 
     /// <summary>
+    ///     Gets whether the hop has details: the IP geolocation (if checked) or the addresses of the continuous mode.
+    ///     Without (a trace without IP geolocation) the hop can't be expanded.
+    /// </summary>
+    public bool HasDetails => IsContinuous || SettingsManager.Current.Traceroute_CheckIPApiIPGeolocation;
+
+    /// <summary>
     ///     Gets or sets whether the details (IP geolocation, addresses) are shown.
     /// </summary>
     public bool IsExpanded
@@ -58,8 +64,14 @@ public class TracerouteHopViewModel : ViewModelBase
 
             field = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(IsDetailsVisible));
         }
     }
+
+    /// <summary>
+    ///     Gets whether the details are shown (expanded and there are details).
+    /// </summary>
+    public bool IsDetailsVisible => IsExpanded && HasDetails;
 
     /// <summary>
     ///     Gets the chart of the round-trip times in the row (continuous mode, time range Traceroute_ChartTime when the

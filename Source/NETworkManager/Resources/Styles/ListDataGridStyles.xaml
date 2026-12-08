@@ -7,15 +7,6 @@
         details), headers in the normal font weight, a chevron to show the details of a row and the details as part of
         the row (sections with label / value). Opt-in with Style="{StaticResource ListDataGrid}" on the grid.
     -->
-    <Style x:Key="ListDataGrid" TargetType="{x:Type DataGrid}" BasedOn="{StaticResource DefaultDataGrid}">
-        <Setter Property="GridLinesVisibility" Value="None" />
-        <Setter Property="HeadersVisibility" Value="Column" />
-        <Setter Property="SelectionMode" Value="Extended" />
-        <Setter Property="RowDetailsVisibilityMode" Value="Collapsed" />
-        <Setter Property="ColumnHeaderStyle" Value="{DynamicResource ListDataGridColumnHeader}" />
-        <Setter Property="RowStyle" Value="{DynamicResource ListDataGridRow}" />
-    </Style>
-
     <!-- The line below the row also closes its details: row and details look like one item -->
     <Style x:Key="ListDataGridRow" TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource MahApps.Styles.DataGridRow}">
         <Setter Property="BorderThickness" Value="0,0,0,1" />
@@ -33,6 +24,17 @@
     <Style x:Key="ListDataGridNumberColumnHeader" TargetType="{x:Type DataGridColumnHeader}"
            BasedOn="{StaticResource ListDataGridColumnHeader}">
         <Setter Property="HorizontalContentAlignment" Value="Right" />
+    </Style>
+
+    <Style x:Key="ListDataGrid" TargetType="{x:Type DataGrid}" BasedOn="{StaticResource DefaultDataGrid}">
+        <Setter Property="GridLinesVisibility" Value="None" />
+        <Setter Property="HeadersVisibility" Value="Column" />
+        <Setter Property="SelectionMode" Value="Extended" />
+        <Setter Property="RowDetailsVisibilityMode" Value="Collapsed" />
+        <!-- A bit higher than the other data grids: the rows of a list (chevron, status dot, chart) -->
+        <Setter Property="MinRowHeight" Value="36" />
+        <Setter Property="ColumnHeaderStyle" Value="{StaticResource ListDataGridColumnHeader}" />
+        <Setter Property="RowStyle" Value="{StaticResource ListDataGridRow}" />
     </Style>
 
     <!-- Cell with a number (times, counts, percent): right aligned, so the digits line up -->
