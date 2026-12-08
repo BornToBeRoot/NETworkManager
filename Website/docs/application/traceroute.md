@@ -52,13 +52,16 @@ The hops are discovered once when the continuous mode starts: the path is fixed 
 
 ### Hop list
 
-Every hop is a row, a click selects it (`Ctrl` / `Shift` for multiple hops). The arrow at the start of a row shows its details: the IP geolocation (if [Check IP geolocation](#check-ip-geolocation) is enabled) and, in the continuous mode, the addresses that answered for the hop and a chart of its round-trip times (zoom and pan with the mouse, **Live** returns to the current time).
+Every hop is a row. A click selects it; `Ctrl` / `Shift` or dragging with the left mouse button selects multiple hops, `Ctrl+C` copies the selected hops (one line per hop, the values separated by tabs). The selected hops are highlighted on the [Map](#map).
+
+In the continuous mode, a row also shows the round-trip times of the last minute as a small chart. With [Check IP geolocation](#check-ip-geolocation) enabled, a row shows the location (continent › country, **Local** for a private address), the ISP and the AS number. The arrow at the start of a row shows its details: the IP geolocation and, in the continuous mode, the addresses that answered for the hop and a chart of its round-trip times (zoom and pan with the mouse, **Live** returns to the current time).
+
+A click on a column header sorts the hops by the column, a second click the other way around (the statistics sort the highest first). The sort is per tab and not saved; **Hop** is the order of the route.
 
 The menu (`⋮`) next to **Route** has the actions for all hops:
 
 | Action | Description |
 |--------|-------------|
-| **Sort by** | Sorts the hops by **Hop** (default) or, in the continuous mode, by **Packet loss**, **Average time**, **Maximum** or **Jitter** (the highest first). Per tab, not saved. |
 | **Expand all** / **Collapse all** | Shows or hides the details of all hops |
 | **Export...** | Exports the hops (all or the selected ones) in the order shown, see [Export format](../faq/export-format.md). The continuous mode exports the statistics instead of the times. |
 
@@ -82,7 +85,7 @@ Right-clicking a hop allows forwarding it to another tool (e.g. [Port Scanner](.
 | **Copy...** | Copies a value of the hop (hop, times of a trace, IP address, hostname, IP geolocation) to the clipboard |
 | **Export...** | Exports the results shown (all or the selected ones) to a file in the order shown, see [Export format](../faq/export-format.md) |
 
-Actions are disabled if the hop has no IP address (timed out), no hostname (no `PTR` record) or no IP geolocation. If multiple hops are selected, only **Export...** is available.
+Actions are disabled if the hop has no IP address (timed out), no hostname (no `PTR` record) or no IP geolocation. If multiple hops are selected, only **Copy** (`Ctrl+C`) and **Export...** are available.
 
 ### Keyboard shortcuts
 
@@ -90,6 +93,7 @@ Actions are disabled if the hop has no IP address (timed out), no hostname (no `
 | -------- | ------------------------------- |
 | `Enter`  | Start the trace / the continuous mode |
 | `Esc`    | Cancel the running trace / stop the continuous mode |
+| `Ctrl+C` | Copy the selected hops          |
 | `Ctrl+T` | Open a new tab                  |
 
 ### Map
@@ -101,6 +105,8 @@ Below the hop list, a **Map** visualizes each resolved hop's geolocation on an o
 The map is only shown if [Check IP geolocation](#check-ip-geolocation) and [Show map](#show-map) are both enabled — without a resolved geolocation, there is nothing to plot a hop's marker at.
 
 :::
+
+The markers of the hops selected in the hop list have a ring. In the continuous mode, the IP geolocation of the hops arrives after the hops are shown, the map is updated with it.
 
 Hover a marker to show its details (location, ISP/ASN, hostname, IP address and average round-trip time) in the bottom-right info panel. Hovering an arrow shows just the source and destination location of that segment.
 
@@ -295,6 +301,6 @@ Show the details of a hop (IP geolocation, chart) when it is added. **Expand all
 - If a router or the target answers that the destination is unreachable (e.g. `Destination host unreachable.`, a firewall that rejects ICMP) or the packet can't be forwarded (e.g. `Packet too big.` if the [Buffer](#buffer) is larger than the MTU of a link and [Don't fragment](#dont-fragment) is enabled), the trace ends at this hop like `tracert` and the reason is shown below the input.
 - The time of a hop is the time of its ICMP reply. Routers answer with a low priority, so a high time on one hop (but not on the following ones) is not a problem of the path.
 - A hop without hostname has no `PTR` record in DNS.
-- The geolocation is only looked up for public IP addresses (not for private ones). The free endpoint of `ip-api.com` allows 45 requests per minute: the lookups stop shortly before the limit and continue after it is reset, so on long or repeated traces some hops have no geolocation (and no marker on the map). It is only used if [Check IP geolocation](#check-ip-geolocation) is enabled; the request is sent via `http`.
+- The geolocation is only looked up for public IP addresses (not for private ones, shown as **Local**). The requests are sent one after the other. The free endpoint of `ip-api.com` allows 45 requests per minute: the lookups stop shortly before the limit and continue after it is reset, so on long or repeated traces some hops have no geolocation (and no marker on the map). It is only used if [Check IP geolocation](#check-ip-geolocation) is enabled; the request is sent via `http`.
 - The route may differ for every probe (load balancing). A trace shows one address per hop; the continuous mode lists all addresses that answered for a hop in its details.
 - In the continuous mode, loss on a single hop that the following hops don't have is ICMP rate limiting of the router, not loss of the traffic (gray dot). Only loss that continues to the destination is a problem.
