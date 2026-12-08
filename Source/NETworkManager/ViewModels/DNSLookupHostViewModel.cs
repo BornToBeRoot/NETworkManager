@@ -163,7 +163,7 @@ public class DNSLookupHostViewModel : ProfileHostViewModelBase
 
         var tabId = Guid.NewGuid();
 
-        TabItems.Add(new DragablzTabItem(host ?? Strings.NewTab,
+        TabItems.Add(new DragablzTabItem(string.IsNullOrEmpty(host) ? Strings.NewTab : host,
             new DNSLookupView(tabId, host, dnsServer, queryType, start, message), tabId));
 
         SelectedTabIndex = TabItems.Count - 1;

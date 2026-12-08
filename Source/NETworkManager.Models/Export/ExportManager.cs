@@ -376,15 +376,5 @@ public static partial class ExportManager
         return value != null && value.IndexOfAny([',', '"', '\r', '\n']) >= 0;
     }
 
-    /// <summary>
-    ///     Checks if a ping got a reply (time, TTL and bytes are only set with a reply).
-    /// </summary>
-    /// <param name="status">Status of the ping.</param>
-    /// <returns>True if the ping got a reply (also <see cref="IPStatus.TtlExpired" /> of a traceroute hop).</returns>
-    private static bool HasPingReply(IPStatus status)
-    {
-        return status is IPStatus.Success or IPStatus.TtlExpired;
-    }
-
     #endregion
 }

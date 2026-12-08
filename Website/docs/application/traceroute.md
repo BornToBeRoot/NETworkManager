@@ -29,12 +29,26 @@ Right-clicking a hop allows forwarding it to another tool (e.g. [Port Scanner](.
 
 | Action | Description |
 |--------|-------------|
-| **Copy** | Copies the selected information to the clipboard |
+| **IP Scanner** / **Port Scanner** / **Ping Monitor** | Opens the IP address of the hop in the tool |
+| **DNS lookup...** > **IP address** / **Hostname** | Looks up the IP address (`PTR`) or the hostname in [DNS Lookup](./dns-lookup) |
+| **RDAP...** > **IP address** / **Hostname** / **ASN** | Queries the registration data of the IP address, the registered domain of the hostname or the AS number (from the IP geolocation) in [RDAP](./rdap) |
+| **Remote Desktop** / **PowerShell** / **PuTTY** / **TigerVNC** / **SNMP** | Opens the IP address of the hop in the tool |
+| **Copy...** | Copies a value of the hop (hop, times, IP address, hostname, IP geolocation) to the clipboard |
 | **Export...** | Exports the results shown (all or the selected ones) to a file in the order shown, see [Export format](../faq/export-format.md) |
+
+Actions are disabled if the hop has no IP address (timed out), no hostname (no `PTR` record) or no IP geolocation. If multiple hops are selected, only **Export...** is available.
+
+### Keyboard shortcuts
+
+| Key      | Action                          |
+| -------- | ------------------------------- |
+| `Enter`  | Start the trace                 |
+| `Esc`    | Cancel the running trace        |
+| `Ctrl+T` | Open a new tab                  |
 
 ### Map
 
-Below the hop list, a **Map** visualizes each resolved hop's geolocation on an offline world map. Consecutive hops are connected with curved, directional arrows showing the path the trace took.
+Below the hop list, a **Map** visualizes each resolved hop's geolocation on an offline world map. Consecutive hops are connected with curved, directional arrows showing the path the trace took. A dashed gray arrow skips hops without a geolocation (e.g. private addresses or timed out hops), so the route between them is unknown. New hops fade in while the trace runs (if animations are enabled).
 
 :::note
 
@@ -122,6 +136,14 @@ Buffer size of the ICMP packet.
 
 **Default:** `32`
 
+### Don't fragment
+
+Don't fragment the ICMP packet. If the [Buffer](#buffer) is larger than the MTU of a link, the router answers `Packet too big.` and the trace ends there (to find the link with the smaller MTU); disabled, the packet is fragmented and the trace continues. Only for IPv4: IPv6 routers never fragment, an IPv6 trace always ends with `Packet too big.` on such a link.
+
+**Type:** `Boolean`
+
+**Default:** `Enabled`
+
 ### Resolve hostname
 
 Resolve the hostname of the IP address (PTR lookup) for each hop.
@@ -132,7 +154,7 @@ Resolve the hostname of the IP address (PTR lookup) for each hop.
 
 ### Check IP geolocation
 
-Enables or disables the resolution of the IP geolocation for each hop via [`ip-api.com`](https://ip-api.com/).
+Enables or disables the resolution of the IP geolocation for each hop via [`ip-api.com`](https://ip-api.com/). `ip-api.com` receives the IP addresses of the public hops (`http`, not encrypted).
 
 :::note
 
@@ -160,7 +182,8 @@ Only takes effect if [Check IP geolocation](#check-ip-geolocation) is also enabl
 
 ## Troubleshooting and limits
 
-- Every hop is probed with three ICMP echo requests (no UDP or TCP traceroute). A hop without answer (shown as timed out) is a router that doesn't send ICMP "time exceeded" messages or rate-limits them, the trace still continues. If the target blocks ICMP, the last hops time out until [Maximum hops](#maximum-hops) is reached.
+- Every hop is probed with three ICMP echo requests (no UDP or TCP traceroute). A hop without answer (shown as timed out) is a router that doesn't send ICMP "time exceeded" messages or rate-limits them, the trace still continues. If the target drops ICMP, the last hops time out until [Maximum hops](#maximum-hops) is reached.
+- If a router or the target answers that the destination is unreachable (e.g. `Destination host unreachable.`, a firewall that rejects ICMP) or the packet can't be forwarded (e.g. `Packet too big.` if the [Buffer](#buffer) is larger than the MTU of a link and [Don't fragment](#dont-fragment) is enabled), the trace ends at this hop like `tracert` and the reason is shown below the input.
 - The time of a hop is the time of its ICMP reply. Routers answer with a low priority, so a high time on one hop (but not on the following ones) is not a problem of the path.
 - A hop without hostname has no `PTR` record in DNS.
 - The geolocation is only looked up for public IP addresses (not for private ones). The free endpoint of `ip-api.com` allows 45 requests per minute: the lookups stop shortly before the limit and continue after it is reset, so on long or repeated traces some hops have no geolocation (and no marker on the map). It is only used if [Check IP geolocation](#check-ip-geolocation) is enabled; the request is sent via `http`.

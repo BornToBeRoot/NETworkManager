@@ -64,7 +64,7 @@ public static partial class ExportManager
 
         // Ping values only with a reply (time, TTL, bytes)
         Func<IPScannerHostInfo, object> IfPingReply(Func<PingInfo, object> value) => info =>
-            GetPingInfo(info, options) is { } ping && HasPingReply(ping.Status) ? value(ping) : null;
+            GetPingInfo(info, options) is { } ping && Ping.HasReply(ping.Status) ? value(ping) : null;
 
         Func<IPScannerHostInfo, object> IfNetBIOS(Func<NetBIOSInfo, object> value) => info =>
             GetNetBIOSInfo(info, options) is { } netBIOSInfo ? value(netBIOSInfo) : null;

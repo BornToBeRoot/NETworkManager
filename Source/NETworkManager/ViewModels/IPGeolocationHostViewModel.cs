@@ -152,7 +152,7 @@ public class IPGeolocationHostViewModel : ProfileHostViewModelBase
     {
         var tabId = Guid.NewGuid();
 
-        TabItems.Add(new DragablzTabItem(domain ?? Strings.NewTab,
+        TabItems.Add(new DragablzTabItem(string.IsNullOrEmpty(domain) ? Strings.NewTab : domain,
             new IPGeolocationView(tabId, domain, start), tabId));
 
         SelectedTabIndex = TabItems.Count - 1;

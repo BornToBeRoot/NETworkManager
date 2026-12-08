@@ -15,9 +15,9 @@ public static partial class ExportManager
         new(nameof(PingInfo.IPAddress), x => x.IPAddress),
         new(nameof(PingInfo.Hostname), x => x.Hostname, true),
         new(nameof(PingInfo.Status), x => x.Status),
-        new(nameof(PingInfo.Time), x => HasPingReply(x.Status) ? x.Time : null),
-        new(nameof(PingInfo.TTL), x => HasPingReply(x.Status) ? x.TTL : null),
-        new(nameof(PingInfo.Bytes), x => HasPingReply(x.Status) ? x.Bytes : null)
+        new(nameof(PingInfo.Time), x => Ping.HasReply(x.Status) ? x.Time : null),
+        new(nameof(PingInfo.TTL), x => Ping.HasReply(x.Status) ? x.TTL : null),
+        new(nameof(PingInfo.Bytes), x => Ping.HasReply(x.Status) ? x.Bytes : null)
     ];
 
     /// <summary>
@@ -30,7 +30,7 @@ public static partial class ExportManager
         new(nameof(PingInfo.Hostname), x => x.Hostname, true),
         new(nameof(PingInfo.Port), x => x.Port),
         new(nameof(PingInfo.Status), x => x.Status),
-        new(nameof(PingInfo.Time), x => HasPingReply(x.Status) ? x.Time : null)
+        new(nameof(PingInfo.Time), x => Ping.HasReply(x.Status) ? x.Time : null)
     ];
 
     /// <summary>

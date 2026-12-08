@@ -16,9 +16,20 @@ public static class Ping
     /// <returns>The formatted time string.</returns>
     public static string TimeToString(IPStatus status, long time)
     {
-        if (status != IPStatus.Success && status != IPStatus.TtlExpired)
+        if (!HasReply(status))
             return "-/-";
 
         return time == 0 ? "<1 ms" : $"{time} ms";
+    }
+
+    /// <summary>
+    ///     Checks if the ping got a reply with a time: from the destination (echo reply) or a router (TTL expired, e.g.
+    ///     a hop of the traceroute).
+    /// </summary>
+    /// <param name="status">The IP status of the ping reply.</param>
+    /// <returns><see langword="true" /> if the ping got a reply.</returns>
+    public static bool HasReply(IPStatus status)
+    {
+        return status is IPStatus.Success or IPStatus.TtlExpired;
     }
 }

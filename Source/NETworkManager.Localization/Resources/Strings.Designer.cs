@@ -7081,6 +7081,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Requests the location and the internet provider of every public hop from ip-api.com. ip-api.com receives the IP addresses of the hops (http, not encrypted)..
+        /// </summary>
+        public static string HelpMessage_TracerouteCheckIPGeolocation {
+            get {
+                return ResourceManager.GetString("HelpMessage_TracerouteCheckIPGeolocation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Makes the main window, the windows of dragged-out tabs, the status window and the notifications transparent, so you can see what is behind them..
         /// </summary>
         public static string HelpMessage_Transparency {
@@ -7930,6 +7939,51 @@ namespace NETworkManager.Localization.Resources {
         public static string IPStatus_DestinationPortUnreachable {
             get {
                 return ResourceManager.GetString("IPStatus_DestinationPortUnreachable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Destination protocol unreachable..
+        /// </summary>
+        public static string IPStatus_DestinationProtocolUnreachable {
+            get {
+                return ResourceManager.GetString("IPStatus_DestinationProtocolUnreachable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Destination scope mismatch..
+        /// </summary>
+        public static string IPStatus_DestinationScopeMismatch {
+            get {
+                return ResourceManager.GetString("IPStatus_DestinationScopeMismatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Destination unreachable..
+        /// </summary>
+        public static string IPStatus_DestinationUnreachable {
+            get {
+                return ResourceManager.GetString("IPStatus_DestinationUnreachable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Packet too big..
+        /// </summary>
+        public static string IPStatus_PacketTooBig {
+            get {
+                return ResourceManager.GetString("IPStatus_PacketTooBig", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Parameter problem..
+        /// </summary>
+        public static string IPStatus_ParameterProblem {
+            get {
+                return ResourceManager.GetString("IPStatus_ParameterProblem", resourceCulture);
             }
         }
         

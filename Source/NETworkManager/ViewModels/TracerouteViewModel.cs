@@ -2,6 +2,7 @@
 using MahApps.Metro.Controls;
 using MahApps.Metro.SimpleChildWindow;
 using NETworkManager.Controls;
+using NETworkManager.Localization;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.Export;
@@ -80,9 +81,9 @@ public class TracerouteViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether the trace should be cancelled.
+    /// Gets or sets a value indicating whether the trace is being canceled (until it has ended).
     /// </summary>
-    public bool CancelTrace
+    public bool IsCanceling
     {
         get;
         set
@@ -324,7 +325,8 @@ public class TracerouteViewModel : ViewModelBase
 
     private void RedirectDataToApplicationAction(object name)
     {
-        if (name is not ApplicationName applicationName)
+        // Timed out hops have no IP address (the menu items are disabled)
+        if (name is not ApplicationName applicationName || SelectedResult?.IPAddress == null)
             return;
 
         var host = !string.IsNullOrEmpty(SelectedResult.Hostname)
@@ -341,6 +343,10 @@ public class TracerouteViewModel : ViewModelBase
 
     private void PerformDNSLookupAction(object data)
     {
+        // E.g. the IP address of a timed out hop (the menu item is disabled)
+        if (data == null)
+            return;
+
         NavigationManager.Open(new DNSLookupRequest { Target = data.ToString() });
     }
 
@@ -352,18 +358,25 @@ public class TracerouteViewModel : ViewModelBase
 
     private void PerformRDAPQueryAction(object data)
     {
+        if (data == null)
+            return;
+
         NavigationManager.Open(new RDAPRequest { Target = data.ToString() });
     }
 
     /// <summary>
     /// Gets the command to query the registration data of the selected hop's AS number via RDAP.
     /// </summary>
-    public ICommand PerformRDAPQueryASNCommand => new RelayCommand(PerformRDAPQueryASNAction);
+    public ICommand PerformRDAPQueryASNCommand =>
+        new RelayCommand(PerformRDAPQueryASNAction, data => TracerouteHop.GetASN(data as string) != null);
 
     private void PerformRDAPQueryASNAction(object data)
     {
         // The AS of the IP geolocation contains the name as well (e.g. "AS15169 Google LLC").
-        NavigationManager.Open(new RDAPRequest { Target = data.ToString().Split(' ')[0], QueryType = RDAPQueryType.ASN });
+        if (TracerouteHop.GetASN(data as string) is not { } asn)
+            return;
+
+        NavigationManager.Open(new RDAPRequest { Target = asn, QueryType = RDAPQueryType.ASN });
     }
 
     /// <summary>
@@ -400,7 +413,7 @@ public class TracerouteViewModel : ViewModelBase
 
     private void StopTrace()
     {
-        CancelTrace = true;
+        IsCanceling = true;
         _cancellationTokenSource.Cancel();
     }
 
@@ -423,14 +436,41 @@ public class TracerouteViewModel : ViewModelBase
         // Try to parse the string into an IP-Address
         if (!IPAddress.TryParse(Host, out var ipAddress))
         {
-            var dnsResult =
-                await DNSClientHelper.ResolveAorAaaaAsync(Host,
-                    SettingsManager.Current.Network_ResolveHostnamePreferIPv4);
+            var dnsTask = DNSClientHelper.ResolveAorAaaaAsync(Host,
+                SettingsManager.Current.Network_ResolveHostnamePreferIPv4);
+
+            try
+            {
+                // Cancel doesn't wait for the DNS timeout (the lookup itself can't be canceled)
+                await dnsTask.WaitAsync(_cancellationTokenSource.Token);
+            }
+            catch (Exception ex)
+            {
+                // Canceled, or the lookup failed instead of returning an error (e.g. a broken resolver): the trace
+                // must not stay running
+                if (_cancellationTokenSource.IsCancellationRequested)
+                {
+                    DisplayStatusMessage(Strings.CanceledByUserMessage, StatusLevel.None);
+                }
+                else
+                {
+                    Log.Error("Error while resolving the host of the trace", ex);
+                    DisplayStatusMessage(ex.GetBaseException().Message);
+                }
+
+                IsCanceling = false;
+                IsRunning = false;
+
+                return;
+            }
+
+            var dnsResult = dnsTask.Result;
 
             if (dnsResult.HasError)
             {
                 DisplayStatusMessage(DNSClientHelper.FormatDNSClientResultError(Host, dnsResult));
 
+                IsCanceling = false;
                 IsRunning = false;
 
                 return;
@@ -445,28 +485,29 @@ public class TracerouteViewModel : ViewModelBase
                 SettingsManager.Current.Traceroute_Timeout,
                 GlobalStaticConfiguration.LimitICMPBuffer(SettingsManager.Current.Traceroute_Buffer),
                 SettingsManager.Current.Traceroute_MaximumHops,
-                true,
+                SettingsManager.Current.Traceroute_DontFragment,
                 SettingsManager.Current.Traceroute_ResolveHostname,
                 SettingsManager.Current.Traceroute_CheckIPApiIPGeolocation
             ));
 
             traceroute.HopReceived += Traceroute_HopReceived;
             traceroute.TraceComplete += Traceroute_TraceComplete;
-            traceroute.MaximumHopsReached += Traceroute_MaximumHopsReached;
-            traceroute.TraceError += Traceroute_TraceError;
-            traceroute.UserHasCanceled += Traceroute_UserHasCanceled;
 
-            traceroute.TraceAsync(ipAddress, _cancellationTokenSource.Token);
-
-            // Add the host to history
+            // Add the host to history (before the start: an error here must not end a running trace in the UI)
             ListHelper.Modify(SettingsManager.Current.Traceroute_HostHistory, Host,
                 SettingsManager.Current.General_HistoryListEntries);
+
+            // Canceled while the host name was resolved: the trace ends right away (TraceComplete)
+            traceroute.TraceAsync(ipAddress, _cancellationTokenSource.Token);
         }
         catch (Exception ex) // This will catch any exception
         {
+            Log.Error("Error while starting the trace", ex);
+
+            IsCanceling = false;
             IsRunning = false;
 
-            DisplayStatusMessage(ex.Message);
+            DisplayStatusMessage(ex.GetBaseException().Message);
         }
     }
 
@@ -576,28 +617,41 @@ public class TracerouteViewModel : ViewModelBase
         }));
     }
 
-    private void Traceroute_MaximumHopsReached(object sender, MaximumHopsReachedArgs e)
+    /// <summary>
+    /// Handles the end of the trace (completed, destination unreachable, canceled, failed or maximum hops reached). This
+    /// is the only place where a trace ends.
+    /// </summary>
+    private void Traceroute_TraceComplete(object sender, TracerouteCompleteArgs e)
     {
-        DisplayStatusMessage(string.Format(Strings.MaximumNumberOfHopsReached, e.Hops), StatusLevel.Warning);
-        IsRunning = false;
-    }
+        // Raised on the thread of the trace: on the UI thread, after the hops (queued with the same priority)
+        Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal, new Action(delegate
+        {
+            if (sender is Traceroute traceroute)
+            {
+                traceroute.HopReceived -= Traceroute_HopReceived;
+                traceroute.TraceComplete -= Traceroute_TraceComplete;
+            }
 
-    private void Traceroute_UserHasCanceled(object sender, EventArgs e)
-    {
-        DisplayStatusMessage(Strings.CanceledByUserMessage, StatusLevel.None);
-        CancelTrace = false;
-        IsRunning = false;
-    }
+            if (e.IsCanceled)
+                DisplayStatusMessage(Strings.CanceledByUserMessage, StatusLevel.None);
+            else if (e.Exception != null)
+            {
+                Log.Error("Error while tracing the route", e.Exception);
 
-    private void Traceroute_TraceError(object sender, TracerouteErrorArgs e)
-    {
-        DisplayStatusMessage(e.ErrorMessage);
-        IsRunning = false;
-    }
+                // E.g. a PingException ("An exception occurred during a Ping request."): the error of Windows below
+                // it (e.g. "General failure.") is the one that helps
+                DisplayStatusMessage(e.Exception.GetBaseException().Message);
+            }
+            else if (e.UnreachableStatus is { } unreachableStatus)
+                DisplayStatusMessage(ResourceTranslator.Translate(ResourceIdentifier.IPStatus, unreachableStatus),
+                    StatusLevel.Warning);
+            else if (e.MaximumHopsReached > 0)
+                DisplayStatusMessage(string.Format(Strings.MaximumNumberOfHopsReached, e.MaximumHopsReached),
+                    StatusLevel.Warning);
 
-    private void Traceroute_TraceComplete(object sender, EventArgs e)
-    {
-        IsRunning = false;
+            IsCanceling = false;
+            IsRunning = false;
+        }));
     }
 
     /// <summary>

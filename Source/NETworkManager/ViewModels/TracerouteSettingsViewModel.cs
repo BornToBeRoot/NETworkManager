@@ -56,6 +56,22 @@ public class TracerouteSettingsViewModel : ViewModelBase
         }
     }
 
+    public bool DontFragment
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.Traceroute_DontFragment = value;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
     public bool ResolveHostname
     {
         get;
@@ -122,6 +138,7 @@ public class TracerouteSettingsViewModel : ViewModelBase
         MaximumHops = SettingsManager.Current.Traceroute_MaximumHops;
         Timeout = SettingsManager.Current.Traceroute_Timeout;
         Buffer = SettingsManager.Current.Traceroute_Buffer;
+        DontFragment = SettingsManager.Current.Traceroute_DontFragment;
         ResolveHostname = SettingsManager.Current.Traceroute_ResolveHostname;
         CheckIPApiIPGeolocation = SettingsManager.Current.Traceroute_CheckIPApiIPGeolocation;
         ShowMap = SettingsManager.Current.Traceroute_ShowMap;

@@ -94,6 +94,10 @@ Release date: **xx.xx.2026**
 
 - A new tab starts with the last scanned ports, and a host selected from the history gets the ports it was last scanned with. See [Ports](../application/port-scanner.md#ports). [#3756](https://github.com/BornToBeRoot/NETworkManager/pull/3756)
 
+**Traceroute**
+
+- New setting **Don't fragment** (enabled by default, like before): disabled, a buffer larger than the MTU of a link is fragmented instead of ending the trace with "Packet too big" (IPv4 only). See [Don't fragment](../application/traceroute.md#dont-fragment) [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
+
 **Whois**
 
 - A subdomain (e.g. `www.borntoberoot.net`) is queried as its registered domain (`borntoberoot.net`), like in RDAP, since Whois servers only know registered domains. [#3759](https://github.com/BornToBeRoot/NETworkManager/pull/3759)
@@ -111,6 +115,7 @@ Release date: **xx.xx.2026**
 
 - Fixed several problems when dragging tabs, e.g. a tab and its session being lost, a crash, wrong drop positions with display scaling, and embedded windows covering the drop zones. [#3717](https://github.com/BornToBeRoot/NETworkManager/pull/3717)
 - The tab headers show the focus ring of the application, and the tabs no longer slide while dragging if animations are disabled. [#3717](https://github.com/BornToBeRoot/NETworkManager/pull/3717)
+- Fixed a tab without title when a tool (Traceroute, DNS Lookup, IP Geolocation, RDAP, SNMP, Whois) was opened with an empty host, e.g. from a profile. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
 
 **Network Interface**
 
@@ -146,6 +151,13 @@ Release date: **xx.xx.2026**
 - Fixed the application freezing when many hosts were added: more than 256 hosts need a confirmation, more than 4,096 are refused. [#3753](https://github.com/BornToBeRoot/NETworkManager/pull/3753)
 - A new host is shown as pending until its status is known, instead of down. A lost ping shows `-/-` instead of `0 ms`. [#3753](https://github.com/BornToBeRoot/NETworkManager/pull/3753)
 - A typed hostname is kept instead of being replaced by its DNS name (PTR). [#3753](https://github.com/BornToBeRoot/NETworkManager/pull/3753)
+
+**Traceroute**
+
+- Fixed the application closing when a hop without reply was opened in another tool or looked up via DNS, and wrong values copied for the region, hosting, proxy and mobile. Copy items without a value (e.g. a timed out hop) are disabled, hops without geolocation no longer show "No" for hosting, proxy and mobile. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
+- The map draws the known path with solid arrows and gaps (hops without geolocation) with dashed gray ones, new hops fade in, and IP address and hostname are shown in the mono font; the setting **Check IP geolocation** explains which data is sent to ip-api.com. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
+- Fixed the **Trace** button staying disabled after **Cancel**, **Cancel** taking up to several seconds, and a single failed ping ending the trace; the reason of an error is shown. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
+- A "destination unreachable" or "packet too big" answer ends the trace at this hop with the reason (like `tracert`) instead of continuing to the maximum number of hops, and hops no longer wait for ip-api.com after it failed once. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
 
 **About**
 

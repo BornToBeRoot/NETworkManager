@@ -18,4 +18,15 @@ public class PingTests
     {
         Assert.Equal(expected, Ping.TimeToString(status, time));
     }
+
+    [Theory]
+    [InlineData(IPStatus.Success, true)]
+    [InlineData(IPStatus.TtlExpired, true)]
+    [InlineData(IPStatus.TimedOut, false)]
+    [InlineData(IPStatus.Unknown, false)]
+    [InlineData(IPStatus.DestinationHostUnreachable, false)]
+    public void HasReply(IPStatus status, bool expected)
+    {
+        Assert.Equal(expected, Ping.HasReply(status));
+    }
 }

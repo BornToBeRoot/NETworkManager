@@ -106,7 +106,11 @@ public class SNMPHostViewModel : ProfileHostViewModelBase
     {
         var tabId = Guid.NewGuid();
 
-        TabItems.Add(new DragablzTabItem(header ?? sessionInfo.Host ?? Strings.NewTab,
+        var title = !string.IsNullOrEmpty(header) ? header
+            : !string.IsNullOrEmpty(sessionInfo.Host) ? sessionInfo.Host
+            : Strings.NewTab;
+
+        TabItems.Add(new DragablzTabItem(title,
             new SNMPView(tabId, sessionInfo), tabId));
 
         SelectedTabIndex = TabItems.Count - 1;

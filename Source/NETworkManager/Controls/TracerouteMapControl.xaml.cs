@@ -9,15 +9,16 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.IO;
 using System.Linq;
-using System.Net.NetworkInformation;
 using System.Reflection;
 using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 using NETworkManager.ViewModels;
@@ -179,6 +180,10 @@ public partial class TracerouteMapControl
 
     private void Hops_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
     {
+        // A new trace (cleared also while the map is collapsed and not redrawn): its hops fade in from hop 1
+        if (e.Action == NotifyCollectionChangedAction.Reset)
+            _lastDrawnHop = 0;
+
         RedrawHops();
     }
 
@@ -207,6 +212,14 @@ public partial class TracerouteMapControl
     // triggers a real redraw once expanded again, with the now-correct (no longer collapsed-strip)
     // size available.
     private bool _hopsRedrawPending;
+
+    // Marker or arrow whose info is shown in the info panel
+    private UIElement _infoPanelOwner;
+
+    // Last hop on the map, the hops after it fade in (see FadeIn)
+    private int _lastDrawnHop;
+
+    private static readonly Duration FadeInDuration = new(TimeSpan.FromMilliseconds(200));
 
     private static void OnIsExpandedChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
@@ -537,20 +550,37 @@ public partial class TracerouteMapControl
         var markerHighlighters = new List<Action<bool>>();
         var markerHitTargets = new List<UIElement>();
 
+        // Hops that arrived since the last redraw fade in (the map is redrawn completely on every
+        // hop, the others stay as they are). A new trace starts again at 0.
+        var lastDrawnHop = groups.Count > 0 && groups[^1].Hops[^1].Hop >= _lastDrawnHop ? _lastDrawnHop : 0;
+        _lastDrawnHop = groups.Count > 0 ? groups[^1].Hops[^1].Hop : 0;
+
         for (var i = 0; i < groups.Count; i++)
         {
+            var firstChild = HopsCanvas.Children.Count;
+
             var (highlighter, hitTarget) = DrawHopMarker(groups[i].Hops, groups[i].Info, positions[i]);
             markerHighlighters.Add(highlighter);
             markerHitTargets.Add(hitTarget);
+
+            if (groups[i].Hops[0].Hop > lastDrawnHop)
+                FadeIn(firstChild);
         }
 
         var arrowHighlighters = new List<Action<bool>>();
 
         for (var i = 0; i < groups.Count - 1; i++)
+        {
+            var firstChild = HopsCanvas.Children.Count;
+
             arrowHighlighters.Add(DrawArrow(
                 (groups[i].Hops, positions[i], groups[i].Info),
                 (groups[i + 1].Hops, positions[i + 1], groups[i + 1].Info),
                 markerHighlighters[i], markerHighlighters[i + 1]));
+
+            if (groups[i + 1].Hops[0].Hop > lastDrawnHop)
+                FadeIn(firstChild);
+        }
 
         // Wires each marker to also highlight its adjacent arrow(s) when hovered, now that both
         // markers and arrows (and their highlight callbacks) exist.
@@ -576,6 +606,16 @@ public partial class TracerouteMapControl
                 outgoing?.Invoke(false);
             };
         }
+
+        // The hovered marker / arrow was removed without MouseLeave: once the new ones are laid out, the one under the
+        // (not moving) mouse gets MouseEnter and shows its info, otherwise the info is hidden (no flicker on every hop)
+        Dispatcher.BeginInvoke(() =>
+        {
+            Mouse.Synchronize();
+
+            if (_infoPanelOwner is not { IsMouseOver: true })
+                HideInfoPanel();
+        }, DispatcherPriority.Loaded);
     }
 
     // Tuning for AssignClusterOffsets: N=2 gets a small, tight ring; each additional member grows
@@ -745,13 +785,16 @@ public partial class TracerouteMapControl
         hitTarget.MouseEnter += (_, _) =>
         {
             SetHighlighted(true);
-            ShowInfoPanel(tooltip);
+            ShowInfoPanel(tooltip, hitTarget);
         };
 
         hitTarget.MouseLeave += (_, _) =>
         {
             SetHighlighted(false);
-            HideInfoPanel();
+
+            // Only its own info (not the one of a marker shown since)
+            if (_infoPanelOwner == hitTarget)
+                HideInfoPanel();
         };
 
         return (SetHighlighted, hitTarget);
@@ -870,7 +913,16 @@ public partial class TracerouteMapControl
         return Enumerable.Range(0, entries.Count).Select(Find).ToList();
     }
 
-    private static string BuildHopTooltip(List<TracerouteHopInfo> hops, IPGeolocationInfo info)
+    /// <summary>
+    /// A line of the info panel; technical values (hostname, IP address) are shown in the mono
+    /// font like in the grid, the suffix (e.g. "(+2 more)") in the UI font.
+    /// </summary>
+    private readonly record struct InfoLine(string Text, bool IsTechnical = false, string Suffix = null);
+
+    /// <summary>
+    /// Lines of the info panel of a marker.
+    /// </summary>
+    private static List<InfoLine> BuildHopTooltip(List<TracerouteHopInfo> hops, IPGeolocationInfo info)
     {
         var firstHop = hops[0];
 
@@ -878,39 +930,33 @@ public partial class TracerouteMapControl
             ? $"{Strings.Hop} {firstHop.Hop}"
             : $"{Strings.Hops} {firstHop.Hop}–{hops[^1].Hop}";
 
-        var lines = new List<string> { hopLabel, FormatLocation(info, includeRegion: true) };
+        var lines = new List<InfoLine> { new(hopLabel), new(FormatLocation(info, includeRegion: true)) };
 
         if (!string.IsNullOrEmpty(info.Isp))
-            lines.Add(info.Isp);
+            lines.Add(new InfoLine(info.Isp));
 
         if (!string.IsNullOrEmpty(info.As))
-            lines.Add(info.As);
+            lines.Add(new InfoLine(info.As));
 
         if (!string.IsNullOrEmpty(firstHop.Hostname))
-            lines.Add(firstHop.Hostname);
+            lines.Add(new InfoLine(firstHop.Hostname, IsTechnical: true));
 
-        var ipLine = firstHop.IPAddress?.ToString() ?? "-";
-
-        if (hops.Count > 1)
-            ipLine += " " + string.Format(Strings.PlusXMore, hops.Count - 1);
-
-        lines.Add(ipLine);
+        lines.Add(new InfoLine(firstHop.IPAddress?.ToString() ?? "-", IsTechnical: true,
+            Suffix: hops.Count > 1 ? " " + string.Format(Strings.PlusXMore, hops.Count - 1) : null));
 
         var averageRoundTripTime = GetAverageRoundTripTime(hops);
 
         if (averageRoundTripTime.HasValue)
-            lines.Add($"Ø {averageRoundTripTime.Value:F0} ms");
+            lines.Add(new InfoLine($"Ø {averageRoundTripTime.Value:F0} ms"));
 
-        return string.Join("\n", lines);
+        return lines;
     }
 
     /// <summary>
-    /// Averages every valid ping across all hops in a group (e.g. "Hops 3-6"), since showing
-    /// just the first hop's own times would be misleading for a merged marker. A "valid" ping
-    /// is Success OR TtlExpired - matching Ping.TimeToString's own definition of a real reply,
-    /// since intermediate router hops normally answer with TtlExpired, not Success (only the
-    /// actual destination host does) - checking Success alone would only ever find a time for
-    /// the very last hop.
+    /// Averages every ping with a reply (see Ping.HasReply: Success or TtlExpired) across all hops
+    /// in a group (e.g. "Hops 3-6"), since showing just the first hop's own times would be
+    /// misleading for a merged marker. Intermediate router hops answer with TtlExpired, not
+    /// Success (only the actual destination host does).
     /// </summary>
     private static double? GetAverageRoundTripTime(List<TracerouteHopInfo> hops)
     {
@@ -918,22 +964,17 @@ public partial class TracerouteMapControl
 
         foreach (var hop in hops)
         {
-            if (IsValidPingStatus(hop.Status1))
+            if (Ping.HasReply(hop.Status1))
                 times.Add(hop.Time1);
 
-            if (IsValidPingStatus(hop.Status2))
+            if (Ping.HasReply(hop.Status2))
                 times.Add(hop.Time2);
 
-            if (IsValidPingStatus(hop.Status3))
+            if (Ping.HasReply(hop.Status3))
                 times.Add(hop.Time3);
         }
 
         return times.Count > 0 ? times.Average() : null;
-    }
-
-    private static bool IsValidPingStatus(IPStatus status)
-    {
-        return status is IPStatus.Success or IPStatus.TtlExpired;
     }
 
     private static string FormatLocation(IPGeolocationInfo info, bool includeRegion = false)
@@ -1015,9 +1056,9 @@ public partial class TracerouteMapControl
         var path = new Path
         {
             Data = geometry,
-            StrokeDashArray = [3, 2.2],
-            // Rounded dash caps/joins read softer/more modern than the default hard rectangular
-            // ends on each dash segment.
+            // Solid for an observed segment, dashed (like an assumed route on a map) for a gap -
+            // readable without the color. Rounded caps read softer than the default hard ends.
+            StrokeDashArray = isGap ? new DoubleCollection { 3, 2.2 } : null,
             StrokeStartLineCap = PenLineCap.Round,
             StrokeEndLineCap = PenLineCap.Round,
             StrokeDashCap = PenLineCap.Round,
@@ -1069,6 +1110,10 @@ public partial class TracerouteMapControl
         void SetHighlighted(bool highlighted)
         {
             var opacity = highlighted ? 1 : ArrowDefaultOpacity;
+
+            // Stops a running fade-in (see FadeIn), it would hide the highlight until it ends
+            path.BeginAnimation(OpacityProperty, null);
+            arrowHead.BeginAnimation(OpacityProperty, null);
             path.Opacity = opacity;
             arrowHead.Opacity = opacity;
             highlightFromMarker(highlighted);
@@ -1079,13 +1124,15 @@ public partial class TracerouteMapControl
         hitPath.MouseEnter += (_, _) =>
         {
             SetHighlighted(true);
-            ShowInfoPanel(tooltip);
+            ShowInfoPanel(tooltip, hitPath);
         };
 
         hitPath.MouseLeave += (_, _) =>
         {
             SetHighlighted(false);
-            HideInfoPanel();
+
+            if (_infoPanelOwner == hitPath)
+                HideInfoPanel();
         };
 
         return SetHighlighted;
@@ -1179,17 +1226,63 @@ public partial class TracerouteMapControl
     }
 
     /// <summary>
+    /// Fades in the elements of the canvas from the given index on (a new marker or arrow), 200 ms,
+    /// only the opacity, if animations are enabled. Stops at the end, so hover can change the
+    /// opacity again.
+    /// </summary>
+    private void FadeIn(int firstChild)
+    {
+        if (!AppearanceManager.AnimationsEnabled)
+            return;
+
+        for (var i = firstChild; i < HopsCanvas.Children.Count; i++)
+        {
+            var element = HopsCanvas.Children[i];
+
+            element.BeginAnimation(OpacityProperty, new DoubleAnimation(0, element.Opacity, FadeInDuration)
+            {
+                EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut },
+                FillBehavior = FillBehavior.Stop
+            });
+        }
+    }
+
+    private void ShowInfoPanel(string text, UIElement owner)
+    {
+        ShowInfoPanel(text.Split('\n').Select(line => new InfoLine(line)).ToList(), owner);
+    }
+
+    /// <summary>
     /// Shows the fixed info panel (bottom-right) with the given text - see the XAML comment on
     /// InfoPanel for why this replaces a WPF ToolTip popup for hop markers/arrows.
     /// </summary>
-    private void ShowInfoPanel(string text)
+    private void ShowInfoPanel(List<InfoLine> lines, UIElement owner)
     {
-        InfoPanelText.Text = text;
+        _infoPanelOwner = owner;
+        InfoPanelText.Inlines.Clear();
+
+        for (var i = 0; i < lines.Count; i++)
+        {
+            if (i > 0)
+                InfoPanelText.Inlines.Add(new LineBreak());
+
+            var run = new Run(lines[i].Text);
+
+            if (lines[i].IsTechnical)
+                run.SetResourceReference(TextElement.FontFamilyProperty, "Fonts.Family.Mono");
+
+            InfoPanelText.Inlines.Add(run);
+
+            if (lines[i].Suffix != null)
+                InfoPanelText.Inlines.Add(new Run(lines[i].Suffix));
+        }
+
         InfoPanel.Visibility = Visibility.Visible;
     }
 
     private void HideInfoPanel()
     {
+        _infoPanelOwner = null;
         InfoPanel.Visibility = Visibility.Collapsed;
     }
 
