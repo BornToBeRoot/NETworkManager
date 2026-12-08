@@ -1616,6 +1616,12 @@
   <data name="IPStatus_DestinationPortUnreachable" xml:space="preserve">
     <value>宛先ポートに到達できません。</value>
   </data>
+  <data name="IPStatus_DestinationProtocolUnreachable" xml:space="preserve">
+    <value>Destination protocol unreachable.</value>
+  </data>
+  <data name="IPStatus_DestinationUnreachable" xml:space="preserve">
+    <value>Destination unreachable.</value>
+  </data>
   <data name="IPStatus_Success" xml:space="preserve">
     <value>成功</value>
   </data>
@@ -6079,5 +6085,17 @@ Windows の設定 &gt; プライバシーとセキュリティ &gt; 位置情報
   </data>
   <data name="HelpMessage_PingMonitorProfileUrl" xml:space="preserve">
     <value>Used for HTTP(S) checks: if the protocol of the profile or its group is HTTP(S), or if no protocol is set and the input of the Ping Monitor is HTTP(S).</value>
+  </data>
+  <data name="HelpMessage_TracerouteCheckIPGeolocation" xml:space="preserve">
+    <value>Requests the location and the internet provider of every public hop from ip-api.com. ip-api.com receives the IP addresses of the hops (http, not encrypted).</value>
+  </data>
+  <data name="IPStatus_PacketTooBig" xml:space="preserve">
+    <value>Packet too big.</value>
+  </data>
+  <data name="IPStatus_ParameterProblem" xml:space="preserve">
+    <value>Parameter problem.</value>
+  </data>
+  <data name="IPStatus_DestinationScopeMismatch" xml:space="preserve">
+    <value>Destination scope mismatch.</value>
   </data>
 </root>
