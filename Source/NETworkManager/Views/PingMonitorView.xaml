@@ -300,6 +300,7 @@
                            Text="{Binding Title}"
                            VerticalAlignment="Center"
                            Style="{StaticResource DefaultTextBlock}"
+                           FontFamily="{StaticResource Fonts.Family.Mono}"
                            Visibility="{Binding IsHttp, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}" />
                 <!-- HTTP: the URL, shortened by the available width ("https://example.com/…/healthz", otherwise trimmed at
                      the end), the full URL in the tooltip -->
@@ -309,11 +310,12 @@
                            ToolTip="{Binding TitleToolTip}"
                            VerticalAlignment="Center"
                            Style="{StaticResource DefaultTextBlock}"
+                           FontFamily="{StaticResource Fonts.Family.Mono}"
                            Visibility="{Binding IsHttp, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
                 <TextBlock Grid.Column="4" Grid.Row="0"
                            VerticalAlignment="Center"
                            Style="{StaticResource DefaultTextBlock}"
-                           Foreground="{StaticResource MahApps.Brushes.Gray5}"
+                           Foreground="{DynamicResource MahApps.Brushes.Gray5}"
                            Background="Transparent"
                            ToolTip="{Binding StatisticsToolTip}">
                     <TextBlock.Text>
@@ -330,7 +332,6 @@
                 <TextBlock Grid.Column="6" Grid.Row="0"
                            VerticalAlignment="Center"
                            Style="{StaticResource DefaultTextBlock}"
-                           Foreground="{StaticResource MahApps.Brushes.Accent}"
                            TextAlignment="Right"
                            MinWidth="60">
                     <TextBlock.Text>

@@ -95,6 +95,7 @@ Release date: **xx.xx.2026**
 - The tooltip of the counters and **Copy** show the minimum / average / maximum round-trip time and the jitter. [#3753](https://github.com/BornToBeRoot/NETworkManager/pull/3753)
 - A host that is already monitored in the same group is not added again. [#3753](https://github.com/BornToBeRoot/NETworkManager/pull/3753)
 - A host selected from the history gets the protocol and port it was last added with. [#3756](https://github.com/BornToBeRoot/NETworkManager/pull/3756)
+- The host and IP address (or URL) of a host are shown in a monospace font, the latency in the normal text color (like the other tools). [#3708](https://github.com/BornToBeRoot/NETworkManager/issues/3708)
 
 **Port Scanner**
 
