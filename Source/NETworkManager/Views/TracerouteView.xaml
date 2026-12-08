@@ -222,7 +222,7 @@
                     <TextBlock Grid.Column="15" Style="{StaticResource HopCellTextBlock}" Text="{Binding Info.Statistics.JitterText}"
                                Visibility="{Binding IsContinuous, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
                     <!-- Round-trip times (like the latency widget of the dashboard), hover: time and round-trip time -->
-                    <lvc:CartesianChart Grid.Column="16" Width="100" Height="24" Margin="16,0,0,0"
+                    <lvc:CartesianChart Grid.Column="16" Width="160" Height="24" Margin="16,0,0,0"
                                         Background="Transparent"
                                         Series="{Binding Sparkline.Series}"
                                         XAxes="{Binding Sparkline.XAxes}"
@@ -381,19 +381,22 @@
                     </ComboBox.Text>
                 </ComboBox>
                 <!-- Mode: trace once or continuously (like the method of the Ping Monitor), fixed while running -->
-                <ComboBox Grid.Column="4" Grid.Row="0" Width="150"
-                          ItemsSource="{Binding Path=Modes}"
-                          SelectedItem="{Binding Path=Mode}"
-                          IsReadOnly="{Binding Path=IsRunning}"
-                          controls:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
-                          ToolTip="{x:Static Member=localization:Strings.Mode}"
-                          Style="{StaticResource DefaultComboBox}">
-                    <ComboBox.ItemTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding Converter={StaticResource TracerouteModeToStringConverter}}" />
-                        </DataTemplate>
-                    </ComboBox.ItemTemplate>
-                </ComboBox>
+                <StackPanel Grid.Column="4" Grid.Row="0" Orientation="Horizontal">
+                    <TextBlock Text="{x:Static Member=localization:Strings.Mode}"
+                               Style="{DynamicResource ResourceKey=DefaultTextBlock}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                    <ComboBox Width="150"
+                              ItemsSource="{Binding Path=Modes}"
+                              SelectedItem="{Binding Path=Mode}"
+                              IsReadOnly="{Binding Path=IsRunning}"
+                              controls:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
+                              Style="{StaticResource DefaultComboBox}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Converter={StaticResource TracerouteModeToStringConverter}}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
                 <Button Grid.Column="6" Command="{Binding Path=TraceCommand}"
                         IsDefault="{Binding Path=IsRunning, Converter={StaticResource ResourceKey=BooleanReverseConverter}}"
                         IsCancel="{Binding IsRunning}" HorizontalAlignment="Right">
@@ -504,12 +507,22 @@
         <!-- Header of the route like "Monitored hosts" of the Ping Monitor: actions for all hops in the menu -->
         <Grid Grid.Row="2" Margin="10,0,10,10">
             <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <TextBlock Grid.Column="0" Text="{x:Static Member=localization:Strings.Route}"
                        Style="{StaticResource ResourceKey=HeaderTextBlock}" VerticalAlignment="Center" Margin="0" />
-            <Button Grid.Column="1"
+            <!-- "Last trace at" / "Running since" (dot while the continuous mode runs) / "Stopped at", like the last scan
+                 of the IP Scanner -->
+            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"
+                        Margin="20,0,10,0">
+                <Ellipse Style="{StaticResource StatusDot}" Tag="{x:Static Member=icons:StatusLevel.Success}"
+                         Visibility="{Binding IsMonitoring, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
+                <internalControls:RefreshStatusControl LastRefreshTime="{Binding StatusTime}"
+                                                       LastRefreshFormat="{Binding StatusTimeFormat}" />
+            </StackPanel>
+            <Button Grid.Column="2"
                     Click="ActionsButton_Click"
                     Style="{StaticResource ResourceKey=CleanButton}"
                     ToolTip="{x:Static Member=localization:Strings.Actions}"

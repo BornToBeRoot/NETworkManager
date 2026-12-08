@@ -5,6 +5,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using NETworkManager.Controls;
 using NETworkManager.Settings;
+using NETworkManager.Utilities.WPF;
 using NETworkManager.ViewModels;
 
 namespace NETworkManager.Views;
@@ -29,6 +30,13 @@ public partial class TracerouteView : IDragablzTabItem
         DataContext = _viewModel;
 
         _viewModel.PropertyChanged += ViewModel_PropertyChanged;
+
+        // A host picked from the history gets the mode it was last traced with (not a typed host)
+        ComboBoxPickHelper.OnItemPicked(TextBoxHost, item =>
+        {
+            if (item is string historyHost)
+                _viewModel.ApplyHostHistory(historyHost);
+        });
 
         Dispatcher.ShutdownStarted += Dispatcher_ShutdownStarted;
 

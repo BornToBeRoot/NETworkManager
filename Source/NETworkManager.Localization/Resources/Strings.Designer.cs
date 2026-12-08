@@ -8366,6 +8366,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Last trace at {0}.
+        /// </summary>
+        public static string LastTraceAtX {
+            get {
+                return ResourceManager.GetString("LastTraceAtX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Last usable IP address.
         /// </summary>
         public static string LastUsableIPAddress {
@@ -14325,6 +14334,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Running since {0}.
+        /// </summary>
+        public static string RunningSinceX {
+            get {
+                return ResourceManager.GetString("RunningSinceX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Run speed test.
         /// </summary>
         public static string RunSpeedTest {
@@ -15752,6 +15770,15 @@ namespace NETworkManager.Localization.Resources {
         public static string Stop {
             get {
                 return ResourceManager.GetString("Stop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stopped at {0}.
+        /// </summary>
+        public static string StoppedAtX {
+            get {
+                return ResourceManager.GetString("StoppedAtX", resourceCulture);
             }
         }
         

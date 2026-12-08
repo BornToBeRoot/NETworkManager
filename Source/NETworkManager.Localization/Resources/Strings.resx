@@ -6140,4 +6140,13 @@ Do you want to close all hosts?</value>
   <data name="Local" xml:space="preserve">
     <value>Local</value>
   </data>
+  <data name="RunningSinceX" xml:space="preserve">
+    <value>Running since {0}</value>
+  </data>
+  <data name="LastTraceAtX" xml:space="preserve">
+    <value>Last trace at {0}</value>
+  </data>
+  <data name="StoppedAtX" xml:space="preserve">
+    <value>Stopped at {0}</value>
+  </data>
 </root>

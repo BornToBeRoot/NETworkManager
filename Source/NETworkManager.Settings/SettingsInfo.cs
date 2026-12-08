@@ -2756,6 +2756,23 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = [];
 
+    /// <summary>
+    ///     Mode the hosts of the host history were last traced with (restored when a host is selected from the history).
+    /// </summary>
+    public ObservableCollection<NETworkManager.Models.Network.TracerouteHostHistoryInfo> Traceroute_HostHistoryOptions
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            UpdateCollectionChanged(field, value);
+            field = value;
+            OnPropertyChanged();
+        }
+    } = [];
+
     public int Traceroute_MaximumHops
     {
         get;
@@ -5337,6 +5354,7 @@ public class SettingsInfo : INotifyPropertyChanged
 
         // Traceroute
         Traceroute_HostHistory.CollectionChanged += CollectionChanged;
+        Traceroute_HostHistoryOptions.CollectionChanged += CollectionChanged;
 
         // DNS Lookup
         DNSLookup_HostHistory.CollectionChanged += CollectionChanged;

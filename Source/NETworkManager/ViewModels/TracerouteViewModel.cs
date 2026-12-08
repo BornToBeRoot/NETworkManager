@@ -273,6 +273,39 @@ public class TracerouteViewModel : ViewModelBase
         SettingsManager.Current.Traceroute_CheckIPApiIPGeolocation && SettingsManager.Current.Traceroute_ShowMap;
 
     /// <summary>
+    ///     Gets the time shown in the header of the route (see <see cref="StatusTimeFormat" />), null while a trace runs
+    ///     or the route is discovered.
+    /// </summary>
+    public DateTime? StatusTime
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    ///     Gets the text of <see cref="StatusTime" />: "Last trace at", "Running since" (continuous mode) or "Stopped at".
+    /// </summary>
+    public string StatusTimeFormat
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = Strings.LastTraceAtX;
+
+    /// <summary>
     ///     Gets whether the continuous mode monitors the discovered hops (no progress bar: the hops show it is running).
     /// </summary>
     public bool IsMonitoring
@@ -598,6 +631,7 @@ public class TracerouteViewModel : ViewModelBase
 
         _sampleErrorIsShown = false;
         IsMonitoring = false;
+        StatusTime = null;
         ClearResults();
         IsContinuousResult = Mode == TracerouteMode.Continuous;
 
@@ -658,6 +692,9 @@ public class TracerouteViewModel : ViewModelBase
             ListHelper.Modify(SettingsManager.Current.Traceroute_HostHistory, Host,
                 SettingsManager.Current.General_HistoryListEntries);
 
+            HostHistoryOptions.Set(SettingsManager.Current.Traceroute_HostHistoryOptions,
+                SettingsManager.Current.Traceroute_HostHistory, new TracerouteHostHistoryInfo(Host, Mode));
+
             // Canceled while the host name was resolved: the trace / monitor ends right away (TraceComplete /
             // MonitorComplete)
             if (IsContinuousResult)
@@ -683,6 +720,20 @@ public class TracerouteViewModel : ViewModelBase
 
             DisplayStatusMessage(ex.GetBaseException().Message);
         }
+    }
+
+    /// <summary>
+    ///     Sets the mode a host of the history was last traced with (the host was selected from the history). A host
+    ///     without a saved mode keeps the current mode.
+    /// </summary>
+    /// <param name="host">Host as in the history.</param>
+    public void ApplyHostHistory(string host)
+    {
+        if (IsRunning)
+            return;
+
+        if (HostHistoryOptions.Find(SettingsManager.Current.Traceroute_HostHistoryOptions, host) is { } options)
+            Mode = options.Mode;
     }
 
     private static TracerouteOptions CreateOptions()
@@ -953,6 +1004,9 @@ public class TracerouteViewModel : ViewModelBase
             _monitoredHops = hops;
             IsMonitoring = true;
 
+            StatusTimeFormat = Strings.RunningSinceX;
+            StatusTime = DateTime.Now;
+
             // The path ends with an "unreachable" reply, or the destination didn't answer (the hops up to the last one
             // that answered are monitored)
             if (e.DiscoveryResult.UnreachableStatus is { } unreachableStatus)
@@ -1027,6 +1081,14 @@ public class TracerouteViewModel : ViewModelBase
 
             IsCanceling = false;
             IsRunning = false;
+            IsMonitoring = false;
+
+            // Not if it was stopped before the hops were discovered
+            if (StatusTime != null)
+            {
+                StatusTimeFormat = Strings.StoppedAtX;
+                StatusTime = DateTime.Now;
+            }
         }));
     }
 
@@ -1064,6 +1126,9 @@ public class TracerouteViewModel : ViewModelBase
 
             IsCanceling = false;
             IsRunning = false;
+
+            StatusTimeFormat = Strings.LastTraceAtX;
+            StatusTime = DateTime.Now;
         }));
     }
 

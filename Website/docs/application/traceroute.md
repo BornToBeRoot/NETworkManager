@@ -18,12 +18,14 @@ Traceroute works by sending ICMP packets with incrementally increasing TTL (Time
 
 ## Modes
 
-Select the mode in the drop-down next to the host (the last used mode is the default of a new tab):
+Select the **Mode** next to the host (the last used mode is the default of a new tab; a host selected from the history gets the mode it was last traced with):
 
 | Mode | Description |
 |------|-------------|
 | **Trace** | Traces the route once, hop by hop with three ICMP echo requests per hop (like `tracert`). Shows the three times of each hop. |
 | **Continuous** | Monitors the route until **Stop** (like `mtr`): discovers the hops with one ping per hop sent at the same time, then pings every hop on its own every [Time (ms) to wait between each ping](#time-ms-to-wait-between-each-ping). Shows the statistics of each hop since the start. |
+
+The header of the route shows when the last trace ended, or in the continuous mode since when it runs (with a green dot) and when it was stopped.
 
 In the continuous mode, the hop list shows these values per hop:
 
