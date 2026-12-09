@@ -1133,9 +1133,7 @@
                 <DataGridTextColumn Header="{x:Static localization:Strings.Time}"
                                     SortMemberPath="PingInfo.Time"
                                     Visibility="{Binding Path=Data.ScanOptions.ICMPEnabled, Source={StaticResource BindingProxy}, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
-                                    MinWidth="100"
-                                    HeaderStyle="{StaticResource ListDataGridNumberColumnHeader}"
-                                    ElementStyle="{StaticResource ListDataGridNumberTextBlock}">
+                                    MinWidth="100">
                     <DataGridTextColumn.Binding>
                         <MultiBinding Converter="{StaticResource PingTimeToStringConverter}">
                             <Binding Path="PingInfo.Status" />
@@ -1270,8 +1268,7 @@
                 <DataGridTextColumn Header="{x:Static localization:Strings.TimeOffset}"
                                     SortMemberPath="WindowsTimeOffset"
                                     Visibility="{Binding Path=Data.ScanOptions.WindowsEnabled, Source={StaticResource BindingProxy}, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
-                                    MinWidth="100"
-                                    HeaderStyle="{StaticResource ListDataGridNumberColumnHeader}">
+                                    MinWidth="100">
                     <DataGridTextColumn.Binding>
                         <MultiBinding Converter="{StaticResource PendingToStringConverter}">
                             <Binding Path="IsWindowsPending" />
@@ -1280,7 +1277,7 @@
                         </MultiBinding>
                     </DataGridTextColumn.Binding>
                     <DataGridTextColumn.ElementStyle>
-                        <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource ListDataGridNumberTextBlock}">
+                        <Style TargetType="{x:Type TextBlock}">
                             <Style.Triggers>
                                 <!-- More than the Kerberos limit (5 min): the logon in a domain fails -->
                                 <DataTrigger Binding="{Binding Path=IsWindowsTimeOffsetLarge}" Value="True">
