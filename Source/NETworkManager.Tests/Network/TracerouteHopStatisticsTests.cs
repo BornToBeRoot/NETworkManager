@@ -99,6 +99,34 @@ public class TracerouteHopStatisticsTests
     }
 
     [Fact]
+    public void CloneKeepsTheValuesOfThisMoment()
+    {
+        var statistics = new TracerouteHopStatistics();
+
+        statistics.Add(new TracerouteProbe(IPStatus.TtlExpired, Router1, 10));
+        statistics.Add(new TracerouteProbe(IPStatus.TtlExpired, Router1, 20));
+
+        var clone = statistics.Clone();
+
+        statistics.Add(new TracerouteProbe(IPStatus.TimedOut, null, 4000));
+        statistics.Add(new TracerouteProbe(IPStatus.TtlExpired, Router2, 60));
+
+        Assert.Equal(2, clone.Sent);
+        Assert.Equal(2, clone.Received);
+        Assert.Equal(0, clone.PacketLoss);
+        Assert.Equal(IPStatus.TtlExpired, clone.LastStatus);
+        Assert.Equal(20, clone.Last);
+        Assert.Equal(10, clone.Minimum);
+        Assert.Equal(15, clone.Average);
+        Assert.Equal(20, clone.Maximum);
+        Assert.Equal(10, clone.Jitter);
+        Assert.Equal([Router1], clone.Addresses);
+
+        Assert.Equal(4, statistics.Sent);
+        Assert.Equal(60, statistics.Maximum);
+    }
+
+    [Fact]
     public void NotifyChangedUpdatesAllBindings()
     {
         var statistics = new TracerouteHopStatistics();

@@ -127,4 +127,15 @@ public class TracerouteHopInfo : PropertyChangedBase
     ///     Statistics of the pings in the continuous mode, <see langword="null" /> for a trace.
     /// </summary>
     public TracerouteHopStatistics Statistics { get; init; }
+
+    /// <summary>
+    ///     Copy of the current values (e.g. exported in the background while the continuous mode goes on), with a copy
+    ///     of the statistics. Without the bindings.
+    /// </summary>
+    /// <returns>Copy that doesn't change with this instance.</returns>
+    public TracerouteHopInfo Clone()
+    {
+        return new TracerouteHopInfo(Hop, Status1, Time1, Status2, Time2, Status3, Time3, IPAddress, Hostname,
+            IPGeolocationResult) { Statistics = Statistics?.Clone() };
+    }
 }

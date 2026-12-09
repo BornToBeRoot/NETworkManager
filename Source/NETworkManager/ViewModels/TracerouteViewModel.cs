@@ -877,11 +877,11 @@ public class TracerouteViewModel : ViewModelBase
 
             try
             {
-                // The rows shown in the grid (search / filter) in the order shown (sorting). Copied on the UI thread,
-                // exported in the background
+                // The rows shown in the grid (search / filter) in the order shown (sorting). Copied on the UI thread
+                // (the continuous mode updates them there), exported in the background
                 var results = ResultsView.GetItemsInViewOrder<TracerouteHopViewModel>(instance.ExportAll, SelectedResults);
                 var isContinuous = results.Count > 0 && results[0].IsContinuous;
-                var hops = results.Select(x => x.Info).ToList();
+                var hops = results.Select(x => x.Info.Clone()).ToList();
 
                 await Task.Run(() =>
                     ExportManager.Export(instance.FilePath, instance.FileType, hops, isContinuous));

@@ -14,7 +14,19 @@ namespace NETworkManager.Models.Network;
 /// </summary>
 public sealed class TracerouteHopStatistics : PropertyChangedBase
 {
-    private readonly LatencyAccumulator _latency = new();
+    private readonly LatencyAccumulator _latency;
+
+    /// <summary>
+    ///     Creates statistics without pings.
+    /// </summary>
+    public TracerouteHopStatistics() : this(new LatencyAccumulator())
+    {
+    }
+
+    private TracerouteHopStatistics(LatencyAccumulator latency)
+    {
+        _latency = latency;
+    }
 
     /// <summary>
     ///     Pings sent.
@@ -128,6 +140,22 @@ public sealed class TracerouteHopStatistics : PropertyChangedBase
         Addresses = [.. Addresses, address];
 
         return true;
+    }
+
+    /// <summary>
+    ///     Copy of the current values (e.g. exported in the background while the pings go on). Without the bindings.
+    /// </summary>
+    /// <returns>Copy that doesn't change with this instance.</returns>
+    public TracerouteHopStatistics Clone()
+    {
+        return new TracerouteHopStatistics(_latency.Clone())
+        {
+            Sent = Sent,
+            Received = Received,
+            LastStatus = LastStatus,
+            Last = Last,
+            Addresses = Addresses
+        };
     }
 
     /// <summary>
