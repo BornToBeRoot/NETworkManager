@@ -261,9 +261,15 @@ public sealed class TracerouteMonitor
             if (!cancellationToken.IsCancellationRequested)
                 OnAddressResolved(new TracerouteAddressResolvedArgs(hop, ipAddress, hostname, ipGeolocationResult));
         }
+        catch (Exception) when (cancellationToken.IsCancellationRequested)
+        {
+            // Canceled
+        }
         catch (Exception)
         {
-            // Canceled, or the lookup failed: the address is shown without hostname / IP geolocation
+            // The lookup failed: shown without hostname / IP geolocation, looked up again later (like after an error of
+            // ip-api.com)
+            _knownAddresses[ipAddress] = DateTime.UtcNow + TracerouteHop.IPGeolocationErrorRetryDelay;
         }
     }
 
