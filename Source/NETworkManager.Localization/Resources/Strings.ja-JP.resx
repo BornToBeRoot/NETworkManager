@@ -847,7 +847,7 @@
     <value>資格情報</value>
   </data>
   <data name="ProfileEncryptionDisclaimer" xml:space="preserve">
-    <value>プロファイルファイルは、ディスク上でAES（鍵長256ビット、ブロックサイズ128ビット、CBCモード）を使用して暗号化されます。暗号化鍵は、マスターパスワードからRFC2898DeriveBytes（PBKDF2）を用いて1,000,000回の反復処理で生成されます。実行時には、プロファイルファイルが読み込まれると、パスワードはSecureStringとして保存されます。一部の関数では、パスワードを通常の文字列に変換する必要があり、ガベージコレクタによってクリーンアップされるまで、暗号化されていない状態でメモリ内に残ります。
+    <value>プロファイルファイルは、ディスク上でAES (鍵長256ビット、ブロックサイズ128ビット、CBCモード)を使用して暗号化されます。暗号化鍵は、マスターパスワードからRFC2898DeriveBytes (PBKDF2)を用いて1,000,000回の反復処理で生成されます。実行時には、プロファイルファイルが読み込まれると、パスワードはSecureStringとして保存されます。一部の関数では、パスワードを通常の文字列に変換する必要があり、ガベージコレクタによってクリーンアップされるまで、暗号化されていない状態でメモリ内に残ります。
 
 暗号化を有効にする前に、まずプロファイル ファイルのバックアップ コピーを作成してください!</value>
   </data>
@@ -2139,7 +2139,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>ネットワーク アダプターの構成 (DNS) を確認し、DNS サーバーが正しく構成されているか確認する。</value>
   </data>
   <data name="CheckNetworkAdapterConfigurationAndNetworkConnectionMessage" xml:space="preserve">
-    <value>ネットワークアダプターの設定（dhcp、static ip）と、ネットワークに接続されているかどうかを確認してください。</value>
+    <value>ネットワークアダプターの設定 (dhcp、static ip)と、ネットワークに接続されているかどうかを確認してください。</value>
   </data>
   <data name="CouldNotDetectGatewayIPAddressMessage" xml:space="preserve">
     <value>ゲートウェイ IP アドレスを検出できませんでした!</value>
@@ -2395,7 +2395,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>ネットワーク変更時にステータスウィンドウを表示する</value>
   </data>
   <data name="TimeInSecondsHowLongTheStatusWindowIsShown" xml:space="preserve">
-    <value>ステータスウィンドウの表示時間（秒)</value>
+    <value>ステータスウィンドウの表示時間 (秒)</value>
   </data>
   <data name="WiFi" xml:space="preserve">
     <value>WiFi</value>
@@ -3244,7 +3244,7 @@ If the ping and the public IP address check are disabled, only the internet conn
 
 変更されるのは、PowerShell の設定で構成された PowerShell コンソールのみです。Windows PowerShell および PWSH (PowerShell 7 以降) の両方がサポートされています。
 
-詳細については、右上隅のヘルプ/ドキュメントボタン（最小化ボタンの左側）をクリックするか、https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance にアクセスしてください。以下に、調整される値のドキュメントを記載します。
+詳細については、右上隅のヘルプ/ドキュメントボタン (最小化ボタンの左側)をクリックするか、https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance にアクセスしてください。以下に、調整される値のドキュメントを記載します。
 
 このオプションを再度無効にすると、値は変更されなくなります。ただし、元の値は復元されません。</value>
   </data>
@@ -3312,7 +3312,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>プロキシ</value>
   </data>
   <data name="ResolveIPAddressForThisHost" xml:space="preserve">
-    <value>このホストのIPアドレスを解決します（IPv4が推奨されます）</value>
+    <value>このホストのIPアドレスを解決します (IPv4が推奨されます)</value>
   </data>
   <data name="NoValidPowerShellPath" xml:space="preserve">
     <value>PowerShell への有効なパスは、「pwsh.exe」または「powershell.exe」で終わる必要があります!</value>
@@ -3495,7 +3495,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>リモートデスクトップゲートウェイサーバーの管理者が接続を終了しました。しばらくしてから再接続するか、ネットワーク管理者にお問い合わせください。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_50331675" xml:space="preserve">
-    <value>リモートデスクトップは、次のいずれかの理由により、リモートコンピューター "" に接続できません。1) RDゲートウェイのアクセス許可リストにユーザーアカウントが登録されていない。2) リモートコンピューターをNetBIOS形式（例：computer1）で指定したが、RDゲートウェイではFQDNまたはIPアドレス形式（例：computer1.fabrikam.comまたは157.60.0.1）が想定されている。ネットワーク管理者にお問い合わせください。</value>
+    <value>リモートデスクトップは、次のいずれかの理由により、リモートコンピューター "" に接続できません。1) RDゲートウェイのアクセス許可リストにユーザーアカウントが登録されていない。2) リモートコンピューターをNetBIOS形式 (例：computer1)で指定したが、RDゲートウェイではFQDNまたはIPアドレス形式 (例：computer1.fabrikam.comまたは157.60.0.1)が想定されている。ネットワーク管理者にお問い合わせください。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_50331676" xml:space="preserve">
     <value>リモート デスクトップは、次のいずれかの理由により、リモート コンピューター "" に接続できません。1) ユーザー アカウントに RD ゲートウェイ "" へのアクセスが許可されていません。2) コンピューターに RD ゲートウェイ "" へのアクセスが許可されていません。3) 互換性のない認証方法を使用しています (たとえば、RD ゲートウェイがスマート カードを必要としているのに、パスワードを入力したなど)。サポートについては、ネットワーク管理者に問い合わせてください。</value>
@@ -3552,7 +3552,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>リモートデスクトップゲートウェイとリモートコンピュータがポリシーを交換できないため、コンピュータはリモートコンピュータに接続できません。これは、次のいずれかの理由により発生する可能性があります。1. リモートコンピュータがリモートデスクトップゲートウェイとポリシーを交換できない。2. リモートコンピュータの構成で新しい接続が許可されていない。3. リモートデスクトップゲートウェイとリモートコンピュータ間の接続が終了している。ネットワーク管理者に問い合わせてください。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_50331713" xml:space="preserve">
-    <value>定期的なユーザー認証に失敗したため、RDゲートウェイ接続が終了しました。お使いのコンピューターまたはデバイスは、ネットワーク管理者が設定したネットワークアクセス保護（NAP）の要件を満たしていませんでした。ネットワーク管理者にお問い合わせください。</value>
+    <value>定期的なユーザー認証に失敗したため、RDゲートウェイ接続が終了しました。お使いのコンピューターまたはデバイスは、ネットワーク管理者が設定したネットワークアクセス保護 (NAP)の要件を満たしていませんでした。ネットワーク管理者にお問い合わせください。</value>
   </data>
   <data name="Connected" xml:space="preserve">
     <value>接続済み</value>
@@ -4379,7 +4379,7 @@ Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「�
     <value>選択されたルールのうち、少なくとも 1つはポリシー (グループポリシーや MDM など) によって管理されているか、実行時に Windows によって作成されたものであり、ローカルで変更することはできません。</value>
   </data>
   <data name="FirewallRulesNoLongerExistMessage" xml:space="preserve">
-    <value>選択されたファイアウォール規則のうち、1つ以上が存在しなくなりました (例 : Windows ファイアウォールの管理コンソールで削除された）。設定の変更は一切行われていません。</value>
+    <value>選択されたファイアウォール規則のうち、1つ以上が存在しなくなりました (例 : Windows ファイアウォールの管理コンソールで削除された)。設定の変更は一切行われていません。</value>
   </data>
   <data name="LoadingFirewallRulesDots" xml:space="preserve">
     <value>ファイアウォールルールを読み込んでいます...</value>
@@ -4404,7 +4404,7 @@ Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「�
 
 {1}
 
-新しいルールは、元のルールよりも広い範囲のトラフィックに適用される可能性があります (例 : 単一のサービスではなく、プログラムのすべてのサービスに適用されるなど）。保存する前に、新しいルールをよく確認してください。</value>
+新しいルールは、元のルールよりも広い範囲のトラフィックに適用される可能性があります (例 : 単一のサービスではなく、プログラムのすべてのサービスに適用されるなど)。保存する前に、新しいルールをよく確認してください。</value>
   </data>
   <data name="ShowAllRules" xml:space="preserve">
     <value>すべてのルールを表示</value>
@@ -4413,7 +4413,7 @@ Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「�
     <value>NETworkManagerによって管理されています。</value>
   </data>
   <data name="FirewallRuleNotManagedMessage" xml:space="preserve">
-    <value>NetworkManager によって管理されていないルール (例 : Windows の組み込みルールや、他のアプリケーションによって作成されたルール）。このルールは有効化、無効化、削除、コピーが可能ですが、編集機能は (現時点では) サポートされていません。</value>
+    <value>NetworkManager によって管理されていないルール (例 : Windows の組み込みルールや、他のアプリケーションによって作成されたルール)。このルールは有効化、無効化、削除、コピーが可能ですが、編集機能は (現時点では) サポートされていません。</value>
   </data>
   <data name="EnableRulesX" xml:space="preserve">
     <value>ルールを有効化 ({0})</value>
@@ -4422,12 +4422,12 @@ Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「�
     <value>ルールを無効化 ({0})</value>
   </data>
   <data name="FirewallRulesNotManagedWarningMessage" xml:space="preserve">
-    <value>以下のルールは、NETworkManager によって管理されていません (例：Windows に組み込まれているルールや、他のアプリケーションによって作成されたルールなど）。これらを変更すると、Windows や他のアプリケーションのネットワーク機能に影響が出る可能性があります :
+    <value>以下のルールは、NETworkManager によって管理されていません (例：Windows に組み込まれているルールや、他のアプリケーションによって作成されたルールなど)。これらを変更すると、Windows や他のアプリケーションのネットワーク機能に影響が出る可能性があります :
 
 {0}</value>
   </data>
   <data name="EditFirewallRuleNotManagedMessage" xml:space="preserve">
-    <value>NETworkManager によって管理されていないルールの編集は、（現時点では) サポートされていません。これは、ダイアログに表示できないプロパティ (ルールグループ、サービス、ICMP タイプなど) が使用されている可能性があるためです。「[名前を付けてコピー...]」を使用して、管理対象のルールのコピーを作成してください。</value>
+    <value>NETworkManager によって管理されていないルールの編集は、 (現時点では) サポートされていません。これは、ダイアログに表示できないプロパティ (ルールグループ、サービス、ICMP タイプなど) が使用されている可能性があるためです。「[名前を付けてコピー...]」を使用して、管理対象のルールのコピーを作成してください。</value>
   </data>
   <data name="WindowsFirewallSettings" xml:space="preserve">
     <value>Windows ファイアウォールの設定</value>
@@ -4463,7 +4463,7 @@ Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「�
     <value>ファイアウォール規則の読み込みに失敗しました。 {0}</value>
   </data>
   <data name="FirewallRulesLoadedWithErrorsMessage" xml:space="preserve">
-    <value>{0}で再読み込みを行いましたが、すべてのファイアウォールルールまたはそのプロパティを読み込めなかったため、リストに不備がある可能性があります (詳細についてはログファイルを参照してください）。 {1}</value>
+    <value>{0}で再読み込みを行いましたが、すべてのファイアウォールルールまたはそのプロパティを読み込めなかったため、リストに不備がある可能性があります (詳細についてはログファイルを参照してください)。 {1}</value>
   </data>
   <data name="DeleteFirewallRuleMessage" xml:space="preserve">
     <value>選択されたファイアウォールルールは完全に削除されます :
@@ -4570,7 +4570,7 @@ Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「�
     <value>リモートアドレス</value>
   </data>
   <data name="EnterValidFirewallLocalAddress" xml:space="preserve">
-    <value>有効な IP アドレス、サブネット (例 : 10.0.0.0/8）、範囲 (例：10.0.0.1-10.0.0.10）、またはキーワード「Any」を入力してください。その他のキーワード (例 : LocalSubnet) は、リモートアドレスの場合にのみ有効です。</value>
+    <value>有効な IP アドレス、サブネット (例 : 10.0.0.0/8)、範囲 (例：10.0.0.1-10.0.0.10)、またはキーワード「Any」を入力してください。その他のキーワード (例 : LocalSubnet) は、リモートアドレスの場合にのみ有効です。</value>
   </data>
   <data name="EnterValidFirewallAddress" xml:space="preserve">
     <value>有効なIPアドレス、サブネット (例：10.0.0.0/8)、範囲 (例：10.0.0.1-10.0.0.10)、またはキーワード (Any、LocalSubnet、DNS、DHCP、WINS、DefaultGateway、Internet、Intranet、IntranetRemoteAccess、PlayToDevice、CaptivePortal) を入力してください。</value>
@@ -4890,7 +4890,7 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>ネームサーバー</value>
   </data>
   <data name="EnterValidNameserver" xml:space="preserve">
-    <value>有効なネームサーバー (例 : ns1.example.com）を入力してください！</value>
+    <value>有効なネームサーバー (例 : ns1.example.com)を入力してください！</value>
   </data>
   <data name="ASNumbers" xml:space="preserve">
     <value>AS 番号</value>
@@ -5149,13 +5149,13 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>スレッドを自動的に調整する</value>
   </data>
   <data name="HelpMessage_AdjustThreadsAutomatically" xml:space="preserve">
-    <value>スキャン時に同時にスキャンするホスト数およびポート数を調整します。最大 512 の接続を同時に確立でき、ホスト数は最大 128、1 ホストあたりのポート数も最大 128 まで指定可能です (例 : 4ホストに対して 1〜1024 番ポートをスキャンする、あるいは 128 ホストに対してそれぞれ 1 つのポートをスキャンする、といった設定が可能です）。この機能を無効にすると、スレッド数を手動で設定できるようになり、スキャンの速度を落とすといった調整が可能になります。</value>
+    <value>スキャン時に同時にスキャンするホスト数およびポート数を調整します。最大 512 の接続を同時に確立でき、ホスト数は最大 128、1 ホストあたりのポート数も最大 128 まで指定可能です (例 : 4ホストに対して 1〜1024 番ポートをスキャンする、あるいは 128 ホストに対してそれぞれ 1 つのポートをスキャンする、といった設定が可能です)。この機能を無効にすると、スレッド数を手動で設定できるようになり、スキャンの速度を落とすといった調整が可能になります。</value>
   </data>
   <data name="HelpMessage_PortScannerMaxThreads" xml:space="preserve">
-    <value>ホストスレッドとポートスレッドの組み合わせにより、最大 8,192 の同時接続が可能となります (各接続がローカルポートを 1 つ使用するため、これが上限の半分に相当します）。多数の接続が同時に発生すると、ファイアウォールによってブロックされたり、小規模なルーターに過負荷がかかったりする可能性があります。</value>
+    <value>ホストスレッドとポートスレッドの組み合わせにより、最大 8,192 の同時接続が可能となります (各接続がローカルポートを 1 つ使用するため、これが上限の半分に相当します)。多数の接続が同時に発生すると、ファイアウォールによってブロックされたり、小規模なルーターに過負荷がかかったりする可能性があります。</value>
   </data>
   <data name="EnterValidPortsOrPortProfiles" xml:space="preserve">
-    <value>有効なポート、ポート範囲 (1～65535）、および/またはポートプロファイルを入力してください！</value>
+    <value>有効なポート、ポート範囲 (1～65535)、および/またはポートプロファイルを入力してください！</value>
   </data>
   <data name="ErrorMessage_PingMonitorPortProfileNameInvalid" xml:space="preserve">
     <value>名前にポート (例 : 443 や 443/tcp) を指定することはできません。</value>
@@ -5482,7 +5482,7 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>アニメーション</value>
   </data>
   <data name="AnimationMode_System" xml:space="preserve">
-    <value>システム（Windowsの設定）</value>
+    <value>システム (Windowsの設定)</value>
   </data>
   <data name="AnimationMode_On" xml:space="preserve">
     <value>オン</value>
@@ -5491,7 +5491,7 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>オフ</value>
   </data>
   <data name="HelpMessage_Animations" xml:space="preserve">
-    <value>ダイアログの開閉時など、アプリケーションのアニメーションです。「システム」はWindowsの設定「アニメーション効果」（設定 &gt; アクセシビリティ &gt; 視覚効果）に従います。この設定は、ターミナルサーバーやリモートセッションではしばしばオフになっています。</value>
+    <value>ダイアログの開閉時など、アプリケーションのアニメーションです。「システム」はWindowsの設定「アニメーション効果」 (設定 &gt; アクセシビリティ &gt; 視覚効果)に従います。この設定は、ターミナルサーバーやリモートセッションではしばしばオフになっています。</value>
   </data>
   <data name="ActiveConnections" xml:space="preserve">
     <value>アクティブな接続</value>
@@ -5659,7 +5659,7 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>アドバタイズされているすべてのサービスタイプ</value>
   </data>
   <data name="MDNSDiscovery_EnterValidDuration" xml:space="preserve">
-    <value>期間を秒単位で入力してください: {0}（0 = 停止するまで）。</value>
+    <value>期間を秒単位で入力してください: {0} (0 = 停止するまで)。</value>
   </data>
   <data name="MDNSDiscovery_InterfaceNotAvailable" xml:space="preserve">
     <value>最後に使用したネットワークインターフェイスは利用できないため、代わりに「{0}」を使用します。</value>
@@ -5689,7 +5689,7 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>これを修正するには、プロファイルを編集して別のネットワークインターフェイスを選択するか、「ネットワークインターフェイスにバインド」を無効にしてください。</value>
   </data>
   <data name="NetworkInterfaceXNotFoundNothingChanged" xml:space="preserve">
-    <value>ネットワークインターフェイス「{0}」が見つかりませんでした（削除された可能性があります）。変更は行われませんでした。</value>
+    <value>ネットワークインターフェイス「{0}」が見つかりませんでした (削除された可能性があります)。変更は行われませんでした。</value>
   </data>
   <data name="NetworkInterfaceXOfProfileNotFoundCheckSelected" xml:space="preserve">
     <value>プロファイルのネットワークインターフェイス「{0}」がこのコンピューター上に見つかりませんでした。選択したネットワークインターフェイスの値が入力されています。適用する前に確認してください。</value>
@@ -5938,7 +5938,7 @@ Windows の設定 &gt; プライバシーとセキュリティ &gt; 位置情報
 ホストを追加しますか？</value>
   </data>
   <data name="PingMonitorPortProfileOfProfileNotFoundMessage" xml:space="preserve">
-    <value>このプロファイルまたはそのグループのポートプロファイルが見つからなかったため、プロファイルまたはグループに保存されているポートを使用します。ポートプロファイルは設定に保存され、プロファイルまたはグループは内部 ID でそれを参照します。プロファイルファイルが別のコンピューターから共有された場合は、ポートプロファイルを作成してから、プロファイルまたはグループで再度選択してください (編集してください）。</value>
+    <value>このプロファイルまたはそのグループのポートプロファイルが見つからなかったため、プロファイルまたはグループに保存されているポートを使用します。ポートプロファイルは設定に保存され、プロファイルまたはグループは内部 ID でそれを参照します。プロファイルファイルが別のコンピューターから共有された場合は、ポートプロファイルを作成してから、プロファイルまたはグループで再度選択してください (編集してください)。</value>
   </data>
   <data name="PingMonitorTooManyHostsMessage" xml:space="preserve">
     <value>{0} 台のホストを一度に監視することはできません (最大 {1} 台)。入力をより小さな範囲に分割してください。</value>
@@ -5982,120 +5982,120 @@ Windows の設定 &gt; プライバシーとセキュリティ &gt; 位置情報
     <value>メインウィンドウ、ドラッグして切り離されたタブのウィンドウ、ステータスウィンドウ、および通知を透過させ、その背後にあるものが見えるようにします。</value>
   </data>
   <data name="RequestMethod" xml:space="preserve">
-    <value>Request method</value>
+    <value>リクエストメソッド</value>
   </data>
   <data name="SuccessStatusCodes" xml:space="preserve">
-    <value>Success status codes</value>
+    <value>成功ステータスコード</value>
   </data>
   <data name="FollowRedirects" xml:space="preserve">
-    <value>Follow redirects</value>
+    <value>リダイレクトを追跡</value>
   </data>
   <data name="IgnoreCertificateErrors" xml:space="preserve">
-    <value>Ignore certificate errors</value>
+    <value>証明書エラーを無視</value>
   </data>
   <data name="ContentCheck" xml:space="preserve">
-    <value>Content check</value>
+    <value>コンテンツチェック</value>
   </data>
   <data name="HttpContentMode_Contains" xml:space="preserve">
-    <value>Must contain</value>
+    <value>含まれていること</value>
   </data>
   <data name="HttpContentMode_NotContains" xml:space="preserve">
-    <value>Must not contain</value>
+    <value>含まれていないこと</value>
   </data>
   <data name="HttpContentTarget_Body" xml:space="preserve">
-    <value>Body</value>
+    <value>ボディ</value>
   </data>
   <data name="HttpContentTarget_Headers" xml:space="preserve">
-    <value>Headers</value>
+    <value>ヘッダー</value>
   </data>
   <data name="EnterValidHttpStatusCodes" xml:space="preserve">
-    <value>Enter valid status codes between 100 and 599 (e.g. 200-299; 301)!</value>
+    <value>100～599 の範囲で有効なステータスコードを入力してください (例 : 200-299; 301)！</value>
   </data>
   <data name="HelpMessage_PingMonitorHTTPStatusCodes" xml:space="preserve">
-    <value>Status codes of the response that count as up, separated by ";" (e.g. 200-299; 301; 401). With "Follow redirects", the status code of the final response is checked.</value>
+    <value>アップとみなす応答のステータスコードを「;」で区切って指定します (例 : 200-299; 301; 401)。「リダイレクトを追跡」が有効な場合、最終応答のステータスコードがチェックされます。</value>
   </data>
   <data name="HelpMessage_PingMonitorContentCheck" xml:space="preserve">
-    <value>Optional. Searches the body or the headers ("Name: Value") of the response for a text, case-insensitive. Example: "Maintenance" must not be in the page that a proxy returns with status 200 during maintenance. A HEAD request has no body, only the headers can be searched. Leave the text empty to not check the content.</value>
+    <value>任意。応答のボディまたはヘッダー (「名前 : 値」) を大文字小文字を区別せずにテキスト検索します。例 : メンテナンス中にプロキシがステータス200で返すページに「Maintenance」が含まれていないこと。HEAD リクエストにはボディがないため、ヘッダーのみ検索できます。コンテンツをチェックしない場合はテキストを空のままにしてください。</value>
   </data>
   <data name="HttpOptions" xml:space="preserve">
-    <value>HTTP options</value>
+    <value>HTTP オプション</value>
   </data>
   <data name="HttpBodyContainsX" xml:space="preserve">
-    <value>Body contains "{0}"</value>
+    <value>ボディに「{0}」が含まれています</value>
   </data>
   <data name="HttpBodyDoesNotContainX" xml:space="preserve">
-    <value>Body doesn't contain "{0}"</value>
+    <value>ボディに「{0}」が含まれていません</value>
   </data>
   <data name="HttpHeadersContainX" xml:space="preserve">
-    <value>Headers contain "{0}"</value>
+    <value>ヘッダーに「{0}」が含まれています</value>
   </data>
   <data name="HttpHeadersDoNotContainX" xml:space="preserve">
-    <value>Headers don't contain "{0}"</value>
+    <value>ヘッダーに「{0}」が含まれていません</value>
   </data>
   <data name="SecureConnectionCouldNotBeEstablishedX" xml:space="preserve">
-    <value>The secure connection (TLS) could not be established: {0}</value>
+    <value>セキュア接続 (TLS)を確立できませんでした : {0}</value>
   </data>
   <data name="ConnectionViaProxyFailedX" xml:space="preserve">
-    <value>The connection via the proxy server failed: {0}</value>
+    <value>プロキシサーバー経由の接続に失敗しました : {0}</value>
   </data>
   <data name="EnterValidUrls" xml:space="preserve">
-    <value>Enter valid http or https URLs (e.g. https://borntoberoot.net/health)!</value>
+    <value>有効な http また はhttps の URL を入力してください (例 : https://borntoberoot.net/health)！</value>
   </data>
   <data name="PortIsPartOfTheUrlMessage" xml:space="preserve">
-    <value>The port is part of the URL (e.g. https://borntoberoot.net:8443/health)!</value>
+    <value>ポートは URL の一部です (例 : https://borntoberoot.net:8443/health)！</value>
   </data>
   <data name="HelpMessage_PingMonitorICMPTimeout" xml:space="preserve">
-    <value>Time to wait for a reply before the ping counts as lost (100 - 15,000 ms). Increase it for hosts on a slow link, e.g. via VPN or mobile network.</value>
+    <value>ping が損失とみなされるまでの応答待ち時間 (100～15,000 ms)。VPNやモバイルネットワークなど、低速な回線上のホストでは値を増やしてください。</value>
   </data>
   <data name="HelpMessage_PingMonitorICMPWaitTime" xml:space="preserve">
-    <value>Time between two pings of a host (100 - 15,000 ms). With many hosts, a short time sends many packets (e.g. 256 hosts every 100 ms = 2,560 pings per second): use 1,000 ms or more.</value>
+    <value>ホストへの2回のpingの間隔 (100～15,000 ms)。ホストが多い場合、短い間隔では大量のパケットが送信されます (例 : 256 ホストを 100 msごと = 毎秒 2,560 ping)。1,000 ms以上を使用してください。</value>
   </data>
   <data name="HelpMessage_PingMonitorTCPTimeout" xml:space="preserve">
-    <value>Time to wait for the connection before the check counts as lost (100 - 15,000 ms), e.g. if a firewall drops the connection request. A closed port answers at once.</value>
+    <value>チェックが損失とみなされるまでの接続待ち時間 (100～15,000 ms)。例 : ファイアウォールが接続要求をドロップした場合。閉じているポートは即座に応答します。</value>
   </data>
   <data name="HelpMessage_PingMonitorTCPWaitTime" xml:space="preserve">
-    <value>Time between two TCP checks of a host (100 - 15,000 ms). Every check opens a connection: frequent connections can be logged or blocked as a port scan by security systems. For servers of others, use 5,000 ms or more.</value>
+    <value>ホストへの 2回の TCP チェックの間隔 (100～15,000 ms)。チェックごとに接続を開くため、頻繁な接続はセキュリティシステムにポートスキャンとして記録・ブロックされる可能性があります。他人のサーバーには 5,000 ms以上を使用してください。</value>
   </data>
   <data name="HelpMessage_PingMonitorHTTPTimeout" xml:space="preserve">
-    <value>Time to wait for the response, and the body of a content check, before the check counts as lost (1 - 60 s). Increase it for slow pages.</value>
+    <value>チェックが損失とみなされるまでの応答、およびコンテンツチェックのボディの待ち時間 (1～60秒)。遅いページでは値を増やしてください。</value>
   </data>
   <data name="HelpMessage_PingMonitorHTTPWaitTime" xml:space="preserve">
-    <value>Time between two requests to a URL (1 - 3,600 s = 1 hour). Web servers, CDNs and firewalls can limit or block frequent requests (rate limit, e.g. HTTP 429 Too Many Requests). For servers of others, use 30 s or more.</value>
+    <value>URL への 2回のリクエストの間隔 (1～3,600秒 = 1時間)。Web サーバー、CDN、ファイアウォールは頻繁なリクエストを制限またはブロックする場合があります (レート制限、例 : HTTP 429 Too Many Requests)。他人のサーバーには 30秒以上を使用してください。</value>
   </data>
   <data name="TimeSToWaitBetweenEachCheck" xml:space="preserve">
-    <value>Time (s) to wait between each check</value>
+    <value>各チェック間の待ち時間 (秒)</value>
   </data>
   <data name="HeadRequestHasNoBodyMessage" xml:space="preserve">
-    <value>A HEAD request has no body: search the headers or use GET!</value>
+    <value>HEAD リクエストにはボディがありません : ヘッダーを検索するか、GET を使用してください！</value>
   </data>
   <data name="HostsAndUrlsCannotBeMixedMessage" xml:space="preserve">
-    <value>Hosts and URLs can't be mixed: enter hosts (ICMP / TCP) or http(s) URLs (HTTP(S))!</value>
+    <value>ホストと URL は混在できません : ホスト (ICMP / TCP)またはhttp(s) URL (HTTP(S))を入力してください！</value>
   </data>
   <data name="IcmpHasNoPortMessage" xml:space="preserve">
-    <value>ICMP has no port: remove the port or use tcp!</value>
+    <value>ICMP にはポートがありません : ポートを削除するか、tcp を使用してください！</value>
   </data>
   <data name="HostCantBeUrlMessage" xml:space="preserve">
-    <value>A range, subnet or exclusion can't be a URL: enter hosts or URLs!</value>
+    <value>範囲、サブネット、除外は URL にできません : ホストまたは URL を入力してください！</value>
   </data>
   <data name="RedirectNotFollowed" xml:space="preserve">
-    <value>Redirect not followed</value>
+    <value>リダイレクトは追跡されませんでした</value>
   </data>
   <data name="TcpOptions" xml:space="preserve">
-    <value>TCP options</value>
+    <value>TCP オプション</value>
   </data>
   <data name="HelpMessage_PingMonitorProfileUrl" xml:space="preserve">
-    <value>Used for HTTP(S) checks: if the protocol of the profile or its group is HTTP(S), or if no protocol is set and the input of the Ping Monitor is HTTP(S).</value>
+    <value>HTTP(S) チェックに使用 : プロファイルまたはそのグループのプロトコルが HTTP(S) の場合、またはプロトコルが設定されておらず Ping Monitor の入力が HTTP(S) の場合。</value>
   </data>
   <data name="HelpMessage_TracerouteCheckIPGeolocation" xml:space="preserve">
-    <value>Requests the location and the internet provider of every public hop from ip-api.com. ip-api.com receives the IP addresses of the hops (http, not encrypted).</value>
+    <value>すべてのパブリックホップの位置情報とインターネットプロバイダーを ip-api.com から要求します。ip-api.com はホップの IP アドレスを受信します (http、暗号化なし)。</value>
   </data>
   <data name="IPStatus_PacketTooBig" xml:space="preserve">
-    <value>Packet too big.</value>
+    <value>パケットが大きすぎます。</value>
   </data>
   <data name="IPStatus_ParameterProblem" xml:space="preserve">
-    <value>Parameter problem.</value>
+    <value>パラメーターの問題。</value>
   </data>
   <data name="IPStatus_DestinationScopeMismatch" xml:space="preserve">
-    <value>Destination scope mismatch.</value>
+    <value>宛先スコープの不一致。</value>
   </data>
 </root>
