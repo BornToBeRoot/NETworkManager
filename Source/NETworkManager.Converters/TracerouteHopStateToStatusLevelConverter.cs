@@ -18,7 +18,7 @@ public sealed class TracerouteHopStateToStatusLevelConverter : IValueConverter
         {
             TracerouteHopState.Ok => StatusLevel.Success,
             TracerouteHopState.Loss => StatusLevel.Warning,
-            TracerouteHopState.Down => StatusLevel.Error,
+            TracerouteHopState.Down or TracerouteHopState.Unreachable => StatusLevel.Error,
             _ => StatusLevel.None
         };
     }

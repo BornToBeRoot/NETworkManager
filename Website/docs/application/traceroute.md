@@ -44,7 +44,7 @@ The dot next to a hop shows its state (details in the tooltip):
 | Green | No packet loss |
 | Gray | Loss **only on this hop** (a following hop has less): the router limits its ICMP replies (rate limiting) or doesn't answer at all, but forwards the traffic - not a problem of the path |
 | Orange | Packet loss that continues to the following hops - the problem starts at this hop |
-| Red | No replies, also not from the following hops |
+| Red | No replies, also not from the following hops, or only error replies (e.g. destination unreachable): the path ends at this hop |
 
 :::note
 

@@ -16647,6 +16647,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Replies only with an error (e.g. destination unreachable): the path ends at this hop..
+        /// </summary>
+        public static string TracerouteHopStateUnreachableMessage {
+            get {
+                return ResourceManager.GetString("TracerouteHopStateUnreachableMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Transparency.
         /// </summary>
         public static string Transparency {

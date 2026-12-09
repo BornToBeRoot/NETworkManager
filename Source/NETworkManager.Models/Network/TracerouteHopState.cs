@@ -34,5 +34,11 @@ public enum TracerouteHopState
     /// <summary>
     ///     No ping was answered by this hop or any following hop (e.g. the destination is down).
     /// </summary>
-    Down
+    Down,
+
+    /// <summary>
+    ///     The hop answers, but only with an error (e.g. destination unreachable, a firewall that rejects the pings): the
+    ///     path ends here. Counted as lost (no round-trip time).
+    /// </summary>
+    Unreachable
 }

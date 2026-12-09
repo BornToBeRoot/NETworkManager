@@ -85,7 +85,13 @@ public static class TracerouteMonitorHelper
         }
 
         if (hop.Received == 0)
+        {
+            // Answered with an error (e.g. destination unreachable): not silent
+            if (hop.LastStatus is { } lastStatus && TracerouteHop.IsUnreachable(lastStatus))
+                return TracerouteHopState.Unreachable;
+
             return isForwarded ? TracerouteHopState.NoReply : TracerouteHopState.Down;
+        }
 
         return isForwarded ? TracerouteHopState.RateLimited : TracerouteHopState.Loss;
     }

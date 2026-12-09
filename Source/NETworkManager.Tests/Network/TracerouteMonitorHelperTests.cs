@@ -75,6 +75,17 @@ public class TracerouteMonitorHelperTests
         Assert.Null(TracerouteMonitorHelper.GetAddress(new TracerouteProbe(IPStatus.Unknown, Router1, 0)));
     }
 
+    [Fact]
+    public void ErrorRepliesAreUnreachableNotDown()
+    {
+        // E.g. a firewall that rejects the pings: the last hop answers every ping, but only with an error
+        var unreachable = new TracerouteHopStatistics();
+        unreachable.Add(new TracerouteProbe(IPStatus.DestinationProhibited, Destination, 3));
+        unreachable.Add(new TracerouteProbe(IPStatus.DestinationHostUnreachable, Destination, 3));
+
+        Assert.Equal([TracerouteHopState.Ok, TracerouteHopState.Unreachable], GetStates([Hop(true), unreachable]));
+    }
+
     /// <summary>
     ///     Statistics of a hop with the given replies (true) and lost pings (false).
     /// </summary>

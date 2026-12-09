@@ -20,6 +20,7 @@ public sealed class TracerouteHopStateToStringConverter : IValueConverter
             TracerouteHopState.RateLimited => Strings.TracerouteHopStateRateLimitedMessage,
             TracerouteHopState.NoReply => Strings.TracerouteHopStateNoReplyMessage,
             TracerouteHopState.Down => Strings.TracerouteHopStateDownMessage,
+            TracerouteHopState.Unreachable => Strings.TracerouteHopStateUnreachableMessage,
             _ => null
         };
     }
