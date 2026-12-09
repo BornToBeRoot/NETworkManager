@@ -178,7 +178,8 @@ public class TracerouteViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Gets or sets the list of currently selected traceroute result hops (for multi-selection).
+    /// Gets or sets the list of currently selected traceroute result hops (for multi-selection). Observable: the map
+    /// highlights the selected hops (the data grid changes the list in place).
     /// </summary>
     public IList SelectedResults
     {
@@ -191,7 +192,7 @@ public class TracerouteViewModel : ViewModelBase
             field = value;
             OnPropertyChanged();
         }
-    } = new ArrayList();
+    } = new ObservableCollection<TracerouteHopViewModel>();
 
     private bool _ipGeolocationRateLimitIsReached;
 
