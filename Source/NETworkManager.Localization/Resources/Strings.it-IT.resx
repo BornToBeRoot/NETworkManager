@@ -1631,10 +1631,10 @@ Cerca per tag con "tag = xxx".</value>
     <value>Porta destinazione non raggiungibile.</value>
   </data>
   <data name="IPStatus_DestinationProtocolUnreachable" xml:space="preserve">
-    <value>Destination protocol unreachable.</value>
+    <value>Protocollo destinazione non raggiungibile.</value>
   </data>
   <data name="IPStatus_DestinationUnreachable" xml:space="preserve">
-    <value>Destination unreachable.</value>
+    <value>Destinazione non raggiungibile.</value>
   </data>
   <data name="IPStatus_Success" xml:space="preserve">
     <value>Completato</value>
@@ -6183,15 +6183,15 @@ Vuoi chiudere tutti gli host?</value>
     <value>Usato per i controlli HTTP(S): se il protocollo del profilo o del suo gruppo è HTTP(S), o se non è impostato alcun protocollo e l'input del monitor ping è HTTP(S).</value>
   </data>
   <data name="HelpMessage_TracerouteCheckIPGeolocation" xml:space="preserve">
-    <value>Requests the location and the internet provider of every public hop from ip-api.com. ip-api.com receives the IP addresses of the hops (http, not encrypted).</value>
+    <value>Richiede la posizione e il provider internet di ogni hop pubblico da ip-api.com. ip-api.com riceve gli indirizzi IP degli hop (http, non crittografati).</value>
   </data>
   <data name="IPStatus_PacketTooBig" xml:space="preserve">
-    <value>Packet too big.</value>
+    <value>Pacchetto troppo grande.</value>
   </data>
   <data name="IPStatus_ParameterProblem" xml:space="preserve">
-    <value>Parameter problem.</value>
+    <value>Problema di parametro.</value>
   </data>
   <data name="IPStatus_DestinationScopeMismatch" xml:space="preserve">
-    <value>Destination scope mismatch.</value>
+    <value>Mancata corrispondenza ambito destinazione.</value>
   </data>
 </root>
