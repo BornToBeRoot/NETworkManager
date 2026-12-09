@@ -162,9 +162,10 @@ public sealed class TracerouteMonitor
 
         OnHopsDiscovered(new TracerouteHopsDiscoveredArgs(hops, discoveryResult));
 
-        // The ping of the discovery is the first one of each hop
+        // The ping of the discovery is the first one of each hop (a failed ping with its error, like the later ones)
         for (var i = 0; i < hopProbes.Length; i++)
-            OnSampleReceived(new TracerouteSampleReceivedArgs(i + 1, hopProbes[i], timestamp));
+            OnSampleReceived(new TracerouteSampleReceivedArgs(i + 1, hopProbes[i], timestamp,
+                tasks[i].IsFaulted ? tasks[i].Exception?.GetBaseException() : null));
 
         // Hostname and IP geolocation of each address once, in the order of the hops
         foreach (var hop in hops.Where(x => x.IPAddress != null && _knownAddresses.TryAdd(x.IPAddress, 0)))
