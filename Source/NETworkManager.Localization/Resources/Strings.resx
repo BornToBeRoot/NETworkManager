@@ -778,7 +778,7 @@
     <value>Authorities</value>
   </data>
   <data name="AutomaticallyUpdateEvery" xml:space="preserve">
-    <value>Automatically update every</value>
+    <value>Update every</value>
   </data>
   <data name="Back" xml:space="preserve">
     <value>back</value>
@@ -4027,7 +4027,7 @@ Right-click for more options.</value>
     <value>Next scan in {0}</value>
   </data>
   <data name="AutomaticallyScanEvery" xml:space="preserve">
-    <value>Automatically scan every</value>
+    <value>Scan every</value>
   </data>
   <data name="ShowNotificationPopupOnChanges" xml:space="preserve">
     <value>Show notification popup on changes</value>
@@ -4036,7 +4036,7 @@ Right-click for more options.</value>
     <value>Play sound on changes</value>
   </data>
   <data name="HelpMessage_ScanChangesNotification" xml:space="preserve">
-    <value>Only when the scan is repeated automatically ("Automatically scan every"): one notification per scan with the changes since the previous scan.</value>
+    <value>Only when the scan is repeated automatically ("Scan every"): one notification per scan with the changes since the previous scan.</value>
   </data>
   <data name="FailedToLoadHostsFileMessage" xml:space="preserve">
     <value>Failed to load hosts file: {0}</value>
@@ -5464,7 +5464,7 @@ Do you want to start the scan?</value>
     <value>Previously: {0}</value>
   </data>
   <data name="HelpMessage_WiFiChangesNotification" xml:space="preserve">
-    <value>Only when the networks are scanned automatically ("Automatically update every") and WiFi is shown: one notification per scan with the changes since the previous scan of the adapter.</value>
+    <value>Only when the networks are scanned automatically ("Update every") and WiFi is shown: one notification per scan with the changes since the previous scan of the adapter.</value>
   </data>
   <data name="Tabs" xml:space="preserve">
     <value>Tabs</value>
@@ -6148,5 +6148,8 @@ Do you want to close all hosts?</value>
   </data>
   <data name="StoppedAtX" xml:space="preserve">
     <value>Stopped at {0}</value>
+  </data>
+  <data name="ShowOrHideHostsWithThisStatus" xml:space="preserve">
+    <value>Show or hide the hosts with this status</value>
   </data>
 </root>

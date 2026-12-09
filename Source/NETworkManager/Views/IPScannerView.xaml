@@ -365,108 +365,101 @@
                        Visibility="{Binding IsStatusMessageDisplayed, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
                        Margin="0,10,0,0" />
         </Grid>
-        <!-- Header of the result: "Last scan at" / countdown (trimmed first if the header is narrow), repeat and search -->
-        <Grid Grid.Row="2">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <TextBlock Grid.Column="0"
+        <!-- Header of the result: the counters (once a scan was started) right of "Result" or, if the header is too narrow,
+             on a second line (ResultHeaderPanel); "Last scan at" / countdown is trimmed first; repeat and search on the right.
+             Status dots like the summary of the Ping Monitor -->
+        <icons:ResultHeaderPanel Grid.Row="2" Margin="0,0,0,10">
+            <TextBlock icons:ResultHeaderPanel.Slot="Title"
                        Style="{StaticResource HeaderTextBlock}"
                        Text="{x:Static localization:Strings.Result}" />
-            <internalControls:RefreshStatusControl Grid.Column="1"
+            <StackPanel icons:ResultHeaderPanel.Slot="Summary"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Center"
+                        Visibility="{Binding Path=HostsToScan, Converter={StaticResource IntNotZeroToVisibilityCollapsedConverter}}">
+                <Ellipse Style="{StaticResource StatusDot}"
+                         Tag="{x:Static icons:StatusLevel.Success}"
+                         Margin="0,0,5,0" />
+                <TextBlock Style="{StaticResource DefaultTextBlock}"
+                           Foreground="{DynamicResource MahApps.Brushes.Gray5}">
+                    <TextBlock.Text>
+                        <Binding Path="HostsUp" StringFormat="{x:Static localization:Strings.XUp}" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <TextBlock Text="·"
+                           Style="{StaticResource DefaultTextBlock}"
+                           Foreground="{DynamicResource MahApps.Brushes.Gray5}"
+                           Margin="6,0,6,0" />
+                <Ellipse Style="{StaticResource StatusDot}"
+                         Tag="{x:Static icons:StatusLevel.Error}"
+                         Margin="0,0,5,0" />
+                <TextBlock Style="{StaticResource DefaultTextBlock}"
+                           Foreground="{DynamicResource MahApps.Brushes.Gray5}">
+                    <TextBlock.Text>
+                        <Binding Path="HostsDown" StringFormat="{x:Static localization:Strings.XDown}" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <!-- Changes since the previous scan of the same input (MAC changed only if there are any) -->
+                <StackPanel Orientation="Horizontal"
+                            Visibility="{Binding HasComparison, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="·"
+                                   Style="{StaticResource DefaultTextBlock}"
+                                   Foreground="{DynamicResource MahApps.Brushes.Gray5}"
+                                   Margin="6,0,6,0" />
+                        <TextBlock Style="{StaticResource DefaultTextBlock}"
+                                   Foreground="{DynamicResource MahApps.Brushes.Gray5}">
+                            <TextBlock.Text>
+                                <Binding Path="HostsNew" StringFormat="{x:Static localization:Strings.XNew}" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="·"
+                                   Style="{StaticResource DefaultTextBlock}"
+                                   Foreground="{DynamicResource MahApps.Brushes.Gray5}"
+                                   Margin="6,0,6,0" />
+                        <TextBlock Style="{StaticResource DefaultTextBlock}"
+                                   Foreground="{DynamicResource MahApps.Brushes.Gray5}">
+                            <TextBlock.Text>
+                                <Binding Path="HostsGone" StringFormat="{x:Static localization:Strings.XGone}" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Visibility="{Binding HostsMACChanged, Converter={StaticResource IntNotZeroToVisibilityCollapsedConverter}}">
+                        <TextBlock Text="·"
+                                   Style="{StaticResource DefaultTextBlock}"
+                                   Foreground="{DynamicResource MahApps.Brushes.Gray5}"
+                                   Margin="6,0,6,0" />
+                        <TextBlock Style="{StaticResource DefaultTextBlock}"
+                                   Foreground="{DynamicResource MahApps.Brushes.Gray5}">
+                            <TextBlock.Text>
+                                <Binding Path="HostsMACChanged" StringFormat="{x:Static localization:Strings.XMACChanged}" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+            <internalControls:RefreshStatusControl icons:ResultHeaderPanel.Slot="Fill"
+                                                   HorizontalAlignment="Right"
                                                    LastRefreshTime="{Binding LastScanTime}"
                                                    LastRefreshFormat="{x:Static localization:Strings.LastScanAtX}"
                                                    RemainingTime="{Binding Repeat.Timer.RemainingTime}"
                                                    RemainingTimeFormat="{x:Static localization:Strings.NextScanInX}"
-                                                   IsRefreshing="{Binding IsRunning}"
-                                                   HorizontalAlignment="Right"
-                                                   Margin="20,0,0,0" />
-            <StackPanel Grid.Column="2"
+                                                   IsRefreshing="{Binding IsRunning}" />
+            <StackPanel icons:ResultHeaderPanel.Slot="Tools"
                         Orientation="Horizontal"
                         VerticalAlignment="Center">
                 <internalControls:AutoRefreshControl IsChecked="{Binding Repeat.IsEnabled}"
                                                      ItemsSource="{Binding Repeat.Times}"
                                                      SelectedItem="{Binding Repeat.SelectedTime}"
-                                                     Text="{x:Static localization:Strings.AutomaticallyScanEvery}"
-                                                     Margin="20,0,0,0" />
+                                                     Text="{x:Static localization:Strings.AutomaticallyScanEvery}" />
                 <TextBox Width="250"
                          Margin="20,0,0,0"
                          Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}"
                          wpfHelpers:SearchTextBoxHelper.EnterCommand="{Binding ApplySearchCommand}"
                          Style="{StaticResource SearchTextBox}" />
             </StackPanel>
-        </Grid>
-        <!-- Counters (once a scan was started) on their own line, the changes since the last scan don't fit into the header.
-             Status dots like the summary of the Ping Monitor: up green, down red -->
-        <StackPanel Grid.Row="3"
-                    Orientation="Horizontal"
-                    Margin="0,0,0,10"
-                    Visibility="{Binding Path=HostsToScan, Converter={StaticResource IntNotZeroToVisibilityCollapsedConverter}}">
-            <Ellipse Style="{StaticResource StatusDot}"
-                     Tag="{x:Static icons:StatusLevel.Success}"
-                     Margin="0,0,5,0" />
-            <TextBlock Style="{StaticResource DefaultTextBlock}"
-                       Foreground="{DynamicResource MahApps.Brushes.Gray5}">
-                <TextBlock.Text>
-                    <Binding Path="HostsUp" StringFormat="{x:Static localization:Strings.XUp}" />
-                </TextBlock.Text>
-            </TextBlock>
-            <TextBlock Text="·"
-                       Style="{StaticResource DefaultTextBlock}"
-                       Foreground="{DynamicResource MahApps.Brushes.Gray5}"
-                       Margin="6,0,6,0" />
-            <Ellipse Style="{StaticResource StatusDot}"
-                     Tag="{x:Static icons:StatusLevel.Error}"
-                     Margin="0,0,5,0" />
-            <TextBlock Style="{StaticResource DefaultTextBlock}"
-                       Foreground="{DynamicResource MahApps.Brushes.Gray5}">
-                <TextBlock.Text>
-                    <Binding Path="HostsDown" StringFormat="{x:Static localization:Strings.XDown}" />
-                </TextBlock.Text>
-            </TextBlock>
-            <!-- Changes since the previous scan of the same input (MAC changed only if there are any) -->
-            <StackPanel Orientation="Horizontal"
-                        Visibility="{Binding HasComparison, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="·"
-                               Style="{StaticResource DefaultTextBlock}"
-                               Foreground="{DynamicResource MahApps.Brushes.Gray5}"
-                               Margin="6,0,6,0" />
-                    <TextBlock Style="{StaticResource DefaultTextBlock}"
-                               Foreground="{DynamicResource MahApps.Brushes.Gray5}">
-                        <TextBlock.Text>
-                            <Binding Path="HostsNew" StringFormat="{x:Static localization:Strings.XNew}" />
-                        </TextBlock.Text>
-                    </TextBlock>
-                </StackPanel>
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="·"
-                               Style="{StaticResource DefaultTextBlock}"
-                               Foreground="{DynamicResource MahApps.Brushes.Gray5}"
-                               Margin="6,0,6,0" />
-                    <TextBlock Style="{StaticResource DefaultTextBlock}"
-                               Foreground="{DynamicResource MahApps.Brushes.Gray5}">
-                        <TextBlock.Text>
-                            <Binding Path="HostsGone" StringFormat="{x:Static localization:Strings.XGone}" />
-                        </TextBlock.Text>
-                    </TextBlock>
-                </StackPanel>
-                <StackPanel Orientation="Horizontal" Visibility="{Binding HostsMACChanged, Converter={StaticResource IntNotZeroToVisibilityCollapsedConverter}}">
-                    <TextBlock Text="·"
-                               Style="{StaticResource DefaultTextBlock}"
-                               Foreground="{DynamicResource MahApps.Brushes.Gray5}"
-                               Margin="6,0,6,0" />
-                    <TextBlock Style="{StaticResource DefaultTextBlock}"
-                               Foreground="{DynamicResource MahApps.Brushes.Gray5}">
-                        <TextBlock.Text>
-                            <Binding Path="HostsMACChanged" StringFormat="{x:Static localization:Strings.XMACChanged}" />
-                        </TextBlock.Text>
-                    </TextBlock>
-                </StackPanel>
-            </StackPanel>
-        </StackPanel>
+        </icons:ResultHeaderPanel>
         <controls:MultiSelectDataGrid x:Name="DataGridResults"
                                       Grid.Column="0" Grid.Row="4"
                                       ItemsSource="{Binding Path=ResultsView}"

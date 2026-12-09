@@ -176,6 +176,10 @@ Reference: `HostsFileEditorView.xaml`, `FirewallView.xaml`.
 
 - Tool view: `Grid Margin="10"`, 10px spacer rows/columns. Header row: `HeaderTextBlock` left, refresh
   (`CleanButton` with `ReloadAnimationHelper.IsReloading`) and search (`SearchTextBox`, width 250) right.
+- Header of a result with counters (IP Scanner, Port Scanner, WiFi, Ping Monitor): `icons:ResultHeaderPanel` with
+  `ResultHeaderPanel.Slot` Title / Summary (counters, `StatusDot` + gray text, `·` between) / Fill (`RefreshStatusControl`,
+  trimmed first) / Tools. The counters are right of the title and move to a second line only if the header is too
+  narrow - never trimmed. Counters that filter the list: `StatusFilterToggleButton` (Ping Monitor).
 - Search box (`SearchTextBox`): filters while typing. Lists that can be large or slow to filter use a delay
   (`DispatcherTimer` with `GlobalStaticConfiguration.SearchDispatcherTimerTimeSpan`, reference: `FirewallViewModel`),
   short fixed lists filter on every key press. `Enter` only filters: `wpfHelpers:SearchTextBoxHelper.EnterCommand`

@@ -1618,7 +1618,7 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Automatically scan every.
+        ///   Looks up a localized string similar to Scan every.
         /// </summary>
         public static string AutomaticallyScanEvery {
             get {
@@ -1627,7 +1627,7 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Automatically update every.
+        ///   Looks up a localized string similar to Update every.
         /// </summary>
         public static string AutomaticallyUpdateEvery {
             get {
@@ -7036,7 +7036,7 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Only when the scan is repeated automatically (&quot;Automatically scan every&quot;): one notification per scan with the changes since the previous scan..
+        ///   Looks up a localized string similar to Only when the scan is repeated automatically (&quot;Scan every&quot;): one notification per scan with the changes since the previous scan..
         /// </summary>
         public static string HelpMessage_ScanChangesNotification {
             get {
@@ -7166,7 +7166,7 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Only when the networks are scanned automatically (&quot;Automatically update every&quot;) and WiFi is shown: one notification per scan with the changes since the previous scan of the adapter..
+        ///   Looks up a localized string similar to Only when the networks are scanned automatically (&quot;Update every&quot;) and WiFi is shown: one notification per scan with the changes since the previous scan of the adapter..
         /// </summary>
         public static string HelpMessage_WiFiChangesNotification {
             get {
@@ -15085,6 +15085,15 @@ namespace NETworkManager.Localization.Resources {
         public static string ShowOnlyMostCommonQueryTypes {
             get {
                 return ResourceManager.GetString("ShowOnlyMostCommonQueryTypes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show or hide the hosts with this status.
+        /// </summary>
+        public static string ShowOrHideHostsWithThisStatus {
+            get {
+                return ResourceManager.GetString("ShowOrHideHostsWithThisStatus", resourceCulture);
             }
         }
         

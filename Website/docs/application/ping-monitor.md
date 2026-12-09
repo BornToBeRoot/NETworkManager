@@ -51,11 +51,11 @@ The header above the hosts:
 
 | Element | Description |
 | ------- | ----------- |
-| **Up** / **Down** / **Paused** | Shows only the hosts with the checked status, e.g. only **Down** (updated when a host changes its status) |
+| `12 Hosts · ● 10 Up · ● 1 Down · ● 1 Paused` | Summary of all hosts (on a second line if the window is too narrow). Click a status to show / hide its hosts, e.g. only **Down** (shown dimmed when hidden; updated when a host changes its status) |
 | **Search** | Shows only the hosts whose title, IP address, hostname, group or check (e.g. `443/tcp`) contains the text |
 | **⋮** | **Resume all** / **Pause all**, **Expand all** / **Collapse all** (charts of the shown hosts), **Close all** |
 
-Below the header and in every group header: `12 Hosts · ● 10 Up · ● 1 Down · ● 1 Paused`. The filter only hides hosts: hidden hosts keep being pinged and notified, and the summaries count all hosts. If nothing matches, click **Nothing found!** to clear the filter.
+Every group header shows the same summary for its hosts. The filter only hides hosts: hidden hosts keep being pinged and notified, and the summaries count all hosts. If nothing matches, click **Nothing found!** to clear the filter.
 
 The **⋮** of a group header (or a right-click on it) opens the same actions for the group: **Start group**, **Pause group**, **Expand all** / **Collapse all**, **Close group**.
 

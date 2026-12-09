@@ -58,6 +58,7 @@ Release date: **xx.xx.2026**
 
 - A URL pasted or dropped into a host input (tools, connect dialogs, profiles, hosts file entries) is converted to its host, e.g. `https://borntoberoot.net/docs` → `borntoberoot.net`. The run command does the same for commands that take a host (e.g. `trace https://borntoberoot.net/docs`). [#3759](https://github.com/BornToBeRoot/NETworkManager/pull/3759)
 - Chevrons of collapsible sections and rows point right when collapsed and down when expanded (before: up / down). [#3708](https://github.com/BornToBeRoot/NETworkManager/issues/3708)
+- **IP Scanner**, **Port Scanner**, **WiFi** and **Ping Monitor** show their counters next to the result header (on a second line only if the window is too narrow), so the list gets more room; **Automatically scan every** / **Automatically update every** are now **Scan every** / **Update every**. In the **Ping Monitor**, a click on a counter (e.g. **● 1 Down**) shows / hides the hosts with this status (replaces the **Up** / **Down** / **Paused** checkboxes). [#3708](https://github.com/BornToBeRoot/NETworkManager/issues/3708)
 
 **Network Interface**
 
