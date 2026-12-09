@@ -296,7 +296,9 @@ public partial class TracerouteMapControl
         foreach (var marker in _markers)
         {
             marker.IsSelected = marker.Hops.Any(selected.Contains);
-            marker.SetHighlighted(false);
+
+            // A hovered marker keeps its ring (e.g. a row is clicked, or a redraw while the mouse is over it)
+            marker.SetHighlighted(marker.HitTarget.IsMouseOver);
         }
     }
 
