@@ -336,7 +336,8 @@ public partial class TracerouteMapControl
     // Last hop on the map, the hops after it fade in (see FadeIn)
     private readonly HashSet<int> _drawnHops = [];
 
-    // Highlight callbacks of the two markers of the hovered arrow (see ApplySelection)
+    // Highlight callbacks of the markers highlighted by a hovered arrow or the neighbours of a hovered marker (see
+    // ApplySelection)
     private Action<bool>[] _arrowHighlightedMarkers = [];
 
     private static readonly Duration FadeInDuration = new(TimeSpan.FromMilliseconds(200));
@@ -729,14 +730,20 @@ public partial class TracerouteMapControl
 
             var hitTarget = markerHitTargets[i];
 
+            // The neighbours highlighted by the arrows keep their ring when the selection changes (see ApplySelection)
+            var neighbours = new[] { i > 0 ? markerHighlighters[i - 1] : null, i < groups.Count - 1 ? markerHighlighters[i + 1] : null }
+                .Where(x => x != null).ToArray();
+
             hitTarget.MouseEnter += (_, _) =>
             {
+                _arrowHighlightedMarkers = neighbours;
                 incoming?.Invoke(true);
                 outgoing?.Invoke(true);
             };
 
             hitTarget.MouseLeave += (_, _) =>
             {
+                _arrowHighlightedMarkers = [];
                 incoming?.Invoke(false);
                 outgoing?.Invoke(false);
             };

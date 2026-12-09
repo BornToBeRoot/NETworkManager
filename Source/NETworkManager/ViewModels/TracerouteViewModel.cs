@@ -1268,7 +1268,10 @@ public class TracerouteViewModel : ViewModelBase
             if (e.LastHop is { } lastHop)
             {
                 for (var i = Results.Count - 1; i >= 0 && Results[i].Info.Hop > lastHop; i--)
+                {
+                    Results[i].Close();
                     Results.RemoveAt(i);
+                }
             }
 
             if (e.IsCanceled)
