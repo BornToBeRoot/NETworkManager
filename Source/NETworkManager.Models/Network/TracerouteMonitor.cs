@@ -249,24 +249,19 @@ public sealed class TracerouteMonitor
     }
 
     /// <summary>
-    ///     Gets whether the address must be looked up: new, or its IP geolocation is missing and can be checked again (a
-    ///     run lasts until it's stopped). Marks it as being looked up.
+    ///     Gets whether the address must be looked up, see <see cref="TracerouteMonitorHelper.TryStartLookup" />.
     /// </summary>
     /// <param name="address">Address that answered.</param>
-    /// <param name="isRetry">Only the IP geolocation is checked again (the hostname is already known).</param>
+    /// <param name="isRetry">
+    ///     Only the IP geolocation is checked again (the hostname is already known; after a failed first lookup it is
+    ///     resolved again).
+    /// </param>
     private bool TryStartLookup(IPAddress address, out bool isRetry)
     {
         isRetry = _hostnameKnown.ContainsKey(address);
 
-        // Nothing to look up (like the trace): no event that changes nothing
-        if (!_options.ResolveHostname && !_options.CheckIPApiIPGeolocation)
-            return false;
-
-        if (_knownAddresses.TryAdd(address, DateTime.MaxValue))
-            return true;
-
-        return _knownAddresses.TryGetValue(address, out var retryAt) && retryAt <= DateTime.UtcNow &&
-               _knownAddresses.TryUpdate(address, DateTime.MaxValue, retryAt);
+        return TracerouteMonitorHelper.TryStartLookup(_knownAddresses, address, _options.ResolveHostname,
+            _options.CheckIPApiIPGeolocation, DateTime.UtcNow);
     }
 
     /// <summary>

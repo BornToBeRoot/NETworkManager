@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
@@ -187,5 +189,72 @@ public class TracerouteMonitorHelperTests
         var probe = new TracerouteProbe(status, address == null ? null : IPAddress.Parse(address), 10);
 
         Assert.Equal(expected, TracerouteMonitorHelper.IsRouteEnd(probe, IPAddress.Parse("1.1.1.1")));
+    }
+
+    [Fact]
+    public void RouterWithoutReplyBeforeLessLossIsNoReply()
+    {
+        // Hop 1 never answers, the destination loses 25 %: hop 1 forwards (no reply of its own), the loss is on the path
+        var states = GetStates([Hop(false, false, false, false), Hop(true, false, true, true)]);
+
+        Assert.Equal([TracerouteHopState.NoReply, TracerouteHopState.Loss], states);
+    }
+
+    [Fact]
+    public void RateLimitingIsDecidedByAFollowingHopWithoutLoss()
+    {
+        // Hop 2 has no loss, the loss of the destination starts after it: hop 1 only limits its replies
+        var states = GetStates([Hop(true, false), Hop(true, true), Hop(true, false)]);
+
+        Assert.Equal([TracerouteHopState.RateLimited, TracerouteHopState.Ok, TracerouteHopState.Loss], states);
+    }
+
+    [Fact]
+    public void SingleHop()
+    {
+        Assert.Equal([TracerouteHopState.Ok], GetStates([Hop(true, true)]));
+        Assert.Equal([TracerouteHopState.Loss], GetStates([Hop(true, false)]));
+        Assert.Equal([TracerouteHopState.Down], GetStates([Hop(false, false)]));
+    }
+
+    [Fact]
+    public void TryStartLookupOnlyForANewAddress()
+    {
+        var lookups = new ConcurrentDictionary<IPAddress, DateTime>();
+        var now = DateTime.UtcNow;
+
+        Assert.True(TracerouteMonitorHelper.TryStartLookup(lookups, Router1, true, false, now));
+
+        // Running (or done without retry): not again
+        Assert.False(TracerouteMonitorHelper.TryStartLookup(lookups, Router1, true, false, now));
+
+        // Only one of the lookups is enough
+        Assert.True(TracerouteMonitorHelper.TryStartLookup(lookups, Router2, false, true, now));
+    }
+
+    [Fact]
+    public void TryStartLookupWithoutLookupsIsFalse()
+    {
+        var lookups = new ConcurrentDictionary<IPAddress, DateTime>();
+
+        Assert.False(TracerouteMonitorHelper.TryStartLookup(lookups, Router1, false, false, DateTime.UtcNow));
+        Assert.Empty(lookups);
+    }
+
+    [Fact]
+    public void TryStartLookupAgainAfterTheRetryTime()
+    {
+        var lookups = new ConcurrentDictionary<IPAddress, DateTime>();
+        var now = DateTime.UtcNow;
+
+        // The IP geolocation failed: checked again in a minute
+        lookups[Router1] = now.AddMinutes(1);
+
+        Assert.False(TracerouteMonitorHelper.TryStartLookup(lookups, Router1, true, true, now));
+        Assert.True(TracerouteMonitorHelper.TryStartLookup(lookups, Router1, true, true, now.AddMinutes(1)));
+
+        // Only one retry at the same time
+        Assert.False(TracerouteMonitorHelper.TryStartLookup(lookups, Router1, true, true, now.AddMinutes(2)));
+        Assert.Equal(DateTime.MaxValue, lookups[Router1]);
     }
 }

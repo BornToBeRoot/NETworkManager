@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Net;
 using System.Net.NetworkInformation;
@@ -9,6 +11,31 @@ namespace NETworkManager.Models.Network;
 /// </summary>
 public static class TracerouteMonitorHelper
 {
+    /// <summary>
+    ///     Gets whether an address must be looked up (hostname, IP geolocation): new, or its IP geolocation is missing
+    ///     and the time to check it again has come (a run lasts until it's stopped). Marks it as being looked up
+    ///     (<see cref="DateTime.MaxValue" />) until the lookup sets the time of the next check. Nothing is looked up if
+    ///     hostname and IP geolocation are both off (like the trace: no event that changes nothing).
+    /// </summary>
+    /// <param name="lookups">Addresses already seen, with the time (UTC) after which they can be looked up again.</param>
+    /// <param name="address">Address that answered.</param>
+    /// <param name="resolveHostname">Resolve the hostname.</param>
+    /// <param name="checkIPGeolocation">Check the IP geolocation.</param>
+    /// <param name="now">Current time (UTC).</param>
+    /// <returns><see langword="true" /> if the lookup must be started (only once at the same time).</returns>
+    public static bool TryStartLookup(ConcurrentDictionary<IPAddress, DateTime> lookups, IPAddress address,
+        bool resolveHostname, bool checkIPGeolocation, DateTime now)
+    {
+        if (!resolveHostname && !checkIPGeolocation)
+            return false;
+
+        if (lookups.TryAdd(address, DateTime.MaxValue))
+            return true;
+
+        return lookups.TryGetValue(address, out var retryAt) && retryAt <= now &&
+               lookups.TryUpdate(address, DateTime.MaxValue, retryAt);
+    }
+
     /// <summary>
     ///     Gets the address that answered a ping: a router (TTL expired), the destination (echo reply) or an "unreachable"
     ///     reply.

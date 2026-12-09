@@ -127,16 +127,26 @@ public sealed class TracerouteHopLookup(bool resolveHostname, bool checkIPGeoloc
         if (Interlocked.Exchange(ref _isPauseReported, 1) == 1)
             return TracerouteHop.GetIPGeolocationResult(null);
 
-        var cause = Volatile.Read(ref _ipGeolocationPauseCause);
+        return TracerouteHop.GetIPGeolocationResult(
+            CreatePausedResult(Volatile.Read(ref _ipGeolocationPauseCause), pause));
+    }
 
-        var result = cause is { HasError: true }
-            ? new IPGeolocationResult
+    /// <summary>
+    ///     Creates the result that reports a pause of the IP geolocation: the error that started it (a copy, without the
+    ///     IP geolocation), otherwise the rate limit with the remaining seconds (rounded up, never 0).
+    /// </summary>
+    /// <param name="cause">Result of ip-api.com that started the pause, <see langword="null" /> if unknown.</param>
+    /// <param name="pause">Remaining time of the pause.</param>
+    /// <returns>Result with the error or the rate limit.</returns>
+    public static IPGeolocationResult CreatePausedResult(IPGeolocationResult cause, TimeSpan pause)
+    {
+        if (cause is { HasError: true })
+            return new IPGeolocationResult
             {
                 HasError = true, ErrorMessage = cause.ErrorMessage, ErrorCode = cause.ErrorCode, Error = cause.Error
-            }
-            : new IPGeolocationResult(true, (int)Math.Ceiling(pause.TotalSeconds));
+            };
 
-        return TracerouteHop.GetIPGeolocationResult(result);
+        return new IPGeolocationResult(true, Math.Max(1, (int)Math.Ceiling(pause.TotalSeconds)));
     }
 
     /// <summary>
