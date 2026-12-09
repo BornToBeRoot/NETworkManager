@@ -9,7 +9,7 @@ namespace NETworkManager.Models.Network;
 
 /// <summary>
 ///     Hostname (PTR record) and IP geolocation of the hops of one trace or monitor run. After an error of ip-api.com
-///     (e.g. not reachable) or its rate limit no hop is looked up for a while: each request would wait for the timeout or
+///     (e.g. not reachable) or its rate limit no hop is looked up for a while (in all runs): each request would wait for the timeout or
 ///     fail again (see <see cref="TracerouteHop.GetIPGeolocationRetryDelay" />). The requests
 ///     to ip-api.com are sent one after the other (also of different runs): many at the same time (the hops of the
 ///     continuous mode) fail with "could not connect".
@@ -21,8 +21,9 @@ public sealed class TracerouteHopLookup(bool resolveHostname, bool checkIPGeoloc
     // One request to ip-api.com at a time, see the class
     private static readonly SemaphoreSlim IPGeolocationLock = new(1, 1);
 
-    // No IP geolocation until then (ticks of DateTime.UtcNow), set by concurrent lookups of the monitor
-    private long _ipGeolocationPausedUntil;
+    // No IP geolocation until then (ticks of DateTime.UtcNow): after an error or the rate limit, for all runs (like the
+    // lock, the requests of other tabs would fail too)
+    private static long _ipGeolocationPausedUntil;
 
     /// <summary>
     ///     Looks up the hostname and IP geolocation of a hop.
