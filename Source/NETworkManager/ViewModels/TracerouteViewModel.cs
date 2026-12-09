@@ -378,6 +378,12 @@ public class TracerouteViewModel : ViewModelBase
 
     private const string HopSortPath = "Info.Hop";
 
+    // Sort paths of the statistics of the continuous mode (e.g. Info.Statistics.PacketLoss)
+    private const string StatisticsSortPathPrefix = "Info.Statistics.";
+
+    // Order of the statistic the hop list is sorted by, null for another column (see ApplySortOrder)
+    private IComparer _statisticsComparer;
+
     #endregion
 
     #region Constructor, load settings
@@ -567,7 +573,7 @@ public class TracerouteViewModel : ViewModelBase
         else
         {
             SortPath = path;
-            SortDescending = path.StartsWith("Info.Statistics.", StringComparison.Ordinal);
+            SortDescending = path.StartsWith(StatisticsSortPathPrefix, StringComparison.Ordinal);
         }
 
         ApplySortOrder();
@@ -636,6 +642,7 @@ public class TracerouteViewModel : ViewModelBase
         IsMonitoring = false;
         StatusTime = null;
         ClearResults();
+
         IsContinuousResult = Mode == TracerouteMode.Continuous;
 
         DragablzTabItem.SetTabHeader(_tabId, Host);
@@ -830,26 +837,63 @@ public class TracerouteViewModel : ViewModelBase
         for (var i = 0; i < _monitoredHops.Length; i++)
             _monitoredHops[i].NotifyChanged(TracerouteMonitorHelper.GetHopState(statistics, i));
 
-        // Sorted by a statistic: re-sorted once per update (not live, rows would jump with every ping)
-        if (SortPath != HopSortPath)
+        // Sorted by a statistic: re-sorted once per update (not live, rows would jump with every ping), only if the order
+        // changed - a refresh creates all rows again (charts, tooltips, context menu, focus)
+        if (_statisticsComparer != null && !IsInStatisticsOrder())
             ResultsView.Refresh();
     }
 
     /// <summary>
-    ///     Sorts the hop list by <see cref="SortPath" />, then by hop.
+    ///     Sorts the hop list by <see cref="SortPath" />, then by hop. A statistic of the continuous mode with its own
+    ///     order (no reply is the worst, see <see cref="TracerouteHopStatisticsComparer" />).
     /// </summary>
     private void ApplySortOrder()
     {
         var direction = SortDescending ? ListSortDirection.Descending : ListSortDirection.Ascending;
 
+        var comparer = SortPath.StartsWith(StatisticsSortPathPrefix, StringComparison.Ordinal)
+            ? TracerouteHopStatisticsComparer.Create(SortPath[StatisticsSortPathPrefix.Length..], SortDescending)
+            : null;
+
+        _statisticsComparer = comparer == null
+            ? null
+            : Comparer<object>.Create((x, y) =>
+                comparer.Compare((x as TracerouteHopViewModel)?.Info, (y as TracerouteHopViewModel)?.Info));
+
         using (ResultsView.DeferRefresh())
         {
             ResultsView.SortDescriptions.Clear();
+
+            if (ResultsView is ListCollectionView listView)
+                listView.CustomSort = _statisticsComparer;
+
+            if (_statisticsComparer != null)
+                return;
+
             ResultsView.SortDescriptions.Add(new SortDescription(SortPath, direction));
 
             if (SortPath != HopSortPath)
                 ResultsView.SortDescriptions.Add(new SortDescription(HopSortPath, ListSortDirection.Ascending));
         }
+    }
+
+    /// <summary>
+    ///     Checks if the hops are still in the order of the statistic they are sorted by (the values change with every
+    ///     update).
+    /// </summary>
+    private bool IsInStatisticsOrder()
+    {
+        object previous = null;
+
+        foreach (var item in ResultsView)
+        {
+            if (previous != null && _statisticsComparer.Compare(previous, item) > 0)
+                return false;
+
+            previous = item;
+        }
+
+        return true;
     }
 
     /// <summary>

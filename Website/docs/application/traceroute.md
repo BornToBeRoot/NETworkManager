@@ -58,7 +58,7 @@ Every hop is a row. A click selects it; `Ctrl` / `Shift` or dragging with the le
 
 In the continuous mode, a row also shows the round-trip times as a small chart ([Chart time](#chart-time-seconds), hover for the time and round-trip time). With [Check IP geolocation](#check-ip-geolocation) enabled, a row shows the location (continent › country, **Local** for a private address), the ISP and the AS number. The arrow at the start of a row shows its details: the IP geolocation and, in the continuous mode, the addresses that answered for the hop (only shown for a hop with details: with IP geolocation or several addresses).
 
-A click on a column header sorts the hops by the column, a second click the other way around (the statistics sort the highest first). The sort is per tab and not saved; **Hop** is the order of the route.
+A click on a column header sorts the hops by the column, a second click the other way around (the statistics sort the highest first, a hop without a reply before all others). The sort is per tab and not saved; **Hop** is the order of the route.
 
 The menu (`⋮`) next to **Route** has the actions for all hops:
 
