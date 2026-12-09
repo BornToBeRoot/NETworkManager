@@ -56,21 +56,34 @@ public sealed class TracerouteHopLookup(bool resolveHostname, bool checkIPGeoloc
         {
             await IPGeolocationLock.WaitAsync(cancellationToken).ConfigureAwait(false);
 
-            try
-            {
-                // Failed while this lookup waited: no request that waits for the timeout again
-                if (!_isIPGeolocationFailed)
-                {
-                    ipGeolocationResult = await IPGeolocationService.GetInstance()
-                        .GetIPGeolocationAsync($"{ipAddress}").WaitAsync(cancellationToken).ConfigureAwait(false);
-
-                    if (ipGeolocationResult.HasError)
-                        _isIPGeolocationFailed = true;
-                }
-            }
-            finally
+            // Failed while this lookup waited: no request that waits for the timeout again
+            if (_isIPGeolocationFailed)
             {
                 IPGeolocationLock.Release();
+            }
+            else
+            {
+                Task<IPGeolocationResult> request;
+
+                try
+                {
+                    request = IPGeolocationService.GetInstance().GetIPGeolocationAsync($"{ipAddress}");
+                }
+                catch
+                {
+                    IPGeolocationLock.Release();
+                    throw;
+                }
+
+                // Released when the request has ended, not when the lookup is canceled: the request can't be canceled
+                // and runs on (until its timeout), the next one must not be sent at the same time
+                _ = request.ContinueWith(_ => IPGeolocationLock.Release(), CancellationToken.None,
+                    TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
+
+                ipGeolocationResult = await request.WaitAsync(cancellationToken).ConfigureAwait(false);
+
+                if (ipGeolocationResult.HasError)
+                    _isIPGeolocationFailed = true;
             }
         }
 
