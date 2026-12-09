@@ -80,9 +80,10 @@ public static class TracerouteMonitorHelper
     }
 
     /// <summary>
-    ///     Gets the state of a hop. Loss on a hop that a following hop doesn't have (fewer lost pings) is not a problem
-    ///     of the path: routers limit their ICMP replies (control plane) but forward the traffic. Loss that continues to
-    ///     the following hops is a problem from the hop where it starts.
+    ///     Gets the state of a hop. Loss on a hop that a following hop doesn't have (no lost pings) is not a problem of
+    ///     the path: routers limit their ICMP replies (control plane) but forward the traffic. Loss that continues to
+    ///     the following hops (also less of it, e.g. 40 % here and 20 % on all following hops) is a problem from the hop
+    ///     where it starts.
     /// </summary>
     /// <param name="hops">Statistics of all hops, the first is hop 1.</param>
     /// <param name="index">Index of the hop.</param>
@@ -108,6 +109,18 @@ public static class TracerouteMonitorHelper
             break;
         }
 
+        // Forwarded without loss (a following hop has none): the loss of this hop is only its rate limiting
+        var isForwardedWithoutLoss = false;
+
+        for (var i = index + 1; i < hops.Count; i++)
+        {
+            if (hops[i].Sent == 0 || hops[i].Lost != 0)
+                continue;
+
+            isForwardedWithoutLoss = true;
+            break;
+        }
+
         if (hop.Received == 0)
         {
             // Answered with an error (e.g. destination unreachable): not silent
@@ -117,6 +130,6 @@ public static class TracerouteMonitorHelper
             return isForwarded ? TracerouteHopState.NoReply : TracerouteHopState.Down;
         }
 
-        return isForwarded ? TracerouteHopState.RateLimited : TracerouteHopState.Loss;
+        return isForwardedWithoutLoss ? TracerouteHopState.RateLimited : TracerouteHopState.Loss;
     }
 }

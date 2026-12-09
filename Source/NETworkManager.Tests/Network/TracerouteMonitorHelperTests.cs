@@ -128,6 +128,18 @@ public class TracerouteMonitorHelperTests
     }
 
     [Fact]
+    public void LossThatContinuesWithLessLossIsLoss()
+    {
+        // Hop 2 loses 50 %, the following hops 25 %: part of its loss is rate limiting, but the traffic is lost too
+        var states = GetStates([Hop(true, true, true, true), Hop(true, false, true, false), Hop(true, false, true, true),
+            Hop(true, true, false, true)]);
+
+        Assert.Equal(
+            [TracerouteHopState.Ok, TracerouteHopState.Loss, TracerouteHopState.Loss, TracerouteHopState.Loss],
+            states);
+    }
+
+    [Fact]
     public void RouterThatNeverAnswersIsNoReply()
     {
         var states = GetStates([Hop(true), Hop(false, false), Hop(true, true)]);

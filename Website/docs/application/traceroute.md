@@ -42,8 +42,8 @@ The dot next to a hop shows its state (details in the tooltip):
 | State | Description |
 |-------|-------------|
 | Green | No packet loss |
-| Gray | Loss **only on this hop** (a following hop has less): the router limits its ICMP replies (rate limiting) or doesn't answer at all, but forwards the traffic - not a problem of the path |
-| Orange | Packet loss that continues to the following hops - the problem starts at this hop |
+| Gray | Loss **only on this hop** (a following hop has none): the router limits its ICMP replies (rate limiting) or doesn't answer at all, but forwards the traffic - not a problem of the path |
+| Orange | Packet loss that continues to the following hops (also if they lose less) - the problem starts at this hop |
 | Red | No replies, also not from the following hops, or only error replies (e.g. destination unreachable): the path ends at this hop |
 
 :::note
@@ -297,4 +297,4 @@ Show the details of a hop (IP geolocation, addresses) when it is added. **Expand
 - A hop without hostname has no `PTR` record in DNS.
 - The geolocation is only looked up for public IP addresses (not for private ones, shown as **Local**). The requests are sent one after the other. The free endpoint of `ip-api.com` allows 45 requests per minute: the lookups stop shortly before the limit and continue after it is reset, so on long or repeated traces some hops have no geolocation (and no marker on the map). It is only used if [Check IP geolocation](#check-ip-geolocation) is enabled; the request is sent via `http`.
 - The route may differ for every probe (load balancing). A trace shows one address per hop; the continuous mode lists all addresses that answered for a hop in its details.
-- In the continuous mode, loss on a single hop that the following hops don't have is ICMP rate limiting of the router, not loss of the traffic (gray dot). Only loss that continues to the destination is a problem.
+- In the continuous mode, loss on a single hop that a following hop doesn't have at all is ICMP rate limiting of the router, not loss of the traffic (gray dot). Only loss that continues to the destination is a problem.
