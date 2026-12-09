@@ -637,13 +637,9 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
         ResultsView = CollectionViewSource.GetDefaultView(Results);
         ResultsView.GroupDescriptions.Add(new PropertyGroupDescription(nameof(PortScannerPortInfo.HostAsString)));
 
-        // Sort by IP address and port - results are added in the order the ports are finished
-        ((ListCollectionView)ResultsView).CustomSort = Comparer<PortScannerPortInfo>.Create((x, y) =>
-        {
-            var result = IPAddressHelper.CompareIPAddresses(x.IPAddress, y.IPAddress);
-
-            return result != 0 ? result : x.Port.CompareTo(y.Port);
-        });
+        // Sort by IP address and port - results are added in the order the ports are finished (a column sorts the ports
+        // of each host, see PortScannerView.DataGrid_OnSorting)
+        ((ListCollectionView)ResultsView).CustomSort = PortScannerResultSort.Create();
 
         // Results don't change after they were added, no live filtering needed
         ResultsView.Filter = o =>

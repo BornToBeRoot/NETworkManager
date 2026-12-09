@@ -87,6 +87,71 @@
         </Setter>
     </Style>
 
+    <!--
+        Group of a list (e.g. a host of the Port Scanner): the header looks like a row with a light background (chevron in
+        the first 32 wide column like ListDataGridDetailsToggleButton, a click on the header expands / collapses), the
+        rows below start after the chevron (the grid has an empty first column, 32 wide), a gap between the groups.
+        Root of the template of the GroupItem: Header = content of the header, Content = ItemsPresenter.
+    -->
+    <Style x:Key="ListDataGridGroupExpander" TargetType="{x:Type Expander}">
+        <Setter Property="IsExpanded" Value="True" />
+        <Setter Property="Margin" Value="0,0,0,6" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Expander}">
+                    <StackPanel>
+                        <ToggleButton Focusable="False" Cursor="Hand"
+                                      IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                      Content="{TemplateBinding Header}"
+                                      ContentTemplate="{TemplateBinding HeaderTemplate}">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                    <Border MinHeight="36"
+                                            Background="{DynamicResource MahApps.Brushes.Window.Background}"
+                                            BorderBrush="{DynamicResource Brushes.Surface.Border}"
+                                            BorderThickness="0,0,0,1">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="32" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Rectangle x:Name="Chevron" Width="16" Height="16"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                       Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                                                <Rectangle.OpacityMask>
+                                                    <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=ChevronRight}" />
+                                                </Rectangle.OpacityMask>
+                                            </Rectangle>
+                                            <ContentPresenter Grid.Column="1" VerticalAlignment="Center" />
+                                        </Grid>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsChecked" Value="True">
+                                            <Setter TargetName="Chevron" Property="OpacityMask">
+                                                <Setter.Value>
+                                                    <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=ChevronDown}" />
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Trigger>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="Chevron" Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                        </ToggleButton>
+                        <ContentPresenter x:Name="ExpandSite" Visibility="Collapsed" />
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsExpanded" Value="True">
+                            <Setter TargetName="ExpandSite" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <!-- Details of a row: no box of their own (part of the row), starting after the chevron column -->
     <!-- Details as a rounded panel with its own background, no lines (easier to read, belongs to the row above): starts
          after the chevron column (32). Root of the RowDetailsTemplate, with the ListDataGridDetailsGrid inside -->

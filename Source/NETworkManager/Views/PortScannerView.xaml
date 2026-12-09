@@ -630,9 +630,9 @@
                             <Setter Property="Template">
                                 <Setter.Value>
                                     <ControlTemplate TargetType="{x:Type TypeName=GroupItem}">
-                                        <!-- Host as a section of the list (like the sections of the Ping Monitor) -->
+                                        <!-- Host: header like a row of the list, its ports below (shared list design) -->
                                         <Expander IsExpanded="True"
-                                                  Style="{StaticResource ResourceKey=SectionExpander}">
+                                                  Style="{StaticResource ResourceKey=ListDataGridGroupExpander}">
                                             <!-- Header only - the rows have their own context menus -->
                                             <Expander.ContextMenu>
                                                 <ContextMenu MinWidth="150">
@@ -861,7 +861,8 @@
                                             <Expander.Header>
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock Text="{Binding Path=(CollectionViewGroup.Name)}"
-                                                               Style="{DynamicResource ResourceKey=DefaultTextBlock}" />
+                                                               Style="{DynamicResource ResourceKey=DefaultTextBlock}"
+                                                               FontFamily="{StaticResource Fonts.Family.Mono}" />
                                                     <TextBlock Text="·"
                                                                Style="{DynamicResource ResourceKey=DefaultTextBlock}"
                                                                Foreground="{DynamicResource MahApps.Brushes.Gray5}"
@@ -895,6 +896,9 @@
                 </GroupStyle>
             </controls:MultiSelectDataGrid.GroupStyle>
             <controls:MultiSelectDataGrid.Columns>
+                <!-- Below the chevron of the host: the ports start under the host (IP address and hostname are in the
+                     header of the host, copy and export still have them) -->
+                <DataGridTemplateColumn Width="32" CanUserResize="False" CanUserSort="False" />
                 <DataGridTemplateColumn Header="" SortMemberPath="State" CanUserResize="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
@@ -903,15 +907,6 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTextColumn Header="{x:Static localization:Strings.IPAddress}" FontFamily="{StaticResource Fonts.Family.Mono}"
-                                    Binding="{Binding IPAddress, Converter={StaticResource IPAddressToStringConverter}}"
-                                    SortMemberPath="IPAddress"
-                                    MinWidth="150" />
-                <DataGridTextColumn Header="{x:Static localization:Strings.Hostname}" FontFamily="{StaticResource Fonts.Family.Mono}"
-                                    Binding="{Binding Hostname, Converter={StaticResource StringNullOrEmptyToStringConverter}}"
-                                    SortMemberPath="Hostname"
-                                    Visibility="{Binding Path=Data.ScanOptions.ResolveHostname, Source={StaticResource BindingProxy}, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
-                                    MinWidth="150" />
                 <DataGridTextColumn Header="{x:Static localization:Strings.Port}" FontFamily="{StaticResource Fonts.Family.Mono}"
                                     Binding="{Binding Port}"
                                     SortMemberPath="Port"
