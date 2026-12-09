@@ -1093,6 +1093,9 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
             OpenPortsPerHost.Clear();
             Results.Clear();
 
+            // A new scan starts with all hosts expanded (kept only for a repeat and a rescan)
+            GroupExpanderStateStore.LoadState(null);
+
             // Repeated from the end of this scan (see ScanComplete)
             Repeat.Disarm();
 
