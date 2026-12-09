@@ -130,14 +130,6 @@ public static class RunCommandManager
     }
 
     /// <summary>
-    ///     Gets the protocol of a Ping Monitor command without a typed protocol, from its target and port ("icmp", "tcp",
-    ///     "tcp (443/tcp)", "https" / "http" for URLs of one scheme, otherwise "http(s)"), shown below the input with the
-    ///     values. Null for an invalid input (e.g. hosts mixed with URLs), the validation shows the error.
-    /// </summary>
-    /// <param name="target">Target (hosts or http(s) URLs).</param>
-    /// <param name="port">Port argument, null if none.</param>
-    /// <returns>Protocol.</returns>
-    /// <summary>
     ///     Gets the type keyword of a Traceroute mode (e.g. "trace"), shown as chip when no type is entered.
     /// </summary>
     /// <param name="mode">Mode of the Traceroute.</param>
@@ -147,6 +139,14 @@ public static class RunCommandManager
         return TracerouteModeTypes.First(x => x.Value == mode).Key;
     }
 
+    /// <summary>
+    ///     Gets the protocol of a Ping Monitor command without a typed protocol, from its target and port ("icmp", "tcp",
+    ///     "tcp (443/tcp)", "https" / "http" for URLs of one scheme, otherwise "http(s)"), shown below the input with the
+    ///     values. Null for an invalid input (e.g. hosts mixed with URLs), the validation shows the error.
+    /// </summary>
+    /// <param name="target">Target (hosts or http(s) URLs).</param>
+    /// <param name="port">Port argument, null if none.</param>
+    /// <returns>Protocol.</returns>
     public static string GetPingMonitorProtocol(string target, string port)
     {
         if (PingMonitorTarget.TryResolve(target, port, null, SettingsManager.Current.PingMonitor_PortProfiles,

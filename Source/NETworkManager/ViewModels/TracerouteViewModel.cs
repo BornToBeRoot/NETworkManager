@@ -643,7 +643,6 @@ public class TracerouteViewModel : ViewModelBase
         StatusTime = null;
         ClearResults();
 
-
         // The other mode has other columns: sorted by a column of this one, the hops are sorted by hop again
         if (IsContinuousResult != (Mode == TracerouteMode.Continuous) && SortPath != HopSortPath)
         {
