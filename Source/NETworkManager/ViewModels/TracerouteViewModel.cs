@@ -812,6 +812,7 @@ public class TracerouteViewModel : ViewModelBase
             return;
 
         var isChanged = false;
+        var isHopInfoChanged = false;
 
         while (_samples.TryDequeue(out var sample))
         {
@@ -827,6 +828,7 @@ public class TracerouteViewModel : ViewModelBase
                 var address = TracerouteMonitorHelper.GetAddress(sample.Probe);
 
                 hop.Info.IPAddress = address;
+                isHopInfoChanged = true;
 
                 if (_resolvedAddresses.TryGetValue(address, out var resolved))
                 {
@@ -856,9 +858,19 @@ public class TracerouteViewModel : ViewModelBase
             _monitoredHops[i].NotifyChanged(TracerouteMonitorHelper.GetHopState(statistics, i));
 
         // Sorted by a statistic: re-sorted once per update (not live, rows would jump with every ping), only if the order
-        // changed - a refresh creates all rows again (charts, tooltips, context menu, focus)
-        if (_statisticsComparer != null && !IsInStatisticsOrder())
+        // changed - a refresh creates all rows again (charts, tooltips, context menu, focus). Sorted by the address or
+        // its hostname / IP geolocation: re-sorted when a hop got its address.
+        if (_statisticsComparer != null ? !IsInStatisticsOrder() : isHopInfoChanged && IsSortedByHopInfo())
             ResultsView.Refresh();
+    }
+
+    /// <summary>
+    ///     Gets whether the hop list is sorted by a value that the continuous mode sets later (address, hostname,
+    ///     IP geolocation): not by the hop or a statistic.
+    /// </summary>
+    private bool IsSortedByHopInfo()
+    {
+        return _statisticsComparer == null && SortPath != HopSortPath;
     }
 
     /// <summary>
@@ -1123,6 +1135,10 @@ public class TracerouteViewModel : ViewModelBase
                 hop.Hostname = e.Hostname;
                 hop.IPGeolocationResult = e.IPGeolocationResult;
             }
+
+            // Not sorted live (see FlushSamples)
+            if (IsSortedByHopInfo())
+                ResultsView.Refresh();
         }));
     }
 
