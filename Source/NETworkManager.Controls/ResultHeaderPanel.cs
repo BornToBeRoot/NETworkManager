@@ -172,11 +172,14 @@ public class ResultHeaderPanel : Panel
             ArrangeInLine(fill, x, Math.Max(0, fillRight - x));
         }
 
-        // Children without a known slot
+        // Not shown: children without a known slot, a second child of a slot, or a part without width (e.g. the fill in
+        // a narrow header). Arranged empty, otherwise WPF keeps them at their last position (over the other parts)
         foreach (UIElement child in InternalChildren)
         {
-            if (child != title && child != summary && child != fill && child != tools)
-                child.Arrange(new Rect(0, 0, 0, 0));
+            if ((child == title || child == summary || child == fill || child == tools) && IsShown(child))
+                continue;
+
+            child.Arrange(new Rect(0, 0, 0, 0));
         }
 
         return finalSize;
