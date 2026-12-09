@@ -859,19 +859,20 @@ public class TracerouteViewModel : ViewModelBase
             _monitoredHops[i].NotifyChanged(TracerouteMonitorHelper.GetHopState(statistics, i));
 
         // Sorted by a statistic: re-sorted once per update (not live, rows would jump with every ping), only if the order
-        // changed - a refresh creates all rows again (charts, tooltips, context menu, focus). Sorted by the address or
-        // its hostname / IP geolocation: re-sorted when a hop got its address.
+        // changed - a refresh creates all rows again (charts, tooltips, context menu, focus). Sorted by the hostname / IP
+        // geolocation: re-sorted when a hop got its address (with the values of an address looked up before).
         if (_statisticsComparer != null ? !IsInStatisticsOrder() : isHopInfoChanged && IsSortedByHopInfo())
             ResultsView.Refresh();
     }
 
     /// <summary>
-    ///     Gets whether the hop list is sorted by a value that the continuous mode sets later (address, hostname,
-    ///     IP geolocation): not by the hop or a statistic.
+    ///     Gets whether the hop list is sorted by a value that arrives after the hop is shown: the hostname or the IP
+    ///     geolocation (the list is not sorted live).
     /// </summary>
     private bool IsSortedByHopInfo()
     {
-        return _statisticsComparer == null && SortPath != HopSortPath;
+        return SortPath is "Info.Hostname" or nameof(TracerouteHopViewModel.LocationText)
+            or "Info.IPGeolocationResult.Info.Isp" or nameof(TracerouteHopViewModel.ASN);
     }
 
     /// <summary>
