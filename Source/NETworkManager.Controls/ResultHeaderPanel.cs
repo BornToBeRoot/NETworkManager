@@ -96,8 +96,8 @@ public class ResultHeaderPanel : Panel
         var fill = Get(ResultHeaderSlot.Fill);
         var tools = Get(ResultHeaderSlot.Tools);
 
-        var fillMin = Math.Min(Width(fill), MinFillWidth);
-        var inlineWidth = SumWithSpacing(Width(title), Width(summary), fillMin, Width(tools));
+        var fillMin = Math.Min(WidthOf(fill), MinFillWidth);
+        var inlineWidth = SumWithSpacing(WidthOf(title), WidthOf(summary), fillMin, WidthOf(tools));
 
         _isSummaryInline = !IsShown(summary) || double.IsPositiveInfinity(availableSize.Width) ||
                            inlineWidth <= availableSize.Width;
@@ -106,8 +106,8 @@ public class ResultHeaderPanel : Panel
         if (IsShown(fill))
         {
             var others = _isSummaryInline
-                ? SumWithSpacing(Width(title), Width(summary), Width(tools))
-                : SumWithSpacing(Width(title), Width(tools));
+                ? SumWithSpacing(WidthOf(title), WidthOf(summary), WidthOf(tools))
+                : SumWithSpacing(WidthOf(title), WidthOf(tools));
             var fillWidth = double.IsPositiveInfinity(availableSize.Width)
                 ? double.PositiveInfinity
                 : Math.Max(0, availableSize.Width - others - Spacing);
@@ -115,15 +115,15 @@ public class ResultHeaderPanel : Panel
             fill.Measure(new Size(fillWidth, availableSize.Height));
         }
 
-        _firstLineHeight = Math.Max(Math.Max(Height(title), Height(tools)), Height(fill));
+        _firstLineHeight = Math.Max(Math.Max(HeightOf(title), HeightOf(tools)), HeightOf(fill));
 
         if (_isSummaryInline)
-            _firstLineHeight = Math.Max(_firstLineHeight, Height(summary));
+            _firstLineHeight = Math.Max(_firstLineHeight, HeightOf(summary));
 
-        var height = _isSummaryInline ? _firstLineHeight : _firstLineHeight + RowSpacing + Height(summary);
+        var height = _isSummaryInline ? _firstLineHeight : _firstLineHeight + RowSpacing + HeightOf(summary);
 
         var width = double.IsPositiveInfinity(availableSize.Width)
-            ? SumWithSpacing(Width(title), Width(summary), Width(fill), Width(tools))
+            ? SumWithSpacing(WidthOf(title), WidthOf(summary), WidthOf(fill), WidthOf(tools))
             : availableSize.Width;
 
         return new Size(width, height);
@@ -141,28 +141,28 @@ public class ResultHeaderPanel : Panel
         // Left: title, summary (if in the first line)
         if (IsShown(title))
         {
-            ArrangeInLine(title, x, Width(title));
-            x += Width(title) + Spacing;
+            ArrangeInLine(title, x, WidthOf(title));
+            x += WidthOf(title) + Spacing;
         }
 
         if (IsShown(summary))
         {
             if (_isSummaryInline)
             {
-                ArrangeInLine(summary, x, Width(summary));
-                x += Width(summary) + Spacing;
+                ArrangeInLine(summary, x, WidthOf(summary));
+                x += WidthOf(summary) + Spacing;
             }
             else
             {
-                summary.Arrange(new Rect(0, _firstLineHeight + RowSpacing, Width(summary), Height(summary)));
+                summary.Arrange(new Rect(0, _firstLineHeight + RowSpacing, WidthOf(summary), HeightOf(summary)));
             }
         }
 
         // Right: tools, the fill between
-        var toolsX = Math.Max(x, finalSize.Width - Width(tools));
+        var toolsX = Math.Max(x, finalSize.Width - WidthOf(tools));
 
         if (IsShown(tools))
-            ArrangeInLine(tools, toolsX, Width(tools));
+            ArrangeInLine(tools, toolsX, WidthOf(tools));
 
         if (IsShown(fill))
         {
@@ -203,9 +203,9 @@ public class ResultHeaderPanel : Panel
 
     private static bool IsShown(UIElement element) => element != null && element.DesiredSize.Width > 0;
 
-    private static double Width(UIElement element) => IsShown(element) ? element.DesiredSize.Width : 0;
+    private static double WidthOf(UIElement element) => IsShown(element) ? element.DesiredSize.Width : 0;
 
-    private static double Height(UIElement element) => element?.DesiredSize.Height ?? 0;
+    private static double HeightOf(UIElement element) => element?.DesiredSize.Height ?? 0;
 
     // Sum of the widths of the shown parts and the spacing between them
     private double SumWithSpacing(params double[] widths)
