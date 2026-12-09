@@ -27,8 +27,9 @@ public sealed class TracerouteMonitor
 
     private readonly TracerouteHopLookup _lookup;
 
-    // Addresses whose hostname / IP geolocation was looked up (or is being looked up) in this run
-    private readonly ConcurrentDictionary<IPAddress, byte> _knownAddresses = new();
+    // Addresses whose hostname / IP geolocation was looked up (or is being looked up) in this run, with the time it is
+    // looked up again (UTC): the IP geolocation is missing (error, rate limit), otherwise DateTime.MaxValue
+    private readonly ConcurrentDictionary<IPAddress, DateTime> _knownAddresses = new();
 
     // Lookups of new addresses: awaited before MonitorComplete, so no event follows it
     private readonly ConcurrentDictionary<Task, byte> _lookups = new();
@@ -172,7 +173,7 @@ public sealed class TracerouteMonitor
                 tasks[i].IsFaulted ? tasks[i].Exception?.GetBaseException() : null));
 
         // Hostname and IP geolocation of each address once, in the order of the hops
-        foreach (var hop in hops.Where(x => x.IPAddress != null && _knownAddresses.TryAdd(x.IPAddress, 0)))
+        foreach (var hop in hops.Where(x => x.IPAddress != null && TryStartLookup(x.IPAddress)))
             TrackLookup(LookupAddressAsync(hop.Hop, hop.IPAddress, cancellationToken));
 
         // Until canceled (the loops throw OperationCanceledException)
@@ -214,20 +215,37 @@ public sealed class TracerouteMonitor
 
             var address = TracerouteMonitorHelper.GetAddress(probe);
 
-            if (address != null && _knownAddresses.TryAdd(address, 0))
+            if (address != null && TryStartLookup(address))
                 TrackLookup(LookupAddressAsync(hop, address, cancellationToken));
         }
     }
 
     /// <summary>
-    ///     Looks up the hostname and IP geolocation of a new address and raises <see cref="AddressResolved" />.
+    ///     Gets whether the address must be looked up: new, or its IP geolocation is missing and can be checked again (a
+    ///     run lasts until it's stopped). Marks it as being looked up.
+    /// </summary>
+    private bool TryStartLookup(IPAddress address)
+    {
+        if (_knownAddresses.TryAdd(address, DateTime.MaxValue))
+            return true;
+
+        return _knownAddresses.TryGetValue(address, out var retryAt) && retryAt <= DateTime.UtcNow &&
+               _knownAddresses.TryUpdate(address, DateTime.MaxValue, retryAt);
+    }
+
+    /// <summary>
+    ///     Looks up the hostname and IP geolocation of an address and raises <see cref="AddressResolved" />.
     /// </summary>
     private async Task LookupAddressAsync(int hop, IPAddress ipAddress, CancellationToken cancellationToken)
     {
         try
         {
-            var (hostname, ipGeolocationResult) =
+            var (hostname, ipGeolocationResult, retryAfter) =
                 await _lookup.LookupAsync(ipAddress, cancellationToken).ConfigureAwait(false);
+
+            // IP geolocation missing (error, rate limit): looked up again by a later reply of the address
+            if (retryAfter is { } delay)
+                _knownAddresses[ipAddress] = DateTime.UtcNow + delay;
 
             if (!cancellationToken.IsCancellationRequested)
                 OnAddressResolved(new TracerouteAddressResolvedArgs(hop, ipAddress, hostname, ipGeolocationResult));

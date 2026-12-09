@@ -8,8 +8,9 @@ using NETworkManager.Utilities;
 namespace NETworkManager.Models.Network;
 
 /// <summary>
-///     Hostname (PTR record) and IP geolocation of the hops of one trace or monitor run. After the first error of
-///     ip-api.com (e.g. not reachable) no further hop is looked up: each request would wait for the timeout. The requests
+///     Hostname (PTR record) and IP geolocation of the hops of one trace or monitor run. After an error of ip-api.com
+///     (e.g. not reachable) or its rate limit no hop is looked up for a while: each request would wait for the timeout or
+///     fail again (see <see cref="TracerouteHop.GetIPGeolocationRetryDelay" />). The requests
 ///     to ip-api.com are sent one after the other (also of different runs): many at the same time (the hops of the
 ///     continuous mode) fail with "could not connect".
 /// </summary>
@@ -20,8 +21,8 @@ public sealed class TracerouteHopLookup(bool resolveHostname, bool checkIPGeoloc
     // One request to ip-api.com at a time, see the class
     private static readonly SemaphoreSlim IPGeolocationLock = new(1, 1);
 
-    // Set by concurrent lookups of the monitor
-    private volatile bool _isIPGeolocationFailed;
+    // No IP geolocation until then (ticks of DateTime.UtcNow), set by concurrent lookups of the monitor
+    private long _ipGeolocationPausedUntil;
 
     /// <summary>
     ///     Looks up the hostname and IP geolocation of a hop.
@@ -29,11 +30,13 @@ public sealed class TracerouteHopLookup(bool resolveHostname, bool checkIPGeoloc
     /// <param name="ipAddress">Address of the hop, <see langword="null" /> without reply.</param>
     /// <param name="cancellationToken">Token to cancel the lookups.</param>
     /// <returns>
-    ///     Hostname (empty without PTR record or on error) and IP geolocation result (see
-    ///     <see cref="TracerouteHop.GetIPGeolocationResult" />, never <see langword="null" />).
+    ///     Hostname (empty without PTR record or on error), IP geolocation result (see
+    ///     <see cref="TracerouteHop.GetIPGeolocationResult" />, never <see langword="null" />) and the time after which
+    ///     the IP geolocation can be checked again if it is missing (failed, rate limit, paused), otherwise
+    ///     <see langword="null" />.
     /// </returns>
-    public async Task<(string Hostname, IPGeolocationResult IPGeolocationResult)> LookupAsync(IPAddress ipAddress,
-        CancellationToken cancellationToken)
+    public async Task<(string Hostname, IPGeolocationResult IPGeolocationResult, TimeSpan? IPGeolocationRetryAfter)>
+        LookupAsync(IPAddress ipAddress, CancellationToken cancellationToken)
     {
         var hostname = string.Empty;
 
@@ -50,43 +53,58 @@ public sealed class TracerouteHopLookup(bool resolveHostname, bool checkIPGeoloc
             }
         }
 
-        IPGeolocationResult ipGeolocationResult = null;
+        if (!checkIPGeolocation || !TracerouteHop.IsPublicAddress(ipAddress))
+            return (hostname, TracerouteHop.GetIPGeolocationResult(null), null);
 
-        if (checkIPGeolocation && !_isIPGeolocationFailed && TracerouteHop.IsPublicAddress(ipAddress))
+        if (GetPauseRemaining() is { } pause)
+            return (hostname, TracerouteHop.GetIPGeolocationResult(null), pause);
+
+        await IPGeolocationLock.WaitAsync(cancellationToken).ConfigureAwait(false);
+
+        // Failed or rate limited while this lookup waited: no request that waits for the timeout / fails again
+        if (GetPauseRemaining() is { } pauseAfterWait)
         {
-            await IPGeolocationLock.WaitAsync(cancellationToken).ConfigureAwait(false);
+            IPGeolocationLock.Release();
 
-            // Failed while this lookup waited: no request that waits for the timeout again
-            if (_isIPGeolocationFailed)
-            {
-                IPGeolocationLock.Release();
-            }
-            else
-            {
-                Task<IPGeolocationResult> request;
-
-                try
-                {
-                    request = IPGeolocationService.GetInstance().GetIPGeolocationAsync($"{ipAddress}");
-                }
-                catch
-                {
-                    IPGeolocationLock.Release();
-                    throw;
-                }
-
-                // Released when the request has ended, not when the lookup is canceled: the request can't be canceled
-                // and runs on (until its timeout), the next one must not be sent at the same time
-                _ = request.ContinueWith(_ => IPGeolocationLock.Release(), CancellationToken.None,
-                    TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
-
-                ipGeolocationResult = await request.WaitAsync(cancellationToken).ConfigureAwait(false);
-
-                if (ipGeolocationResult.HasError)
-                    _isIPGeolocationFailed = true;
-            }
+            return (hostname, TracerouteHop.GetIPGeolocationResult(null), pauseAfterWait);
         }
 
-        return (hostname, TracerouteHop.GetIPGeolocationResult(ipGeolocationResult));
+        Task<IPGeolocationResult> request;
+
+        try
+        {
+            request = IPGeolocationService.GetInstance().GetIPGeolocationAsync($"{ipAddress}");
+        }
+        catch
+        {
+            IPGeolocationLock.Release();
+            throw;
+        }
+
+        // Released when the request has ended, not when the lookup is canceled: the request can't be canceled
+        // and runs on (until its timeout), the next one must not be sent at the same time
+        _ = request.ContinueWith(_ => IPGeolocationLock.Release(), CancellationToken.None,
+            TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
+
+        var ipGeolocationResult = await request.WaitAsync(cancellationToken).ConfigureAwait(false);
+
+        var retryAfter = TracerouteHop.GetIPGeolocationRetryDelay(ipGeolocationResult);
+
+        if (retryAfter is { } delay)
+            Interlocked.Exchange(ref _ipGeolocationPausedUntil, (DateTime.UtcNow + delay).Ticks);
+
+        return (hostname, TracerouteHop.GetIPGeolocationResult(ipGeolocationResult), retryAfter);
+    }
+
+    /// <summary>
+    ///     Gets the time until IP geolocation is checked again after an error or the rate limit, otherwise
+    ///     <see langword="null" />.
+    /// </summary>
+    private TimeSpan? GetPauseRemaining()
+    {
+        var remaining = new DateTime(Interlocked.Read(ref _ipGeolocationPausedUntil), DateTimeKind.Utc) -
+                        DateTime.UtcNow;
+
+        return remaining > TimeSpan.Zero ? remaining : null;
     }
 }

@@ -1,4 +1,6 @@
+using System;
 using System.Net;
+using System.Net.Http;
 using System.Net.NetworkInformation;
 using NETworkManager.Models.IPApi;
 using NETworkManager.Models.Network;
@@ -228,5 +230,29 @@ public class TracerouteHopTests
     public void IsPublicAddress(string ipAddress, bool expected)
     {
         Assert.Equal(expected, TracerouteHop.IsPublicAddress(IPAddress.Parse(ipAddress)));
+    }
+
+    [Fact]
+    public void IPGeolocationIsCheckedAgainAfterAnError()
+    {
+        Assert.Equal(TracerouteHop.IPGeolocationErrorRetryDelay,
+            TracerouteHop.GetIPGeolocationRetryDelay(new IPGeolocationResult(new HttpRequestException("timeout"))));
+    }
+
+    [Theory]
+    [InlineData(42, 42)]
+    // Rounded to 0 shortly before the end: not at once again
+    [InlineData(0, 1)]
+    public void IPGeolocationIsCheckedAgainAfterTheRateLimit(int remainingTime, int expectedSeconds)
+    {
+        Assert.Equal(TimeSpan.FromSeconds(expectedSeconds),
+            TracerouteHop.GetIPGeolocationRetryDelay(new IPGeolocationResult(true, remainingTime)));
+    }
+
+    [Fact]
+    public void IPGeolocationFoundOrNotCheckedIsFinal()
+    {
+        Assert.Null(TracerouteHop.GetIPGeolocationRetryDelay(null));
+        Assert.Null(TracerouteHop.GetIPGeolocationRetryDelay(new IPGeolocationResult(new IPGeolocationInfo())));
     }
 }

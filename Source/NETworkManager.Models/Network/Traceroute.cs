@@ -102,7 +102,7 @@ public sealed class Traceroute
             var ipAddressHop = TracerouteHop.GetAddress(probes);
 
             // Hostname (empty without PTR record or on error) and IP geolocation
-            var (hostname, ipGeolocationResult) =
+            var (hostname, ipGeolocationResult, _) =
                 await lookup.LookupAsync(ipAddressHop, cancellationToken).ConfigureAwait(false);
 
             // Canceled after the pings (e.g. no lookup ran, or one ended without throwing): no hop after the cancel

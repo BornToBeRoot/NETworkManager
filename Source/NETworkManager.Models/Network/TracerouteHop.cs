@@ -95,6 +95,32 @@ public static class TracerouteHop
     }
 
     /// <summary>
+    ///     Time after an error of ip-api.com (e.g. not reachable) without requests: each one would wait for the timeout.
+    /// </summary>
+    public static readonly TimeSpan IPGeolocationErrorRetryDelay = TimeSpan.FromMinutes(1);
+
+    /// <summary>
+    ///     Gets the time after which a missing IP geolocation can be checked again: after an error
+    ///     (<see cref="IPGeolocationErrorRetryDelay" />) or when the rate limit is reached (until it ends).
+    /// </summary>
+    /// <param name="result">Result of ip-api.com, or <see langword="null" /> if it was not checked.</param>
+    /// <returns>Time to wait, or <see langword="null" /> if the result is final (e.g. found, private address).</returns>
+    public static TimeSpan? GetIPGeolocationRetryDelay(IPGeolocationResult result)
+    {
+        if (result == null)
+            return null;
+
+        if (result.HasError)
+            return IPGeolocationErrorRetryDelay;
+
+        // At least a second: the remaining time is rounded
+        if (result.RateLimitIsReached)
+            return TimeSpan.FromSeconds(Math.Max(1, result.RateLimitRemainingTime));
+
+        return null;
+    }
+
+    /// <summary>
     ///     Gets the IP geolocation result of the hop, with <see cref="IPGeolocationResult.Info" /> set to
     ///     <see langword="null" /> if there is no geolocation (not checked, private address, error, rate limit or a failed
     ///     query of ip-api.com). Otherwise the empty default info shows "No" for hosting, proxy and mobile.
