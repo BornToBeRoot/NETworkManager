@@ -428,6 +428,11 @@ public class TracerouteViewModel : ViewModelBase
         if (e.PropertyName is nameof(SettingsInfo.Traceroute_CheckIPApiIPGeolocation)
             or nameof(SettingsInfo.Traceroute_ShowMap))
             OnPropertyChanged(nameof(ShowMap));
+
+        // The details of a hop show the IP geolocation: hops without other details can't be expanded without it
+        if (e.PropertyName == nameof(SettingsInfo.Traceroute_CheckIPApiIPGeolocation))
+            foreach (var hop in Results)
+                hop.NotifyHasDetailsChanged();
     }
 
     /// <summary>

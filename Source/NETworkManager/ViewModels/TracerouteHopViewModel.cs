@@ -203,6 +203,15 @@ public class TracerouteHopViewModel : ViewModelBase
     }
 
     /// <summary>
+    ///     Updates whether the hop has details (the IP geolocation was turned on / off in the settings).
+    /// </summary>
+    public void NotifyHasDetailsChanged()
+    {
+        OnPropertyChanged(nameof(HasDetails));
+        OnPropertyChanged(nameof(IsDetailsVisible));
+    }
+
+    /// <summary>
     ///     Colors of the chart for the new theme (the paints don't follow the theme).
     /// </summary>
     private void AppearanceManager_ThemeResourcesChanged(object sender, EventArgs e)
