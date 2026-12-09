@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Net;
 using System.Net.NetworkInformation;
 using NETworkManager.Utilities;
@@ -14,7 +15,6 @@ namespace NETworkManager.Models.Network;
 public sealed class TracerouteHopStatistics : PropertyChangedBase
 {
     private readonly LatencyAccumulator _latency = new();
-    private readonly List<IPAddress> _addresses = [];
 
     /// <summary>
     ///     Pings sent.
@@ -94,9 +94,10 @@ public sealed class TracerouteHopStatistics : PropertyChangedBase
 
     /// <summary>
     ///     Addresses that answered for this hop, in the order they were seen. More than one: the path changed or the
-    ///     traffic is load balanced (ECMP).
+    ///     traffic is load balanced (ECMP). A new list for every new address: a bound list (details of the hop) is
+    ///     updated by <see cref="NotifyChanged" /> (the same list would not be read again).
     /// </summary>
-    public IReadOnlyList<IPAddress> Addresses => _addresses;
+    public IReadOnlyList<IPAddress> Addresses { get; private set; } = [];
 
     /// <summary>
     ///     Adds the result of a ping. Call <see cref="NotifyChanged" /> once after adding the pings of an update.
@@ -121,10 +122,10 @@ public sealed class TracerouteHopStatistics : PropertyChangedBase
 
         var address = TracerouteMonitorHelper.GetAddress(probe);
 
-        if (address == null || _addresses.Exists(x => x.Equals(address)))
+        if (address == null || Addresses.Contains(address))
             return false;
 
-        _addresses.Add(address);
+        Addresses = [.. Addresses, address];
 
         return true;
     }

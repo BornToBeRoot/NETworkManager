@@ -82,6 +82,23 @@ public class TracerouteHopStatisticsTests
     }
 
     [Fact]
+    public void NewAddressIsANewList()
+    {
+        // The details of the hop bind to the list: the same list would not be shown again by NotifyChanged
+        var statistics = new TracerouteHopStatistics();
+
+        statistics.Add(new TracerouteProbe(IPStatus.TtlExpired, Router1, 5));
+        var addresses = statistics.Addresses;
+
+        statistics.Add(new TracerouteProbe(IPStatus.TtlExpired, Router1, 5));
+        Assert.Same(addresses, statistics.Addresses);
+
+        statistics.Add(new TracerouteProbe(IPStatus.TtlExpired, Router2, 5));
+        Assert.NotSame(addresses, statistics.Addresses);
+        Assert.Equal([Router1], addresses);
+    }
+
+    [Fact]
     public void NotifyChangedUpdatesAllBindings()
     {
         var statistics = new TracerouteHopStatistics();
