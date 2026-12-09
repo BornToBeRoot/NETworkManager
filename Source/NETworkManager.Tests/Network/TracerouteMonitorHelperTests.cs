@@ -151,4 +151,29 @@ public class TracerouteMonitorHelperTests
 
         Assert.Equal(TracerouteHopState.Loss, states[0]);
     }
+
+    [Theory]
+    // Spread over the wait time: 10 hops, 1000 ms
+    [InlineData(1, 10, 1000, 0)]
+    [InlineData(2, 10, 1000, 100)]
+    [InlineData(10, 10, 1000, 900)]
+    [InlineData(1, 1, 1000, 0)]
+    public void HopsStartSpreadOverTheWaitTime(int hop, int hopCount, int waitTime, int expected)
+    {
+        Assert.Equal(expected, TracerouteMonitorHelper.GetStartOffset(hop, hopCount, waitTime));
+    }
+
+    [Theory]
+    [InlineData(IPStatus.TtlExpired, "10.0.0.1", false)]
+    [InlineData(IPStatus.TimedOut, null, false)]
+    [InlineData(IPStatus.Success, "1.1.1.1", true)]
+    // The destination answers with "time exceeded" (e.g. a router as destination)
+    [InlineData(IPStatus.TtlExpired, "1.1.1.1", true)]
+    [InlineData(IPStatus.DestinationHostUnreachable, "10.0.0.1", true)]
+    public void RouteEndsAtTheDestinationOrUnreachable(IPStatus status, string address, bool expected)
+    {
+        var probe = new TracerouteProbe(status, address == null ? null : IPAddress.Parse(address), 10);
+
+        Assert.Equal(expected, TracerouteMonitorHelper.IsRouteEnd(probe, IPAddress.Parse("1.1.1.1")));
+    }
 }

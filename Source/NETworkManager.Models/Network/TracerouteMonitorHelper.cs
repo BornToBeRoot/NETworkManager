@@ -40,19 +40,43 @@ public static class TracerouteMonitorHelper
         {
             var probe = probes[i];
 
-            // Checked first, the destination can reject the ping with its own address (see Traceroute)
-            if (TracerouteHop.IsUnreachable(probe.Status))
-                return new TracerouteDiscoveryResult(i + 1, false, probe.Status);
-
-            if (probe.Status == IPStatus.Success ||
-                (Ping.HasReply(probe.Status) && TracerouteHop.IsDestinationReached(probe.Address, destination)))
-                return new TracerouteDiscoveryResult(i + 1, true, null);
+            if (IsRouteEnd(probe, destination))
+                return TracerouteHop.IsUnreachable(probe.Status)
+                    ? new TracerouteDiscoveryResult(i + 1, false, probe.Status)
+                    : new TracerouteDiscoveryResult(i + 1, true, null);
 
             if (Ping.HasReply(probe.Status))
                 lastReply = i + 1;
         }
 
         return new TracerouteDiscoveryResult(lastReply, false, null);
+    }
+
+    /// <summary>
+    ///     Gets the time added to the first wait of a hop: the hops start evenly spread over the wait time, so they are
+    ///     not pinged all at once (routers limit their ICMP replies). They drift apart with their round-trip times.
+    /// </summary>
+    /// <param name="hop">Hop (TTL), the first is 1.</param>
+    /// <param name="hopCount">Number of monitored hops.</param>
+    /// <param name="waitTime">Time in milliseconds between two pings of a hop.</param>
+    /// <returns>Time in milliseconds (0 for the first hop).</returns>
+    public static int GetStartOffset(int hop, int hopCount, int waitTime)
+    {
+        return hopCount <= 1 ? 0 : (int)((long)(hop - 1) * waitTime / hopCount);
+    }
+
+    /// <summary>
+    ///     Gets whether the route ends with this ping of the discovery: unreachable (checked first, the destination can
+    ///     reject the ping with its own address, see <see cref="Traceroute" />) or the destination replied. The hops after
+    ///     it are not needed.
+    /// </summary>
+    /// <param name="probe">Ping of a hop.</param>
+    /// <param name="destination">Address of the destination.</param>
+    /// <returns><see langword="true" /> if no hop follows.</returns>
+    public static bool IsRouteEnd(TracerouteProbe probe, IPAddress destination)
+    {
+        return TracerouteHop.IsUnreachable(probe.Status) || probe.Status == IPStatus.Success ||
+               (Ping.HasReply(probe.Status) && TracerouteHop.IsDestinationReached(probe.Address, destination));
     }
 
     /// <summary>

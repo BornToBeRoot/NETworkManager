@@ -22,8 +22,8 @@ Select the **Mode** next to the host (the last used mode is the default of a new
 
 | Mode | Description |
 |------|-------------|
-| **Trace** | Traces the route once, hop by hop with three ICMP echo requests per hop (like `tracert`). Shows the three times of each hop. |
-| **Continuous** | Monitors the route until **Stop** (like `mtr`): discovers the hops with one ping per hop sent at the same time, then pings every hop on its own every [Time (ms) to wait between each ping](#time-ms-to-wait-between-each-ping). Shows the statistics of each hop since the start. |
+| **Trace** | Traces the route once with three ICMP echo requests per hop (like `tracert`). The hops are probed in parallel (up to 10 at a time, started 50 ms apart, so the pings are not sent all at once); each hop is shown as soon as its pings and the hops before it are back, its hostname and geolocation follow. Shows the three times of each hop. |
+| **Continuous** | Monitors the route until **Stop** (like `mtr`): discovers the hops with one ping per hop sent in parallel (like the trace), then pings every hop on its own every [Time (ms) to wait between each ping](#time-ms-to-wait-between-each-ping). Shows the statistics of each hop since the start. |
 
 The header of the route shows when the last trace ended, or in the continuous mode since when it runs (with a green dot) and when it was stopped.
 
@@ -48,7 +48,7 @@ The dot next to a hop shows its state (details in the tooltip):
 
 :::note
 
-The hops are discovered once when the continuous mode starts: the path is fixed (a changed route shows up as other addresses of a hop, see the details). **Stop** and **Start** discovers the route again. If the destination doesn't reply, the hops up to the last hop that replied are monitored. Every hop is pinged on its own: 30 hops send about 30 pings per second (with the default wait time).
+The hops are discovered once when the continuous mode starts: the path is fixed (a changed route shows up as other addresses of a hop, see the details). **Stop** and **Start** discovers the route again. If the destination doesn't reply, the hops up to the last hop that replied are monitored. Every hop is pinged on its own: 30 hops send about 30 pings per second (with the default wait time), spread over the second.
 
 :::
 

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Concurrent;
+using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.NetworkInformation;
@@ -9,9 +10,10 @@ using System.Threading.Tasks;
 namespace NETworkManager.Models.Network;
 
 /// <summary>
-///     Continuous mode of the traceroute (like mtr): discovers the route with one ping per TTL sent at the same time,
-///     then pings every hop (TTL) on its own until it is canceled - one ping, then <see cref="WaitTime" />, so a hop that
-///     doesn't answer (timeout) doesn't slow the others. Hostname and IP geolocation are looked up once per address.
+///     Continuous mode of the traceroute (like mtr): discovers the route with one ping per TTL sent in parallel (see
+///     <see cref="TracerouteHopScheduler" />), then pings every hop (TTL) on its own until it is canceled - one ping, then
+///     <see cref="WaitTime" />, so a hop that doesn't answer (timeout) doesn't slow the others. The hops start spread over
+///     the wait time, so they are not pinged all at once. Hostname and IP geolocation are looked up once per address.
 /// </summary>
 /// <remarks>
 ///     The events are raised on thread pool threads (<see cref="SampleReceived" /> concurrently for different hops).
@@ -125,28 +127,29 @@ public sealed class TracerouteMonitor
 
         var timestamp = DateTime.Now;
 
-        // One ping per TTL, all at the same time: the route is known after one timeout (a trace hop by hop can take
-        // minutes if hops don't answer)
-        var tasks = Enumerable.Range(1, _options.MaximumHops).Select(ttl => SendAsync(ipAddress, ttl, cancellationToken))
-            .ToArray();
+        // One ping per TTL, in parallel without a burst (see TracerouteHopScheduler): the route is known after about one
+        // timeout (a trace hop by hop can take minutes if hops don't answer). Ends with the destination.
+        var results = new List<(TracerouteProbe Probe, Exception Error)>();
 
-        try
-        {
-            await Task.WhenAll(tasks).ConfigureAwait(false);
-        }
-        catch (Exception) when (!cancellationToken.IsCancellationRequested &&
-                                tasks.Any(task => task.IsCompletedSuccessfully))
-        {
-            // A failed ping is shown like a lost one. If all pings failed (e.g. no network), the monitor ends with the
-            // error (like the trace).
-        }
+        await TracerouteHopScheduler.ProbeInOrderAsync(_options.MaximumHops,
+            (ttl, token) => DiscoverAsync(ipAddress, ttl, token),
+            (_, result) =>
+            {
+                results.Add(result);
+
+                return TracerouteMonitorHelper.IsRouteEnd(result.Probe, ipAddress);
+            }, cancellationToken).ConfigureAwait(false);
+
+        // A failed ping is shown like a lost one. If all pings failed (e.g. no network), the monitor ends with the error
+        // (like the trace).
+        if (results.Count > 0 && results.All(x => x.Error != null))
+            throw results[0].Error;
 
         // Stopped while the pings of the discovery were sent: stopped, not "no hop answered"
         if (cancellationToken.IsCancellationRequested)
             return new TracerouteCompleteArgs(isCanceled: true);
 
-        var probes = tasks.Select(task =>
-            task.IsCompletedSuccessfully ? task.Result : new TracerouteProbe(IPStatus.Unknown, null, 0)).ToArray();
+        var probes = results.Select(x => x.Probe).ToArray();
 
         var discoveryResult = TracerouteMonitorHelper.GetDiscoveryResult(probes, ipAddress);
 
@@ -169,16 +172,18 @@ public sealed class TracerouteMonitor
 
         // The ping of the discovery is the first one of each hop (a failed ping with its error, like the later ones)
         for (var i = 0; i < hopProbes.Length; i++)
-            OnSampleReceived(new TracerouteSampleReceivedArgs(i + 1, hopProbes[i], timestamp,
-                tasks[i].IsFaulted ? tasks[i].Exception?.GetBaseException() : null));
+            OnSampleReceived(new TracerouteSampleReceivedArgs(i + 1, hopProbes[i], timestamp, results[i].Error));
 
         // Hostname and IP geolocation of each address once, in the order of the hops
         foreach (var hop in hops.Where(x => x.IPAddress != null && TryStartLookup(x.IPAddress)))
             TrackLookup(LookupAddressAsync(hop.Hop, hop.IPAddress, cancellationToken));
 
-        // Until canceled (the loops throw OperationCanceledException)
+        // Until canceled (the loops throw OperationCanceledException). Started spread over the wait time: the hops are
+        // not pinged all at once.
         await Task.WhenAll(Enumerable.Range(1, hopProbes.Length)
-            .Select(hop => MonitorHopAsync(ipAddress, hop, cancellationToken))).ConfigureAwait(false);
+                .Select(hop => MonitorHopAsync(ipAddress, hop,
+                    TracerouteMonitorHelper.GetStartOffset(hop, hopProbes.Length, WaitTime), cancellationToken)))
+            .ConfigureAwait(false);
 
         return new TracerouteCompleteArgs(isCanceled: true);
     }
@@ -188,12 +193,18 @@ public sealed class TracerouteMonitor
     /// </summary>
     /// <param name="ipAddress">IP address of the destination.</param>
     /// <param name="hop">Hop (TTL).</param>
+    /// <param name="startOffset">Time in milliseconds added to the first wait (see <see cref="TracerouteMonitorHelper.GetStartOffset" />).</param>
     /// <param name="cancellationToken">Token to stop the monitor.</param>
-    private async Task MonitorHopAsync(IPAddress ipAddress, int hop, CancellationToken cancellationToken)
+    private async Task MonitorHopAsync(IPAddress ipAddress, int hop, int startOffset,
+        CancellationToken cancellationToken)
     {
+        var wait = WaitTime + startOffset;
+
         while (true)
         {
-            await Task.Delay(WaitTime, cancellationToken).ConfigureAwait(false);
+            await Task.Delay(wait, cancellationToken).ConfigureAwait(false);
+
+            wait = WaitTime;
 
             var timestamp = DateTime.Now;
 
@@ -264,6 +275,23 @@ public sealed class TracerouteMonitor
         _lookups.TryAdd(task, 0);
 
         task.ContinueWith(t => _lookups.TryRemove(t, out _), TaskScheduler.Default);
+    }
+
+    /// <summary>
+    ///     Ping of a hop of the discovery. Throws only when canceled.
+    /// </summary>
+    /// <returns>The ping, a failed one as lost with its error.</returns>
+    private async Task<(TracerouteProbe Probe, Exception Error)> DiscoverAsync(IPAddress ipAddress, int ttl,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            return (await SendAsync(ipAddress, ttl, cancellationToken).ConfigureAwait(false), null);
+        }
+        catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
+        {
+            return (new TracerouteProbe(IPStatus.Unknown, null, 0), ex.GetBaseException());
+        }
     }
 
     private Task<TracerouteProbe> SendAsync(IPAddress ipAddress, int ttl, CancellationToken cancellationToken)
