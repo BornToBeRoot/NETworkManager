@@ -11,7 +11,8 @@ namespace NETworkManager;
 
 /// <summary>
 /// Attached property for an <see cref="Expander"/> (DefaultExpander and the styles based on it): when it is opened or
-/// closed, the chevron of the header (element named <c>Chevron</c> in the header template) rotates (150 ms) and, when
+/// closed, the chevron of the header (element named <c>Chevron</c> in the header template) rotates from right
+/// (collapsed) to down (expanded) (150 ms) and, when
 /// expanded, the content fades in (150 ms, quadratic ease-out). Collapsing doesn't fade. Only rotation and opacity (no
 /// height animation, which would lay out the whole list for every frame).
 ///
@@ -25,6 +26,10 @@ public static class ExpanderAnimation
     private const string ChevronName = "Chevron";
 
     private static readonly Duration Duration = new(TimeSpan.FromMilliseconds(150));
+
+    // Angle of the chevron (ChevronDown) of a collapsed expander: right (›), down (0) when expanded - like the rows of
+    // the lists (ListDataGridDetailsToggleButton)
+    private const double CollapsedAngle = -90;
 
     public static readonly DependencyProperty IsEnabledProperty =
         DependencyProperty.RegisterAttached(
@@ -84,7 +89,7 @@ public static class ExpanderAnimation
         if (GetSwapChevron(expander))
             SwapChevron(expander);
         else
-            RotateChevron(expander, 180, 0);
+            RotateChevron(expander, CollapsedAngle, 0);
 
         if (AppearanceManager.AnimationsEnabled && expander.Content is UIElement content)
             content.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, Duration)
@@ -99,7 +104,7 @@ public static class ExpanderAnimation
         if (GetSwapChevron(expander))
             SwapChevron(expander);
         else
-            RotateChevron(expander, 0, 180);
+            RotateChevron(expander, 0, CollapsedAngle);
     }
 
     /// <summary>

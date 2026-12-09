@@ -165,6 +165,37 @@ public class ExportManagerToolTests
         Assert.Equal(JTokenType.Null, files.JsonItems[1]["Proxy"]!.Type);
     }
 
+    [Fact]
+    public void Traceroute_Continuous_Consistent()
+    {
+        var statistics = new TracerouteHopStatistics();
+        statistics.Add(new TracerouteProbe(IPStatus.TtlExpired, IPAddress, 10));
+        statistics.Add(new TracerouteProbe(IPStatus.TimedOut, null, 0));
+        statistics.Add(new TracerouteProbe(IPStatus.TtlExpired, IPAddress, 15));
+
+        var files = ExportAll((f, t) => ExportManager.Export(f, t,
+        [
+            new TracerouteHopInfo(1, IPStatus.TtlExpired, 10, IPStatus.Unknown, 0, IPStatus.Unknown, 0, IPAddress,
+                "gw, 1", new IPGeolocationResult(CreateGeolocation())) { Statistics = statistics },
+            new TracerouteHopInfo(2, IPStatus.TimedOut, 0, IPStatus.Unknown, 0, IPStatus.Unknown, 0, null, null, null)
+                { Statistics = new TracerouteHopStatistics() }
+        ], true));
+
+        AssertConsistent(files,
+            "Hop,IPAddress,Hostname,Sent,Received,Lost,PacketLoss,Last,Minimum,Average,Maximum,Jitter,Continent," +
+            "Country,Region,RegionName,City,District,Isp,Org,As,Asname,Hosting,Proxy,Mobile");
+
+        Assert.Equal("3", files.CsvValue("Sent"));
+        Assert.Equal("1", files.CsvValue("Lost"));
+        Assert.Equal("15", files.CsvValue("Last"));
+        Assert.Equal("12.5", files.CsvValue("Average"));
+        Assert.Equal("Example, Inc.", files.CsvValue("Isp"));
+
+        // Hop without reply: no times
+        Assert.Equal(JTokenType.Null, files.JsonItems[1]["Minimum"]!.Type);
+        Assert.Equal(JTokenType.Null, files.JsonItems[1]["Jitter"]!.Type);
+    }
+
     #endregion
 
     #region Network Interface

@@ -5,6 +5,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using NETworkManager.Controls;
 using NETworkManager.Settings;
+using NETworkManager.Utilities.WPF;
 using NETworkManager.ViewModels;
 
 namespace NETworkManager.Views;
@@ -19,15 +20,23 @@ public partial class TracerouteView : IDragablzTabItem
     // window size.
     private const double MapRowMaxHeightFraction = 2.0 / 3.0;
 
-    public TracerouteView(Guid tabId, string host = null, bool start = true)
+    public TracerouteView(Guid tabId, string host = null, bool start = true,
+        NETworkManager.Models.Network.TracerouteMode? mode = null)
     {
         InitializeComponent();
 
-        _viewModel = new TracerouteViewModel(tabId, host, start);
+        _viewModel = new TracerouteViewModel(tabId, host, start, mode);
 
         DataContext = _viewModel;
 
         _viewModel.PropertyChanged += ViewModel_PropertyChanged;
+
+        // A host picked from the history gets the mode it was last traced with (not a typed host)
+        ComboBoxPickHelper.OnItemPicked(TextBoxHost, item =>
+        {
+            if (item is string historyHost)
+                _viewModel.ApplyHostHistory(historyHost);
+        });
 
         Dispatcher.ShutdownStarted += Dispatcher_ShutdownStarted;
 
@@ -58,6 +67,38 @@ public partial class TracerouteView : IDragablzTabItem
             CollapseMapRowWithoutCapturingHeight();
     }
 
+    /// <summary>
+    ///     Opens the actions of the route (expand / collapse, export) below the button, like the Ping Monitor.
+    /// </summary>
+    private void ActionsButton_Click(object sender, RoutedEventArgs e)
+    {
+        var button = (Button)sender;
+        button.ContextMenu.PlacementTarget = button;
+        button.ContextMenu.IsOpen = true;
+    }
+
+    /// <summary>
+    ///     Sorts the hops with the view model (a second click sorts the other way around, the statistics the highest
+    ///     first, then by hop) instead of the data grid, and shows the arrow of the sorted column.
+    /// </summary>
+    private void DataGridResults_Sorting(object sender, DataGridSortingEventArgs e)
+    {
+        e.Handled = true;
+
+        _viewModel.SortBy(e.Column.SortMemberPath);
+    }
+
+    /// <summary>
+    ///     Shows the arrow of the sorted column (also when the view model sorts by hop again, e.g. the mode changed).
+    /// </summary>
+    private void UpdateSortDirections()
+    {
+        foreach (var column in DataGridResults.Columns)
+            column.SortDirection = column.SortMemberPath == _viewModel.SortPath
+                ? _viewModel.SortDescending ? ListSortDirection.Descending : ListSortDirection.Ascending
+                : null;
+    }
+
     private void RouteMapGrid_SizeChanged(object sender, SizeChangedEventArgs e)
     {
         // Caps how far MapGridSplitter can grow MapRow, so the results grid above always keeps
@@ -67,6 +108,12 @@ public partial class TracerouteView : IDragablzTabItem
 
     private void ViewModel_PropertyChanged(object sender, PropertyChangedEventArgs e)
     {
+        if (e.PropertyName is nameof(TracerouteViewModel.SortPath) or nameof(TracerouteViewModel.SortDescending))
+        {
+            UpdateSortDirections();
+            return;
+        }
+
         if (e.PropertyName is not (nameof(TracerouteViewModel.ExpandMapView) or nameof(TracerouteViewModel.ShowMap)))
             return;
 

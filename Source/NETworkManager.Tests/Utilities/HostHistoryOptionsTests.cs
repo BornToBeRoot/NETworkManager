@@ -27,6 +27,21 @@ public class HostHistoryOptionsTests
     }
 
     [Fact]
+    public void ModeOfTheTraceroute()
+    {
+        // The mode a host was last traced with is restored when it is picked from the history
+        ObservableCollection<TracerouteHostHistoryInfo> entries = [];
+        ObservableCollection<string> history = ["1.1.1.1"];
+
+        HostHistoryOptions.Set(entries, history, new TracerouteHostHistoryInfo("1.1.1.1", TracerouteMode.Trace));
+        HostHistoryOptions.Set(entries, history, new TracerouteHostHistoryInfo("1.1.1.1", TracerouteMode.Continuous));
+
+        Assert.Single(entries);
+        Assert.Equal(TracerouteMode.Continuous, HostHistoryOptions.Find(entries, "1.1.1.1").Mode);
+        Assert.Null(HostHistoryOptions.Find(entries, "8.8.8.8"));
+    }
+
+    [Fact]
     public void HostsThatLeftTheHistoryAreRemoved()
     {
         ObservableCollection<PortScannerHostHistoryInfo> entries =

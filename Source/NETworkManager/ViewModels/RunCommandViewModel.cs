@@ -765,12 +765,21 @@ public class RunCommandViewModel : ViewModelBase
         {
             var isPingMonitor = command.Application == ApplicationName.PingMonitor;
 
+            // Keywords of the Ping Monitor (protocols) and the Traceroute (modes) lowercase, like the tag of a host
+            var isLowercaseType = isPingMonitor || command.Application == ApplicationName.Traceroute;
+
             var value = part.Kind switch
             {
                 RunCommandSyntaxPartKind.Target => _result.Target,
                 RunCommandSyntaxPartKind.Argument => _result.Argument,
-                // The protocols of the Ping Monitor lowercase, like the tag of a host (e.g. "https")
-                RunCommandSyntaxPartKind.Type => isPingMonitor ? _result.Type?.ToLowerInvariant() : _result.Type?.ToUpperInvariant(),
+                // Traceroute with a host and without a mode: the default (trace), like the protocol of the Ping
+                // Monitor. A profile runs with its own mode.
+                RunCommandSyntaxPartKind.Type when _result.Type == null && _result.Target != null &&
+                                                   command.Application == ApplicationName.Traceroute =>
+                    RunCommandManager.GetTracerouteModeType(TracerouteMode.Trace),
+                RunCommandSyntaxPartKind.Type => isLowercaseType
+                    ? _result.Type?.ToLowerInvariant()
+                    : _result.Type?.ToUpperInvariant(),
                 _ => string.IsNullOrEmpty(_result.ProfileName) ? null : "@" + _result.ProfileName
             };
 

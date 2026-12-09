@@ -43,6 +43,23 @@ public class IPScannerHostInfo : PropertyChangedBase
     public IPAddress IPAddress { get; }
 
     /// <summary>
+    ///     Gets or sets whether the details of the host are shown in the list (state of the view, not a result: set by the
+    ///     view model, not copied by <see cref="CopyFrom" />).
+    /// </summary>
+    public bool IsExpanded
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
     ///     Indicates whether the host is reachable.
     /// </summary>
     public bool IsReachable
@@ -996,6 +1013,9 @@ public class IPScannerHostInfo : PropertyChangedBase
         clone.CopyFrom(this);
         clone.Change = Change;
         clone.PreviousMACAddress = PreviousMACAddress;
+
+        // State of the view (not copied by CopyFrom: a rescan keeps the state of the row)
+        clone.IsExpanded = IsExpanded;
 
         return clone;
     }

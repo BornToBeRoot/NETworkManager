@@ -66,9 +66,9 @@ with link-local addresses (`169.254.x.x`) given lower priority.
 
 :::
 
-The **Options** button next to **Scan** opens a menu to turn the most used [settings](#settings) on or off without opening the settings: [Ping hosts](#ping-hosts), [Resolve hostname](#resolve-hostname), [Scan ports](#scan-ports), [Read Windows host information](#read-windows-host-information) (beta), [Scan for NetBIOS](#scan-for-netbios), [Find hosts in the local subnet](#find-hosts-in-the-local-subnet), [Resolve MAC address and vendor](#resolve-mac-address-and-vendor), [Resolve mDNS hostname](#resolve-mdns-hostname), [Read web pages](#read-web-pages) (only with the port scan), [Read the SNMP system information](#read-the-snmp-system-information), [Show unreachable IP addresses and ports](#show-unreachable-ip-addresses-and-ports) and [Expand host view](#expand-host-view). **Open settings...** opens the IP Scanner settings. The menu stays open to change several options and is disabled while a scan is running. The credentials section below the options shows the credentials of the tab: the [SNMP version and credentials](#snmp-version-and-credentials) of the profile / group it was opened with (e.g. `SNMP version and credentials of "Site A"`) and its [Windows credentials](#windows-credentials) (e.g. `Windows credentials of "Site A" (CORP\admin)` or `Windows credentials of this tab (CORP\admin)`). **Set Windows credentials...** (with [Read Windows host information](#read-windows-host-information) enabled) sets the Windows credentials of the tab, also for a tab without a profile (e.g. another admin account for one scan): they replace the ones of the profile / group (or, with **Use credentials** off, the user running NETworkManager is used), are used for all following scans of the tab (also **Automatically scan every** and **Rescan**) and are not saved - closing the tab discards them. Credentials that were rejected (see [Windows account lockout protection](../faq/windows-account-lockout-protection)) are checked again after they were set here (the logon failures already counted for the account stay counted).
+The **Options** button next to **Scan** opens a menu to turn the most used [settings](#settings) on or off without opening the settings: [Ping hosts](#ping-hosts), [Resolve hostname](#resolve-hostname), [Scan ports](#scan-ports), [Read Windows host information](#read-windows-host-information) (beta), [Scan for NetBIOS](#scan-for-netbios), [Find hosts in the local subnet](#find-hosts-in-the-local-subnet), [Resolve MAC address and vendor](#resolve-mac-address-and-vendor), [Resolve mDNS hostname](#resolve-mdns-hostname), [Read web pages](#read-web-pages) (only with the port scan), [Read the SNMP system information](#read-the-snmp-system-information), [Show unreachable IP addresses and ports](#show-unreachable-ip-addresses-and-ports). **Open settings...** opens the IP Scanner settings. The menu stays open to change several options and is disabled while a scan is running. The credentials section below the options shows the credentials of the tab: the [SNMP version and credentials](#snmp-version-and-credentials) of the profile / group it was opened with (e.g. `SNMP version and credentials of "Site A"`) and its [Windows credentials](#windows-credentials) (e.g. `Windows credentials of "Site A" (CORP\admin)` or `Windows credentials of this tab (CORP\admin)`). **Set Windows credentials...** (with [Read Windows host information](#read-windows-host-information) enabled) sets the Windows credentials of the tab, also for a tab without a profile (e.g. another admin account for one scan): they replace the ones of the profile / group (or, with **Use credentials** off, the user running NETworkManager is used), are used for all following scans of the tab (also **Scan every** and **Rescan**) and are not saved - closing the tab discards them. Credentials that were rejected (see [Windows account lockout protection](../faq/windows-account-lockout-protection)) are checked again after they were set here (the logon failures already counted for the account stay counted).
 
-The menu changes the settings: they apply to all tabs and are shown in the settings. Changes apply to the next scan (**Expand host view** immediately), like a change in the settings.
+The menu changes the settings: they apply to all tabs and are shown in the settings. Changes apply to the next scan, like a change in the settings.
 
 ### Context menu
 
@@ -87,10 +87,11 @@ Right-clicking a result allows forwarding device information to another tool (e.
 | **Add profile...**                                                                | Creates a new profile with the host (IP address), the hostname as name and the MAC address for Wake on LAN    |
 | **Copy**                                                                          | Copies the selected information to the clipboard (values only when the probe / lookup is finished), also **OS**, **Open ports** and **Domain** as shown in the columns; with the optional requests also **mDNS hostname**, **Windows** > **Operating system** / **Time offset** / **Logged-on users**, **Web** > **Title** / **URL** / **Server** and **SNMP** > **Name** / **Description** / **Location** |
 | **Export...** | Exports the results shown (all or the selected ones) to a file in the order shown, see [Export format](../faq/export-format.md) |
+| **Expand all** / **Collapse all** | Shows or hides the [row details](#row-details) of all hosts, also while a scan is running |
 
 A NetBIOS or mDNS name (shown as hostname if there is no DNS hostname) is not passed to other tools, because it may not be resolvable via DNS - the IP address is used instead. **DNS lookup...** / **RDAP...** > **Hostname** are only available with a DNS hostname. In [custom commands](#custom-commands), `{{Hostname}}` is the shown hostname (DNS, mDNS or NetBIOS).
 
-If multiple results are selected, **Rescan**, **Copy** > **IP address** / **Hostname** / **MAC address** (one value per line, in the order shown, without duplicates) and **Export...** are available.
+If multiple results are selected, **Rescan**, **Copy** > **IP address** / **Hostname** / **MAC address** (one value per line, in the order shown, without duplicates), **Export...** and **Expand all** / **Collapse all** are available.
 
 ### How hosts are found
 
@@ -110,7 +111,7 @@ Only reachable hosts are shown, unless [Show unreachable IP addresses and ports]
 
 ### Result
 
-The number of reachable (up, green dot) and unreachable (down, red dot) IP addresses is shown below the **Result** header, like the summary of the [Ping Monitor](./ping-monitor.md). A message below the input is shown if no reachable host was found, the scan was canceled, a hostname could not be resolved or an error occurred.
+The number of reachable (up, green dot) and unreachable (down, red dot) IP addresses is shown right of the **Result** header (on a second line if the window is too narrow), like the summary of the [Ping Monitor](./ping-monitor.md). A message below the input is shown if no reachable host was found, the scan was canceled, a hostname could not be resolved or an error occurred.
 
 The columns are shown according to the settings the scan was started with, settings changed afterwards apply to the next scan:
 
@@ -149,13 +150,13 @@ A scan of the same input as the last completed scan in the tab shows what change
 - **Gone**: the host was up in the last scan, it is not up now. The row is added at the end of the scan (as down, with the hostname and MAC address of the last scan), also if [Show unreachable IP addresses and ports](#show-unreachable-ip-addresses-and-ports) is disabled.
 - **MAC changed**: the host is up with another MAC address than in the last scan (both known), e.g. a replaced device, an IP address conflict or ARP spoofing. The tooltip shows the previous MAC address.
 
-The **Since last scan** column and the counters below the **Result** header (e.g. `2 New · 1 Gone`) are only shown if the result is compared with a previous scan. **Last scan at** in the header shows when the last scan was completed (the tooltip shows the date).
+The **Since last scan** column and the counters right of the **Result** header (e.g. `2 New · 1 Gone`) are only shown if the result is compared with a previous scan. **Last scan at** in the header shows when the last scan was completed (the tooltip shows the date).
 
 Only completed scans are compared: a canceled scan or a scan with another input starts over (the next scan of this input is compared with it). **Rescan** of selected hosts updates their rows and their changes against the same previous scan (e.g. a gone host that is up again), but is not a scan of the input. The last scan is only kept in memory, as long as the tab is open. The change is also in the search and the export (`Change`, `PreviousMACAddress`).
 
 ### Repeat the scan
 
-**Automatically scan every** right of the **Result** header repeats the scan after the selected interval (`1 min` to `1 h`, the pause after a scan, so scans don't overlap) - e.g. to watch a network for new devices, see [Changes since the last scan](#changes-since-the-last-scan). The repetition starts with the next completed scan; while it waits, the header shows the countdown (`Next scan in 04:32`, the tooltip shows the last scan).
+**Scan every** right of the **Result** header repeats the scan after the selected interval (`1 min` to `1 h`, the pause after a scan, so scans don't overlap) - e.g. to watch a network for new devices, see [Changes since the last scan](#changes-since-the-last-scan). The repetition starts with the next completed scan; while it waits, the header shows the countdown (`Next scan in 04:32`, the tooltip shows the last scan).
 
 A repeated scan keeps the rows and updates them in place (selection, scroll position, expanded details and search stay): new hosts are added, hosts that are down now are shown as **Gone**. The input is not asked to be confirmed again (large scans) and is not added to the history again.
 
@@ -163,7 +164,7 @@ The repetition stops when a scan is canceled, the input is changed (also while a
 
 ### Row details
 
-Expand a row with the button in front of it to see all values of the host, or enable [Expand host view](#expand-host-view) to expand all hosts:
+Expand a row with the chevron in front of it to see all values of the host, or all rows with **Expand all** in the context menu of a row ([Expand host view](#expand-host-view) expands the rows of new hosts):
 
 | Ping details | Ports | Windows | Web | NetBIOS |
 | ------------ | ----- | ------- | --- | ------- |
@@ -317,7 +318,7 @@ Show the scan result for all IP addresses and ports including the ones that are 
 
 ### Expand host view
 
-Show the [row details](#row-details) of every host in the result, also of hosts that are added while the scan is running. A host that was expanded or collapsed with the button in front of the row keeps its state. Applies immediately.
+Show the [row details](#row-details) of every host that is added to the result (the default of new rows). The rows already shown keep their state: use **Expand all** / **Collapse all** in the context menu of a row.
 
 **Type:** `Boolean`
 

@@ -284,6 +284,12 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
     public ICollectionView ResultsView { get; }
 
     /// <summary>
+    /// Gets the expanded / collapsed state of the hosts (groups) of the result, kept when the groups are rebuilt (e.g.
+    /// sorted by a column).
+    /// </summary>
+    public GroupExpanderStateStore GroupExpanderStateStore { get; } = new();
+
+    /// <summary>
     /// Gets or sets the currently selected scan result.
     /// </summary>
     public PortScannerPortInfo SelectedResult
@@ -637,13 +643,9 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
         ResultsView = CollectionViewSource.GetDefaultView(Results);
         ResultsView.GroupDescriptions.Add(new PropertyGroupDescription(nameof(PortScannerPortInfo.HostAsString)));
 
-        // Sort by IP address and port - results are added in the order the ports are finished
-        ((ListCollectionView)ResultsView).CustomSort = Comparer<PortScannerPortInfo>.Create((x, y) =>
-        {
-            var result = IPAddressHelper.CompareIPAddresses(x.IPAddress, y.IPAddress);
-
-            return result != 0 ? result : x.Port.CompareTo(y.Port);
-        });
+        // Sort by IP address and port - results are added in the order the ports are finished (a column sorts the ports
+        // of each host, see PortScannerView.DataGrid_OnSorting)
+        ((ListCollectionView)ResultsView).CustomSort = PortScannerResultSort.Create();
 
         // Results don't change after they were added, no live filtering needed
         ResultsView.Filter = o =>
@@ -1090,6 +1092,9 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
         {
             OpenPortsPerHost.Clear();
             Results.Clear();
+
+            // A new scan starts with all hosts expanded (kept only for a repeat and a rescan)
+            GroupExpanderStateStore.LoadState(null);
 
             // Repeated from the end of this scan (see ScanComplete)
             Repeat.Disarm();

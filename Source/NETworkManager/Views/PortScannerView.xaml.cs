@@ -1,12 +1,10 @@
 ﻿using System;
-using System.Collections;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using NETworkManager.Controls;
 using NETworkManager.Models.Network;
-using NETworkManager.Utilities;
 using NETworkManager.Utilities.WPF;
 using NETworkManager.ViewModels;
 
@@ -56,18 +54,19 @@ public partial class PortScannerView : IDragablzTabItem
 
     private void DataGrid_OnSorting(object sender, DataGridSortingEventArgs e)
     {
-        // IPAddress doesn't implement IComparable - the built-in sort would throw as soon as
-        // the results contain more than one host
-        if (e.Column.SortMemberPath != nameof(PortScannerPortInfo.IPAddress))
-            return;
-
-        // Prevent the built-in sort from sorting
-        e.Handled = true;
-
-        // Get the direction
+        // Grouped by host: the hosts stay in the order of their IP address, a column sorts the ports of each host
         var direction = e.Column.SortDirection != ListSortDirection.Ascending
             ? ListSortDirection.Ascending
             : ListSortDirection.Descending;
+
+        var comparer = PortScannerResultSort.Create(e.Column.SortMemberPath, direction == ListSortDirection.Descending);
+
+        // Prevent the built-in sort from sorting (also for a column without a comparer: it would clear the order of
+        // the hosts)
+        e.Handled = true;
+
+        if (comparer == null)
+            return;
 
         // Update the sort direction (only one column is sorted)
         foreach (var column in ((DataGrid)sender).Columns)
@@ -75,29 +74,6 @@ public partial class PortScannerView : IDragablzTabItem
 
         e.Column.SortDirection = direction;
 
-        // Get the view
-        var view = (ListCollectionView)CollectionViewSource.GetDefaultView(((DataGrid)sender).ItemsSource);
-
-        // Sort the view
-        view.CustomSort = new DataGridComparer(direction);
-    }
-
-    /// <summary>
-    ///     Sorts the results by IP address and port.
-    /// </summary>
-    public class DataGridComparer(ListSortDirection direction) : IComparer
-    {
-        public int Compare(object x, object y)
-        {
-            if (x is not PortScannerPortInfo first || y is not PortScannerPortInfo second)
-                return 0;
-
-            var result = IPAddressHelper.CompareIPAddresses(first.IPAddress, second.IPAddress);
-
-            if (result == 0)
-                result = first.Port.CompareTo(second.Port);
-
-            return direction == ListSortDirection.Ascending ? result : -result;
-        }
+        ((ListCollectionView)CollectionViewSource.GetDefaultView(((DataGrid)sender).ItemsSource)).CustomSort = comparer;
     }
 }

@@ -23,7 +23,6 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Threading;
@@ -570,13 +569,32 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
     }
 
     /// <summary>
-    /// Gets whether the details of every host are shown (setting <see cref="SettingsInfo.IPScanner_ExpandHostView"/>,
-    /// follows the current setting). A row that was expanded / collapsed with its button keeps its state.
+    /// Gets the command to show the details of all hosts.
     /// </summary>
-    public DataGridRowDetailsVisibilityMode HostDetailsVisibilityMode =>
-        SettingsManager.Current.IPScanner_ExpandHostView
-            ? DataGridRowDetailsVisibilityMode.Visible
-            : DataGridRowDetailsVisibilityMode.Collapsed;
+    public ICommand ExpandAllCommand => new RelayCommand(_ => SetIsExpanded(true));
+
+    /// <summary>
+    /// Gets the command to hide the details of all hosts.
+    /// </summary>
+    public ICommand CollapseAllCommand => new RelayCommand(_ => SetIsExpanded(false));
+
+    private void SetIsExpanded(bool isExpanded)
+    {
+        foreach (var host in Results)
+            host.IsExpanded = isExpanded;
+    }
+
+    /// <summary>
+    /// Adds a host to the results, with its details shown or hidden (setting
+    /// <see cref="SettingsInfo.IPScanner_ExpandHostView"/>, the default of new rows).
+    /// </summary>
+    /// <param name="host">Host to add.</param>
+    private void AddResult(IPScannerHostInfo host)
+    {
+        host.IsExpanded = SettingsManager.Current.IPScanner_ExpandHostView;
+
+        Results.Add(host);
+    }
 
     /// <summary>
     /// Gets the available custom commands for the IP Scanner.
@@ -1810,9 +1828,6 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
     /// <param name="e">The <see cref="PropertyChangedEventArgs"/> instance containing the event data.</param>
     private void SettingsManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(SettingsInfo.IPScanner_ExpandHostView))
-            OnPropertyChanged(nameof(HostDetailsVisibilityMode));
-
         UpdateScanOptionsIfNoResults();
     }
 
@@ -1899,7 +1914,7 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
             else if (_repeatRows != null)
                 ApplyRepeatResult(host, update);
             else if (update == null)
-                Results.Add(host);
+                AddResult(host);
             else
                 update.Apply();
         }
@@ -1925,7 +1940,7 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
             }
             else if (host.IsReachable || _lastScanOptions.ShowAllResults)
             {
-                Results.Add(host);
+                AddResult(host);
                 _repeatResults[host] = host;
                 _repeatAdded.Add(host);
             }
@@ -2264,7 +2279,7 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
             if (rowsByIPAddress.TryGetValue(ipAddress, out var row))
                 row.MarkGone(previous);
             else
-                Results.Add(IPScannerHostInfo.CreateGone(ipAddress, previous));
+                AddResult(IPScannerHostInfo.CreateGone(ipAddress, previous));
         }
 
         HostsNew = Results.Count(x => x.Change == IPScannerHostChange.New);

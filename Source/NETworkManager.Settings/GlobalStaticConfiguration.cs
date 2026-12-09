@@ -376,6 +376,11 @@ public static class GlobalStaticConfiguration
     public static bool Traceroute_ExpandMapView => true;
     public static double Traceroute_MapHeight => 300; // px
     public static ExportFileType Traceroute_ExportFileType => ExportFileType.Csv;
+    public static NETworkManager.Models.Network.TracerouteMode Traceroute_Mode =>
+        NETworkManager.Models.Network.TracerouteMode.Trace; // last used mode is the default
+    public static int Traceroute_WaitTime => 1000; // ms (continuous mode)
+    public static int Traceroute_ChartTime => 120; // s
+    public static bool Traceroute_ExpandHopView => false;
 
     // DNS Lookup
     public static QueryClass DNSLookup_QueryClass => QueryClass.IN;

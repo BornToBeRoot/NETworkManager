@@ -24,9 +24,10 @@
                                        Fill="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}"
                                        VerticalAlignment="Center"
                                        RenderTransformOrigin="0.5,0.5">
-                                <!-- Up (collapsed) / down (expanded), rotates when the expander is opened / closed (ExpanderAnimation) -->
+                                <!-- Right (collapsed) / down (expanded) like the rows of the lists, rotates when the expander is
+                                     opened / closed (ExpanderAnimation) -->
                                 <Rectangle.RenderTransform>
-                                    <RotateTransform Angle="180" />
+                                    <RotateTransform Angle="-90" />
                                 </Rectangle.RenderTransform>
                                 <Rectangle.OpacityMask>
                                     <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=ChevronDown}" />
@@ -128,9 +129,10 @@
                                        Fill="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}"
                                        VerticalAlignment="Center"
                                        RenderTransformOrigin="0.5,0.5">
-                                <!-- Up (collapsed) / down (expanded), rotates when the expander is opened / closed (ExpanderAnimation) -->
+                                <!-- Right (collapsed) / down (expanded) like the rows of the lists, rotates when the expander is
+                                     opened / closed (ExpanderAnimation) -->
                                 <Rectangle.RenderTransform>
-                                    <RotateTransform Angle="180" />
+                                    <RotateTransform Angle="-90" />
                                 </Rectangle.RenderTransform>
                                 <Rectangle.OpacityMask>
                                     <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=ChevronDown}" />

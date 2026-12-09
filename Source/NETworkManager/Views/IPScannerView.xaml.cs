@@ -5,12 +5,10 @@ using System.Net.NetworkInformation;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
-using System.Windows.Media;
 using NETworkManager.Controls;
 using NETworkManager.Models.Network;
 using NETworkManager.Utilities;
 using NETworkManager.ViewModels;
-using VisualTreeHelper = System.Windows.Media.VisualTreeHelper;
 
 namespace NETworkManager.Views;
 
@@ -91,21 +89,6 @@ public partial class IPScannerView : IDragablzTabItem
                 Command = _viewModel.CustomCommandCommand,
                 CommandParameter = info.ID
             });
-    }
-
-    private void ButtonBase_OnClick(object sender, RoutedEventArgs e)
-    {
-        // Get the row from the sender
-        for (var visual = sender as Visual; visual != null; visual = VisualTreeHelper.GetParent(visual) as Visual)
-        {
-            if (visual is not DataGridRow row)
-                continue;
-
-            row.DetailsVisibility =
-                row.DetailsVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
-
-            break;
-        }
     }
 
     private void DataGrid_OnSorting(object sender, DataGridSortingEventArgs e)

@@ -51,11 +51,13 @@ namespace NETworkManager.Controls
         {
             var expander = (GroupExpander)d;
 
+            // Weak: the store lives as long as the tab, the expanders of the groups are recreated (e.g. a sort or a new
+            // scan rebuilds the groups) and are not kept alive by it
             if (e.OldValue is GroupExpanderStateStore oldStore)
-                oldStore.PropertyChanged -= expander.StateStore_PropertyChanged;
+                PropertyChangedEventManager.RemoveHandler(oldStore, expander.StateStore_PropertyChanged, string.Empty);
 
             if (e.NewValue is GroupExpanderStateStore newStore)
-                newStore.PropertyChanged += expander.StateStore_PropertyChanged;
+                PropertyChangedEventManager.AddHandler(newStore, expander.StateStore_PropertyChanged, string.Empty);
 
             expander.UpdateIsExpanded();
         }

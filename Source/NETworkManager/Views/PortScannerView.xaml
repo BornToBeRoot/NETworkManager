@@ -222,111 +222,106 @@
                        Text="{Binding StatusMessage}"
                        Visibility="{Binding IsStatusMessageDisplayed, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" Margin="0,10,0,0" />
         </Grid>
-        <!-- Header of the result: "Last scan at" / countdown (trimmed first if the header is narrow), repeat and search -->
-        <Grid Grid.Row="2">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <TextBlock Grid.Column="0"
+        <!-- Header of the result: the counters (once a scan was started) right of "Result" or, if the header is too narrow,
+             on a second line (ResultHeaderPanel); "Last scan at" / countdown is trimmed first; repeat and search on the right.
+             Status dots like the summary of the Ping Monitor -->
+        <icons:ResultHeaderPanel Grid.Row="2" Margin="0,0,0,10">
+            <TextBlock icons:ResultHeaderPanel.Slot="Title"
                        Style="{StaticResource HeaderTextBlock}"
-                       Text="{x:Static localization:Strings.Result}" />
-            <internalControls:RefreshStatusControl Grid.Column="1"
+                       Text="{x:Static localization:Strings.Result}"
+                       Margin="0" />
+            <StackPanel icons:ResultHeaderPanel.Slot="Summary"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Center"
+                        Visibility="{Binding Path=PortsToScan, Converter={StaticResource IntNotZeroToVisibilityCollapsedConverter}}">
+                <Ellipse Style="{StaticResource StatusDot}"
+                         Tag="{x:Static icons:StatusLevel.Success}"
+                         Margin="0,0,5,0" />
+                <TextBlock Style="{StaticResource DefaultTextBlock}"
+                           Foreground="{DynamicResource MahApps.Brushes.Gray5}">
+                    <TextBlock.Text>
+                        <Binding Path="PortsOpen" StringFormat="{x:Static localization:Strings.XOpen}" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <TextBlock Text="·"
+                           Style="{StaticResource DefaultTextBlock}"
+                           Foreground="{DynamicResource MahApps.Brushes.Gray5}"
+                           Margin="6,0,6,0" />
+                <Ellipse Style="{StaticResource StatusDot}"
+                         Tag="{x:Static icons:StatusLevel.Error}"
+                         Margin="0,0,5,0" />
+                <TextBlock Style="{StaticResource DefaultTextBlock}"
+                           Foreground="{DynamicResource MahApps.Brushes.Gray5}">
+                    <TextBlock.Text>
+                        <Binding Path="PortsClosed" StringFormat="{x:Static localization:Strings.XClosed}" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <TextBlock Text="·"
+                           Style="{StaticResource DefaultTextBlock}"
+                           Foreground="{DynamicResource MahApps.Brushes.Gray5}"
+                           Margin="6,0,6,0" />
+                <Ellipse Style="{StaticResource StatusDot}"
+                         Tag="{x:Static icons:StatusLevel.None}"
+                         Margin="0,0,5,0" />
+                <TextBlock Style="{StaticResource DefaultTextBlock}"
+                           Foreground="{DynamicResource MahApps.Brushes.Gray5}">
+                    <TextBlock.Text>
+                        <Binding Path="PortsTimedOut" StringFormat="{x:Static localization:Strings.XTimedOut}" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <!-- Changes since the previous scan of the same hosts and ports -->
+                <StackPanel Orientation="Horizontal"
+                            Visibility="{Binding HasComparison, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="·"
+                                   Style="{StaticResource DefaultTextBlock}"
+                                   Foreground="{DynamicResource MahApps.Brushes.Gray5}"
+                                   Margin="6,0,6,0" />
+                        <TextBlock Style="{StaticResource DefaultTextBlock}"
+                                   Foreground="{DynamicResource MahApps.Brushes.Gray5}">
+                            <TextBlock.Text>
+                                <Binding Path="PortsNowOpen" StringFormat="{x:Static localization:Strings.XNowOpen}" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="·"
+                                   Style="{StaticResource DefaultTextBlock}"
+                                   Foreground="{DynamicResource MahApps.Brushes.Gray5}"
+                                   Margin="6,0,6,0" />
+                        <TextBlock Style="{StaticResource DefaultTextBlock}"
+                                   Foreground="{DynamicResource MahApps.Brushes.Gray5}">
+                            <TextBlock.Text>
+                                <Binding Path="PortsNoLongerOpen" StringFormat="{x:Static localization:Strings.XNoLongerOpen}" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+            <internalControls:RefreshStatusControl icons:ResultHeaderPanel.Slot="Fill"
+                                                   HorizontalAlignment="Right"
                                                    LastRefreshTime="{Binding LastScanTime}"
                                                    LastRefreshFormat="{x:Static localization:Strings.LastScanAtX}"
                                                    RemainingTime="{Binding Repeat.Timer.RemainingTime}"
                                                    RemainingTimeFormat="{x:Static localization:Strings.NextScanInX}"
-                                                   IsRefreshing="{Binding IsRunning}"
-                                                   HorizontalAlignment="Right"
-                                                   Margin="20,0,0,0" />
-            <StackPanel Grid.Column="2"
+                                                   IsRefreshing="{Binding IsRunning}" />
+            <StackPanel icons:ResultHeaderPanel.Slot="Tools"
                         Orientation="Horizontal"
                         VerticalAlignment="Center">
                 <internalControls:AutoRefreshControl IsChecked="{Binding Repeat.IsEnabled}"
                                                      ItemsSource="{Binding Repeat.Times}"
                                                      SelectedItem="{Binding Repeat.SelectedTime}"
-                                                     Text="{x:Static localization:Strings.AutomaticallyScanEvery}"
-                                                     Margin="20,0,0,0" />
+                                                     Text="{x:Static localization:Strings.AutomaticallyScanEvery}" />
                 <TextBox Width="250"
                          Margin="20,0,0,0"
                          Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}"
                          wpfHelpers:SearchTextBoxHelper.EnterCommand="{Binding ApplySearchCommand}"
                          Style="{StaticResource SearchTextBox}" />
             </StackPanel>
-        </Grid>
-        <!-- Counters (once a scan was started) on their own line, the changes since the last scan don't fit into the header.
-             Status dots like the summary of the Ping Monitor: open green, closed red, timed out gray -->
-        <StackPanel Grid.Row="3"
-                    Orientation="Horizontal"
-                    Margin="0,0,0,10"
-                    Visibility="{Binding Path=PortsToScan, Converter={StaticResource IntNotZeroToVisibilityCollapsedConverter}}">
-            <Ellipse Style="{StaticResource StatusDot}"
-                     Tag="{x:Static icons:StatusLevel.Success}"
-                     Margin="0,0,5,0" />
-            <TextBlock Style="{StaticResource DefaultTextBlock}"
-                       Foreground="{DynamicResource MahApps.Brushes.Gray5}">
-                <TextBlock.Text>
-                    <Binding Path="PortsOpen" StringFormat="{x:Static localization:Strings.XOpen}" />
-                </TextBlock.Text>
-            </TextBlock>
-            <TextBlock Text="·"
-                       Style="{StaticResource DefaultTextBlock}"
-                       Foreground="{DynamicResource MahApps.Brushes.Gray5}"
-                       Margin="6,0,6,0" />
-            <Ellipse Style="{StaticResource StatusDot}"
-                     Tag="{x:Static icons:StatusLevel.Error}"
-                     Margin="0,0,5,0" />
-            <TextBlock Style="{StaticResource DefaultTextBlock}"
-                       Foreground="{DynamicResource MahApps.Brushes.Gray5}">
-                <TextBlock.Text>
-                    <Binding Path="PortsClosed" StringFormat="{x:Static localization:Strings.XClosed}" />
-                </TextBlock.Text>
-            </TextBlock>
-            <TextBlock Text="·"
-                       Style="{StaticResource DefaultTextBlock}"
-                       Foreground="{DynamicResource MahApps.Brushes.Gray5}"
-                       Margin="6,0,6,0" />
-            <Ellipse Style="{StaticResource StatusDot}"
-                     Tag="{x:Static icons:StatusLevel.None}"
-                     Margin="0,0,5,0" />
-            <TextBlock Style="{StaticResource DefaultTextBlock}"
-                       Foreground="{DynamicResource MahApps.Brushes.Gray5}">
-                <TextBlock.Text>
-                    <Binding Path="PortsTimedOut" StringFormat="{x:Static localization:Strings.XTimedOut}" />
-                </TextBlock.Text>
-            </TextBlock>
-            <!-- Changes since the previous scan of the same hosts and ports -->
-            <StackPanel Orientation="Horizontal"
-                        Visibility="{Binding HasComparison, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="·"
-                               Style="{StaticResource DefaultTextBlock}"
-                               Foreground="{DynamicResource MahApps.Brushes.Gray5}"
-                               Margin="6,0,6,0" />
-                    <TextBlock Style="{StaticResource DefaultTextBlock}"
-                               Foreground="{DynamicResource MahApps.Brushes.Gray5}">
-                        <TextBlock.Text>
-                            <Binding Path="PortsNowOpen" StringFormat="{x:Static localization:Strings.XNowOpen}" />
-                        </TextBlock.Text>
-                    </TextBlock>
-                </StackPanel>
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="·"
-                               Style="{StaticResource DefaultTextBlock}"
-                               Foreground="{DynamicResource MahApps.Brushes.Gray5}"
-                               Margin="6,0,6,0" />
-                    <TextBlock Style="{StaticResource DefaultTextBlock}"
-                               Foreground="{DynamicResource MahApps.Brushes.Gray5}">
-                        <TextBlock.Text>
-                            <Binding Path="PortsNoLongerOpen" StringFormat="{x:Static localization:Strings.XNoLongerOpen}" />
-                        </TextBlock.Text>
-                    </TextBlock>
-                </StackPanel>
-            </StackPanel>
-        </StackPanel>
+        </icons:ResultHeaderPanel>
         <controls:MultiSelectDataGrid x:Name="DataGridResults"
                                       Grid.Row="4" ItemsSource="{Binding Path=ResultsView}"
+                                      Style="{StaticResource ListDataGrid}"
                                       SelectedItem="{Binding Path=SelectedResult}"
                                       SelectedItemsList="{Binding Path=SelectedResults, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                       Sorting="DataGrid_OnSorting"
@@ -617,7 +612,7 @@
                 </ContextMenu>
             </controls:MultiSelectDataGrid.Resources>
             <controls:MultiSelectDataGrid.RowStyle>
-                <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource MahApps.Styles.DataGridRow}">
+                <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource ListDataGridRow}">
                     <Setter Property="ContextMenu" Value="{StaticResource MultiRowContextMenu}" />
                     <Style.Triggers>
                         <DataTrigger
@@ -635,8 +630,11 @@
                             <Setter Property="Template">
                                 <Setter.Value>
                                     <ControlTemplate TargetType="{x:Type TypeName=GroupItem}">
-                                        <Expander IsExpanded="True"
-                                                  Style="{StaticResource ResourceKey=DefaultExpander}">
+                                        <!-- Host: header like a row of the list, its ports below (shared list design) -->
+                                        <!-- The state of a host is kept (a sort or new results rebuild the groups) -->
+                                        <controls:GroupExpander Style="{StaticResource ResourceKey=ListDataGridGroupExpander}"
+                                                                StateStore="{Binding Path=Data.GroupExpanderStateStore, Source={StaticResource BindingProxy}}"
+                                                                GroupName="{Binding Path=(CollectionViewGroup.Name)}">
                                             <!-- Header only - the rows have their own context menus -->
                                             <Expander.ContextMenu>
                                                 <ContextMenu MinWidth="150">
@@ -863,19 +861,19 @@
                                                 </ContextMenu>
                                             </Expander.ContextMenu>
                                             <Expander.Header>
-                                                <StackPanel Orientation="Horizontal">
-                                                    <TextBlock Text="{Binding Path=(CollectionViewGroup.Name)}"
-                                                               Style="{DynamicResource ResourceKey=DefaultTextBlock}" />
-                                                    <TextBlock Text="·"
-                                                               Style="{DynamicResource ResourceKey=DefaultTextBlock}"
-                                                               Foreground="{DynamicResource MahApps.Brushes.Gray5}"
-                                                               Margin="6,0,6,0" />
+                                                <!-- One text with runs: name (mono) and counter share the baseline and are
+                                                     centered together (separate text blocks with two fonts were not).
+                                                     OneWay: Run.Text binds two-way by default -->
+                                                <TextBlock Style="{DynamicResource ResourceKey=DefaultTextBlock}"
+                                                           VerticalAlignment="Center">
+                                                    <Run Text="{Binding Path=(CollectionViewGroup.Name), Mode=OneWay}"
+                                                         FontFamily="{StaticResource Fonts.Family.Mono}" />
+                                                    <Run Text=" · " Foreground="{DynamicResource MahApps.Brushes.Gray5}" />
                                                     <!-- Open ports of the host, also while the scan is running -->
-                                                    <TextBlock Style="{DynamicResource ResourceKey=DefaultTextBlock}"
-                                                               Foreground="{DynamicResource MahApps.Brushes.Gray5}">
-                                                        <TextBlock.Text>
-                                                            <MultiBinding
-                                                                Converter="{StaticResource PortScannerGroupOpenPortsConverter}">
+                                                    <Run Foreground="{DynamicResource MahApps.Brushes.Gray5}">
+                                                        <Run.Text>
+                                                            <MultiBinding Mode="OneWay"
+                                                                          Converter="{StaticResource PortScannerGroupOpenPortsConverter}">
                                                                 <Binding />
                                                                 <Binding Path="ItemCount" />
                                                                 <Binding Path="Data.OpenPortsPerHost"
@@ -885,12 +883,12 @@
                                                                 <Binding Path="Data.OpenPortsPerHostVersion"
                                                                          Source="{StaticResource BindingProxy}" />
                                                             </MultiBinding>
-                                                        </TextBlock.Text>
-                                                    </TextBlock>
-                                                </StackPanel>
+                                                        </Run.Text>
+                                                    </Run>
+                                                </TextBlock>
                                             </Expander.Header>
                                             <ItemsPresenter />
-                                        </Expander>
+                                        </controls:GroupExpander>
                                     </ControlTemplate>
                                 </Setter.Value>
                             </Setter>
@@ -899,6 +897,9 @@
                 </GroupStyle>
             </controls:MultiSelectDataGrid.GroupStyle>
             <controls:MultiSelectDataGrid.Columns>
+                <!-- Below the chevron of the host: the ports start under the host (IP address and hostname are in the
+                     header of the host, copy and export still have them) -->
+                <DataGridTemplateColumn Width="32" CanUserResize="False" CanUserSort="False" />
                 <DataGridTemplateColumn Header="" SortMemberPath="State" CanUserResize="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
@@ -907,15 +908,6 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTextColumn Header="{x:Static localization:Strings.IPAddress}" FontFamily="{StaticResource Fonts.Family.Mono}"
-                                    Binding="{Binding IPAddress, Converter={StaticResource IPAddressToStringConverter}}"
-                                    SortMemberPath="IPAddress"
-                                    MinWidth="150" />
-                <DataGridTextColumn Header="{x:Static localization:Strings.Hostname}" FontFamily="{StaticResource Fonts.Family.Mono}"
-                                    Binding="{Binding Hostname, Converter={StaticResource StringNullOrEmptyToStringConverter}}"
-                                    SortMemberPath="Hostname"
-                                    Visibility="{Binding Path=Data.ScanOptions.ResolveHostname, Source={StaticResource BindingProxy}, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
-                                    MinWidth="150" />
                 <DataGridTextColumn Header="{x:Static localization:Strings.Port}" FontFamily="{StaticResource Fonts.Family.Mono}"
                                     Binding="{Binding Port}"
                                     SortMemberPath="Port"

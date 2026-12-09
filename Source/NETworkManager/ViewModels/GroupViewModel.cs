@@ -403,6 +403,41 @@ public class GroupViewModel : ViewModelBase
 
     #endregion
 
+    #region Traceroute
+
+    /// <summary>
+    /// Gets or sets whether the mode overrides the one of the Traceroute for the profiles of the group.
+    /// </summary>
+    public bool Traceroute_OverrideMode
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public IReadOnlyList<TracerouteMode> Traceroute_ModeItems { get; } = [TracerouteMode.Trace, TracerouteMode.Continuous];
+
+    public TracerouteMode Traceroute_Mode
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    #endregion
+
     #region DNS Lookup
 
     public bool DNSLookup_OverrideDNSServer
@@ -1717,6 +1752,10 @@ public class GroupViewModel : ViewModelBase
         PingMonitor_HttpIgnoreCertificateErrors = groupInfo.PingMonitor_HttpIgnoreCertificateErrors;
         PingMonitor_HttpContent = groupInfo.PingMonitor_HttpContent;
         PingMonitor_HttpContentMode = groupInfo.PingMonitor_HttpContentMode;
+
+        // Traceroute
+        Traceroute_OverrideMode = groupInfo.Traceroute_OverrideMode;
+        Traceroute_Mode = groupInfo.Traceroute_Mode;
 
         // DNS Lookup
         DNSLookup_OverrideDNSServer = groupInfo.DNSLookup_OverrideDNSServer;

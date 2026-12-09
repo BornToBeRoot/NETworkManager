@@ -844,6 +844,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Addresses.
+        /// </summary>
+        public static string Addresses {
+            get {
+                return ResourceManager.GetString("Addresses", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add rule.
         /// </summary>
         public static string AddRule {
@@ -1609,7 +1618,7 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Automatically scan every.
+        ///   Looks up a localized string similar to Scan every.
         /// </summary>
         public static string AutomaticallyScanEvery {
             get {
@@ -1618,7 +1627,7 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Automatically update every.
+        ///   Looks up a localized string similar to Update every.
         /// </summary>
         public static string AutomaticallyUpdateEvery {
             get {
@@ -2925,6 +2934,15 @@ namespace NETworkManager.Localization.Resources {
         public static string Continue {
             get {
                 return ResourceManager.GetString("Continue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Continuous.
+        /// </summary>
+        public static string Continuous {
+            get {
+                return ResourceManager.GetString("Continuous", resourceCulture);
             }
         }
         
@@ -5486,6 +5504,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Expand hop view.
+        /// </summary>
+        public static string ExpandHopView {
+            get {
+                return ResourceManager.GetString("ExpandHopView", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Expand host view.
         /// </summary>
         public static string ExpandHostView {
@@ -7009,7 +7036,7 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Only when the scan is repeated automatically (&quot;Automatically scan every&quot;): one notification per scan with the changes since the previous scan..
+        ///   Looks up a localized string similar to Only when the scan is repeated automatically (&quot;Scan every&quot;): one notification per scan with the changes since the previous scan..
         /// </summary>
         public static string HelpMessage_ScanChangesNotification {
             get {
@@ -7090,6 +7117,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Time between two pings of a hop in the continuous mode (500 - 15,000 ms). Routers limit their ICMP replies: a shorter time can show packet loss on a hop that is not a problem of the path..
+        /// </summary>
+        public static string HelpMessage_TracerouteWaitTime {
+            get {
+                return ResourceManager.GetString("HelpMessage_TracerouteWaitTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Makes the main window, the windows of dragged-out tabs, the status window and the notifications transparent, so you can see what is behind them..
         /// </summary>
         public static string HelpMessage_Transparency {
@@ -7130,7 +7166,7 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Only when the networks are scanned automatically (&quot;Automatically update every&quot;) and WiFi is shown: one notification per scan with the changes since the previous scan of the adapter..
+        ///   Looks up a localized string similar to Only when the networks are scanned automatically (&quot;Update every&quot;) and WiFi is shown: one notification per scan with the changes since the previous scan of the adapter..
         /// </summary>
         public static string HelpMessage_WiFiChangesNotification {
             get {
@@ -8294,6 +8330,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Last.
+        /// </summary>
+        public static string Last {
+            get {
+                return ResourceManager.GetString("Last", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Last checked.
         /// </summary>
         public static string LastChecked {
@@ -8317,6 +8362,15 @@ namespace NETworkManager.Localization.Resources {
         public static string LastTestAtX {
             get {
                 return ResourceManager.GetString("LastTestAtX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last trace at {0}.
+        /// </summary>
+        public static string LastTraceAtX {
+            get {
+                return ResourceManager.GetString("LastTraceAtX", resourceCulture);
             }
         }
         
@@ -8741,6 +8795,15 @@ namespace NETworkManager.Localization.Resources {
         public static string LoadingFirewallRulesDots {
             get {
                 return ResourceManager.GetString("LoadingFirewallRulesDots", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Local.
+        /// </summary>
+        public static string Local {
+            get {
+                return ResourceManager.GetString("Local", resourceCulture);
             }
         }
         
@@ -14271,6 +14334,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Running since {0}.
+        /// </summary>
+        public static string RunningSinceX {
+            get {
+                return ResourceManager.GetString("RunningSinceX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Run speed test.
         /// </summary>
         public static string RunSpeedTest {
@@ -14586,6 +14658,15 @@ namespace NETworkManager.Localization.Resources {
         public static string Send {
             get {
                 return ResourceManager.GetString("Send", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sent.
+        /// </summary>
+        public static string Sent {
+            get {
+                return ResourceManager.GetString("Sent", resourceCulture);
             }
         }
         
@@ -15004,6 +15085,15 @@ namespace NETworkManager.Localization.Resources {
         public static string ShowOnlyMostCommonQueryTypes {
             get {
                 return ResourceManager.GetString("ShowOnlyMostCommonQueryTypes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show or hide the hosts with this status.
+        /// </summary>
+        public static string ShowOrHideHostsWithThisStatus {
+            get {
+                return ResourceManager.GetString("ShowOrHideHostsWithThisStatus", resourceCulture);
             }
         }
         
@@ -15549,6 +15639,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Start.
+        /// </summary>
+        public static string Start {
+            get {
+                return ResourceManager.GetString("Start", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Start group.
         /// </summary>
         public static string StartGroup {
@@ -15680,6 +15779,15 @@ namespace NETworkManager.Localization.Resources {
         public static string Stop {
             get {
                 return ResourceManager.GetString("Stop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stopped at {0}.
+        /// </summary>
+        public static string StoppedAtX {
+            get {
+                return ResourceManager.GetString("StoppedAtX", resourceCulture);
             }
         }
         
@@ -16481,6 +16589,78 @@ namespace NETworkManager.Localization.Resources {
         public static string Traceroute {
             get {
                 return ResourceManager.GetString("Traceroute", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The destination did not reply. The hops up to the last hop that replied are monitored..
+        /// </summary>
+        public static string TracerouteDestinationDidNotReplyMessage {
+            get {
+                return ResourceManager.GetString("TracerouteDestinationDidNotReplyMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No replies, also not from the following hops..
+        /// </summary>
+        public static string TracerouteHopStateDownMessage {
+            get {
+                return ResourceManager.GetString("TracerouteHopStateDownMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Packet loss that continues to the following hops..
+        /// </summary>
+        public static string TracerouteHopStateLossMessage {
+            get {
+                return ResourceManager.GetString("TracerouteHopStateLossMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No replies: the router does not reply to pings, but forwards the traffic..
+        /// </summary>
+        public static string TracerouteHopStateNoReplyMessage {
+            get {
+                return ResourceManager.GetString("TracerouteHopStateNoReplyMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No packet loss..
+        /// </summary>
+        public static string TracerouteHopStateOkMessage {
+            get {
+                return ResourceManager.GetString("TracerouteHopStateOkMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Packet loss only on this hop: the router limits its replies (ICMP rate limiting), but forwards the traffic..
+        /// </summary>
+        public static string TracerouteHopStateRateLimitedMessage {
+            get {
+                return ResourceManager.GetString("TracerouteHopStateRateLimitedMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Replies only with an error (e.g. destination unreachable): the path ends at this hop..
+        /// </summary>
+        public static string TracerouteHopStateUnreachableMessage {
+            get {
+                return ResourceManager.GetString("TracerouteHopStateUnreachableMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No hop replied up to the maximum number of hops ({0})..
+        /// </summary>
+        public static string TracerouteNoHopRepliedMessage {
+            get {
+                return ResourceManager.GetString("TracerouteNoHopRepliedMessage", resourceCulture);
             }
         }
         

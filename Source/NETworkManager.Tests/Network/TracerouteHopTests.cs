@@ -1,4 +1,6 @@
+using System;
 using System.Net;
+using System.Net.Http;
 using System.Net.NetworkInformation;
 using NETworkManager.Models.IPApi;
 using NETworkManager.Models.Network;
@@ -38,6 +40,26 @@ public class TracerouteHopTests
     {
         Assert.Equal(Destination,
             TracerouteHop.GetAddress([TimedOut(), new TracerouteProbe(IPStatus.Success, Destination, 12), TimedOut()]));
+    }
+
+    [Fact]
+    public void IsRouterOnTheWay()
+    {
+        Assert.True(TracerouteHop.IsRouterOnTheWay([
+            TimedOut(), new TracerouteProbe(IPStatus.TtlExpired, Router1, 5), TimedOut()
+        ], Destination));
+
+        // No reply, the destination or "unreachable": may end the route, waits for the hops before it
+        Assert.False(TracerouteHop.IsRouterOnTheWay([TimedOut(), TimedOut(), TimedOut()], Destination));
+        Assert.False(TracerouteHop.IsRouterOnTheWay([
+            new TracerouteProbe(IPStatus.Success, Destination, 5), TimedOut(), TimedOut()
+        ], Destination));
+        Assert.False(TracerouteHop.IsRouterOnTheWay([
+            new TracerouteProbe(IPStatus.TtlExpired, Destination, 5), TimedOut(), TimedOut()
+        ], Destination));
+        Assert.False(TracerouteHop.IsRouterOnTheWay([
+            new TracerouteProbe(IPStatus.DestinationHostUnreachable, Router1, 5), TimedOut(), TimedOut()
+        ], Destination));
     }
 
     [Fact]
@@ -228,5 +250,29 @@ public class TracerouteHopTests
     public void IsPublicAddress(string ipAddress, bool expected)
     {
         Assert.Equal(expected, TracerouteHop.IsPublicAddress(IPAddress.Parse(ipAddress)));
+    }
+
+    [Fact]
+    public void IPGeolocationIsCheckedAgainAfterAnError()
+    {
+        Assert.Equal(TracerouteHop.IPGeolocationErrorRetryDelay,
+            TracerouteHop.GetIPGeolocationRetryDelay(new IPGeolocationResult(new HttpRequestException("timeout"))));
+    }
+
+    [Theory]
+    [InlineData(42, 42)]
+    // Rounded to 0 shortly before the end: not at once again
+    [InlineData(0, 1)]
+    public void IPGeolocationIsCheckedAgainAfterTheRateLimit(int remainingTime, int expectedSeconds)
+    {
+        Assert.Equal(TimeSpan.FromSeconds(expectedSeconds),
+            TracerouteHop.GetIPGeolocationRetryDelay(new IPGeolocationResult(true, remainingTime)));
+    }
+
+    [Fact]
+    public void IPGeolocationFoundOrNotCheckedIsFinal()
+    {
+        Assert.Null(TracerouteHop.GetIPGeolocationRetryDelay(null));
+        Assert.Null(TracerouteHop.GetIPGeolocationRetryDelay(new IPGeolocationResult(new IPGeolocationInfo())));
     }
 }

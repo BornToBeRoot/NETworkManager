@@ -157,6 +157,8 @@ public class ProfileViewModel : ViewModelBase
             : profileInfo.Traceroute_Enabled;
         Traceroute_InheritHost = profileInfo.Traceroute_InheritHost;
         Traceroute_Host = profileInfo.Traceroute_Host;
+        Traceroute_OverrideMode = profileInfo.Traceroute_OverrideMode;
+        Traceroute_Mode = profileInfo.Traceroute_Mode;
 
         // DNS Lookup
         DNSLookup_Enabled = editMode == ProfileEditMode.Add
@@ -1305,6 +1307,37 @@ public class ProfileViewModel : ViewModelBase
     }
 
     public string Traceroute_Host
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets whether the mode overrides the one of the group (or of the Traceroute).
+    /// </summary>
+    public bool Traceroute_OverrideMode
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public IReadOnlyList<TracerouteMode> Traceroute_ModeItems { get; } = [TracerouteMode.Trace, TracerouteMode.Continuous];
+
+    public TracerouteMode Traceroute_Mode
     {
         get;
         set

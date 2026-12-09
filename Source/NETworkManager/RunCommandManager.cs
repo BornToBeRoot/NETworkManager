@@ -38,6 +38,16 @@ public static class RunCommandManager
     };
 
     /// <summary>
+    ///     Type keywords of the Traceroute and their mode.
+    /// </summary>
+    private static readonly Dictionary<string, TracerouteMode> TracerouteModeTypes =
+        new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["trace"] = TracerouteMode.Trace,
+            ["continuous"] = TracerouteMode.Continuous
+        };
+
+    /// <summary>
     ///     Type keywords of the Lookup and their lookup.
     /// </summary>
     private static readonly Dictionary<string, LookupType> LookupTypes = new()
@@ -117,6 +127,16 @@ public static class RunCommandManager
     public static IEnumerable<string> GetDNSServers()
     {
         return SettingsManager.Current.DNSLookup_DNSServers.Select(x => x.Name);
+    }
+
+    /// <summary>
+    ///     Gets the type keyword of a Traceroute mode (e.g. "trace"), shown as chip when no type is entered.
+    /// </summary>
+    /// <param name="mode">Mode of the Traceroute.</param>
+    /// <returns>Type keyword of the mode.</returns>
+    public static string GetTracerouteModeType(TracerouteMode mode)
+    {
+        return TracerouteModeTypes.First(x => x.Value == mode).Key;
     }
 
     /// <summary>
@@ -569,6 +589,11 @@ public static class RunCommandManager
                 Duration = result.Argument != null ? int.Parse(result.Argument, CultureInfo.InvariantCulture) : null
             },
             ApplicationName.RDAP => new RDAPRequest { Target = result.Target, QueryType = GetRDAPQueryType(result.Type) },
+            ApplicationName.Traceroute => new TracerouteRequest
+            {
+                Target = result.Target,
+                Mode = result.Type != null ? TracerouteModeTypes[result.Type] : TracerouteMode.Trace
+            },
             // The argument is a new subnet mask (Subnetting) or a second subnet (Wide Subnet).
             ApplicationName.SubnetCalculator => result.Argument != null && IsSubnetmaskOrCidr(result.Argument)
                 ? new SubnetCalculatorRequest { Target = result.Target, NewSubnetmask = result.Argument }
@@ -619,7 +644,13 @@ public static class RunCommandManager
             ], RunCommandArgument.Port, [.. PingMonitorTarget.Types],
                 // "ping 10.0.0.1 tcp https": after tcp, a protocol word is the port profile (e.g. HTTPS = 443)
                 typesWithKeywordArgument: ["tcp"]),
-            ApplicationName.Traceroute => Create(name, ["trace", "tracert"], [Target(Strings.Host)]),
+            // Mode keyword, without one always a single trace (independent of the last used mode)
+            ApplicationName.Traceroute => Create(name, ["trace", "tracert"],
+            [
+                Target(Strings.Host),
+                new RunCommandSyntaxPart(RunCommandSyntaxPartKind.Type, Strings.Mode,
+                    $"[{string.Join("|", TracerouteModeTypes.Keys)}]")
+            ], types: [.. TracerouteModeTypes.Keys]),
             ApplicationName.DNSLookup => Create(name, ["dns", "nslookup"],
                 [Target(Strings.Hosts), Argument(Strings.DNSServer), type], RunCommandArgument.DNSServer,
                 [.. DNSLookup.QueryTypes.Select(x => x.ToString().ToLowerInvariant()).Order()]),

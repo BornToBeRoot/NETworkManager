@@ -46,6 +46,27 @@ public class LatencyAccumulatorTests
     }
 
     [Fact]
+    public void CloneDoesNotChangeWithTheOriginal()
+    {
+        var accumulator = new LatencyAccumulator();
+        accumulator.Add(10);
+        accumulator.Add(20);
+
+        var clone = accumulator.Clone();
+        accumulator.Add(90);
+
+        Assert.Equal(2, clone.Count);
+        Assert.Equal(15, clone.Average);
+        Assert.Equal(20, clone.Maximum);
+        Assert.Equal(10, clone.Jitter);
+
+        // The clone goes on from its own last reply
+        clone.Add(30);
+        Assert.Equal(10, clone.Jitter);
+        Assert.Equal(3, accumulator.Count);
+    }
+
+    [Fact]
     public void ResetRemovesAll()
     {
         var accumulator = new LatencyAccumulator();

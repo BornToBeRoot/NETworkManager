@@ -1,8 +1,6 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Windows;
-using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using LiveChartsCore;
 using LiveChartsCore.Kernel;
@@ -15,19 +13,13 @@ namespace NETworkManager.Controls;
 
 public partial class LiveChartsSpeedTestTooltip : IChartTooltip
 {
-    private readonly Popup _popup;
+    private readonly ChartTooltipPopup _popup;
 
     public LiveChartsSpeedTestTooltip()
     {
         InitializeComponent();
         DataContext = this;
-        _popup = new Popup
-        {
-            AllowsTransparency = true,
-            Placement = PlacementMode.MousePoint,
-            StaysOpen = true,
-            Child = this
-        };
+        _popup = new ChartTooltipPopup(this);
     }
 
     public ObservableCollection<TooltipEntry> TooltipEntries { get; } = [];
@@ -42,26 +34,23 @@ public partial class LiveChartsSpeedTestTooltip : IChartTooltip
         {
             var value = point.Context.DataSource is double mbps ? $"{mbps:F1} Mbps" : "-/-";
             TooltipEntries.Add(new TooltipEntry(
-                SkColorToBrush(GetSeriesColor(point)),
+                ChartTooltipPopup.ToBrush(GetSeriesColor(point)),
                 value,
                 point.Context.Series.Name ?? string.Empty));
         }
 
-        _popup.PlacementTarget = chart.View as FrameworkElement;
-        _popup.IsOpen = true;
+        _popup.Show(chart);
     }
 
     public void Hide(Chart chart)
     {
-        _popup.IsOpen = false;
+        _popup.Hide();
     }
 
     private static SKColor GetSeriesColor(ChartPoint point)
     {
         return point.Context.Series is LineSeries<double> { Stroke: SolidColorPaint paint } ? paint.Color : SKColors.Gray;
     }
-
-    private static Brush SkColorToBrush(SKColor color) => new SolidColorBrush(Color.FromArgb(color.Alpha, color.Red, color.Green, color.Blue));
 
     public record TooltipEntry(Brush SeriesColor, string Value, string SeriesName);
 }

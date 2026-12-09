@@ -61,6 +61,8 @@
                 <!-- Requires tooltip styles -->
                 <ResourceDictionary Source="/Resources/Styles/ListBoxStyle.xaml" />
                 <!-- Requires ScrollViewer/ScrollBar styles -->
+                <ResourceDictionary Source="/Resources/Styles/ListDataGridStyles.xaml" />
+                <!-- Requires DataGrid, TextBlock, TextBox styles and the context menus -->
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>

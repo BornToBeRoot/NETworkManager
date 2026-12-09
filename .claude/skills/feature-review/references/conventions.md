@@ -124,6 +124,15 @@ Reference: `HostsFileEditorView.xaml`, `FirewallView.xaml`.
   Other users: `RunCommandViewModel.Suggestions`. Not yet used (same `Clear()` + `ForEach(Results.Add)` pattern on every
   refresh / auto refresh): `ConnectionsViewModel`, `ListenersViewModel`, `NeighborTableViewModel`,
   `HostsFileEditorViewModel` — report as a performance finding when reviewing them.
+- Chevrons of expandable items (expanders, rows with details): right (›) when collapsed, down when expanded
+  (`ExpanderAnimation` rotates by 90 degrees).
+- List design (opt-in, `Style="{StaticResource ListDataGrid}"`, `Resources/Styles/ListDataGridStyles.xaml`; reference:
+  `TracerouteView.xaml`): no grid lines, one line below a row and its details, headers in the normal weight, numbers
+  right aligned (`ListDataGridNumberColumnHeader` / `ListDataGridNumberTextBlock`), a chevron column
+  (`ListDataGridDetailsToggleButton`, `IsChecked` bound to the row view model; the details are always "visible", the root of
+  the `RowDetailsTemplate` (`ListDataGridDetailsBorder`: rounded panel with a background, no frame) binds its `Visibility` - a binding of `DataGridRow.DetailsVisibility` isn't reliable)
+  and the details as part of the row (`ListDataGridDetailsGrid`: sections with `ListDataGridDetailsSectionTextBlock`,
+  `ListDataGridDetailsListView` / `ListDataGridDetailsRow` / `ListDataGridDetailsValueTextBox`, like the IP Scanner).
 - Column widths: no star (`Width="*"`) columns in a `DataGrid` — with a visible star column WPF only lets a column
   grow by taking the width from the columns to its right, so columns can't be made wider than the window (#3557).
   Use `wpfHelpers:DataGridHelper.FillRemainingWidth="True"` on the grid: the last visible column (or the one marked with
@@ -167,6 +176,11 @@ Reference: `HostsFileEditorView.xaml`, `FirewallView.xaml`.
 
 - Tool view: `Grid Margin="10"`, 10px spacer rows/columns. Header row: `HeaderTextBlock` left, refresh
   (`CleanButton` with `ReloadAnimationHelper.IsReloading`) and search (`SearchTextBox`, width 250) right.
+- Header of a result with counters (IP Scanner, Port Scanner, WiFi, Ping Monitor): `icons:ResultHeaderPanel` with
+  `ResultHeaderPanel.Slot` Title (`HeaderTextBlock` with `Margin="0"`, otherwise its bottom margin moves the
+  counters below the middle of the title) / Summary (counters, `StatusDot` + gray text, `·` between) / Fill (`RefreshStatusControl`,
+  trimmed first) / Tools. The counters are right of the title and move to a second line only if the header is too
+  narrow - never trimmed. Counters that filter the list: `StatusFilterToggleButton` (Ping Monitor).
 - Search box (`SearchTextBox`): filters while typing. Lists that can be large or slow to filter use a delay
   (`DispatcherTimer` with `GlobalStaticConfiguration.SearchDispatcherTimerTimeSpan`, reference: `FirewallViewModel`),
   short fixed lists filter on every key press. `Enter` only filters: `wpfHelpers:SearchTextBoxHelper.EnterCommand`

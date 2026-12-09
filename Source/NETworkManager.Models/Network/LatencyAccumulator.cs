@@ -57,6 +57,15 @@ public sealed class LatencyAccumulator
     }
 
     /// <summary>
+    ///     Copy of the current values (e.g. exported in the background while replies are added).
+    /// </summary>
+    /// <returns>Copy that doesn't change with this instance.</returns>
+    public LatencyAccumulator Clone()
+    {
+        return (LatencyAccumulator)MemberwiseClone();
+    }
+
+    /// <summary>
     ///     Removes all replies (the host is started again).
     /// </summary>
     public void Reset()

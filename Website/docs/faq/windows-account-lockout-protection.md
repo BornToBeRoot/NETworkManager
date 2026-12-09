@@ -19,7 +19,7 @@ The user running NETworkManager (no credentials set) is not checked: Windows use
 2. **One host checks the credentials**, the other gated hosts wait. A host in the domain of the credentials checks them first: a host of another domain (or without NTLM values) waits up to half of its time for their decision before it checks them itself - a domain that is not trusted rejects also a correct password, the first hosts of the scan must not reject them before a host of their domain checked them. A host that waits longer than twice the [timeout](../application/ip-scanner#timeout-ms-2) is not tried (`Not tried: the Windows credentials were still being checked on another host ...`). The host that checks keeps its turn until Windows returns, also after its timeout - two hosts never check them at the same time, also not in different tabs (one turn per account).
 3. **The result of that host decides** (see the table below): the credentials are _accepted_ (all hosts use them in parallel), _rejected_ (no other host uses them) or the next host checks them.
 4. **While the hosts use accepted credentials**, a failed logon on a host in their domain (e.g. the password was changed or the account locked during the scan) rejects them for the hosts that didn't start yet (at most 16 hosts run at the same time). A failure on a host of another domain doesn't (expected also with a correct password, e.g. a domain that is not trusted).
-5. **Every scan checks them again** on one host first (e.g. the password was changed or expired since the last scan, also with **Automatically scan every** and **Rescan**). A rejection is kept for the tab.
+5. **Every scan checks them again** on one host first (e.g. the password was changed or expired since the last scan, also with **Scan every** and **Rescan**). A rejection is kept for the tab.
 
 | Result on the host that checks them | Host in the domain of the credentials | Host in another domain | Credentials without domain (e.g. `admin`) |
 | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ A domain controller may count one wrong password twice (Kerberos first, then NTL
 
 - The other hosts don't use them: `Not tried: the Windows credentials were rejected on another host ...` in the row details (export: `WindowsError` `-1`).
 - A message is shown in the tab (also if a check that exceeded the timeout rejects them after the scan).
-- The next scans of the tab don't use them for the domain hosts (also **Automatically scan every** and **Rescan**).
+- The next scans of the tab don't use them for the domain hosts (also **Scan every** and **Rescan**).
 - **Other tabs with the same account and password don't use them either**, also new ones (e.g. another tab of the same profile or group) - until NETworkManager is closed. The password itself is not kept: only a keyed hash in memory (HMAC-SHA256 with a random key per start of NETworkManager) to recognize it.
 - To use them again, enter them with **Options** > **Set Windows credentials...** or **Scan as...** (also unchanged, e.g. after the account was unlocked), or correct the password in the profile / group and open a new tab.
 

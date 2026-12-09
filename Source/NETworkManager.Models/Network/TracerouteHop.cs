@@ -95,6 +95,46 @@ public static class TracerouteHop
     }
 
     /// <summary>
+    ///     Checks if a router on the way answered (TTL expired): the hop can be shown before the hops before it are done.
+    ///     A hop that may end the trace (destination, unreachable) or without a reply waits for them, so that no hop after
+    ///     the end of the route is shown.
+    /// </summary>
+    /// <param name="probes">Probes of the hop.</param>
+    /// <param name="destination">Address of the destination.</param>
+    /// <returns><see langword="true" /> if a router on the way answered.</returns>
+    public static bool IsRouterOnTheWay(IReadOnlyList<TracerouteProbe> probes, IPAddress destination)
+    {
+        return GetAddress(probes) is { } address && GetUnreachableStatus(probes) == null && !HasEchoReply(probes) &&
+               !IsDestinationReached(address, destination);
+    }
+
+    /// <summary>
+    ///     Time after an error of ip-api.com (e.g. not reachable) without requests: each one would wait for the timeout.
+    /// </summary>
+    public static readonly TimeSpan IPGeolocationErrorRetryDelay = TimeSpan.FromMinutes(1);
+
+    /// <summary>
+    ///     Gets the time after which a missing IP geolocation can be checked again: after an error
+    ///     (<see cref="IPGeolocationErrorRetryDelay" />) or when the rate limit is reached (until it ends).
+    /// </summary>
+    /// <param name="result">Result of ip-api.com, or <see langword="null" /> if it was not checked.</param>
+    /// <returns>Time to wait, or <see langword="null" /> if the result is final (e.g. found, private address).</returns>
+    public static TimeSpan? GetIPGeolocationRetryDelay(IPGeolocationResult result)
+    {
+        if (result == null)
+            return null;
+
+        if (result.HasError)
+            return IPGeolocationErrorRetryDelay;
+
+        // At least a second: the remaining time is rounded
+        if (result.RateLimitIsReached)
+            return TimeSpan.FromSeconds(Math.Max(1, result.RateLimitRemainingTime));
+
+        return null;
+    }
+
+    /// <summary>
     ///     Gets the IP geolocation result of the hop, with <see cref="IPGeolocationResult.Info" /> set to
     ///     <see langword="null" /> if there is no geolocation (not checked, private address, error, rate limit or a failed
     ///     query of ip-api.com). Otherwise the empty default info shows "No" for hosting, proxy and mobile.
@@ -187,11 +227,13 @@ public static class TracerouteHop
     }
 
     /// <summary>
-    ///     Error replies of a router or the destination that end the trace: the destination is unreachable, or the
-    ///     packet can't be forwarded (e.g. "packet too big" if the buffer is larger than the MTU, fragmenting is not
-    ///     allowed).
+    ///     Checks if the status is an error reply of a router or the destination that ends the trace: the destination is
+    ///     unreachable, or the packet can't be forwarded (e.g. "packet too big" if the buffer is larger than the MTU,
+    ///     fragmenting is not allowed).
     /// </summary>
-    private static bool IsUnreachable(IPStatus status)
+    /// <param name="status">Status of the reply.</param>
+    /// <returns><see langword="true" /> for an "unreachable" reply.</returns>
+    public static bool IsUnreachable(IPStatus status)
     {
         return status is IPStatus.DestinationNetworkUnreachable or IPStatus.DestinationHostUnreachable
             or IPStatus.DestinationProtocolUnreachable or IPStatus.DestinationPortUnreachable

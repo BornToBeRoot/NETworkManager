@@ -117,6 +117,8 @@ public static class ProfileDialogManager
             Traceroute_InheritHost = instance.Traceroute_InheritHost,
             Traceroute_Host =
                 instance.Traceroute_InheritHost ? instance.Host?.Trim() : instance.Traceroute_Host?.Trim(),
+            Traceroute_OverrideMode = instance.Traceroute_OverrideMode,
+            Traceroute_Mode = instance.Traceroute_Mode,
 
             // DNS Lookup
             DNSLookup_Enabled = instance.DNSLookup_Enabled,
@@ -387,6 +389,10 @@ public static class ProfileDialogManager
                 : instance.PingMonitor_HttpContent,
             PingMonitor_HttpContentMode = instance.PingMonitor_HttpContentMode,
             PingMonitor_HttpContentTarget = instance.PingMonitor_HttpContentTarget,
+
+            // Traceroute
+            Traceroute_OverrideMode = instance.Traceroute_OverrideMode,
+            Traceroute_Mode = instance.Traceroute_Mode,
 
             // DNS Lookup
             DNSLookup_OverrideDNSServer = instance.DNSLookup_OverrideDNSServer,

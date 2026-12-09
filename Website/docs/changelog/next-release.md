@@ -49,9 +49,18 @@ Release date: **xx.xx.2026**
 - New **Latency** widget (opt-in): pings the gateway and up to five targets (default `1.1.1.1`, `8.8.8.8`) with a live chart of the last 60 seconds. See [Latency](../application/dashboard.md#latency). [#3746](https://github.com/BornToBeRoot/NETworkManager/pull/3746) [#3750](https://github.com/BornToBeRoot/NETworkManager/pull/3750)
 - Widgets can be hidden in **Settings > Dashboard**; a hidden widget doesn't check anything. [#3734](https://github.com/BornToBeRoot/NETworkManager/pull/3734)
 
+**Traceroute**
+
+- New **Continuous** mode (like `mtr`): monitors every hop of the route until it is stopped, with packet loss, round-trip times, jitter and a chart per hop; loss caused by ICMP rate limiting of a router is shown apart from real loss. The mode can be set in profiles, groups and the run command (`trace 1.1.1.1 continuous`). See [Modes](../application/traceroute.md#modes). [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
+- **Trace** mode probes the hops in parallel (without sending all pings at once) and shows each hop as soon as its pings are back; hostname and location follow, so a slow DNS server or `ip-api.com` no longer slows the trace. [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
+- Redesigned hop list: rows with location, ISP and AS number, details (IP geolocation, addresses), sorting by a click on a column header, selection by dragging, `Ctrl+C` and the selected hops highlighted on the map. See [Hop list](../application/traceroute.md#hop-list). [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
+
 ## Improvements
 
 - A URL pasted or dropped into a host input (tools, connect dialogs, profiles, hosts file entries) is converted to its host, e.g. `https://borntoberoot.net/docs` → `borntoberoot.net`. The run command does the same for commands that take a host (e.g. `trace https://borntoberoot.net/docs`). [#3759](https://github.com/BornToBeRoot/NETworkManager/pull/3759)
+- Chevrons of collapsible sections and rows point right when collapsed and down when expanded (before: up / down). [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
+- **IP Scanner**, **Port Scanner**, **WiFi** and **Ping Monitor** show their counters next to the result header (on a second line only if the window is too narrow), so the list gets more room; **Automatically scan every** / **Automatically update every** are now **Scan every** / **Update every**. In the **Ping Monitor**, a click on a counter (e.g. **● 1 Down**) shows / hides the hosts with this status (replaces the **Up** / **Down** / **Paused** checkboxes). [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
+- **IP Scanner**, **Port Scanner** and **WiFi** use the calmer list design of the Traceroute (no grid lines, a line below each row, in the **Port Scanner** each host is a section with its ports below, without repeating the IP address and hostname in every row; a column sorts the ports of each host). In the **IP Scanner**, **Expand all** / **Collapse all** in the context menu show or hide the details of all hosts; **Expand host view** now applies to new hosts. [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
 
 **Network Interface**
 
@@ -89,6 +98,7 @@ Release date: **xx.xx.2026**
 - The tooltip of the counters and **Copy** show the minimum / average / maximum round-trip time and the jitter. [#3753](https://github.com/BornToBeRoot/NETworkManager/pull/3753)
 - A host that is already monitored in the same group is not added again. [#3753](https://github.com/BornToBeRoot/NETworkManager/pull/3753)
 - A host selected from the history gets the protocol and port it was last added with. [#3756](https://github.com/BornToBeRoot/NETworkManager/pull/3756)
+- The host and IP address (or URL) of a host are shown in a monospace font, the latency in the normal text color (like the other tools). [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
 
 **Port Scanner**
 
