@@ -944,6 +944,10 @@ public class TracerouteViewModel : ViewModelBase
     {
         Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal, new Action(delegate
         {
+            // Queued before the tab was closed (see Monitor_HopsDiscovered)
+            if (_closed)
+                return;
+
             CheckIPGeolocationResult(e.Args.IPGeolocationResult);
 
             Results.Add(new TracerouteHopViewModel(e.Args));
@@ -996,6 +1000,10 @@ public class TracerouteViewModel : ViewModelBase
     {
         Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal, new Action(delegate
         {
+            // Queued before the tab was closed: no hops that are never closed (they follow the theme)
+            if (_closed)
+                return;
+
             var hops = e.Hops.Select(x => new TracerouteHopViewModel(x)).ToArray();
 
             foreach (var hop in hops)
