@@ -915,9 +915,7 @@
                 <DataGridTextColumn Header="{x:Static localization:Strings.Port}" FontFamily="{StaticResource Fonts.Family.Mono}"
                                     Binding="{Binding Port}"
                                     SortMemberPath="Port"
-                                    MinWidth="80"
-                                    HeaderStyle="{StaticResource ListDataGridNumberColumnHeader}"
-                                    ElementStyle="{StaticResource ListDataGridNumberTextBlock}" />
+                                    MinWidth="80" />
                 <DataGridTextColumn Header="{x:Static localization:Strings.Status}"
                                     Binding="{Binding State, Converter={StaticResource PortStateToStringConverter}}"
                                     SortMemberPath="State"
