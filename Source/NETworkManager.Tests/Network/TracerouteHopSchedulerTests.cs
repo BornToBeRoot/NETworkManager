@@ -46,8 +46,12 @@ public class TracerouteHopSchedulerTests
 
         await Run(30, async (hop, token) =>
         {
+            // The route ends while the following hops are still waiting for their reply (not before they started)
             if (hop <= 3)
+            {
+                await Task.Delay(50, token);
                 return hop;
+            }
 
             try
             {
@@ -185,5 +189,84 @@ public class TracerouteHopSchedulerTests
                Interlocked.CompareExchange(ref target, value, current) != current)
         {
         }
+    }
+
+    [Fact]
+    public async Task OneHop()
+    {
+        var handled = new List<int>();
+
+        await Run(1, (hop, _) => Task.FromResult(hop), (hop, _) =>
+        {
+            handled.Add(hop);
+            return false;
+        });
+
+        Assert.Equal([1], handled);
+    }
+
+    [Fact]
+    public async Task MoreSlotsThanHops()
+    {
+        var handled = new List<int>();
+
+        await Run(3, (hop, _) => Task.FromResult(hop), (hop, _) =>
+        {
+            handled.Add(hop);
+            return false;
+        }, maxConcurrentHops: 10);
+
+        Assert.Equal([1, 2, 3], handled);
+    }
+
+    [Fact]
+    public async Task RouteEndsAtTheFirstHop()
+    {
+        var handled = new List<int>();
+        var probed = new List<int>();
+
+        // Hop 1 answers last (e.g. the destination in the local network): the other hops are not shown
+        await Run(5, async (hop, token) =>
+        {
+            if (hop == 1)
+            {
+                await Task.Delay(50, token);
+                return hop;
+            }
+
+            await Task.Delay(Timeout.Infinite, token);
+            return hop;
+        }, (hop, _) =>
+        {
+            handled.Add(hop);
+            return true;
+        }, onProbed: (hop, _) =>
+        {
+            lock (probed)
+                probed.Add(hop);
+        });
+
+        Assert.Equal([1], handled);
+        Assert.Equal([1], probed);
+    }
+
+    [Fact]
+    public async Task CanceledByTheUserInOnProbedThrows()
+    {
+        using var cancellationTokenSource = new CancellationTokenSource();
+
+        var run = Run(10, async (hop, token) =>
+        {
+            await Task.Delay(hop * 10, token);
+            return hop;
+        }, (_, _) => false, cancellationTokenSource.Token, onProbed: (hop, _) =>
+        {
+            if (hop == 2)
+                cancellationTokenSource.Cancel();
+        });
+
+        // Not a deadlock (onProbed runs under the lock of the scheduler)
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() =>
+            run.WaitAsync(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken));
     }
 }
