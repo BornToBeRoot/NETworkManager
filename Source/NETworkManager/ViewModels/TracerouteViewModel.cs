@@ -643,6 +643,15 @@ public class TracerouteViewModel : ViewModelBase
         StatusTime = null;
         ClearResults();
 
+
+        // The other mode has other columns: sorted by a column of this one, the hops are sorted by hop again
+        if (IsContinuousResult != (Mode == TracerouteMode.Continuous) && SortPath != HopSortPath)
+        {
+            SortPath = HopSortPath;
+            SortDescending = false;
+            ApplySortOrder();
+        }
+
         IsContinuousResult = Mode == TracerouteMode.Continuous;
 
         DragablzTabItem.SetTabHeader(_tabId, Host);

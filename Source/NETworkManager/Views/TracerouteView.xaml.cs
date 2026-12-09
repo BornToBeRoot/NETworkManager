@@ -86,7 +86,13 @@ public partial class TracerouteView : IDragablzTabItem
         e.Handled = true;
 
         _viewModel.SortBy(e.Column.SortMemberPath);
+    }
 
+    /// <summary>
+    ///     Shows the arrow of the sorted column (also when the view model sorts by hop again, e.g. the mode changed).
+    /// </summary>
+    private void UpdateSortDirections()
+    {
         foreach (var column in DataGridResults.Columns)
             column.SortDirection = column.SortMemberPath == _viewModel.SortPath
                 ? _viewModel.SortDescending ? ListSortDirection.Descending : ListSortDirection.Ascending
@@ -102,6 +108,12 @@ public partial class TracerouteView : IDragablzTabItem
 
     private void ViewModel_PropertyChanged(object sender, PropertyChangedEventArgs e)
     {
+        if (e.PropertyName is nameof(TracerouteViewModel.SortPath) or nameof(TracerouteViewModel.SortDescending))
+        {
+            UpdateSortDirections();
+            return;
+        }
+
         if (e.PropertyName is not (nameof(TracerouteViewModel.ExpandMapView) or nameof(TracerouteViewModel.ShowMap)))
             return;
 
