@@ -86,6 +86,10 @@ public sealed class Traceroute
 
         TracerouteCompleteArgs endArgs = null;
 
+        // Last hop handled in hop order (shown, the route goes on): on a cancel, the routers after it that were shown
+        // before the hops before them were done are removed (no gaps in the list)
+        var lastHandledHop = 0;
+
         try
         {
             await TracerouteHopScheduler.ProbeInOrderAsync(_options.MaximumHops,
@@ -94,6 +98,10 @@ public sealed class Traceroute
                 {
                     endArgs = HandleHop(ipAddress, hop, result, shownHops.Contains(hop), lookup, lookups,
                         cancellationToken);
+
+                    // Shown (not canceled, not failed)
+                    if (endArgs is not { IsCanceled: true } and not { Exception: not null })
+                        lastHandledHop = hop;
 
                     return endArgs != null;
                 }, cancellationToken, onProbed: (hop, result) =>
@@ -106,6 +114,10 @@ public sealed class Traceroute
                     ShowHop(hop, result.Probes, lookup, lookups, cancellationToken);
                     shownHops.Add(hop);
                 }).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            // Canceled by the user: see below (with the last hop)
         }
         finally
         {
@@ -121,7 +133,7 @@ public sealed class Traceroute
         }
 
         if (cancellationToken.IsCancellationRequested)
-            return new TracerouteCompleteArgs(isCanceled: true);
+            return new TracerouteCompleteArgs(isCanceled: true, lastHop: lastHandledHop);
 
         return endArgs ?? new TracerouteCompleteArgs(maximumHopsReached: _options.MaximumHops);
     }
