@@ -61,11 +61,12 @@ public partial class PortScannerView : IDragablzTabItem
 
         var comparer = PortScannerResultSort.Create(e.Column.SortMemberPath, direction == ListSortDirection.Descending);
 
+        // Prevent the built-in sort from sorting (also for a column without a comparer: it would clear the order of
+        // the hosts)
+        e.Handled = true;
+
         if (comparer == null)
             return;
-
-        // Prevent the built-in sort from sorting
-        e.Handled = true;
 
         // Update the sort direction (only one column is sorted)
         foreach (var column in ((DataGrid)sender).Columns)

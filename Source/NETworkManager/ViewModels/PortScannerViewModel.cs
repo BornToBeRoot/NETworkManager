@@ -284,6 +284,12 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
     public ICollectionView ResultsView { get; }
 
     /// <summary>
+    /// Gets the expanded / collapsed state of the hosts (groups) of the result, kept when the groups are rebuilt (e.g.
+    /// sorted by a column).
+    /// </summary>
+    public GroupExpanderStateStore GroupExpanderStateStore { get; } = new();
+
+    /// <summary>
     /// Gets or sets the currently selected scan result.
     /// </summary>
     public PortScannerPortInfo SelectedResult

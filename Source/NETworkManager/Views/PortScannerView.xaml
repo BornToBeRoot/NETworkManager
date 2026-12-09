@@ -631,8 +631,10 @@
                                 <Setter.Value>
                                     <ControlTemplate TargetType="{x:Type TypeName=GroupItem}">
                                         <!-- Host: header like a row of the list, its ports below (shared list design) -->
-                                        <Expander IsExpanded="True"
-                                                  Style="{StaticResource ResourceKey=ListDataGridGroupExpander}">
+                                        <!-- The state of a host is kept (a sort or new results rebuild the groups) -->
+                                        <controls:GroupExpander Style="{StaticResource ResourceKey=ListDataGridGroupExpander}"
+                                                                StateStore="{Binding Path=Data.GroupExpanderStateStore, Source={StaticResource BindingProxy}}"
+                                                                GroupName="{Binding Path=(CollectionViewGroup.Name)}">
                                             <!-- Header only - the rows have their own context menus -->
                                             <Expander.ContextMenu>
                                                 <ContextMenu MinWidth="150">
@@ -886,7 +888,7 @@
                                                 </TextBlock>
                                             </Expander.Header>
                                             <ItemsPresenter />
-                                        </Expander>
+                                        </controls:GroupExpander>
                                     </ControlTemplate>
                                 </Setter.Value>
                             </Setter>
