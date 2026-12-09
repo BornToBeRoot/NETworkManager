@@ -408,6 +408,7 @@
                                                VerticalAlignment="Center"
                                                Margin="6,0,0,0" />
                                     <ToggleButton IsChecked="{Binding Path=ShowUp}"
+                                                  AutomationProperties.Name="{Binding Path=HostsUp, StringFormat={x:Static Member=localization:Strings.XUp}}"
                                                   Style="{StaticResource ResourceKey=StatusFilterToggleButton}"
                                                   ToolTip="{x:Static Member=localization:Strings.ShowOrHideHostsWithThisStatus}">
                                         <StackPanel Orientation="Horizontal">
@@ -420,6 +421,7 @@
                                         </StackPanel>
                                     </ToggleButton>
                                     <ToggleButton IsChecked="{Binding Path=ShowDown}"
+                                                  AutomationProperties.Name="{Binding Path=HostsDown, StringFormat={x:Static Member=localization:Strings.XDown}}"
                                                   Style="{StaticResource ResourceKey=StatusFilterToggleButton}"
                                                   ToolTip="{x:Static Member=localization:Strings.ShowOrHideHostsWithThisStatus}">
                                         <StackPanel Orientation="Horizontal">
@@ -432,6 +434,7 @@
                                         </StackPanel>
                                     </ToggleButton>
                                     <ToggleButton IsChecked="{Binding Path=ShowPaused}"
+                                                  AutomationProperties.Name="{Binding Path=HostsPaused, StringFormat={x:Static Member=localization:Strings.XPaused}}"
                                                   Style="{StaticResource ResourceKey=StatusFilterToggleButton}"
                                                   ToolTip="{x:Static Member=localization:Strings.ShowOrHideHostsWithThisStatus}">
                                         <StackPanel Orientation="Horizontal">
