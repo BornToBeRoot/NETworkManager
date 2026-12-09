@@ -43,6 +43,26 @@ public class TracerouteHopTests
     }
 
     [Fact]
+    public void IsRouterOnTheWay()
+    {
+        Assert.True(TracerouteHop.IsRouterOnTheWay([
+            TimedOut(), new TracerouteProbe(IPStatus.TtlExpired, Router1, 5), TimedOut()
+        ], Destination));
+
+        // No reply, the destination or "unreachable": may end the route, waits for the hops before it
+        Assert.False(TracerouteHop.IsRouterOnTheWay([TimedOut(), TimedOut(), TimedOut()], Destination));
+        Assert.False(TracerouteHop.IsRouterOnTheWay([
+            new TracerouteProbe(IPStatus.Success, Destination, 5), TimedOut(), TimedOut()
+        ], Destination));
+        Assert.False(TracerouteHop.IsRouterOnTheWay([
+            new TracerouteProbe(IPStatus.TtlExpired, Destination, 5), TimedOut(), TimedOut()
+        ], Destination));
+        Assert.False(TracerouteHop.IsRouterOnTheWay([
+            new TracerouteProbe(IPStatus.DestinationHostUnreachable, Router1, 5), TimedOut(), TimedOut()
+        ], Destination));
+    }
+
+    [Fact]
     public void IsDestinationReached()
     {
         Assert.True(TracerouteHop.IsDestinationReached(IPAddress.Parse("1.1.1.1"), Destination));

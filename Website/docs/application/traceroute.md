@@ -22,7 +22,7 @@ Select the **Mode** next to the host (the last used mode is the default of a new
 
 | Mode | Description |
 |------|-------------|
-| **Trace** | Traces the route once with three ICMP echo requests per hop (like `tracert`). The hops are probed in parallel (up to 10 at a time, started 50 ms apart, so the pings are not sent all at once); each hop is shown as soon as its pings and the hops before it are back, its hostname and geolocation follow. Shows the three times of each hop. |
+| **Trace** | Traces the route once with three ICMP echo requests per hop (like `tracert`). The hops are probed in parallel (up to 10 at a time, started 50 ms apart, so the pings are not sent all at once); each hop is shown as soon as its pings are back (the destination and an "unreachable" reply once the hops before it are back), its hostname and geolocation follow. Shows the three times of each hop. |
 | **Continuous** | Monitors the route until **Stop** (like `mtr`): discovers the hops with one ping per hop sent in parallel (like the trace), then pings every hop on its own every [Time (ms) to wait between each ping](#time-ms-to-wait-between-each-ping). Shows the statistics of each hop since the start. |
 
 The header of the route shows when the last trace ended, or in the continuous mode since when it runs (with a green dot) and when it was stopped.

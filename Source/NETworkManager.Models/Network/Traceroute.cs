@@ -32,7 +32,8 @@ public sealed class Traceroute
     #region Methods
 
     /// <summary>
-    ///     Traces the route to the IP address in the background. Raises <see cref="HopReceived" /> for every hop (in hop
+    ///     Traces the route to the IP address in the background. Raises <see cref="HopReceived" /> for every hop (a router
+    ///     on the way as soon as it answered, see <see cref="TracerouteHop.IsRouterOnTheWay" />, the others in hop
     ///     order), <see cref="AddressResolved" /> when its hostname / IP geolocation are known and
     ///     <see cref="TraceComplete" /> exactly once at the end (destination reached or unreachable, maximum hops reached,
     ///     canceled or failed).
@@ -67,8 +68,9 @@ public sealed class Traceroute
 
     /// <summary>
     ///     Probes the hops in parallel (see <see cref="TracerouteHopScheduler" />) until the destination is reached or
-    ///     unreachable, the maximum hops are reached or the trace is canceled. A hop is shown as soon as it and the hops
-    ///     before it are done; its hostname and IP geolocation follow with <see cref="AddressResolved" />.
+    ///     unreachable, the maximum hops are reached or the trace is canceled. A router on the way is shown as soon as it
+    ///     answered, the other hops (that may end the route) as soon as they and the hops before them are done; the
+    ///     hostname and IP geolocation follow with <see cref="AddressResolved" />.
     /// </summary>
     /// <param name="ipAddress">IP address of the destination.</param>
     /// <param name="cancellationToken">Token to cancel the trace.</param>
@@ -78,6 +80,10 @@ public sealed class Traceroute
         var lookup = new TracerouteHopLookup(_options.ResolveHostname, _options.CheckIPApiIPGeolocation);
         var lookups = new List<Task>();
 
+        // Hops shown before the hops before them were done (only used in the callbacks of the scheduler, never
+        // concurrently)
+        var shownHops = new HashSet<int>();
+
         TracerouteCompleteArgs endArgs = null;
 
         try
@@ -86,10 +92,20 @@ public sealed class Traceroute
                 (hop, token) => ProbeHopAsync(ipAddress, hop, token),
                 (hop, result) =>
                 {
-                    endArgs = HandleHop(ipAddress, hop, result, lookup, lookups, cancellationToken);
+                    endArgs = HandleHop(ipAddress, hop, result, shownHops.Contains(hop), lookup, lookups,
+                        cancellationToken);
 
                     return endArgs != null;
-                }, cancellationToken).ConfigureAwait(false);
+                }, cancellationToken, onProbed: (hop, result) =>
+                {
+                    // Canceled after the pings of the hop: no hop after the cancel
+                    if (cancellationToken.IsCancellationRequested || result.Error != null ||
+                        !TracerouteHop.IsRouterOnTheWay(result.Probes, ipAddress))
+                        return;
+
+                    ShowHop(hop, result.Probes, lookup, lookups, cancellationToken);
+                    shownHops.Add(hop);
+                }).ConfigureAwait(false);
         }
         finally
         {
@@ -144,21 +160,43 @@ public sealed class Traceroute
     }
 
     /// <summary>
-    ///     Shows a hop (in hop order) and starts the lookup of its address.
+    ///     Handles a hop in hop order: shows it (unless it is already shown) and checks if the route ends with it.
     /// </summary>
     /// <returns>Arguments of the end of the trace if it ends with this hop, otherwise <see langword="null" />.</returns>
     private TracerouteCompleteArgs HandleHop(IPAddress ipAddress, int hop,
-        (TracerouteProbe[] Probes, Exception Error) result, TracerouteHopLookup lookup, List<Task> lookups,
-        CancellationToken cancellationToken)
+        (TracerouteProbe[] Probes, Exception Error) result, bool isShown, TracerouteHopLookup lookup,
+        List<Task> lookups, CancellationToken cancellationToken)
     {
         // Canceled after the pings of the hop: no hop after the cancel
         if (cancellationToken.IsCancellationRequested)
             return new TracerouteCompleteArgs(isCanceled: true);
 
         if (result.Error != null)
-            return new TracerouteCompleteArgs(exception: result.Error);
+            return new TracerouteCompleteArgs(exception: result.Error, lastHop: hop - 1);
 
         var probes = result.Probes;
+
+        if (!isShown)
+            ShowHop(hop, probes, lookup, lookups, cancellationToken);
+
+        // E.g. "destination host unreachable" from a router, or the target rejects the ping (e.g. a firewall): the trace
+        // ends there like tracert, with the reason. Checked first, the target can answer with its own address.
+        if (TracerouteHop.GetUnreachableStatus(probes) is { } unreachableStatus)
+            return new TracerouteCompleteArgs(unreachableStatus: unreachableStatus, lastHop: hop);
+
+        if (TracerouteHop.IsDestinationReached(TracerouteHop.GetAddress(probes), ipAddress) ||
+            TracerouteHop.HasEchoReply(probes))
+            return new TracerouteCompleteArgs(lastHop: hop);
+
+        return null;
+    }
+
+    /// <summary>
+    ///     Shows a hop and starts the lookup of its address.
+    /// </summary>
+    private void ShowHop(int hop, TracerouteProbe[] probes, TracerouteHopLookup lookup, List<Task> lookups,
+        CancellationToken cancellationToken)
+    {
         var ipAddressHop = TracerouteHop.GetAddress(probes);
 
         OnHopReceived(new TracerouteHopReceivedArgs(new TracerouteHopInfo(hop,
@@ -170,16 +208,6 @@ public sealed class Traceroute
         // After HopReceived: the hop is shown before its hostname / IP geolocation
         if (ipAddressHop != null && (_options.ResolveHostname || _options.CheckIPApiIPGeolocation))
             lookups.Add(LookupHopAsync(hop, ipAddressHop, lookup, cancellationToken));
-
-        // E.g. "destination host unreachable" from a router, or the target rejects the ping (e.g. a firewall): the trace
-        // ends there like tracert, with the reason. Checked first, the target can answer with its own address.
-        if (TracerouteHop.GetUnreachableStatus(probes) is { } unreachableStatus)
-            return new TracerouteCompleteArgs(unreachableStatus: unreachableStatus);
-
-        if (TracerouteHop.IsDestinationReached(ipAddressHop, ipAddress) || TracerouteHop.HasEchoReply(probes))
-            return new TracerouteCompleteArgs();
-
-        return null;
     }
 
     /// <summary>

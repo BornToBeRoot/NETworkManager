@@ -8,8 +8,8 @@ namespace NETworkManager.Models.Network;
 
 /// <summary>
 ///     Probes the hops of a route in parallel without a burst: at most <see cref="MaxConcurrentHops" /> at the same
-///     time, started <see cref="HopStartInterval" /> apart (in hop order). The results are handled in hop order, as soon
-///     as a hop and all hops before it are done, until the route ends.
+///     time, started <see cref="HopStartInterval" /> apart (in hop order). A hop is passed on as soon as it is done
+///     (optional), and handled in hop order as soon as it and all hops before it are done, until the route ends.
 /// </summary>
 public static class TracerouteHopScheduler
 {
@@ -39,10 +39,14 @@ public static class TracerouteHopScheduler
     /// <param name="cancellationToken">Token to cancel all hops (throws <see cref="OperationCanceledException" />).</param>
     /// <param name="maxConcurrentHops">Hops probed at the same time.</param>
     /// <param name="hopStartInterval">Time between the start of two hops (<see langword="null" />: <see cref="HopStartInterval" />).</param>
+    /// <param name="onProbed">
+    ///     Gets the result of a hop as soon as it is done (before <paramref name="onHop" />, not in hop order), unless the
+    ///     route has already ended. Never called concurrently, also not with <paramref name="onHop" />.
+    /// </param>
     /// <returns>Task that completes when the route has ended or all hops are handled.</returns>
     public static async Task ProbeInOrderAsync<T>(int maximumHops, Func<int, CancellationToken, Task<T>> probeAsync,
         Func<int, T, bool> onHop, CancellationToken cancellationToken, int maxConcurrentHops = MaxConcurrentHops,
-        TimeSpan? hopStartInterval = null)
+        TimeSpan? hopStartInterval = null, Action<int, T> onProbed = null)
     {
         var interval = hopStartInterval ?? HopStartInterval;
 
@@ -115,6 +119,8 @@ public static class TracerouteHopScheduler
             {
                 if (isEnded)
                     return;
+
+                onProbed?.Invoke(hop, result);
 
                 results[hop] = result;
                 isDone[hop] = true;

@@ -11,11 +11,13 @@ namespace NETworkManager.Models.Network;
 /// <param name="maximumHopsReached">Maximum number of hops, if it was reached without reaching the destination.</param>
 /// <param name="exception">The exception that stopped the trace, or <see langword="null" />.</param>
 /// <param name="unreachableStatus">Status of a reply that the destination is unreachable, if the trace ended with it.</param>
+/// <param name="lastHop">Last hop of the route if it ended (destination, unreachable, error).</param>
 public class TracerouteCompleteArgs(
     bool isCanceled = false,
     int maximumHopsReached = 0,
     Exception exception = null,
-    IPStatus? unreachableStatus = null) : EventArgs
+    IPStatus? unreachableStatus = null,
+    int? lastHop = null) : EventArgs
 {
     /// <summary>
     ///     Gets a value indicating whether the trace was canceled by the user.
@@ -37,4 +39,11 @@ public class TracerouteCompleteArgs(
     ///     trace ended with it, otherwise <see langword="null" />.
     /// </summary>
     public IPStatus? UnreachableStatus { get; } = unreachableStatus;
+
+    /// <summary>
+    ///     Gets the last hop of the route if it ended with the destination, an "unreachable" reply or an error (0 if the
+    ///     first hop failed), otherwise <see langword="null" />. A hop after it that was shown before the end was known (a router answered, e.g. after a change of the path)
+    ///     is not part of the route.
+    /// </summary>
+    public int? LastHop { get; } = lastHop;
 }

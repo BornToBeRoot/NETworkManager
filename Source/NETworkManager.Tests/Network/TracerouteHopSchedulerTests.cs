@@ -11,10 +11,11 @@ namespace NETworkManager.Tests.Network;
 public class TracerouteHopSchedulerTests
 {
     private static Task Run(int maximumHops, Func<int, CancellationToken, Task<int>> probeAsync,
-        Func<int, int, bool> onHop, CancellationToken cancellationToken = default, int maxConcurrentHops = 10)
+        Func<int, int, bool> onHop, CancellationToken cancellationToken = default, int maxConcurrentHops = 10,
+        Action<int, int> onProbed = null)
     {
         return TracerouteHopScheduler.ProbeInOrderAsync(maximumHops, probeAsync, onHop, cancellationToken,
-            maxConcurrentHops, TimeSpan.Zero);
+            maxConcurrentHops, TimeSpan.Zero, onProbed);
     }
 
     [Fact]
@@ -129,6 +130,43 @@ public class TracerouteHopSchedulerTests
         }, cancellationTokenSource.Token));
 
         Assert.Empty(handled);
+    }
+
+    [Fact]
+    public async Task OnProbedGetsAHopBeforeTheHopsBeforeItAreDone()
+    {
+        var probed = new List<int>();
+        var handled = new List<int>();
+
+        await Run(4, async (hop, token) =>
+        {
+            // Hop 1 answers last
+            await Task.Delay(hop == 1 ? 100 : 0, token);
+            return hop;
+        }, (hop, _) =>
+        {
+            handled.Add(hop);
+            return false;
+        }, onProbed: (hop, _) => probed.Add(hop));
+
+        Assert.Equal(1, probed[^1]);
+        Assert.Equal([1, 2, 3, 4], probed.Order());
+        Assert.Equal([1, 2, 3, 4], handled);
+    }
+
+    [Fact]
+    public async Task OnProbedNotAfterTheEnd()
+    {
+        var probed = new List<int>();
+
+        await Run(10, async (hop, token) =>
+        {
+            // Hop 2 ends the route, the hops after it answer later
+            await Task.Delay(hop > 2 ? 100 : 0, token);
+            return hop;
+        }, (hop, _) => hop == 2, onProbed: (hop, _) => probed.Add(hop));
+
+        Assert.Equal([1, 2], probed.Order());
     }
 
     [Fact]

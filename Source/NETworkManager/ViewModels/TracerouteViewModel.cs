@@ -1025,7 +1025,14 @@ public class TracerouteViewModel : ViewModelBase
             if (_closed)
                 return;
 
-            Results.Add(new TracerouteHopViewModel(e.Args));
+            // At its place: a router on the way is shown before the hops before it are done (see
+            // TracerouteHop.IsRouterOnTheWay). The map and the export use the order of the list.
+            var index = Results.Count;
+
+            while (index > 0 && Results[index - 1].Info.Hop > e.Args.Hop)
+                index--;
+
+            Results.Insert(index, new TracerouteHopViewModel(e.Args));
         }));
     }
 
@@ -1234,6 +1241,13 @@ public class TracerouteViewModel : ViewModelBase
                 traceroute.HopReceived -= Traceroute_HopReceived;
                 traceroute.AddressResolved -= Traceroute_AddressResolved;
                 traceroute.TraceComplete -= Traceroute_TraceComplete;
+            }
+
+            // Hops after the end of the route, shown before the end was known (e.g. the path changed)
+            if (e.LastHop is { } lastHop)
+            {
+                for (var i = Results.Count - 1; i >= 0 && Results[i].Info.Hop > lastHop; i--)
+                    Results.RemoveAt(i);
             }
 
             if (e.IsCanceled)

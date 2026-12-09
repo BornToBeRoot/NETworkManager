@@ -95,6 +95,20 @@ public static class TracerouteHop
     }
 
     /// <summary>
+    ///     Checks if a router on the way answered (TTL expired): the hop can be shown before the hops before it are done.
+    ///     A hop that may end the trace (destination, unreachable) or without a reply waits for them, so that no hop after
+    ///     the end of the route is shown.
+    /// </summary>
+    /// <param name="probes">Probes of the hop.</param>
+    /// <param name="destination">Address of the destination.</param>
+    /// <returns><see langword="true" /> if a router on the way answered.</returns>
+    public static bool IsRouterOnTheWay(IReadOnlyList<TracerouteProbe> probes, IPAddress destination)
+    {
+        return GetAddress(probes) is { } address && GetUnreachableStatus(probes) == null && !HasEchoReply(probes) &&
+               !IsDestinationReached(address, destination);
+    }
+
+    /// <summary>
     ///     Time after an error of ip-api.com (e.g. not reachable) without requests: each one would wait for the timeout.
     /// </summary>
     public static readonly TimeSpan IPGeolocationErrorRetryDelay = TimeSpan.FromMinutes(1);
