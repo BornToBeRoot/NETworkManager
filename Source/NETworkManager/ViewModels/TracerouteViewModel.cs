@@ -47,6 +47,10 @@ public class TracerouteViewModel : ViewModelBase
     // Hops of the continuous mode by hop number - 1 (the route is fixed after the discovery)
     private TracerouteHopViewModel[] _monitoredHops = [];
 
+    // Continuous mode: hostname and IP geolocation of every address looked up in this run (also of another address of
+    // a hop), for a hop that answers with it later
+    private readonly Dictionary<IPAddress, TracerouteAddressResolvedArgs> _resolvedAddresses = [];
+
     // The error of a failed ping was shown (once per run, e.g. not every second while the network is gone)
     private bool _sampleErrorIsShown;
 
@@ -763,6 +767,7 @@ public class TracerouteViewModel : ViewModelBase
         monitor.MonitorComplete += Monitor_MonitorComplete;
 
         _samples.Clear();
+        _resolvedAddresses.Clear();
 
         _flushTimer?.Stop();
         _flushTimer = new DispatcherTimer(TimeSpan.FromMilliseconds(Math.Clamp(waitTime, 250, 1000)),
@@ -790,17 +795,17 @@ public class TracerouteViewModel : ViewModelBase
             var hop = _monitoredHops[sample.Hop - 1];
 
             // A hop that didn't answer the discovery gets the first address that answers (hostname and IP geolocation
-            // follow with AddressResolved, or are taken from another hop with the same address)
+            // follow with AddressResolved, or are known already: the address was looked up for another hop)
             if (hop.AddSample(sample.Probe, sample.Timestamp) && hop.Info.IPAddress == null)
             {
                 var address = TracerouteMonitorHelper.GetAddress(sample.Probe);
 
                 hop.Info.IPAddress = address;
 
-                if (_monitoredHops.FirstOrDefault(x => x != hop && address.Equals(x.Info.IPAddress)) is { } other)
+                if (_resolvedAddresses.TryGetValue(address, out var resolved))
                 {
-                    hop.Info.Hostname = other.Info.Hostname;
-                    hop.Info.IPGeolocationResult = other.Info.IPGeolocationResult;
+                    hop.Info.Hostname = resolved.Hostname;
+                    hop.Info.IPGeolocationResult = resolved.IPGeolocationResult;
                 }
             }
 
@@ -1030,6 +1035,9 @@ public class TracerouteViewModel : ViewModelBase
         Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal, new Action(delegate
         {
             CheckIPGeolocationResult(e.IPGeolocationResult);
+
+            // Also another address of a hop: a hop that answers with it later takes it (FlushSamples)
+            _resolvedAddresses[e.IPAddress] = e;
 
             // Every hop with the address (e.g. a router that answers for two hops) and the hop where it was seen first
             // (its address is set by FlushSamples, which may run before or after this)
