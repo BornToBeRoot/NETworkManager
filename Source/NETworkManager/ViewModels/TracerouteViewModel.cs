@@ -1105,6 +1105,10 @@ public class TracerouteViewModel : ViewModelBase
     {
         Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal, new Action(delegate
         {
+            // Queued before the tab was closed (see Monitor_HopsDiscovered)
+            if (_closed)
+                return;
+
             CheckIPGeolocationResult(e.IPGeolocationResult);
 
             // Also another address of a hop: a hop that answers with it later takes it (FlushSamples)
@@ -1139,6 +1143,10 @@ public class TracerouteViewModel : ViewModelBase
 
             _flushTimer?.Stop();
             _flushTimer = null;
+
+            // The tab was closed (the close stopped the monitor): its hops are closed, nothing to show
+            if (_closed)
+                return;
 
             // The pings since the last update
             FlushSamples();
