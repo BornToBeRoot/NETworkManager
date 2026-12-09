@@ -55,6 +55,13 @@ public class RunCommandParserTests
             Type = RunCommandType.Application, Application = ApplicationName.Lookup, Command = "lookup",
             SupportsTarget = true, Types = ["oui", "port"], TypeBeforeTarget = true
         },
+        // Mode keyword (see RunCommandManager)
+        new()
+        {
+            Type = RunCommandType.Application, Application = ApplicationName.Traceroute, Command = "traceroute",
+            Aliases = ["trace", "tracert"], SupportsTarget = true, TargetIsHost = true, SupportsProfile = true,
+            Types = ["trace", "continuous"]
+        },
         new() { Type = RunCommandType.Application, Application = ApplicationName.Firewall, Command = "firewall" },
         // No target, but a profile (optional)
         new()
@@ -638,6 +645,39 @@ public class RunCommandParserTests
 
         Assert.Equal(RunCommandParseError.UnknownArgument, result.Error);
         Assert.Equal(unknown, result.ErrorValue);
+    }
+
+    [Theory]
+    [InlineData("trace 1.1.1.1 continuous", "continuous")]
+    [InlineData("tracert 1.1.1.1 CONTINUOUS", "continuous")]
+    [InlineData("trace 1.1.1.1 trace", "trace")]
+    [InlineData("trace 1.1.1.1", null)]
+    public void ModeOfTraceroute(string input, string mode)
+    {
+        var result = Parse(input);
+
+        Assert.Equal(RunCommandParseError.None, result.Error);
+        Assert.Equal("1.1.1.1", result.Target);
+        Assert.Equal(mode, result.Type);
+    }
+
+    [Fact]
+    public void ModeOfTracerouteWithoutHostIsTheHost()
+    {
+        // The mode follows the host: a single word is the host (a host can be named like a mode)
+        var result = Parse("trace continuous");
+
+        Assert.Equal("continuous", result.Target);
+        Assert.Null(result.Type);
+    }
+
+    [Fact]
+    public void TwoModesOfTracerouteIsAnUnknownArgument()
+    {
+        var result = Parse("trace 1.1.1.1 continuous trace");
+
+        Assert.Equal(RunCommandParseError.UnknownArgument, result.Error);
+        Assert.Equal("trace", result.ErrorValue);
     }
 
     [Fact]
