@@ -5,9 +5,10 @@ using NETworkManager.Models.IPApi;
 namespace NETworkManager.Models.Network;
 
 /// <summary>
-///     Event arguments of <see cref="TracerouteMonitor.AddressResolved" />: hostname and IP geolocation of an address
-///     that answered for the first time while the hops are monitored (e.g. a changed path, load balancing or a hop that
-///     didn't answer the discovery).
+///     Event arguments of <see cref="Traceroute.AddressResolved" /> (the address of a shown hop) and
+///     <see cref="TracerouteMonitor.AddressResolved" /> (an address that answered for the first time while the hops are
+///     monitored, e.g. a changed path, load balancing or a hop that didn't answer the discovery): its hostname and IP
+///     geolocation.
 /// </summary>
 /// <param name="hop">Hop (TTL) where the address was seen first.</param>
 /// <param name="ipAddress">Address.</param>

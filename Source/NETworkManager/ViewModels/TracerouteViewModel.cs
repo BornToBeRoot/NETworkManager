@@ -729,6 +729,7 @@ public class TracerouteViewModel : ViewModelBase
                 var traceroute = new Traceroute(CreateOptions());
 
                 traceroute.HopReceived += Traceroute_HopReceived;
+                traceroute.AddressResolved += Traceroute_AddressResolved;
                 traceroute.TraceComplete += Traceroute_TraceComplete;
 
                 traceroute.TraceAsync(ipAddress, _cancellationTokenSource.Token);
@@ -1023,9 +1024,33 @@ public class TracerouteViewModel : ViewModelBase
             if (_closed)
                 return;
 
-            CheckIPGeolocationResult(e.Args.IPGeolocationResult);
-
             Results.Add(new TracerouteHopViewModel(e.Args));
+        }));
+    }
+
+    /// <summary>
+    ///     Shows the hostname and IP geolocation of a hop of the trace (the hop is shown as soon as its pings are back).
+    /// </summary>
+    private void Traceroute_AddressResolved(object sender, TracerouteAddressResolvedArgs e)
+    {
+        Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal, new Action(delegate
+        {
+            // Queued before the tab was closed (see Monitor_HopsDiscovered)
+            if (_closed)
+                return;
+
+            CheckIPGeolocationResult(e.IPGeolocationResult);
+
+            // Queued after HopReceived of the hop
+            if (Results.FirstOrDefault(x => x.Info.Hop == e.Hop)?.Info is not { } hop)
+                return;
+
+            hop.Hostname = e.Hostname;
+            hop.IPGeolocationResult = e.IPGeolocationResult;
+
+            // Not sorted live (see FlushSamples)
+            if (IsSortedByHopInfo())
+                ResultsView.Refresh();
         }));
     }
 
@@ -1206,6 +1231,7 @@ public class TracerouteViewModel : ViewModelBase
             if (sender is Traceroute traceroute)
             {
                 traceroute.HopReceived -= Traceroute_HopReceived;
+                traceroute.AddressResolved -= Traceroute_AddressResolved;
                 traceroute.TraceComplete -= Traceroute_TraceComplete;
             }
 

@@ -112,7 +112,7 @@ public class TracerouteHopViewModel : ViewModelBase
     {
         Info = info;
 
-        // Hostname / IP geolocation of the continuous mode arrive after the hop is shown
+        // Hostname / IP geolocation arrive after the hop is shown
         Info.PropertyChanged += Info_PropertyChanged;
 
         if (IsContinuous)
