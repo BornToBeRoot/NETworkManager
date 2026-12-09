@@ -801,8 +801,6 @@ public partial class TracerouteMapControl
     /// </summary>
     private (Action<bool> SetHighlighted, UIElement HitTarget) DrawHopMarker(List<TracerouteHopInfo> hops, IPGeolocationInfo info, ClusteredPoint position)
     {
-        var tooltip = BuildHopTooltip(hops, info);
-
         // Markers render above arrows regardless of add order - RedrawHops creates all markers
         // before the arrows, so their highlight callbacks exist for the arrows to wire up.
         const int markerZIndex = 1;
@@ -900,7 +898,8 @@ public partial class TracerouteMapControl
         hitTarget.MouseEnter += (_, _) =>
         {
             SetHighlighted(true);
-            ShowInfoPanel(tooltip, hitTarget);
+            // Built when shown: the average of the continuous mode changes with every ping
+            ShowInfoPanel(BuildHopTooltip(hops, info), hitTarget);
         };
 
         hitTarget.MouseLeave += (_, _) =>
@@ -1071,25 +1070,38 @@ public partial class TracerouteMapControl
     /// Averages every ping with a reply (see Ping.HasReply: Success or TtlExpired) across all hops
     /// in a group (e.g. "Hops 3-6"), since showing just the first hop's own times would be
     /// misleading for a merged marker. Intermediate router hops answer with TtlExpired, not
-    /// Success (only the actual destination host does).
+    /// Success (only the actual destination host does). The continuous mode uses all pings since
+    /// the start (the statistics), not only the ping of the discovery.
     /// </summary>
     private static double? GetAverageRoundTripTime(List<TracerouteHopInfo> hops)
     {
-        var times = new List<long>();
+        var sum = 0.0;
+        var count = 0;
 
         foreach (var hop in hops)
         {
-            if (Ping.HasReply(hop.Status1))
-                times.Add(hop.Time1);
+            if (hop.Statistics is { } statistics)
+            {
+                if (statistics.Average is { } average)
+                {
+                    sum += average * statistics.Received;
+                    count += statistics.Received;
+                }
 
-            if (Ping.HasReply(hop.Status2))
-                times.Add(hop.Time2);
+                continue;
+            }
 
-            if (Ping.HasReply(hop.Status3))
-                times.Add(hop.Time3);
+            foreach (var (status, time) in new[] { (hop.Status1, hop.Time1), (hop.Status2, hop.Time2), (hop.Status3, hop.Time3) })
+            {
+                if (!Ping.HasReply(status))
+                    continue;
+
+                sum += time;
+                count++;
+            }
         }
 
-        return times.Count > 0 ? times.Average() : null;
+        return count > 0 ? sum / count : null;
     }
 
     private static string FormatLocation(IPGeolocationInfo info, bool includeRegion = false)
