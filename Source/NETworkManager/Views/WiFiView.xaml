@@ -353,7 +353,9 @@
                                                                    ItemsSource="{Binding Path=NetworksView}"
                                                                    SelectedItem="{Binding Path=SelectedNetwork}"
                                                                    SelectedItemsList="{Binding Path=SelectedNetworks, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                                   wpfHelpers:DataGridHelper.FillRemainingWidth="True">
+                                                                   Style="{StaticResource ListDataGrid}"
+                                                                   wpfHelpers:DataGridHelper.FillRemainingWidth="True"
+                                                                   VirtualizingPanel.ScrollUnit="Pixel">
                                         <controls2:MultiSelectDataGrid.Resources>
                                             <ContextMenu x:Key="RowContextMenu" DataContext="{Binding Data, Source={StaticResource BindingProxy}}"
                                                          MinWidth="150">
@@ -500,7 +502,7 @@
                                         </controls2:MultiSelectDataGrid.Resources>
                                         <controls2:MultiSelectDataGrid.RowStyle>
                                             <Style TargetType="{x:Type TypeName=DataGridRow}"
-                                                   BasedOn="{StaticResource ResourceKey=MahApps.Styles.DataGridRow}">
+                                                   BasedOn="{StaticResource ResourceKey=ListDataGridRow}">
                                                 <Setter Property="ContextMenu"
                                                         Value="{StaticResource ResourceKey=MultiRowContextMenu}" />
                                                 <Style.Triggers>
@@ -757,9 +759,10 @@
                                                 Header="{x:Static Member=localization:Strings.LinkSpeed}"
                                                 Binding="{Binding Path=., Converter={StaticResource ResourceKey=WiFiLinkSpeedToStringConverter}}"
                                                 SortMemberPath="ReceiveRate"
-                                                MinWidth="120">
+                                                MinWidth="120"
+                                                HeaderStyle="{StaticResource ListDataGridNumberColumnHeader}">
                                                 <DataGridTextColumn.ElementStyle>
-                                                    <Style TargetType="{x:Type TextBlock}">
+                                                    <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource ListDataGridNumberTextBlock}">
                                                         <Setter Property="ToolTip"
                                                                 Value="{x:Static Member=localization:Strings.LinkSpeedToolTip}" />
                                                         <Style.Triggers>
@@ -781,18 +784,23 @@
                                                 Header="{x:Static Member=localization:Strings.Frequency}"
                                                 Binding="{Binding Path=(network:WiFiNetworkInfo.ChannelCenterFrequencyInGigahertz), Converter={StaticResource ResourceKey=WiFiChannelCenterFrequencyToFrequencyStringConverter}}"
                                                 SortMemberPath="ChannelCenterFrequencyInGigahertz"
-                                                MinWidth="100" />
+                                                MinWidth="100"
+                                                HeaderStyle="{StaticResource ListDataGridNumberColumnHeader}"
+                                                ElementStyle="{StaticResource ListDataGridNumberTextBlock}" />
                                             <DataGridTextColumn Header="{x:Static Member=localization:Strings.Channel}"
                                                                 Binding="{Binding Path=(network:WiFiNetworkInfo.Channel)}"
                                                                 SortMemberPath="Channel"
-                                                                MinWidth="80" />
+                                                                MinWidth="80"
+                                                                HeaderStyle="{StaticResource ListDataGridNumberColumnHeader}"
+                                                                ElementStyle="{StaticResource ListDataGridNumberTextBlock}" />
                                             <DataGridTextColumn
                                                 Header="{x:Static Member=localization:Strings.ChannelWidth}"
                                                 Binding="{Binding Path=., Converter={StaticResource ResourceKey=WiFiChannelBandwidthToStringConverter}}"
                                                 SortMemberPath="ChannelBandwidth"
-                                                MinWidth="120">
+                                                MinWidth="120"
+                                                HeaderStyle="{StaticResource ListDataGridNumberColumnHeader}">
                                                 <DataGridTextColumn.ElementStyle>
-                                                    <Style TargetType="{x:Type TextBlock}">
+                                                    <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource ListDataGridNumberTextBlock}">
                                                         <Style.Triggers>
                                                             <!-- "~80 MHz": why the width is estimated -->
                                                             <DataTrigger
@@ -854,7 +862,9 @@
                                                 Header="{x:Static Member=localization:Strings.BeaconInterval}"
                                                 Binding="{Binding Path=(network:WiFiNetworkInfo.AvailableNetwork).BeaconInterval, Converter={StaticResource ResourceKey=TimeSpanToMillisecondConverter}}"
                                                 SortMemberPath="AvailableNetwork.BeaconInterval"
-                                                MinWidth="120" />
+                                                MinWidth="120"
+                                                HeaderStyle="{StaticResource ListDataGridNumberColumnHeader}"
+                                                ElementStyle="{StaticResource ListDataGridNumberTextBlock}" />
                                             <DataGridTextColumn Header="{x:Static Member=localization:Strings.Uptime}"
                                                                 Binding="{Binding Path=(network:WiFiNetworkInfo.AvailableNetwork).Uptime, Converter={StaticResource ResourceKey=TimeSpanToStringConverter}}"
                                                                 SortMemberPath="AvailableNetwork.Uptime"
