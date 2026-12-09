@@ -756,7 +756,12 @@ public class TracerouteViewModel : ViewModelBase
             return;
 
         if (HostHistoryOptions.Find(SettingsManager.Current.Traceroute_HostHistoryOptions, host) is { } options)
+        {
+            // Not selected by the user: not the default of new tabs (see Mode)
+            _isLoading = true;
             Mode = options.Mode;
+            _isLoading = false;
+        }
     }
 
     private static TracerouteOptions CreateOptions()
