@@ -1156,8 +1156,13 @@ public class TracerouteViewModel : ViewModelBase
 
             CheckIPGeolocationResult(e.IPGeolocationResult);
 
-            // Also another address of a hop: a hop that answers with it later takes it (FlushSamples)
-            _resolvedAddresses[e.IPAddress] = e;
+            // Also another address of a hop: a hop that answers with it later takes it (FlushSamples). A retry of the IP
+            // geolocation keeps the hostname, and the earlier result if it failed again.
+            if (e.Hostname == null && _resolvedAddresses.TryGetValue(e.IPAddress, out var previous))
+                _resolvedAddresses[e.IPAddress] = new TracerouteAddressResolvedArgs(e.Hop, e.IPAddress, previous.Hostname,
+                    e.IPGeolocationResult.Info != null ? e.IPGeolocationResult : previous.IPGeolocationResult);
+            else
+                _resolvedAddresses[e.IPAddress] = e;
 
             // Every hop with the address (e.g. a router that answers for two hops) and the hop where it was seen first
             // (its address is set by FlushSamples, which may run before or after this)
@@ -1165,8 +1170,14 @@ public class TracerouteViewModel : ViewModelBase
                          e.IPAddress.Equals(x.IPAddress) || (x.IPAddress == null && x.Hop == e.Hop)))
             {
                 hop.IPAddress = e.IPAddress;
-                hop.Hostname = e.Hostname;
-                hop.IPGeolocationResult = e.IPGeolocationResult;
+
+                // Null: a retry of the IP geolocation, the hostname stays
+                if (e.Hostname != null)
+                    hop.Hostname = e.Hostname;
+
+                // A retry that failed again doesn't replace the result (no update of the row / map)
+                if (e.Hostname != null || e.IPGeolocationResult.Info != null)
+                    hop.IPGeolocationResult = e.IPGeolocationResult;
             }
 
             // Not sorted live (see FlushSamples)

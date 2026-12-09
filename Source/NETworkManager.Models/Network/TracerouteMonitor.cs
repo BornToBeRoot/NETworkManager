@@ -175,8 +175,11 @@ public sealed class TracerouteMonitor
             OnSampleReceived(new TracerouteSampleReceivedArgs(i + 1, hopProbes[i], timestamp, results[i].Error));
 
         // Hostname and IP geolocation of each address once, in the order of the hops
-        foreach (var hop in hops.Where(x => x.IPAddress != null && TryStartLookup(x.IPAddress)))
-            TrackLookup(LookupAddressAsync(hop.Hop, hop.IPAddress, cancellationToken));
+        foreach (var hop in hops.Where(x => x.IPAddress != null))
+        {
+            if (TryStartLookup(hop.IPAddress, out var isRetry))
+                TrackLookup(LookupAddressAsync(hop.Hop, hop.IPAddress, isRetry, cancellationToken));
+        }
 
         // Until canceled (the loops throw OperationCanceledException). Started spread over the wait time: the hops are
         // not pinged all at once.
@@ -226,8 +229,8 @@ public sealed class TracerouteMonitor
 
             var address = TracerouteMonitorHelper.GetAddress(probe);
 
-            if (address != null && TryStartLookup(address))
-                TrackLookup(LookupAddressAsync(hop, address, cancellationToken));
+            if (address != null && TryStartLookup(address, out var isRetry))
+                TrackLookup(LookupAddressAsync(hop, address, isRetry, cancellationToken));
         }
     }
 
@@ -235,10 +238,16 @@ public sealed class TracerouteMonitor
     ///     Gets whether the address must be looked up: new, or its IP geolocation is missing and can be checked again (a
     ///     run lasts until it's stopped). Marks it as being looked up.
     /// </summary>
-    private bool TryStartLookup(IPAddress address)
+    /// <param name="address">Address that answered.</param>
+    /// <param name="isRetry">Only the IP geolocation is checked again (the hostname is already known).</param>
+    private bool TryStartLookup(IPAddress address, out bool isRetry)
     {
+        isRetry = false;
+
         if (_knownAddresses.TryAdd(address, DateTime.MaxValue))
             return true;
+
+        isRetry = true;
 
         return _knownAddresses.TryGetValue(address, out var retryAt) && retryAt <= DateTime.UtcNow &&
                _knownAddresses.TryUpdate(address, DateTime.MaxValue, retryAt);
@@ -247,16 +256,23 @@ public sealed class TracerouteMonitor
     /// <summary>
     ///     Looks up the hostname and IP geolocation of an address and raises <see cref="AddressResolved" />.
     /// </summary>
-    private async Task LookupAddressAsync(int hop, IPAddress ipAddress, CancellationToken cancellationToken)
+    private async Task LookupAddressAsync(int hop, IPAddress ipAddress, bool isRetry,
+        CancellationToken cancellationToken)
     {
         try
         {
             var (hostname, ipGeolocationResult, retryAfter) =
-                await _lookup.LookupAsync(ipAddress, cancellationToken).ConfigureAwait(false);
+                await _lookup.LookupAsync(ipAddress, cancellationToken, isRetry).ConfigureAwait(false);
 
             // IP geolocation missing (error, rate limit): looked up again by a later reply of the address
             if (retryAfter is { } delay)
                 _knownAddresses[ipAddress] = DateTime.UtcNow + delay;
+
+            // A retry without a new IP geolocation or message changes nothing: no event (the list and map would be
+            // updated every minute)
+            if (isRetry && ipGeolocationResult.Info == null && !ipGeolocationResult.HasError &&
+                !ipGeolocationResult.RateLimitIsReached)
+                return;
 
             if (!cancellationToken.IsCancellationRequested)
                 OnAddressResolved(new TracerouteAddressResolvedArgs(hop, ipAddress, hostname, ipGeolocationResult));

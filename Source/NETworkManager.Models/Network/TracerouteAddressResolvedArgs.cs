@@ -12,7 +12,7 @@ namespace NETworkManager.Models.Network;
 /// </summary>
 /// <param name="hop">Hop (TTL) where the address was seen first.</param>
 /// <param name="ipAddress">Address.</param>
-/// <param name="hostname">Hostname (empty without PTR record).</param>
+/// <param name="hostname">Hostname (empty without PTR record, <see langword="null" /> if unchanged: a retry of the IP geolocation).</param>
 /// <param name="ipGeolocationResult">IP geolocation result (never <see langword="null" />).</param>
 public class TracerouteAddressResolvedArgs(int hop, IPAddress ipAddress, string hostname,
     IPGeolocationResult ipGeolocationResult) : EventArgs
