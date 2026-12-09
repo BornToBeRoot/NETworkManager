@@ -3,8 +3,6 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows;
-using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using LiveChartsCore;
 using LiveChartsCore.Kernel;
@@ -18,19 +16,13 @@ namespace NETworkManager.Controls;
 
 public partial class LiveChartsPingTimeTooltip : IChartTooltip, INotifyPropertyChanged
 {
-    private readonly Popup _popup;
+    private readonly ChartTooltipPopup _popup;
 
     public LiveChartsPingTimeTooltip()
     {
         InitializeComponent();
         DataContext = this;
-        _popup = new Popup
-        {
-            AllowsTransparency = true,
-            Placement = PlacementMode.MousePoint,
-            StaysOpen = true,
-            Child = this
-        };
+        _popup = new ChartTooltipPopup(this);
     }
 
     public event PropertyChangedEventHandler PropertyChanged;
@@ -63,50 +55,17 @@ public partial class LiveChartsPingTimeTooltip : IChartTooltip, INotifyPropertyC
                 ? $"{info.Value} ms"
                 : "-/-";
             TooltipEntries.Add(new TooltipEntry(
-                SkColorToBrush(GetSeriesColor(point)),
+                ChartTooltipPopup.ToBrush(GetSeriesColor(point)),
                 value,
                 point.Context.Series.Name ?? string.Empty));
         }
 
-        if (chart.View is FrameworkElement view)
-            SetView(view);
-
-        _popup.IsOpen = true;
+        _popup.Show(chart);
     }
 
     public void Hide(Chart chart)
     {
-        _popup.IsOpen = false;
-    }
-
-    /// <summary>
-    /// Chart view the popup is shown for (closed when it is hidden, see <see cref="View_IsVisibleChanged" />).
-    /// </summary>
-    private FrameworkElement _view;
-
-    /// <summary>
-    /// Follows the chart view: closes the popup when the view is hidden while the mouse is over it (another tool,
-    /// widget hidden, minimized), the chart gets no mouse leave then. Only one view at a time (no handlers left on
-    /// earlier views).
-    /// </summary>
-    private void SetView(FrameworkElement view)
-    {
-        if (ReferenceEquals(_view, view))
-            return;
-
-        if (_view != null)
-            _view.IsVisibleChanged -= View_IsVisibleChanged;
-
-        _view = view;
-        _view.IsVisibleChanged += View_IsVisibleChanged;
-
-        _popup.PlacementTarget = view;
-    }
-
-    private void View_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
-    {
-        if (e.NewValue is false)
-            _popup.IsOpen = false;
+        _popup.Hide();
     }
 
     protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
@@ -118,9 +77,6 @@ public partial class LiveChartsPingTimeTooltip : IChartTooltip, INotifyPropertyC
             return paint.Color;
         return SKColors.Gray;
     }
-
-    private static Brush SkColorToBrush(SKColor color)
-        => new SolidColorBrush(Color.FromArgb(color.Alpha, color.Red, color.Green, color.Blue));
 
     public record TooltipEntry(Brush SeriesColor, string Value, string SeriesName);
 }

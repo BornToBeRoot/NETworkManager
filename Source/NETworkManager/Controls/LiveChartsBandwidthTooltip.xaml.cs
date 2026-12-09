@@ -3,8 +3,6 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Windows;
-using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using LiveChartsCore;
 using LiveChartsCore.Kernel;
@@ -18,19 +16,13 @@ namespace NETworkManager.Controls;
 
 public partial class LiveChartsBandwidthTooltip : IChartTooltip, INotifyPropertyChanged
 {
-    private readonly Popup _popup;
+    private readonly ChartTooltipPopup _popup;
 
     public LiveChartsBandwidthTooltip()
     {
         InitializeComponent();
         DataContext = this;
-        _popup = new Popup
-        {
-            AllowsTransparency = true,
-            Placement = PlacementMode.MousePoint,
-            StaysOpen = true,
-            Child = this
-        };
+        _popup = new ChartTooltipPopup(this);
     }
 
     public event PropertyChangedEventHandler PropertyChanged;
@@ -63,18 +55,17 @@ public partial class LiveChartsBandwidthTooltip : IChartTooltip, INotifyProperty
                 ? $"{FileSizeConverter.GetBytesReadable((long)info.Value * 8)}it/s"
                 : "-/-";
             TooltipEntries.Add(new TooltipEntry(
-                SkColorToBrush(GetSeriesColor(point)),
+                ChartTooltipPopup.ToBrush(GetSeriesColor(point)),
                 value,
                 point.Context.Series.Name ?? string.Empty));
         }
 
-        _popup.PlacementTarget = chart.View as FrameworkElement;
-        _popup.IsOpen = true;
+        _popup.Show(chart);
     }
 
     public void Hide(Chart chart)
     {
-        _popup.IsOpen = false;
+        _popup.Hide();
     }
 
     protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
@@ -86,9 +77,6 @@ public partial class LiveChartsBandwidthTooltip : IChartTooltip, INotifyProperty
             return paint.Color;
         return SKColors.Gray;
     }
-
-    private static Brush SkColorToBrush(SKColor color)
-        => new SolidColorBrush(Color.FromArgb(color.Alpha, color.Red, color.Green, color.Blue));
 
     public record TooltipEntry(Brush SeriesColor, string Value, string SeriesName);
 }

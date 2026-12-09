@@ -1,8 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Windows;
-using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using LiveChartsCore;
 using LiveChartsCore.Kernel;
@@ -18,19 +16,13 @@ namespace NETworkManager.Controls;
 
 public partial class LiveChartsWiFiChannelTooltip : IChartTooltip, INotifyPropertyChanged
 {
-    private readonly Popup _popup;
+    private readonly ChartTooltipPopup _popup;
 
     public LiveChartsWiFiChannelTooltip()
     {
         InitializeComponent();
         DataContext = this;
-        _popup = new Popup
-        {
-            AllowsTransparency = true,
-            Placement = PlacementMode.MousePoint,
-            StaysOpen = true,
-            Child = this
-        };
+        _popup = new ChartTooltipPopup(this);
     }
 
     public event PropertyChangedEventHandler PropertyChanged;
@@ -62,22 +54,21 @@ public partial class LiveChartsWiFiChannelTooltip : IChartTooltip, INotifyProper
             var widthText = WiFiChannelBandwidthToStringConverter.Format(network);
             var channelDetail = $"{Strings.Channel} {network.Channel} · {widthText}";
 
-            TooltipEntries.Add(new TooltipEntry(SkColorToBrush(GetSeriesColor(point)), ssid, bssid, dbm, channelDetail));
+            TooltipEntries.Add(new TooltipEntry(ChartTooltipPopup.ToBrush(GetSeriesColor(point)), ssid, bssid, dbm, channelDetail));
         }
 
         if (TooltipEntries.Count == 0)
         {
-            _popup.IsOpen = false;
+            _popup.Hide();
             return;
         }
 
-        _popup.PlacementTarget = chart.View as FrameworkElement;
-        _popup.IsOpen = true;
+        _popup.Show(chart);
     }
 
     public void Hide(Chart chart)
     {
-        _popup.IsOpen = false;
+        _popup.Hide();
     }
 
     private static SKColor GetSeriesColor(ChartPoint point)
@@ -86,9 +77,6 @@ public partial class LiveChartsWiFiChannelTooltip : IChartTooltip, INotifyProper
             return paint.Color;
         return SKColors.Gray;
     }
-
-    private static Brush SkColorToBrush(SKColor color)
-        => new SolidColorBrush(Color.FromArgb(color.Alpha, color.Red, color.Green, color.Blue));
 
     public record TooltipEntry(Brush SeriesColor, string Ssid, string Bssid, string Dbm, string ChannelDetail);
 }
