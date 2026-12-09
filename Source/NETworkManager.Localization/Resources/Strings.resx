@@ -6128,6 +6128,9 @@ Do you want to close all hosts?</value>
   <data name="TracerouteHopStateUnreachableMessage" xml:space="preserve">
     <value>Replies only with an error (e.g. destination unreachable): the path ends at this hop.</value>
   </data>
+  <data name="TracerouteNoHopRepliedMessage" xml:space="preserve">
+    <value>No hop replied up to the maximum number of hops ({0}).</value>
+  </data>
   <data name="Sent" xml:space="preserve">
     <value>Sent</value>
   </data>

@@ -16656,6 +16656,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No hop replied up to the maximum number of hops ({0})..
+        /// </summary>
+        public static string TracerouteNoHopRepliedMessage {
+            get {
+                return ResourceManager.GetString("TracerouteNoHopRepliedMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Transparency.
         /// </summary>
         public static string Transparency {

@@ -150,7 +150,7 @@ public sealed class TracerouteMonitor
 
         var discoveryResult = TracerouteMonitorHelper.GetDiscoveryResult(probes, ipAddress);
 
-        // No hop answered (e.g. all pings are filtered): nothing to monitor, like a trace that reaches the maximum hops
+        // No hop answered (e.g. all pings are filtered): nothing to monitor (shown with its own message)
         if (discoveryResult.HopCount == 0)
             return new TracerouteCompleteArgs(maximumHopsReached: _options.MaximumHops);
 

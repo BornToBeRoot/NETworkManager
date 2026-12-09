@@ -1176,7 +1176,8 @@ public class TracerouteViewModel : ViewModelBase
             }
             else if (e.MaximumHopsReached > 0)
             {
-                DisplayStatusMessage(string.Format(Strings.MaximumNumberOfHopsReached, e.MaximumHopsReached),
+                // No hop answered the discovery: nothing is monitored
+                DisplayStatusMessage(string.Format(Strings.TracerouteNoHopRepliedMessage, e.MaximumHopsReached),
                     StatusLevel.Warning);
             }
 
