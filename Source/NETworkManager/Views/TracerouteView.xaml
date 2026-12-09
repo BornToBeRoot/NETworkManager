@@ -820,7 +820,8 @@
                         <ColumnDefinition Width="1*" />
                     </Grid.ColumnDefinitions>
                     <!-- Location -->
-                    <StackPanel Grid.Column="0" Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
+                    <!-- Only with an IP geolocation (a private hop with several addresses shows only them) -->
+                    <StackPanel Grid.Column="0" Visibility="{Binding HasIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
                         <TextBlock Text="{x:Static Member=localization:Strings.Location}" Style="{StaticResource ListDataGridDetailsSectionTextBlock}" />
                         <ListView Style="{StaticResource ListDataGridDetailsListView}">
                                 <ListViewItem>
@@ -856,7 +857,7 @@
                         </ListView>
                     </StackPanel>
                     <!-- Network -->
-                    <StackPanel Grid.Column="2" Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
+                    <StackPanel Grid.Column="2" Visibility="{Binding HasIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
                         <TextBlock Text="{x:Static Member=localization:Strings.Network}" Style="{StaticResource ListDataGridDetailsSectionTextBlock}" />
                         <ListView Style="{StaticResource ListDataGridDetailsListView}">
                                 <ListViewItem>

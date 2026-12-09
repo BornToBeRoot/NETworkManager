@@ -46,11 +46,18 @@ public class TracerouteHopViewModel : ViewModelBase
     }
 
     /// <summary>
-    ///     Gets whether the hop has details: the IP geolocation (if checked) or, in the continuous mode, several addresses
-    ///     (load balancing, a changed path - a single one is already in the row). Without, the hop can't be expanded.
+    ///     Gets whether the hop has an IP geolocation (checked and found): not for a private address (e.g. the local
+    ///     router), a hop without reply, an error or the rate limit of ip-api.com.
     /// </summary>
-    public bool HasDetails => SettingsManager.Current.Traceroute_CheckIPApiIPGeolocation ||
-                              Info.Statistics?.Addresses.Count > 1;
+    public bool HasIPGeolocation => SettingsManager.Current.Traceroute_CheckIPApiIPGeolocation &&
+                                    Info.IPGeolocationResult?.Info != null;
+
+    /// <summary>
+    ///     Gets whether the hop has details: the IP geolocation or, in the continuous mode, several addresses (load
+    ///     balancing, a changed path - a single one is already in the row). Without, the hop can't be expanded (no empty
+    ///     details).
+    /// </summary>
+    public bool HasDetails => HasIPGeolocation || Info.Statistics?.Addresses.Count > 1;
 
     /// <summary>
     ///     Gets or sets whether the details (IP geolocation, addresses) are shown.
@@ -200,13 +207,17 @@ public class TracerouteHopViewModel : ViewModelBase
 
         OnPropertyChanged(nameof(LocationText));
         OnPropertyChanged(nameof(ASN));
+
+        // The IP geolocation arrives after the hop is shown (or the address changed)
+        NotifyHasDetailsChanged();
     }
 
     /// <summary>
-    ///     Updates whether the hop has details (the IP geolocation was turned on / off in the settings).
+    ///     Updates whether the hop has details (the IP geolocation arrived or was turned on / off in the settings).
     /// </summary>
     public void NotifyHasDetailsChanged()
     {
+        OnPropertyChanged(nameof(HasIPGeolocation));
         OnPropertyChanged(nameof(HasDetails));
         OnPropertyChanged(nameof(IsDetailsVisible));
     }

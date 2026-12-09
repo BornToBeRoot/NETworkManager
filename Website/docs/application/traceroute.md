@@ -56,7 +56,7 @@ The hops are discovered once when the continuous mode starts: the path is fixed 
 
 Every hop is a row. A click selects it; `Ctrl` / `Shift` or dragging with the left mouse button selects multiple hops, `Ctrl+C` copies the selected hops (one line per hop, the values separated by tabs). The selected hops are highlighted on the [Map](#map).
 
-In the continuous mode, a row also shows the round-trip times as a small chart ([Chart time](#chart-time-seconds), hover for the time and round-trip time). With [Check IP geolocation](#check-ip-geolocation) enabled, a row shows the location (continent › country, **Local** for a private address), the ISP and the AS number. The arrow at the start of a row shows its details: the IP geolocation and, in the continuous mode, the addresses that answered for the hop (only shown for a hop with details: with IP geolocation or several addresses).
+In the continuous mode, a row also shows the round-trip times as a small chart ([Chart time](#chart-time-seconds), hover for the time and round-trip time). With [Check IP geolocation](#check-ip-geolocation) enabled, a row shows the location (continent › country, **Local** for a private address), the ISP and the AS number. The arrow at the start of a row shows its details: the IP geolocation and, in the continuous mode, the addresses that answered for the hop (only shown for a hop with details: with an IP geolocation - not for a private address like the local router - or several addresses).
 
 A click on a column header sorts the hops by the column, a second click the other way around (the statistics sort the highest first, a hop without a reply before all others). The sort is per tab and not saved; **Hop** is the order of the route.
 
