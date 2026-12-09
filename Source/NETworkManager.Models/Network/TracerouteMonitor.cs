@@ -140,6 +140,10 @@ public sealed class TracerouteMonitor
             // error (like the trace).
         }
 
+        // Stopped while the pings of the discovery were sent: stopped, not "no hop answered"
+        if (cancellationToken.IsCancellationRequested)
+            return new TracerouteCompleteArgs(isCanceled: true);
+
         var probes = tasks.Select(task =>
             task.IsCompletedSuccessfully ? task.Result : new TracerouteProbe(IPStatus.Unknown, null, 0)).ToArray();
 
