@@ -189,7 +189,7 @@ public partial class TracerouteMapControl
         // A new trace (cleared also while the map is collapsed and not redrawn): its hops fade in from hop 1
         if (e.Action == NotifyCollectionChangedAction.Reset)
         {
-            _lastDrawnHop = 0;
+            _drawnHops.Clear();
             _isViewMovedByUser = false;
         }
 
@@ -297,8 +297,10 @@ public partial class TracerouteMapControl
         {
             marker.IsSelected = marker.Hops.Any(selected.Contains);
 
-            // A hovered marker keeps its ring (e.g. a row is clicked, or a redraw while the mouse is over it)
-            marker.SetHighlighted(marker.HitTarget.IsMouseOver);
+            // A hovered marker keeps its ring (e.g. a row is clicked, or a redraw while the mouse is over it), also
+            // the two markers of a hovered arrow
+            marker.SetHighlighted(marker.HitTarget.IsMouseOver ||
+                                  _arrowHighlightedMarkers.Contains(marker.SetHighlighted));
         }
     }
 
@@ -332,7 +334,10 @@ public partial class TracerouteMapControl
     private UIElement _infoPanelOwner;
 
     // Last hop on the map, the hops after it fade in (see FadeIn)
-    private int _lastDrawnHop;
+    private readonly HashSet<int> _drawnHops = [];
+
+    // Highlight callbacks of the two markers of the hovered arrow (see ApplySelection)
+    private Action<bool>[] _arrowHighlightedMarkers = [];
 
     private static readonly Duration FadeInDuration = new(TimeSpan.FromMilliseconds(200));
 
@@ -586,6 +591,7 @@ public partial class TracerouteMapControl
         HopsCanvas.Children.Clear();
         _arrows.Clear();
         _markers.Clear();
+        _arrowHighlightedMarkers = [];
 
         // Forces the FitToHops -> ApplyTransform call at the end of this method to fully
         // recompute positions even if it lands on the same scale as before - otherwise the
@@ -669,9 +675,16 @@ public partial class TracerouteMapControl
         var markerHitTargets = new List<UIElement>();
 
         // Hops that arrived since the last redraw fade in (the map is redrawn completely on every
-        // hop, the others stay as they are). A new trace starts again at 0.
-        var lastDrawnHop = groups.Count > 0 && groups[^1].Hops[^1].Hop >= _lastDrawnHop ? _lastDrawnHop : 0;
-        _lastDrawnHop = groups.Count > 0 ? groups[^1].Hops[^1].Hop : 0;
+        // hop, the others stay as they are). Tracked per hop: a router can be shown before the hops
+        // before it (trace), those fade in when they arrive. A new trace starts empty.
+        var drawnBefore = new HashSet<int>(_drawnHops);
+        _drawnHops.Clear();
+
+        foreach (var group in groups)
+        {
+            foreach (var hop in group.Hops)
+                _drawnHops.Add(hop.Hop);
+        }
 
         for (var i = 0; i < groups.Count; i++)
         {
@@ -681,7 +694,7 @@ public partial class TracerouteMapControl
             markerHighlighters.Add(highlighter);
             markerHitTargets.Add(hitTarget);
 
-            if (groups[i].Hops[0].Hop > lastDrawnHop)
+            if (!groups[i].Hops.All(x => drawnBefore.Contains(x.Hop)))
                 FadeIn(firstChild);
         }
 
@@ -696,7 +709,8 @@ public partial class TracerouteMapControl
                 (groups[i + 1].Hops, positions[i + 1], groups[i + 1].Info),
                 markerHighlighters[i], markerHighlighters[i + 1]));
 
-            if (groups[i + 1].Hops[0].Hop > lastDrawnHop)
+            if (!groups[i].Hops.All(x => drawnBefore.Contains(x.Hop)) ||
+                !groups[i + 1].Hops.All(x => drawnBefore.Contains(x.Hop)))
                 FadeIn(firstChild);
         }
 
@@ -1262,12 +1276,14 @@ public partial class TracerouteMapControl
         // Only this arrow's own hover (not cross-highlighting) shows/hides its info.
         hitPath.MouseEnter += (_, _) =>
         {
+            _arrowHighlightedMarkers = [highlightFromMarker, highlightToMarker];
             SetHighlighted(true);
             ShowInfoPanel(tooltip, hitPath);
         };
 
         hitPath.MouseLeave += (_, _) =>
         {
+            _arrowHighlightedMarkers = [];
             SetHighlighted(false);
 
             if (_infoPanelOwner == hitPath)
