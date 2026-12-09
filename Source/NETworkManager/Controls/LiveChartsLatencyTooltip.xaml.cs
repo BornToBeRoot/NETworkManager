@@ -14,8 +14,8 @@ using NETworkManager.Utilities;
 namespace NETworkManager.Controls;
 
 /// <summary>
-/// Tooltip of a small latency chart (<see cref="LiveTimeChart" />, e.g. a hop of the Traceroute): time of the ping and
-/// the round-trip time in ms.
+/// Tooltip of a small latency chart (<see cref="LiveTimeChart" />: a hop of the Traceroute, a target of the latency
+/// widget): time of the ping and the round-trip time in ms.
 /// </summary>
 public partial class LiveChartsLatencyTooltip : IChartTooltip, INotifyPropertyChanged
 {

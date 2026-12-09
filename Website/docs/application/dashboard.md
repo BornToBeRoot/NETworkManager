@@ -54,7 +54,7 @@ Each target is pinged on its own every 2 seconds ([interval](#interval-seconds),
 | Red | The last ping was not answered or the host name could not be resolved |
 | Gray | Not pinged yet or no default gateway found (e.g. a VPN) |
 
-Hover over a target to see its IP address and the minimum / average / maximum round-trip time and packet loss of the last minute. Right-click a target to open it in the **Ping Monitor**, **Traceroute** or **DNS Lookup** or to **Copy** it; **Copy all** copies the values of all targets.
+Hover over the name or value of a target to see its IP address and the minimum / average / maximum round-trip time and packet loss of the last minute, hover over its chart to see the time and round-trip time of a ping. Right-click a target to open it in the **Ping Monitor**, **Traceroute** or **DNS Lookup** or to **Copy** it; **Copy all** copies the values of all targets.
 
 By default the widget is shown next to the network connection, in a narrow window below it, see [Position](#latency-position). Next to the network connection the targets are one below the other; on a big screen (widget at least 560 px wide, like the two columns of the [WiFi](#wifi) widget) more than three lines (the gateway included) are shown in two columns.
 
