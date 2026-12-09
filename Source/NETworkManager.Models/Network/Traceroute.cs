@@ -151,6 +151,10 @@ public sealed class Traceroute
         (TracerouteProbe[] Probes, Exception Error) result, TracerouteHopLookup lookup, List<Task> lookups,
         CancellationToken cancellationToken)
     {
+        // Canceled after the pings of the hop: no hop after the cancel
+        if (cancellationToken.IsCancellationRequested)
+            return new TracerouteCompleteArgs(isCanceled: true);
+
         if (result.Error != null)
             return new TracerouteCompleteArgs(exception: result.Error);
 
