@@ -26,7 +26,8 @@ public enum ResultHeaderSlot
 ///     Header of a result (IP Scanner, Port Scanner, Ping Monitor, WiFi): title, summary (counters), fill and tools in
 ///     one line. If the line is too narrow for all of them (the fill with at least <see cref="MinFillWidth" />), the
 ///     summary moves to a second line below the title - counters are never trimmed. Each child sets its part with
-///     <see cref="SlotProperty" />; collapsed children take no space.
+///     <see cref="SlotProperty" />; collapsed children take no space. Parts are centered vertically including their
+///     margin, so the title (`HeaderTextBlock`) needs `Margin="0"`.
 /// </summary>
 public class ResultHeaderPanel : Panel
 {

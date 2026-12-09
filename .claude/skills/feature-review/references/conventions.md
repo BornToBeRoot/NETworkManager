@@ -177,7 +177,8 @@ Reference: `HostsFileEditorView.xaml`, `FirewallView.xaml`.
 - Tool view: `Grid Margin="10"`, 10px spacer rows/columns. Header row: `HeaderTextBlock` left, refresh
   (`CleanButton` with `ReloadAnimationHelper.IsReloading`) and search (`SearchTextBox`, width 250) right.
 - Header of a result with counters (IP Scanner, Port Scanner, WiFi, Ping Monitor): `icons:ResultHeaderPanel` with
-  `ResultHeaderPanel.Slot` Title / Summary (counters, `StatusDot` + gray text, `·` between) / Fill (`RefreshStatusControl`,
+  `ResultHeaderPanel.Slot` Title (`HeaderTextBlock` with `Margin="0"`, otherwise its bottom margin moves the
+  counters below the middle of the title) / Summary (counters, `StatusDot` + gray text, `·` between) / Fill (`RefreshStatusControl`,
   trimmed first) / Tools. The counters are right of the title and move to a second line only if the header is too
   narrow - never trimmed. Counters that filter the list: `StatusFilterToggleButton` (Ping Monitor).
 - Search box (`SearchTextBox`): filters while typing. Lists that can be large or slow to filter use a delay

@@ -394,7 +394,7 @@
                                 <TextBlock icons:ResultHeaderPanel.Slot="Title"
                                            Style="{StaticResource ResourceKey=HeaderTextBlock}"
                                            Text="{x:Static Member=localization:Strings.MonitoredHosts}"
-                                           VerticalAlignment="Center" />
+                                           Margin="0" />
                                 <StackPanel icons:ResultHeaderPanel.Slot="Summary"
                                             Orientation="Horizontal"
                                             VerticalAlignment="Center">

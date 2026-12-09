@@ -371,7 +371,8 @@
         <icons:ResultHeaderPanel Grid.Row="2" Margin="0,0,0,10">
             <TextBlock icons:ResultHeaderPanel.Slot="Title"
                        Style="{StaticResource HeaderTextBlock}"
-                       Text="{x:Static localization:Strings.Result}" />
+                       Text="{x:Static localization:Strings.Result}"
+                       Margin="0" />
             <StackPanel icons:ResultHeaderPanel.Slot="Summary"
                         Orientation="Horizontal"
                         VerticalAlignment="Center"
