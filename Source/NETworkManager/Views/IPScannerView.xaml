@@ -244,9 +244,26 @@
                         <MenuItem Header="{x:Static localization:Strings.ShowUnreachableIPAddressesAndPorts}"
                                   IsCheckable="True" StaysOpenOnClick="True"
                                   IsChecked="{Binding Source={x:Static settings:SettingsManager.Current}, Path=IPScanner_ShowAllResults, Mode=TwoWay}" />
-                        <MenuItem Header="{x:Static localization:Strings.ExpandHostView}"
-                                  IsCheckable="True" StaysOpenOnClick="True"
-                                  IsChecked="{Binding Source={x:Static settings:SettingsManager.Current}, Path=IPScanner_ExpandHostView, Mode=TwoWay}" />
+                        <MenuItem Header="{x:Static localization:Strings.ExpandAll}"
+                                  Command="{Binding ExpandAllCommand}">
+                            <MenuItem.Icon>
+                                <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                                    <Rectangle.OpacityMask>
+                                        <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=ListChevronsUpDown}" />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <MenuItem Header="{x:Static localization:Strings.CollapseAll}"
+                                  Command="{Binding CollapseAllCommand}">
+                            <MenuItem.Icon>
+                                <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                                    <Rectangle.OpacityMask>
+                                        <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=ListChevronsDownUp}" />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                            </MenuItem.Icon>
+                        </MenuItem>
                         <Separator />
                         <MenuItem Header="{x:Static localization:Strings.OpenSettingsDots}"
                                   Command="{Binding Path=OpenSettingsCommand}" />
@@ -466,9 +483,9 @@
                                       ItemsSource="{Binding Path=ResultsView}"
                                       SelectedItem="{Binding Path=SelectedResult}"
                                       SelectedItemsList="{Binding Path=SelectedResults, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                      Style="{StaticResource ListDataGrid}"
                                       Sorting="DataGrid_OnSorting"
                                       wpfHelpers:DataGridHelper.FillRemainingWidth="True"
-                                      RowDetailsVisibilityMode="{Binding Path=HostDetailsVisibilityMode}"
                                       EnableRowVirtualization="True"
                                       ScrollViewer.CanContentScroll="True"
                                       VirtualizingPanel.IsVirtualizing="True"
@@ -939,7 +956,7 @@
                 </ContextMenu>
             </controls:MultiSelectDataGrid.Resources>
             <controls:MultiSelectDataGrid.RowStyle>
-                <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource MahApps.Styles.DataGridRow}">
+                <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource ListDataGridRow}">
                     <Setter Property="ContextMenu" Value="{StaticResource MultiRowContextMenu}" />
                     <Style.Triggers>
                         <DataTrigger
@@ -951,33 +968,15 @@
                 </Style>
             </controls:MultiSelectDataGrid.RowStyle>
             <controls:MultiSelectDataGrid.Columns>
-                <DataGridTemplateColumn Header="" Width="24" CanUserResize="False">
+                <!-- Details (a click on the row only selects it) -->
+                <DataGridTemplateColumn Width="32" CanUserResize="False" CanUserSort="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <Button Click="ButtonBase_OnClick" Style="{StaticResource CleanButton}">
-                                <Rectangle x:Name="ExpandRowDetails" Height="16" Width="16"
-                                           Fill="{DynamicResource MahApps.Brushes.Gray3}">
-                                    <Rectangle.OpacityMask>
-                                        <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=ChevronRight}" />
-                                    </Rectangle.OpacityMask>
-                                </Rectangle>
-                            </Button>
-                            <DataTemplate.Triggers>
-                                <DataTrigger
-                                    Binding="{Binding Path=DetailsVisibility, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGridRow}}"
-                                    Value="Visible">
-                                    <Setter TargetName="ExpandRowDetails" Property="OpacityMask">
-                                        <Setter.Value>
-                                            <VisualBrush Stretch="Uniform"
-                                                         Visual="{icons:Lucide Kind=ChevronDown}" />
-                                        </Setter.Value>
-                                    </Setter>
-                                </DataTrigger>
-                                <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="ExpandRowDetails" Property="Fill"
-                                            Value="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}" />
-                                </Trigger>
-                            </DataTemplate.Triggers>
+                            <!-- UpdateSourceTrigger: a binding in a cell is part of the row's binding group and would only
+                                 update the host when the row is committed (another row selected) -->
+                            <ToggleButton IsChecked="{Binding IsExpanded, UpdateSourceTrigger=PropertyChanged}"
+                                          Style="{StaticResource ListDataGridDetailsToggleButton}"
+                                          ToolTip="{x:Static localization:Strings.Details}" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
@@ -1134,7 +1133,9 @@
                 <DataGridTextColumn Header="{x:Static localization:Strings.Time}"
                                     SortMemberPath="PingInfo.Time"
                                     Visibility="{Binding Path=Data.ScanOptions.ICMPEnabled, Source={StaticResource BindingProxy}, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
-                                    MinWidth="100">
+                                    MinWidth="100"
+                                    HeaderStyle="{StaticResource ListDataGridNumberColumnHeader}"
+                                    ElementStyle="{StaticResource ListDataGridNumberTextBlock}">
                     <DataGridTextColumn.Binding>
                         <MultiBinding Converter="{StaticResource PingTimeToStringConverter}">
                             <Binding Path="PingInfo.Status" />
@@ -1269,7 +1270,8 @@
                 <DataGridTextColumn Header="{x:Static localization:Strings.TimeOffset}"
                                     SortMemberPath="WindowsTimeOffset"
                                     Visibility="{Binding Path=Data.ScanOptions.WindowsEnabled, Source={StaticResource BindingProxy}, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
-                                    MinWidth="100">
+                                    MinWidth="100"
+                                    HeaderStyle="{StaticResource ListDataGridNumberColumnHeader}">
                     <DataGridTextColumn.Binding>
                         <MultiBinding Converter="{StaticResource PendingToStringConverter}">
                             <Binding Path="IsWindowsPending" />
@@ -1278,7 +1280,7 @@
                         </MultiBinding>
                     </DataGridTextColumn.Binding>
                     <DataGridTextColumn.ElementStyle>
-                        <Style TargetType="{x:Type TextBlock}">
+                        <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource ListDataGridNumberTextBlock}">
                             <Style.Triggers>
                                 <!-- More than the Kerberos limit (5 min): the logon in a domain fails -->
                                 <DataTrigger Binding="{Binding Path=IsWindowsTimeOffsetLarge}" Value="True">
@@ -1390,20 +1392,11 @@
             </controls:MultiSelectDataGrid.Columns>
             <controls:MultiSelectDataGrid.RowDetailsTemplate>
                 <DataTemplate>
-                    <!-- Highlight the border when the row is selected -->
-                    <Border BorderThickness="1,0,1,1" Background="{DynamicResource MahApps.Brushes.Window.Background}">
-                        <Border.Style>
-                            <Style TargetType="{x:Type TypeName=Border}">
-                                <Style.Triggers>
-                                    <DataTrigger
-                                        Binding="{Binding Path=IsSelected, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGridRow}}"
-                                        Value="False">
-                                        <Setter Property="BorderBrush" Value="{DynamicResource Brushes.Surface.Border}" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Border.Style>
-                        <Grid Margin="20">
+                    <!-- Shared list design (see ListDataGridStyles.xaml): a rounded panel below the row, shown when the
+                         host is expanded -->
+                    <Border Style="{StaticResource ListDataGridDetailsBorder}"
+                            Visibility="{Binding IsExpanded, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                        <Grid Style="{StaticResource ListDataGridDetailsGrid}">
                             <!-- Ping / hostnames | ports | Windows | web | NetBIOS / SNMP -->
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
@@ -1427,53 +1420,6 @@
                                 </Style>
                                 <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource TextBlockAsTextBox}">
                                     <Setter Property="ContextMenu" Value="{StaticResource CopyContextMenu}" />
-                                </Style>
-                                <!-- List of a section: no selection or hover, no border -->
-                                <Style x:Key="HostDetailsListView" TargetType="{x:Type ListView}"
-                                       BasedOn="{StaticResource MahApps.Styles.ListView}">
-                                    <Setter Property="Background" Value="Transparent" />
-                                    <Setter Property="ItemContainerStyle">
-                                        <Setter.Value>
-                                            <Style TargetType="{x:Type ListViewItem}"
-                                                   BasedOn="{StaticResource MahApps.Styles.ListViewItem}">
-                                                <Setter Property="mah:ItemHelper.HoverBackgroundBrush" Value="Transparent" />
-                                                <Setter Property="mah:ItemHelper.HoverSelectedBackgroundBrush" Value="Transparent" />
-                                                <Setter Property="mah:ItemHelper.SelectedBackgroundBrush" Value="Transparent" />
-                                                <Setter Property="mah:ItemHelper.ActiveSelectionBackgroundBrush" Value="Transparent" />
-                                                <Setter Property="Background" Value="Transparent" />
-                                            </Style>
-                                        </Setter.Value>
-                                    </Setter>
-                                    <Setter Property="Template">
-                                        <Setter.Value>
-                                            <ControlTemplate TargetType="{x:Type ListView}">
-                                                <ItemsPresenter />
-                                            </ControlTemplate>
-                                        </Setter.Value>
-                                    </Setter>
-                                </Style>
-                                <!-- Line of a section: label (header) and value (content, e.g. a TextBox) -->
-                                <Style x:Key="HostDetailsRow" TargetType="{x:Type HeaderedContentControl}">
-                                    <Setter Property="Focusable" Value="False" />
-                                    <Setter Property="IsTabStop" Value="False" />
-                                    <Setter Property="Template">
-                                        <Setter.Value>
-                                            <ControlTemplate TargetType="{x:Type HeaderedContentControl}">
-                                                <Grid>
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition MinWidth="120" Width="Auto" />
-                                                        <ColumnDefinition Width="10" />
-                                                        <ColumnDefinition Width="*" />
-                                                    </Grid.ColumnDefinitions>
-                                                    <!-- Style of the labels above (implicit styles don't apply in a template) -->
-                                                    <TextBlock Grid.Column="0"
-                                                               Style="{StaticResource {x:Type TextBlock}}"
-                                                               Text="{Binding Header, RelativeSource={RelativeSource TemplatedParent}}" />
-                                                    <ContentPresenter Grid.Column="2" />
-                                                </Grid>
-                                            </ControlTemplate>
-                                        </Setter.Value>
-                                    </Setter>
                                 </Style>
                             </Grid.Resources>
                             <!-- Ping -->
@@ -1514,15 +1460,15 @@
                                 <Grid Grid.Row="2"
                                       Visibility="{Binding Path=Data.ScanOptions.ICMPEnabled, Source={StaticResource BindingProxy}, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
                                     <!-- Hidden while the ping is still running (placeholder values) -->
-                                    <ListView Style="{StaticResource HostDetailsListView}"
+                                    <ListView Style="{StaticResource ListDataGridDetailsListView}"
                                               Visibility="{Binding Path=IsPingPending, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}">
                                         <ListViewItem>
-                                            <HeaderedContentControl Header="{x:Static Member=localization:Strings.Timestamp}" Style="{StaticResource HostDetailsRow}">
+                                            <HeaderedContentControl Header="{x:Static Member=localization:Strings.Timestamp}" Style="{StaticResource ListDataGridDetailsRow}">
                                                 <TextBox Text="{Binding Path=PingInfo.Timestamp}" />
                                             </HeaderedContentControl>
                                         </ListViewItem>
                                         <ListViewItem>
-                                            <HeaderedContentControl Header="{x:Static localization:Strings.Time}" Style="{StaticResource HostDetailsRow}">
+                                            <HeaderedContentControl Header="{x:Static localization:Strings.Time}" Style="{StaticResource ListDataGridDetailsRow}">
                                                 <TextBox>
                                                     <TextBox.Text>
                                                         <MultiBinding Converter="{StaticResource PingTimeToStringConverter}">
@@ -1534,12 +1480,12 @@
                                             </HeaderedContentControl>
                                         </ListViewItem>
                                         <ListViewItem>
-                                            <HeaderedContentControl Header="{x:Static localization:Strings.TTL}" Style="{StaticResource HostDetailsRow}">
+                                            <HeaderedContentControl Header="{x:Static localization:Strings.TTL}" Style="{StaticResource ListDataGridDetailsRow}">
                                                 <TextBox Text="{Binding PingInfo.TTL, Converter={StaticResource IntToStringConverter}}" />
                                             </HeaderedContentControl>
                                         </ListViewItem>
                                         <ListViewItem>
-                                            <HeaderedContentControl Header="{x:Static localization:Strings.Bytes}" Style="{StaticResource HostDetailsRow}">
+                                            <HeaderedContentControl Header="{x:Static localization:Strings.Bytes}" Style="{StaticResource ListDataGridDetailsRow}">
                                                 <TextBox Text="{Binding PingInfo.Bytes, Converter={StaticResource IntToStringConverter}}" />
                                             </HeaderedContentControl>
                                         </ListViewItem>
@@ -1583,7 +1529,7 @@
                                 </StackPanel>
                                 <Grid Grid.Row="2"
                                       Visibility="{Binding Path=Data.ScanOptions.PortScanEnabled, Source={StaticResource BindingProxy}, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
-                                    <ListView Style="{StaticResource HostDetailsListView}"
+                                    <ListView Style="{StaticResource ListDataGridDetailsListView}"
                                               ScrollViewer.VerticalScrollBarVisibility="Disabled"
                                               ItemsSource="{Binding Path=Ports}"
                                               Visibility="{Binding Path=Ports.Count, Converter={StaticResource IntNotZeroToVisibilityCollapsedConverter}}">
@@ -1667,20 +1613,20 @@
                                 <Grid Grid.Row="2"
                                       Visibility="{Binding Path=Data.ScanOptions.NetBIOSEnabled, Source={StaticResource BindingProxy}, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
                                     <!-- Hidden while the NetBIOS request is still running (placeholder values) -->
-                                    <ListView Style="{StaticResource HostDetailsListView}"
+                                    <ListView Style="{StaticResource ListDataGridDetailsListView}"
                                               Visibility="{Binding Path=IsNetBIOSPending, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}">
                                         <ListViewItem>
-                                            <HeaderedContentControl Header="{x:Static Member=localization:Strings.ComputerName}" Style="{StaticResource HostDetailsRow}">
+                                            <HeaderedContentControl Header="{x:Static Member=localization:Strings.ComputerName}" Style="{StaticResource ListDataGridDetailsRow}">
                                                 <TextBox Text="{Binding Path=NetBIOSInfo.ComputerName, Converter={StaticResource ResourceKey=StringNullOrEmptyToStringConverter}}" />
                                             </HeaderedContentControl>
                                         </ListViewItem>
                                         <ListViewItem>
-                                            <HeaderedContentControl Header="{x:Static Member=localization:Strings.GroupDomain}" Style="{StaticResource HostDetailsRow}">
+                                            <HeaderedContentControl Header="{x:Static Member=localization:Strings.GroupDomain}" Style="{StaticResource ListDataGridDetailsRow}">
                                                 <TextBox Text="{Binding Path=NetBIOSInfo.GroupName, Converter={StaticResource ResourceKey=StringNullOrEmptyToStringConverter}}" />
                                             </HeaderedContentControl>
                                         </ListViewItem>
                                         <ListViewItem>
-                                            <HeaderedContentControl Header="{x:Static Member=localization:Strings.Username}" Style="{StaticResource HostDetailsRow}">
+                                            <HeaderedContentControl Header="{x:Static Member=localization:Strings.Username}" Style="{StaticResource ListDataGridDetailsRow}">
                                                 <TextBox Text="{Binding Path=NetBIOSInfo.UserName, Converter={StaticResource ResourceKey=StringNullOrEmptyToStringConverter}}" />
                                             </HeaderedContentControl>
                                         </ListViewItem>
@@ -1724,10 +1670,10 @@
                                                Style="{StaticResource InfoTextBlock}"
                                                Margin="10,0,0,0" />
                                 </StackPanel>
-                                <ListView Grid.Row="2" Style="{StaticResource HostDetailsListView}">
+                                <ListView Grid.Row="2" Style="{StaticResource ListDataGridDetailsListView}">
                                     <ListViewItem
                                                   Visibility="{Binding Path=Data.ScanOptions.ResolveHostname, Source={StaticResource BindingProxy}, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
-                                        <HeaderedContentControl Header="{x:Static localization:Strings.DNS}" Style="{StaticResource HostDetailsRow}">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.DNS}" Style="{StaticResource ListDataGridDetailsRow}">
                                             <!-- OneWay: the values can't be set from the view -->
                                             <TextBox>
                                                 <TextBox.Text>
@@ -1742,7 +1688,7 @@
                                     </ListViewItem>
                                     <ListViewItem
                                                   Visibility="{Binding Path=Data.ScanOptions.MDNSEnabled, Source={StaticResource BindingProxy}, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
-                                        <HeaderedContentControl Header="{x:Static localization:Strings.MDNS}" Style="{StaticResource HostDetailsRow}">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.MDNS}" Style="{StaticResource ListDataGridDetailsRow}">
                                             <!-- OneWay: the values can't be set from the view -->
                                             <TextBox>
                                                 <TextBox.Text>
@@ -1782,10 +1728,10 @@
                                                Style="{StaticResource InfoTextBlock}"
                                                Margin="10,0,0,0" />
                                 </StackPanel>
-                                <ListView Grid.Row="2" Style="{StaticResource HostDetailsListView}"
+                                <ListView Grid.Row="2" Style="{StaticResource ListDataGridDetailsListView}"
                                           Visibility="{Binding Path=Data.ScanOptions.WindowsEnabled, Source={StaticResource BindingProxy}, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
                                     <ListViewItem>
-                                        <HeaderedContentControl Header="{x:Static localization:Strings.OperatingSystem}" Style="{StaticResource HostDetailsRow}">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.OperatingSystem}" Style="{StaticResource ListDataGridDetailsRow}">
                                             <!-- OneWay: the values can't be set from the view -->
                                             <TextBox>
                                                 <TextBox.Text>
@@ -1800,7 +1746,7 @@
                                         </HeaderedContentControl>
                                     </ListViewItem>
                                     <ListViewItem>
-                                        <HeaderedContentControl Header="{x:Static localization:Strings.Edition}" Style="{StaticResource HostDetailsRow}">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.Edition}" Style="{StaticResource ListDataGridDetailsRow}">
                                             <!-- OneWay: the values can't be set from the view -->
                                             <TextBox>
                                                 <TextBox.Text>
@@ -1815,7 +1761,7 @@
                                         </HeaderedContentControl>
                                     </ListViewItem>
                                     <ListViewItem>
-                                        <HeaderedContentControl Header="{x:Static localization:Strings.Version}" Style="{StaticResource HostDetailsRow}">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.Version}" Style="{StaticResource ListDataGridDetailsRow}">
                                             <!-- OneWay: the values can't be set from the view -->
                                             <TextBox>
                                                 <TextBox.Text>
@@ -1830,7 +1776,7 @@
                                         </HeaderedContentControl>
                                     </ListViewItem>
                                     <ListViewItem>
-                                        <HeaderedContentControl Header="{x:Static localization:Strings.Role}" Style="{StaticResource HostDetailsRow}">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.Role}" Style="{StaticResource ListDataGridDetailsRow}">
                                             <!-- OneWay: the values can't be set from the view -->
                                             <TextBox>
                                                 <TextBox.Text>
@@ -1845,7 +1791,7 @@
                                         </HeaderedContentControl>
                                     </ListViewItem>
                                     <ListViewItem>
-                                        <HeaderedContentControl Header="{x:Static localization:Strings.ComputerName}" Style="{StaticResource HostDetailsRow}">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.ComputerName}" Style="{StaticResource ListDataGridDetailsRow}">
                                             <!-- OneWay: the values can't be set from the view -->
                                             <TextBox>
                                                 <TextBox.Text>
@@ -1860,7 +1806,7 @@
                                         </HeaderedContentControl>
                                     </ListViewItem>
                                     <ListViewItem>
-                                        <HeaderedContentControl Header="{x:Static localization:Strings.Domain}" Style="{StaticResource HostDetailsRow}">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.Domain}" Style="{StaticResource ListDataGridDetailsRow}">
                                             <!-- OneWay: the values can't be set from the view -->
                                             <TextBox>
                                                 <TextBox.Text>
@@ -1875,7 +1821,7 @@
                                         </HeaderedContentControl>
                                     </ListViewItem>
                                     <ListViewItem>
-                                        <HeaderedContentControl Header="{x:Static localization:Strings.Description}" Style="{StaticResource HostDetailsRow}">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.Description}" Style="{StaticResource ListDataGridDetailsRow}">
                                             <!-- OneWay: the values can't be set from the view -->
                                             <TextBox TextWrapping="Wrap">
                                                 <TextBox.Text>
@@ -1890,7 +1836,7 @@
                                         </HeaderedContentControl>
                                     </ListViewItem>
                                     <ListViewItem>
-                                        <HeaderedContentControl Header="{x:Static localization:Strings.TimeOffset}" Style="{StaticResource HostDetailsRow}">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.TimeOffset}" Style="{StaticResource ListDataGridDetailsRow}">
                                             <!-- OneWay: the values can't be set from the view -->
                                             <TextBox>
                                                 <TextBox.Text>
@@ -1905,7 +1851,7 @@
                                         </HeaderedContentControl>
                                     </ListViewItem>
                                     <ListViewItem>
-                                        <HeaderedContentControl Header="{x:Static localization:Strings.LoggedOnUsers}" Style="{StaticResource HostDetailsRow}">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.LoggedOnUsers}" Style="{StaticResource ListDataGridDetailsRow}">
                                             <!-- OneWay: the values can't be set from the view -->
                                             <TextBox TextWrapping="Wrap">
                                                 <TextBox.Text>
@@ -1920,7 +1866,7 @@
                                         </HeaderedContentControl>
                                     </ListViewItem>
                                     <ListViewItem>
-                                        <HeaderedContentControl Header="{x:Static localization:Strings.SMB}" Style="{StaticResource HostDetailsRow}">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.SMB}" Style="{StaticResource ListDataGridDetailsRow}">
                                             <!-- OneWay: the values can't be set from the view -->
                                             <TextBox>
                                                 <TextBox.Text>
@@ -1935,7 +1881,7 @@
                                         </HeaderedContentControl>
                                     </ListViewItem>
                                     <ListViewItem>
-                                        <HeaderedContentControl Header="{x:Static localization:Strings.SMBSigning}" Style="{StaticResource HostDetailsRow}">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.SMBSigning}" Style="{StaticResource ListDataGridDetailsRow}">
                                             <!-- OneWay: the values can't be set from the view -->
                                             <TextBox>
                                                 <TextBox.Text>
@@ -1951,7 +1897,7 @@
                                     </ListViewItem>
                                     <!-- NetApi error (e.g. access denied, wrong password), the values without credentials are still shown -->
                                     <ListViewItem Visibility="{Binding Path=HasWindowsError, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
-                                        <HeaderedContentControl Header="{x:Static localization:Strings.Error}" Style="{StaticResource HostDetailsRow}">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.Error}" Style="{StaticResource ListDataGridDetailsRow}">
                                             <TextBox TextWrapping="Wrap"
                                                      Text="{Binding Path=Windows, Mode=OneWay, Converter={StaticResource WindowsHostInfoToStringConverter}, ConverterParameter=Error}" />
                                         </HeaderedContentControl>
@@ -1995,7 +1941,7 @@
                                                Style="{StaticResource InfoTextBlock}"
                                                Margin="10,0,0,0" />
                                 </StackPanel>
-                                <ListView Grid.Row="2" Style="{StaticResource HostDetailsListView}">
+                                <ListView Grid.Row="2" Style="{StaticResource ListDataGridDetailsListView}">
                                     <ListView.Visibility>
                                         <MultiBinding Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
                                             <Binding Source="{StaticResource BindingProxy}"
@@ -2005,7 +1951,7 @@
                                         </MultiBinding>
                                     </ListView.Visibility>
                                     <ListViewItem>
-                                        <HeaderedContentControl Header="{x:Static localization:Strings.URL}" Style="{StaticResource HostDetailsRow}">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.URL}" Style="{StaticResource ListDataGridDetailsRow}">
                                             <!-- OneWay: the values can't be set from the view -->
                                             <TextBox>
                                                 <TextBox.Text>
@@ -2019,7 +1965,7 @@
                                         </HeaderedContentControl>
                                     </ListViewItem>
                                     <ListViewItem>
-                                        <HeaderedContentControl Header="{x:Static localization:Strings.StatusCode}" Style="{StaticResource HostDetailsRow}">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.StatusCode}" Style="{StaticResource ListDataGridDetailsRow}">
                                             <TextBox>
                                                 <TextBox.Text>
                                                     <MultiBinding Converter="{StaticResource PendingToStringConverter}" Mode="OneWay">
@@ -2032,7 +1978,7 @@
                                         </HeaderedContentControl>
                                     </ListViewItem>
                                     <ListViewItem>
-                                        <HeaderedContentControl Header="{x:Static localization:Strings.Title}" Style="{StaticResource HostDetailsRow}">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.Title}" Style="{StaticResource ListDataGridDetailsRow}">
                                             <!-- OneWay: the values can't be set from the view -->
                                             <TextBox TextWrapping="Wrap">
                                                 <TextBox.Text>
@@ -2046,7 +1992,7 @@
                                         </HeaderedContentControl>
                                     </ListViewItem>
                                     <ListViewItem>
-                                        <HeaderedContentControl Header="{x:Static localization:Strings.Server}" Style="{StaticResource HostDetailsRow}">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.Server}" Style="{StaticResource ListDataGridDetailsRow}">
                                             <!-- OneWay: the values can't be set from the view -->
                                             <TextBox>
                                                 <TextBox.Text>
@@ -2060,7 +2006,7 @@
                                         </HeaderedContentControl>
                                     </ListViewItem>
                                     <ListViewItem>
-                                        <HeaderedContentControl Header="{x:Static localization:Strings.XPoweredBy}" Style="{StaticResource HostDetailsRow}">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.XPoweredBy}" Style="{StaticResource ListDataGridDetailsRow}">
                                             <!-- OneWay: the values can't be set from the view -->
                                             <TextBox>
                                                 <TextBox.Text>
@@ -2074,7 +2020,7 @@
                                         </HeaderedContentControl>
                                     </ListViewItem>
                                     <ListViewItem>
-                                        <HeaderedContentControl Header="{x:Static localization:Strings.Realm}" Style="{StaticResource HostDetailsRow}">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.Realm}" Style="{StaticResource ListDataGridDetailsRow}">
                                             <!-- OneWay: the values can't be set from the view -->
                                             <TextBox>
                                                 <TextBox.Text>
@@ -2088,7 +2034,7 @@
                                         </HeaderedContentControl>
                                     </ListViewItem>
                                     <ListViewItem>
-                                        <HeaderedContentControl Header="{x:Static localization:Strings.RedirectTo}" Style="{StaticResource HostDetailsRow}">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.RedirectTo}" Style="{StaticResource ListDataGridDetailsRow}">
                                             <!-- OneWay: the values can't be set from the view -->
                                             <TextBox>
                                                 <TextBox.Text>
@@ -2102,7 +2048,7 @@
                                         </HeaderedContentControl>
                                     </ListViewItem>
                                     <ListViewItem>
-                                        <HeaderedContentControl Header="{x:Static localization:Strings.Certificate}" Style="{StaticResource HostDetailsRow}">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.Certificate}" Style="{StaticResource ListDataGridDetailsRow}">
                                             <TextBox>
                                                 <TextBox.Text>
                                                     <MultiBinding Converter="{StaticResource PendingToStringConverter}" Mode="OneWay">
@@ -2115,7 +2061,7 @@
                                         </HeaderedContentControl>
                                     </ListViewItem>
                                     <ListViewItem>
-                                        <HeaderedContentControl Header="{x:Static localization:Strings.Issuer}" Style="{StaticResource HostDetailsRow}">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.Issuer}" Style="{StaticResource ListDataGridDetailsRow}">
                                             <TextBox>
                                                 <TextBox.Text>
                                                     <MultiBinding Converter="{StaticResource PendingToStringConverter}" Mode="OneWay">
@@ -2128,7 +2074,7 @@
                                         </HeaderedContentControl>
                                     </ListViewItem>
                                     <ListViewItem>
-                                        <HeaderedContentControl Header="{x:Static localization:Strings.ValidUntil}" Style="{StaticResource HostDetailsRow}">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.ValidUntil}" Style="{StaticResource ListDataGridDetailsRow}">
                                             <TextBox>
                                                 <TextBox.Text>
                                                     <MultiBinding Converter="{StaticResource PendingToStringConverter}" Mode="OneWay">
@@ -2177,10 +2123,10 @@
                                                Style="{StaticResource InfoTextBlock}"
                                                Margin="10,0,0,0" />
                                 </StackPanel>
-                                <ListView Grid.Row="2" Style="{StaticResource HostDetailsListView}"
+                                <ListView Grid.Row="2" Style="{StaticResource ListDataGridDetailsListView}"
                                           Visibility="{Binding Path=Data.ScanOptions.SNMPEnabled, Source={StaticResource BindingProxy}, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
                                     <ListViewItem>
-                                        <HeaderedContentControl Header="{x:Static localization:Strings.Name}" Style="{StaticResource HostDetailsRow}">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.Name}" Style="{StaticResource ListDataGridDetailsRow}">
                                             <!-- OneWay: the values can't be set from the view -->
                                             <TextBox>
                                                 <TextBox.Text>
@@ -2194,7 +2140,7 @@
                                         </HeaderedContentControl>
                                     </ListViewItem>
                                     <ListViewItem>
-                                        <HeaderedContentControl Header="{x:Static localization:Strings.Description}" Style="{StaticResource HostDetailsRow}">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.Description}" Style="{StaticResource ListDataGridDetailsRow}">
                                             <!-- OneWay: the values can't be set from the view -->
                                             <TextBox TextWrapping="Wrap">
                                                 <TextBox.Text>
@@ -2208,7 +2154,7 @@
                                         </HeaderedContentControl>
                                     </ListViewItem>
                                     <ListViewItem>
-                                        <HeaderedContentControl Header="{x:Static localization:Strings.SNMPLocation}" Style="{StaticResource HostDetailsRow}">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.SNMPLocation}" Style="{StaticResource ListDataGridDetailsRow}">
                                             <!-- OneWay: the values can't be set from the view -->
                                             <TextBox>
                                                 <TextBox.Text>
@@ -2223,7 +2169,7 @@
                                     </ListViewItem>
                                     <!-- SNMPv3: the host answered with an error (e.g. unknown user, wrong password) -->
                                     <ListViewItem Visibility="{Binding Path=HasSNMPError, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
-                                        <HeaderedContentControl Header="{x:Static localization:Strings.Error}" Style="{StaticResource HostDetailsRow}">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.Error}" Style="{StaticResource ListDataGridDetailsRow}">
                                             <TextBox Text="{Binding Path=SNMPError, Mode=OneWay, Converter={StaticResource SNMPV3ErrorCodeToStringConverter}}" />
                                         </HeaderedContentControl>
                                     </ListViewItem>

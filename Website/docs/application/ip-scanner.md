@@ -66,9 +66,9 @@ with link-local addresses (`169.254.x.x`) given lower priority.
 
 :::
 
-The **Options** button next to **Scan** opens a menu to turn the most used [settings](#settings) on or off without opening the settings: [Ping hosts](#ping-hosts), [Resolve hostname](#resolve-hostname), [Scan ports](#scan-ports), [Read Windows host information](#read-windows-host-information) (beta), [Scan for NetBIOS](#scan-for-netbios), [Find hosts in the local subnet](#find-hosts-in-the-local-subnet), [Resolve MAC address and vendor](#resolve-mac-address-and-vendor), [Resolve mDNS hostname](#resolve-mdns-hostname), [Read web pages](#read-web-pages) (only with the port scan), [Read the SNMP system information](#read-the-snmp-system-information), [Show unreachable IP addresses and ports](#show-unreachable-ip-addresses-and-ports) and [Expand host view](#expand-host-view). **Open settings...** opens the IP Scanner settings. The menu stays open to change several options and is disabled while a scan is running. The credentials section below the options shows the credentials of the tab: the [SNMP version and credentials](#snmp-version-and-credentials) of the profile / group it was opened with (e.g. `SNMP version and credentials of "Site A"`) and its [Windows credentials](#windows-credentials) (e.g. `Windows credentials of "Site A" (CORP\admin)` or `Windows credentials of this tab (CORP\admin)`). **Set Windows credentials...** (with [Read Windows host information](#read-windows-host-information) enabled) sets the Windows credentials of the tab, also for a tab without a profile (e.g. another admin account for one scan): they replace the ones of the profile / group (or, with **Use credentials** off, the user running NETworkManager is used), are used for all following scans of the tab (also **Scan every** and **Rescan**) and are not saved - closing the tab discards them. Credentials that were rejected (see [Windows account lockout protection](../faq/windows-account-lockout-protection)) are checked again after they were set here (the logon failures already counted for the account stay counted).
+The **Options** button next to **Scan** opens a menu to turn the most used [settings](#settings) on or off without opening the settings: [Ping hosts](#ping-hosts), [Resolve hostname](#resolve-hostname), [Scan ports](#scan-ports), [Read Windows host information](#read-windows-host-information) (beta), [Scan for NetBIOS](#scan-for-netbios), [Find hosts in the local subnet](#find-hosts-in-the-local-subnet), [Resolve MAC address and vendor](#resolve-mac-address-and-vendor), [Resolve mDNS hostname](#resolve-mdns-hostname), [Read web pages](#read-web-pages) (only with the port scan), [Read the SNMP system information](#read-the-snmp-system-information), [Show unreachable IP addresses and ports](#show-unreachable-ip-addresses-and-ports). **Expand all** / **Collapse all** show or hide the [row details](#row-details) of all hosts. **Open settings...** opens the IP Scanner settings. The menu stays open to change several options and is disabled while a scan is running. The credentials section below the options shows the credentials of the tab: the [SNMP version and credentials](#snmp-version-and-credentials) of the profile / group it was opened with (e.g. `SNMP version and credentials of "Site A"`) and its [Windows credentials](#windows-credentials) (e.g. `Windows credentials of "Site A" (CORP\admin)` or `Windows credentials of this tab (CORP\admin)`). **Set Windows credentials...** (with [Read Windows host information](#read-windows-host-information) enabled) sets the Windows credentials of the tab, also for a tab without a profile (e.g. another admin account for one scan): they replace the ones of the profile / group (or, with **Use credentials** off, the user running NETworkManager is used), are used for all following scans of the tab (also **Scan every** and **Rescan**) and are not saved - closing the tab discards them. Credentials that were rejected (see [Windows account lockout protection](../faq/windows-account-lockout-protection)) are checked again after they were set here (the logon failures already counted for the account stay counted).
 
-The menu changes the settings: they apply to all tabs and are shown in the settings. Changes apply to the next scan (**Expand host view** immediately), like a change in the settings.
+The menu changes the settings: they apply to all tabs and are shown in the settings. Changes apply to the next scan, like a change in the settings.
 
 ### Context menu
 
@@ -163,7 +163,7 @@ The repetition stops when a scan is canceled, the input is changed (also while a
 
 ### Row details
 
-Expand a row with the button in front of it to see all values of the host, or enable [Expand host view](#expand-host-view) to expand all hosts:
+Expand a row with the chevron in front of it to see all values of the host, or all rows with **Options** > **Expand all** ([Expand host view](#expand-host-view) expands the rows of new hosts):
 
 | Ping details | Ports | Windows | Web | NetBIOS |
 | ------------ | ----- | ------- | --- | ------- |
@@ -317,7 +317,7 @@ Show the scan result for all IP addresses and ports including the ones that are 
 
 ### Expand host view
 
-Show the [row details](#row-details) of every host in the result, also of hosts that are added while the scan is running. A host that was expanded or collapsed with the button in front of the row keeps its state. Applies immediately.
+Show the [row details](#row-details) of every host that is added to the result (the default of new rows). The rows already shown keep their state: use **Options** > **Expand all** / **Collapse all**.
 
 **Type:** `Boolean`
 
