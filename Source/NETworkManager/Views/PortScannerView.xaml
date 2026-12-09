@@ -859,20 +859,19 @@
                                                 </ContextMenu>
                                             </Expander.ContextMenu>
                                             <Expander.Header>
-                                                <StackPanel Orientation="Horizontal">
-                                                    <TextBlock Text="{Binding Path=(CollectionViewGroup.Name)}"
-                                                               Style="{DynamicResource ResourceKey=DefaultTextBlock}"
-                                                               FontFamily="{StaticResource Fonts.Family.Mono}" />
-                                                    <TextBlock Text="·"
-                                                               Style="{DynamicResource ResourceKey=DefaultTextBlock}"
-                                                               Foreground="{DynamicResource MahApps.Brushes.Gray5}"
-                                                               Margin="6,0,6,0" />
+                                                <!-- One text with runs: name (mono) and counter share the baseline and are
+                                                     centered together (separate text blocks with two fonts were not).
+                                                     OneWay: Run.Text binds two-way by default -->
+                                                <TextBlock Style="{DynamicResource ResourceKey=DefaultTextBlock}"
+                                                           VerticalAlignment="Center">
+                                                    <Run Text="{Binding Path=(CollectionViewGroup.Name), Mode=OneWay}"
+                                                         FontFamily="{StaticResource Fonts.Family.Mono}" />
+                                                    <Run Text=" · " Foreground="{DynamicResource MahApps.Brushes.Gray5}" />
                                                     <!-- Open ports of the host, also while the scan is running -->
-                                                    <TextBlock Style="{DynamicResource ResourceKey=DefaultTextBlock}"
-                                                               Foreground="{DynamicResource MahApps.Brushes.Gray5}">
-                                                        <TextBlock.Text>
-                                                            <MultiBinding
-                                                                Converter="{StaticResource PortScannerGroupOpenPortsConverter}">
+                                                    <Run Foreground="{DynamicResource MahApps.Brushes.Gray5}">
+                                                        <Run.Text>
+                                                            <MultiBinding Mode="OneWay"
+                                                                          Converter="{StaticResource PortScannerGroupOpenPortsConverter}">
                                                                 <Binding />
                                                                 <Binding Path="ItemCount" />
                                                                 <Binding Path="Data.OpenPortsPerHost"
@@ -882,9 +881,9 @@
                                                                 <Binding Path="Data.OpenPortsPerHostVersion"
                                                                          Source="{StaticResource BindingProxy}" />
                                                             </MultiBinding>
-                                                        </TextBlock.Text>
-                                                    </TextBlock>
-                                                </StackPanel>
+                                                        </Run.Text>
+                                                    </Run>
+                                                </TextBlock>
                                             </Expander.Header>
                                             <ItemsPresenter />
                                         </Expander>

@@ -88,7 +88,7 @@
     </Style>
 
     <!--
-        Group of a list (e.g. a host of the Port Scanner): the header looks like a row with a light background (chevron in
+        Group of a list (e.g. a host of the Port Scanner): the header looks like a row (40 high) with a light background (chevron in
         the first 32 wide column like ListDataGridDetailsToggleButton, a click on the header expands / collapses), the
         rows below start after the chevron (the grid has an empty first column, 32 wide), a gap between the groups.
         Root of the template of the GroupItem: Header = content of the header, Content = ItemsPresenter.
@@ -106,7 +106,8 @@
                                       ContentTemplate="{TemplateBinding HeaderTemplate}">
                             <ToggleButton.Template>
                                 <ControlTemplate TargetType="{x:Type ToggleButton}">
-                                    <Border MinHeight="36"
+                                    <!-- At least as high as the rows below (MinRowHeight 36 of ListDataGrid) -->
+                                    <Border MinHeight="40"
                                             Background="{DynamicResource MahApps.Brushes.Window.Background}"
                                             BorderBrush="{DynamicResource Brushes.Surface.Border}"
                                             BorderThickness="0,0,0,1">
