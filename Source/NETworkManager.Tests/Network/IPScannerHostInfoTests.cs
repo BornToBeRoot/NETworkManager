@@ -51,4 +51,24 @@ public class IPScannerHostInfoTests
         foreach (var property in typeof(IPScannerHostInfo).GetProperties())
             Assert.Equal(property.GetValue(host), property.GetValue(clone));
     }
+
+    /// <summary>
+    ///     A rescan copies the new values into the row (<see cref="IPScannerHostInfo.CopyFrom" />): the row stays expanded
+    ///     or collapsed (state of the view), the clone of an export keeps it (see above).
+    /// </summary>
+    [Fact]
+    public void CopyFrom_KeepsIsExpanded()
+    {
+        var ipAddress = IPAddress.Parse("10.0.0.1");
+
+        var row = new IPScannerHostInfo(ipAddress, true, new PingInfo(DateTime.Now, ipAddress, IPStatus.Success),
+            false, [], new NetBIOSInfo(ipAddress)) { IsExpanded = true };
+        var rescan = new IPScannerHostInfo(ipAddress, true, new PingInfo(DateTime.Now, ipAddress, IPStatus.Success),
+            false, [], new NetBIOSInfo(ipAddress));
+
+        row.CopyFrom(rescan);
+
+        Assert.True(row.IsExpanded);
+        Assert.True(row.Clone().IsExpanded);
+    }
 }
