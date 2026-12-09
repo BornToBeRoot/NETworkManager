@@ -1014,6 +1014,9 @@ public class IPScannerHostInfo : PropertyChangedBase
         clone.Change = Change;
         clone.PreviousMACAddress = PreviousMACAddress;
 
+        // State of the view (not copied by CopyFrom: a rescan keeps the state of the row)
+        clone.IsExpanded = IsExpanded;
+
         return clone;
     }
 }
