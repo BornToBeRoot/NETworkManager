@@ -119,6 +119,11 @@ public sealed class Traceroute
         {
             // Canceled by the user: see below (with the last hop)
         }
+        catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
+        {
+            // Unexpected error: the routers shown after the last handled hop are removed (no gaps)
+            endArgs = new TracerouteCompleteArgs(exception: ex, lastHop: lastHandledHop);
+        }
         finally
         {
             // Hostname and IP geolocation of the shown hops (end with the cancel): no event after TraceComplete
@@ -131,6 +136,10 @@ public sealed class Traceroute
                 // Canceled or failed lookups are ignored (see LookupHopAsync)
             }
         }
+
+        // The route ended before the cancel (e.g. while the last lookups were running): its result
+        if (endArgs is { IsCanceled: false })
+            return endArgs;
 
         if (cancellationToken.IsCancellationRequested)
             return new TracerouteCompleteArgs(isCanceled: true, lastHop: lastHandledHop);
