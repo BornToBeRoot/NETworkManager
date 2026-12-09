@@ -131,6 +131,14 @@ public class TracerouteHopSchedulerTests
         Assert.Empty(handled);
     }
 
+    [Fact]
+    public async Task ErrorOfAProbeIsThrown()
+    {
+        await Assert.ThrowsAsync<InvalidOperationException>(() => Run(5, (hop, _) =>
+            hop == 2 ? Task.FromException<int>(new InvalidOperationException()) : Task.FromResult(hop),
+            (_, _) => false));
+    }
+
     private static void InterlockedMax(ref int target, int value)
     {
         int current;

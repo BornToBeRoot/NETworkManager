@@ -60,64 +60,86 @@ public static class TracerouteHopScheduler
             .ToArray();
 
         using var endCancellationTokenSource = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        var endToken = endCancellationTokenSource.Token;
 
+        // Only the user's token cancels the loop (throws). When the route has ended, the waiting and running hops
+        // return without an exception (no exception as normal flow, e.g. a break in the debugger)
         var parallelOptions = new ParallelOptions
         {
             MaxDegreeOfParallelism = maxConcurrentHops,
-            CancellationToken = endCancellationTokenSource.Token
+            CancellationToken = cancellationToken
         };
 
-        try
+        await Parallel.ForEachAsync(Enumerable.Range(1, maximumHops), parallelOptions, async (hop, _) =>
         {
-            await Parallel.ForEachAsync(Enumerable.Range(1, maximumHops), parallelOptions, async (hop, token) =>
+            if (endToken.IsCancellationRequested)
+                return;
+
+            // The hop before is already running or done: the loop takes the hops in order
+            if (hop > 1)
             {
-                // The hop before is already running or done: the loop takes the hops in order
-                if (hop > 1)
+                var previousStartTask = started[hop - 1].Task;
+
+                await ((Task)previousStartTask.WaitAsync(endToken)).ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
+
+                if (endToken.IsCancellationRequested)
+                    return;
+
+                var wait = previousStartTask.Result + interval - stopwatch.Elapsed;
+
+                if (wait > TimeSpan.Zero)
                 {
-                    var previousStart = await started[hop - 1].Task.WaitAsync(token).ConfigureAwait(false);
-                    var wait = previousStart + interval - stopwatch.Elapsed;
+                    await Task.Delay(wait, endToken).ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
 
-                    if (wait > TimeSpan.Zero)
-                        await Task.Delay(wait, token).ConfigureAwait(false);
-                }
-
-                started[hop].TrySetResult(stopwatch.Elapsed);
-
-                var result = await probeAsync(hop, token).ConfigureAwait(false);
-
-                var isEndedByThisHop = false;
-
-                lock (syncRoot)
-                {
-                    if (isEnded)
+                    if (endToken.IsCancellationRequested)
                         return;
-
-                    results[hop] = result;
-                    isDone[hop] = true;
-
-                    // This hop and the ones before it that waited for it
-                    while (nextHop <= maximumHops && isDone[nextHop])
-                    {
-                        var handledHop = nextHop++;
-
-                        if (!onHop(handledHop, results[handledHop]))
-                            continue;
-
-                        isEnded = true;
-                        isEndedByThisHop = true;
-
-                        break;
-                    }
                 }
+            }
 
-                // Outside the lock: the cancel runs the continuations of the other hops
-                if (isEndedByThisHop)
-                    endCancellationTokenSource.Cancel();
-            }).ConfigureAwait(false);
-        }
-        catch (OperationCanceledException) when (isEnded && !cancellationToken.IsCancellationRequested)
-        {
-            // The route ended: the hops after it were canceled
-        }
+            started[hop].TrySetResult(stopwatch.Elapsed);
+
+            var probeTask = probeAsync(hop, endToken);
+
+            await ((Task)probeTask).ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
+
+            // Canceled: the route has ended or the user canceled (the loop throws)
+            if (endToken.IsCancellationRequested)
+                return;
+
+            // Rethrows an unexpected error of the probe
+            var result = await probeTask.ConfigureAwait(false);
+
+            var isEndedByThisHop = false;
+
+            lock (syncRoot)
+            {
+                if (isEnded)
+                    return;
+
+                results[hop] = result;
+                isDone[hop] = true;
+
+                // This hop and the ones before it that waited for it
+                while (nextHop <= maximumHops && isDone[nextHop])
+                {
+                    var handledHop = nextHop++;
+
+                    if (!onHop(handledHop, results[handledHop]))
+                        continue;
+
+                    isEnded = true;
+                    isEndedByThisHop = true;
+
+                    break;
+                }
+            }
+
+            // Outside the lock: the cancel runs the continuations of the other hops
+            if (isEndedByThisHop)
+                endCancellationTokenSource.Cancel();
+        }).ConfigureAwait(false);
+
+        // Parallel.ForEachAsync throws when the token is canceled; this also covers a cancel after the last hop
+        cancellationToken.ThrowIfCancellationRequested();
     }
 }
