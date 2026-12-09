@@ -136,6 +136,10 @@ public partial class TracerouteMapControl
     private double _panY;
 
     private bool _isPanning;
+
+    // The user zoomed or panned the map: a redraw (new hop, IP geolocation of a hop in the continuous mode) keeps the
+    // view, until Reset or a new trace
+    private bool _isViewMovedByUser;
     private Point _panStartMouse;
     private double _panStartX;
     private double _panStartY;
@@ -184,7 +188,10 @@ public partial class TracerouteMapControl
     {
         // A new trace (cleared also while the map is collapsed and not redrawn): its hops fade in from hop 1
         if (e.Action == NotifyCollectionChangedAction.Reset)
+        {
             _lastDrawnHop = 0;
+            _isViewMovedByUser = false;
+        }
 
         SubscribeHops();
         RedrawHops();
@@ -647,8 +654,11 @@ public partial class TracerouteMapControl
 
         // FitToHops reserves _hopClusterPaddingScreenPixels of extra screen-pixel margin so a
         // cluster ring (plus its hop-number label) near the fitted view's edge doesn't render
-        // outside it.
-        FitToHops(rawPoints, _hopClusterPaddingScreenPixels);
+        // outside it. A view the user moved stays (the new markers are positioned for it).
+        if (_isViewMovedByUser)
+            ApplyTransform();
+        else
+            FitToHops(rawPoints, _hopClusterPaddingScreenPixels);
 
         // Markers are drawn first (so their highlight callbacks exist for the arrows below to
         // wire up), but given a higher Panel.ZIndex so they still render on top of the arrows,
@@ -1756,6 +1766,8 @@ public partial class TracerouteMapControl
         _panX = ClampPan(_panX, MapWidth * _scale, BorderHost.ActualWidth);
         _panY = ClampPan(_panY, MapHeight * _scale, BorderHost.ActualHeight);
 
+        _isViewMovedByUser = true;
+
         ApplyTransform();
 
         e.Handled = true;
@@ -1796,6 +1808,8 @@ public partial class TracerouteMapControl
         _panX = ClampPan(_panX, MapWidth * _scale, BorderHost.ActualWidth);
         _panY = ClampPan(_panY, MapHeight * _scale, BorderHost.ActualHeight);
 
+        _isViewMovedByUser = true;
+
         ApplyTransform();
     }
 
@@ -1815,6 +1829,8 @@ public partial class TracerouteMapControl
 
     private void ButtonResetView_Click(object sender, RoutedEventArgs e)
     {
+        _isViewMovedByUser = false;
+
         FitToHops(_hopPoints, _hopClusterPaddingScreenPixels);
     }
 
