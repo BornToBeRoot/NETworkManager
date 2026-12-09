@@ -125,7 +125,7 @@ public sealed record LookupRequest() : ApplicationRequest(ApplicationName.Lookup
 
 /// <summary>
 ///     Opens the Traceroute with the mode (e.g. "trace 1.1.1.1 continuous"). Without a mode, the mode of the Traceroute
-///     (last used) is used.
+///     (last used) is used. The run command always sets one: without a keyword a single trace ("trace 1.1.1.1").
 /// </summary>
 public sealed record TracerouteRequest() : ApplicationRequest(ApplicationName.Traceroute)
 {
