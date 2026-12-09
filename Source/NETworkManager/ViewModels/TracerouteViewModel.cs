@@ -143,7 +143,7 @@ public class TracerouteViewModel : ViewModelBase
     /// <summary>
     /// Gets or sets the collection of traceroute hop results.
     /// </summary>
-    public ObservableCollection<TracerouteHopViewModel> Results
+    public ObservableRangeCollection<TracerouteHopViewModel> Results
     {
         get;
         set
@@ -192,7 +192,7 @@ public class TracerouteViewModel : ViewModelBase
             field = value;
             OnPropertyChanged();
         }
-    } = new ObservableCollection<TracerouteHopViewModel>();
+    } = new ObservableRangeCollection<TracerouteHopViewModel>();
 
     private bool _ipGeolocationRateLimitIsReached;
 
@@ -380,6 +380,9 @@ public class TracerouteViewModel : ViewModelBase
 
     // Sort paths of the statistics of the continuous mode (e.g. Info.Statistics.PacketLoss)
     private const string StatisticsSortPathPrefix = "Info.Statistics.";
+
+    // Columns of the hop (e.g. Info.Time1)
+    private const string InfoSortPathPrefix = "Info.";
 
     // Order of the statistic the hop list is sorted by, null for another column (see ApplySortOrder)
     private IComparer _statisticsComparer;
@@ -883,9 +886,12 @@ public class TracerouteViewModel : ViewModelBase
     {
         var direction = SortDescending ? ListSortDirection.Descending : ListSortDirection.Ascending;
 
-        var comparer = SortPath.StartsWith(StatisticsSortPathPrefix, StringComparison.Ordinal)
+        // A statistic, or a time of a trace (a ping without reply is the worst, not 0 ms)
+        IComparer<TracerouteHopInfo> comparer = SortPath.StartsWith(StatisticsSortPathPrefix, StringComparison.Ordinal)
             ? TracerouteHopStatisticsComparer.Create(SortPath[StatisticsSortPathPrefix.Length..], SortDescending)
-            : null;
+            : SortPath.StartsWith(InfoSortPathPrefix, StringComparison.Ordinal)
+                ? TracerouteHopTimeComparer.Create(SortPath[InfoSortPathPrefix.Length..], SortDescending)
+                : null;
 
         _statisticsComparer = comparer == null
             ? null
@@ -1115,10 +1121,10 @@ public class TracerouteViewModel : ViewModelBase
             var hops = e.Hops.Select(x => new TracerouteHopViewModel(x)).ToArray();
 
             foreach (var hop in hops)
-            {
                 CheckIPGeolocationResult(hop.Info.IPGeolocationResult);
-                Results.Add(hop);
-            }
+
+            // At once (one Reset): the map is redrawn once, not per hop
+            Results.ReplaceAll(hops);
 
             _monitoredHops = hops;
             IsMonitoring = true;
@@ -1253,6 +1259,10 @@ public class TracerouteViewModel : ViewModelBase
                 traceroute.AddressResolved -= Traceroute_AddressResolved;
                 traceroute.TraceComplete -= Traceroute_TraceComplete;
             }
+
+            // Queued before the tab was closed (see Monitor_HopsDiscovered)
+            if (_closed)
+                return;
 
             // Hops after the end of the route, shown before the end was known (e.g. the path changed)
             if (e.LastHop is { } lastHop)
