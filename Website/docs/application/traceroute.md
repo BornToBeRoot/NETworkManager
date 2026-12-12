@@ -22,8 +22,8 @@ Select the **Mode** next to the host. A new tab uses the last used mode; a host 
 
 | Mode | Description |
 |------|-------------|
-| **Trace** | Traces the route once with three pings per hop (like `tracert`) and shows their times. The hops are probed in parallel (up to 10 at a time, 50 ms apart); a hop is shown as soon as its pings are back, hostname and geolocation follow. |
-| **Continuous** | Monitors the route until **Stop** (like `mtr`): discovers the hops with one ping per hop, then pings each hop every [Time (ms) to wait between each ping](#time-ms-to-wait-between-each-ping) and shows its statistics since the start. |
+| **Trace** | Traces the route once with three pings per hop (like `tracert`) and shows their times. Each hop is shown as soon as it answered, hostname and geolocation follow. |
+| **Continuous** | Monitors the route until **Stop** (like `mtr`): pings each hop every [Time (ms) to wait between each ping](#time-ms-to-wait-between-each-ping) and shows its statistics since the start. |
 
 The header shows when the last trace ended, or since when the continuous mode runs (green dot) and when it stopped.
 
@@ -47,7 +47,7 @@ The dot of a hop shows its state (details in the tooltip):
 
 :::note
 
-The route is discovered once at the start: a changed route shows up as more addresses in the details of a hop; **Stop** and **Start** discovers it again. If the destination doesn't reply, the hops up to the last one that replied are monitored. Each hop is pinged on its own: 30 hops send about 30 pings per second (default wait time), spread over the second.
+The route is discovered once at the start: a changed route shows up as more addresses in the details of a hop; **Stop** and **Start** discovers it again. If the destination doesn't reply, the hops up to the last one that replied are monitored. With the default wait time, 30 hops send about 30 pings per second.
 
 :::
 
@@ -286,5 +286,5 @@ Show the details of a hop (IP geolocation, addresses) when it is added. **Expand
 - An "unreachable" reply (e.g. `Destination host unreachable.`, a firewall rejecting ICMP) or `Packet too big.` (the [Buffer](#buffer) exceeds the MTU of a link with [Don't fragment](#dont-fragment)) ends the trace at that hop like `tracert`; the reason is shown below the input.
 - Routers answer ICMP with low priority: a high time or loss on one hop but not on the following ones is not a problem of the path (gray dot in the continuous mode).
 - A hop without hostname has no `PTR` record.
-- The geolocation is only looked up for public addresses, one request after the other. `ip-api.com` allows 45 requests per minute: lookups pause before the limit and continue after the reset, so on long or repeated traces some hops have no geolocation (and no marker).
+- The geolocation is only looked up for public addresses. `ip-api.com` allows 45 requests per minute: lookups pause before the limit and continue after the reset, so on long or repeated traces some hops have no geolocation (and no marker).
 - The route can differ per probe (load balancing): a trace shows one address per hop, the continuous mode lists all of them in the details.
