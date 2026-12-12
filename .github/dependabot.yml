@@ -3,14 +3,14 @@ updates:
 - package-ecosystem: "nuget"
   directory: "/Source"
   # Stay on the .NET LTS releases (.NET 10 now, .NET 12 next) and skip the STS release .NET 11. Remove these rules when
-  # updating to .NET 12.
+  # updating to .NET 12. Versions are NuGet ranges ("7.7.x" doesn't match: Dependabot opened #3781 for 7.7.1).
   ignore:
   # PowerShell 7.7 targets .NET 11 (7.6 LTS = .NET 10, 7.8 LTS = .NET 12)
   - dependency-name: "Microsoft.PowerShell.SDK"
-    versions: ["7.7.x"]
+    versions: ["[7.7.0,7.8.0)"]
   # .NET 11 packages (pinned to fix vulnerabilities of the versions pulled in by Microsoft.PowerShell.SDK)
   - dependency-name: "System.Security.Cryptography.*"
-    versions: ["11.x"]
+    versions: ["[11.0.0,12.0.0)"]
   schedule:
     interval: weekly
   target-branch: main
