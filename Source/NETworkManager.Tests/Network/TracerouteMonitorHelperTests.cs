@@ -191,6 +191,20 @@ public class TracerouteMonitorHelperTests
         Assert.Equal(expected, TracerouteMonitorHelper.IsRouteEnd(probe, IPAddress.Parse("1.1.1.1")));
     }
 
+    [Theory]
+    [InlineData(IPStatus.Success, "1.1.1.1", true)]
+    [InlineData(IPStatus.Success, "10.0.0.9", true)] // Echo reply from another address (multihomed host)
+    [InlineData(IPStatus.TtlExpired, "1.1.1.1", true)] // The destination is also a router on the way
+    [InlineData(IPStatus.TtlExpired, "10.0.0.1", false)]
+    [InlineData(IPStatus.TimedOut, null, false)]
+    [InlineData(IPStatus.DestinationHostUnreachable, "1.1.1.1", false)] // Ends the discovery, but no reply
+    public void IsDestinationReply(IPStatus status, string address, bool expected)
+    {
+        var probe = new TracerouteProbe(status, address == null ? null : IPAddress.Parse(address), 5);
+
+        Assert.Equal(expected, TracerouteMonitorHelper.IsDestinationReply(probe, Destination));
+    }
+
     [Fact]
     public void RouterWithoutReplyBeforeLessLossIsNoReply()
     {

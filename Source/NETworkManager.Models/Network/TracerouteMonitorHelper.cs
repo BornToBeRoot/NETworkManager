@@ -102,7 +102,19 @@ public static class TracerouteMonitorHelper
     /// <returns><see langword="true" /> if no hop follows.</returns>
     public static bool IsRouteEnd(TracerouteProbe probe, IPAddress destination)
     {
-        return TracerouteHop.IsUnreachable(probe.Status) || probe.Status == IPStatus.Success ||
+        return TracerouteHop.IsUnreachable(probe.Status) || IsDestinationReply(probe, destination);
+    }
+
+    /// <summary>
+    ///     Gets whether the destination answered the ping: an echo reply (also from another address of a multihomed
+    ///     host) or a reply from the address of the destination. Every ping with a higher TTL reaches it too.
+    /// </summary>
+    /// <param name="probe">Ping of a hop.</param>
+    /// <param name="destination">Address of the destination.</param>
+    /// <returns><see langword="true" /> if the destination answered.</returns>
+    public static bool IsDestinationReply(TracerouteProbe probe, IPAddress destination)
+    {
+        return probe.Status == IPStatus.Success ||
                (Ping.HasReply(probe.Status) && TracerouteHop.IsDestinationReached(probe.Address, destination));
     }
 

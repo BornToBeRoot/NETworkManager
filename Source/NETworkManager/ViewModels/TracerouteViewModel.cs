@@ -794,6 +794,7 @@ public class TracerouteViewModel : ViewModelBase
         monitor.HopsDiscovered += Monitor_HopsDiscovered;
         monitor.SampleReceived += Monitor_SampleReceived;
         monitor.AddressResolved += Monitor_AddressResolved;
+        monitor.RouteShortened += Monitor_RouteShortened;
         monitor.MonitorComplete += Monitor_MonitorComplete;
 
         _samples.Clear();
@@ -856,16 +857,24 @@ public class TracerouteViewModel : ViewModelBase
         if (!isChanged)
             return;
 
-        var statistics = _monitoredHops.Select(x => x.Info.Statistics).ToArray();
-
-        for (var i = 0; i < _monitoredHops.Length; i++)
-            _monitoredHops[i].NotifyChanged(TracerouteMonitorHelper.GetHopState(statistics, i));
+        UpdateHopStates();
 
         // Sorted by a statistic: re-sorted once per update (not live, rows would jump with every ping), only if the order
         // changed - a refresh creates all rows again (charts, tooltips, context menu, focus). Sorted by the hostname / IP
         // geolocation: re-sorted when a hop got its address (with the values of an address looked up before).
         if (_statisticsComparer != null ? !IsInStatisticsOrder() : isHopInfoChanged && IsSortedByHopInfo())
             ResultsView.Refresh();
+    }
+
+    /// <summary>
+    ///     Updates the statistics and the state of the hops (the state depends on the following hops).
+    /// </summary>
+    private void UpdateHopStates()
+    {
+        var statistics = _monitoredHops.Select(x => x.Info.Statistics).ToArray();
+
+        for (var i = 0; i < _monitoredHops.Length; i++)
+            _monitoredHops[i].NotifyChanged(TracerouteMonitorHelper.GetHopState(statistics, i));
     }
 
     /// <summary>
@@ -1193,6 +1202,31 @@ public class TracerouteViewModel : ViewModelBase
     }
 
     /// <summary>
+    ///     Removes the hops after a hop that replied from the destination (e.g. its ping of the discovery was lost): they
+    ///     are the destination too and no longer pinged.
+    /// </summary>
+    private void Monitor_RouteShortened(object sender, TracerouteRouteShortenedArgs e)
+    {
+        Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal, new Action(delegate
+        {
+            // Queued before the tab was closed (see Monitor_HopsDiscovered)
+            if (_closed || e.HopCount >= _monitoredHops.Length)
+                return;
+
+            // The pings of the removed hops since the last update are dropped by FlushSamples (hop out of range)
+            foreach (var hop in _monitoredHops[e.HopCount..])
+            {
+                hop.Close();
+                Results.Remove(hop);
+            }
+
+            _monitoredHops = _monitoredHops[..e.HopCount];
+
+            UpdateHopStates();
+        }));
+    }
+
+    /// <summary>
     ///     Handles the end of the continuous mode (stopped, failed or no hop answered the discovery).
     /// </summary>
     private void Monitor_MonitorComplete(object sender, TracerouteCompleteArgs e)
@@ -1204,6 +1238,7 @@ public class TracerouteViewModel : ViewModelBase
                 monitor.HopsDiscovered -= Monitor_HopsDiscovered;
                 monitor.SampleReceived -= Monitor_SampleReceived;
                 monitor.AddressResolved -= Monitor_AddressResolved;
+                monitor.RouteShortened -= Monitor_RouteShortened;
                 monitor.MonitorComplete -= Monitor_MonitorComplete;
             }
 
