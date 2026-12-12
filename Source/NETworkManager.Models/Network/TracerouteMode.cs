@@ -11,7 +11,7 @@ public enum TracerouteMode
     Trace,
 
     /// <summary>
-    ///     Discovers the route and pings all hops continuously until it is stopped (like mtr): packet loss and latency
+    ///     Discovers the route and pings all hops continuously until it is stopped: packet loss and latency
     ///     per hop.
     /// </summary>
     Continuous

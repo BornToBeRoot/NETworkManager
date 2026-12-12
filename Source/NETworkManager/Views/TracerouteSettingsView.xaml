@@ -42,7 +42,7 @@
         </StackPanel>
         <mah:ToggleSwitch Header="{x:Static Member=localization:Strings.ShowMap}"
                           IsOn="{Binding ShowMap}" IsEnabled="{Binding CheckIPApiIPGeolocation}" Margin="0,0,0,20" />
-        <!-- Continuous mode (MTR): one ping per hop, then the wait time; chart and history of each hop -->
+        <!-- Continuous mode: one ping per hop, then the wait time; chart and history of each hop -->
         <TextBlock Text="{x:Static Member=localization:Strings.Continuous}"
                    Style="{StaticResource ResourceKey=HeaderTextBlock}" />
         <StackPanel Orientation="Horizontal" Margin="0,0,0,10">

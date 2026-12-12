@@ -23,7 +23,7 @@ Select the **Mode** next to the host. A new tab uses the last used mode; a host 
 | Mode | Description |
 |------|-------------|
 | **Trace** | Traces the route once with three pings per hop (like `tracert`) and shows their times. Each hop is shown as soon as it answered, hostname and geolocation follow. |
-| **Continuous** | Monitors the route until **Stop** (like `mtr`): pings each hop every [Time (ms) to wait between each ping](#time-ms-to-wait-between-each-ping) and shows its statistics since the start. |
+| **Continuous** | Monitors the route until **Stop**: pings each hop every [Time (ms) to wait between each ping](#time-ms-to-wait-between-each-ping) and shows its statistics since the start. |
 
 The header shows when the last trace ended, or since when the continuous mode runs (green dot) and when it stopped.
 
