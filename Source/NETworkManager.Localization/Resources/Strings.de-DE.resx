@@ -778,7 +778,7 @@
     <value>Authorities</value>
   </data>
   <data name="AutomaticallyUpdateEvery" xml:space="preserve">
-    <value>Automatisch aktualisieren alle</value>
+    <value>Aktualisieren alle</value>
   </data>
   <data name="Back" xml:space="preserve">
     <value>zurück</value>
@@ -1587,7 +1587,7 @@ Profildateien sind nicht betroffen!</value>
     <value>Geben Sie eine gültige OID ein!</value>
   </data>
   <data name="EnterValidPortOrPortProfile" xml:space="preserve">
-    <value>Enter a valid port (1 - 65535) or port profile!</value>
+    <value>Geben Sie einen gültigen Port (1 - 65535) oder ein Port-Profil ein!</value>
   </data>
   <data name="EnterValidPortOrPortRange" xml:space="preserve">
     <value>Geben Sie einen gültigen Port und/oder Port-Bereich ein (1 - 65535)!</value>
@@ -1617,10 +1617,10 @@ Profildateien sind nicht betroffen!</value>
     <value>Zielport nicht erreichbar.</value>
   </data>
   <data name="IPStatus_DestinationProtocolUnreachable" xml:space="preserve">
-    <value>Destination protocol unreachable.</value>
+    <value>Zielprotokoll nicht erreichbar.</value>
   </data>
   <data name="IPStatus_DestinationUnreachable" xml:space="preserve">
-    <value>Destination unreachable.</value>
+    <value>Ziel nicht erreichbar.</value>
   </data>
   <data name="IPStatus_Success" xml:space="preserve">
     <value>Erfolgreich</value>
@@ -2527,13 +2527,13 @@ ist deaktiviert!</value>
     <value>Erfolgsschwelle</value>
   </data>
   <data name="HelpMessage_NotificationSuccessThreshold" xml:space="preserve">
-    <value>Number of consecutive successful pings required before a host is shown as up (status icon, group counters) and a "Host is up" notification is shown. Higher values reduce noise from flapping hosts.</value>
+    <value>Anzahl aufeinanderfolgender erfolgreicher Pings, bevor ein Host als erreichbar angezeigt wird (Statussymbol, Gruppenzähler) und eine Benachrichtigung "Host ist erreichbar" erscheint. Höhere Werte verringern Meldungen von Hosts, deren Status ständig wechselt.</value>
   </data>
   <data name="NotificationFailureThreshold" xml:space="preserve">
     <value>Fehlerschwelle</value>
   </data>
   <data name="HelpMessage_NotificationFailureThreshold" xml:space="preserve">
-    <value>Number of consecutive failed pings (timeouts) required before a host is shown as down (status icon, group counters) and a "Host is down" notification is shown. Higher values reduce noise from flapping hosts.</value>
+    <value>Anzahl aufeinanderfolgender fehlgeschlagener Pings (Timeouts), bevor ein Host als nicht erreichbar angezeigt wird (Statussymbol, Gruppenzähler) und eine Benachrichtigung "Host ist nicht erreichbar" erscheint. Höhere Werte verringern Meldungen von Hosts, deren Status ständig wechselt.</value>
   </data>
   <data name="NotificationDurationInSeconds" xml:space="preserve">
     <value>Anzeigedauer (Sekunden)</value>
@@ -3126,7 +3126,7 @@ Aktivieren Sie die Verschlüsselung der Profildatei in Einstellungen&gt;Profile,
     <value>Gerätebeschreibung</value>
   </data>
   <data name="PortClosed" xml:space="preserve">
-    <value>Port closed</value>
+    <value>Port geschlossen</value>
   </data>
   <data name="PortDescription" xml:space="preserve">
     <value>Portbeschreibung</value>
@@ -4027,7 +4027,7 @@ Rechtsklick für weitere Optionen.</value>
     <value>Nächster Scan in {0}</value>
   </data>
   <data name="AutomaticallyScanEvery" xml:space="preserve">
-    <value>Automatisch scannen alle</value>
+    <value>Scannen alle</value>
   </data>
   <data name="ShowNotificationPopupOnChanges" xml:space="preserve">
     <value>Bei Statusänderung ein Benachrichtigungsfenster anzeigen</value>
@@ -4036,7 +4036,7 @@ Rechtsklick für weitere Optionen.</value>
     <value>Ton bei Statusänderung abspielen</value>
   </data>
   <data name="HelpMessage_ScanChangesNotification" xml:space="preserve">
-    <value>Nur wenn der Scan automatisch wiederholt wird („Automatisch scannen alle“): eine Benachrichtigung pro Scan mit den Änderungen seit dem letzten Scan.</value>
+    <value>Nur wenn der Scan automatisch wiederholt wird ("Scannen alle"): eine Benachrichtigung pro Scan mit den Änderungen seit dem vorherigen Scan.</value>
   </data>
   <data name="FailedToLoadHostsFileMessage" xml:space="preserve">
     <value>Hosts-Datei konnte nicht geladen werden: {0}</value>
@@ -5158,7 +5158,7 @@ Scan starten?</value>
     <value>Geben Sie gültige Ports, Portbereiche (1-65535) und/oder Portprofile ein!</value>
   </data>
   <data name="ErrorMessage_PingMonitorPortProfileNameInvalid" xml:space="preserve">
-    <value>The name must not be a port (e.g. 443 or 443/tcp).</value>
+    <value>Der Name darf kein Port sein (z. B. 443 oder 443/tcp).</value>
   </data>
   <data name="ErrorMessage_PortProfileNameInvalid" xml:space="preserve">
     <value>Der Name darf kein „;“ enthalten und darf kein Port oder Portbereich sein.</value>
@@ -5464,7 +5464,7 @@ Scan starten?</value>
     <value>Zuvor: {0}</value>
   </data>
   <data name="HelpMessage_WiFiChangesNotification" xml:space="preserve">
-    <value>Nur wenn die Netzwerke automatisch gescannt werden („Automatisch aktualisieren alle“) und WLAN angezeigt wird: eine Benachrichtigung pro Scan mit den Änderungen seit dem letzten Scan des Adapters.</value>
+    <value>Nur wenn die Netzwerke automatisch gescannt werden ("Aktualisieren alle") und WiFi angezeigt wird: eine Benachrichtigung pro Scan mit den Änderungen seit dem vorherigen Scan des Adapters.</value>
   </data>
   <data name="Tabs" xml:space="preserve">
     <value>Registerkarten</value>
@@ -5931,74 +5931,74 @@ Eigene Zeile: über dem Geschwindigkeitstest</value>
 Öffnen Sie Windows-Einstellungen &gt; Datenschutz und Sicherheit &gt; Standort und aktivieren Sie den Zugriff für Desktop-Apps / NETworkManager. Das Widget zeigt die Verbindung einige Sekunden später an, ein Neustart ist nicht nötig.</value>
   </data>
   <data name="PingMonitorManyHostsMessage" xml:space="preserve">
-    <value>{0} hosts will be added. Each host is pinged continuously and has its own chart, this needs a lot of resources.
+    <value>{0} Hosts werden hinzugefügt. Jeder Host wird kontinuierlich gepingt und hat ein eigenes Diagramm, das benötigt viele Ressourcen.
 
-Do you want to add the hosts?</value>
+Möchten Sie die Hosts hinzufügen?</value>
   </data>
   <data name="PingMonitorPortProfileOfProfileNotFoundMessage" xml:space="preserve">
-    <value>The port profile of this profile or its group was not found, the port saved with the profile or group is used. Port profiles are saved in the settings and the profile or group refers to them by an internal ID - if the profile file was shared from another computer, create the port profile and then select it in the profile or group again (edit it).</value>
+    <value>Das Port-Profil dieses Profils oder seiner Gruppe wurde nicht gefunden, der im Profil oder in der Gruppe gespeicherte Port wird verwendet. Port-Profile werden in den Einstellungen gespeichert und das Profil oder die Gruppe verweist über eine interne ID darauf - wenn die Profildatei von einem anderen Computer stammt, erstellen Sie das Port-Profil und wählen Sie es dann im Profil oder in der Gruppe erneut aus (bearbeiten).</value>
   </data>
   <data name="PingMonitorTooManyHostsMessage" xml:space="preserve">
-    <value>{0} hosts cannot be monitored at once (maximum {1}). Split the input into smaller ranges.</value>
+    <value>{0} Hosts können nicht gleichzeitig überwacht werden (maximal {1}). Teilen Sie die Eingabe in kleinere Bereiche auf.</value>
   </data>
   <data name="HistoryInHours" xml:space="preserve">
-    <value>History (hours)</value>
+    <value>Verlauf (Stunden)</value>
   </data>
   <data name="HelpMessage_PingMonitorHistoryHours" xml:space="preserve">
-    <value>Pings older than this are removed from the history of a host (export, chart when returning to live mode). The counters (received, lost, packet loss) include all pings since the host was started.</value>
+    <value>Ältere Pings werden aus dem Verlauf eines Hosts entfernt (Export, Diagramm bei der Rückkehr in den Live-Modus). Die Zähler (empfangen, verloren, Paketverlust) enthalten alle Pings seit dem Start des Hosts.</value>
   </data>
   <data name="TheFollowingHostsAreAlreadyMonitoredInThisGroup" xml:space="preserve">
-    <value>The following hosts are already monitored in this group:</value>
+    <value>Die folgenden Hosts werden in dieser Gruppe bereits überwacht:</value>
   </data>
   <data name="PauseAll" xml:space="preserve">
-    <value>Pause all</value>
+    <value>Alle pausieren</value>
   </data>
   <data name="ResumeAll" xml:space="preserve">
-    <value>Resume all</value>
+    <value>Alle fortsetzen</value>
   </data>
   <data name="XHosts" xml:space="preserve">
     <value>{0} Hosts</value>
   </data>
   <data name="CloseAllHostsMessage" xml:space="preserve">
-    <value>{0} hosts will be stopped and removed.
+    <value>{0} Hosts werden gestoppt und entfernt.
 
-Do you want to close all hosts?</value>
+Möchten Sie alle Hosts schließen?</value>
   </data>
   <data name="MonitoredHosts" xml:space="preserve">
-    <value>Monitored hosts</value>
+    <value>Überwachte Hosts</value>
   </data>
   <data name="Actions" xml:space="preserve">
-    <value>Actions</value>
+    <value>Aktionen</value>
   </data>
   <data name="Transparency" xml:space="preserve">
-    <value>Transparency</value>
+    <value>Transparenz</value>
   </data>
   <data name="EnableTransparency" xml:space="preserve">
-    <value>Enable transparency</value>
+    <value>Transparenz aktivieren</value>
   </data>
   <data name="HelpMessage_Transparency" xml:space="preserve">
-    <value>Makes the main window, the windows of dragged-out tabs, the status window and the notifications transparent, so you can see what is behind them.</value>
+    <value>Macht das Hauptfenster, die Fenster herausgezogener Tabs, das Status-Fenster und die Benachrichtigungen transparent, sodass Sie sehen, was dahinter liegt.</value>
   </data>
   <data name="RequestMethod" xml:space="preserve">
-    <value>Request method</value>
+    <value>Anfragemethode</value>
   </data>
   <data name="SuccessStatusCodes" xml:space="preserve">
-    <value>Success status codes</value>
+    <value>Statuscodes für Erfolg</value>
   </data>
   <data name="FollowRedirects" xml:space="preserve">
-    <value>Follow redirects</value>
+    <value>Weiterleitungen folgen</value>
   </data>
   <data name="IgnoreCertificateErrors" xml:space="preserve">
-    <value>Ignore certificate errors</value>
+    <value>Zertifikatsfehler ignorieren</value>
   </data>
   <data name="ContentCheck" xml:space="preserve">
-    <value>Content check</value>
+    <value>Inhaltsprüfung</value>
   </data>
   <data name="HttpContentMode_Contains" xml:space="preserve">
-    <value>Must contain</value>
+    <value>Muss enthalten</value>
   </data>
   <data name="HttpContentMode_NotContains" xml:space="preserve">
-    <value>Must not contain</value>
+    <value>Darf nicht enthalten</value>
   </data>
   <data name="HttpContentTarget_Body" xml:space="preserve">
     <value>Body</value>
@@ -6007,93 +6007,153 @@ Do you want to close all hosts?</value>
     <value>Headers</value>
   </data>
   <data name="EnterValidHttpStatusCodes" xml:space="preserve">
-    <value>Enter valid status codes between 100 and 599 (e.g. 200-299; 301)!</value>
+    <value>Geben Sie gültige Statuscodes zwischen 100 und 599 ein (z. B. 200-299; 301)!</value>
   </data>
   <data name="HelpMessage_PingMonitorHTTPStatusCodes" xml:space="preserve">
-    <value>Status codes of the response that count as up, separated by ";" (e.g. 200-299; 301; 401). With "Follow redirects", the status code of the final response is checked.</value>
+    <value>Statuscodes der Antwort, die als erreichbar gelten, getrennt durch ";" (z. B. 200-299; 301; 401). Mit "Weiterleitungen folgen" wird der Statuscode der letzten Antwort geprüft.</value>
   </data>
   <data name="HelpMessage_PingMonitorContentCheck" xml:space="preserve">
-    <value>Optional. Searches the body or the headers ("Name: Value") of the response for a text, case-insensitive. Example: "Maintenance" must not be in the page that a proxy returns with status 200 during maintenance. A HEAD request has no body, only the headers can be searched. Leave the text empty to not check the content.</value>
+    <value>Optional. Durchsucht den Body oder die Headers ("Name: Wert") der Antwort nach einem Text, ohne Beachtung der Groß-/Kleinschreibung. Beispiel: "Maintenance" darf nicht in der Seite stehen, die ein Proxy während einer Wartung mit Status 200 zurückgibt. Eine HEAD-Anfrage hat keinen Body, nur die Headers können durchsucht werden. Lassen Sie den Text leer, um den Inhalt nicht zu prüfen.</value>
   </data>
   <data name="HttpOptions" xml:space="preserve">
-    <value>HTTP options</value>
+    <value>HTTP-Optionen</value>
   </data>
   <data name="HttpBodyContainsX" xml:space="preserve">
-    <value>Body contains "{0}"</value>
+    <value>Body enthält "{0}"</value>
   </data>
   <data name="HttpBodyDoesNotContainX" xml:space="preserve">
-    <value>Body doesn't contain "{0}"</value>
+    <value>Body enthält nicht "{0}"</value>
   </data>
   <data name="HttpHeadersContainX" xml:space="preserve">
-    <value>Headers contain "{0}"</value>
+    <value>Headers enthalten "{0}"</value>
   </data>
   <data name="HttpHeadersDoNotContainX" xml:space="preserve">
-    <value>Headers don't contain "{0}"</value>
+    <value>Headers enthalten nicht "{0}"</value>
   </data>
   <data name="SecureConnectionCouldNotBeEstablishedX" xml:space="preserve">
-    <value>The secure connection (TLS) could not be established: {0}</value>
+    <value>Die sichere Verbindung (TLS) konnte nicht hergestellt werden: {0}</value>
   </data>
   <data name="ConnectionViaProxyFailedX" xml:space="preserve">
-    <value>The connection via the proxy server failed: {0}</value>
+    <value>Die Verbindung über den Proxyserver ist fehlgeschlagen: {0}</value>
   </data>
   <data name="EnterValidUrls" xml:space="preserve">
-    <value>Enter valid http or https URLs (e.g. https://borntoberoot.net/health)!</value>
+    <value>Geben Sie gültige http- oder https-URLs ein (z. B. https://borntoberoot.net/health)!</value>
   </data>
   <data name="PortIsPartOfTheUrlMessage" xml:space="preserve">
-    <value>The port is part of the URL (e.g. https://borntoberoot.net:8443/health)!</value>
+    <value>Der Port ist Teil der URL (z. B. https://borntoberoot.net:8443/health)!</value>
   </data>
   <data name="HelpMessage_PingMonitorICMPTimeout" xml:space="preserve">
-    <value>Time to wait for a reply before the ping counts as lost (100 - 15,000 ms). Increase it for hosts on a slow link, e.g. via VPN or mobile network.</value>
+    <value>Wartezeit auf eine Antwort, bevor der Ping als verloren gilt (100 - 15.000 ms). Erhöhen Sie sie für Hosts mit einer langsamen Verbindung, z. B. über VPN oder Mobilfunk.</value>
   </data>
   <data name="HelpMessage_PingMonitorICMPWaitTime" xml:space="preserve">
-    <value>Time between two pings of a host (100 - 15,000 ms). With many hosts, a short time sends many packets (e.g. 256 hosts every 100 ms = 2,560 pings per second): use 1,000 ms or more.</value>
+    <value>Zeit zwischen zwei Pings eines Hosts (100 - 15.000 ms). Bei vielen Hosts sendet eine kurze Zeit viele Pakete (z. B. 256 Hosts alle 100 ms = 2.560 Pings pro Sekunde): Verwenden Sie 1.000 ms oder mehr.</value>
   </data>
   <data name="HelpMessage_PingMonitorTCPTimeout" xml:space="preserve">
-    <value>Time to wait for the connection before the check counts as lost (100 - 15,000 ms), e.g. if a firewall drops the connection request. A closed port answers at once.</value>
+    <value>Wartezeit auf die Verbindung, bevor die Prüfung als verloren gilt (100 - 15.000 ms), z. B. wenn eine Firewall die Verbindungsanfrage verwirft. Ein geschlossener Port antwortet sofort.</value>
   </data>
   <data name="HelpMessage_PingMonitorTCPWaitTime" xml:space="preserve">
-    <value>Time between two TCP checks of a host (100 - 15,000 ms). Every check opens a connection: frequent connections can be logged or blocked as a port scan by security systems. For servers of others, use 5,000 ms or more.</value>
+    <value>Zeit zwischen zwei TCP-Prüfungen eines Hosts (100 - 15.000 ms). Jede Prüfung baut eine Verbindung auf: Häufige Verbindungen können von Sicherheitssystemen als Portscan protokolliert oder blockiert werden. Verwenden Sie für fremde Server 5.000 ms oder mehr.</value>
   </data>
   <data name="HelpMessage_PingMonitorHTTPTimeout" xml:space="preserve">
-    <value>Time to wait for the response, and the body of a content check, before the check counts as lost (1 - 60 s). Increase it for slow pages.</value>
+    <value>Wartezeit auf die Antwort und den Body einer Inhaltsprüfung, bevor die Prüfung als verloren gilt (1 - 60 s). Erhöhen Sie sie für langsame Seiten.</value>
   </data>
   <data name="HelpMessage_PingMonitorHTTPWaitTime" xml:space="preserve">
-    <value>Time between two requests to a URL (1 - 3,600 s = 1 hour). Web servers, CDNs and firewalls can limit or block frequent requests (rate limit, e.g. HTTP 429 Too Many Requests). For servers of others, use 30 s or more.</value>
+    <value>Zeit zwischen zwei Anfragen an eine URL (1 - 3.600 s = 1 Stunde). Webserver, CDNs und Firewalls können häufige Anfragen begrenzen oder blockieren (Rate Limit, z. B. HTTP 429 Too Many Requests). Verwenden Sie für fremde Server 30 s oder mehr.</value>
   </data>
   <data name="TimeSToWaitBetweenEachCheck" xml:space="preserve">
-    <value>Time (s) to wait between each check</value>
+    <value>Wartezeit (s) zwischen den Prüfungen</value>
   </data>
   <data name="HeadRequestHasNoBodyMessage" xml:space="preserve">
-    <value>A HEAD request has no body: search the headers or use GET!</value>
+    <value>Eine HEAD-Anfrage hat keinen Body: Durchsuchen Sie die Headers oder verwenden Sie GET!</value>
   </data>
   <data name="HostsAndUrlsCannotBeMixedMessage" xml:space="preserve">
-    <value>Hosts and URLs can't be mixed: enter hosts (ICMP / TCP) or http(s) URLs (HTTP(S))!</value>
+    <value>Hosts und URLs können nicht gemischt werden: Geben Sie Hosts (ICMP / TCP) oder http(s)-URLs (HTTP(S)) ein!</value>
   </data>
   <data name="IcmpHasNoPortMessage" xml:space="preserve">
-    <value>ICMP has no port: remove the port or use tcp!</value>
+    <value>ICMP hat keinen Port: Entfernen Sie den Port oder verwenden Sie tcp!</value>
   </data>
   <data name="HostCantBeUrlMessage" xml:space="preserve">
-    <value>A range, subnet or exclusion can't be a URL: enter hosts or URLs!</value>
+    <value>Ein Bereich, Subnetz oder Ausschluss kann keine URL sein: Geben Sie Hosts oder URLs ein!</value>
   </data>
   <data name="RedirectNotFollowed" xml:space="preserve">
-    <value>Redirect not followed</value>
+    <value>Weiterleitung nicht gefolgt</value>
   </data>
   <data name="TcpOptions" xml:space="preserve">
-    <value>TCP options</value>
+    <value>TCP-Optionen</value>
   </data>
   <data name="HelpMessage_PingMonitorProfileUrl" xml:space="preserve">
-    <value>Used for HTTP(S) checks: if the protocol of the profile or its group is HTTP(S), or if no protocol is set and the input of the Ping Monitor is HTTP(S).</value>
+    <value>Wird für HTTP(S)-Prüfungen verwendet: wenn das Protokoll des Profils oder seiner Gruppe HTTP(S) ist oder wenn kein Protokoll festgelegt ist und die Eingabe des Ping Monitors HTTP(S) ist.</value>
   </data>
   <data name="HelpMessage_TracerouteCheckIPGeolocation" xml:space="preserve">
-    <value>Requests the location and the internet provider of every public hop from ip-api.com. ip-api.com receives the IP addresses of the hops (http, not encrypted).</value>
+    <value>Fragt den Standort und den Internetanbieter jedes öffentlichen Hops bei ip-api.com ab. ip-api.com erhält die IP-Adressen der Hops (http, nicht verschlüsselt).</value>
   </data>
   <data name="IPStatus_PacketTooBig" xml:space="preserve">
-    <value>Packet too big.</value>
+    <value>Paket zu groß.</value>
   </data>
   <data name="IPStatus_ParameterProblem" xml:space="preserve">
-    <value>Parameter problem.</value>
+    <value>Parameterproblem.</value>
   </data>
   <data name="IPStatus_DestinationScopeMismatch" xml:space="preserve">
-    <value>Destination scope mismatch.</value>
+    <value>Zielbereich stimmt nicht überein.</value>
+  </data>
+  <data name="Continuous" xml:space="preserve">
+    <value>Kontinuierlich</value>
+  </data>
+  <data name="ExpandHopView" xml:space="preserve">
+    <value>Hop-Ansicht ausklappen</value>
+  </data>
+  <data name="HelpMessage_TracerouteWaitTime" xml:space="preserve">
+    <value>Zeit zwischen zwei Pings eines Hops im kontinuierlichen Modus (500 - 15.000 ms). Router begrenzen ihre ICMP-Antworten: Eine kürzere Zeit kann Paketverlust auf einem Hop anzeigen, der kein Problem des Pfads ist.</value>
+  </data>
+  <data name="TracerouteDestinationDidNotReplyMessage" xml:space="preserve">
+    <value>Das Ziel hat nicht geantwortet. Die Hops bis zum letzten Hop, der geantwortet hat, werden überwacht.</value>
+  </data>
+  <data name="TracerouteHopStateOkMessage" xml:space="preserve">
+    <value>Kein Paketverlust.</value>
+  </data>
+  <data name="TracerouteHopStateLossMessage" xml:space="preserve">
+    <value>Paketverlust, der sich bei den folgenden Hops fortsetzt.</value>
+  </data>
+  <data name="TracerouteHopStateRateLimitedMessage" xml:space="preserve">
+    <value>Paketverlust nur auf diesem Hop: Der Router begrenzt seine Antworten (ICMP-Rate-Limiting), leitet den Datenverkehr aber weiter.</value>
+  </data>
+  <data name="TracerouteHopStateNoReplyMessage" xml:space="preserve">
+    <value>Keine Antworten: Der Router antwortet nicht auf Pings, leitet den Datenverkehr aber weiter.</value>
+  </data>
+  <data name="TracerouteHopStateDownMessage" xml:space="preserve">
+    <value>Keine Antworten, auch nicht von den folgenden Hops.</value>
+  </data>
+  <data name="TracerouteHopStateUnreachableMessage" xml:space="preserve">
+    <value>Antwortet nur mit einem Fehler (z. B. Ziel nicht erreichbar): Der Pfad endet an diesem Hop.</value>
+  </data>
+  <data name="TracerouteNoHopRepliedMessage" xml:space="preserve">
+    <value>Bis zur maximalen Anzahl an Hops ({0}) hat kein Hop geantwortet.</value>
+  </data>
+  <data name="Sent" xml:space="preserve">
+    <value>Gesendet</value>
+  </data>
+  <data name="Last" xml:space="preserve">
+    <value>Letzter</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Addresses" xml:space="preserve">
+    <value>Adressen</value>
+  </data>
+  <data name="Local" xml:space="preserve">
+    <value>Lokal</value>
+  </data>
+  <data name="RunningSinceX" xml:space="preserve">
+    <value>Läuft seit {0}</value>
+  </data>
+  <data name="LastTraceAtX" xml:space="preserve">
+    <value>Letzte Verfolgung um {0}</value>
+  </data>
+  <data name="StoppedAtX" xml:space="preserve">
+    <value>Gestoppt um {0}</value>
+  </data>
+  <data name="ShowOrHideHostsWithThisStatus" xml:space="preserve">
+    <value>Hosts mit diesem Status ein- oder ausblenden</value>
   </data>
 </root>
