@@ -305,11 +305,21 @@ public sealed class TracerouteMonitor
             _hopCount = hop;
         }
 
-        OnRouteShortened(new TracerouteRouteShortenedArgs(hop));
-
-        // Hops hop + 1 to the previous last hop (not this one: called by its loop)
+        // Hops hop + 1 to the previous last hop (not this one: called by its loop). Before the event and each on its
+        // own: an error of a callback of the cancel doesn't leave the other hops pinging.
         for (var i = hop; i < previousHopCount; i++)
-            _hopCancellationTokenSources[i].Cancel();
+        {
+            try
+            {
+                _hopCancellationTokenSources[i].Cancel();
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"Error while removing hop {i + 1} from the route", ex);
+            }
+        }
+
+        OnRouteShortened(new TracerouteRouteShortenedArgs(hop));
     }
 
     /// <summary>
