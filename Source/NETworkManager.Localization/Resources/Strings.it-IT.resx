@@ -779,7 +779,7 @@ La modifica dell'elenco router richiede diritti elevati!</value>
     <value>Autorità</value>
   </data>
   <data name="AutomaticallyUpdateEvery" xml:space="preserve">
-    <value>Aggiorna automaticamente ogni</value>
+    <value>Update every</value>
   </data>
   <data name="Back" xml:space="preserve">
     <value>indietro</value>
@@ -4114,7 +4114,7 @@ La modifica del file hosta richiede diritti elevati!</value>
     <value>Prossima scansione tra {0}</value>
   </data>
   <data name="AutomaticallyScanEvery" xml:space="preserve">
-    <value>Scansione automatica ogni</value>
+    <value>Scan every</value>
   </data>
   <data name="ShowNotificationPopupOnChanges" xml:space="preserve">
     <value>Visualizza popup notifica modifiche</value>
@@ -4123,7 +4123,7 @@ La modifica del file hosta richiede diritti elevati!</value>
     <value>Riproduci suono quando ci sono modifiche</value>
   </data>
   <data name="HelpMessage_ScanChangesNotification" xml:space="preserve">
-    <value>Solo quando la scansione viene ripetuta automaticamente ("Scansione automatica ogni"): una notifica per scansione con modifiche rispetto alla scansione precedente.</value>
+    <value>Only when the scan is repeated automatically ("Scan every"): one notification per scan with the changes since the previous scan.</value>
   </data>
   <data name="FailedToLoadHostsFileMessage" xml:space="preserve">
     <value>Impossibile caricare file hosts: {0}</value>
@@ -5560,7 +5560,7 @@ Vuoi avviare la scansione?</value>
     <value>Precedentemente: {0}</value>
   </data>
   <data name="HelpMessage_WiFiChangesNotification" xml:space="preserve">
-    <value>Solo quando le reti vengono scansionate automaticamente ("Aggiorna automaticamente ogni") e viene visualizzato il WiFi: una notifica per scansione con le modifiche rispetto alla scansione precedente della scheda di rete.</value>
+    <value>Only when the networks are scanned automatically ("Update every") and WiFi is shown: one notification per scan with the changes since the previous scan of the adapter.</value>
   </data>
   <data name="Tabs" xml:space="preserve">
     <value>Schede</value>
@@ -6193,5 +6193,65 @@ Vuoi chiudere tutti gli host?</value>
   </data>
   <data name="IPStatus_DestinationScopeMismatch" xml:space="preserve">
     <value>Mancata corrispondenza ambito destinazione.</value>
+  </data>
+  <data name="Continuous" xml:space="preserve">
+    <value>Continuous</value>
+  </data>
+  <data name="ExpandHopView" xml:space="preserve">
+    <value>Expand hop view</value>
+  </data>
+  <data name="HelpMessage_TracerouteWaitTime" xml:space="preserve">
+    <value>Time between two pings of a hop in the continuous mode (500 - 15,000 ms). Routers limit their ICMP replies: a shorter time can show packet loss on a hop that is not a problem of the path.</value>
+  </data>
+  <data name="TracerouteDestinationDidNotReplyMessage" xml:space="preserve">
+    <value>The destination did not reply. The hops up to the last hop that replied are monitored.</value>
+  </data>
+  <data name="TracerouteHopStateOkMessage" xml:space="preserve">
+    <value>No packet loss.</value>
+  </data>
+  <data name="TracerouteHopStateLossMessage" xml:space="preserve">
+    <value>Packet loss that continues to the following hops.</value>
+  </data>
+  <data name="TracerouteHopStateRateLimitedMessage" xml:space="preserve">
+    <value>Packet loss only on this hop: the router limits its replies (ICMP rate limiting), but forwards the traffic.</value>
+  </data>
+  <data name="TracerouteHopStateNoReplyMessage" xml:space="preserve">
+    <value>No replies: the router does not reply to pings, but forwards the traffic.</value>
+  </data>
+  <data name="TracerouteHopStateDownMessage" xml:space="preserve">
+    <value>No replies, also not from the following hops.</value>
+  </data>
+  <data name="TracerouteHopStateUnreachableMessage" xml:space="preserve">
+    <value>Replies only with an error (e.g. destination unreachable): the path ends at this hop.</value>
+  </data>
+  <data name="TracerouteNoHopRepliedMessage" xml:space="preserve">
+    <value>No hop replied up to the maximum number of hops ({0}).</value>
+  </data>
+  <data name="Sent" xml:space="preserve">
+    <value>Sent</value>
+  </data>
+  <data name="Last" xml:space="preserve">
+    <value>Last</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Addresses" xml:space="preserve">
+    <value>Addresses</value>
+  </data>
+  <data name="Local" xml:space="preserve">
+    <value>Local</value>
+  </data>
+  <data name="RunningSinceX" xml:space="preserve">
+    <value>Running since {0}</value>
+  </data>
+  <data name="LastTraceAtX" xml:space="preserve">
+    <value>Last trace at {0}</value>
+  </data>
+  <data name="StoppedAtX" xml:space="preserve">
+    <value>Stopped at {0}</value>
+  </data>
+  <data name="ShowOrHideHostsWithThisStatus" xml:space="preserve">
+    <value>Show or hide the hosts with this status</value>
   </data>
 </root>
