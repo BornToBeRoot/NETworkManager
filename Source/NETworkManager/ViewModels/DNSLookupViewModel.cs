@@ -45,6 +45,9 @@ public class DNSLookupViewModel : ViewModelBase
     // DNS server removed from the settings, a rename adds it again with the same ID (see DNSServers_CollectionChanged)
     private DNSServerConnectionInfoProfile _removedDNSServer;
 
+    // Last known hostname of a DNS server (IP address and port): its PTR query may time out in a later lookup
+    private readonly Dictionary<string, string> _dnsServerHostNames = [];
+
     /// <summary>
     /// Indicates whether the view model is loading.
     /// </summary>
@@ -686,7 +689,7 @@ public class DNSLookupViewModel : ViewModelBase
         try
         {
             // Compared with the previous lookup of the same input when this one is completed (see LookupComplete)
-            _lookupInput = $"{Host}|{DNSServer}|{QueryType}";
+            _lookupInput = GetLookupInput(DNSServer);
 
             if (isRepeat)
             {
@@ -878,6 +881,20 @@ public class DNSLookupViewModel : ViewModelBase
 
             EndQueryBeforeStart();
         }
+    }
+
+    /// <summary>
+    /// Gets the input of a lookup, a lookup is only compared with the previous lookup of the same input: host, DNS
+    /// server, type and the settings that change the answer (e.g. recursion, query class).
+    /// </summary>
+    /// <param name="dnsServer">DNS server input.</param>
+    private string GetLookupInput(string dnsServer)
+    {
+        var settings = SettingsManager.Current;
+
+        return string.Join("|", Host, dnsServer, QueryType, settings.DNSLookup_QueryClass,
+            settings.DNSLookup_Recursion, settings.DNSLookup_UseTCPOnly, settings.DNSLookup_AddDNSSuffix,
+            settings.DNSLookup_UseCustomDNSSuffix, settings.DNSLookup_CustomDNSSuffix);
     }
 
     /// <summary>
@@ -1084,9 +1101,8 @@ public class DNSLookupViewModel : ViewModelBase
         _isRenamingDNSServer = false;
         _isLoading = isLoading;
 
-        // Same format as in QueryAsync
-        var oldLookupInput = $"{Host}|{oldInput}|{QueryType}";
-        var newLookupInput = $"{Host}|{newInput}|{QueryType}";
+        var oldLookupInput = GetLookupInput(oldInput);
+        var newLookupInput = GetLookupInput(newInput);
 
         if (_lookupInput == oldLookupInput)
             _lookupInput = newLookupInput;
@@ -1126,6 +1142,15 @@ public class DNSLookupViewModel : ViewModelBase
         Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal,
             new Action(delegate
             {
+                // The same group (name, collapsed state) if the PTR query of the DNS server timed out this time
+                var server = $"{e.Rows[0].NameServerIPAddress}:{e.Rows[0].NameServerPort}";
+
+                if (!string.IsNullOrEmpty(e.Rows[0].NameServerHostName))
+                    _dnsServerHostNames[server] = e.Rows[0].NameServerHostName;
+                else if (_dnsServerHostNames.TryGetValue(server, out var hostName))
+                    foreach (var row in e.Rows)
+                        row.NameServerHostName = hostName;
+
                 // Repeated lookup: shown when it is completed (see LookupComplete)
                 if (_repeatRows != null)
                 {
