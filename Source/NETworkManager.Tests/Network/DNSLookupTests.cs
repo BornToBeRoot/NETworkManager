@@ -39,6 +39,17 @@ public class DNSLookupTests
         Assert.Equal(expected, DNSLookup.GetAutomaticQueryType(hosts, queryType));
     }
 
+    [Theory]
+    [InlineData(DnsHeaderResponseCode.NotExistentDomain, "NXDOMAIN")]
+    [InlineData(DnsHeaderResponseCode.ServerFailure, "SERVFAIL")]
+    [InlineData(DnsHeaderResponseCode.Refused, "REFUSED")]
+    [InlineData(DnsHeaderResponseCode.NotImplemented, "NOTIMP")]
+    [InlineData((DnsHeaderResponseCode)12, "RCODE 12")]
+    public void GetResponseCodeName(DnsHeaderResponseCode responseCode, string expected)
+    {
+        Assert.Equal(expected, DNSLookup.GetResponseCodeName(responseCode));
+    }
+
     [Fact]
     public void GetResult_A()
     {

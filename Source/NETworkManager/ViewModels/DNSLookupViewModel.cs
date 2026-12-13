@@ -715,9 +715,28 @@ public class DNSLookupViewModel : ViewModelBase
     private void DNSLookup_LookupError(object sender, DNSLookupErrorArgs e)
     {
         Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal,
-            new Action(() => AppendStatusMessage(string.IsNullOrEmpty(e.IPEndPoint)
-                ? $"{e.Query} ==> {e.ErrorMessage}"
-                : $"{e.Query} @ {e.IPEndPoint} ==> {e.ErrorMessage}")));
+            new Action(() => AppendStatusMessage(GetErrorMessage(e))));
+    }
+
+    /// <summary>
+    /// Gets the (translated) status message of an error of the lookup: "query @ DNS server ==> error".
+    /// </summary>
+    private static string GetErrorMessage(DNSLookupErrorArgs e)
+    {
+        var error = e.ErrorType switch
+        {
+            // Timeout after all retries
+            DNSLookupErrorType.Timeout => string.Format(Strings.XXXDidNotRespondWithinXXXSecondsMessage,
+                Strings.DNSServer,
+                SettingsManager.Current.DNSLookup_Timeout * (SettingsManager.Current.DNSLookup_Retries + 1)),
+            DNSLookupErrorType.NoRecords => string.Format(Strings.NoDNSRecordFoundCheckYourInputAndSettings, e.Query),
+            // Response code (e.g. NXDOMAIN) or the message of an unexpected error
+            _ => e.ErrorMessage
+        };
+
+        return string.IsNullOrEmpty(e.IPEndPoint)
+            ? $"{e.Query} ==> {error}"
+            : $"{e.Query} @ {e.IPEndPoint} ==> {error}";
     }
 
     /// <summary>

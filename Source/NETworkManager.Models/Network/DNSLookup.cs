@@ -104,6 +104,31 @@ public sealed class DNSLookup
     #region Methods
 
     /// <summary>
+    ///     Gets the name of a response code as used by DNS tools (RFC 1035 / 2136, e.g. "NXDOMAIN", "SERVFAIL"),
+    ///     otherwise its number.
+    /// </summary>
+    /// <param name="responseCode">Response code of the DNS server.</param>
+    /// <returns>Name of the response code.</returns>
+    public static string GetResponseCodeName(DnsHeaderResponseCode responseCode)
+    {
+        return responseCode switch
+        {
+            DnsHeaderResponseCode.NoError => "NOERROR",
+            DnsHeaderResponseCode.FormatError => "FORMERR",
+            DnsHeaderResponseCode.ServerFailure => "SERVFAIL",
+            DnsHeaderResponseCode.NotExistentDomain => "NXDOMAIN",
+            DnsHeaderResponseCode.NotImplemented => "NOTIMP",
+            DnsHeaderResponseCode.Refused => "REFUSED",
+            DnsHeaderResponseCode.ExistingDomain => "YXDOMAIN",
+            DnsHeaderResponseCode.ExistingResourceRecordSet => "YXRRSET",
+            DnsHeaderResponseCode.MissingResourceRecordSet => "NXRRSET",
+            DnsHeaderResponseCode.NotAuthorized => "NOTAUTH",
+            DnsHeaderResponseCode.NotZone => "NOTZONE",
+            _ => $"RCODE {(int)responseCode}"
+        };
+    }
+
+    /// <summary>
     ///     Gets the hosts of an input, separated by ";" (e.g. "server-01; 10.0.0.1"). Empty entries (e.g. a trailing
     ///     ";") are skipped - they would be queried as the root zone ".".
     /// </summary>
@@ -188,8 +213,8 @@ public sealed class DNSLookup
             catch (Exception ex)
             {
                 // Unexpected error: shown, the lookup ends
-                OnLookupError(new DNSLookupErrorArgs(string.Join("; ", hostList), string.Empty, string.Empty,
-                    ex.Message));
+                OnLookupError(new DNSLookupErrorArgs(string.Join("; ", hostList), string.Empty,
+                    DNSLookupErrorType.Error, ex.Message));
             }
             finally
             {
@@ -225,8 +250,8 @@ public sealed class DNSLookup
             }
             catch (Exception ex)
             {
-                OnLookupError(new DNSLookupErrorArgs(string.Join("; ", queries), $"{dnsServer.Address}",
-                    $"{dnsServer.Address}:{dnsServer.Port}", ex.Message));
+                OnLookupError(new DNSLookupErrorArgs(string.Join("; ", queries), $"{dnsServer}",
+                    DNSLookupErrorType.Error, ex.Message));
 
                 return;
             }
@@ -267,19 +292,17 @@ public sealed class DNSLookup
                         // Pass the error we got from the lookup client (dns server).
                         if (dnsResponse.HasError)
                         {
-                            OnLookupError(new DNSLookupErrorArgs(query, $"{dnsServer.Address}",
-                                $"{dnsServer.Address}:{dnsServer.Port}", dnsResponse.ErrorMessage));
+                            OnLookupError(new DNSLookupErrorArgs(query, $"{dnsServer}",
+                                DNSLookupErrorType.ResponseError,
+                                GetResponseCodeName(dnsResponse.Header.ResponseCode)));
 
                             return; // continue
                         }
 
                         if (dnsResponse.Answers.Count == 0)
                         {
-                            var digAdditionalCommand = _settings.QueryType == QueryType.PTR ? " -x " : " ";
-
-                            OnLookupError(new DNSLookupErrorArgs(query, $"{dnsServer.Address}",
-                                $"{dnsServer.Address}:{dnsServer.Port}",
-                                $"No DNS resource records received for query \"{query}\" (Query type: \"{_settings.QueryType}\") and the DNS server did not return an error. Try to check your DNS server with: dig @{dnsServer.Address}{digAdditionalCommand}{query}"));
+                            OnLookupError(new DNSLookupErrorArgs(query, $"{dnsServer}",
+                                DNSLookupErrorType.NoRecords));
 
                             return; // continue
                         }
@@ -287,10 +310,15 @@ public sealed class DNSLookup
                         // Process the results...
                         ProcessDnsAnswers(dnsResponse.Answers, dnsResponse.NameServer, dnsServerHostName);
                     }
+                    catch (DnsResponseException ex) when (!queryToken.IsCancellationRequested &&
+                                                          ex.Code == DnsResponseCode.ConnectionTimeout)
+                    {
+                        OnLookupError(new DNSLookupErrorArgs(query, $"{dnsServer}", DNSLookupErrorType.Timeout));
+                    }
                     catch (Exception ex) when (!queryToken.IsCancellationRequested)
                     {
-                        OnLookupError(new DNSLookupErrorArgs(query, $"{dnsServer.Address}",
-                            $"{dnsServer.Address}:{dnsServer.Port}", ex.Message));
+                        OnLookupError(new DNSLookupErrorArgs(query, $"{dnsServer}", DNSLookupErrorType.Error,
+                            ex.Message));
                     }
                 });
         });
