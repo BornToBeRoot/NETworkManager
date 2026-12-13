@@ -92,7 +92,7 @@ public class TracerouteHostViewModel : ProfileHostViewModelBase
 
     private void TraceProfileAction()
     {
-        AddTab(SelectedProfile);
+        AddTab(SelectedProfile, StartProfile);
     }
 
     public ItemActionCallback CloseItemCommand => CloseItemAction;

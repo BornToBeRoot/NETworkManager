@@ -188,6 +188,7 @@
                       Style="{StaticResource VerticalGapGridSplitter}" />
         <hostControls:ProfileExpanderPanel Grid.Column="2" Grid.Row="0"
                                             ProfileItemTemplate="{StaticResource ResourceKey=WakeOnLANProfileItemTemplate}"
-                                            ProfileContextMenuExtraItems="{StaticResource ResourceKey=WakeOnLANProfileContextMenuExtraItems}" />
+                                            ProfileContextMenuExtraItems="{StaticResource ResourceKey=WakeOnLANProfileContextMenuExtraItems}"
+                                            RunProfileCommand="{Binding Path=WakeUpProfileCommand}" />
     </Grid>
 </UserControl>

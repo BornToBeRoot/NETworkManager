@@ -126,7 +126,7 @@ public class DNSLookupHostViewModel : ProfileHostViewModelBase
     /// </summary>
     private void LookupProfileAction()
     {
-        AddTab(SelectedProfile);
+        AddTab(SelectedProfile, StartProfile);
     }
 
     /// <summary>

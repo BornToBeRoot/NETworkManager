@@ -43,8 +43,9 @@ public partial class ProfileExpanderPanel
         nameof(RunProfileCommand), typeof(ICommand), typeof(ProfileExpanderPanel));
 
     /// <summary>
-    ///     Gets or sets the command executed when a profile is activated (Enter key or double-click). Optional -
-    ///     tools without a "run" action for profiles leave this unset.
+    ///     Gets or sets the command executed when a profile is activated (Enter key or double-click, also with Shift: the
+    ///     view model only fills in the profile then, see ProfileHostViewModelBase.StartProfile). Optional - tools
+    ///     without a "run" action for profiles leave this unset.
     /// </summary>
     public ICommand RunProfileCommand
     {

@@ -60,6 +60,7 @@ Release date: **xx.xx.2026**
 - Long status messages (e.g. one error per host or DNS server) show the first 5 lines and a **Show x more** link instead of pushing the results out of the view. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
 - A URL pasted or dropped into a host input (tools, connect dialogs, profiles, hosts file entries) is converted to its host, e.g. `https://borntoberoot.net/docs` → `borntoberoot.net`. The run command does the same for commands that take a host (e.g. `trace https://borntoberoot.net/docs`). [#3759](https://github.com/BornToBeRoot/NETworkManager/pull/3759)
 - Chevrons of collapsible sections and rows point right when collapsed and down when expanded (before: up / down). [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
+- `Shift` + double-click, `Shift+Enter` or `Shift` + click on the run item of the context menu (e.g. **Scan**) fills in a profile without starting it, so its options can be changed first. See [Run a profile](../groups-and-profiles.md#run-a-profile) [#3791](https://github.com/BornToBeRoot/NETworkManager/pull/3791)
 
 **Network Interface**
 
@@ -153,6 +154,10 @@ Release date: **xx.xx.2026**
 **SNMP**
 
 - The timeout is set in seconds instead of milliseconds (default `60`); an existing value is converted. [#3790](https://github.com/BornToBeRoot/NETworkManager/pull/3790)
+
+**Wake on LAN**
+
+- A double-click on a profile (or `Enter`) sends the magic packet, like **Wake up** in the context menu. [#3791](https://github.com/BornToBeRoot/NETworkManager/pull/3791)
 
 ## Bug Fixes
 

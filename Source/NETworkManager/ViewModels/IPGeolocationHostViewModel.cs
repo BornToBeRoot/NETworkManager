@@ -123,7 +123,7 @@ public class IPGeolocationHostViewModel : ProfileHostViewModelBase
     /// </summary>
     private void QueryProfileAction()
     {
-        AddTab(SelectedProfile);
+        AddTab(SelectedProfile, StartProfile);
     }
 
     /// <summary>

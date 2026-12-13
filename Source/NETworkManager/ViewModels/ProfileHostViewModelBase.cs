@@ -45,6 +45,13 @@ public abstract class ProfileHostViewModelBase : ViewModelBase, IProfileHostView
     private string GetSearchableField(ProfileInfo profile) => profile.GetTarget(ApplicationName) ?? string.Empty;
 
     /// <summary>
+    ///     Gets whether a profile that is run (double-click, `Enter` or the run item of the context menu) is started. With
+    ///     `Shift` held, it is only filled in, so the options can be changed first (like `Shift+Enter` in the run
+    ///     command).
+    /// </summary>
+    protected static bool StartProfile => !Keyboard.Modifiers.HasFlag(ModifierKeys.Shift);
+
+    /// <summary>
     ///     Gets the view for the profiles.
     /// </summary>
     public ICollectionView Profiles

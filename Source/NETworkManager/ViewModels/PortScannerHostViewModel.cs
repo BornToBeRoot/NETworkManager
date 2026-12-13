@@ -114,7 +114,7 @@ public class PortScannerHostViewModel : ProfileHostViewModelBase
 
     private void ScanProfileAction()
     {
-        AddTab(SelectedProfile);
+        AddTab(SelectedProfile, StartProfile);
     }
 
     /// <summary>

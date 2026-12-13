@@ -74,12 +74,18 @@ Right-click a group header to expand or collapse all groups.
 | **Expand all**   | Expand all groups.   |
 | **Collapse all** | Collapse all groups. |
 
+### Run a profile
+
+A double-click on a profile (or `Enter`) runs it in the feature, e.g. starts the scan, sends the magic packet or connects. With `Shift` held (`Shift` + double-click, `Shift+Enter` or `Shift` + click on the first item of the context menu, e.g. **Scan**), the input is only filled in with the values of the profile, so the options can be changed before it is started (like `Shift+Enter` in the [run command](./run-command.md)). Network Interface and SNMP only fill in a profile anyway; the remote features (e.g. Remote Desktop, PuTTY) connect in both cases.
+
 ### Keyboard shortcuts
 
-| Key   | Action                       |
-| ----- | ---------------------------- |
-| `F2`  | Edit the selected profile.   |
-| `Del` | Delete the selected profile. |
+| Key           | Action                                                 |
+| ------------- | ------------------------------------------------------ |
+| `Enter`       | Run the selected profile.                              |
+| `Shift+Enter` | Fill in the selected profile without starting it.      |
+| `F2`          | Edit the selected profile.                             |
+| `Del`         | Delete the selected profile.                           |
 
 ## Group
 

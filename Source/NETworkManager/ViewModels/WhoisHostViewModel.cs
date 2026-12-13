@@ -90,7 +90,7 @@ public class WhoisHostViewModel : ProfileHostViewModelBase
 
     private void QueryProfileAction()
     {
-        AddTab(SelectedProfile);
+        AddTab(SelectedProfile, StartProfile);
     }
 
     public ItemActionCallback CloseItemCommand => CloseItemAction;
