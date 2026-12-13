@@ -127,6 +127,18 @@ public static class ChartColors
     public static Color PrimaryWpf => Color.FromRgb(Primary.Red, Primary.Green, Primary.Blue);
 
     /// <summary>
+    /// Color of a series as WPF brush (frozen), e.g. the dot of a value that belongs to a series (bandwidth cards of
+    /// the Network Interface).
+    /// </summary>
+    public static Brush ToBrush(SKColor color)
+    {
+        var brush = new SolidColorBrush(Color.FromArgb(color.Alpha, color.Red, color.Green, color.Blue));
+        brush.Freeze();
+
+        return brush;
+    }
+
+    /// <summary>
     /// Fill below a line: from 33 % of the line color at the top to transparent at the bottom.
     /// </summary>
     public static Paint AreaFill(SKColor color) =>

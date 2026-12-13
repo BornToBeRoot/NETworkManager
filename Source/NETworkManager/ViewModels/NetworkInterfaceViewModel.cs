@@ -592,7 +592,8 @@ public class NetworkInterfaceViewModel : ProfileHostViewModelBase
         ChartColors.ApplyAxisColors(BandwidthXAxes[0]);
         ChartColors.ApplyAxisColors(BandwidthYAxes[0]);
 
-        BandwidthLegendTextPaint = new SolidColorPaint(ChartColors.LabelColor) { SKTypeface = SKTypeface.Default };
+        BandwidthDownloadBrush = ChartColors.ToBrush(colors[0]);
+        BandwidthUploadBrush = ChartColors.ToBrush(colors[1]);
     }
 
     /// <summary>
@@ -632,6 +633,9 @@ public class NetworkInterfaceViewModel : ProfileHostViewModelBase
 
         var downloadColor = ChartColors.Primary;
         var uploadColor = ChartColors.Secondary;
+
+        BandwidthDownloadBrush = ChartColors.ToBrush(downloadColor);
+        BandwidthUploadBrush = ChartColors.ToBrush(uploadColor);
 
         Series =
         [
@@ -691,8 +695,6 @@ public class NetworkInterfaceViewModel : ProfileHostViewModelBase
             }
         ];
 
-        BandwidthLegendTextPaint = new SolidColorPaint(ChartColors.LabelColor) { SKTypeface = SKTypeface.Default };
-
         BandwidthXAxes[0].PropertyChanged += (_, args) =>
         {
             if (_updatingBandwidthAxisFromCode)
@@ -731,14 +733,30 @@ public class NetworkInterfaceViewModel : ProfileHostViewModelBase
     public Axis[] BandwidthYAxes { get; private set; }
 
     /// <summary>
-    /// Gets the themed paint used for the chart legend text.
+    /// Gets the color of the download series (dot of the download card).
     /// </summary>
-    public SolidColorPaint BandwidthLegendTextPaint
+    public System.Windows.Media.Brush BandwidthDownloadBrush
     {
         get;
         private set
         {
-            if (value == field)
+            if (Equals(value, field))
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets the color of the upload series (dot of the upload card).
+    /// </summary>
+    public System.Windows.Media.Brush BandwidthUploadBrush
+    {
+        get;
+        private set
+        {
+            if (Equals(value, field))
                 return;
 
             field = value;
