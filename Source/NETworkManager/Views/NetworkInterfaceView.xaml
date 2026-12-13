@@ -26,6 +26,14 @@
     </UserControl.InputBindings>
     <UserControl.Resources>
         <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />
+        <!-- Column of the information / network usage (two side by side, one below the other when the view is narrow).
+             Never wider than the view (MaxWidth = width of the WrapPanel), otherwise the values are cut off: the
+             ScrollViewer has no horizontal scrollbar -->
+        <Style TargetType="{x:Type StackPanel}" x:Key="InformationColumn">
+            <Setter Property="Width" Value="460" />
+            <Setter Property="MaxWidth" Value="{Binding ActualWidth, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type WrapPanel}}}" />
+            <Setter Property="Margin" Value="0,0,40,0" />
+        </Style>
         <converters:BooleanReverseConverter x:Key="BooleanReverseConverter" />
         <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
@@ -293,12 +301,6 @@
                                              section is hidden while the interface is down or the protocol isn't available.
                                              All labels have the same width (shared size scope). -->
                                         <WrapPanel Orientation="Horizontal" Grid.IsSharedSizeScope="True">
-                                            <WrapPanel.Resources>
-                                                <Style TargetType="{x:Type StackPanel}" x:Key="InformationColumn">
-                                                    <Setter Property="Width" Value="460" />
-                                                    <Setter Property="Margin" Value="0,0,40,0" />
-                                                </Style>
-                                            </WrapPanel.Resources>
                                             <StackPanel Style="{StaticResource InformationColumn}">
                                                 <StackPanel Margin="0,0,0,20">
                                                     <StackPanel.Visibility>
@@ -570,7 +572,7 @@
                                 <StackPanel Grid.Row="4">
                                     <TextBlock Text="{x:Static localization:Strings.NetworkUsage}" Style="{StaticResource HeaderTextBlock}" />
                                     <WrapPanel Orientation="Horizontal" Grid.IsSharedSizeScope="True">
-                                        <StackPanel Width="460" Margin="0,0,40,0">
+                                        <StackPanel Style="{StaticResource InformationColumn}">
                                             <HeaderedContentControl Header="{x:Static localization:Strings.StartTime}" Style="{StaticResource ListDataGridDetailsRow}">
                                                 <TextBox Text="{Binding BandwidthStartTime, Mode=OneWay}"
                                                          Style="{StaticResource ListDataGridDetailsValueTextBox}" />
@@ -590,7 +592,7 @@
                                                          Style="{StaticResource ListDataGridDetailsValueTextBox}" />
                                             </HeaderedContentControl>
                                         </StackPanel>
-                                        <StackPanel Width="460" Margin="0,0,40,0">
+                                        <StackPanel Style="{StaticResource InformationColumn}">
                                             <HeaderedContentControl Header="{x:Static localization:Strings.TotalBytesReceived}" Style="{StaticResource ListDataGridDetailsRow}">
                                                 <TextBox Text="{Binding BandwidthTotalBytesReceived, Converter={StaticResource Bytes1000ToSizeConverter}, Mode=OneWay}"
                                                          ToolTip="{Binding BandwidthTotalBytesReceived, Converter={StaticResource BytesToExactStringConverter}}"
