@@ -220,7 +220,7 @@
                                     <TextBlock Grid.Column="0" Text="{x:Static localization:Strings.Details}"
                                                Style="{StaticResource HeaderTextBlock}" VerticalAlignment="Center" Margin="0" />
                                     <Button Grid.Column="1"
-                                            Click="ActionsButton_Click"
+                                            wpfHelpers:ContextMenuButtonHelper.OpenOnClick="True"
                                             Style="{StaticResource CleanButton}"
                                             ToolTip="{x:Static localization:Strings.Actions}">
                                         <Rectangle Style="{StaticResource ToolbarIconRectangle}">
@@ -689,7 +689,7 @@
                                         <Button Grid.Column="1"
                                                 Width="{Binding ElementName=ButtonReloadNetworkInterfaces, Path=ActualWidth}"
                                                 VerticalAlignment="Center" Margin="10,0,0,10"
-                                                Click="ActionsButton_Click"
+                                                wpfHelpers:ContextMenuButtonHelper.OpenOnClick="True"
                                                 Style="{StaticResource CleanButton}"
                                                 ToolTip="{x:Static localization:Strings.Actions}">
                                             <Rectangle Style="{StaticResource ToolbarIconRectangle}">

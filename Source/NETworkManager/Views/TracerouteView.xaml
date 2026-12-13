@@ -231,7 +231,7 @@
                                                        LastRefreshFormat="{Binding StatusTimeFormat}" />
             </StackPanel>
             <Button Grid.Column="2"
-                    Click="ActionsButton_Click"
+                    wpfHelpers:ContextMenuButtonHelper.OpenOnClick="True"
                     Style="{StaticResource ResourceKey=CleanButton}"
                     ToolTip="{x:Static Member=localization:Strings.Actions}"
                     Visibility="{Binding Path=Results.Count, Converter={StaticResource ResourceKey=IntNotZeroToVisibilityCollapsedConverter}}">

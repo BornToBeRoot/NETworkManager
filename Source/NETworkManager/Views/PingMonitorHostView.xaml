@@ -443,7 +443,7 @@
                                              wpfHelpers:SearchTextBoxHelper.EnterCommand="{Binding Path=ApplyHostsSearchCommand}"
                                              Style="{StaticResource ResourceKey=SearchTextBox}" />
                                     <Button Margin="10,0,0,0"
-                                            Click="ActionsButton_Click"
+                                            wpfHelpers:ContextMenuButtonHelper.OpenOnClick="True"
                                             Style="{StaticResource ResourceKey=CleanButton}"
                                             ToolTip="{x:Static Member=localization:Strings.Actions}">
                                         <Rectangle Style="{StaticResource ResourceKey=ToolbarIconRectangle}">
@@ -638,7 +638,7 @@
                                                                                     Grid.Column="4" Grid.Row="0"
                                                                                     HorizontalAlignment="Right"
                                                                                     Tag="{Binding Path=(CollectionViewGroup.Name)}"
-                                                                                    Click="ActionsButton_Click"
+                                                                                    wpfHelpers:ContextMenuButtonHelper.OpenOnClick="True"
                                                                                     Style="{StaticResource ResourceKey=CleanButton}"
                                                                                     ToolTip="{x:Static Member=localization:Strings.GroupActions}">
                                                                                 <Rectangle Width="16" Height="16">
