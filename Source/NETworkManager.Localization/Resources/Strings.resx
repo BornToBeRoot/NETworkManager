@@ -1192,9 +1192,6 @@ Profile files are not affected!</value>
   <data name="ShowCurrentApplicationTitle" xml:space="preserve">
     <value>Show current application title</value>
   </data>
-  <data name="ShowOnlyMostCommonQueryTypes" xml:space="preserve">
-    <value>Show only most common query types</value>
-  </data>
   <data name="ShowUnreachableIPAddressesAndPorts" xml:space="preserve">
     <value>Show unreachable IP addresses and ports</value>
   </data>

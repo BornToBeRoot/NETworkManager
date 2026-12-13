@@ -245,14 +245,6 @@ DNS class to use for the query.
 - `HS`
 - `IN`
 
-### Show only most common query types
-
-Only show the most common query types (`A`, `AAAA`, `ANY`, `CNAME`, `DNSKEY`, `MX`, `NS`, `PTR`, `SOA`, `SRV` and `TXT`) in the dropdown menu in the view. Otherwise all available query types are shown.
-
-**Type:** `Boolean`
-
-**Default:** `Enabled`
-
 ### Use only TCP
 
 Only use TCP for the DNS query. DNS uses UDP by default.

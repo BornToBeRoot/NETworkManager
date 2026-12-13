@@ -15080,15 +15080,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Show only most common query types.
-        /// </summary>
-        public static string ShowOnlyMostCommonQueryTypes {
-            get {
-                return ResourceManager.GetString("ShowOnlyMostCommonQueryTypes", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Show or hide the hosts with this status.
         /// </summary>
         public static string ShowOrHideHostsWithThisStatus {
