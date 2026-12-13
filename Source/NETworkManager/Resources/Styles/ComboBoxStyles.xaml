@@ -221,4 +221,75 @@
                        Visibility="{Binding Path=Description, Converter={StaticResource ComboBoxStringIsNotNullOrEmptyToVisibilityCollapsedConverter}}" />
         </StackPanel>
     </DataTemplate>
+
+    <!-- Network interface / Wi-Fi adapter of a tool (Network Interface, WiFi): one style for the items of the input row.
+         Background of the selected / hovered item like the lists (no accent). -->
+    <Style x:Key="InterfaceComboBoxItem" TargetType="{x:Type ComboBoxItem}" BasedOn="{StaticResource MahApps.Styles.ComboBoxItem}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBoxItem">
+                    <Grid Background="{TemplateBinding Background}"
+                          RenderOptions.ClearTypeHint="{TemplateBinding RenderOptions.ClearTypeHint}">
+                        <Border x:Name="Border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                        <Grid Margin="{TemplateBinding BorderThickness}">
+                            <ContentPresenter x:Name="contentPresenter"
+                                              Margin="{TemplateBinding Padding}"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                        </Grid>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Border" Property="Background"
+                                    Value="{DynamicResource Brushes.Control.Pressed}" />
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsSelected" Value="False" />
+                                <Condition Property="IsMouseOver" Value="True" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="Border" Property="Background"
+                                    Value="{DynamicResource Brushes.Control.MouseOver}" />
+                        </MultiTrigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="contentPresenter" Property="Opacity" Value=".55" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Interface ComboBox of the input row: status dot (green = up), name and description (gray) in two lines -->
+    <Style x:Key="InterfaceComboBox" TargetType="{x:Type ComboBox}" BasedOn="{StaticResource DefaultComboBox}">
+        <Setter Property="ItemContainerStyle" Value="{StaticResource InterfaceComboBoxItem}" />
+    </Style>
+
+    <!-- Items of a NetworkInterfaceInfo (Name, Description, IsOperational). StatusDot is defined later
+         (RectangleStyles.xaml), so it is a DynamicResource. -->
+    <DataTemplate x:Key="NetworkInterfaceComboBoxItemTemplate">
+        <Grid Margin="0,2,0,2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Ellipse x:Name="StatusDot" Grid.Column="0" Style="{DynamicResource StatusDot}" />
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="{Binding Path=Name}" TextTrimming="CharacterEllipsis" />
+                <TextBlock Text="{Binding Path=Description}"
+                           Foreground="{DynamicResource MahApps.Brushes.Gray5}"
+                           TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Path=IsOperational}" Value="True">
+                <Setter TargetName="StatusDot" Property="Tag" Value="{x:Static controls:StatusLevel.Success}" />
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
 </ResourceDictionary>
