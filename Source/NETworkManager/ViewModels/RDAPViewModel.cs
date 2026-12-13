@@ -335,7 +335,7 @@ public class RDAPViewModel : ViewModelBase
         try
         {
             _result = await RDAPClient.GetInstance().QueryAsync(query, GlobalStaticConfiguration.RDAP_CachePath,
-                TimeSpan.FromMilliseconds(SettingsManager.Current.RDAP_Timeout),
+                TimeSpan.FromSeconds(SettingsManager.Current.RDAP_Timeout),
                 SettingsManager.Current.RDAP_FollowReferral, _cancellationTokenSource.Token);
 
             List<RDAPObjectViewModel> results =
@@ -443,7 +443,7 @@ public class RDAPViewModel : ViewModelBase
             RDAPErrorKind.Network => string.Format(Strings.RDAPNetworkErrorX, ex.Message),
             // The timeout of the query (from the settings) is used for each request.
             RDAPErrorKind.Timeout => string.Format(Strings.RDAPTimeoutAfterXSeconds,
-                SettingsManager.Current.RDAP_Timeout / 1000.0),
+                SettingsManager.Current.RDAP_Timeout),
             _ => string.Format(Strings.RDAPHttpErrorX, serverMessage)
         };
     }
