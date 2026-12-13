@@ -59,6 +59,7 @@ public class DNSLookupViewModel : ViewModelBase
     // Input of the running lookup and of the baseline (the last completed lookup): only the same input is compared
     private string _lookupInput;
     private string _baselineInput;
+    private bool _isRenamingDNSServer;
     private Dictionary<string, List<DNSLookupRecordInfo>> _baseline;
 
     /// <summary>
@@ -114,7 +115,9 @@ public class DNSLookupViewModel : ViewModelBase
             field = value;
             OnPropertyChanged();
 
-            Repeat?.OnInputChanged();
+            // A renamed DNS server is the same input (see DNSServers_CollectionChanged)
+            if (!_isRenamingDNSServer)
+                Repeat?.OnInputChanged();
         }
     }
 
@@ -1018,11 +1021,45 @@ public class DNSLookupViewModel : ViewModelBase
 
                 if (_removedDNSServer != null && added != null && added.Id != Guid.Empty &&
                     added.Id == _removedDNSServer.Id && added.Name != _removedDNSServer.Name)
-                    DNSServer = NamedReferenceInput.ReplaceName(DNSServer, _removedDNSServer.Name, added.Name);
+                    RenameDNSServer(_removedDNSServer.Name, added.Name);
 
                 _removedDNSServer = null;
                 break;
         }
+    }
+
+    /// <summary>
+    /// Replaces the name of a renamed DNS server in the input. Not a change of the input: the last used input (new tabs,
+    /// see DNSLookupSettingsViewModel) isn't changed, the repetition goes on and the lookup is still compared with the
+    /// previous one.
+    /// </summary>
+    private void RenameDNSServer(string oldName, string newName)
+    {
+        var oldInput = DNSServer;
+        var newInput = NamedReferenceInput.ReplaceName(oldInput, oldName, newName);
+
+        if (newInput == oldInput)
+            return;
+
+        var isLoading = _isLoading;
+
+        _isLoading = true;
+        _isRenamingDNSServer = true;
+
+        DNSServer = newInput;
+
+        _isRenamingDNSServer = false;
+        _isLoading = isLoading;
+
+        // Same format as in QueryAsync
+        var oldLookupInput = $"{Host}|{oldInput}|{QueryType}";
+        var newLookupInput = $"{Host}|{newInput}|{QueryType}";
+
+        if (_lookupInput == oldLookupInput)
+            _lookupInput = newLookupInput;
+
+        if (_baselineInput == oldLookupInput)
+            _baselineInput = newLookupInput;
     }
 
     /// <summary>
