@@ -14,7 +14,6 @@ using NETworkManager.Views;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -801,33 +800,16 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     }
 
     /// <summary>
-    /// Gets the command to open the host in another application (e.g. Port Scanner, Remote Desktop).
+    /// Gets the host for the "Open in" menu: the hostname (without a trailing dot from DNS), the IP address, the port of a
+    /// TCP / HTTP host for the Port Scanner and the URL of an HTTP host for the Web Console (disabled for other hosts).
     /// </summary>
-    public ICommand RedirectDataToApplicationCommand => new RelayCommand(RedirectDataToApplicationAction);
-
-    private void RedirectDataToApplicationAction(object name)
+    public OpenInTarget OpenInTarget => new()
     {
-        if (name is not ApplicationName applicationName)
-            return;
-
-        // The hostname (without a trailing dot from DNS), otherwise the IP address
-        var host = DNSClientHelper.SanitizeHostname(Hostname) is { Length: > 0 } hostname
-            ? hostname
-            : ShownIPAddress?.ToString();
-
-        // A TCP host opens the Port Scanner with its port, an HTTP host with the port of its URL; an HTTP host opens the
-        // Web Console with its URL
-        NavigationManager.Open(applicationName switch
-        {
-            ApplicationName.WebConsole when Url != null => new ApplicationRequest(applicationName)
-                { Target = Url.AbsoluteUri },
-            ApplicationName.PortScanner when Method == HostMonitorMethod.TCP => new PortScannerRequest
-                { Target = host, Ports = Port.ToString(CultureInfo.InvariantCulture) },
-            ApplicationName.PortScanner when Url != null => new PortScannerRequest
-                { Target = host, Ports = Url.Port.ToString(CultureInfo.InvariantCulture) },
-            _ => new ApplicationRequest(applicationName) { Target = host }
-        });
-    }
+        IPAddress = ShownIPAddress?.ToString(),
+        Hostname = DNSClientHelper.SanitizeHostname(Hostname) is { Length: > 0 } hostname ? hostname : null,
+        Port = Method == HostMonitorMethod.TCP ? Port : Url?.Port,
+        Url = Url?.AbsoluteUri
+    };
 
     /// <summary>
     /// Gets the command to export the ping monitoring results of this host.

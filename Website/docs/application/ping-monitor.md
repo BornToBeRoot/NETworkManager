@@ -103,8 +103,7 @@ Right-click a host (not the chart):
 | Action | Description |
 | ------ | ----------- |
 | **Pause** / **Resume**, **Close** | Pauses / resumes or removes the host |
-| **Port Scanner**, **Traceroute**, **DNS Lookup**, **Remote Desktop**, **PowerShell**, **PuTTY**, **TigerVNC** | Opens the host (hostname, otherwise IP address) in the tool (the Port Scanner with the port of a TCP host or of the URL) |
-| **Web Console** | Opens the URL of an HTTP(S) host in the Web Console |
+| **Open in** | Opens the host (hostname, otherwise IP address) in another tool: the Port Scanner with the port of a TCP host or of the URL, the Web Console with the URL of an HTTP(S) host (disabled for other hosts). **DNS Lookup** looks up the IP address (`PTR`) or the hostname, **RDAP** queries the registration data of the IP address or the registered domain of the hostname |
 | **Copy** | Copies a value to the clipboard (also the URL of an HTTP(S) host, minimum, average, maximum time and jitter) |
 | **Export...** | Exports the pings of the host (see [History (hours)](#history-hours)) to a file, see [Export format](../faq/export-format.md) |
 
