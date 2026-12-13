@@ -192,6 +192,88 @@ public class DNSLookupViewModel : ViewModelBase
     public ICollectionView ResultsView { get; }
 
     /// <summary>
+    /// Expanded / collapsed state of the DNS servers and queries (groups), kept while the results are rebuilt.
+    /// </summary>
+    public GroupExpanderStateStore GroupExpanderStateStore { get; } = new();
+
+    /// <summary>
+    /// Delays filtering the results while the user is typing (see <see cref="Search"/>).
+    /// </summary>
+    private readonly SearchDelay _searchDelay;
+
+    /// <summary>
+    /// Gets or sets the search text for filtering the results (domain name, type, result, query, DNS server).
+    /// </summary>
+    public string Search
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+
+            _searchDelay.Restart();
+
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets the command to filter the results right away (Enter in the search box).
+    /// </summary>
+    public ICommand ApplySearchCommand => _searchDelay.ApplyCommand;
+
+    /// <summary>
+    /// A lookup was started in this tab (the counters are shown).
+    /// </summary>
+    public bool HasLookup
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Number of records of the lookup.
+    /// </summary>
+    public int RecordCount
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Number of queries without records (error, timeout, no records) of the lookup.
+    /// </summary>
+    public int ErrorCount
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
     /// Gets or sets the selected lookup result.
     /// </summary>
     public DNSLookupRecordInfo SelectedResult
@@ -319,11 +401,24 @@ public class DNSLookupViewModel : ViewModelBase
         SettingsManager.Current.DNSLookup_DNSServers.CollectionChanged += DNSServers_CollectionChanged;
 
         ResultsView = CollectionViewSource.GetDefaultView(Results);
+        // Two levels: DNS server -> query -> records
         ResultsView.GroupDescriptions.Add(new PropertyGroupDescription(nameof(DNSLookupRecordInfo.NameServerAsString)));
+        ResultsView.GroupDescriptions.Add(new PropertyGroupDescription(nameof(DNSLookupRecordInfo.QueryGroup)));
 
         // DNS servers and queries in the order of the input, records in the order of the answer - results are added
         // in the order the queries finish (a column sorts the records of each query, see DNSLookupView.DataGrid_OnSorting)
         ((ListCollectionView)ResultsView).CustomSort = DNSLookupResultSort.Create();
+
+        // Records don't change after they were added, no live filtering needed
+        ResultsView.Filter = o =>
+        {
+            if (string.IsNullOrEmpty(Search))
+                return true;
+
+            return o is DNSLookupRecordInfo info && DNSLookupResultFilter.Matches(info, Search);
+        };
+
+        _searchDelay = new SearchDelay(GlobalStaticConfiguration.SearchDispatcherTimerTimeSpan, () => ResultsView.Refresh());
 
         LoadSettings();
 
@@ -405,6 +500,30 @@ public class DNSLookupViewModel : ViewModelBase
     }
 
     /// <summary>
+    /// Gets the command to copy a value of the selected records (one line per value, in the order shown).
+    /// Parameter: <c>DomainName</c>, <c>Result</c> or <c>Query</c>.
+    /// </summary>
+    public ICommand CopySelectedResultsCommand => new RelayCommand(CopySelectedResultsAction);
+
+    private void CopySelectedResultsAction(object parameter)
+    {
+        Func<DNSLookupRecordInfo, string> selector = parameter switch
+        {
+            "DomainName" => x => x.DomainName,
+            "Result" => x => x.Result,
+            "Query" => x => x.Query,
+            _ => null
+        };
+
+        if (selector == null)
+            return;
+
+        ClipboardHelper.SetClipboard(string.Join(Environment.NewLine,
+            ResultsView.GetSelectedItemsInViewOrder<DNSLookupRecordInfo>(SelectedResults).Select(selector)
+                .Where(x => !string.IsNullOrEmpty(x)).Distinct()));
+    }
+
+    /// <summary>
     /// Gets the command to export the results.
     /// </summary>
     public ICommand ExportCommand => new RelayCommand(_ => ExportAction());
@@ -444,6 +563,13 @@ public class DNSLookupViewModel : ViewModelBase
         try
         {
             Results.Clear();
+
+            HasLookup = true;
+            RecordCount = 0;
+            ErrorCount = 0;
+
+            // A new lookup starts with all groups expanded
+            GroupExpanderStateStore.LoadState(null);
 
             DragablzTabItem.SetTabHeader(_tabId, Host);
 
@@ -707,7 +833,11 @@ public class DNSLookupViewModel : ViewModelBase
     private void DNSLookup_RecordReceived(object sender, DNSLookupRecordReceivedArgs e)
     {
         Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal,
-            new Action(delegate { Results.Add(e.Args); }));
+            new Action(delegate
+            {
+                Results.Add(e.Args);
+                RecordCount++;
+            }));
     }
 
     /// <summary>
@@ -716,7 +846,11 @@ public class DNSLookupViewModel : ViewModelBase
     private void DNSLookup_LookupError(object sender, DNSLookupErrorArgs e)
     {
         Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal,
-            new Action(() => AppendStatusMessage(GetErrorMessage(e))));
+            new Action(() =>
+            {
+                ErrorCount++;
+                AppendStatusMessage(GetErrorMessage(e));
+            }));
     }
 
     /// <summary>

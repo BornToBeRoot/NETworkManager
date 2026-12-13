@@ -85,6 +85,11 @@ public class DNSLookupRecordInfo
     public int QueryIndex { get; init; }
 
     /// <summary>
+    ///     Group of the query in the result (the same query of another DNS server is another group).
+    /// </summary>
+    public string QueryGroup => $"{ServerIndex}:{QueryIndex}";
+
+    /// <summary>
     ///     Position of the record in the answer of the DNS server (e.g. a CNAME before the address it points to).
     /// </summary>
     public int RecordIndex { get; init; }

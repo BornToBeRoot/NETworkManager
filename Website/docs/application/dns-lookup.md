@@ -65,12 +65,16 @@ A pasted URL (e.g. `https://borntoberoot.net/docs`) is converted to its host.
 
 A running lookup can be canceled with **Cancel** or `Esc`.
 
+The records are grouped by DNS server and host, in the order of the input; the records of a host are in the order of the answer (e.g. a `CNAME` before the addresses it points to). A click on a column header sorts the records of each host. The number of records and errors is shown next to **Result**, the search filters the records by domain name, type, result, host or DNS server.
+
 ### Context menu
 
 | Action        | Description                                      |
 | ------------- | ------------------------------------------------ |
-| **Copy**      | Copies the selected information to the clipboard |
+| **Copy**      | Copies a value of the selected record to the clipboard; with several records selected the domain names or results (one per line) |
 | **Export...** | Exports the results shown (all or the selected ones) to a file in the order shown, see [Export format](../faq/export-format.md) |
+
+The header of a DNS server copies its IP address or hostname, the header of a host copies the host.
 
 ## Run command
 

@@ -17699,6 +17699,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} errors.
+        /// </summary>
+        public static string XErrors {
+            get {
+                return ResourceManager.GetString("XErrors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0} (expired).
         /// </summary>
         public static string XExpired {
@@ -17794,6 +17803,15 @@ namespace NETworkManager.Localization.Resources {
         public static string XPoweredBy {
             get {
                 return ResourceManager.GetString("XPoweredBy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} records.
+        /// </summary>
+        public static string XRecords {
+            get {
+                return ResourceManager.GetString("XRecords", resourceCulture);
             }
         }
         

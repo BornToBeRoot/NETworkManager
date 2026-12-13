@@ -96,6 +96,8 @@
     <Style x:Key="ListDataGridGroupExpander" TargetType="{x:Type Expander}">
         <Setter Property="IsExpanded" Value="True" />
         <Setter Property="Margin" Value="0,0,0,6" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Window.Background}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Expander}">
@@ -108,10 +110,11 @@
                                 <ControlTemplate TargetType="{x:Type ToggleButton}">
                                     <!-- At least as high as the rows below (MinRowHeight 36 of ListDataGrid) -->
                                     <Border MinHeight="40"
-                                            Background="{DynamicResource MahApps.Brushes.Window.Background}"
+                                            Background="{Binding Background, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Expander}}}"
                                             BorderBrush="{DynamicResource Brushes.Surface.Border}"
                                             BorderThickness="0,0,0,1">
-                                        <Grid>
+                                        <!-- Padding of the expander: indent of a group inside a group (see ListDataGridSubGroupExpander) -->
+                                        <Grid Margin="{Binding Padding, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Expander}}}">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="32" />
                                                 <ColumnDefinition Width="*" />
@@ -151,6 +154,15 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+    </Style>
+
+    <!-- Group inside a group (e.g. the queries of a DNS server in the DNS Lookup): like a row, indented by the chevron
+         column of the outer group, without its own background and gap. The rows below need an empty first column of
+         64 (two chevron columns) -->
+    <Style x:Key="ListDataGridSubGroupExpander" TargetType="{x:Type Expander}" BasedOn="{StaticResource ListDataGridGroupExpander}">
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Padding" Value="32,0,0,0" />
+        <Setter Property="Background" Value="Transparent" />
     </Style>
 
     <!-- Details of a row: no box of their own (part of the row), starting after the chevron column -->

@@ -6158,4 +6158,10 @@ Do you want to close all hosts?</value>
   <data name="ShowLess" xml:space="preserve">
     <value>Show less</value>
   </data>
+  <data name="XRecords" xml:space="preserve">
+    <value>{0} records</value>
+  </data>
+  <data name="XErrors" xml:space="preserve">
+    <value>{0} errors</value>
+  </data>
 </root>
