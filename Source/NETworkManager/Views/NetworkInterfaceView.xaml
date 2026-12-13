@@ -36,7 +36,6 @@
         <converters:Bytes1000ToSizeConverter x:Key="Bytes1000ToSizeConverter" />
         <converters:BytesToExactStringConverter x:Key="BytesToExactStringConverter" />
         <converters:BandwidthBytesToSpeedConverter x:Key="BandwidthBytesToSpeedConverter" />
-        <converters:IPAddressArrayToStringConverter x:Key="IPAddressArrayToStringConverter" />
         <converters:IPAddressSubnetmaskTupleArrayToStringConverter
             x:Key="IPAddressSubnetmaskTupleArrayToStringConverter" />
         <converters:IntNotZeroToVisibilityCollapsedConverter x:Key="IntNotZeroToVisibilityCollapsedConverter" />
@@ -46,6 +45,36 @@
         <converters:PhysicalAddressToStringConverter x:Key="PhysicalAddressToStringConverter" />
         <converters:ValidateNetworkInterfaceConfigConverter x:Key="ValidateNetworkInterfaceConfigConverter" />
         <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />
+        <converters:IPAddressToOpenInTargetConverter x:Key="IPAddressToOpenInTargetConverter" />
+        <converters:IPAddressSubnetmaskTupleToStringConverter x:Key="IPAddressSubnetmaskTupleToStringConverter" />
+        <!-- Address of the information (one per line): open it in another tool or copy it. One menu per address
+             (x:Shared), the target is the address of the line. -->
+        <ContextMenu x:Key="AddressContextMenu" x:Shared="False" MinWidth="150">
+            <internalControls:OpenInMenuItem Source="NetworkInterface"
+                                             Target="{Binding Converter={StaticResource IPAddressToOpenInTargetConverter}}" />
+            <Separator />
+            <MenuItem Header="{x:Static localization:Strings.Copy}" Command="Copy">
+                <MenuItem.Icon>
+                    <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                        <Rectangle.OpacityMask>
+                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Copy}" />
+                        </Rectangle.OpacityMask>
+                    </Rectangle>
+                </MenuItem.Icon>
+            </MenuItem>
+        </ContextMenu>
+        <DataTemplate x:Key="AddressTemplate">
+            <TextBox Text="{Binding Mode=OneWay}"
+                     Style="{StaticResource ListDataGridDetailsValueTextBox}"
+                     FontFamily="{StaticResource Fonts.Family.Mono}"
+                     ContextMenu="{StaticResource AddressContextMenu}" />
+        </DataTemplate>
+        <DataTemplate x:Key="IPv4AddressTemplate">
+            <TextBox Text="{Binding Converter={StaticResource IPAddressSubnetmaskTupleToStringConverter}, Mode=OneWay}"
+                     Style="{StaticResource ListDataGridDetailsValueTextBox}"
+                     FontFamily="{StaticResource Fonts.Family.Mono}"
+                     ContextMenu="{StaticResource AddressContextMenu}" />
+        </DataTemplate>
         <DataTemplate x:Key="NetworkInterfaceProfileItemTemplate" DataType="{x:Type profiles:ProfileInfo}">
             <Grid Background="Transparent">
                 <Grid.ToolTip>
@@ -299,17 +328,17 @@
                                                     </StackPanel.Visibility>
                                                     <TextBlock Text="{x:Static localization:Strings.IPv4}" Style="{StaticResource ListDataGridDetailsSectionTextBlock}" />
                                                     <HeaderedContentControl Header="{x:Static localization:Strings.IPv4Address}" Style="{StaticResource ListDataGridDetailsRow}">
-                                                        <TextBox Text="{Binding SelectedNetworkInterface.IPv4Address, Converter={StaticResource IPAddressSubnetmaskTupleArrayToStringConverter}}" Style="{StaticResource ListDataGridDetailsValueTextBox}" FontFamily="{StaticResource Fonts.Family.Mono}" />
+                                                        <ItemsControl ItemsSource="{Binding SelectedNetworkInterface.IPv4Address}" ItemTemplate="{StaticResource IPv4AddressTemplate}" Focusable="False" />
                                                     </HeaderedContentControl>
                                                     <HeaderedContentControl Header="{x:Static localization:Strings.IPv4DefaultGateway}" Style="{StaticResource ListDataGridDetailsRow}">
-                                                        <TextBox Text="{Binding SelectedNetworkInterface.IPv4Gateway, Converter={StaticResource IPAddressArrayToStringConverter}}" Style="{StaticResource ListDataGridDetailsValueTextBox}" FontFamily="{StaticResource Fonts.Family.Mono}" />
+                                                        <ItemsControl ItemsSource="{Binding SelectedNetworkInterface.IPv4Gateway}" ItemTemplate="{StaticResource AddressTemplate}" Focusable="False" />
                                                     </HeaderedContentControl>
                                                     <HeaderedContentControl Header="{x:Static localization:Strings.DHCPEnabled}" Style="{StaticResource ListDataGridDetailsRow}">
                                                         <TextBox Text="{Binding SelectedNetworkInterface.DhcpEnabled, Converter={StaticResource BooleanToStringConverter}}" Style="{StaticResource ListDataGridDetailsValueTextBox}" />
                                                     </HeaderedContentControl>
                                                     <HeaderedContentControl Header="{x:Static localization:Strings.DHCPServer}" Style="{StaticResource ListDataGridDetailsRow}"
                                                                             Visibility="{Binding SelectedNetworkInterface.DhcpEnabled, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
-                                                        <TextBox Text="{Binding SelectedNetworkInterface.DhcpServer, Converter={StaticResource IPAddressArrayToStringConverter}}" Style="{StaticResource ListDataGridDetailsValueTextBox}" FontFamily="{StaticResource Fonts.Family.Mono}" />
+                                                        <ItemsControl ItemsSource="{Binding SelectedNetworkInterface.DhcpServer}" ItemTemplate="{StaticResource AddressTemplate}" Focusable="False" />
                                                     </HeaderedContentControl>
                                                     <HeaderedContentControl Header="{x:Static localization:Strings.DHCPLeaseObtained}" Style="{StaticResource ListDataGridDetailsRow}"
                                                                             Visibility="{Binding SelectedNetworkInterface.DhcpEnabled, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
@@ -331,13 +360,13 @@
                                                     </StackPanel.Visibility>
                                                     <TextBlock Text="{x:Static localization:Strings.IPv6}" Style="{StaticResource ListDataGridDetailsSectionTextBlock}" />
                                                     <HeaderedContentControl Header="{x:Static localization:Strings.IPv6AddressLinkLocal}" Style="{StaticResource ListDataGridDetailsRow}">
-                                                        <TextBox Text="{Binding SelectedNetworkInterface.IPv6AddressLinkLocal, Converter={StaticResource IPAddressArrayToStringConverter}}" Style="{StaticResource ListDataGridDetailsValueTextBox}" FontFamily="{StaticResource Fonts.Family.Mono}" />
+                                                        <ItemsControl ItemsSource="{Binding SelectedNetworkInterface.IPv6AddressLinkLocal}" ItemTemplate="{StaticResource AddressTemplate}" Focusable="False" />
                                                     </HeaderedContentControl>
                                                     <HeaderedContentControl Header="{x:Static localization:Strings.IPv6Address}" Style="{StaticResource ListDataGridDetailsRow}">
-                                                        <TextBox Text="{Binding SelectedNetworkInterface.IPv6Address, Converter={StaticResource IPAddressArrayToStringConverter}}" Style="{StaticResource ListDataGridDetailsValueTextBox}" FontFamily="{StaticResource Fonts.Family.Mono}" />
+                                                        <ItemsControl ItemsSource="{Binding SelectedNetworkInterface.IPv6Address}" ItemTemplate="{StaticResource AddressTemplate}" Focusable="False" />
                                                     </HeaderedContentControl>
                                                     <HeaderedContentControl Header="{x:Static localization:Strings.IPv6DefaultGateway}" Style="{StaticResource ListDataGridDetailsRow}">
-                                                        <TextBox Text="{Binding SelectedNetworkInterface.IPv6Gateway, Converter={StaticResource IPAddressArrayToStringConverter}}" Style="{StaticResource ListDataGridDetailsValueTextBox}" FontFamily="{StaticResource Fonts.Family.Mono}" />
+                                                        <ItemsControl ItemsSource="{Binding SelectedNetworkInterface.IPv6Gateway}" ItemTemplate="{StaticResource AddressTemplate}" Focusable="False" />
                                                     </HeaderedContentControl>
                                                 </StackPanel>
                                                 <StackPanel Margin="0,0,0,20">
@@ -354,7 +383,7 @@
                                                         <TextBox Text="{Binding SelectedNetworkInterface.DNSSuffix}" Style="{StaticResource ListDataGridDetailsValueTextBox}" FontFamily="{StaticResource Fonts.Family.Mono}" />
                                                     </HeaderedContentControl>
                                                     <HeaderedContentControl Header="{x:Static localization:Strings.DNSServers}" Style="{StaticResource ListDataGridDetailsRow}">
-                                                        <TextBox Text="{Binding SelectedNetworkInterface.DNSServer, Converter={StaticResource IPAddressArrayToStringConverter}}" Style="{StaticResource ListDataGridDetailsValueTextBox}" FontFamily="{StaticResource Fonts.Family.Mono}" />
+                                                        <ItemsControl ItemsSource="{Binding SelectedNetworkInterface.DNSServer}" ItemTemplate="{StaticResource AddressTemplate}" Focusable="False" />
                                                     </HeaderedContentControl>
                                                 </StackPanel>
                                             </StackPanel>
