@@ -234,9 +234,11 @@ Desktop, PuTTY, PowerShell, TigerVNC, WebView2) can't be animated, clipped or pu
   link. Keep it short and simple - users skim it:
   - One line per change, usually one sentence (at most two), written for users: what changed and why it matters, not
     how it was implemented (no thread counts, internal class names, timings, translation details).
-  - Merge related changes into one entry (several fixes of one area, the same change in several tools); a merged entry
-    keeps all its PR / commit links. Prefer merging over dropping.
-  - Put an entry under the tool it affects (`**Tool**` heading), changes of several tools at the top of the section.
+  - Merge related changes of one tool into one entry (e.g. several fixes of one area); a merged entry keeps all its PR /
+    commit links. Prefer merging over dropping.
+  - Put an entry under the tool it affects (`**Tool**` heading). A change in several tools gets an entry under each
+    tool (don't list several tools in one entry); only changes of the whole application (e.g. all host inputs, all
+    dialogs) go at the top of the section.
   - Breaking changes keep every fact users need to adapt (renamed settings, export columns / keys, changed formats).
   - Link the docs (`See [Section](../application/<tool>.md#anchor)`) only for new features or settings, with existing
     anchors.
