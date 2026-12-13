@@ -315,6 +315,30 @@
                          Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}"
                          wpfHelpers:SearchTextBoxHelper.EnterCommand="{Binding ApplySearchCommand}"
                          Style="{StaticResource SearchTextBox}" />
+                <!-- Actions on the whole list (the row context menu has the actions on the selected rows) -->
+                <Button wpfHelpers:ContextMenuButtonHelper.OpenOnClick="True"
+                        Style="{StaticResource CleanButton}"
+                        ToolTip="{x:Static localization:Strings.Actions}"
+                        Margin="10,0,0,0">
+                    <Rectangle Style="{StaticResource ToolbarIconRectangle}">
+                        <Rectangle.OpacityMask>
+                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=EllipsisVertical}" />
+                        </Rectangle.OpacityMask>
+                    </Rectangle>
+                    <Button.ContextMenu>
+                        <ContextMenu Style="{StaticResource DefaultContextMenu}" MinWidth="150">
+                            <MenuItem Header="{x:Static localization:Strings.ExportDots}" Command="{Binding ExportCommand}">
+                                <MenuItem.Icon>
+                                    <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                                        <Rectangle.OpacityMask>
+                                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=FileOutput}" />
+                                        </Rectangle.OpacityMask>
+                                    </Rectangle>
+                                </MenuItem.Icon>
+                            </MenuItem>
+                        </ContextMenu>
+                    </Button.ContextMenu>
+                </Button>
             </StackPanel>
         </icons:ResultHeaderPanel>
         <controls:MultiSelectDataGrid x:Name="DataGridResults"
