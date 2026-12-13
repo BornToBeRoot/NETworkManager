@@ -257,12 +257,22 @@ public sealed class DNSLookup
                 return;
             }
 
-            // Get the dns server hostname for some additional information
+            // Get the dns server hostname for some additional information (optional, without retries: a DNS server
+            // that doesn't answer PTR queries, e.g. an authoritative one, delays the results by one timeout at most)
             var dnsServerHostName = string.Empty;
 
             try
             {
-                var result = await lookupClient.QueryReverseAsync(dnsServer.Address, token);
+                var reverseLookupClient = new LookupClient(new LookupClientOptions(dnsServer)
+                {
+                    UseTcpOnly = _settings.UseTCPOnly,
+                    UseCache = false,
+                    Recursion = _settings.Recursion,
+                    Timeout = _settings.Timeout,
+                    Retries = 0
+                });
+
+                var result = await reverseLookupClient.QueryReverseAsync(dnsServer.Address, token);
 
                 if (!result.HasError)
                 {
