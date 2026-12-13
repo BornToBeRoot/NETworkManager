@@ -173,6 +173,7 @@ Release date: **xx.xx.2026**
 
 - Fixed records of some types (e.g. `HTTPS`, `HINFO`, `RRSIG`) being dropped without a message, so a lookup could end with an empty result; they are shown with their data now, in the order of the answer.
 - Fixed the lookup getting stuck (no **Query** button, read-only input) after an unexpected error, e.g. when the DNS servers of Windows couldn't be read; the error is shown.
+- Fixed records and errors of a lookup appearing in the next lookup when it was started right away.
 
 **About**
 

@@ -648,7 +648,10 @@ public class DNSLookupViewModel : ViewModelBase
     /// </summary>
     private void DNSLookup_LookupComplete(object sender, EventArgs e)
     {
-        IsRunning = false;
+        // Queued like the records and errors of the lookup (same priority), so they are all shown before the lookup
+        // ends - otherwise a new lookup started right away would clear the results first and get the old ones after.
+        Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal,
+            new Action(() => IsRunning = false));
     }
 
     #endregion
