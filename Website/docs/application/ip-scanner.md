@@ -136,7 +136,7 @@ Values arrive one after another while the scan is running:
 
 A column you sorted by is not sorted again for values that arrive later, click the header again. Sorted by **Time** or **MAC address**, hosts without a value are always at the end; hosts with the same value are sorted by IP address.
 
-The search box right of the **Result** header filters the results by IP address, hostname (DNS, mDNS, NetBIOS), MAC address, vendor, role, OS (guess), web page (title, headers, realm, redirect target, certificate), SNMP values, Windows values (operating system, version number, edition, computer name, domain, description, logged-on users) and open ports (number or service), also while the scan is running. **Export...** > all exports the filtered results; the up / down counters always count all hosts. Results can also be exported while the scan is running, values that are still `...` are exported as empty values.
+The search box right of the **Result** header filters the results by IP address, hostname (DNS, mDNS, NetBIOS), MAC address, vendor, role, OS (guess), web page (title, headers, realm, redirect target, certificate), SNMP values, Windows values (operating system, version number, edition, computer name, domain, description, logged-on users) and open ports (number or service), also while the scan is running. **Export...** > all exports the filtered results; the up / down counters always count all hosts. Results can also be exported while the scan is running, values that are still `...` are exported as empty values. The **⋮** right of the search box has **Expand all** / **Collapse all** and **Export...** for the whole list (export is disabled while nothing is shown).
 
 ### Changes since the last scan
 
@@ -160,7 +160,7 @@ The repetition stops when a scan is canceled, the input is changed (also while a
 
 ### Row details
 
-Expand a row with the chevron in front of it to see all values of the host, or all rows with **Expand all** in the context menu of a row ([Expand host view](#expand-host-view) expands the rows of new hosts):
+Expand a row with the chevron in front of it to see all values of the host, or all rows with **Expand all** in the **⋮** menu right of the search box or the context menu of a row ([Expand host view](#expand-host-view) expands the rows of new hosts):
 
 | Ping details | Ports | Windows | Web | NetBIOS |
 | ------------ | ----- | ------- | --- | ------- |
@@ -314,7 +314,7 @@ Show the scan result for all IP addresses and ports including the ones that are 
 
 ### Expand host view
 
-Show the [row details](#row-details) of every host that is added to the result (the default of new rows). The rows already shown keep their state: use **Expand all** / **Collapse all** in the context menu of a row.
+Show the [row details](#row-details) of every host that is added to the result (the default of new rows). The rows already shown keep their state: use **Expand all** / **Collapse all** in the **⋮** menu of the result or the context menu of a row.
 
 **Type:** `Boolean`
 

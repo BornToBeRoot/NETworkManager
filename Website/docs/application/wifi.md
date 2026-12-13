@@ -45,6 +45,7 @@ Starting with Windows 11 24H2, you must allow access to the Wi-Fi adapter: open 
 | **Refresh**                   | Scans the networks again (`F5`). Not available while **Update every** is enabled.                                                                                                                                         |
 | **2.4 GHz** / **5 GHz** / **6 GHz** | Show or hide the networks of a band (saved).                                                                                                                                                                                       |
 | Search                        | Filters the networks by SSID (`Hidden Network` for hidden networks), security, frequency, channel, BSSID (MAC address), vendor, PHY kind and the change since the last scan. Case-insensitive, after a short delay while typing (`Enter` filters right away). |
+| **⋮**                         | **Export...** of the networks shown, see [Export](#export) (disabled while no network is shown). |
 
 A refresh (manual, automatic or after connecting) keeps the networks and the selected network visible while scanning (the refresh icon spins). If a refresh fails, the networks of the last scan stay and the error is shown below them.
 
