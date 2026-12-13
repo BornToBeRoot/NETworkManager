@@ -170,7 +170,9 @@ Reference: `HostsFileEditorView.xaml`, `FirewallView.xaml`.
   `WarnToolTip`, `ErrorToolTip` (`ToolTipStyles.xaml`, `RectangleStyles.xaml`).
 - Status messages: `StatusMessageText` (`Text`, `Level` = `StatusLevel`: icon + color), shown via
   `IsStatusMessageDisplayed`; the view model sets `StatusMessageLevel` with every message (appended messages:
-  `StatusLevel.MostSevere`). Never the accent color for messages.
+  `StatusLevel.MostSevere`). Never the accent color for messages. Long messages (more than `MaxLines`, default 5
+  lines) show the first lines and a "Show x more" / "Show less" link (scrolls when expanded); reset when the
+  message is cleared. Tools that append one line per host / server rely on it instead of their own limit.
 
 ## Layout
 

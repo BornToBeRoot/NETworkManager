@@ -6152,4 +6152,10 @@ Do you want to close all hosts?</value>
   <data name="ShowOrHideHostsWithThisStatus" xml:space="preserve">
     <value>Show or hide the hosts with this status</value>
   </data>
+  <data name="ShowXMore" xml:space="preserve">
+    <value>Show {0} more</value>
+  </data>
+  <data name="ShowLess" xml:space="preserve">
+    <value>Show less</value>
+  </data>
 </root>

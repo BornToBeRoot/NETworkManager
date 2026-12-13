@@ -15044,6 +15044,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Show less.
+        /// </summary>
+        public static string ShowLess {
+            get {
+                return ResourceManager.GetString("ShowLess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Show local licenses.
         /// </summary>
         public static string ShowLocalLicenses {
@@ -15157,6 +15166,15 @@ namespace NETworkManager.Localization.Resources {
         public static string ShowWindowContentsWhileDragging {
             get {
                 return ResourceManager.GetString("ShowWindowContentsWhileDragging", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show {0} more.
+        /// </summary>
+        public static string ShowXMore {
+            get {
+                return ResourceManager.GetString("ShowXMore", resourceCulture);
             }
         }
         

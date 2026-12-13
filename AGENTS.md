@@ -158,7 +158,8 @@ Windows have rounded corners on Windows 11 (`WindowCornerHelper.RoundCorners`).
 - Empty areas: `EmptyStateMessage` (`Icon`, `Text`); loading texts stay `MessageTextBlock`. Not elevated:
   `AdminNotice` (`*AdminMessage` + restart button) below the list.
 - Status messages below the input: `StatusMessageText` (`Text`, `Level` = `StatusLevel`); the view model sets
-  `StatusMessageLevel` with every `StatusMessage`. Never the accent color for messages.
+  `StatusMessageLevel` with every `StatusMessage`. Never the accent color for messages. More than `MaxLines` (5)
+  lines (e.g. one error per host) collapse to a "Show x more" link - append one line per error, don't cap it yourself.
 - Template copies of MahApps / SimpleChildWindow (keep in sync when updating these packages): ComboBox toggle, ToolTip,
   ContextMenu / submenu, scrollbar thumb, `DefaultChildWindowTemplate`, `MahApps.Styles.DataGridRow`.
 
