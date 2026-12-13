@@ -16,7 +16,8 @@
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
         <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
     </UserControl.Resources>
-    <Expander Style="{StaticResource PingMonitorExpander}"
+    <Expander x:Name="HostExpander"
+              Style="{StaticResource PingMonitorExpander}"
               ContextMenuOpening="Expander_ContextMenuOpening"
               IsExpanded="{Binding ExpandHostView}"
               BorderThickness="1,1,1,1"
@@ -153,6 +154,8 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="10" />
                     <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <Rectangle Grid.Column="0" Grid.Row="0"
                            Width="24" Height="24"
@@ -283,7 +286,30 @@
                         </Rectangle.Style>
                     </Rectangle>
                 </Button>
+                <!-- Actions of the host: opens the context menu of the card (Pause / Resume, Close, Copy, Export) -->
                 <Button Grid.Column="12" Grid.Row="0"
+                        Click="ActionsButton_Click"
+                        Style="{StaticResource CleanButton}"
+                        ToolTip="{x:Static localization:Strings.Actions}">
+                    <Rectangle Width="16" Height="16">
+                        <Rectangle.OpacityMask>
+                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=EllipsisVertical}" />
+                        </Rectangle.OpacityMask>
+                        <Rectangle.Style>
+                            <Style TargetType="{x:Type Rectangle}">
+                                <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray3}" />
+                                <Style.Triggers>
+                                    <DataTrigger
+                                        Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsMouseOver}"
+                                        Value="True">
+                                        <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Rectangle.Style>
+                    </Rectangle>
+                </Button>
+                <Button Grid.Column="14" Grid.Row="0"
                         Command="{Binding CloseCommand}"
                         Style="{StaticResource CleanButton}"
                         ToolTip="{x:Static localization:Strings.Close}">

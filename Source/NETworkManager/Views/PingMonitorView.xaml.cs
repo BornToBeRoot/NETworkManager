@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Net;
+using System.Windows;
 using System.Windows.Controls;
 using NETworkManager.Models.Network;
 using NETworkManager.ViewModels;
@@ -91,5 +92,17 @@ public partial class PingMonitorView : IPingMonitorHostStatus
     private void Chart_ContextMenuOpening(object sender, ContextMenuEventArgs e)
     {
         e.Handled = true;
+    }
+
+    /// <summary>
+    /// Opens the context menu of the card (Pause / Resume, Close, Copy, Export) below the actions button. Opening it from
+    /// code doesn't raise ContextMenuOpening, so the status time is refreshed here too.
+    /// </summary>
+    private void ActionsButton_Click(object sender, RoutedEventArgs e)
+    {
+        _viewModel.RefreshStatusTimeText();
+
+        HostExpander.ContextMenu.PlacementTarget = (Button)sender;
+        HostExpander.ContextMenu.IsOpen = true;
     }
 }
