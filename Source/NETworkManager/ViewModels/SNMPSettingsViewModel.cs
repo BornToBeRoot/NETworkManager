@@ -64,7 +64,7 @@ public class SNMPSettingsViewModel : ViewModelBase
                 return;
 
             if (!_isLoading)
-                SettingsManager.Current.SNMP_Timeout = value;
+                SettingsManager.Current.SNMP_Timeout_v2 = value;
 
             field = value;
             OnPropertyChanged();
@@ -110,7 +110,7 @@ public class SNMPSettingsViewModel : ViewModelBase
     {
         WalkModes = Enum.GetValues(typeof(WalkMode)).Cast<WalkMode>().OrderBy(x => x.ToString()).ToList();
         WalkMode = WalkModes.First(x => x == SettingsManager.Current.SNMP_WalkMode);
-        Timeout = SettingsManager.Current.SNMP_Timeout;
+        Timeout = SettingsManager.Current.SNMP_Timeout_v2;
         Port = SettingsManager.Current.SNMP_Port;
     }
 

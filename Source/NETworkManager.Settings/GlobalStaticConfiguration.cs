@@ -461,7 +461,7 @@ public static class GlobalStaticConfiguration
 
     // SNMP
     public static WalkMode SNMP_WalkMode => WalkMode.WithinSubtree;
-    public static int SNMP_Timeout => 60000; // ms
+    public static int SNMP_Timeout_v2 => 60; // s
     public static SNMPMode SNMP_Mode => SNMPMode.Walk;
     public static SNMPVersion SNMP_Version => SNMPVersion.V2C;
     public static SNMPV3Security SNMP_Security => SNMPV3Security.AuthPriv;

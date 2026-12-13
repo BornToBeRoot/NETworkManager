@@ -593,7 +593,7 @@ public class SNMPViewModel : ViewModelBase
         }
 
         // Set timeout
-        _cancellationTokenSource.CancelAfter(SettingsManager.Current.SNMP_Timeout);
+        _cancellationTokenSource.CancelAfter(TimeSpan.FromSeconds(SettingsManager.Current.SNMP_Timeout_v2));
 
         // Add to history...
         ListHelper.Modify(SettingsManager.Current.SNMP_HostHistory, Host,

@@ -1007,6 +1007,20 @@ public static class SettingsManager
             Log.Info($"Convert \"RDAP_Timeout\" from {Current.RDAP_Timeout} ms to {timeout} s...");
             Current.RDAP_Timeout = timeout;
         }
+
+        // SNMP - the timeout is set in seconds in "SNMP_Timeout_v2" (before: milliseconds in "SNMP_Timeout"). The old
+        // ranges overlap (100 - 900000 ms, 1 - 900 s), so the old setting is set to 0 after the conversion (runs safely
+        // with every update until the release).
+#pragma warning disable CS0618
+        if (Current.SNMP_Timeout > 0)
+        {
+            var timeout = TimeoutHelper.MillisecondsToSeconds(Current.SNMP_Timeout, 1, 900);
+
+            Log.Info($"Convert \"SNMP_Timeout\" from {Current.SNMP_Timeout} ms to \"SNMP_Timeout_v2\" {timeout} s...");
+            Current.SNMP_Timeout_v2 = timeout;
+            Current.SNMP_Timeout = 0;
+        }
+#pragma warning restore CS0618
     }
     #endregion
 }
