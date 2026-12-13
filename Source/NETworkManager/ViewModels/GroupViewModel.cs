@@ -388,6 +388,16 @@ public class GroupViewModel : ViewModelBase
     /// </summary>
     public IEnumerable<string> PortScanner_PortProfileNames => _portScannerPortsSuggestions.ProfileNames;
 
+    /// <summary>
+    /// Saved values of references that can't be found on this computer (see <see cref="NamedReferenceInput.Unresolved{TValue}" />),
+    /// kept by <see cref="ProfileDialogManager" /> if the input isn't changed.
+    /// </summary>
+    public NamedReferenceInput.Unresolved<string> PortScanner_PortsUnresolved { get; }
+
+    public NamedReferenceInput.Unresolved<int> PingMonitor_PortUnresolved { get; }
+
+    public NamedReferenceInput.Unresolved<string> DNSLookup_DNSServerUnresolved { get; }
+
     public string PortScanner_Ports
     {
         get;
@@ -1734,14 +1744,22 @@ public class GroupViewModel : ViewModelBase
         // Port Scanner
         PortScanner_OverridePorts = groupInfo.PortScanner_OverridePorts;
         PortScanner_Ports = PortProfile.Decode(groupInfo.PortScanner_Ports, groupInfo.PortScanner_PortsInput,
-            SettingsManager.Current.PortScanner_PortProfiles, out _);
+            SettingsManager.Current.PortScanner_PortProfiles, out var portScannerPortProfileNotFound);
+        PortScanner_PortsUnresolved = portScannerPortProfileNotFound
+            ? new NamedReferenceInput.Unresolved<string>(PortScanner_Ports, groupInfo.PortScanner_Ports,
+                groupInfo.PortScanner_PortsInput)
+            : null;
 
         // Ping Monitor
         PingMonitor_OverrideMethod = groupInfo.PingMonitor_OverrideMethod;
         PingMonitor_Method = groupInfo.PingMonitor_Method;
         PingMonitor_OverrideTcpOptions = groupInfo.PingMonitor_OverrideTcpOptions;
         PingMonitor_Port = PingMonitorPortProfile.Decode(groupInfo.PingMonitor_Port, groupInfo.PingMonitor_PortInput,
-            SettingsManager.Current.PingMonitor_PortProfiles, out _);
+            SettingsManager.Current.PingMonitor_PortProfiles, out var pingMonitorPortProfileNotFound);
+        PingMonitor_PortUnresolved = pingMonitorPortProfileNotFound
+            ? new NamedReferenceInput.Unresolved<int>(PingMonitor_Port, groupInfo.PingMonitor_Port,
+                groupInfo.PingMonitor_PortInput)
+            : null;
         PingMonitor_OverrideHttpOptions = groupInfo.PingMonitor_OverrideHttpOptions;
         // The target before the method: HEAD would otherwise remember the default (Body) to restore it with GET
         PingMonitor_HttpContentTarget = groupInfo.PingMonitor_HttpContentTarget;
@@ -1760,7 +1778,11 @@ public class GroupViewModel : ViewModelBase
         // DNS Lookup
         DNSLookup_OverrideDNSServer = groupInfo.DNSLookup_OverrideDNSServer;
         DNSLookup_DNSServer = DNSServer.Decode(groupInfo.DNSLookup_DNSServer, groupInfo.DNSLookup_DNSServerInput,
-            SettingsManager.Current.DNSLookup_DNSServers, out _);
+            SettingsManager.Current.DNSLookup_DNSServers, out var dnsServerNotFound);
+        DNSLookup_DNSServerUnresolved = dnsServerNotFound
+            ? new NamedReferenceInput.Unresolved<string>(DNSLookup_DNSServer, groupInfo.DNSLookup_DNSServer,
+                groupInfo.DNSLookup_DNSServerInput)
+            : null;
 
         // Remote Desktop
         RemoteDesktop_Credentials = new WindowsCredentialsViewModel(groupInfo.RemoteDesktop_UseCredentials,

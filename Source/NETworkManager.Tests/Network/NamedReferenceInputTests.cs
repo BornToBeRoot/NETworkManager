@@ -109,4 +109,31 @@ public class NamedReferenceInputTests
     {
         Assert.Equal(expected, NamedReferenceInput.ReplaceName(input, oldName, newName));
     }
+
+    private static (string, string) EncodeForTest(string input) => ($"encoded {input}", null);
+
+    [Fact]
+    public void EncodeOrKeep_UnchangedInputKeepsSavedReference()
+    {
+        var unresolved = new NamedReferenceInput.Unresolved<string>("10.0.0.1", "10.0.0.1", "{11111111-1111-1111-1111-111111111111}");
+
+        Assert.Equal(("10.0.0.1", "{11111111-1111-1111-1111-111111111111}"),
+            NamedReferenceInput.Unresolved<string>.EncodeOrKeep(unresolved, " 10.0.0.1 ", EncodeForTest));
+    }
+
+    [Fact]
+    public void EncodeOrKeep_ChangedInputIsEncoded()
+    {
+        var unresolved = new NamedReferenceInput.Unresolved<string>("10.0.0.1", "10.0.0.1", "{11111111-1111-1111-1111-111111111111}");
+
+        Assert.Equal(("encoded 10.0.0.2", null),
+            NamedReferenceInput.Unresolved<string>.EncodeOrKeep(unresolved, "10.0.0.2", EncodeForTest));
+    }
+
+    [Fact]
+    public void EncodeOrKeep_WithoutUnresolvedReferenceIsEncoded()
+    {
+        Assert.Equal(("encoded 10.0.0.1", null),
+            NamedReferenceInput.Unresolved<string>.EncodeOrKeep(null, "10.0.0.1", EncodeForTest));
+    }
 }

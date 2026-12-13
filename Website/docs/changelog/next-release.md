@@ -123,6 +123,7 @@ Release date: **xx.xx.2026**
 
 **General**
 
+- Fixed a port profile or DNS server of a shared profile file being lost when a profile or group was edited on a computer that doesn't have it (Port Scanner, Ping Monitor, DNS Lookup).
 - Fixed the cursor being placed at the start of the pre-filled text in dialogs (e.g. Hosts File Editor, Firewall, export, profile import) instead of after it. [21ce40c](https://github.com/BornToBeRoot/NETworkManager/commit/21ce40c0dcf9873d3977422cabb776c5f273b2b4)
 - Fixed the last column of several lists not filling the width (e.g. profiles, DNS / SNTP servers, Hosts File Editor). [#3719](https://github.com/BornToBeRoot/NETworkManager/pull/3719)
 - Fixed names with a leading / trailing space not being detected as duplicates (port profiles, DNS / SNTP servers). [#3719](https://github.com/BornToBeRoot/NETworkManager/pull/3719)

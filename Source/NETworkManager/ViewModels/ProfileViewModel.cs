@@ -124,7 +124,11 @@ public class ProfileViewModel : ViewModelBase
         PortScanner_Host = profileInfo.PortScanner_Host;
         PortScanner_OverridePorts = profileInfo.PortScanner_OverridePorts;
         PortScanner_Ports = PortProfile.Decode(profileInfo.PortScanner_Ports, profileInfo.PortScanner_PortsInput,
-            SettingsManager.Current.PortScanner_PortProfiles, out _);
+            SettingsManager.Current.PortScanner_PortProfiles, out var portScannerPortProfileNotFound);
+        PortScanner_PortsUnresolved = portScannerPortProfileNotFound
+            ? new NamedReferenceInput.Unresolved<string>(PortScanner_Ports, profileInfo.PortScanner_Ports,
+                profileInfo.PortScanner_PortsInput)
+            : null;
 
         // Ping Monitor
         PingMonitor_Enabled = editMode == ProfileEditMode.Add
@@ -136,7 +140,11 @@ public class ProfileViewModel : ViewModelBase
         PingMonitor_Method = profileInfo.PingMonitor_Method;
         PingMonitor_OverrideTcpOptions = profileInfo.PingMonitor_OverrideTcpOptions;
         PingMonitor_Port = PingMonitorPortProfile.Decode(profileInfo.PingMonitor_Port, profileInfo.PingMonitor_PortInput,
-            SettingsManager.Current.PingMonitor_PortProfiles, out _);
+            SettingsManager.Current.PingMonitor_PortProfiles, out var pingMonitorPortProfileNotFound);
+        PingMonitor_PortUnresolved = pingMonitorPortProfileNotFound
+            ? new NamedReferenceInput.Unresolved<int>(PingMonitor_Port, profileInfo.PingMonitor_Port,
+                profileInfo.PingMonitor_PortInput)
+            : null;
         PingMonitor_Url = string.IsNullOrWhiteSpace(profileInfo.PingMonitor_Url)
             ? GlobalStaticConfiguration.PingMonitor_ProfileUrl
             : profileInfo.PingMonitor_Url;
@@ -169,7 +177,12 @@ public class ProfileViewModel : ViewModelBase
         DNSLookup_OverrideDNSServer = profileInfo.DNSLookup_OverrideDNSServer;
 
         DNSLookup_DNSServer = Models.Network.DNSServer.Decode(profileInfo.DNSLookup_DNSServer,
-            profileInfo.DNSLookup_DNSServerInput, SettingsManager.Current.DNSLookup_DNSServers, out _);
+            profileInfo.DNSLookup_DNSServerInput, SettingsManager.Current.DNSLookup_DNSServers,
+            out var dnsServerNotFound);
+        DNSLookup_DNSServerUnresolved = dnsServerNotFound
+            ? new NamedReferenceInput.Unresolved<string>(DNSLookup_DNSServer, profileInfo.DNSLookup_DNSServer,
+                profileInfo.DNSLookup_DNSServerInput)
+            : null;
         DNSLookup_OverrideQueryType = profileInfo.DNSLookup_OverrideQueryType;
         DNSLookup_QueryTypes = [.. DNSLookup.QueryTypes.OrderBy(x => x.ToString())];
         DNSLookup_QueryType = DNSLookup_QueryTypes.Contains(profileInfo.DNSLookup_QueryType)
@@ -967,6 +980,16 @@ public class ProfileViewModel : ViewModelBase
     /// Gets the names of the port profiles for the Tab completion of the ports input of the Port Scanner.
     /// </summary>
     public IEnumerable<string> PortScanner_PortProfileNames => _portScannerPortsSuggestions.ProfileNames;
+
+    /// <summary>
+    /// Saved values of references that can't be found on this computer (see <see cref="NamedReferenceInput.Unresolved{TValue}" />),
+    /// kept by <see cref="ProfileDialogManager" /> if the input isn't changed.
+    /// </summary>
+    public NamedReferenceInput.Unresolved<string> PortScanner_PortsUnresolved { get; }
+
+    public NamedReferenceInput.Unresolved<int> PingMonitor_PortUnresolved { get; }
+
+    public NamedReferenceInput.Unresolved<string> DNSLookup_DNSServerUnresolved { get; }
 
     public string PortScanner_Ports
     {

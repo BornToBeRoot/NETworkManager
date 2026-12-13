@@ -25,13 +25,17 @@ public static class ProfileDialogManager
     private static ProfileInfo ParseProfileInfo(ProfileViewModel instance)
     {
         // Port profiles and DNS servers by name are referenced by their ID (found after a rename), their ports / servers
-        // are saved as well (used if one can't be found, e.g. a profile file from another computer)
-        var (portScannerPorts, portScannerPortsInput) = PortProfile.Encode(instance.PortScanner_Ports,
-            SettingsManager.Current.PortScanner_PortProfiles);
-        var (pingMonitorPort, pingMonitorPortInput) = PingMonitorPortProfile.Encode(instance.PingMonitor_Port,
-            SettingsManager.Current.PingMonitor_PortProfiles);
-        var (dnsLookupDNSServer, dnsLookupDNSServerInput) = DNSServer.Encode(instance.DNSLookup_DNSServer,
-            SettingsManager.Current.DNSLookup_DNSServers);
+        // are saved as well (used if one can't be found, e.g. a profile file from another computer - then the reference
+        // is kept as long as the input isn't changed)
+        var (portScannerPorts, portScannerPortsInput) = NamedReferenceInput.Unresolved<string>.EncodeOrKeep(
+            instance.PortScanner_PortsUnresolved, instance.PortScanner_Ports,
+            input => PortProfile.Encode(input, SettingsManager.Current.PortScanner_PortProfiles));
+        var (pingMonitorPort, pingMonitorPortInput) = NamedReferenceInput.Unresolved<int>.EncodeOrKeep(
+            instance.PingMonitor_PortUnresolved, instance.PingMonitor_Port,
+            input => PingMonitorPortProfile.Encode(input, SettingsManager.Current.PingMonitor_PortProfiles));
+        var (dnsLookupDNSServer, dnsLookupDNSServerInput) = NamedReferenceInput.Unresolved<string>.EncodeOrKeep(
+            instance.DNSLookup_DNSServerUnresolved, instance.DNSLookup_DNSServer,
+            input => DNSServer.Encode(input, SettingsManager.Current.DNSLookup_DNSServers));
 
         return new ProfileInfo
         {
@@ -339,12 +343,15 @@ public static class ProfileDialogManager
         //    Debug.WriteLine("Cannot update group in profiles");
 
         // Like the profile (see ParseProfileInfo)
-        var (portScannerPorts, portScannerPortsInput) = PortProfile.Encode(instance.PortScanner_Ports,
-            SettingsManager.Current.PortScanner_PortProfiles);
-        var (pingMonitorPort, pingMonitorPortInput) = PingMonitorPortProfile.Encode(instance.PingMonitor_Port,
-            SettingsManager.Current.PingMonitor_PortProfiles);
-        var (dnsLookupDNSServer, dnsLookupDNSServerInput) = DNSServer.Encode(instance.DNSLookup_DNSServer,
-            SettingsManager.Current.DNSLookup_DNSServers);
+        var (portScannerPorts, portScannerPortsInput) = NamedReferenceInput.Unresolved<string>.EncodeOrKeep(
+            instance.PortScanner_PortsUnresolved, instance.PortScanner_Ports,
+            input => PortProfile.Encode(input, SettingsManager.Current.PortScanner_PortProfiles));
+        var (pingMonitorPort, pingMonitorPortInput) = NamedReferenceInput.Unresolved<int>.EncodeOrKeep(
+            instance.PingMonitor_PortUnresolved, instance.PingMonitor_Port,
+            input => PingMonitorPortProfile.Encode(input, SettingsManager.Current.PingMonitor_PortProfiles));
+        var (dnsLookupDNSServer, dnsLookupDNSServerInput) = NamedReferenceInput.Unresolved<string>.EncodeOrKeep(
+            instance.DNSLookup_DNSServerUnresolved, instance.DNSLookup_DNSServer,
+            input => DNSServer.Encode(input, SettingsManager.Current.DNSLookup_DNSServers));
 
         return new GroupInfo
         {
