@@ -4384,6 +4384,9 @@ Bei Bedarf können Sie die Profildateien von „{0}“ nach „{1}“ kopieren, 
   <data name="IcmpTypes" xml:space="preserve">
     <value>ICMP-Typen</value>
   </data>
+  <data name="NetworkAdapter" xml:space="preserve">
+    <value>Netzwerkadapter</value>
+  </data>
   <data name="NetworkAdapters" xml:space="preserve">
     <value>Netzwerkadapter</value>
   </data>
@@ -6151,45 +6154,45 @@ Möchten Sie alle Hosts schließen?</value>
     <value>Hosts mit diesem Status ein- oder ausblenden</value>
   </data>
   <data name="ShowXMore" xml:space="preserve">
-    <value>Show {0} more</value>
+    <value>{0} weitere anzeigen</value>
   </data>
   <data name="ShowLess" xml:space="preserve">
-    <value>Show less</value>
+    <value>Weniger anzeigen</value>
   </data>
   <data name="XRecords" xml:space="preserve">
-    <value>{0} records</value>
+    <value>{0} Einträge</value>
   </data>
   <data name="XErrors" xml:space="preserve">
-    <value>{0} errors</value>
+    <value>{0} Fehler</value>
   </data>
   <data name="HelpMessage_DNSLookupGroupQueryType" xml:space="preserve">
-    <value>Type for the profiles of the group with hostnames. Profiles with IP addresses are looked up with PTR, a profile with its own type keeps it.</value>
+    <value>Typ für die Profile der Gruppe mit Hostnamen. Profile mit IP-Adressen werden per PTR abgefragt, ein Profil mit eigenem Typ behält diesen.</value>
   </data>
   <data name="XOfXAnswered" xml:space="preserve">
-    <value>{0}/{1} answered</value>
+    <value>{0}/{1} beantwortet</value>
   </data>
   <data name="AverageXMsMaximumXMs" xml:space="preserve">
-    <value>avg {0} ms · max {1} ms</value>
+    <value>Ø {0} ms · max. {1} ms</value>
   </data>
   <data name="HelpMessage_DNSLookupChangesNotification" xml:space="preserve">
-    <value>Only when the lookup is repeated automatically ("Query every"): one notification per lookup with the changes since the previous lookup (new or gone records, e.g. a changed DNS record that was propagated).</value>
+    <value>Nur wenn die Abfrage automatisch wiederholt wird („Abfragen alle“): eine Benachrichtigung pro Abfrage mit den Änderungen seit der vorherigen Abfrage (neue oder entfernte Einträge, z. B. ein geänderter DNS-Eintrag, der verteilt wurde).</value>
   </data>
   <data name="AutomaticallyQueryEvery" xml:space="preserve">
-    <value>Query every</value>
+    <value>Abfragen alle</value>
   </data>
   <data name="LastQueryAtX" xml:space="preserve">
-    <value>Last query at {0}</value>
+    <value>Letzte Abfrage um {0}</value>
   </data>
   <data name="NextQueryInX" xml:space="preserve">
-    <value>Next query in {0}</value>
+    <value>Nächste Abfrage in {0}</value>
   </data>
   <data name="SinceLastQuery" xml:space="preserve">
-    <value>Since last query</value>
+    <value>Seit der letzten Abfrage</value>
   </data>
   <data name="RecordChange_Changed" xml:space="preserve">
-    <value>Changed</value>
+    <value>Geändert</value>
   </data>
   <data name="OpenIn" xml:space="preserve">
-    <value>Open in</value>
+    <value>Öffnen in</value>
   </data>
 </root>
