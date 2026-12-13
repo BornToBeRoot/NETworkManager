@@ -98,7 +98,7 @@ Click the header to show the chart (default: the last 2 minutes, see [Chart time
 
 ### Context menu
 
-Right-click a host (not the chart):
+Right-click a host (not the chart) or click its **⋮** (between **Pause** / **Resume** and **Close**; without these two actions, they are next to it). **Export...** is disabled until the host has pings:
 
 | Action | Description |
 | ------ | ----------- |

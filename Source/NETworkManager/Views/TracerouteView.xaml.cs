@@ -68,16 +68,6 @@ public partial class TracerouteView : IDragablzTabItem
     }
 
     /// <summary>
-    ///     Opens the actions of the route (expand / collapse, export) below the button, like the Ping Monitor.
-    /// </summary>
-    private void ActionsButton_Click(object sender, RoutedEventArgs e)
-    {
-        var button = (Button)sender;
-        button.ContextMenu.PlacementTarget = button;
-        button.ContextMenu.IsOpen = true;
-    }
-
-    /// <summary>
     ///     Sorts the hops with the view model (a second click sorts the other way around, the statistics the highest
     ///     first, then by hop) instead of the data grid, and shows the arrow of the sorted column.
     /// </summary>

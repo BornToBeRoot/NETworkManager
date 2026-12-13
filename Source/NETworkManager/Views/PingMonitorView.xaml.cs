@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Net;
+using System.Windows;
 using System.Windows.Controls;
 using NETworkManager.Models.Network;
 using NETworkManager.ViewModels;
@@ -91,5 +92,27 @@ public partial class PingMonitorView : IPingMonitorHostStatus
     private void Chart_ContextMenuOpening(object sender, ContextMenuEventArgs e)
     {
         e.Handled = true;
+    }
+
+    /// <summary>
+    /// Opens the context menu of the card below the actions button, without Pause / Resume and Close (the buttons are next
+    /// to it; the button has Tag "Actions", see the XAML). Opening it from code doesn't raise ContextMenuOpening, so the
+    /// status time is refreshed here too.
+    /// </summary>
+    private void ActionsButton_Click(object sender, RoutedEventArgs e)
+    {
+        _viewModel.RefreshStatusTimeText();
+
+        HostExpander.ContextMenu.PlacementTarget = (Button)sender;
+        HostExpander.ContextMenu.IsOpen = true;
+    }
+
+    /// <summary>
+    /// Clears the placement target set by the actions button, so a right-click on the card shows all actions again
+    /// (WPF sets the placement target of a right-click only if it has no local value).
+    /// </summary>
+    private void ContextMenu_Closed(object sender, RoutedEventArgs e)
+    {
+        ((ContextMenu)sender).ClearValue(ContextMenu.PlacementTargetProperty);
     }
 }

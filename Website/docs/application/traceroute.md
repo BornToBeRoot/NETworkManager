@@ -64,7 +64,7 @@ The menu (`⋮`) next to **Route**:
 | Action | Description |
 |--------|-------------|
 | **Expand all** / **Collapse all** | Shows or hides the details of all hops |
-| **Export...** | Exports all or the selected hops in the order shown (the continuous mode: the statistics), see [Export format](../faq/export-format.md) |
+| **Export...** | Exports all or the selected hops in the order shown (the continuous mode: the statistics), see [Export format](../faq/export-format.md). Disabled while there are no hops |
 
 ### Example inputs
 

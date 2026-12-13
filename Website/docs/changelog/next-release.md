@@ -66,6 +66,7 @@ Release date: **xx.xx.2026**
 - **Add profile...** saves the shown configuration as a profile, **Reset** shows the current configuration of the adapter again, and a double-click on a profile fills in its values again. [#3728](https://github.com/BornToBeRoot/NETworkManager/pull/3728)
 - Run command `networkinterface @profile` fills in the values of a profile. The tooltip of a profile shows its network interface and IP configuration. [#3728](https://github.com/BornToBeRoot/NETworkManager/pull/3728)
 - **Refresh** button when no network adapter was found, like in **WiFi**. [2f8a5d5](https://github.com/BornToBeRoot/NETworkManager/commit/2f8a5d597e2c06205e4f214867c759891537fe0a)
+- New design like the other tools: the adapter is selected in one row at the top of each tab, the information is grouped in sections (IPv4, IPv6, DNS) with the IP addresses opening in other tools via the context menu, **Export...** is in the actions menu of the **Details** header, and the bandwidth shows download and upload as cards above the chart. [#3788](https://github.com/BornToBeRoot/NETworkManager/pull/3788)
 
 **WiFi**
 
@@ -73,6 +74,8 @@ Release date: **xx.xx.2026**
 - The list uses the calmer design of the Traceroute (no grid lines, a line below each row). [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
 - **Signal strength** with a status dot, like the WiFi widget, and a new column **Link speed** (also in the export). See [Columns](../application/wifi.md#columns). [#3750](https://github.com/BornToBeRoot/NETworkManager/pull/3750)
 - **Network connections...** button when no WiFi adapter was found. [daa27ab](https://github.com/BornToBeRoot/NETworkManager/commit/daa27ab438be4680ceb5b264b4a53d6e8ab4570b)
+- The adapter is selected in one row at the top, like in the **Network Interface**, also on the **Channels** tab, so it can be changed there; the channel charts are shown in cards. [#3788](https://github.com/BornToBeRoot/NETworkManager/pull/3788)
+- **⋮** menu right of the search box with **Export...** for the whole list (before only in the context menu of a row). [#3788](https://github.com/BornToBeRoot/NETworkManager/pull/3788)
 
 **LLDP / CDP Capture**
 
@@ -96,6 +99,7 @@ Release date: **xx.xx.2026**
 - The counters are shown next to the result header (on a second line only if the window is too narrow), so the list gets more room; **Automatically scan every** is now **Scan every**. [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
 - The list uses the calmer design of the Traceroute (no grid lines, a line below each row); **Expand all** / **Collapse all** in the context menu show or hide the details of all hosts, and **Expand host view** now applies to new hosts. [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
 - The context menu opens a host in all other tools with **Open in** (e.g. IP Geolocation, SNMP); **DNS Lookup** and **RDAP** use the IP address or the hostname. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- **⋮** menu right of the search box with **Expand all** / **Collapse all** and **Export...** for the whole list (before only in the context menu of a row). [#3788](https://github.com/BornToBeRoot/NETworkManager/pull/3788)
 
 **Ping Monitor**
 
@@ -107,6 +111,7 @@ Release date: **xx.xx.2026**
 - A host that is already monitored in the same group is not added again. [#3753](https://github.com/BornToBeRoot/NETworkManager/pull/3753)
 - A host selected from the history gets the protocol and port it was last added with. [#3756](https://github.com/BornToBeRoot/NETworkManager/pull/3756)
 - The host and IP address (or URL) of a host are shown in a monospace font, the latency in the normal text color (like the other tools). [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
+- **⋮** button on each host (between **Pause** / **Resume** and **Close**) opens **Open in**, **Copy** and **Export...** of the host. **Export...** is disabled until the host has pings. [#3788](https://github.com/BornToBeRoot/NETworkManager/pull/3788)
 
 **Port Scanner**
 
@@ -114,11 +119,13 @@ Release date: **xx.xx.2026**
 - The list uses the calmer design of the Traceroute: each host is a section with its ports below, without repeating the IP address and hostname in every row; a column sorts the ports of each host. [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
 - The context menu opens a host in all other tools with **Open in** (e.g. IP Geolocation, SNMP); **DNS Lookup** and **RDAP** use the IP address or the hostname. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
 - A new tab starts with the last scanned ports, and a host selected from the history gets the ports it was last scanned with. See [Ports](../application/port-scanner.md#ports). [#3756](https://github.com/BornToBeRoot/NETworkManager/pull/3756)
+- **⋮** menu right of the search box with **Export...** for the whole list (before only in the context menu of a row). [#3788](https://github.com/BornToBeRoot/NETworkManager/pull/3788)
 
 **Traceroute**
 
 - The context menu opens a hop in all other tools with **Open in** (e.g. IP Geolocation, SNMP); **DNS Lookup** and **RDAP** use the IP address or the hostname. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
 - New setting **Don't fragment** (enabled by default, like before): disabled, a buffer larger than the MTU of a link is fragmented instead of ending the trace with "Packet too big" (IPv4 only). See [Don't fragment](../application/traceroute.md#dont-fragment) [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
+- The **⋮** menu next to **Route** is always shown, like in the other tools; **Export...** is disabled while there are no hops. [#3788](https://github.com/BornToBeRoot/NETworkManager/pull/3788)
 
 **Whois**
 
@@ -136,6 +143,7 @@ Release date: **xx.xx.2026**
 - Groups can set the type for their profiles with hostnames, like the DNS server (profiles with IP addresses keep `PTR`). See [Group](../application/dns-lookup.md#type-1). [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
 - The host a record points to (e.g. the address of an `A` record, the mail server of an `MX` record) can be opened in other tools with **Open in** in the context menu. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
 - Every query shows its status, response code and response time, and each DNS server shows how many queries it answered with the average and maximum response time; errors (e.g. `NXDOMAIN`, timeouts) are shown in the list instead of below the input. The export has the new columns `Query`, `Status`, `ResponseCode` and `ResponseTime`. See [DNS Lookup](../application/dns-lookup.md) [#3738](https://github.com/BornToBeRoot/NETworkManager/issues/3738) [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- **⋮** menu right of the search box with **Export...** for the whole list (before only in the context menu of a row). [#3788](https://github.com/BornToBeRoot/NETworkManager/pull/3788)
 - The lookup can be repeated automatically (**Query every**, from 15 seconds) and shows the records that are new or gone since the previous lookup (e.g. to wait until a changed DNS record is propagated), optionally with a notification. See [Repeat the lookup](../application/dns-lookup.md#repeat-the-lookup) [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
 
 ## Bug Fixes

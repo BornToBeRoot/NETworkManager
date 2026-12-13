@@ -16,18 +16,30 @@
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
         <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
     </UserControl.Resources>
-    <Expander Style="{StaticResource PingMonitorExpander}"
+    <Expander x:Name="HostExpander"
+              Style="{StaticResource PingMonitorExpander}"
               ContextMenuOpening="Expander_ContextMenuOpening"
               IsExpanded="{Binding ExpandHostView}"
               BorderThickness="1,1,1,1"
               BorderBrush="{DynamicResource Brushes.Surface.Border}"
               Margin="0,0,0,10">
         <Expander.ContextMenu>
-            <ContextMenu Style="{StaticResource DefaultContextMenu}" MinWidth="150">
-                <!-- Only the applicable one: Pause while running, otherwise Resume -->
+            <ContextMenu Style="{StaticResource DefaultContextMenu}" MinWidth="150" Closed="ContextMenu_Closed">
+                <!-- Only the applicable one: Pause while running, otherwise Resume. Pause / Resume and Close are hidden when
+                     the menu is opened with the actions button of the card (Tag "Actions"): the buttons are next to it -->
                 <MenuItem Header="{x:Static localization:Strings.Pause}"
-                          Command="{Binding PingCommand}"
-                          Visibility="{Binding IsRunning, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                          Command="{Binding PingCommand}">
+                    <MenuItem.Style>
+                        <Style TargetType="{x:Type MenuItem}" BasedOn="{StaticResource DefaultMenuItem}">
+                            <Setter Property="Visibility" Value="{Binding IsRunning, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContextMenu}}}"
+                                             Value="Actions">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </MenuItem.Style>
                     <MenuItem.Icon>
                         <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
                             <Rectangle.OpacityMask>
@@ -37,8 +49,18 @@
                     </MenuItem.Icon>
                 </MenuItem>
                 <MenuItem Header="{x:Static localization:Strings.Resume}"
-                          Command="{Binding PingCommand}"
-                          Visibility="{Binding IsRunning, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}">
+                          Command="{Binding PingCommand}">
+                    <MenuItem.Style>
+                        <Style TargetType="{x:Type MenuItem}" BasedOn="{StaticResource DefaultMenuItem}">
+                            <Setter Property="Visibility" Value="{Binding IsRunning, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContextMenu}}}"
+                                             Value="Actions">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </MenuItem.Style>
                     <MenuItem.Icon>
                         <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
                             <Rectangle.OpacityMask>
@@ -47,8 +69,19 @@
                         </Rectangle>
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="{x:Static localization:Strings.Close}"
+                <MenuItem x:Name="CloseMenuItem"
+                          Header="{x:Static localization:Strings.Close}"
                           Command="{Binding CloseCommand}">
+                    <MenuItem.Style>
+                        <Style TargetType="{x:Type MenuItem}" BasedOn="{StaticResource DefaultMenuItem}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContextMenu}}}"
+                                             Value="Actions">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </MenuItem.Style>
                     <MenuItem.Icon>
                         <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
                             <Rectangle.OpacityMask>
@@ -57,7 +90,7 @@
                         </Rectangle>
                     </MenuItem.Icon>
                 </MenuItem>
-                <Separator />
+                <Separator Visibility="{Binding Visibility, ElementName=CloseMenuItem}" />
                 <internalControls:OpenInMenuItem Source="PingMonitor" Target="{Binding OpenInTarget}" />
                 <Separator />
                 <MenuItem Header="{x:Static localization:Strings.CopyDots}">
@@ -150,6 +183,8 @@
                     <ColumnDefinition Width="20" />
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="20" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="10" />
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="10" />
                     <ColumnDefinition Width="Auto" />
@@ -283,7 +318,31 @@
                         </Rectangle.Style>
                     </Rectangle>
                 </Button>
+                <!-- Actions of the host: opens the context menu of the card (Pause / Resume, Close, Copy, Export) -->
                 <Button Grid.Column="12" Grid.Row="0"
+                        Tag="Actions"
+                        Click="ActionsButton_Click"
+                        Style="{StaticResource CleanButton}"
+                        ToolTip="{x:Static localization:Strings.Actions}">
+                    <Rectangle Width="16" Height="16">
+                        <Rectangle.OpacityMask>
+                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=EllipsisVertical}" />
+                        </Rectangle.OpacityMask>
+                        <Rectangle.Style>
+                            <Style TargetType="{x:Type Rectangle}">
+                                <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray3}" />
+                                <Style.Triggers>
+                                    <DataTrigger
+                                        Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsMouseOver}"
+                                        Value="True">
+                                        <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Rectangle.Style>
+                    </Rectangle>
+                </Button>
+                <Button Grid.Column="14" Grid.Row="0"
                         Command="{Binding CloseCommand}"
                         Style="{StaticResource CleanButton}"
                         ToolTip="{x:Static localization:Strings.Close}">

@@ -104,18 +104,6 @@
                 </MenuItem.Icon>
             </MenuItem>
         </ContextMenu>
-        <Style x:Key="ToolbarIconRectangle" TargetType="{x:Type TypeName=Rectangle}">
-            <Setter Property="Width" Value="16" />
-            <Setter Property="Height" Value="16" />
-            <Setter Property="Fill" Value="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}" />
-            <Style.Triggers>
-                <DataTrigger
-                    Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type TypeName=Button}}, Path=IsMouseOver}"
-                    Value="True">
-                    <Setter Property="Fill" Value="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}" />
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
         <DataTemplate x:Key="PingMonitorProfileItemTemplate" DataType="{x:Type profiles:ProfileInfo}">
             <Grid Background="Transparent">
                 <Grid.ToolTip>
@@ -455,7 +443,7 @@
                                              wpfHelpers:SearchTextBoxHelper.EnterCommand="{Binding Path=ApplyHostsSearchCommand}"
                                              Style="{StaticResource ResourceKey=SearchTextBox}" />
                                     <Button Margin="10,0,0,0"
-                                            Click="ActionsButton_Click"
+                                            wpfHelpers:ContextMenuButtonHelper.OpenOnClick="True"
                                             Style="{StaticResource ResourceKey=CleanButton}"
                                             ToolTip="{x:Static Member=localization:Strings.Actions}">
                                         <Rectangle Style="{StaticResource ResourceKey=ToolbarIconRectangle}">
@@ -650,7 +638,7 @@
                                                                                     Grid.Column="4" Grid.Row="0"
                                                                                     HorizontalAlignment="Right"
                                                                                     Tag="{Binding Path=(CollectionViewGroup.Name)}"
-                                                                                    Click="ActionsButton_Click"
+                                                                                    wpfHelpers:ContextMenuButtonHelper.OpenOnClick="True"
                                                                                     Style="{StaticResource ResourceKey=CleanButton}"
                                                                                     ToolTip="{x:Static Member=localization:Strings.GroupActions}">
                                                                                 <Rectangle Width="16" Height="16">

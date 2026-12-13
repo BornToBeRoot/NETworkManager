@@ -38,6 +38,28 @@
         <converters:WiFiNetworkRssiInDecibelMilliwattsToSignalStrengthStringConverter
             x:Key="WiFiNetworkRssiInDecibelMilliwattsToSignalStrengthStringConverter" />
         <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />
+        <!-- Wi-Fi adapter of the input row (like the Network Interface, see NetworkInterfaceComboBoxItemTemplate): the
+             state is updated after each scan (IsOperational of the adapter) -->
+        <DataTemplate x:Key="WiFiAdapterComboBoxItemTemplate">
+            <Grid Margin="0,2,0,2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Ellipse x:Name="StatusDot" Grid.Column="0" Style="{StaticResource StatusDot}" />
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="{Binding Path=NetworkInterfaceInfo.Name}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{Binding Path=NetworkInterfaceInfo.Description}"
+                               Foreground="{DynamicResource MahApps.Brushes.Gray5}"
+                               TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Path=IsOperational}" Value="True">
+                    <Setter TargetName="StatusDot" Property="Tag" Value="{x:Static icons:StatusLevel.Success}" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
         <!-- Channel charts (2.4 GHz, 5 GHz, 6 GHz lower / upper) and their legends -->
         <Style x:Key="WiFiChannelChart" TargetType="{x:Type lvc:CartesianChart}">
             <Setter Property="Background" Value="Transparent" />
@@ -107,128 +129,45 @@
                                     <RowDefinition Height="20" />
                                     <RowDefinition Height="*" />
                                 </Grid.RowDefinitions>
+                                <!-- Input row (same in both tabs): header, Wi-Fi adapter (status dot, name, description) and refresh -->
                                 <StackPanel Grid.Row="0">
-                                    <TextBlock Style="{StaticResource ResourceKey=HeaderTextBlock}"
-                                               Text="{x:Static Member=localization:Strings.Interface}" />
+                                    <TextBlock Text="{x:Static localization:Strings.NetworkAdapter}" Style="{StaticResource HeaderTextBlock}" />
                                     <Grid>
                                         <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="10" />
                                             <ColumnDefinition Width="*" />
                                             <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
-                                        <ComboBox Grid.Column="0" x:Name="ComboBoxAdapters"
+                                        <TextBlock Grid.Column="0" Grid.Row="0"
+                                                   Text="{x:Static localization:Strings.Interface}"
+                                                   Style="{StaticResource DefaultTextBlock}"
+                                                   VerticalAlignment="Center" />
+                                        <ComboBox Grid.Column="2" Grid.Row="0"
                                                   ItemsSource="{Binding Path=Adapters}"
                                                   SelectedItem="{Binding Path=SelectedAdapter}"
-                                                  IsEnabled="{Binding Path=CanChangeAdapter}">
-                                            <ComboBox.ItemTemplate>
-                                                <DataTemplate>
-                                                    <StackPanel Orientation="Horizontal">
-                                                        <Rectangle Width="24" Height="24">
-                                                            <Rectangle.Resources>
-                                                                <VisualBrush x:Key="VisualUp" Stretch="Uniform"
-                                                                             Visual="{icons:Lucide Kind=EthernetPort}" />
-                                                                <VisualBrush x:Key="VisualDown" Stretch="Uniform"
-                                                                             Visual="{icons:Lucide Kind=Unplug}" />
-                                                            </Rectangle.Resources>
-                                                            <Rectangle.Style>
-                                                                <Style TargetType="{x:Type TypeName=Rectangle}">
-                                                                    <Setter Property="OpacityMask"
-                                                                            Value="{StaticResource ResourceKey=VisualDown}" />
-                                                                    <Setter Property="Fill"
-                                                                            Value="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}" />
-                                                                    <Style.Triggers>
-                                                                        <DataTrigger
-                                                                            Binding="{Binding Path=IsOperational}"
-                                                                            Value="True">
-                                                                            <Setter Property="OpacityMask"
-                                                                                Value="{StaticResource ResourceKey=VisualUp}" />
-                                                                        </DataTrigger>
-                                                                    </Style.Triggers>
-                                                                </Style>
-                                                            </Rectangle.Style>
-                                                        </Rectangle>
-                                                        <StackPanel Margin="10,0,0,0">
-                                                            <TextBlock Text="{Binding Path=NetworkInterfaceInfo.Name}" />
-                                                            <TextBlock
-                                                                Text="{Binding Path=NetworkInterfaceInfo.Description}"
-                                                                Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}" />
-                                                        </StackPanel>
-                                                    </StackPanel>
-                                                </DataTemplate>
-                                            </ComboBox.ItemTemplate>
-                                            <ComboBox.ItemContainerStyle>
-                                                <Style TargetType="{x:Type TypeName=ComboBoxItem}"
-                                                       BasedOn="{StaticResource ResourceKey=MahApps.Styles.ComboBoxItem}">
-                                                    <Setter Property="Template">
-                                                        <Setter.Value>
-                                                            <ControlTemplate TargetType="ComboBoxItem">
-                                                                <Grid
-                                                                    Background="{TemplateBinding Property=Background}"
-                                                                    RenderOptions.ClearTypeHint="{TemplateBinding Property=RenderOptions.ClearTypeHint}">
-                                                                    <Border x:Name="Border"
-                                                                            Background="{TemplateBinding Property=Background}"
-                                                                            BorderBrush="{TemplateBinding Property=BorderBrush}"
-                                                                            BorderThickness="{TemplateBinding Property=BorderThickness}"
-                                                                            SnapsToDevicePixels="{TemplateBinding Property=SnapsToDevicePixels}" />
-                                                                    <Grid
-                                                                        Margin="{TemplateBinding Property=BorderThickness}">
-                                                                        <ContentPresenter x:Name="contentPresenter"
-                                                                            Margin="{TemplateBinding Property=Padding}"
-                                                                            HorizontalAlignment="{TemplateBinding Property=HorizontalContentAlignment}"
-                                                                            VerticalAlignment="{TemplateBinding Property=VerticalContentAlignment}"
-                                                                            SnapsToDevicePixels="{TemplateBinding Property=SnapsToDevicePixels}" />
-                                                                    </Grid>
-                                                                </Grid>
-                                                                <ControlTemplate.Triggers>
-                                                                    <Trigger Property="IsSelected" Value="True">
-                                                                        <Setter TargetName="Border"
-                                                                            Property="Background"
-                                                                            Value="{DynamicResource ResourceKey=Brushes.Control.Pressed}" />
-                                                                    </Trigger>
-                                                                    <MultiTrigger>
-                                                                        <MultiTrigger.Conditions>
-                                                                            <Condition Property="IsSelected"
-                                                                                Value="False" />
-                                                                            <Condition Property="IsMouseOver"
-                                                                                Value="True" />
-                                                                        </MultiTrigger.Conditions>
-                                                                        <Setter TargetName="Border"
-                                                                            Property="Background"
-                                                                            Value="{DynamicResource ResourceKey=Brushes.Control.MouseOver}" />
-                                                                    </MultiTrigger>
-                                                                    <Trigger Property="IsEnabled" Value="False">
-                                                                        <Setter TargetName="contentPresenter"
-                                                                            Property="Opacity" Value=".55" />
-                                                                    </Trigger>
-                                                                </ControlTemplate.Triggers>
-                                                            </ControlTemplate>
-                                                        </Setter.Value>
-                                                    </Setter>
-                                                </Style>
-                                            </ComboBox.ItemContainerStyle>
-                                        </ComboBox>
-                                        <Button Grid.Column="1" Grid.Row="0"
-                                                Width="{Binding RelativeSource={RelativeSource Mode=Self}, Path=ActualHeight}"
-                                                Height="{Binding ElementName=ComboBoxAdapters, Path=ActualHeight}"
+                                                  IsEnabled="{Binding Path=CanChangeAdapter}"
+                                                  ItemTemplate="{StaticResource WiFiAdapterComboBoxItemTemplate}"
+                                                  Style="{StaticResource InterfaceComboBox}" />
+                                        <Button Grid.Column="3" Grid.Row="0"
+                                                Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}"
                                                 Command="{Binding Path=ReloadAdaptersCommand}"
                                                 Style="{StaticResource CleanButton}"
                                                 ToolTip="{x:Static localization:Strings.Refresh}"
+                                                IsEnabled="{Binding Path=IsAdaptersLoading, Converter={StaticResource BooleanReverseConverter}}"
                                                 Margin="10,0,0,0">
                                             <Rectangle Width="24" Height="24"
                                                        wpfHelpers:ReloadAnimationHelper.IsReloading="{Binding IsAdaptersLoading}">
                                                 <Rectangle.OpacityMask>
-                                                    <VisualBrush Stretch="Uniform"
-                                                                 Visual="{icons:Lucide Kind=RefreshCw}" />
+                                                    <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=RefreshCw}" />
                                                 </Rectangle.OpacityMask>
                                                 <Rectangle.Style>
-                                                    <Style TargetType="{x:Type TypeName=Rectangle}">
-                                                        <Setter Property="Fill"
-                                                                Value="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}" />
+                                                    <Style TargetType="{x:Type Rectangle}">
+                                                        <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray3}" />
                                                         <Style.Triggers>
-                                                            <DataTrigger
-                                                                Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsMouseOver}"
-                                                                Value="True">
-                                                                <Setter Property="Fill"
-                                                                        Value="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}" />
+                                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsMouseOver}"
+                                                                         Value="True">
+                                                                <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray5}" />
                                                             </DataTrigger>
                                                         </Style.Triggers>
                                                     </Style>
@@ -343,6 +282,30 @@
                                                      Text="{Binding Path=Search, UpdateSourceTrigger=PropertyChanged}"
                                                      wpfHelpers:SearchTextBoxHelper.EnterCommand="{Binding ApplySearchCommand}"
                                                      Style="{StaticResource ResourceKey=SearchTextBox}" />
+                                            <!-- Actions on the whole list (the row context menu has the actions on the selected rows) -->
+                                            <Button wpfHelpers:ContextMenuButtonHelper.OpenOnClick="True"
+                                                    Style="{StaticResource CleanButton}"
+                                                    ToolTip="{x:Static localization:Strings.Actions}"
+                                                    Margin="10,0,0,0">
+                                                <Rectangle Style="{StaticResource ToolbarIconRectangle}">
+                                                    <Rectangle.OpacityMask>
+                                                        <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=EllipsisVertical}" />
+                                                    </Rectangle.OpacityMask>
+                                                </Rectangle>
+                                                <Button.ContextMenu>
+                                                    <ContextMenu Style="{StaticResource DefaultContextMenu}" MinWidth="150">
+                                                        <MenuItem Header="{x:Static localization:Strings.ExportDots}" Command="{Binding ExportCommand}">
+                                                            <MenuItem.Icon>
+                                                                <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                                                                    <Rectangle.OpacityMask>
+                                                                        <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=FileOutput}" />
+                                                                    </Rectangle.OpacityMask>
+                                                                </Rectangle>
+                                                            </MenuItem.Icon>
+                                                        </MenuItem>
+                                                    </ContextMenu>
+                                                </Button.ContextMenu>
+                                            </Button>
                                         </StackPanel>
 
 
@@ -899,87 +862,157 @@
                         </Grid>
                     </TabItem>
                     <TabItem Header="{x:Static Member=localization:Strings.Channels}">
-                        <!-- Channels: all bands one below the other (no tabs in the tab). The mouse wheel scrolls the
-                             list also over the charts and the legends (own horizontal ScrollViewer), see
-                             ScrollViewerChannels_PreviewMouseWheel -->
-                        <ScrollViewer VerticalScrollBarVisibility="Auto"
-                                      HorizontalScrollBarVisibility="Disabled"
-                                      PreviewMouseWheel="ScrollViewerChannels_PreviewMouseWheel">
-                            <StackPanel Margin="10">
-                                <TextBlock Text="{x:Static Member=localization:Strings.GHz2dot4}"
-                                           Style="{StaticResource ResourceKey=HeaderTextBlock}" />
-                                <lvc:CartesianChart Height="260"
-                                                    Style="{StaticResource ResourceKey=WiFiChannelChart}"
-                                                    Series="{Binding Path=Chart2Dot4GHz.Series}"
-                                                    XAxes="{Binding Path=Chart2Dot4GHz.XAxes}"
-                                                    YAxes="{Binding Path=Chart2Dot4GHz.YAxes}"
-                                                    Sections="{Binding Path=Chart2Dot4GHz.Sections}">
-                                    <lvc:CartesianChart.Tooltip>
-                                        <controls:LiveChartsWiFiChannelTooltip />
-                                    </lvc:CartesianChart.Tooltip>
-                                </lvc:CartesianChart>
-                                <ScrollViewer HorizontalScrollBarVisibility="Auto"
-                                              VerticalScrollBarVisibility="Disabled"
-                                              Margin="0,4,0,20">
-                                    <ItemsControl ItemsSource="{Binding Path=Chart2Dot4GHz.Legend}"
-                                                  Style="{StaticResource ResourceKey=WiFiChannelLegend}" />
-                                </ScrollViewer>
-                                <TextBlock Text="{x:Static Member=localization:Strings.GHz5}"
-                                           Style="{StaticResource ResourceKey=HeaderTextBlock}" />
-                                <lvc:CartesianChart Height="260"
-                                                    Style="{StaticResource ResourceKey=WiFiChannelChart}"
-                                                    Series="{Binding Path=Chart5GHz.Series}"
-                                                    XAxes="{Binding Path=Chart5GHz.XAxes}"
-                                                    YAxes="{Binding Path=Chart5GHz.YAxes}"
-                                                    Sections="{Binding Path=Chart5GHz.Sections}">
-                                    <lvc:CartesianChart.Tooltip>
-                                        <controls:LiveChartsWiFiChannelTooltip />
-                                    </lvc:CartesianChart.Tooltip>
-                                </lvc:CartesianChart>
-                                <ScrollViewer HorizontalScrollBarVisibility="Auto"
-                                              VerticalScrollBarVisibility="Disabled"
-                                              Margin="0,4,0,20">
-                                    <ItemsControl ItemsSource="{Binding Path=Chart5GHz.Legend}"
-                                                  Style="{StaticResource ResourceKey=WiFiChannelLegend}" />
-                                </ScrollViewer>
-                                <TextBlock Text="{Binding Source={x:Static localization:Strings.GHz6}, StringFormat={}{0} (1 - 125)}"
-                                           Style="{StaticResource ResourceKey=HeaderTextBlock}" />
-                                <lvc:CartesianChart Height="260"
-                                                    Style="{StaticResource ResourceKey=WiFiChannelChart}"
-                                                    Series="{Binding Path=Chart6GHzLower.Series}"
-                                                    XAxes="{Binding Path=Chart6GHzLower.XAxes}"
-                                                    YAxes="{Binding Path=Chart6GHzLower.YAxes}"
-                                                    Sections="{Binding Path=Chart6GHzLower.Sections}">
-                                    <lvc:CartesianChart.Tooltip>
-                                        <controls:LiveChartsWiFiChannelTooltip />
-                                    </lvc:CartesianChart.Tooltip>
-                                </lvc:CartesianChart>
-                                <ScrollViewer HorizontalScrollBarVisibility="Auto"
-                                              VerticalScrollBarVisibility="Disabled"
-                                              Margin="0,4,0,20">
-                                    <ItemsControl ItemsSource="{Binding Path=Chart6GHzLower.Legend}"
-                                                  Style="{StaticResource ResourceKey=WiFiChannelLegend}" />
-                                </ScrollViewer>
-                                <TextBlock Text="{Binding Source={x:Static localization:Strings.GHz6}, StringFormat={}{0} (129 - 233)}"
-                                           Style="{StaticResource ResourceKey=HeaderTextBlock}" />
-                                <lvc:CartesianChart Height="260"
-                                                    Style="{StaticResource ResourceKey=WiFiChannelChart}"
-                                                    Series="{Binding Path=Chart6GHzUpper.Series}"
-                                                    XAxes="{Binding Path=Chart6GHzUpper.XAxes}"
-                                                    YAxes="{Binding Path=Chart6GHzUpper.YAxes}"
-                                                    Sections="{Binding Path=Chart6GHzUpper.Sections}">
-                                    <lvc:CartesianChart.Tooltip>
-                                        <controls:LiveChartsWiFiChannelTooltip />
-                                    </lvc:CartesianChart.Tooltip>
-                                </lvc:CartesianChart>
-                                <ScrollViewer HorizontalScrollBarVisibility="Auto"
-                                              VerticalScrollBarVisibility="Disabled"
-                                              Margin="0,4,0,0">
-                                    <ItemsControl ItemsSource="{Binding Path=Chart6GHzUpper.Legend}"
-                                                  Style="{StaticResource ResourceKey=WiFiChannelLegend}" />
-                                </ScrollViewer>
+                        <Grid Margin="10">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <!-- Input row (same in both tabs): header, Wi-Fi adapter (status dot, name, description) and refresh -->
+                            <StackPanel Grid.Row="0" Margin="0,0,0,20">
+                                <TextBlock Text="{x:Static localization:Strings.NetworkAdapter}" Style="{StaticResource HeaderTextBlock}" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Grid.Row="0"
+                                               Text="{x:Static localization:Strings.Interface}"
+                                               Style="{StaticResource DefaultTextBlock}"
+                                               VerticalAlignment="Center" />
+                                    <ComboBox Grid.Column="2" Grid.Row="0"
+                                              ItemsSource="{Binding Path=Adapters}"
+                                              SelectedItem="{Binding Path=SelectedAdapter}"
+                                              IsEnabled="{Binding Path=CanChangeAdapter}"
+                                              ItemTemplate="{StaticResource WiFiAdapterComboBoxItemTemplate}"
+                                              Style="{StaticResource InterfaceComboBox}" />
+                                    <Button Grid.Column="3" Grid.Row="0"
+                                            Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}"
+                                            Command="{Binding Path=ReloadAdaptersCommand}"
+                                            Style="{StaticResource CleanButton}"
+                                            ToolTip="{x:Static localization:Strings.Refresh}"
+                                            IsEnabled="{Binding Path=IsAdaptersLoading, Converter={StaticResource BooleanReverseConverter}}"
+                                            Margin="10,0,0,0">
+                                        <Rectangle Width="24" Height="24"
+                                                   wpfHelpers:ReloadAnimationHelper.IsReloading="{Binding IsAdaptersLoading}">
+                                            <Rectangle.OpacityMask>
+                                                <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=RefreshCw}" />
+                                            </Rectangle.OpacityMask>
+                                            <Rectangle.Style>
+                                                <Style TargetType="{x:Type Rectangle}">
+                                                    <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray3}" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsMouseOver}"
+                                                                     Value="True">
+                                                            <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Rectangle.Style>
+                                        </Rectangle>
+                                    </Button>
+                                </Grid>
                             </StackPanel>
-                        </ScrollViewer>
+                            <!-- Channels: all bands one below the other (no tabs in the tab), each chart with its legend in a card. The
+                                 mouse wheel scrolls the list also over the charts and the legends (own horizontal ScrollViewer), see
+                                 ScrollViewerChannels_PreviewMouseWheel -->
+                            <ScrollViewer Grid.Row="1"
+                                          VerticalScrollBarVisibility="Auto"
+                                          HorizontalScrollBarVisibility="Disabled"
+                                          PreviewMouseWheel="ScrollViewerChannels_PreviewMouseWheel">
+                                <StackPanel>
+                                    <TextBlock Text="{x:Static Member=localization:Strings.GHz2dot4}"
+                                               Style="{StaticResource ResourceKey=HeaderTextBlock}" />
+                                    <Border Style="{StaticResource CardBorder}" Padding="10" Margin="0,0,0,20">
+                                        <StackPanel>
+                                            <lvc:CartesianChart Height="260"
+                                                                Style="{StaticResource ResourceKey=WiFiChannelChart}"
+                                                                Series="{Binding Path=Chart2Dot4GHz.Series}"
+                                                                XAxes="{Binding Path=Chart2Dot4GHz.XAxes}"
+                                                                YAxes="{Binding Path=Chart2Dot4GHz.YAxes}"
+                                                                Sections="{Binding Path=Chart2Dot4GHz.Sections}">
+                                                <lvc:CartesianChart.Tooltip>
+                                                    <controls:LiveChartsWiFiChannelTooltip />
+                                                </lvc:CartesianChart.Tooltip>
+                                            </lvc:CartesianChart>
+                                            <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                                                          VerticalScrollBarVisibility="Disabled"
+                                                          Margin="0,4,0,0">
+                                                <ItemsControl ItemsSource="{Binding Path=Chart2Dot4GHz.Legend}"
+                                                              Style="{StaticResource ResourceKey=WiFiChannelLegend}" />
+                                            </ScrollViewer>
+                                        </StackPanel>
+                                    </Border>
+                                    <TextBlock Text="{x:Static Member=localization:Strings.GHz5}"
+                                               Style="{StaticResource ResourceKey=HeaderTextBlock}" />
+                                    <Border Style="{StaticResource CardBorder}" Padding="10" Margin="0,0,0,20">
+                                        <StackPanel>
+                                            <lvc:CartesianChart Height="260"
+                                                                Style="{StaticResource ResourceKey=WiFiChannelChart}"
+                                                                Series="{Binding Path=Chart5GHz.Series}"
+                                                                XAxes="{Binding Path=Chart5GHz.XAxes}"
+                                                                YAxes="{Binding Path=Chart5GHz.YAxes}"
+                                                                Sections="{Binding Path=Chart5GHz.Sections}">
+                                                <lvc:CartesianChart.Tooltip>
+                                                    <controls:LiveChartsWiFiChannelTooltip />
+                                                </lvc:CartesianChart.Tooltip>
+                                            </lvc:CartesianChart>
+                                            <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                                                          VerticalScrollBarVisibility="Disabled"
+                                                          Margin="0,4,0,0">
+                                                <ItemsControl ItemsSource="{Binding Path=Chart5GHz.Legend}"
+                                                              Style="{StaticResource ResourceKey=WiFiChannelLegend}" />
+                                            </ScrollViewer>
+                                        </StackPanel>
+                                    </Border>
+                                    <TextBlock Text="{Binding Source={x:Static localization:Strings.GHz6}, StringFormat={}{0} (1 - 125)}"
+                                               Style="{StaticResource ResourceKey=HeaderTextBlock}" />
+                                    <Border Style="{StaticResource CardBorder}" Padding="10" Margin="0,0,0,20">
+                                        <StackPanel>
+                                            <lvc:CartesianChart Height="260"
+                                                                Style="{StaticResource ResourceKey=WiFiChannelChart}"
+                                                                Series="{Binding Path=Chart6GHzLower.Series}"
+                                                                XAxes="{Binding Path=Chart6GHzLower.XAxes}"
+                                                                YAxes="{Binding Path=Chart6GHzLower.YAxes}"
+                                                                Sections="{Binding Path=Chart6GHzLower.Sections}">
+                                                <lvc:CartesianChart.Tooltip>
+                                                    <controls:LiveChartsWiFiChannelTooltip />
+                                                </lvc:CartesianChart.Tooltip>
+                                            </lvc:CartesianChart>
+                                            <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                                                          VerticalScrollBarVisibility="Disabled"
+                                                          Margin="0,4,0,0">
+                                                <ItemsControl ItemsSource="{Binding Path=Chart6GHzLower.Legend}"
+                                                              Style="{StaticResource ResourceKey=WiFiChannelLegend}" />
+                                            </ScrollViewer>
+                                        </StackPanel>
+                                    </Border>
+                                    <TextBlock Text="{Binding Source={x:Static localization:Strings.GHz6}, StringFormat={}{0} (129 - 233)}"
+                                               Style="{StaticResource ResourceKey=HeaderTextBlock}" />
+                                    <Border Style="{StaticResource CardBorder}" Padding="10">
+                                        <StackPanel>
+                                            <lvc:CartesianChart Height="260"
+                                                                Style="{StaticResource ResourceKey=WiFiChannelChart}"
+                                                                Series="{Binding Path=Chart6GHzUpper.Series}"
+                                                                XAxes="{Binding Path=Chart6GHzUpper.XAxes}"
+                                                                YAxes="{Binding Path=Chart6GHzUpper.YAxes}"
+                                                                Sections="{Binding Path=Chart6GHzUpper.Sections}">
+                                                <lvc:CartesianChart.Tooltip>
+                                                    <controls:LiveChartsWiFiChannelTooltip />
+                                                </lvc:CartesianChart.Tooltip>
+                                            </lvc:CartesianChart>
+                                            <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                                                          VerticalScrollBarVisibility="Disabled"
+                                                          Margin="0,4,0,0">
+                                                <ItemsControl ItemsSource="{Binding Path=Chart6GHzUpper.Legend}"
+                                                              Style="{StaticResource ResourceKey=WiFiChannelLegend}" />
+                                            </ScrollViewer>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Grid>
                     </TabItem>
                 </TabControl>
                 <Grid Grid.Column="0" Grid.Row="1"

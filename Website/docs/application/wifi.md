@@ -39,12 +39,13 @@ Starting with Windows 11 24H2, you must allow access to the Wi-Fi adapter: open 
 
 | Element                       | Description                                                                                                                                                                                                                            |
 | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Interface**                 | WiFi adapter that is scanned (the icon shows if it is connected). The selected adapter is saved. The button next to it reloads the adapters (e.g. after an adapter was plugged in). The adapter can't be changed while scanning or connecting. |
+| **Interface**                 | WiFi adapter that is scanned (the dot is green if it is connected), also at the top of the **Channels** tab. The selected adapter is saved. The button next to it reloads the adapters (e.g. after an adapter was plugged in). The adapter can't be changed while scanning or connecting. |
 | **Last scan at**              | Time of the last scan (the tooltip shows the date), with **Update every** a countdown to the next scan (`Next refresh in 00:12`).                                                                                         |
 | **Update every** | Scans the networks again after the selected interval (`5 s` to `5 min`, default `30 s`, the pause after a scan). It pauses while another tool or a dialog is shown. The interval and the checkbox are saved.                                |
 | **Refresh**                   | Scans the networks again (`F5`). Not available while **Update every** is enabled.                                                                                                                                         |
 | **2.4 GHz** / **5 GHz** / **6 GHz** | Show or hide the networks of a band (saved).                                                                                                                                                                                       |
 | Search                        | Filters the networks by SSID (`Hidden Network` for hidden networks), security, frequency, channel, BSSID (MAC address), vendor, PHY kind and the change since the last scan. Case-insensitive, after a short delay while typing (`Enter` filters right away). |
+| **⋮**                         | **Export...** of the networks shown, see [Export](#export) (disabled while no network is shown). |
 
 A refresh (manual, automatic or after connecting) keeps the networks and the selected network visible while scanning (the refresh icon spins). If a refresh fails, the networks of the last scan stay and the error is shown below them.
 
@@ -119,7 +120,7 @@ The status of the connection (`Connecting to ...`, the result or the error) is s
 
 ## Channels
 
-On the **Channels** tab, the networks of the selected adapter are drawn on the channels of their band, with their channel width and signal strength. This helps to find overlapping networks and a free channel.
+On the **Channels** tab, the networks of the selected adapter (**Interface** at the top, like on the **WiFi** tab) are drawn on the channels of their band, with their channel width and signal strength. This helps to find overlapping networks and a free channel.
 
 The charts are shown one below the other (scroll to see all):
 

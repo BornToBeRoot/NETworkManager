@@ -25,6 +25,15 @@
         <KeyBinding Key="F5" Command="{Binding ReloadNetworkInterfacesCommand}" />
     </UserControl.InputBindings>
     <UserControl.Resources>
+        <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />
+        <!-- Column of the information / network usage (two side by side, one below the other when the view is narrow).
+             Never wider than the view (MaxWidth = width of the WrapPanel), otherwise the values are cut off: the
+             ScrollViewer has no horizontal scrollbar -->
+        <Style TargetType="{x:Type StackPanel}" x:Key="InformationColumn">
+            <Setter Property="Width" Value="460" />
+            <Setter Property="MaxWidth" Value="{Binding ActualWidth, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type WrapPanel}}}" />
+            <Setter Property="Margin" Value="0,0,40,0" />
+        </Style>
         <converters:BooleanReverseConverter x:Key="BooleanReverseConverter" />
         <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
@@ -36,16 +45,42 @@
         <converters:Bytes1000ToSizeConverter x:Key="Bytes1000ToSizeConverter" />
         <converters:BytesToExactStringConverter x:Key="BytesToExactStringConverter" />
         <converters:BandwidthBytesToSpeedConverter x:Key="BandwidthBytesToSpeedConverter" />
-        <converters:IPAddressArrayToStringConverter x:Key="IPAddressArrayToStringConverter" />
-        <converters:IPAddressSubnetmaskTupleArrayToStringConverter
-            x:Key="IPAddressSubnetmaskTupleArrayToStringConverter" />
         <converters:IntNotZeroToVisibilityCollapsedConverter x:Key="IntNotZeroToVisibilityCollapsedConverter" />
         <converters:IntZeroToVisibilityCollapsedConverter x:Key="IntZeroToVisibilityCollapsedConverter" />        
         <converters:NetworkProfileToStringConverter x:Key="NetworkProfileToStringConverter" />
         <converters:OperationalStatusToStringConverter x:Key="OperationalStatusToStringConverter" />
         <converters:PhysicalAddressToStringConverter x:Key="PhysicalAddressToStringConverter" />
         <converters:ValidateNetworkInterfaceConfigConverter x:Key="ValidateNetworkInterfaceConfigConverter" />
-        <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />
+        <converters:IPAddressToOpenInTargetConverter x:Key="IPAddressToOpenInTargetConverter" />
+        <converters:IPAddressSubnetmaskTupleToStringConverter x:Key="IPAddressSubnetmaskTupleToStringConverter" />
+        <!-- Address of the information (one per line): open it in another tool or copy it. One menu per address
+             (x:Shared), the target is the address of the line. -->
+        <ContextMenu x:Key="AddressContextMenu" x:Shared="False" MinWidth="150">
+            <internalControls:OpenInMenuItem Source="NetworkInterface"
+                                             Target="{Binding Converter={StaticResource IPAddressToOpenInTargetConverter}}" />
+            <Separator />
+            <MenuItem Header="{x:Static localization:Strings.Copy}" Command="Copy">
+                <MenuItem.Icon>
+                    <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                        <Rectangle.OpacityMask>
+                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Copy}" />
+                        </Rectangle.OpacityMask>
+                    </Rectangle>
+                </MenuItem.Icon>
+            </MenuItem>
+        </ContextMenu>
+        <DataTemplate x:Key="AddressTemplate">
+            <TextBox Text="{Binding Mode=OneWay}"
+                     Style="{StaticResource ListDataGridDetailsValueTextBox}"
+                     FontFamily="{StaticResource Fonts.Family.Mono}"
+                     ContextMenu="{StaticResource AddressContextMenu}" />
+        </DataTemplate>
+        <DataTemplate x:Key="IPv4AddressTemplate">
+            <TextBox Text="{Binding Converter={StaticResource IPAddressSubnetmaskTupleToStringConverter}, Mode=OneWay}"
+                     Style="{StaticResource ListDataGridDetailsValueTextBox}"
+                     FontFamily="{StaticResource Fonts.Family.Mono}"
+                     ContextMenu="{StaticResource AddressContextMenu}" />
+        </DataTemplate>
         <DataTemplate x:Key="NetworkInterfaceProfileItemTemplate" DataType="{x:Type profiles:ProfileInfo}">
             <Grid Background="Transparent">
                 <Grid.ToolTip>
@@ -135,103 +170,30 @@
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition Height="*" />
-                                    <RowDefinition Height="10" />
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition Height="Auto" />
                                 </Grid.RowDefinitions>
+                                <!-- Input row (same in every tab): header, interface (status dot, name, description) and refresh -->
                                 <StackPanel Grid.Row="0" Margin="0,0,0,20">
-                                    <TextBlock Style="{StaticResource HeaderTextBlock}"
-                                               Text="{x:Static localization:Strings.Interface}" />
+                                    <TextBlock Text="{x:Static localization:Strings.NetworkAdapter}" Style="{StaticResource HeaderTextBlock}" />
                                     <Grid>
                                         <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="10" />
                                             <ColumnDefinition Width="*" />
                                             <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
-                                        <ComboBox Grid.Column="0" x:Name="ComboBoxNetworkInterfaceProfiles"
+                                        <TextBlock Grid.Column="0" Grid.Row="0"
+                                                   Text="{x:Static localization:Strings.Interface}"
+                                                   Style="{StaticResource DefaultTextBlock}"
+                                                   VerticalAlignment="Center" />
+                                        <ComboBox Grid.Column="2" Grid.Row="0"
                                                   ItemsSource="{Binding NetworkInterfaces}"
-                                                  SelectedItem="{Binding SelectedNetworkInterface}">
-                                            <ComboBox.ItemTemplate>
-                                                <DataTemplate>
-                                                    <StackPanel Orientation="Horizontal">
-                                                        <Rectangle Width="24" Height="24">
-                                                            <Rectangle.Resources>
-                                                                <VisualBrush x:Key="VisualUp" Stretch="Uniform"
-                                                                             Visual="{icons:Lucide Kind=EthernetPort}" />
-                                                                <VisualBrush x:Key="VisualDown" Stretch="Uniform"
-                                                                             Visual="{icons:Lucide Kind=Unplug}" />
-                                                            </Rectangle.Resources>
-                                                            <Rectangle.Style>
-                                                                <Style TargetType="{x:Type Rectangle}">
-                                                                    <Setter Property="OpacityMask"
-                                                                            Value="{StaticResource VisualDown}" />
-                                                                    <Setter Property="Fill"
-                                                                            Value="{DynamicResource MahApps.Brushes.Gray3}" />
-                                                                    <Style.Triggers>
-                                                                        <DataTrigger Binding="{Binding IsOperational}"
-                                                                                     Value="True">
-                                                                            <Setter Property="OpacityMask"
-                                                                                    Value="{StaticResource VisualUp}" />
-                                                                        </DataTrigger>
-                                                                    </Style.Triggers>
-                                                                </Style>
-                                                            </Rectangle.Style>
-                                                        </Rectangle>
-                                                        <StackPanel Margin="10,0,0,0">
-                                                            <TextBlock Text="{Binding Path=Name}" />
-                                                            <TextBlock Text="{Binding Path=Description}"
-                                                                       Foreground="{DynamicResource MahApps.Brushes.Gray3}" />
-                                                        </StackPanel>
-                                                    </StackPanel>
-                                                </DataTemplate>
-                                            </ComboBox.ItemTemplate>
-                                            <ComboBox.ItemContainerStyle>
-                                                <Style TargetType="{x:Type ComboBoxItem}"
-                                                       BasedOn="{StaticResource MahApps.Styles.ComboBoxItem}">
-                                                    <Setter Property="Template">
-                                                        <Setter.Value>
-                                                            <ControlTemplate TargetType="ComboBoxItem">
-                                                                <Grid Background="{TemplateBinding Background}"
-                                                                      RenderOptions.ClearTypeHint="{TemplateBinding RenderOptions.ClearTypeHint}">
-                                                                    <Border x:Name="Border"
-                                                                            Background="{TemplateBinding Background}"
-                                                                            BorderBrush="{TemplateBinding BorderBrush}"
-                                                                            BorderThickness="{TemplateBinding BorderThickness}"
-                                                                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                                                    <Grid Margin="{TemplateBinding BorderThickness}">
-                                                                        <ContentPresenter x:Name="contentPresenter"
-                                                                                Margin="{TemplateBinding Padding}"
-                                                                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                                                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                                                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                                                    </Grid>
-                                                                </Grid>
-                                                                <ControlTemplate.Triggers>
-                                                                    <Trigger Property="IsSelected" Value="True">
-                                                                        <Setter TargetName="Border" Property="Background"
-                                                                                Value="{DynamicResource Brushes.Control.Pressed}" />
-                                                                    </Trigger>
-                                                                    <MultiTrigger>
-                                                                        <MultiTrigger.Conditions>
-                                                                            <Condition Property="IsSelected" Value="False" />
-                                                                            <Condition Property="IsMouseOver" Value="True" />
-                                                                        </MultiTrigger.Conditions>
-                                                                        <Setter TargetName="Border" Property="Background"
-                                                                                Value="{DynamicResource Brushes.Control.MouseOver}" />
-                                                                    </MultiTrigger>
-                                                                    <Trigger Property="IsEnabled" Value="False">
-                                                                        <Setter TargetName="contentPresenter"
-                                                                                Property="Opacity" Value=".55" />
-                                                                    </Trigger>
-                                                                </ControlTemplate.Triggers>
-                                                            </ControlTemplate>
-                                                        </Setter.Value>
-                                                    </Setter>
-                                                </Style>
-                                            </ComboBox.ItemContainerStyle>
-                                        </ComboBox>
-                                        <Button Grid.Column="1"
+                                                  SelectedItem="{Binding SelectedNetworkInterface}"
+                                                  ItemTemplate="{StaticResource NetworkInterfaceComboBoxItemTemplate}"
+                                                  Style="{StaticResource InterfaceComboBox}" />
+                                        <Button Grid.Column="3" Grid.Row="0"
                                                 Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}"
-                                                Height="{Binding ElementName=ComboBoxNetworkInterfaceProfiles, Path=ActualHeight}"
                                                 Command="{Binding ReloadNetworkInterfacesCommand}"
                                                 Style="{StaticResource CleanButton}"
                                                 ToolTip="{x:Static localization:Strings.Refresh}"
@@ -246,11 +208,9 @@
                                                     <Style TargetType="{x:Type Rectangle}">
                                                         <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray3}" />
                                                         <Style.Triggers>
-                                                            <DataTrigger
-                                                                Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsMouseOver}"
-                                                                Value="True">
-                                                                <Setter Property="Fill"
-                                                                        Value="{DynamicResource MahApps.Brushes.Gray5}" />
+                                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsMouseOver}"
+                                                                         Value="True">
+                                                                <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray5}" />
                                                             </DataTrigger>
                                                         </Style.Triggers>
                                                     </Style>
@@ -259,361 +219,162 @@
                                         </Button>
                                     </Grid>
                                 </StackPanel>
-                                <TextBlock Grid.Column="0" Grid.Row="1" Text="{x:Static localization:Strings.Details}"
-                                           Style="{StaticResource HeaderTextBlock}" />
-                                <ScrollViewer Grid.Column="0" Grid.Row="2">
-                                    <Grid>
-                                        <Grid.Resources>
-                                            <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource CenterTextBlock}" />
-                                            <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource TextBlockAsTextBox}">
-                                                <Setter Property="ContextMenu" Value="{StaticResource CopyContextMenu}" />
-                                                <Setter Property="TextWrapping" Value="NoWrap" />
-                                            </Style>
-                                        </Grid.Resources>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="1*" />
-                                            <ColumnDefinition Width="10" />
-                                            <ColumnDefinition Width="2*" />
-                                        </Grid.ColumnDefinitions>
-                                        <Grid.RowDefinitions>
-                                            <RowDefinition Height="Auto" />
-                                            <RowDefinition Height="Auto" />
-                                            <RowDefinition Height="Auto" />
-                                            <RowDefinition Height="Auto" />
-                                            <RowDefinition Height="Auto" />
-                                            <RowDefinition Height="Auto" />
-                                            <RowDefinition Height="Auto" />
-                                            <RowDefinition Height="Auto" />
-                                            <RowDefinition Height="Auto" />
-                                            <RowDefinition Height="Auto" />
-                                            <RowDefinition Height="Auto" />
-                                            <RowDefinition Height="Auto" />
-                                            <RowDefinition Height="Auto" />
-                                            <RowDefinition Height="Auto" />
-                                            <RowDefinition Height="Auto" />
-                                            <RowDefinition Height="Auto" />
-                                            <RowDefinition Height="Auto" />
-                                            <RowDefinition Height="Auto" />
-                                            <RowDefinition Height="Auto" />
-                                            <RowDefinition Height="Auto" />
-                                            <RowDefinition Height="Auto" />
-                                            <RowDefinition Height="Auto" />
-                                        </Grid.RowDefinitions>
-                                        <GridSplitter Grid.Column="1" Grid.RowSpan="21"
-                                                      Style="{StaticResource VerticalGridSplitterTransparent}" />
-
-                                        <TextBlock Grid.Column="0" Grid.Row="0"
-                                                   Text="{x:Static localization:Strings.Name}" />
-                                        <TextBox Grid.Column="2" Grid.Row="0"
-                                                 Text="{Binding SelectedNetworkInterface.Name}" />
-                                        <TextBlock Grid.Column="0" Grid.Row="1"
-                                                   Text="{x:Static localization:Strings.Description}" />
-                                        <TextBox Grid.Column="2" Grid.Row="1"
-                                                 Text="{Binding SelectedNetworkInterface.Description}" />
-                                        <TextBlock Grid.Column="0" Grid.Row="2"
-                                                   Text="{x:Static localization:Strings.Type}" />
-                                        <TextBox Grid.Column="2" Grid.Row="2"
-                                                 Text="{Binding SelectedNetworkInterface.Type}" />
-                                        <TextBlock Grid.Column="0" Grid.Row="3"
-                                                   Text="{x:Static localization:Strings.PhysicalAddress}" />
-                                        <TextBox Grid.Column="2" Grid.Row="3"
-                                                 Text="{Binding SelectedNetworkInterface.PhysicalAddress, Converter={StaticResource PhysicalAddressToStringConverter}}" FontFamily="{StaticResource Fonts.Family.Mono}" />
-                                        <TextBlock Grid.Column="0" Grid.Row="4"
-                                                   Text="{x:Static localization:Strings.Status}" />
-                                        <TextBox Grid.Column="2" Grid.Row="4"
-                                                 Text="{Binding SelectedNetworkInterface.Status, Converter={StaticResource OperationalStatusToStringConverter}}" />
-                                        <TextBlock Grid.Column="0" Grid.Row="5"
-                                                   Text="{x:Static localization:Strings.Speed}" />
-                                        <TextBox Grid.Column="2" Grid.Row="5"
-                                                 Text="{Binding SelectedNetworkInterface.Speed, Converter={StaticResource Bytes1000ToSpeedConverter}}" />
-                                        <TextBlock Grid.Column="0" Grid.Row="6"
-                                                   Text="{x:Static localization:Strings.NetworkProfile}">
-                                            <TextBlock.Visibility>
-                                                <MultiBinding Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                </MultiBinding>
-                                            </TextBlock.Visibility>
-                                        </TextBlock>
-                                        <TextBox Grid.Column="2" Grid.Row="6"
-                                                 Text="{Binding SelectedNetworkInterface.Profile, Converter={StaticResource NetworkProfileToStringConverter}}">
-                                            <TextBox.Visibility>
-                                                <MultiBinding Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                </MultiBinding>
-                                            </TextBox.Visibility>
-                                        </TextBox>
-                                        <TextBlock Grid.Column="0" Grid.Row="7"
-                                                   Text="{x:Static localization:Strings.IPv4ProtocolAvailable}">
-                                            <TextBlock.Visibility>
-                                                <MultiBinding
-                                                    Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                </MultiBinding>
-                                            </TextBlock.Visibility>
-                                        </TextBlock>
-                                        <TextBox Grid.Column="2" Grid.Row="7"
-                                                 Text="{Binding SelectedNetworkInterface.IPv4ProtocolAvailable, Converter={StaticResource BooleanToStringConverter}}">
-                                            <TextBox.Visibility>
-                                                <MultiBinding
-                                                    Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                </MultiBinding>
-                                            </TextBox.Visibility>
-                                        </TextBox>
-                                        <TextBlock Grid.Column="0" Grid.Row="8"
-                                                   Text="{x:Static localization:Strings.IPv4Address}">
-                                            <TextBlock.Visibility>
-                                                <MultiBinding
-                                                    Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                    <Binding Path="SelectedNetworkInterface.IPv4ProtocolAvailable" />
-                                                </MultiBinding>
-                                            </TextBlock.Visibility>
-                                        </TextBlock>
-                                        <TextBox Grid.Column="2" Grid.Row="8"
-                                                 Text="{Binding SelectedNetworkInterface.IPv4Address, Converter={StaticResource IPAddressSubnetmaskTupleArrayToStringConverter}}" FontFamily="{StaticResource Fonts.Family.Mono}">
-                                            <TextBox.Visibility>
-                                                <MultiBinding
-                                                    Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                    <Binding Path="SelectedNetworkInterface.IPv4ProtocolAvailable" />
-                                                </MultiBinding>
-                                            </TextBox.Visibility>
-                                        </TextBox>
-                                        <TextBlock Grid.Column="0" Grid.Row="9"
-                                                   Text="{x:Static localization:Strings.IPv4DefaultGateway}">
-                                            <TextBlock.Visibility>
-                                                <MultiBinding
-                                                    Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                    <Binding Path="SelectedNetworkInterface.IPv4ProtocolAvailable" />
-                                                </MultiBinding>
-                                            </TextBlock.Visibility>
-                                        </TextBlock>
-                                        <TextBox Grid.Column="2" Grid.Row="9"
-                                                 Text="{Binding SelectedNetworkInterface.IPv4Gateway, Converter={StaticResource IPAddressArrayToStringConverter}}" FontFamily="{StaticResource Fonts.Family.Mono}">
-                                            <TextBox.Visibility>
-                                                <MultiBinding
-                                                    Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                    <Binding Path="SelectedNetworkInterface.IPv4ProtocolAvailable" />
-                                                </MultiBinding>
-                                            </TextBox.Visibility>
-                                        </TextBox>
-                                        <TextBlock Grid.Column="0" Grid.Row="10"
-                                                   Text="{x:Static localization:Strings.DHCPEnabled}">
-                                            <TextBlock.Visibility>
-                                                <MultiBinding
-                                                    Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                </MultiBinding>
-                                            </TextBlock.Visibility>
-                                        </TextBlock>
-                                        <TextBox Grid.Column="2" Grid.Row="10"
-                                                 Text="{Binding SelectedNetworkInterface.DhcpEnabled, Converter={StaticResource BooleanToStringConverter}}">
-                                            <TextBox.Visibility>
-                                                <MultiBinding
-                                                    Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                </MultiBinding>
-                                            </TextBox.Visibility>
-                                        </TextBox>
-                                        <TextBlock Grid.Column="0" Grid.Row="11"
-                                                   Text="{x:Static localization:Strings.DHCPServer}">
-                                            <TextBlock.Visibility>
-                                                <MultiBinding
-                                                    Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                    <Binding Path="SelectedNetworkInterface.DhcpEnabled" />
-                                                </MultiBinding>
-                                            </TextBlock.Visibility>
-                                        </TextBlock>
-                                        <TextBox Grid.Column="2" Grid.Row="11"
-                                                 Text="{Binding SelectedNetworkInterface.DhcpServer, Converter={StaticResource IPAddressArrayToStringConverter}}" FontFamily="{StaticResource Fonts.Family.Mono}">
-                                            <TextBox.Visibility>
-                                                <MultiBinding
-                                                    Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                    <Binding Path="SelectedNetworkInterface.DhcpEnabled" />
-                                                </MultiBinding>
-                                            </TextBox.Visibility>
-                                        </TextBox>
-                                        <TextBlock Grid.Column="0" Grid.Row="12"
-                                                   Text="{x:Static localization:Strings.DHCPLeaseObtained}">
-                                            <TextBlock.Visibility>
-                                                <MultiBinding
-                                                    Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                    <Binding Path="SelectedNetworkInterface.DhcpEnabled" />
-                                                </MultiBinding>
-                                            </TextBlock.Visibility>
-                                        </TextBlock>
-                                        <TextBox Grid.Column="2" Grid.Row="12"
-                                                 Text="{Binding SelectedNetworkInterface.DhcpLeaseObtained}">
-                                            <TextBox.Visibility>
-                                                <MultiBinding
-                                                    Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                    <Binding Path="SelectedNetworkInterface.DhcpEnabled" />
-                                                </MultiBinding>
-                                            </TextBox.Visibility>
-                                        </TextBox>
-                                        <TextBlock Grid.Column="0" Grid.Row="13"
-                                                   Text="{x:Static localization:Strings.DHCPLeaseExpires}">
-                                            <TextBlock.Visibility>
-                                                <MultiBinding
-                                                    Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                    <Binding Path="SelectedNetworkInterface.DhcpEnabled" />
-                                                </MultiBinding>
-                                            </TextBlock.Visibility>
-                                        </TextBlock>
-                                        <TextBox Grid.Column="2" Grid.Row="13"
-                                                 Text="{Binding SelectedNetworkInterface.DhcpLeaseExpires}">
-                                            <TextBox.Visibility>
-                                                <MultiBinding
-                                                    Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                    <Binding Path="SelectedNetworkInterface.DhcpEnabled" />
-                                                </MultiBinding>
-                                            </TextBox.Visibility>
-                                        </TextBox>
-                                        <TextBlock Grid.Column="0" Grid.Row="14"
-                                                   Text="{x:Static localization:Strings.IPv6ProtocolAvailable}">
-                                            <TextBlock.Visibility>
-                                                <MultiBinding
-                                                    Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                </MultiBinding>
-                                            </TextBlock.Visibility>
-                                        </TextBlock>
-                                        <TextBox Grid.Column="2" Grid.Row="14"
-                                                 Text="{Binding SelectedNetworkInterface.IPv6ProtocolAvailable, Converter={StaticResource BooleanToStringConverter}}">
-                                            <TextBox.Visibility>
-                                                <MultiBinding
-                                                    Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                </MultiBinding>
-                                            </TextBox.Visibility>
-                                        </TextBox>
-                                        <TextBlock Grid.Column="0" Grid.Row="15"
-                                                   Text="{x:Static localization:Strings.IPv6AddressLinkLocal}">
-                                            <TextBlock.Visibility>
-                                                <MultiBinding
-                                                    Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                    <Binding Path="SelectedNetworkInterface.IPv6ProtocolAvailable" />
-                                                </MultiBinding>
-                                            </TextBlock.Visibility>
-                                        </TextBlock>
-                                        <TextBox Grid.Column="2" Grid.Row="15"
-                                                 Text="{Binding SelectedNetworkInterface.IPv6AddressLinkLocal, Converter={StaticResource IPAddressArrayToStringConverter}}" FontFamily="{StaticResource Fonts.Family.Mono}">
-                                            <TextBox.Visibility>
-                                                <MultiBinding
-                                                    Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                    <Binding Path="SelectedNetworkInterface.IPv6ProtocolAvailable" />
-                                                </MultiBinding>
-                                            </TextBox.Visibility>
-                                        </TextBox>
-                                        <TextBlock Grid.Column="0" Grid.Row="16"
-                                                   Text="{x:Static localization:Strings.IPv6Address}">
-                                            <TextBlock.Visibility>
-                                                <MultiBinding
-                                                    Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                    <Binding Path="SelectedNetworkInterface.IPv6ProtocolAvailable" />
-                                                </MultiBinding>
-                                            </TextBlock.Visibility>
-                                        </TextBlock>
-                                        <TextBox Grid.Column="2" Grid.Row="16"
-                                                 Text="{Binding SelectedNetworkInterface.IPv6Address, Converter={StaticResource IPAddressArrayToStringConverter}}" FontFamily="{StaticResource Fonts.Family.Mono}">
-                                            <TextBox.Visibility>
-                                                <MultiBinding
-                                                    Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                    <Binding Path="SelectedNetworkInterface.IPv6ProtocolAvailable" />
-                                                </MultiBinding>
-                                            </TextBox.Visibility>
-                                        </TextBox>
-                                        <TextBlock Grid.Column="0" Grid.Row="17"
-                                                   Text="{x:Static localization:Strings.IPv6DefaultGateway}">
-                                            <TextBlock.Visibility>
-                                                <MultiBinding
-                                                    Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                    <Binding Path="SelectedNetworkInterface.IPv6ProtocolAvailable" />
-                                                </MultiBinding>
-                                            </TextBlock.Visibility>
-                                        </TextBlock>
-                                        <TextBox Grid.Column="2" Grid.Row="17"
-                                                 Text="{Binding SelectedNetworkInterface.IPv6Gateway , Converter={StaticResource IPAddressArrayToStringConverter}}" FontFamily="{StaticResource Fonts.Family.Mono}">
-                                            <TextBox.Visibility>
-                                                <MultiBinding
-                                                    Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                    <Binding Path="SelectedNetworkInterface.IPv6ProtocolAvailable" />
-                                                </MultiBinding>
-                                            </TextBox.Visibility>
-                                        </TextBox>
-                                        <TextBlock Grid.Column="0" Grid.Row="18"
-                                                   Text="{x:Static localization:Strings.DNSAutoconfiguration}">
-                                            <TextBlock.Visibility>
-                                                <MultiBinding
-                                                    Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                </MultiBinding>
-                                            </TextBlock.Visibility>
-                                        </TextBlock>
-                                        <TextBox Grid.Column="2" Grid.Row="18"
-                                                 Text="{Binding SelectedNetworkInterface.DNSAutoconfigurationEnabled, Converter={StaticResource BooleanToStringConverter}}">
-                                            <TextBox.Visibility>
-                                                <MultiBinding
-                                                    Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                </MultiBinding>
-                                            </TextBox.Visibility>
-                                        </TextBox>
-                                        <TextBlock Grid.Column="0" Grid.Row="19"
-                                                   Text="{x:Static localization:Strings.DNSSuffix}">
-                                            <TextBlock.Visibility>
-                                                <MultiBinding
-                                                    Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                </MultiBinding>
-                                            </TextBlock.Visibility>
-                                        </TextBlock>
-                                        <TextBox FontFamily="{StaticResource Fonts.Family.Mono}" Grid.Column="2" Grid.Row="19"
-                                                 Text="{Binding SelectedNetworkInterface.DNSSuffix}">
-                                            <TextBox.Visibility>
-                                                <MultiBinding
-                                                    Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                </MultiBinding>
-                                            </TextBox.Visibility>
-                                        </TextBox>
-                                        <TextBlock Grid.Column="0" Grid.Row="20"
-                                                   Text="{x:Static localization:Strings.DNSServers}">
-                                            <TextBlock.Visibility>
-                                                <MultiBinding
-                                                    Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                </MultiBinding>
-                                            </TextBlock.Visibility>
-                                        </TextBlock>
-                                        <TextBox Grid.Column="2" Grid.Row="20"
-                                                 Text="{Binding SelectedNetworkInterface.DNSServer, Converter={StaticResource IPAddressArrayToStringConverter}}" FontFamily="{StaticResource Fonts.Family.Mono}">
-                                            <TextBox.Visibility>
-                                                <MultiBinding
-                                                    Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
-                                                    <Binding Path="SelectedNetworkInterface.IsOperational" />
-                                                </MultiBinding>
-                                            </TextBox.Visibility>
-                                        </TextBox>
-                                    </Grid>
+                                <!-- Section header with the actions of the information (like the route of the Traceroute) -->
+                                <Grid Grid.Row="1" Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{x:Static localization:Strings.Details}"
+                                               Style="{StaticResource HeaderTextBlock}" VerticalAlignment="Center" Margin="0" />
+                                    <Button Grid.Column="1"
+                                            wpfHelpers:ContextMenuButtonHelper.OpenOnClick="True"
+                                            Style="{StaticResource CleanButton}"
+                                            ToolTip="{x:Static localization:Strings.Actions}">
+                                        <Rectangle Style="{StaticResource ToolbarIconRectangle}">
+                                            <Rectangle.OpacityMask>
+                                                <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=EllipsisVertical}" />
+                                            </Rectangle.OpacityMask>
+                                        </Rectangle>
+                                        <Button.ContextMenu>
+                                            <ContextMenu Style="{StaticResource DefaultContextMenu}" MinWidth="150">
+                                                <MenuItem Header="{x:Static localization:Strings.ExportDots}"
+                                                          Command="{Binding Path=Data.ExportCommand, Source={StaticResource BindingProxy}}">
+                                                    <MenuItem.Icon>
+                                                        <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                                                            <Rectangle.OpacityMask>
+                                                                <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=FileOutput}" />
+                                                            </Rectangle.OpacityMask>
+                                                        </Rectangle>
+                                                    </MenuItem.Icon>
+                                                </MenuItem>
+                                            </ContextMenu>
+                                        </Button.ContextMenu>
+                                    </Button>
+                                </Grid>
+                                <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                    <StackPanel>
+                                        <!-- Summary: state (dot), name and description, then status, type, speed, MAC address and network
+                                             profile (only while connected) -->
+                                        <Border Style="{StaticResource CardBorder}" Padding="14,12" Margin="0,0,0,20">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
+                                                </Grid.RowDefinitions>
+                                                <Ellipse Grid.Column="0" Grid.Row="0">
+                                                    <Ellipse.Style>
+                                                        <Style TargetType="{x:Type Ellipse}" BasedOn="{StaticResource StatusDot}">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding SelectedNetworkInterface.IsOperational}" Value="True">
+                                                                    <Setter Property="Tag" Value="{x:Static icons:StatusLevel.Success}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Ellipse.Style>
+                                                </Ellipse>
+                                                <WrapPanel Grid.Column="1" Grid.Row="0" Orientation="Horizontal">
+                                                    <TextBox Text="{Binding SelectedNetworkInterface.Name, Mode=OneWay}" Style="{StaticResource ListDataGridDetailsValueTextBox}" FontSize="16" FontWeight="SemiBold" Margin="0,0,10,0" />
+                                                    <TextBox Text="{Binding SelectedNetworkInterface.Description, Mode=OneWay}" Style="{StaticResource ListDataGridDetailsValueTextBox}" Foreground="{DynamicResource MahApps.Brushes.Gray5}" VerticalAlignment="Center" />
+                                                </WrapPanel>
+                                                <WrapPanel Grid.Column="1" Grid.Row="1" Orientation="Horizontal" Margin="0,6,0,0">
+                                                    <TextBox Text="{Binding SelectedNetworkInterface.Status, Converter={StaticResource OperationalStatusToStringConverter}, Mode=OneWay}" Style="{StaticResource ListDataGridDetailsValueTextBox}" />
+                                                    <TextBlock Text="·" Style="{StaticResource DefaultTextBlock}" Foreground="{DynamicResource MahApps.Brushes.Gray5}" Margin="6,0,6,0" VerticalAlignment="Center" />
+                                                    <TextBox Text="{Binding SelectedNetworkInterface.Type, Mode=OneWay}" Style="{StaticResource ListDataGridDetailsValueTextBox}" />
+                                                    <TextBlock Text="·" Style="{StaticResource DefaultTextBlock}" Foreground="{DynamicResource MahApps.Brushes.Gray5}" Margin="6,0,6,0" VerticalAlignment="Center" />
+                                                    <TextBox Text="{Binding SelectedNetworkInterface.Speed, Converter={StaticResource Bytes1000ToSpeedConverter}, Mode=OneWay}" Style="{StaticResource ListDataGridDetailsValueTextBox}" />
+                                                    <TextBlock Text="·" Style="{StaticResource DefaultTextBlock}" Foreground="{DynamicResource MahApps.Brushes.Gray5}" Margin="6,0,6,0" VerticalAlignment="Center" />
+                                                    <TextBox Text="{Binding SelectedNetworkInterface.PhysicalAddress, Converter={StaticResource PhysicalAddressToStringConverter}, Mode=OneWay}" Style="{StaticResource ListDataGridDetailsValueTextBox}" FontFamily="{StaticResource Fonts.Family.Mono}" />
+                                                    <StackPanel Orientation="Horizontal"
+                                                                Visibility="{Binding SelectedNetworkInterface.IsOperational, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                                                        <TextBlock Text="·" Style="{StaticResource DefaultTextBlock}" Foreground="{DynamicResource MahApps.Brushes.Gray5}" Margin="6,0,6,0" VerticalAlignment="Center" />
+                                                        <TextBox Text="{Binding SelectedNetworkInterface.Profile, Converter={StaticResource NetworkProfileToStringConverter}, Mode=OneWay}" Style="{StaticResource ListDataGridDetailsValueTextBox}" />
+                                                    </StackPanel>
+                                                </WrapPanel>
+                                            </Grid>
+                                        </Border>
+                                        <!-- Sections in two columns (IPv4 | IPv6 + DNS), one below the other when the view is narrow. A
+                                             section is hidden while the interface is down or the protocol isn't available.
+                                             All labels have the same width (shared size scope). -->
+                                        <WrapPanel Orientation="Horizontal" Grid.IsSharedSizeScope="True">
+                                            <StackPanel Style="{StaticResource InformationColumn}">
+                                                <StackPanel Margin="0,0,0,20">
+                                                    <StackPanel.Visibility>
+                                                        <MultiBinding Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
+                                                            <Binding Path="SelectedNetworkInterface.IsOperational" />
+                                                            <Binding Path="SelectedNetworkInterface.IPv4ProtocolAvailable" />
+                                                        </MultiBinding>
+                                                    </StackPanel.Visibility>
+                                                    <TextBlock Text="{x:Static localization:Strings.IPv4}" Style="{StaticResource ListDataGridDetailsSectionTextBlock}" />
+                                                    <HeaderedContentControl Header="{x:Static localization:Strings.IPv4Address}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                        <ItemsControl ItemsSource="{Binding SelectedNetworkInterface.IPv4Address}" ItemTemplate="{StaticResource IPv4AddressTemplate}" Focusable="False" />
+                                                    </HeaderedContentControl>
+                                                    <HeaderedContentControl Header="{x:Static localization:Strings.IPv4DefaultGateway}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                        <ItemsControl ItemsSource="{Binding SelectedNetworkInterface.IPv4Gateway}" ItemTemplate="{StaticResource AddressTemplate}" Focusable="False" />
+                                                    </HeaderedContentControl>
+                                                    <HeaderedContentControl Header="{x:Static localization:Strings.DHCPEnabled}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                        <TextBox Text="{Binding SelectedNetworkInterface.DhcpEnabled, Converter={StaticResource BooleanToStringConverter}}" Style="{StaticResource ListDataGridDetailsValueTextBox}" />
+                                                    </HeaderedContentControl>
+                                                    <HeaderedContentControl Header="{x:Static localization:Strings.DHCPServer}" Style="{StaticResource ListDataGridDetailsRow}"
+                                                                            Visibility="{Binding SelectedNetworkInterface.DhcpEnabled, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                                                        <ItemsControl ItemsSource="{Binding SelectedNetworkInterface.DhcpServer}" ItemTemplate="{StaticResource AddressTemplate}" Focusable="False" />
+                                                    </HeaderedContentControl>
+                                                    <HeaderedContentControl Header="{x:Static localization:Strings.DHCPLeaseObtained}" Style="{StaticResource ListDataGridDetailsRow}"
+                                                                            Visibility="{Binding SelectedNetworkInterface.DhcpEnabled, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                                                        <TextBox Text="{Binding SelectedNetworkInterface.DhcpLeaseObtained}" Style="{StaticResource ListDataGridDetailsValueTextBox}" />
+                                                    </HeaderedContentControl>
+                                                    <HeaderedContentControl Header="{x:Static localization:Strings.DHCPLeaseExpires}" Style="{StaticResource ListDataGridDetailsRow}"
+                                                                            Visibility="{Binding SelectedNetworkInterface.DhcpEnabled, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                                                        <TextBox Text="{Binding SelectedNetworkInterface.DhcpLeaseExpires}" Style="{StaticResource ListDataGridDetailsValueTextBox}" />
+                                                    </HeaderedContentControl>
+                                                </StackPanel>
+                                            </StackPanel>
+                                            <StackPanel Style="{StaticResource InformationColumn}">
+                                                <StackPanel Margin="0,0,0,20">
+                                                    <StackPanel.Visibility>
+                                                        <MultiBinding Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
+                                                            <Binding Path="SelectedNetworkInterface.IsOperational" />
+                                                            <Binding Path="SelectedNetworkInterface.IPv6ProtocolAvailable" />
+                                                        </MultiBinding>
+                                                    </StackPanel.Visibility>
+                                                    <TextBlock Text="{x:Static localization:Strings.IPv6}" Style="{StaticResource ListDataGridDetailsSectionTextBlock}" />
+                                                    <HeaderedContentControl Header="{x:Static localization:Strings.IPv6AddressLinkLocal}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                        <ItemsControl ItemsSource="{Binding SelectedNetworkInterface.IPv6AddressLinkLocal}" ItemTemplate="{StaticResource AddressTemplate}" Focusable="False" />
+                                                    </HeaderedContentControl>
+                                                    <HeaderedContentControl Header="{x:Static localization:Strings.IPv6Address}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                        <ItemsControl ItemsSource="{Binding SelectedNetworkInterface.IPv6Address}" ItemTemplate="{StaticResource AddressTemplate}" Focusable="False" />
+                                                    </HeaderedContentControl>
+                                                    <HeaderedContentControl Header="{x:Static localization:Strings.IPv6DefaultGateway}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                        <ItemsControl ItemsSource="{Binding SelectedNetworkInterface.IPv6Gateway}" ItemTemplate="{StaticResource AddressTemplate}" Focusable="False" />
+                                                    </HeaderedContentControl>
+                                                </StackPanel>
+                                                <StackPanel Margin="0,0,0,20">
+                                                    <StackPanel.Visibility>
+                                                        <MultiBinding Converter="{StaticResource BooleansAndToVisibilityCollapsedConverter}">
+                                                            <Binding Path="SelectedNetworkInterface.IsOperational" />
+                                                        </MultiBinding>
+                                                    </StackPanel.Visibility>
+                                                    <TextBlock Text="{x:Static localization:Strings.DNS}" Style="{StaticResource ListDataGridDetailsSectionTextBlock}" />
+                                                    <HeaderedContentControl Header="{x:Static localization:Strings.DNSAutoconfiguration}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                        <TextBox Text="{Binding SelectedNetworkInterface.DNSAutoconfigurationEnabled, Converter={StaticResource BooleanToStringConverter}}" Style="{StaticResource ListDataGridDetailsValueTextBox}" />
+                                                    </HeaderedContentControl>
+                                                    <HeaderedContentControl Header="{x:Static localization:Strings.DNSSuffix}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                        <TextBox Text="{Binding SelectedNetworkInterface.DNSSuffix}" Style="{StaticResource ListDataGridDetailsValueTextBox}" FontFamily="{StaticResource Fonts.Family.Mono}" />
+                                                    </HeaderedContentControl>
+                                                    <HeaderedContentControl Header="{x:Static localization:Strings.DNSServers}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                        <ItemsControl ItemsSource="{Binding SelectedNetworkInterface.DNSServer}" ItemTemplate="{StaticResource AddressTemplate}" Focusable="False" />
+                                                    </HeaderedContentControl>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </WrapPanel>
+                                    </StackPanel>
                                 </ScrollViewer>
-                                <mahAppsControls:MetroProgressBar Grid.Row="4"
-                                                                  IsIndeterminate="True" Margin="0,0,0,10">
+                                <!-- A configuration is applied (e.g. a profile from the profile panel) -->
+                                <mahAppsControls:MetroProgressBar Grid.Row="3" IsIndeterminate="True" Margin="0,10,0,0">
                                     <mahAppsControls:MetroProgressBar.Style>
                                         <Style TargetType="{x:Type mahAppsControls:MetroProgressBar}" BasedOn="{StaticResource DefaultMetroProgressBar}">
                                             <Setter Property="Visibility" Value="Collapsed" />
@@ -625,84 +386,37 @@
                                         </Style>
                                     </mahAppsControls:MetroProgressBar.Style>
                                 </mahAppsControls:MetroProgressBar>
-                                <WrapPanel Grid.Row="5" HorizontalAlignment="Left" Orientation="Horizontal" Margin="0,0,0,-10">
-                                    <Button Margin="0,0,10,10" Command="{Binding OpenNetworkConnectionsCommand}"
-                                            Style="{StaticResource ImageWithTextButton}">
-                                        <Button.Content>
-                                            <Grid>
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="Auto" />
-                                                    <ColumnDefinition Width="*" />
-                                                </Grid.ColumnDefinitions>
-                                                <Rectangle Style="{StaticResource ButtonWithImageRectangle}">
-                                                    <Rectangle.OpacityMask>
-                                                        <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=EthernetPort}" />
-                                                    </Rectangle.OpacityMask>
-                                                </Rectangle>
-                                                <TextBlock Grid.Column="1"
-                                                           Text="{x:Static localization:Strings.NetworkConnectionsDots}"
-                                                           Style="{StaticResource ButtonWithImageTextBlock}" />
-                                            </Grid>
-                                        </Button.Content>
+                                <!-- Bottom row: secondary actions left (like the Hosts File Editor) -->
+                                <WrapPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,10,0,-10">
+                                    <Button Command="{Binding OpenNetworkConnectionsCommand}" Margin="0,0,10,10" Style="{StaticResource ImageWithTextButton}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Rectangle Style="{StaticResource ButtonWithImageRectangle}">
+                                                <Rectangle.OpacityMask>
+                                                    <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=EthernetPort}" />
+                                                </Rectangle.OpacityMask>
+                                            </Rectangle>
+                                            <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.NetworkConnectionsDots}"
+                                                       Style="{StaticResource ButtonWithImageTextBlock}" />
+                                        </Grid>
                                     </Button>
-                                    <Button HorizontalAlignment="Left" Command="{Binding IPScannerCommand}" Margin="0,0,10,10">
-                                        <Button.Resources>
-                                            <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageWithTextButton}">
-                                                <Setter Property="IsEnabled" Value="True" />
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding Path=IsNetworkInterfaceLoading}"
-                                                                 Value="True">
-                                                        <Setter Property="IsEnabled" Value="False" />
-                                                    </DataTrigger>
-                                                    <DataTrigger
-                                                        Binding="{Binding Path=SelectedNetworkInterface.IPv4ProtocolAvailable}"
-                                                        Value="False">
-                                                        <Setter Property="IsEnabled" Value="False" />
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </Button.Resources>
-                                        <Button.Content>
-                                            <Grid>
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="Auto" />
-                                                    <ColumnDefinition Width="*" />
-                                                </Grid.ColumnDefinitions>
-                                                <Rectangle Style="{StaticResource ButtonWithImageRectangle}">
-                                                    <Rectangle.OpacityMask>
-                                                        <VisualBrush Stretch="Uniform"
-                                                                     Visual="{icons:Lucide Kind=Network}" />
-                                                    </Rectangle.OpacityMask>
-                                                </Rectangle>
-                                                <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.IPScanner}"
-                                                           Style="{StaticResource ButtonWithImageTextBlock}" />
-                                            </Grid>
-                                        </Button.Content>
-                                    </Button>
-                                    <Button Command="{Binding Path=ExportCommand}"
-                                            HorizontalAlignment="Left" Margin="0,0,0,10">
-                                        <Button.Style>
-                                            <Style TargetType="{x:Type TypeName=Button}"
-                                                   BasedOn="{StaticResource ResourceKey=ImageWithTextButton}" />
-                                        </Button.Style>
-                                        <Button.Content>
-                                            <Grid>
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="Auto" />
-                                                    <ColumnDefinition Width="*" />
-                                                </Grid.ColumnDefinitions>
-                                                <Rectangle Grid.Column="0" Grid.Row="0"
-                                                           Style="{StaticResource ResourceKey=ButtonWithImageRectangle}">
-                                                    <Rectangle.OpacityMask>
-                                                        <VisualBrush Stretch="Uniform"
-                                                                     Visual="{icons:Lucide Kind=FileOutput}" />
-                                                    </Rectangle.OpacityMask>
-                                                </Rectangle>
-                                                <TextBlock Grid.Column="1" Grid.Row="0"
-                                                           Text="{x:Static Member=localization:Strings.ExportDots}"
-                                                           Style="{StaticResource ResourceKey=ButtonWithImageTextBlock}" />
-                                            </Grid>
-                                        </Button.Content>
+                                    <Button Command="{Binding IPScannerCommand}" Margin="0,0,10,10" Style="{StaticResource ImageWithTextButton}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Rectangle Style="{StaticResource ButtonWithImageRectangle}">
+                                                <Rectangle.OpacityMask>
+                                                    <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Network}" />
+                                                </Rectangle.OpacityMask>
+                                            </Rectangle>
+                                            <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.IPScanner}"
+                                                       Style="{StaticResource ButtonWithImageTextBlock}" />
+                                        </Grid>
                                     </Button>
                                 </WrapPanel>
                             </Grid>
@@ -712,102 +426,31 @@
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="*" />
                                     <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" MinHeight="150" />
                                     <RowDefinition Height="Auto" />
                                 </Grid.RowDefinitions>
+                                <!-- Input row (same in every tab): header, interface (status dot, name, description) and refresh -->
                                 <StackPanel Grid.Row="0" Margin="0,0,0,20">
-                                    <TextBlock Style="{StaticResource HeaderTextBlock}"
-                                               Text="{x:Static localization:Strings.Interface}" />
+                                    <TextBlock Text="{x:Static localization:Strings.NetworkAdapter}" Style="{StaticResource HeaderTextBlock}" />
                                     <Grid>
                                         <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="10" />
                                             <ColumnDefinition Width="*" />
                                             <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
-                                        <ComboBox Grid.Column="0" ItemsSource="{Binding NetworkInterfaces}"
-                                                  SelectedItem="{Binding SelectedNetworkInterface}">
-                                            <ComboBox.ItemTemplate>
-                                                <DataTemplate>
-                                                    <StackPanel Orientation="Horizontal">
-                                                        <Rectangle Width="24" Height="24">
-                                                            <Rectangle.Resources>
-                                                                <VisualBrush x:Key="VisualUp" Stretch="Uniform"
-                                                                             Visual="{icons:Lucide Kind=EthernetPort}" />
-                                                                <VisualBrush x:Key="VisualDown" Stretch="Uniform"
-                                                                             Visual="{icons:Lucide Kind=Unplug}" />
-                                                            </Rectangle.Resources>
-                                                            <Rectangle.Style>
-                                                                <Style TargetType="{x:Type Rectangle}">
-                                                                    <Setter Property="OpacityMask"
-                                                                            Value="{StaticResource VisualDown}" />
-                                                                    <Setter Property="Fill"
-                                                                            Value="{DynamicResource MahApps.Brushes.Gray3}" />
-                                                                    <Style.Triggers>
-                                                                        <DataTrigger Binding="{Binding IsOperational}"
-                                                                                     Value="True">
-                                                                            <Setter Property="OpacityMask"
-                                                                                    Value="{StaticResource VisualUp}" />
-                                                                        </DataTrigger>
-                                                                    </Style.Triggers>
-                                                                </Style>
-                                                            </Rectangle.Style>
-                                                        </Rectangle>
-                                                        <StackPanel Margin="10,0,0,0">
-                                                            <TextBlock Text="{Binding Path=Name}" />
-                                                            <TextBlock Text="{Binding Path=Description}"
-                                                                       Foreground="{DynamicResource MahApps.Brushes.Gray3}" />
-                                                        </StackPanel>
-                                                    </StackPanel>
-                                                </DataTemplate>
-                                            </ComboBox.ItemTemplate>
-                                            <ComboBox.ItemContainerStyle>
-                                                <Style TargetType="{x:Type ComboBoxItem}"
-                                                       BasedOn="{StaticResource MahApps.Styles.ComboBoxItem}">
-                                                    <Setter Property="Template">
-                                                        <Setter.Value>
-                                                            <ControlTemplate TargetType="ComboBoxItem">
-                                                                <Grid Background="{TemplateBinding Background}"
-                                                                      RenderOptions.ClearTypeHint="{TemplateBinding RenderOptions.ClearTypeHint}">
-                                                                    <Border x:Name="Border"
-                                                                            Background="{TemplateBinding Background}"
-                                                                            BorderBrush="{TemplateBinding BorderBrush}"
-                                                                            BorderThickness="{TemplateBinding BorderThickness}"
-                                                                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                                                    <Grid Margin="{TemplateBinding BorderThickness}">
-                                                                        <ContentPresenter x:Name="contentPresenter"
-                                                                                Margin="{TemplateBinding Padding}"
-                                                                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                                                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                                                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                                                    </Grid>
-                                                                </Grid>
-                                                                <ControlTemplate.Triggers>
-                                                                    <Trigger Property="IsSelected" Value="True">
-                                                                        <Setter TargetName="Border" Property="Background"
-                                                                                Value="{DynamicResource Brushes.Control.Pressed}" />
-                                                                    </Trigger>
-                                                                    <MultiTrigger>
-                                                                        <MultiTrigger.Conditions>
-                                                                            <Condition Property="IsSelected" Value="False" />
-                                                                            <Condition Property="IsMouseOver" Value="True" />
-                                                                        </MultiTrigger.Conditions>
-                                                                        <Setter TargetName="Border" Property="Background"
-                                                                                Value="{DynamicResource Brushes.Control.MouseOver}" />
-                                                                    </MultiTrigger>
-                                                                    <Trigger Property="IsEnabled" Value="False">
-                                                                        <Setter TargetName="contentPresenter"
-                                                                                Property="Opacity" Value=".55" />
-                                                                    </Trigger>
-                                                                </ControlTemplate.Triggers>
-                                                            </ControlTemplate>
-                                                        </Setter.Value>
-                                                    </Setter>
-                                                </Style>
-                                            </ComboBox.ItemContainerStyle>
-                                        </ComboBox>
-                                        <Button Grid.Column="1"
+                                        <TextBlock Grid.Column="0" Grid.Row="0"
+                                                   Text="{x:Static localization:Strings.Interface}"
+                                                   Style="{StaticResource DefaultTextBlock}"
+                                                   VerticalAlignment="Center" />
+                                        <ComboBox Grid.Column="2" Grid.Row="0"
+                                                  ItemsSource="{Binding NetworkInterfaces}"
+                                                  SelectedItem="{Binding SelectedNetworkInterface}"
+                                                  ItemTemplate="{StaticResource NetworkInterfaceComboBoxItemTemplate}"
+                                                  Style="{StaticResource InterfaceComboBox}" />
+                                        <Button Grid.Column="3" Grid.Row="0"
                                                 Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}"
-                                                Height="{Binding ElementName=ComboBoxNetworkInterfaceProfiles, Path=ActualHeight}"
                                                 Command="{Binding ReloadNetworkInterfacesCommand}"
                                                 Style="{StaticResource CleanButton}"
                                                 ToolTip="{x:Static localization:Strings.Refresh}"
@@ -822,11 +465,9 @@
                                                     <Style TargetType="{x:Type Rectangle}">
                                                         <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray3}" />
                                                         <Style.Triggers>
-                                                            <DataTrigger
-                                                                Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsMouseOver}"
-                                                                Value="True">
-                                                                <Setter Property="Fill"
-                                                                        Value="{DynamicResource MahApps.Brushes.Gray5}" />
+                                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsMouseOver}"
+                                                                         Value="True">
+                                                                <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray5}" />
                                                             </DataTrigger>
                                                         </Style.Triggers>
                                                     </Style>
@@ -835,143 +476,136 @@
                                         </Button>
                                     </Grid>
                                 </StackPanel>
-                                <TextBlock Grid.Row="1" Text="{x:Static localization:Strings.Bandwidth}">
-                                    <TextBlock.Style>
-                                        <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource HeaderTextBlock}">
-                                            <Setter Property="Visibility" Value="Visible" />
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding NetworkInterfaces.Count}" Value="0">
-                                                    <Setter Property="Visibility" Value="Collapsed" />
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </TextBlock.Style>
-                                </TextBlock>
-                                <Grid Grid.Row="2" Margin="0,0,0,20">
-                                    <lvc:CartesianChart Background="Transparent"
-                                                        Series="{Binding Series}"
-                                                        XAxes="{Binding BandwidthXAxes}"
-                                                        YAxes="{Binding BandwidthYAxes}"
-                                                        LegendPosition="Bottom"
-                                                        LegendTextPaint="{Binding BandwidthLegendTextPaint}"
-                                                        LegendTextSize="12"
-                                                        DrawMarginFrame="{x:Null}"
-                                                        EasingFunction="{x:Null}"
-                                                        ZoomMode="PanX, ZoomX, NoFit"
-                                                        RenderOptions.BitmapScalingMode="NearestNeighbor">
-                                        <lvc:CartesianChart.Tooltip>
-                                            <internalControls:LiveChartsBandwidthTooltip />
-                                        </lvc:CartesianChart.Tooltip>
-                                    </lvc:CartesianChart>
-                                    <Button HorizontalAlignment="Right"
-                                            VerticalAlignment="Top"
-                                            Margin="0,5,5,0"
-                                            Command="{Binding BandwidthGoLiveCommand}"
-                                            Style="{StaticResource CleanButton}"
-                                            Visibility="{Binding IsBandwidthLiveMode, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}">
-                                        <StackPanel Orientation="Horizontal">
-                                            <Rectangle Width="16" Height="16" VerticalAlignment="Center">
-                                                <Rectangle.OpacityMask>
-                                                    <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=RadioTower}" />
-                                                </Rectangle.OpacityMask>
-                                                <Rectangle.Style>
-                                                    <Style TargetType="{x:Type Rectangle}">
-                                                        <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray3}" />
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsMouseOver}" Value="True">
-                                                                <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray5}" />
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </Rectangle.Style>
-                                            </Rectangle>
-                                            <TextBlock Margin="4,0,0,0"
-                                                       Text="{x:Static localization:Strings.Live}"
-                                                       FontSize="14"
-                                                       VerticalAlignment="Center">
-                                                <TextBlock.Style>
-                                                    <Style TargetType="{x:Type TextBlock}">
-                                                        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray3}" />
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsMouseOver}" Value="True">
-                                                                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray5}" />
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </TextBlock.Style>
-                                            </TextBlock>
-                                        </StackPanel>
-                                    </Button>
-                                </Grid>
-                                <TextBlock Grid.Row="3" Text="{x:Static localization:Strings.NetworkUsage}"
+                                <TextBlock Grid.Row="1" Text="{x:Static localization:Strings.Bandwidth}"
                                            Style="{StaticResource HeaderTextBlock}" />
-                                <Grid Grid.Row="4" Margin="0,0,0,20">
-                                    <Grid.Resources>
-                                        <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource CenterTextBlock}" />
-                                        <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource TextBlockAsTextBox}">
-                                            <Setter Property="ContextMenu" Value="{StaticResource CopyContextMenu}" />
-                                            <Setter Property="TextWrapping" Value="NoWrap" />
-                                        </Style>
-                                    </Grid.Resources>
+                                <!-- Current speed: the dot has the color of the series in the chart (no legend) -->
+                                <Grid Grid.Row="2" Margin="0,0,0,10">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="1*" />
+                                        <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="10" />
-                                        <ColumnDefinition Width="1*" />
-                                        <ColumnDefinition Width="10" />
-                                        <ColumnDefinition Width="1*" />
-                                        <ColumnDefinition Width="10" />
-                                        <ColumnDefinition Width="1*" />
+                                        <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                    </Grid.RowDefinitions>
-                                    <GridSplitter Grid.Column="1" Grid.Row="0" Grid.RowSpan="4"
-                                                  Style="{StaticResource VerticalGridSplitterTransparent}" />
-                                    <GridSplitter Grid.Column="3" Grid.Row="0" Grid.RowSpan="4"
-                                                  Style="{StaticResource VerticalGridSplitterTransparent}" />
-                                    <GridSplitter Grid.Column="5" Grid.Row="0" Grid.RowSpan="4"
-                                                  Style="{StaticResource VerticalGridSplitterTransparent}" />
-                                    <TextBlock Grid.Column="0" Grid.Row="0"
-                                               Text="{x:Static localization:Strings.CurrentDownloadSpeed}" />
-                                    <TextBox Grid.Column="2" Grid.Row="0"
-                                             Text="{Binding BandwidthBytesReceivedSpeed, Converter={StaticResource BandwidthBytesToSpeedConverter}}"
-                                             ToolTip="{Binding BandwidthBytesReceivedSpeed, Converter={StaticResource BandwidthBytesToSpeedConverter}, ConverterParameter=bytes}" />
-                                    <TextBlock Grid.Column="0" Grid.Row="1"
-                                               Text="{x:Static localization:Strings.CurrentUploadSpeed}" />
-                                    <TextBox Grid.Column="2" Grid.Row="1"
-                                             Text="{Binding BandwidthBytesSentSpeed, Converter={StaticResource BandwidthBytesToSpeedConverter}}"
-                                             ToolTip="{Binding BandwidthBytesSentSpeed, Converter={StaticResource BandwidthBytesToSpeedConverter}, ConverterParameter=bytes}" />
-                                    <TextBlock Grid.Column="0" Grid.Row="2"
-                                               Text="{x:Static localization:Strings.TotalBytesReceived}" />
-                                    <TextBox Grid.Column="2" Grid.Row="2"
-                                             Text="{Binding BandwidthTotalBytesReceived, Converter={StaticResource Bytes1000ToSizeConverter}}"
-                                             ToolTip="{Binding BandwidthTotalBytesReceived, Converter={StaticResource BytesToExactStringConverter}}" />
-                                    <TextBlock Grid.Column="0" Grid.Row="3"
-                                               Text="{x:Static localization:Strings.TotalBytesSent}" />
-                                    <TextBox Grid.Column="2" Grid.Row="3"
-                                             Text="{Binding BandwidthTotalBytesSent, Converter={StaticResource Bytes1000ToSizeConverter}}"
-                                             ToolTip="{Binding BandwidthTotalBytesSent, Converter={StaticResource BytesToExactStringConverter}}" />
-
-                                    <TextBlock Grid.Column="4" Grid.Row="0" Text="{x:Static localization:Strings.StartTime}" />
-                                    <TextBox Grid.Column="6" Grid.Row="0" Text="{Binding BandwidthStartTime}" />
-                                    <TextBlock Grid.Column="4" Grid.Row="1" Text="{x:Static localization:Strings.MeasuredTime}" />
-                                    <TextBox Grid.Column="6" Grid.Row="1"
-                                             Text="{Binding BandwidthMeasuredTime, StringFormat={}{0:hh\\:mm\\:ss}}" />
-
-                                    <TextBlock Grid.Column="4" Grid.Row="2"
-                                               Text="{x:Static localization:Strings.CurrentlyDownloaded}" />
-                                    <TextBox Grid.Column="6" Grid.Row="2"
-                                             Text="{Binding BandwidthDiffBytesReceived, Converter={StaticResource Bytes1000ToSizeConverter}}"
-                                             ToolTip="{Binding BandwidthDiffBytesReceived, Converter={StaticResource BytesToExactStringConverter}}" />
-                                    <TextBlock Grid.Column="4" Grid.Row="3"
-                                               Text="{x:Static localization:Strings.CurrentlyUploaded}" />
-                                    <TextBox Grid.Column="6" Grid.Row="3"
-                                             Text="{Binding BandwidthDiffBytesSent, Converter={StaticResource Bytes1000ToSizeConverter}}"
-                                             ToolTip="{Binding BandwidthDiffBytesSent, Converter={StaticResource BytesToExactStringConverter}}" />
+                                    <Border Grid.Column="0" Style="{StaticResource CardBorder}" Padding="14,10">
+                                        <StackPanel>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Ellipse Width="8" Height="8" Fill="{Binding BandwidthDownloadBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                                <TextBlock Text="{x:Static localization:Strings.Download}" Style="{StaticResource DefaultTextBlock}"
+                                                           Foreground="{DynamicResource MahApps.Brushes.Gray5}" />
+                                            </StackPanel>
+                                            <TextBox Text="{Binding BandwidthBytesReceivedSpeed, Converter={StaticResource BandwidthBytesToSpeedConverter}, Mode=OneWay}"
+                                                     ToolTip="{Binding BandwidthBytesReceivedSpeed, Converter={StaticResource BandwidthBytesToSpeedConverter}, ConverterParameter=bytes}"
+                                                     Style="{StaticResource ListDataGridDetailsValueTextBox}"
+                                                     FontSize="24" FontWeight="SemiBold" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Grid.Column="2" Style="{StaticResource CardBorder}" Padding="14,10">
+                                        <StackPanel>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Ellipse Width="8" Height="8" Fill="{Binding BandwidthUploadBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                                <TextBlock Text="{x:Static localization:Strings.Upload}" Style="{StaticResource DefaultTextBlock}"
+                                                           Foreground="{DynamicResource MahApps.Brushes.Gray5}" />
+                                            </StackPanel>
+                                            <TextBox Text="{Binding BandwidthBytesSentSpeed, Converter={StaticResource BandwidthBytesToSpeedConverter}, Mode=OneWay}"
+                                                     ToolTip="{Binding BandwidthBytesSentSpeed, Converter={StaticResource BandwidthBytesToSpeedConverter}, ConverterParameter=bytes}"
+                                                     Style="{StaticResource ListDataGridDetailsValueTextBox}"
+                                                     FontSize="24" FontWeight="SemiBold" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                    </Border>
                                 </Grid>
+                                <Border Grid.Row="3" Style="{StaticResource CardBorder}" Padding="10" Margin="0,0,0,20">
+                                    <Grid>
+                                        <lvc:CartesianChart Background="Transparent"
+                                                            Series="{Binding Series}"
+                                                            XAxes="{Binding BandwidthXAxes}"
+                                                            YAxes="{Binding BandwidthYAxes}"
+                                                            LegendPosition="Hidden"
+                                                            DrawMarginFrame="{x:Null}"
+                                                            EasingFunction="{x:Null}"
+                                                            ZoomMode="PanX, ZoomX, NoFit"
+                                                            RenderOptions.BitmapScalingMode="NearestNeighbor">
+                                            <lvc:CartesianChart.Tooltip>
+                                                <internalControls:LiveChartsBandwidthTooltip />
+                                            </lvc:CartesianChart.Tooltip>
+                                        </lvc:CartesianChart>
+                                        <Button HorizontalAlignment="Right"
+                                                VerticalAlignment="Top"
+                                                Margin="0,5,5,0"
+                                                Command="{Binding BandwidthGoLiveCommand}"
+                                                Style="{StaticResource CleanButton}"
+                                                Visibility="{Binding IsBandwidthLiveMode, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Rectangle Width="16" Height="16" VerticalAlignment="Center">
+                                                    <Rectangle.OpacityMask>
+                                                        <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=RadioTower}" />
+                                                    </Rectangle.OpacityMask>
+                                                    <Rectangle.Style>
+                                                        <Style TargetType="{x:Type Rectangle}">
+                                                            <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray3}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsMouseOver}" Value="True">
+                                                                    <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Rectangle.Style>
+                                                </Rectangle>
+                                                <TextBlock Margin="4,0,0,0"
+                                                           Text="{x:Static localization:Strings.Live}"
+                                                           FontSize="14"
+                                                           VerticalAlignment="Center">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="{x:Type TextBlock}">
+                                                            <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray3}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsMouseOver}" Value="True">
+                                                                    <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </Button>
+                                    </Grid>
+                                </Border>
+                                <!-- Statistics: this measurement (since the interface was selected) | since the interface came up -->
+                                <StackPanel Grid.Row="4">
+                                    <TextBlock Text="{x:Static localization:Strings.NetworkUsage}" Style="{StaticResource HeaderTextBlock}" />
+                                    <WrapPanel Orientation="Horizontal" Grid.IsSharedSizeScope="True">
+                                        <StackPanel Style="{StaticResource InformationColumn}">
+                                            <HeaderedContentControl Header="{x:Static localization:Strings.StartTime}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                <TextBox Text="{Binding BandwidthStartTime, Mode=OneWay}"
+                                                         Style="{StaticResource ListDataGridDetailsValueTextBox}" />
+                                            </HeaderedContentControl>
+                                            <HeaderedContentControl Header="{x:Static localization:Strings.MeasuredTime}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                <TextBox Text="{Binding BandwidthMeasuredTime, StringFormat={}{0:hh\\:mm\\:ss}, Mode=OneWay}"
+                                                         Style="{StaticResource ListDataGridDetailsValueTextBox}" />
+                                            </HeaderedContentControl>
+                                            <HeaderedContentControl Header="{x:Static localization:Strings.CurrentlyDownloaded}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                <TextBox Text="{Binding BandwidthDiffBytesReceived, Converter={StaticResource Bytes1000ToSizeConverter}, Mode=OneWay}"
+                                                         ToolTip="{Binding BandwidthDiffBytesReceived, Converter={StaticResource BytesToExactStringConverter}}"
+                                                         Style="{StaticResource ListDataGridDetailsValueTextBox}" />
+                                            </HeaderedContentControl>
+                                            <HeaderedContentControl Header="{x:Static localization:Strings.CurrentlyUploaded}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                <TextBox Text="{Binding BandwidthDiffBytesSent, Converter={StaticResource Bytes1000ToSizeConverter}, Mode=OneWay}"
+                                                         ToolTip="{Binding BandwidthDiffBytesSent, Converter={StaticResource BytesToExactStringConverter}}"
+                                                         Style="{StaticResource ListDataGridDetailsValueTextBox}" />
+                                            </HeaderedContentControl>
+                                        </StackPanel>
+                                        <StackPanel Style="{StaticResource InformationColumn}">
+                                            <HeaderedContentControl Header="{x:Static localization:Strings.TotalBytesReceived}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                <TextBox Text="{Binding BandwidthTotalBytesReceived, Converter={StaticResource Bytes1000ToSizeConverter}, Mode=OneWay}"
+                                                         ToolTip="{Binding BandwidthTotalBytesReceived, Converter={StaticResource BytesToExactStringConverter}}"
+                                                         Style="{StaticResource ListDataGridDetailsValueTextBox}" />
+                                            </HeaderedContentControl>
+                                            <HeaderedContentControl Header="{x:Static localization:Strings.TotalBytesSent}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                <TextBox Text="{Binding BandwidthTotalBytesSent, Converter={StaticResource Bytes1000ToSizeConverter}, Mode=OneWay}"
+                                                         ToolTip="{Binding BandwidthTotalBytesSent, Converter={StaticResource BytesToExactStringConverter}}"
+                                                         Style="{StaticResource ListDataGridDetailsValueTextBox}" />
+                                            </HeaderedContentControl>
+                                        </StackPanel>
+                                    </WrapPanel>
+                                </StackPanel>
                             </Grid>
                         </TabItem>
                         <TabItem Header="{x:Static localization:Strings.Configure}">
@@ -990,103 +624,31 @@
                                         <RowDefinition Height="Auto" />
                                         <RowDefinition Height="*" />
                                     </Grid.RowDefinitions>
+                                    <!-- Input row (same in every tab): header, interface (status dot, name, description) and refresh -->
                                     <StackPanel Grid.Row="0" Margin="0,0,0,20">
-                                        <TextBlock Style="{StaticResource HeaderTextBlock}"
-                                                   Text="{x:Static localization:Strings.Interface}" />
+                                        <TextBlock Text="{x:Static localization:Strings.NetworkAdapter}" Style="{StaticResource HeaderTextBlock}" />
                                         <Grid>
                                             <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="10" />
                                                 <ColumnDefinition Width="*" />
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
                                             <Grid.RowDefinitions>
                                                 <RowDefinition Height="Auto" />
                                                 <RowDefinition Height="Auto" />
-                                                <RowDefinition Height="Auto" />
                                             </Grid.RowDefinitions>
-                                            <ComboBox Grid.Column="0" Grid.Row="0" ItemsSource="{Binding NetworkInterfaces}"
-                                                      SelectedItem="{Binding SelectedNetworkInterface}">
-                                                <ComboBox.ItemTemplate>
-                                                    <DataTemplate>
-                                                        <StackPanel Orientation="Horizontal">
-                                                            <Rectangle Width="24" Height="24">
-                                                                <Rectangle.Resources>
-                                                                    <VisualBrush x:Key="VisualUp" Stretch="Uniform"
-                                                                                 Visual="{icons:Lucide Kind=EthernetPort}" />
-                                                                    <VisualBrush x:Key="VisualDown" Stretch="Uniform"
-                                                                                 Visual="{icons:Lucide Kind=Unplug}" />
-                                                                </Rectangle.Resources>
-                                                                <Rectangle.Style>
-                                                                    <Style TargetType="{x:Type Rectangle}">
-                                                                        <Setter Property="OpacityMask"
-                                                                                Value="{StaticResource VisualDown}" />
-                                                                        <Setter Property="Fill"
-                                                                                Value="{DynamicResource MahApps.Brushes.Gray3}" />
-                                                                        <Style.Triggers>
-                                                                            <DataTrigger Binding="{Binding IsOperational}"
-                                                                                    Value="True">
-                                                                                <Setter Property="OpacityMask"
-                                                                                        Value="{StaticResource VisualUp}" />
-                                                                            </DataTrigger>
-                                                                        </Style.Triggers>
-                                                                    </Style>
-                                                                </Rectangle.Style>
-                                                            </Rectangle>
-                                                            <StackPanel Margin="10,0,0,0">
-                                                                <TextBlock Text="{Binding Path=Name}" />
-                                                                <TextBlock Text="{Binding Path=Description}"
-                                                                           Foreground="{DynamicResource MahApps.Brushes.Gray3}" />
-                                                            </StackPanel>
-                                                        </StackPanel>
-                                                    </DataTemplate>
-                                                </ComboBox.ItemTemplate>
-                                                <ComboBox.ItemContainerStyle>
-                                                    <Style TargetType="{x:Type ComboBoxItem}"
-                                                           BasedOn="{StaticResource MahApps.Styles.ComboBoxItem}">
-                                                        <Setter Property="Template">
-                                                            <Setter.Value>
-                                                                <ControlTemplate TargetType="ComboBoxItem">
-                                                                    <Grid Background="{TemplateBinding Background}"
-                                                                          RenderOptions.ClearTypeHint="{TemplateBinding RenderOptions.ClearTypeHint}">
-                                                                        <Border x:Name="Border"
-                                                                                Background="{TemplateBinding Background}"
-                                                                                BorderBrush="{TemplateBinding BorderBrush}"
-                                                                                BorderThickness="{TemplateBinding BorderThickness}"
-                                                                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                                                        <Grid Margin="{TemplateBinding BorderThickness}">
-                                                                            <ContentPresenter x:Name="contentPresenter"
-                                                                                    Margin="{TemplateBinding Padding}"
-                                                                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                                                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                                                                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                                                        </Grid>
-                                                                    </Grid>
-                                                                    <ControlTemplate.Triggers>
-                                                                        <Trigger Property="IsSelected" Value="True">
-                                                                            <Setter TargetName="Border" Property="Background"
-                                                                                    Value="{DynamicResource Brushes.Control.Pressed}" />
-                                                                        </Trigger>
-                                                                        <MultiTrigger>
-                                                                            <MultiTrigger.Conditions>
-                                                                                <Condition Property="IsSelected" Value="False" />
-                                                                                <Condition Property="IsMouseOver" Value="True" />
-                                                                            </MultiTrigger.Conditions>
-                                                                            <Setter TargetName="Border" Property="Background"
-                                                                                    Value="{DynamicResource Brushes.Control.MouseOver}" />
-                                                                        </MultiTrigger>
-                                                                        <Trigger Property="IsEnabled" Value="False">
-                                                                            <Setter TargetName="contentPresenter"
-                                                                                    Property="Opacity" Value=".55" />
-                                                                        </Trigger>
-                                                                    </ControlTemplate.Triggers>
-                                                                </ControlTemplate>
-                                                            </Setter.Value>
-                                                        </Setter>
-                                                    </Style>
-                                                </ComboBox.ItemContainerStyle>
-                                            </ComboBox>
-                                            <Button x:Name="ButtonReloadNetworkInterfaces" Grid.Column="1" Grid.Row="0"
+                                            <TextBlock Grid.Column="0" Grid.Row="0"
+                                                       Text="{x:Static localization:Strings.Interface}"
+                                                       Style="{StaticResource DefaultTextBlock}"
+                                                       VerticalAlignment="Center" />
+                                            <ComboBox Grid.Column="2" Grid.Row="0"
+                                                      ItemsSource="{Binding NetworkInterfaces}"
+                                                      SelectedItem="{Binding SelectedNetworkInterface}"
+                                                      ItemTemplate="{StaticResource NetworkInterfaceComboBoxItemTemplate}"
+                                                      Style="{StaticResource InterfaceComboBox}" />
+                                            <Button x:Name="ButtonReloadNetworkInterfaces" Grid.Column="3" Grid.Row="0"
                                                     Width="{Binding RelativeSource={RelativeSource Self}, Path=ActualHeight}"
-                                                    Height="{Binding ElementName=ComboBoxNetworkInterfaceProfiles, Path=ActualHeight}"
                                                     Command="{Binding ReloadNetworkInterfacesCommand}"
                                                     Style="{StaticResource CleanButton}"
                                                     ToolTip="{x:Static localization:Strings.Refresh}"
@@ -1095,28 +657,25 @@
                                                 <Rectangle Width="24" Height="24"
                                                            wpfHelpers:ReloadAnimationHelper.IsReloading="{Binding IsNetworkInterfaceLoading}">
                                                     <Rectangle.OpacityMask>
-                                                        <VisualBrush Stretch="Uniform"
-                                                                     Visual="{icons:Lucide Kind=RefreshCw}" />
+                                                        <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=RefreshCw}" />
                                                     </Rectangle.OpacityMask>
                                                     <Rectangle.Style>
                                                         <Style TargetType="{x:Type Rectangle}">
-                                                            <Setter Property="Fill"
-                                                                    Value="{DynamicResource MahApps.Brushes.Gray3}" />
+                                                            <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray3}" />
                                                             <Style.Triggers>
-                                                                <DataTrigger
-                                                                    Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsMouseOver}"
-                                                                    Value="True">
-                                                                    <Setter Property="Fill"
-                                                                            Value="{DynamicResource MahApps.Brushes.Gray5}" />
+                                                                <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsMouseOver}"
+                                                                             Value="True">
+                                                                    <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray5}" />
                                                                 </DataTrigger>
                                                             </Style.Triggers>
                                                         </Style>
                                                     </Rectangle.Style>
                                                 </Rectangle>
                                             </Button>
-                                            <icons:StatusMessageText Level="Warning" Grid.Column="0" Grid.Row="1"
-                                                       Text="{x:Static localization:Strings.ConnectTheNetworkCardToConfigureIt}"
-                                                       Visibility="{Binding CanConfigure, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}" Margin="0,10,0,0" />
+                                            <icons:StatusMessageText Level="Warning" Grid.Column="2" Grid.ColumnSpan="2" Grid.Row="1"
+                                                                     Text="{x:Static localization:Strings.ConnectTheNetworkCardToConfigureIt}"
+                                                                     Visibility="{Binding CanConfigure, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}"
+                                                                     Margin="0,10,0,0" />
                                         </Grid>
                                     </StackPanel>
                                     <Grid Grid.Row="1">
@@ -1127,39 +686,33 @@
                                         <TextBlock Grid.Column="0" Style="{StaticResource HeaderTextBlock}"
                                                    Text="{x:Static localization:Strings.Configure}"
                                                    VerticalAlignment="Center" />
-                                        <!-- Reset the values below to the current configuration of the network adapter.
+                                        <!-- Actions (reset the values below to the current configuration of the network adapter).
                                              Same width as the reload button above, so both icons are in one column -->
-                                        <Button Grid.Column="1" Command="{Binding ResetConfigurationCommand}"
+                                        <Button Grid.Column="1"
                                                 Width="{Binding ElementName=ButtonReloadNetworkInterfaces, Path=ActualWidth}"
+                                                VerticalAlignment="Center" Margin="10,0,0,10"
+                                                wpfHelpers:ContextMenuButtonHelper.OpenOnClick="True"
                                                 Style="{StaticResource CleanButton}"
-                                                ToolTip="{x:Static localization:Strings.Reset}"
-                                                VerticalAlignment="Center" Margin="10,0,0,10">
-                                            <Rectangle Width="18" Height="18">
+                                                ToolTip="{x:Static localization:Strings.Actions}">
+                                            <Rectangle Style="{StaticResource ToolbarIconRectangle}">
                                                 <Rectangle.OpacityMask>
-                                                    <VisualBrush Stretch="Uniform"
-                                                                 Visual="{icons:Lucide Kind=Undo2}" />
+                                                    <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=EllipsisVertical}" />
                                                 </Rectangle.OpacityMask>
-                                                <Rectangle.Style>
-                                                    <Style TargetType="{x:Type Rectangle}">
-                                                        <Setter Property="Fill"
-                                                                Value="{DynamicResource MahApps.Brushes.Gray3}" />
-                                                        <Style.Triggers>
-                                                            <DataTrigger
-                                                                Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsMouseOver}"
-                                                                Value="True">
-                                                                <Setter Property="Fill"
-                                                                        Value="{DynamicResource MahApps.Brushes.Gray5}" />
-                                                            </DataTrigger>
-                                                            <DataTrigger
-                                                                Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsEnabled}"
-                                                                Value="False">
-                                                                <!-- e.g. while a configuration is applied -->
-                                                                <Setter Property="Opacity" Value="0.4" />
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </Rectangle.Style>
                                             </Rectangle>
+                                            <Button.ContextMenu>
+                                                <ContextMenu Style="{StaticResource DefaultContextMenu}" MinWidth="150">
+                                                    <MenuItem Header="{x:Static localization:Strings.Reset}"
+                                                              Command="{Binding Path=Data.ResetConfigurationCommand, Source={StaticResource BindingProxy}}">
+                                                        <MenuItem.Icon>
+                                                            <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                                                                <Rectangle.OpacityMask>
+                                                                    <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Undo2}" />
+                                                                </Rectangle.OpacityMask>
+                                                            </Rectangle>
+                                                        </MenuItem.Icon>
+                                                    </MenuItem>
+                                                </ContextMenu>
+                                            </Button.ContextMenu>
                                         </Button>
                                     </Grid>
                                     <ScrollViewer Grid.Row="2">
@@ -1174,115 +727,112 @@
                                                          IsChecked="{Binding ConfigEnableStaticIPAddress}"
                                                          Content="{x:Static localization:Strings.UseTheFollowingIPAddress}"
                                                          Margin="0,0,0,10" />
-                                            <GroupBox Width="420" HorizontalAlignment="Left"
-                                                      IsEnabled="{Binding ConfigEnableStaticIPAddress}"
-                                                      Style="{DynamicResource WithoutHeaderGroupBox}" Margin="25,0,0,10">
-                                                <Grid>
-                                                    <Grid.Resources>
-                                                        <Style TargetType="{x:Type TextBlock}"
-                                                               BasedOn="{StaticResource CenterTextBlock}" />
-                                                        <Style TargetType="{x:Type TextBox}"
-                                                               BasedOn="{StaticResource DefaultTextBox}">
+                                            <!-- Indented below its option, disabled while the option isn't selected -->
+                                            <Grid Width="420" HorizontalAlignment="Left" IsEnabled="{Binding ConfigEnableStaticIPAddress}" Margin="24,0,0,20">
+                                                <Grid.Resources>
+                                                    <Style TargetType="{x:Type TextBlock}"
+                                                           BasedOn="{StaticResource CenterTextBlock}" />
+                                                    <Style TargetType="{x:Type TextBox}"
+                                                           BasedOn="{StaticResource DefaultTextBox}">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding ConfigEnableStaticIPAddress}"
+                                                                         Value="False">
+                                                                <Setter Property="Validation.ErrorTemplate"
+                                                                        Value="{x:Null}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Grid.Resources>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="1*" />
+                                                    <ColumnDefinition Width="10" />
+                                                    <ColumnDefinition Width="1*" />
+                                                </Grid.ColumnDefinitions>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="10" />
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="10" />
+                                                    <RowDefinition Height="Auto" />
+                                                </Grid.RowDefinitions>
+                                                <TextBlock Grid.Column="0" Grid.Row="0"
+                                                           Text="{x:Static localization:Strings.IPv4Address}" />
+                                                <TextBox x:Name="TextBoxConfigIPAddress" Grid.Column="2" Grid.Row="0"
+                                                         mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleIPv4Address}" FontFamily="{StaticResource Fonts.Family.Mono}">
+                                                    <TextBox.Text>
+                                                        <Binding Path="ConfigIPAddress" Mode="TwoWay"
+                                                                 UpdateSourceTrigger="PropertyChanged">
+                                                            <Binding.ValidationRules>
+                                                                <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
+                                                                <validators:IPv4AddressValidator
+                                                                    ValidatesOnTargetUpdated="True" />
+                                                            </Binding.ValidationRules>
+                                                        </Binding>
+                                                    </TextBox.Text>
+                                                </TextBox>
+                                                <TextBlock Grid.Column="0" Grid.Row="2"
+                                                           Text="{x:Static localization:Strings.SubnetMask}" />
+                                                <ComboBox x:Name="ComboBoxConfigSubnetmask" Grid.Column="2" Grid.Row="2"
+                                                          mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleIPv4SubnetmaskIPv4CIDR}" FontFamily="{StaticResource Fonts.Family.Mono}"
+                                                          ItemsSource="{x:Static network:Subnetmask.List}">
+                                                    <ComboBox.Style>
+                                                        <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource EditableComboBox}">
                                                             <Style.Triggers>
-                                                                <DataTrigger Binding="{Binding ConfigEnableStaticIPAddress}"
-                                                                             Value="False">
-                                                                    <Setter Property="Validation.ErrorTemplate"
-                                                                            Value="{x:Null}" />
+                                                                <!-- No validation errors while disabled (static IP address not selected) -->
+                                                                <DataTrigger Binding="{Binding ConfigEnableStaticIPAddress}" Value="False">
+                                                                    <Setter Property="Validation.ErrorTemplate" Value="{x:Null}" />
                                                                 </DataTrigger>
                                                             </Style.Triggers>
                                                         </Style>
-                                                    </Grid.Resources>
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="1*" />
-                                                        <ColumnDefinition Width="10" />
-                                                        <ColumnDefinition Width="1*" />
-                                                    </Grid.ColumnDefinitions>
-                                                    <Grid.RowDefinitions>
-                                                        <RowDefinition Height="Auto" />
-                                                        <RowDefinition Height="10" />
-                                                        <RowDefinition Height="Auto" />
-                                                        <RowDefinition Height="10" />
-                                                        <RowDefinition Height="Auto" />
-                                                    </Grid.RowDefinitions>
-                                                    <TextBlock Grid.Column="0" Grid.Row="0"
-                                                               Text="{x:Static localization:Strings.IPv4Address}" />
-                                                    <TextBox x:Name="TextBoxConfigIPAddress" Grid.Column="2" Grid.Row="0"
-                                                             mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleIPv4Address}" FontFamily="{StaticResource Fonts.Family.Mono}">
-                                                        <TextBox.Text>
-                                                            <Binding Path="ConfigIPAddress" Mode="TwoWay"
-                                                                     UpdateSourceTrigger="PropertyChanged">
-                                                                <Binding.ValidationRules>
-                                                                    <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
-                                                                    <validators:IPv4AddressValidator
-                                                                        ValidatesOnTargetUpdated="True" />
-                                                                </Binding.ValidationRules>
-                                                            </Binding>
-                                                        </TextBox.Text>
-                                                    </TextBox>
-                                                    <TextBlock Grid.Column="0" Grid.Row="2"
-                                                               Text="{x:Static localization:Strings.SubnetMask}" />
-                                                    <ComboBox x:Name="ComboBoxConfigSubnetmask" Grid.Column="2" Grid.Row="2"
-                                                              mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleIPv4SubnetmaskIPv4CIDR}" FontFamily="{StaticResource Fonts.Family.Mono}"
-                                                              ItemsSource="{x:Static network:Subnetmask.List}">
-                                                        <ComboBox.Style>
-                                                            <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource EditableComboBox}">
-                                                                <Style.Triggers>
-                                                                    <!-- No validation errors while disabled (static IP address not selected) -->
-                                                                    <DataTrigger Binding="{Binding ConfigEnableStaticIPAddress}" Value="False">
-                                                                        <Setter Property="Validation.ErrorTemplate" Value="{x:Null}" />
-                                                                    </DataTrigger>
-                                                                </Style.Triggers>
-                                                            </Style>
-                                                        </ComboBox.Style>
-                                                        <ComboBox.Text>
-                                                            <Binding Path="ConfigSubnetmask" Mode="TwoWay"
-                                                                     UpdateSourceTrigger="PropertyChanged">
-                                                                <Binding.ValidationRules>
-                                                                    <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
-                                                                    <validators:IPv4SubnetmaskOrCIDRValidator
-                                                                        ValidatesOnTargetUpdated="True" />
-                                                                </Binding.ValidationRules>
-                                                            </Binding>
-                                                        </ComboBox.Text>
-                                                        <ComboBox.ItemTemplate>
-                                                            <DataTemplate>
-                                                                <Grid>
-                                                                    <Grid.ColumnDefinitions>
-                                                                        <ColumnDefinition Width="150" />
-                                                                        <ColumnDefinition Width="*" />
-                                                                    </Grid.ColumnDefinitions>
-                                                                    <Grid.RowDefinitions>
-                                                                        <RowDefinition Height="25" />
-                                                                    </Grid.RowDefinitions>
-                                                                    <TextBlock Grid.Column="0" VerticalAlignment="Center"
-                                                                               Style="{StaticResource DefaultTextBlock}"
-                                                                               FontFamily="{StaticResource Fonts.Family.Mono}"
-                                                                               Text="{Binding Path=Subnetmask}" />
-                                                                    <TextBlock Grid.Column="1" VerticalAlignment="Center"
-                                                                               Style="{StaticResource DefaultTextBlock}"
-                                                                               Text="{Binding Path=CIDR,StringFormat=/{0}}" FontFamily="{StaticResource Fonts.Family.Mono}"
-                                                                               Foreground="{DynamicResource MahApps.Brushes.Gray2}" />
-                                                                </Grid>
-                                                            </DataTemplate>
-                                                        </ComboBox.ItemTemplate>
-                                                    </ComboBox>
-                                                    <TextBlock Grid.Column="0" Grid.Row="4"
-                                                               Style="{StaticResource CenterTextBlock}"
-                                                               Text="{x:Static localization:Strings.DefaultGateway}" />
-                                                    <TextBox x:Name="TextBoxConfigGateway" Grid.Column="2" Grid.Row="4"
-                                                             mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleIPv4Gateway}" FontFamily="{StaticResource Fonts.Family.Mono}">
-                                                        <TextBox.Text>
-                                                            <Binding Path="ConfigGateway" Mode="TwoWay"
-                                                                     UpdateSourceTrigger="PropertyChanged">
-                                                                <Binding.ValidationRules>
-                                                                    <validators:EmptyOrIPv4AddressValidator
-                                                                        ValidatesOnTargetUpdated="True" />
-                                                                </Binding.ValidationRules>
-                                                            </Binding>
-                                                        </TextBox.Text>
-                                                    </TextBox>
-                                                </Grid>
-                                            </GroupBox>
+                                                    </ComboBox.Style>
+                                                    <ComboBox.Text>
+                                                        <Binding Path="ConfigSubnetmask" Mode="TwoWay"
+                                                                 UpdateSourceTrigger="PropertyChanged">
+                                                            <Binding.ValidationRules>
+                                                                <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
+                                                                <validators:IPv4SubnetmaskOrCIDRValidator
+                                                                    ValidatesOnTargetUpdated="True" />
+                                                            </Binding.ValidationRules>
+                                                        </Binding>
+                                                    </ComboBox.Text>
+                                                    <ComboBox.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Grid>
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="150" />
+                                                                    <ColumnDefinition Width="*" />
+                                                                </Grid.ColumnDefinitions>
+                                                                <Grid.RowDefinitions>
+                                                                    <RowDefinition Height="25" />
+                                                                </Grid.RowDefinitions>
+                                                                <TextBlock Grid.Column="0" VerticalAlignment="Center"
+                                                                           Style="{StaticResource DefaultTextBlock}"
+                                                                           FontFamily="{StaticResource Fonts.Family.Mono}"
+                                                                           Text="{Binding Path=Subnetmask}" />
+                                                                <TextBlock Grid.Column="1" VerticalAlignment="Center"
+                                                                           Style="{StaticResource DefaultTextBlock}"
+                                                                           Text="{Binding Path=CIDR,StringFormat=/{0}}" FontFamily="{StaticResource Fonts.Family.Mono}"
+                                                                           Foreground="{DynamicResource MahApps.Brushes.Gray2}" />
+                                                            </Grid>
+                                                        </DataTemplate>
+                                                    </ComboBox.ItemTemplate>
+                                                </ComboBox>
+                                                <TextBlock Grid.Column="0" Grid.Row="4"
+                                                           Style="{StaticResource CenterTextBlock}"
+                                                           Text="{x:Static localization:Strings.DefaultGateway}" />
+                                                <TextBox x:Name="TextBoxConfigGateway" Grid.Column="2" Grid.Row="4"
+                                                         mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleIPv4Gateway}" FontFamily="{StaticResource Fonts.Family.Mono}">
+                                                    <TextBox.Text>
+                                                        <Binding Path="ConfigGateway" Mode="TwoWay"
+                                                                 UpdateSourceTrigger="PropertyChanged">
+                                                            <Binding.ValidationRules>
+                                                                <validators:EmptyOrIPv4AddressValidator
+                                                                    ValidatesOnTargetUpdated="True" />
+                                                            </Binding.ValidationRules>
+                                                        </Binding>
+                                                    </TextBox.Text>
+                                                </TextBox>
+                                            </Grid>
                                             <RadioButton x:Name="RadioButtonConfigEnableDynamicDNS" GroupName="DNSServerConfig"
                                                          Content="{x:Static localization:Strings.ObtainDNSServerAddressAutomatically}"
                                                          IsChecked="{Binding ConfigEnableDynamicDNS}" FontSize="14"
@@ -1291,66 +841,63 @@
                                                          Content="{x:Static localization:Strings.UseTheFollowingDNSServerAddresses}"
                                                          IsChecked="{Binding ConfigEnableStaticDNS}" FontSize="14"
                                                          Margin="0,0,0,10" />
-                                            <GroupBox Width="420" HorizontalAlignment="Left"
-                                                      IsEnabled="{Binding ConfigEnableStaticDNS}"
-                                                      Style="{DynamicResource WithoutHeaderGroupBox}" Margin="25,0,0,0">
-                                                <Grid>
-                                                    <Grid.Resources>
-                                                        <Style TargetType="{x:Type TextBlock}"
-                                                               BasedOn="{StaticResource CenterTextBlock}" />
-                                                        <Style TargetType="{x:Type TextBox}"
-                                                               BasedOn="{StaticResource DefaultTextBox}">
-                                                            <Style.Triggers>
-                                                                <DataTrigger Binding="{Binding ConfigEnableStaticDNS}"
-                                                                             Value="False">
-                                                                    <Setter Property="Validation.ErrorTemplate"
-                                                                            Value="{x:Null}" />
-                                                                </DataTrigger>
-                                                            </Style.Triggers>
-                                                        </Style>
-                                                    </Grid.Resources>
-                                                    <Grid.ColumnDefinitions>
-                                                        <ColumnDefinition Width="1*" />
-                                                        <ColumnDefinition Width="10" />
-                                                        <ColumnDefinition Width="1*" />
-                                                    </Grid.ColumnDefinitions>
-                                                    <Grid.RowDefinitions>
-                                                        <RowDefinition Height="Auto" />
-                                                        <RowDefinition Height="10" />
-                                                        <RowDefinition Height="Auto" />
-                                                    </Grid.RowDefinitions>
-                                                    <TextBlock Grid.Column="0" Grid.Row="0"
-                                                               Text="{x:Static localization:Strings.PrimaryDNSServer}" />
-                                                    <TextBox x:Name="TextBoxConfigPrimaryDNSServer" Grid.Column="2"
-                                                             Grid.Row="0"
-                                                             mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleIPv4Gateway}" FontFamily="{StaticResource Fonts.Family.Mono}">
-                                                        <TextBox.Text>
-                                                            <Binding Path="ConfigPrimaryDNSServer" Mode="TwoWay"
-                                                                     UpdateSourceTrigger="PropertyChanged">
-                                                                <Binding.ValidationRules>
-                                                                    <validators:EmptyOrIPv4AddressValidator
-                                                                        ValidatesOnTargetUpdated="True" />
-                                                                </Binding.ValidationRules>
-                                                            </Binding>
-                                                        </TextBox.Text>
-                                                    </TextBox>
-                                                    <TextBlock Grid.Column="0" Grid.Row="2"
-                                                               Text="{x:Static localization:Strings.SecondaryDNSServer}" />
-                                                    <TextBox x:Name="TextBoxConfigSecondaryDNSServer" Grid.Column="2"
-                                                             Grid.Row="2"
-                                                             mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleIPv4DNSServer}" FontFamily="{StaticResource Fonts.Family.Mono}">
-                                                        <TextBox.Text>
-                                                            <Binding Path="ConfigSecondaryDNSServer" Mode="TwoWay"
-                                                                     UpdateSourceTrigger="PropertyChanged">
-                                                                <Binding.ValidationRules>
-                                                                    <validators:EmptyOrIPv4AddressValidator
-                                                                        ValidatesOnTargetUpdated="True" />
-                                                                </Binding.ValidationRules>
-                                                            </Binding>
-                                                        </TextBox.Text>
-                                                    </TextBox>
-                                                </Grid>
-                                            </GroupBox>
+                                            <!-- Indented below its option, disabled while the option isn't selected -->
+                                            <Grid Width="420" HorizontalAlignment="Left" IsEnabled="{Binding ConfigEnableStaticDNS}" Margin="24,0,0,0">
+                                                <Grid.Resources>
+                                                    <Style TargetType="{x:Type TextBlock}"
+                                                           BasedOn="{StaticResource CenterTextBlock}" />
+                                                    <Style TargetType="{x:Type TextBox}"
+                                                           BasedOn="{StaticResource DefaultTextBox}">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding ConfigEnableStaticDNS}"
+                                                                         Value="False">
+                                                                <Setter Property="Validation.ErrorTemplate"
+                                                                        Value="{x:Null}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Grid.Resources>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="1*" />
+                                                    <ColumnDefinition Width="10" />
+                                                    <ColumnDefinition Width="1*" />
+                                                </Grid.ColumnDefinitions>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="10" />
+                                                    <RowDefinition Height="Auto" />
+                                                </Grid.RowDefinitions>
+                                                <TextBlock Grid.Column="0" Grid.Row="0"
+                                                           Text="{x:Static localization:Strings.PrimaryDNSServer}" />
+                                                <TextBox x:Name="TextBoxConfigPrimaryDNSServer" Grid.Column="2"
+                                                         Grid.Row="0"
+                                                         mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleIPv4Gateway}" FontFamily="{StaticResource Fonts.Family.Mono}">
+                                                    <TextBox.Text>
+                                                        <Binding Path="ConfigPrimaryDNSServer" Mode="TwoWay"
+                                                                 UpdateSourceTrigger="PropertyChanged">
+                                                            <Binding.ValidationRules>
+                                                                <validators:EmptyOrIPv4AddressValidator
+                                                                    ValidatesOnTargetUpdated="True" />
+                                                            </Binding.ValidationRules>
+                                                        </Binding>
+                                                    </TextBox.Text>
+                                                </TextBox>
+                                                <TextBlock Grid.Column="0" Grid.Row="2"
+                                                           Text="{x:Static localization:Strings.SecondaryDNSServer}" />
+                                                <TextBox x:Name="TextBoxConfigSecondaryDNSServer" Grid.Column="2"
+                                                         Grid.Row="2"
+                                                         mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleIPv4DNSServer}" FontFamily="{StaticResource Fonts.Family.Mono}">
+                                                    <TextBox.Text>
+                                                        <Binding Path="ConfigSecondaryDNSServer" Mode="TwoWay"
+                                                                 UpdateSourceTrigger="PropertyChanged">
+                                                            <Binding.ValidationRules>
+                                                                <validators:EmptyOrIPv4AddressValidator
+                                                                    ValidatesOnTargetUpdated="True" />
+                                                            </Binding.ValidationRules>
+                                                        </Binding>
+                                                    </TextBox.Text>
+                                                </TextBox>
+                                            </Grid>
                                         </StackPanel>
                                     </ScrollViewer>
                                 </Grid>
