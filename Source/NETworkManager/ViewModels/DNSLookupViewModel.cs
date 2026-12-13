@@ -48,6 +48,9 @@ public class DNSLookupViewModel : ViewModelBase
     // Last known hostname of a DNS server (IP address and port): its PTR query may time out in a later lookup
     private readonly Dictionary<string, string> _dnsServerHostNames = [];
 
+    // DNS servers entered as hostname (IP address and port -> hostname and port) of the running lookup
+    private Dictionary<string, string> _dnsServerInputs = [];
+
     /// <summary>
     /// Indicates whether the view model is loading.
     /// </summary>
@@ -787,6 +790,8 @@ public class DNSLookupViewModel : ViewModelBase
 
             var dnsLookup = useWindowsDNSServer ? new DNSLookup(dnsSettings) : null;
 
+            _dnsServerInputs = [];
+
             // Resolve DNS server hostnames (if any) - not required when using Windows DNS servers
             if (dnsLookup == null)
             {
@@ -824,6 +829,10 @@ public class DNSLookupViewModel : ViewModelBase
                         dnsServerToResolve.Port,
                         dnsServerToResolve.TransportProtocol)
                     );
+
+                    // The lookups are compared by the hostname, it may resolve to another IP address the next time
+                    _dnsServerInputs.TryAdd($"{dnsResult.Value}:{dnsServerToResolve.Port}",
+                        $"{dnsServerToResolve.Server}:{dnsServerToResolve.Port}");
                 }
 
                 // Canceled (or the tab was closed) while the DNS servers were resolved
@@ -1144,6 +1153,10 @@ public class DNSLookupViewModel : ViewModelBase
             {
                 // The same group (name, collapsed state) if the PTR query of the DNS server timed out this time
                 var server = $"{e.Rows[0].NameServerIPAddress}:{e.Rows[0].NameServerPort}";
+
+                if (_dnsServerInputs.TryGetValue(server, out var input))
+                    foreach (var row in e.Rows)
+                        row.NameServerInput = input;
 
                 if (!string.IsNullOrEmpty(e.Rows[0].NameServerHostName))
                     _dnsServerHostNames[server] = e.Rows[0].NameServerHostName;

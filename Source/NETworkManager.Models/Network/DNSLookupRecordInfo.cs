@@ -70,6 +70,13 @@ public class DNSLookupRecordInfo
     public string NameServerHostName { get; set; }
 
     /// <summary>
+    ///     DNS server as entered with its port (e.g. "dns.google:53"), null if it was entered as IP address (or the DNS
+    ///     servers of Windows are used). A hostname may resolve to another IP address with every lookup, the lookups are
+    ///     compared by it (see <see cref="DNSLookupResultComparer" />).
+    /// </summary>
+    public string NameServerInput { get; set; }
+
+    /// <summary>
     ///     Query (host) the record was received for, e.g. "www.example.com" for its CNAME and the A record of the target.
     /// </summary>
     public string Query { get; init; }

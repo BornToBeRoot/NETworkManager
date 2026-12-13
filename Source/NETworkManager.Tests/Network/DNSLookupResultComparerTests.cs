@@ -245,4 +245,21 @@ public class DNSLookupResultComparerTests
         Assert.Equal(2, comparison.New.Count);
         Assert.Equal([0, 1], comparison.Gone.Select(x => x.QueryIndex).Order());
     }
+
+    [Fact]
+    public void DNSServerEnteredAsHostname_IsComparedByIt()
+    {
+        // E.g. "dns.google" resolves to 8.8.8.8 and then to 8.8.4.4
+        List<DNSLookupRecordInfo> Lookup(string ipAddress, string result) =>
+        [
+            .. Rows(Response(DNSLookupStatus.Answered), (result, 300)).Select(x => new DNSLookupRecordInfo(x.DomainName,
+                    x.TTL, x.RecordClass, x.RecordType, x.Result, ipAddress, x.NameServerHostName, x.NameServerPort)
+                { Query = x.Query, Response = x.Response, NameServerInput = "dns.google:53" })
+        ];
+
+        var comparison = Compare(Lookup("8.8.8.8", "192.0.2.1"), Lookup("8.8.4.4", "192.0.2.2"));
+
+        Assert.Single(comparison.New);
+        Assert.Equal("dns.google:53", Assert.Single(comparison.Gone).NameServerInput);
+    }
 }

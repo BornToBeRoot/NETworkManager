@@ -12,12 +12,15 @@ namespace NETworkManager.Models.Network;
 public static class DNSLookupResultComparer
 {
     /// <summary>
-    ///     Gets the key of the query of a row: DNS server, type, position of the host in the input (the same host can be
+    ///     Gets the key of the query of a row: DNS server (as entered, see
+    ///     <see cref="DNSLookupRecordInfo.NameServerInput" />, otherwise its IP address and port), type, position of the host in the input (the same host can be
     ///     in it twice, e.g. "server; server.example.com" with the DNS suffix) and query.
     /// </summary>
     public static string GetQueryKey(DNSLookupRecordInfo row)
     {
-        return $"{row.NameServerIPAddress}:{row.NameServerPort}|{row.Response?.QueryType}|{row.QueryIndex}|{row.Query}";
+        var server = row.NameServerInput ?? $"{row.NameServerIPAddress}:{row.NameServerPort}";
+
+        return $"{server}|{row.Response?.QueryType}|{row.QueryIndex}|{row.Query}";
     }
 
     /// <summary>
@@ -122,6 +125,7 @@ public static class DNSLookupResultComparer
                     {
                         Query = x.Query,
                         Response = response,
+                        NameServerInput = current[0].NameServerInput,
                         ServerIndex = current[0].ServerIndex,
                         QueryIndex = current[0].QueryIndex,
                         RecordIndex = GoneRecordIndex + x.RecordIndex,
