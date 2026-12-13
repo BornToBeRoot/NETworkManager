@@ -1,0 +1,80 @@
+using System.Net;
+using DnsClient;
+using DnsClient.Protocol;
+using NETworkManager.Models.Network;
+using Xunit;
+
+namespace NETworkManager.Tests.Network;
+
+public class DNSLookupTests
+{
+    private static ResourceRecordInfo Info(ResourceRecordType type, string name = "example.com.")
+    {
+        return new ResourceRecordInfo(name, type, QueryClass.IN, 300, 0);
+    }
+
+    [Fact]
+    public void GetResult_A()
+    {
+        Assert.Equal("192.0.2.1", DNSLookup.GetResult(new ARecord(Info(ResourceRecordType.A), IPAddress.Parse("192.0.2.1"))));
+    }
+
+    [Fact]
+    public void GetResult_AAAA()
+    {
+        Assert.Equal("2001:db8::1",
+            DNSLookup.GetResult(new AaaaRecord(Info(ResourceRecordType.AAAA), IPAddress.Parse("2001:db8::1"))));
+    }
+
+    [Fact]
+    public void GetResult_CNAME()
+    {
+        Assert.Equal("target.example.com.",
+            DNSLookup.GetResult(new CNameRecord(Info(ResourceRecordType.CNAME), DnsString.Parse("target.example.com"))));
+    }
+
+    [Fact]
+    public void GetResult_MX()
+    {
+        Assert.Equal("10 mail.example.com.",
+            DNSLookup.GetResult(new MxRecord(Info(ResourceRecordType.MX), 10, DnsString.Parse("mail.example.com"))));
+    }
+
+    [Fact]
+    public void GetResult_SOA()
+    {
+        Assert.Equal("ns1.example.com., hostmaster.example.com.",
+            DNSLookup.GetResult(new SoaRecord(Info(ResourceRecordType.SOA),
+                DnsString.Parse("ns1.example.com"), DnsString.Parse("hostmaster.example.com"), 1, 2, 3, 4, 5)));
+    }
+
+    [Fact]
+    public void GetResult_SRV()
+    {
+        Assert.Equal("10 5 5060 sip.example.com.",
+            DNSLookup.GetResult(new SrvRecord(Info(ResourceRecordType.SRV), 10, 5, 5060, DnsString.Parse("sip.example.com"))));
+    }
+
+    [Fact]
+    public void GetResult_TXT()
+    {
+        Assert.Equal("v=spf1 -all, second",
+            DNSLookup.GetResult(new TxtRecord(Info(ResourceRecordType.TXT), ["v=spf1 -all", "second"],
+                ["v=spf1 -all", "second"])));
+    }
+
+    // RFC 8482: a DNS server may answer ANY with a single HINFO record - it must be shown, not dropped
+    [Fact]
+    public void GetResult_HINFO_IsNotDropped()
+    {
+        Assert.Equal("\"RFC8482\" \"\"", DNSLookup.GetResult(new HInfoRecord(Info(ResourceRecordType.HINFO), "RFC8482", "")));
+    }
+
+    // A type DnsClient doesn't parse (e.g. HTTPS = 65) is shown with its data
+    [Fact]
+    public void GetResult_UnknownType_IsNotDropped()
+    {
+        Assert.Equal("AAEAAAEAAwJoMw==",
+            DNSLookup.GetResult(new UnknownRecord(Info((ResourceRecordType)65), [0, 1, 0, 0, 1, 0, 3, 2, 104, 51])));
+    }
+}

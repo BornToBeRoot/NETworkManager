@@ -224,7 +224,8 @@ public sealed class DNSLookup
     }
 
     /// <summary>
-    ///     Process the DNS answers and raise the <see cref="RecordReceived" /> event.
+    ///     Process the DNS answers (in the order of the answer, e.g. a CNAME before the address it points to) and raise
+    ///     the <see cref="RecordReceived" /> event for every record.
     /// </summary>
     /// <param name="answers">List of DNS resource records.</param>
     /// <param name="nameServer">DNS name server that answered the query.</param>
@@ -232,91 +233,49 @@ public sealed class DNSLookup
     private void ProcessDnsAnswers(IEnumerable<DnsResourceRecord> answers, NameServer nameServer,
         string nameServerHostname = null)
     {
-        if (answers is not DnsResourceRecord[] dnsResourceRecords)
-            return;
-
-        // A
-        foreach (var record in dnsResourceRecords.OfType<ARecord>())
+        foreach (var record in answers)
             OnRecordReceived(new DNSLookupRecordReceivedArgs(
                 new DNSLookupRecordInfo(
                     record.DomainName, record.TimeToLive, $"{record.RecordClass}", $"{record.RecordType}",
-                    $"{record.Address}", $"{nameServer.Address}", nameServerHostname, nameServer.Port)));
+                    GetResult(record), $"{nameServer.Address}", nameServerHostname, nameServer.Port)));
+    }
 
-        // AAAA
-        foreach (var record in dnsResourceRecords.OfType<AaaaRecord>())
-            OnRecordReceived(new DNSLookupRecordReceivedArgs(
-                new DNSLookupRecordInfo(
-                    record.DomainName, record.TimeToLive, $"{record.RecordClass}", $"{record.RecordType}",
-                    $"{record.Address}", $"{nameServer.Address}", nameServerHostname, nameServer.Port)));
+    /// <summary>
+    ///     Gets the result of a DNS resource record as shown in the DNS lookup (e.g. the IP address of an A record, the
+    ///     preference and exchange of an MX record). Other record types (e.g. HINFO, RRSIG, or a type DnsClient doesn't
+    ///     know like HTTPS) are shown with the data of the record as DnsClient formats it, so no record is dropped.
+    /// </summary>
+    /// <param name="record">DNS resource record.</param>
+    /// <returns>Result of the record.</returns>
+    public static string GetResult(DnsResourceRecord record)
+    {
+        return record switch
+        {
+            ARecord r => $"{r.Address}",
+            AaaaRecord r => $"{r.Address}",
+            CaaRecord r => $"{r.Flags} {r.Tag} {r.Value}",
+            CNameRecord r => $"{r.CanonicalName}",
+            DnsKeyRecord r =>
+                $"{r.Flags} {r.Protocol} {r.Algorithm} {Convert.ToBase64String(r.PublicKey.ToArray())}",
+            MxRecord r => $"{r.Preference} {r.Exchange}",
+            NsRecord r => $"{r.NSDName}",
+            PtrRecord r => $"{r.PtrDomainName}",
+            SoaRecord r => $"{r.MName}, {r.RName}",
+            SrvRecord r => $"{r.Priority} {r.Weight} {r.Port} {r.Target}",
+            TxtRecord r => string.Join(", ", r.Text),
+            _ => GetRecordData(record)
+        };
+    }
 
-        // CAA
-        foreach (var record in dnsResourceRecords.OfType<CaaRecord>())
-            OnRecordReceived(new DNSLookupRecordReceivedArgs(
-                new DNSLookupRecordInfo(
-                    record.DomainName, record.TimeToLive, $"{record.RecordClass}", $"{record.RecordType}",
-                    $"{record.Flags} {record.Tag} {record.Value}", $"{nameServer.Address}", nameServerHostname,
-                    nameServer.Port)));
+    /// <summary>
+    ///     Gets the data of a DNS resource record from its text form ("&lt;name&gt; &lt;ttl&gt; &lt;class&gt; &lt;type&gt;
+    ///     &lt;data&gt;", e.g. "example.com. 300 IN HINFO \"RFC8482\" \"\"").
+    /// </summary>
+    private static string GetRecordData(DnsResourceRecord record)
+    {
+        var parts = record.ToString().Split(' ', 5, StringSplitOptions.RemoveEmptyEntries);
 
-        // CNAME
-        foreach (var record in dnsResourceRecords.OfType<CNameRecord>())
-            OnRecordReceived(new DNSLookupRecordReceivedArgs(
-                new DNSLookupRecordInfo(
-                    record.DomainName, record.TimeToLive, $"{record.RecordClass}", $"{record.RecordType}",
-                    record.CanonicalName, $"{nameServer.Address}", nameServerHostname, nameServer.Port)));
-
-        // DNSKEY
-        foreach (var record in dnsResourceRecords.OfType<DnsKeyRecord>())
-            OnRecordReceived(new DNSLookupRecordReceivedArgs(
-                new DNSLookupRecordInfo(
-                    record.DomainName, record.TimeToLive, $"{record.RecordClass}", $"{record.RecordType}",
-                    $"{record.Flags} {record.Protocol} {record.Algorithm} {Convert.ToBase64String(record.PublicKey.ToArray())}",
-                    $"{nameServer.Address}", nameServerHostname, nameServer.Port)));
-
-        // MX
-        foreach (var record in dnsResourceRecords.OfType<MxRecord>())
-            OnRecordReceived(new DNSLookupRecordReceivedArgs(
-                new DNSLookupRecordInfo(
-                    record.DomainName, record.TimeToLive, $"{record.RecordClass}", $"{record.RecordType}",
-                    $"{record.Preference} {record.Exchange}", $"{nameServer.Address}", nameServerHostname,
-                    nameServer.Port)));
-
-        // NS
-        foreach (var record in dnsResourceRecords.OfType<NsRecord>())
-            OnRecordReceived(new DNSLookupRecordReceivedArgs(
-                new DNSLookupRecordInfo(
-                    record.DomainName, record.TimeToLive, $"{record.RecordClass}", $"{record.RecordType}",
-                    record.NSDName, $"{nameServer.Address}", nameServerHostname, nameServer.Port)));
-
-        // PTR
-        foreach (var record in dnsResourceRecords.OfType<PtrRecord>())
-            OnRecordReceived(new DNSLookupRecordReceivedArgs(
-                new DNSLookupRecordInfo(
-                    record.DomainName, record.TimeToLive, $"{record.RecordClass}", $"{record.RecordType}",
-                    record.PtrDomainName, $"{nameServer.Address}", nameServerHostname, nameServer.Port)));
-
-        // SOA
-        foreach (var record in dnsResourceRecords.OfType<SoaRecord>())
-            OnRecordReceived(new DNSLookupRecordReceivedArgs(
-                new DNSLookupRecordInfo(
-                    record.DomainName, record.TimeToLive, $"{record.RecordClass}", $"{record.RecordType}",
-                    record.MName + ", " + record.RName, $"{nameServer.Address}", nameServerHostname, nameServer.Port)));
-
-        // SRV
-        foreach (var record in dnsResourceRecords.OfType<SrvRecord>())
-            OnRecordReceived(new DNSLookupRecordReceivedArgs(
-                new DNSLookupRecordInfo(
-                    record.DomainName, record.TimeToLive, $"{record.RecordClass}", $"{record.RecordType}",
-                    $"{record.Priority} {record.Weight} {record.Port} {record.Target}", $"{nameServer.Address}",
-                    nameServerHostname, nameServer.Port)));
-
-        // TXT
-        foreach (var record in dnsResourceRecords.OfType<TxtRecord>())
-            OnRecordReceived(new DNSLookupRecordReceivedArgs(
-                new DNSLookupRecordInfo(
-                    record.DomainName, record.TimeToLive, $"{record.RecordClass}", $"{record.RecordType}",
-                    string.Join(", ", record.Text), $"{nameServer.Address}", nameServerHostname, nameServer.Port)));
-
-        // ToDo: implement more
+        return parts.Length == 5 ? parts[4] : string.Empty;
     }
 
     #endregion

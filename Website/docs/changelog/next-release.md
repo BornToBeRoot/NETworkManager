@@ -169,6 +169,10 @@ Release date: **xx.xx.2026**
 - Fixed the **Trace** button staying disabled after **Cancel**, **Cancel** taking up to several seconds, and a single failed ping ending the trace; the reason of an error is shown. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
 - A "destination unreachable" or "packet too big" answer ends the trace at this hop with the reason (like `tracert`) instead of continuing to the maximum number of hops, and hops no longer wait for ip-api.com after it failed once. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
 
+**DNS Lookup**
+
+- Fixed records of some types (e.g. `HTTPS`, `HINFO`, `RRSIG`) being dropped without a message, so a lookup could end with an empty result; they are shown with their data now, in the order of the answer.
+
 **About**
 
 - Fixed the license of ControlzEx (it showed the one of Dragablz) and updated the license of MahApps.Metro. [#3717](https://github.com/BornToBeRoot/NETworkManager/pull/3717)
