@@ -405,122 +405,135 @@ public class DNSLookupViewModel : ViewModelBase
 
         IsRunning = true;
 
-        Results.Clear();
-
-        DragablzTabItem.SetTabHeader(_tabId, Host);
-
-        List<string> hosts = [.. Host.Split(';').Select(x => x.Trim())];
-
-        // PTR needs IP addresses (e.g. from a profile or the run command): hostnames are skipped with a message
-        // instead of the error of the lookup ("An invalid IP address was specified"). Checked before the DNS servers
-        // are resolved and the history is changed, so nothing is done if no host is left. Every address the lookup
-        // can parse is valid (also shortened IPv4 forms like "127.1").
-        if (QueryType == QueryType.PTR)
+        // The lookup sets IsRunning = false when it is complete. An error before it was started (e.g. the DNS servers
+        // of Windows can't be read) is shown, otherwise the tab would stay running (no Query button, read-only input).
+        try
         {
-            foreach (var host in hosts.Where(x => x.Length > 0 && !IPAddress.TryParse(x, out _)))
-                AppendStatusMessage(string.Format(Strings.PTRRequiresIPAddressX, host));
+            Results.Clear();
 
-            hosts = [.. hosts.Where(x => IPAddress.TryParse(x, out _))];
+            DragablzTabItem.SetTabHeader(_tabId, Host);
 
-            if (hosts.Count == 0)
+            List<string> hosts = [.. Host.Split(';').Select(x => x.Trim())];
+
+            // PTR needs IP addresses (e.g. from a profile or the run command): hostnames are skipped with a message
+            // instead of the error of the lookup ("An invalid IP address was specified"). Checked before the DNS servers
+            // are resolved and the history is changed, so nothing is done if no host is left. Every address the lookup
+            // can parse is valid (also shortened IPv4 forms like "127.1").
+            if (QueryType == QueryType.PTR)
             {
-                IsRunning = false;
+                foreach (var host in hosts.Where(x => x.Length > 0 && !IPAddress.TryParse(x, out _)))
+                    AppendStatusMessage(string.Format(Strings.PTRRequiresIPAddressX, host));
 
-                return;
+                hosts = [.. hosts.Where(x => IPAddress.TryParse(x, out _))];
+
+                if (hosts.Count == 0)
+                {
+                    IsRunning = false;
+
+                    return;
+                }
             }
-        }
 
-        ListHelper.Modify(SettingsManager.Current.DNSLookup_HostHistory, Host,
-            SettingsManager.Current.General_HistoryListEntries);
-
-        // A single DNS server name is already in the list, only other inputs are added to the history
-        if (Models.Network.DNSServer.FindByName(SettingsManager.Current.DNSLookup_DNSServers, DNSServer) == null)
-            ListHelper.Modify(SettingsManager.Current.DNSLookup_DNSServerHistory, DNSServer.Trim(),
+            ListHelper.Modify(SettingsManager.Current.DNSLookup_HostHistory, Host,
                 SettingsManager.Current.General_HistoryListEntries);
 
-        DNSLookupSettings dnsSettings = new()
-        {
-            AddDNSSuffix = SettingsManager.Current.DNSLookup_AddDNSSuffix,
-            QueryClass = SettingsManager.Current.DNSLookup_QueryClass,
-            QueryType = QueryType,
-            Recursion = SettingsManager.Current.DNSLookup_Recursion,
-            UseCache = SettingsManager.Current.DNSLookup_UseCache,
-            UseTCPOnly = SettingsManager.Current.DNSLookup_UseTCPOnly,
-            Retries = SettingsManager.Current.DNSLookup_Retries,
-            Timeout = TimeSpan.FromSeconds(SettingsManager.Current.DNSLookup_Timeout)
-        };
+            // A single DNS server name is already in the list, only other inputs are added to the history
+            if (Models.Network.DNSServer.FindByName(SettingsManager.Current.DNSLookup_DNSServers, DNSServer) == null)
+                ListHelper.Modify(SettingsManager.Current.DNSLookup_DNSServerHistory, DNSServer.Trim(),
+                    SettingsManager.Current.General_HistoryListEntries);
 
-        if (SettingsManager.Current.DNSLookup_UseCustomDNSSuffix)
-        {
-            dnsSettings.UseCustomDNSSuffix = true;
-            dnsSettings.CustomDNSSuffix = SettingsManager.Current.DNSLookup_CustomDNSSuffix?.TrimStart('.');
-        }
-
-        // DNS server profiles (by name, case-insensitive) and DNS servers, also several (e.g. "Google Public DNS;
-        // 9.9.9.9")
-        var dnsServersToResolve = Models.Network.DNSServer.ResolveServers(DNSServer,
-            SettingsManager.Current.DNSLookup_DNSServers, out var useWindowsDNSServer, out var invalidEntries);
-
-        foreach (var invalidEntry in invalidEntries)
-            AppendStatusMessage(Strings.DNSServer + ": " + string.Format(Strings.CouldNotParseX, invalidEntry));
-
-        var dnsLookup = useWindowsDNSServer ? new DNSLookup(dnsSettings) : null;
-
-        // Resolve DNS server hostnames (if any) - not required when using Windows DNS servers
-        if (dnsLookup == null)
-        {
-            List<ServerConnectionInfo> resolvedDNSServers = [];
-
-            foreach (var dnsServerToResolve in dnsServersToResolve)
+            DNSLookupSettings dnsSettings = new()
             {
-                // Check if already an IP address
-                if (IPAddress.TryParse(dnsServerToResolve.Server, out _))
-                {
-                    resolvedDNSServers.Add(dnsServerToResolve);
+                AddDNSSuffix = SettingsManager.Current.DNSLookup_AddDNSSuffix,
+                QueryClass = SettingsManager.Current.DNSLookup_QueryClass,
+                QueryType = QueryType,
+                Recursion = SettingsManager.Current.DNSLookup_Recursion,
+                UseCache = SettingsManager.Current.DNSLookup_UseCache,
+                UseTCPOnly = SettingsManager.Current.DNSLookup_UseTCPOnly,
+                Retries = SettingsManager.Current.DNSLookup_Retries,
+                Timeout = TimeSpan.FromSeconds(SettingsManager.Current.DNSLookup_Timeout)
+            };
 
-                    continue;
+            if (SettingsManager.Current.DNSLookup_UseCustomDNSSuffix)
+            {
+                dnsSettings.UseCustomDNSSuffix = true;
+                dnsSettings.CustomDNSSuffix = SettingsManager.Current.DNSLookup_CustomDNSSuffix?.TrimStart('.');
+            }
+
+            // DNS server profiles (by name, case-insensitive) and DNS servers, also several (e.g. "Google Public DNS;
+            // 9.9.9.9")
+            var dnsServersToResolve = Models.Network.DNSServer.ResolveServers(DNSServer,
+                SettingsManager.Current.DNSLookup_DNSServers, out var useWindowsDNSServer, out var invalidEntries);
+
+            foreach (var invalidEntry in invalidEntries)
+                AppendStatusMessage(Strings.DNSServer + ": " + string.Format(Strings.CouldNotParseX, invalidEntry));
+
+            var dnsLookup = useWindowsDNSServer ? new DNSLookup(dnsSettings) : null;
+
+            // Resolve DNS server hostnames (if any) - not required when using Windows DNS servers
+            if (dnsLookup == null)
+            {
+                List<ServerConnectionInfo> resolvedDNSServers = [];
+
+                foreach (var dnsServerToResolve in dnsServersToResolve)
+                {
+                    // Check if already an IP address
+                    if (IPAddress.TryParse(dnsServerToResolve.Server, out _))
+                    {
+                        resolvedDNSServers.Add(dnsServerToResolve);
+
+                        continue;
+                    }
+
+                    // Resolve hostname to IP address
+                    var dnsResult = await DNSClientHelper.ResolveAorAaaaAsync(dnsServerToResolve.Server,
+                        SettingsManager.Current.Network_ResolveHostnamePreferIPv4);
+
+                    if (dnsResult.HasError)
+                    {
+                        var dnsErrorMessage = DNSClientHelper.FormatDNSClientResultError(dnsServerToResolve.Server, dnsResult);
+
+                        AppendStatusMessage($"{Strings.DNSServer}: {dnsErrorMessage}");
+
+                        continue;
+                    }
+
+                    resolvedDNSServers.Add(new ServerConnectionInfo(
+                        dnsResult.Value.ToString(),
+                        dnsServerToResolve.Port,
+                        dnsServerToResolve.TransportProtocol)
+                    );
                 }
 
-                // Resolve hostname to IP address
-                var dnsResult = await DNSClientHelper.ResolveAorAaaaAsync(dnsServerToResolve.Server,
-                    SettingsManager.Current.Network_ResolveHostnamePreferIPv4);
-
-                if (dnsResult.HasError)
+                // Create DNS lookup instance
+                if (resolvedDNSServers.Count > 0)
                 {
-                    var dnsErrorMessage = DNSClientHelper.FormatDNSClientResultError(dnsServerToResolve.Server, dnsResult);
-
-                    AppendStatusMessage($"{Strings.DNSServer}: {dnsErrorMessage}");
-
-                    continue;
+                    dnsLookup = new DNSLookup(dnsSettings, resolvedDNSServers);
                 }
+                else
+                {
+                    AppendStatusMessage(Strings.CouldNotParseOrResolveDNSServers);
 
-                resolvedDNSServers.Add(new ServerConnectionInfo(
-                    dnsResult.Value.ToString(),
-                    dnsServerToResolve.Port,
-                    dnsServerToResolve.TransportProtocol)
-                );
+                    IsRunning = false;
+
+                    return;
+                }
             }
 
-            // Create DNS lookup instance
-            if (resolvedDNSServers.Count > 0)
-            {
-                dnsLookup = new DNSLookup(dnsSettings, resolvedDNSServers);
-            }
-            else
-            {
-                AppendStatusMessage(Strings.CouldNotParseOrResolveDNSServers);
+            dnsLookup.RecordReceived += DNSLookup_RecordReceived;
+            dnsLookup.LookupError += DNSLookup_LookupError;
+            dnsLookup.LookupComplete += DNSLookup_LookupComplete;
 
-                IsRunning = false;
-
-                return;
-            }
+            dnsLookup.ResolveAsync(hosts);
         }
+        catch (Exception ex)
+        {
+            Log.Error("Error while starting the DNS lookup", ex);
 
-        dnsLookup.RecordReceived += DNSLookup_RecordReceived;
-        dnsLookup.LookupError += DNSLookup_LookupError;
-        dnsLookup.LookupComplete += DNSLookup_LookupComplete;
+            AppendStatusMessage(ex.Message);
 
-        dnsLookup.ResolveAsync(hosts);
+            IsRunning = false;
+        }
     }
 
     /// <summary>
@@ -625,7 +638,9 @@ public class DNSLookupViewModel : ViewModelBase
     private void DNSLookup_LookupError(object sender, DNSLookupErrorArgs e)
     {
         Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal,
-            new Action(() => AppendStatusMessage($"{e.Query} @ {e.IPEndPoint} ==> {e.ErrorMessage}")));
+            new Action(() => AppendStatusMessage(string.IsNullOrEmpty(e.IPEndPoint)
+                ? $"{e.Query} ==> {e.ErrorMessage}"
+                : $"{e.Query} @ {e.IPEndPoint} ==> {e.ErrorMessage}")));
     }
 
     /// <summary>

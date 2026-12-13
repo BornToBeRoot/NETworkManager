@@ -140,86 +140,114 @@ public sealed class DNSLookup
     {
         Task.Run(() =>
         {
-            // Append dns suffix to hostname, if the option is set, otherwise copy the list
-            var queries = _addSuffix && _settings.QueryType != QueryType.PTR ? GetHostsWithSuffix(hosts) : hosts;
-
-            // For each dns server
-            Parallel.ForEach(_servers, dnsServer =>
+            try
             {
-                // Init each dns server once
-                LookupClientOptions lookupClientOptions = new(dnsServer)
+                Resolve(hosts);
+            }
+            catch (Exception ex)
+            {
+                // Unexpected error (e.g. a DNS server the lookup client doesn't accept): shown, the lookup ends
+                OnLookupError(new DNSLookupErrorArgs(string.Join("; ", hosts), string.Empty, string.Empty, ex.Message));
+            }
+            finally
+            {
+                OnLookupComplete();
+            }
+        });
+    }
+
+    /// <summary>
+    ///     Resolves the hosts with every DNS server (see <see cref="ResolveAsync" />).
+    /// </summary>
+    private void Resolve(IEnumerable<string> hosts)
+    {
+        // Append dns suffix to hostname, if the option is set, otherwise copy the list
+        var queries = _addSuffix && _settings.QueryType != QueryType.PTR ? GetHostsWithSuffix(hosts) : hosts;
+
+        // For each dns server
+        Parallel.ForEach(_servers, dnsServer =>
+        {
+            // Init each dns server once - an error only ends the lookup of this DNS server
+            LookupClient lookupClient;
+
+            try
+            {
+                lookupClient = new LookupClient(new LookupClientOptions(dnsServer)
                 {
                     UseTcpOnly = _settings.UseTCPOnly,
                     UseCache = _settings.UseCache,
                     Recursion = _settings.Recursion,
                     Timeout = _settings.Timeout,
                     Retries = _settings.Retries
-                };
+                });
+            }
+            catch (Exception ex)
+            {
+                OnLookupError(new DNSLookupErrorArgs(string.Join("; ", queries), $"{dnsServer.Address}",
+                    $"{dnsServer.Address}:{dnsServer.Port}", ex.Message));
 
-                LookupClient lookupClient = new(lookupClientOptions);
+                return;
+            }
 
-                // Get the dns server hostname for some additional information
-                var dnsServerHostName = string.Empty;
+            // Get the dns server hostname for some additional information
+            var dnsServerHostName = string.Empty;
 
+            try
+            {
+                var result = lookupClient.QueryReverse(dnsServer.Address);
+
+                if (!result.HasError)
+                {
+                    var record = result.Answers.PtrRecords().FirstOrDefault();
+
+                    if (record != null)
+                        dnsServerHostName = record.PtrDomainName;
+                }
+            }
+            catch
+            {
+                // ignored
+            }
+
+            // For each host
+            Parallel.ForEach(queries, query =>
+            {
                 try
                 {
-                    var result = lookupClient.QueryReverse(dnsServer.Address);
+                    // Resolve A, AAAA, CNAME, PTR, etc.
+                    var dnsResponse = _settings.QueryType == QueryType.PTR
+                        ? lookupClient.QueryReverse(IPAddress.Parse(query))
+                        : lookupClient.Query(query, _settings.QueryType, _settings.QueryClass);
 
-                    if (!result.HasError)
-                    {
-                        var record = result.Answers.PtrRecords().FirstOrDefault();
-
-                        if (record != null)
-                            dnsServerHostName = record.PtrDomainName;
-                    }
-                }
-                catch
-                {
-                    // ignored
-                }
-
-                // For each host
-                Parallel.ForEach(queries, query =>
-                {
-                    try
-                    {
-                        // Resolve A, AAAA, CNAME, PTR, etc.
-                        var dnsResponse = _settings.QueryType == QueryType.PTR
-                            ? lookupClient.QueryReverse(IPAddress.Parse(query))
-                            : lookupClient.Query(query, _settings.QueryType, _settings.QueryClass);
-
-                        // Pass the error we got from the lookup client (dns server).
-                        if (dnsResponse.HasError)
-                        {
-                            OnLookupError(new DNSLookupErrorArgs(query, $"{dnsServer.Address}",
-                                $"{dnsServer.Address}:{dnsServer.Port}", dnsResponse.ErrorMessage));
-
-                            return; // continue
-                        }
-
-                        if (dnsResponse.Answers.Count == 0)
-                        {
-                            var digAdditionalCommand = _settings.QueryType == QueryType.PTR ? " -x " : " ";
-
-                            OnLookupError(new DNSLookupErrorArgs(query, $"{dnsServer.Address}",
-                                $"{dnsServer.Address}:{dnsServer.Port}",
-                                $"No DNS resource records received for query \"{query}\" (Query type: \"{_settings.QueryType}\") and the DNS server did not return an error. Try to check your DNS server with: dig @{dnsServer.Address}{digAdditionalCommand}{query}"));
-
-                            return; // continue
-                        }
-
-                        // Process the results...
-                        ProcessDnsAnswers(dnsResponse.Answers, dnsResponse.NameServer, dnsServerHostName);
-                    }
-                    catch (Exception ex)
+                    // Pass the error we got from the lookup client (dns server).
+                    if (dnsResponse.HasError)
                     {
                         OnLookupError(new DNSLookupErrorArgs(query, $"{dnsServer.Address}",
-                            $"{dnsServer.Address}:{dnsServer.Port}", ex.Message));
-                    }
-                });
-            });
+                            $"{dnsServer.Address}:{dnsServer.Port}", dnsResponse.ErrorMessage));
 
-            OnLookupComplete();
+                        return; // continue
+                    }
+
+                    if (dnsResponse.Answers.Count == 0)
+                    {
+                        var digAdditionalCommand = _settings.QueryType == QueryType.PTR ? " -x " : " ";
+
+                        OnLookupError(new DNSLookupErrorArgs(query, $"{dnsServer.Address}",
+                            $"{dnsServer.Address}:{dnsServer.Port}",
+                            $"No DNS resource records received for query \"{query}\" (Query type: \"{_settings.QueryType}\") and the DNS server did not return an error. Try to check your DNS server with: dig @{dnsServer.Address}{digAdditionalCommand}{query}"));
+
+                        return; // continue
+                    }
+
+                    // Process the results...
+                    ProcessDnsAnswers(dnsResponse.Answers, dnsResponse.NameServer, dnsServerHostName);
+                }
+                catch (Exception ex)
+                {
+                    OnLookupError(new DNSLookupErrorArgs(query, $"{dnsServer.Address}",
+                        $"{dnsServer.Address}:{dnsServer.Port}", ex.Message));
+                }
+            });
         });
     }
 
