@@ -1192,9 +1192,6 @@ Les fichiers de profil ne sont pas affectés!</value>
   <data name="ShowCurrentApplicationTitle" xml:space="preserve">
     <value>Afficher le titre de l'application actuelle</value>
   </data>
-  <data name="ShowOnlyMostCommonQueryTypes" xml:space="preserve">
-    <value>Afficher uniquement les types de requête les plus courants</value>
-  </data>
   <data name="ShowUnreachableIPAddressesAndPorts" xml:space="preserve">
     <value>Afficher les adresses IP et les ports inaccessibles</value>
   </data>
@@ -2453,9 +2450,6 @@ est désactivée!</value>
   </data>
   <data name="Retries" xml:space="preserve">
     <value>Réessais</value>
-  </data>
-  <data name="UseCache" xml:space="preserve">
-    <value>Utiliser le cache</value>
   </data>
   <data name="UseOnlyTCP" xml:space="preserve">
     <value>Utilisez uniquement TCP</value>
@@ -6157,5 +6151,47 @@ Do you want to close all hosts?</value>
   </data>
   <data name="ShowOrHideHostsWithThisStatus" xml:space="preserve">
     <value>Show or hide the hosts with this status</value>
+  </data>
+  <data name="ShowXMore" xml:space="preserve">
+    <value>Show {0} more</value>
+  </data>
+  <data name="ShowLess" xml:space="preserve">
+    <value>Show less</value>
+  </data>
+  <data name="XRecords" xml:space="preserve">
+    <value>{0} records</value>
+  </data>
+  <data name="XErrors" xml:space="preserve">
+    <value>{0} errors</value>
+  </data>
+  <data name="HelpMessage_DNSLookupGroupQueryType" xml:space="preserve">
+    <value>Type for the profiles of the group with hostnames. Profiles with IP addresses are looked up with PTR, a profile with its own type keeps it.</value>
+  </data>
+  <data name="XOfXAnswered" xml:space="preserve">
+    <value>{0}/{1} answered</value>
+  </data>
+  <data name="AverageXMsMaximumXMs" xml:space="preserve">
+    <value>avg {0} ms · max {1} ms</value>
+  </data>
+  <data name="HelpMessage_DNSLookupChangesNotification" xml:space="preserve">
+    <value>Only when the lookup is repeated automatically ("Query every"): one notification per lookup with the changes since the previous lookup (new or gone records, e.g. a changed DNS record that was propagated).</value>
+  </data>
+  <data name="AutomaticallyQueryEvery" xml:space="preserve">
+    <value>Query every</value>
+  </data>
+  <data name="LastQueryAtX" xml:space="preserve">
+    <value>Last query at {0}</value>
+  </data>
+  <data name="NextQueryInX" xml:space="preserve">
+    <value>Next query in {0}</value>
+  </data>
+  <data name="SinceLastQuery" xml:space="preserve">
+    <value>Since last query</value>
+  </data>
+  <data name="RecordChange_Changed" xml:space="preserve">
+    <value>Changed</value>
+  </data>
+  <data name="OpenIn" xml:space="preserve">
+    <value>Open in</value>
   </data>
 </root>
