@@ -106,4 +106,13 @@ public partial class PingMonitorView : IPingMonitorHostStatus
         HostExpander.ContextMenu.PlacementTarget = (Button)sender;
         HostExpander.ContextMenu.IsOpen = true;
     }
+
+    /// <summary>
+    /// Clears the placement target set by the actions button, so a right-click on the card shows all actions again
+    /// (WPF sets the placement target of a right-click only if it has no local value).
+    /// </summary>
+    private void ContextMenu_Closed(object sender, RoutedEventArgs e)
+    {
+        ((ContextMenu)sender).ClearValue(ContextMenu.PlacementTargetProperty);
+    }
 }

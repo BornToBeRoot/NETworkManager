@@ -24,7 +24,7 @@
               BorderBrush="{DynamicResource Brushes.Surface.Border}"
               Margin="0,0,0,10">
         <Expander.ContextMenu>
-            <ContextMenu Style="{StaticResource DefaultContextMenu}" MinWidth="150">
+            <ContextMenu Style="{StaticResource DefaultContextMenu}" MinWidth="150" Closed="ContextMenu_Closed">
                 <!-- Only the applicable one: Pause while running, otherwise Resume. Pause / Resume and Close are hidden when
                      the menu is opened with the actions button of the card (Tag "Actions"): the buttons are next to it -->
                 <MenuItem Header="{x:Static localization:Strings.Pause}"
