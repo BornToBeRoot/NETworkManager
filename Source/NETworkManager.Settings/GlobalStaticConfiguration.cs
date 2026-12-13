@@ -384,7 +384,7 @@ public static class GlobalStaticConfiguration
 
     // DNS Lookup
     public static QueryClass DNSLookup_QueryClass => QueryClass.IN;
-    public static QueryType DNSLookup_QueryType => QueryType.ANY;
+    public static QueryType DNSLookup_QueryType => QueryType.A;
     public static bool DNSLookup_AddDNSSuffix => true;
     public static bool DNSLookup_Recursion => true;
     public static bool DNSLookup_UseTCPOnly => false;

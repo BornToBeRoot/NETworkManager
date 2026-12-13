@@ -116,6 +116,7 @@ Release date: **xx.xx.2026**
 
 - A running lookup can be canceled (**Cancel** or `Esc`), and many hosts are queried in parallel without blocking the application.
 - Removed the setting **Use cache**: it had no effect, every lookup asks the DNS server.
+- New installations look up `A` records by default instead of `ANY`, which many DNS servers no longer answer with all records (RFC 8482).
 
 ## Bug Fixes
 
