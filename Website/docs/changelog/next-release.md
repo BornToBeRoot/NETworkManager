@@ -148,11 +148,11 @@ Release date: **xx.xx.2026**
 
 **RDAP**
 
-- The timeout is set in seconds instead of milliseconds (default `10`); an existing value is converted. [1fcb44d](https://github.com/BornToBeRoot/NETworkManager/commit/1fcb44d7a3d987fdc82d2fce1250211f309ef69b)
+- The timeout is set in seconds instead of milliseconds (default `10`); an existing value is converted. [#3790](https://github.com/BornToBeRoot/NETworkManager/pull/3790)
 
 **SNMP**
 
-- The timeout is set in seconds instead of milliseconds (default `60`); an existing value is converted. [a2e2818](https://github.com/BornToBeRoot/NETworkManager/commit/a2e2818a79ad00961cd11238e887327f8f531e52)
+- The timeout is set in seconds instead of milliseconds (default `60`); an existing value is converted. [#3790](https://github.com/BornToBeRoot/NETworkManager/pull/3790)
 
 ## Bug Fixes
 
