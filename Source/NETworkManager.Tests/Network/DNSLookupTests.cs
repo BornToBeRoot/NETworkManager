@@ -13,6 +13,19 @@ public class DNSLookupTests
         return new ResourceRecordInfo(name, type, QueryClass.IN, 300, 0);
     }
 
+    [Theory]
+    [InlineData("10.0.0.1", QueryType.A, QueryType.PTR)]
+    [InlineData("10.0.0.1; 2001:db8::1", QueryType.MX, QueryType.PTR)]
+    [InlineData("server-01.borntoberoot.net", QueryType.MX, QueryType.MX)]
+    // PTR needs IP addresses: a hostname gets A (e.g. PTR was the last used type)
+    [InlineData("server-01.borntoberoot.net", QueryType.PTR, QueryType.A)]
+    [InlineData("10.0.0.1; server-01.borntoberoot.net", QueryType.PTR, QueryType.A)]
+    [InlineData("10.0.0.1; server-01.borntoberoot.net", QueryType.AAAA, QueryType.AAAA)]
+    public void GetAutomaticQueryType(string hosts, QueryType queryType, QueryType expected)
+    {
+        Assert.Equal(expected, DNSLookup.GetAutomaticQueryType(hosts, queryType));
+    }
+
     [Fact]
     public void GetResult_A()
     {

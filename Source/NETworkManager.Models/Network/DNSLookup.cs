@@ -104,6 +104,22 @@ public sealed class DNSLookup
     #region Methods
 
     /// <summary>
+    ///     Gets the query type for hosts without an explicit type (e.g. opened from another tool, a profile without its
+    ///     own type): PTR for IP addresses, otherwise the given type. PTR can only be looked up for IP addresses, so
+    ///     hostnames get A instead of PTR (e.g. the last used type was PTR).
+    /// </summary>
+    /// <param name="hosts">Hosts, separated by ";".</param>
+    /// <param name="queryType">Type for hostnames (e.g. the selected type).</param>
+    /// <returns>Query type.</returns>
+    public static QueryType GetAutomaticQueryType(string hosts, QueryType queryType)
+    {
+        if (IPAddressHelper.AreIPAddresses(hosts))
+            return QueryType.PTR;
+
+        return queryType == QueryType.PTR ? QueryType.A : queryType;
+    }
+
+    /// <summary>
     ///     Get the DNS servers from Windows or get custom DNS servers from <see cref="DNSLookupSettings" />.
     /// </summary>
     /// <returns>List of DNS servers as <see cref="IPEndPoint" />.</returns>

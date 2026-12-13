@@ -49,8 +49,6 @@ public static class DNSLookup
     {
         return profile.DNSLookup_OverrideQueryType
             ? profile.DNSLookup_QueryType
-            : IPAddressHelper.AreIPAddresses(profile.DNSLookup_Host)
-                ? QueryType.PTR
-                : QueryType.A;
+            : Models.Network.DNSLookup.GetAutomaticQueryType(profile.DNSLookup_Host, QueryType.A);
     }
 }
