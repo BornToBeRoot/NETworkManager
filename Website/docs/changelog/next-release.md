@@ -182,6 +182,7 @@ Release date: **xx.xx.2026**
 - Fixed an empty entry in the host input (e.g. a trailing `;`) being looked up as the root zone `.`.
 - The DNS server and the type can no longer be changed while a lookup runs, like the host.
 - Fixed the DNS server input becoming invalid (no **Query** button) after the selected DNS server was renamed or deleted in the settings; open tabs and new tabs follow a rename.
+- Fixed an error when **Edit** (`F2`) or **Delete** (`Del`) was used without a selected DNS server in the settings; the delete confirmation names the DNS server.
 
 **About**
 

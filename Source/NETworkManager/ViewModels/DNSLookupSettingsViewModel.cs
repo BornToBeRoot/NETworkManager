@@ -305,7 +305,7 @@ public class DNSLookupSettingsViewModel : ViewModelBase
     /// <summary>
     /// Gets the command to edit a DNS server.
     /// </summary>
-    public ICommand EditDNSServerCommand => new RelayCommand(_ => EditDNSServerAction());
+    public ICommand EditDNSServerCommand => new RelayCommand(_ => EditDNSServerAction(), DNSServerSelected_CanExecute);
 
     /// <summary>
     /// Action to edit a DNS server.
@@ -318,7 +318,15 @@ public class DNSLookupSettingsViewModel : ViewModelBase
     /// <summary>
     /// Gets the command to delete a DNS server.
     /// </summary>
-    public ICommand DeleteDNSServerCommand => new RelayCommand(_ => DeleteDNSServerAction());
+    public ICommand DeleteDNSServerCommand => new RelayCommand(_ => DeleteDNSServerAction(), DNSServerSelected_CanExecute);
+
+    /// <summary>
+    /// Checks if a DNS server is selected (edit / delete, also with F2 / Del in an empty list).
+    /// </summary>
+    private bool DNSServerSelected_CanExecute(object parameter)
+    {
+        return SelectedDNSServer != null;
+    }
 
     /// <summary>
     /// Action to delete a DNS server.
@@ -411,16 +419,17 @@ public class DNSLookupSettingsViewModel : ViewModelBase
     /// </summary>
     private async Task DeleteDNSServer()
     {
+        var dnsServer = SelectedDNSServer;
+
         var result = await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow,
             Strings.DeleteDNSServer,
-            Strings.DeleteDNSServerMessage,
+            Strings.DeleteDNSServerMessage + Environment.NewLine + Environment.NewLine +
+            DialogHelper.FormatItemList([dnsServer.Name]),
             ChildWindowIcon.Info,
             Strings.Delete);
 
         if (!result)
             return;
-
-        var dnsServer = SelectedDNSServer;
 
         SettingsManager.Current.DNSLookup_DNSServers.Remove(dnsServer);
 
