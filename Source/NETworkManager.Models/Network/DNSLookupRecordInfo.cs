@@ -110,6 +110,12 @@ public class DNSLookupRecordInfo
     public bool IsRecord => RecordType != null;
 
     /// <summary>
+    ///     Host the record points to (e.g. the address of an A record, the exchange of an MX record) for the "Open in"
+    ///     menu, null for other records (e.g. TXT).
+    /// </summary>
+    public OpenInTarget OpenInTarget => OpenInTarget.FromHost(DNSLookup.GetRecordTarget(RecordType, Result));
+
+    /// <summary>
     ///     Hostname (if available) or/and IP address with port of the name server that provided the result.
     /// </summary>
     public string NameServerAsString => string.IsNullOrEmpty(NameServerHostName)

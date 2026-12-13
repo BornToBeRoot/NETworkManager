@@ -91,7 +91,7 @@ The repetition stops when a lookup is canceled, the host, DNS server or type is 
 
 | Action        | Description                                      |
 | ------------- | ------------------------------------------------ |
-| **Port Scanner**, **Ping Monitor**, **Traceroute**, **DNS Lookup**, **IP geolocation**, **RDAP**, **Remote Desktop**, **PowerShell**, **PuTTY**, **TigerVNC**, **Web Console** | Opens the host the record points to in the tool (the remote tools with the connect dialog, the Web Console with `https://<host>/`): the IP address of an `A` / `AAAA` record, the name of a `CNAME` / `NS` / `PTR` record, the mail server of an `MX` record or the target of an `SRV` record |
+| **Open in**   | Opens the host the record points to in another tool (the remote tools with the connect dialog, the Web Console with `https://<host>/`): the IP address of an `A` / `AAAA` record, the name of a `CNAME` / `NS` / `PTR` record, the mail server of an `MX` record or the target of an `SRV` record. **DNS Lookup** and **RDAP** use the IP address or the hostname; disabled for other records (e.g. `TXT`) |
 | **Copy**      | Copies a value of the selected record to the clipboard; with several records selected the domain names or results (one per line) |
 | **Export...** | Exports the results shown (all or the selected ones) to a file in the order shown, see [Export format](../faq/export-format.md) |
 

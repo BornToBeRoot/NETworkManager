@@ -611,38 +611,6 @@ public class DNSLookupViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Gets the command to open the host the selected record points to (e.g. the address of an A record, the exchange
-    /// of an MX record) in another tool. Parameter: <see cref="ApplicationName"/>.
-    /// </summary>
-    public ICommand RedirectDataToApplicationCommand =>
-        new RelayCommand(RedirectDataToApplicationAction, _ => GetSelectedResultTarget() != null);
-
-    private void RedirectDataToApplicationAction(object name)
-    {
-        if (name is not ApplicationName applicationName || GetSelectedResultTarget() is not { } target)
-            return;
-
-        NavigationManager.Open(applicationName switch
-        {
-            ApplicationName.DNSLookup => new DNSLookupRequest { Target = target },
-            // A record usually points to a website: https
-            ApplicationName.WebConsole => new ApplicationRequest(applicationName)
-                { Target = WebConsoleUrlHelper.CreateUrl(target, 443) },
-            _ => new ApplicationRequest(applicationName) { Target = target }
-        });
-    }
-
-    /// <summary>
-    /// Gets the host the selected record points to, null if there is none (e.g. TXT).
-    /// </summary>
-    private string GetSelectedResultTarget()
-    {
-        return SelectedResult == null
-            ? null
-            : DNSLookup.GetRecordTarget(SelectedResult.RecordType, SelectedResult.Result);
-    }
-
-    /// <summary>
     /// Gets the command to copy a value of the selected records (one line per value, in the order shown).
     /// Parameter: <c>DomainName</c>, <c>Result</c> or <c>Query</c>.
     /// </summary>
