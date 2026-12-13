@@ -3120,19 +3120,6 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = GlobalStaticConfiguration.DNSLookup_Recursion;
 
-    public bool DNSLookup_UseCache
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-            field = value;
-            OnPropertyChanged();
-        }
-    }
-
     public bool DNSLookup_UseTCPOnly
     {
         get;

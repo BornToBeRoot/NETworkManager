@@ -126,7 +126,6 @@
         </TextBox>
         <mah:ToggleSwitch Header="{x:Static localization:Strings.Recursion}" IsOn="{Binding Recursion}"
                           Margin="0,0,0,10" />
-        <mah:ToggleSwitch Header="{x:Static localization:Strings.UseCache}" IsOn="{Binding UseCache}" Margin="0,0,0,10" />
         <TextBlock Text="{x:Static localization:Strings.QueryClass}" Style="{DynamicResource DefaultTextBlock}"
                    Margin="0,0,0,10" />
         <ComboBox ItemsSource="{Binding QueryClasses}" SelectedItem="{Binding QueryClass}" Width="250"

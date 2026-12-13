@@ -481,7 +481,6 @@ public class DNSLookupViewModel : ViewModelBase
                 QueryClass = SettingsManager.Current.DNSLookup_QueryClass,
                 QueryType = QueryType,
                 Recursion = SettingsManager.Current.DNSLookup_Recursion,
-                UseCache = SettingsManager.Current.DNSLookup_UseCache,
                 UseTCPOnly = SettingsManager.Current.DNSLookup_UseTCPOnly,
                 Retries = SettingsManager.Current.DNSLookup_Retries,
                 Timeout = TimeSpan.FromSeconds(SettingsManager.Current.DNSLookup_Timeout)

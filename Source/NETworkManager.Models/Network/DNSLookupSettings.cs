@@ -11,7 +11,6 @@ public class DNSLookupSettings
     public QueryClass QueryClass { get; set; } = QueryClass.IN;
     public QueryType QueryType { get; set; } = QueryType.ANY;
 
-    public bool UseCache { get; set; }
     public bool Recursion { get; set; } = true;
     public bool UseTCPOnly { get; set; }
     public int Retries { get; set; } = 3;

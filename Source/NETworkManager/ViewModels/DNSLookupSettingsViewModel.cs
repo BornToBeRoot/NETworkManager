@@ -140,25 +140,6 @@ public class DNSLookupSettingsViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether to use cache.
-    /// </summary>
-    public bool UseCache
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-            if (!_isLoading)
-                SettingsManager.Current.DNSLookup_UseCache = value;
-
-            field = value;
-            OnPropertyChanged();
-        }
-    }
-
-    /// <summary>
     /// Gets the list of available query classes.
     /// </summary>
     public List<QueryClass> QueryClasses { get; private set; }
@@ -277,7 +258,6 @@ public class DNSLookupSettingsViewModel : ViewModelBase
         UseCustomDNSSuffix = SettingsManager.Current.DNSLookup_UseCustomDNSSuffix;
         CustomDNSSuffix = SettingsManager.Current.DNSLookup_CustomDNSSuffix;
         Recursion = SettingsManager.Current.DNSLookup_Recursion;
-        UseCache = SettingsManager.Current.DNSLookup_UseCache;
         QueryClasses = [.. Enum.GetValues<QueryClass>().OrderBy(x => x.ToString())];
         QueryClass = QueryClasses.First(x => x == SettingsManager.Current.DNSLookup_QueryClass);
         UseTCPOnly = SettingsManager.Current.DNSLookup_UseTCPOnly;

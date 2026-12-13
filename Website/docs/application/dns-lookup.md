@@ -222,14 +222,6 @@ Use recursion for the DNS query.
 
 **Default:** `Enabled`
 
-### Use cache
-
-Use the cache for the DNS query.
-
-**Type:** `Boolean`
-
-**Default:** `Disabled`
-
 ### Query class
 
 DNS class to use for the query.

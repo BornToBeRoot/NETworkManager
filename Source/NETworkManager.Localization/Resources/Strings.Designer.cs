@@ -16863,15 +16863,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use cache.
-        /// </summary>
-        public static string UseCache {
-            get {
-                return ResourceManager.GetString("UseCache", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Use credentials.
         /// </summary>
         public static string UseCredentials {

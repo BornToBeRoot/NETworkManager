@@ -242,7 +242,8 @@ public sealed class DNSLookup
                 lookupClient = new LookupClient(new LookupClientOptions(dnsServer)
                 {
                     UseTcpOnly = _settings.UseTCPOnly,
-                    UseCache = _settings.UseCache,
+                    // Every lookup asks the DNS server (e.g. to see a changed record, measure the response time)
+                    UseCache = false,
                     Recursion = _settings.Recursion,
                     Timeout = _settings.Timeout,
                     Retries = _settings.Retries
