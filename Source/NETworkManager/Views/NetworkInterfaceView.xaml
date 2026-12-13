@@ -36,8 +36,6 @@
         <converters:Bytes1000ToSizeConverter x:Key="Bytes1000ToSizeConverter" />
         <converters:BytesToExactStringConverter x:Key="BytesToExactStringConverter" />
         <converters:BandwidthBytesToSpeedConverter x:Key="BandwidthBytesToSpeedConverter" />
-        <converters:IPAddressSubnetmaskTupleArrayToStringConverter
-            x:Key="IPAddressSubnetmaskTupleArrayToStringConverter" />
         <converters:IntNotZeroToVisibilityCollapsedConverter x:Key="IntNotZeroToVisibilityCollapsedConverter" />
         <converters:IntZeroToVisibilityCollapsedConverter x:Key="IntZeroToVisibilityCollapsedConverter" />        
         <converters:NetworkProfileToStringConverter x:Key="NetworkProfileToStringConverter" />
@@ -289,8 +287,8 @@
                                                     </Ellipse.Style>
                                                 </Ellipse>
                                                 <WrapPanel Grid.Column="1" Grid.Row="0" Orientation="Horizontal">
-                                                    <TextBox Text="{Binding SelectedNetworkInterface.Name}" Style="{StaticResource ListDataGridDetailsValueTextBox}" FontSize="16" FontWeight="SemiBold" Margin="0,0,10,0" />
-                                                    <TextBox Text="{Binding SelectedNetworkInterface.Description}" Style="{StaticResource ListDataGridDetailsValueTextBox}" Foreground="{DynamicResource MahApps.Brushes.Gray5}" VerticalAlignment="Center" />
+                                                    <TextBox Text="{Binding SelectedNetworkInterface.Name, Mode=OneWay}" Style="{StaticResource ListDataGridDetailsValueTextBox}" FontSize="16" FontWeight="SemiBold" Margin="0,0,10,0" />
+                                                    <TextBox Text="{Binding SelectedNetworkInterface.Description, Mode=OneWay}" Style="{StaticResource ListDataGridDetailsValueTextBox}" Foreground="{DynamicResource MahApps.Brushes.Gray5}" VerticalAlignment="Center" />
                                                 </WrapPanel>
                                                 <WrapPanel Grid.Column="1" Grid.Row="1" Orientation="Horizontal" Margin="0,6,0,0">
                                                     <TextBox Text="{Binding SelectedNetworkInterface.Status, Converter={StaticResource OperationalStatusToStringConverter}, Mode=OneWay}" Style="{StaticResource ListDataGridDetailsValueTextBox}" />
