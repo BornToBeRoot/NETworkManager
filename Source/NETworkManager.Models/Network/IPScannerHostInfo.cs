@@ -242,6 +242,34 @@ public class IPScannerHostInfo : PropertyChangedBase
     } = string.Empty;
 
     /// <summary>
+    ///     Host for the "Open in" menu: the DNS hostname (not the mDNS / NetBIOS name, it may not be resolvable via DNS
+    ///     in the other tool), the IP address of the ping. The Web Console opens the web page whose title was read,
+    ///     otherwise the preferred open web port (http on the default port if none is known).
+    /// </summary>
+    public OpenInTarget OpenInTarget
+    {
+        get
+        {
+            var ipAddress = PingInfo.IPAddress.ToString();
+            var host = !string.IsNullOrEmpty(DNSHostname) ? DNSHostname : ipAddress;
+
+            var url = Uri.TryCreate(WebURL, UriKind.Absolute, out var webURL)
+                ? WebConsoleUrlHelper.CreateUrl(host, webURL.Port, webURL.Scheme)
+                : WebConsoleUrlHelper.CreateUrl(host,
+                    IsPortScanPending || Ports == null
+                        ? []
+                        : Ports.Where(x => x.State == PortState.Open).Select(x => x.Port));
+
+            return new OpenInTarget
+            {
+                IPAddress = ipAddress,
+                Hostname = string.IsNullOrEmpty(DNSHostname) ? null : DNSHostname,
+                Url = url
+            };
+        }
+    }
+
+    /// <summary>
     ///     Indicates whether any port is open.
     /// </summary>
     public bool IsAnyPortOpen
