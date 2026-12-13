@@ -673,6 +673,11 @@ public class DNSLookupViewModel : ViewModelBase
 
         IsRunning = true;
 
+        // Created before the DNS servers are resolved, so the lookup can also be canceled (or the tab closed) then
+        _cancellationTokenSource?.Dispose();
+        _cancellationTokenSource = new CancellationTokenSource();
+        var cancellationToken = _cancellationTokenSource.Token;
+
         // The lookup sets IsRunning = false when it is complete. An error before it was started (e.g. the DNS servers
         // of Windows can't be read) is shown, otherwise the tab would stay running (no Query button, read-only input).
         try
@@ -727,7 +732,7 @@ public class DNSLookupViewModel : ViewModelBase
             // Nothing to look up (e.g. only ";" or only hostnames with PTR)
             if (hosts.Count == 0)
             {
-                IsRunning = false;
+                EndQueryBeforeStart();
 
                 return;
             }
@@ -818,20 +823,29 @@ public class DNSLookupViewModel : ViewModelBase
                 {
                     AppendStatusMessage(Strings.CouldNotParseOrResolveDNSServers);
 
-                    IsRunning = false;
+                    EndQueryBeforeStart();
 
                     return;
                 }
+            }
+
+            // Canceled (or the tab was closed) while the DNS servers were resolved
+            if (cancellationToken.IsCancellationRequested)
+            {
+                AppendStatusMessage(Strings.CanceledByUserMessage, StatusLevel.None);
+
+                Repeat.OnScanEnded(false, true);
+
+                EndQueryBeforeStart();
+
+                return;
             }
 
             dnsLookup.ResponseReceived += DNSLookup_ResponseReceived;
             dnsLookup.LookupError += DNSLookup_LookupError;
             dnsLookup.LookupComplete += DNSLookup_LookupComplete;
 
-            _cancellationTokenSource?.Dispose();
-            _cancellationTokenSource = new CancellationTokenSource();
-
-            dnsLookup.ResolveAsync(hosts, _cancellationTokenSource.Token);
+            dnsLookup.ResolveAsync(hosts, cancellationToken);
         }
         catch (Exception ex)
         {
@@ -839,13 +853,24 @@ public class DNSLookupViewModel : ViewModelBase
 
             AppendStatusMessage(ex.Message);
 
-            IsRunning = false;
+            EndQueryBeforeStart();
         }
     }
 
     /// <summary>
+    /// Ends a lookup that was not started (nothing to look up, no DNS server, an error or canceled before it started):
+    /// also resets a cancel, otherwise the Query button stays disabled.
+    /// </summary>
+    private void EndQueryBeforeStart()
+    {
+        IsCanceling = false;
+        IsRunning = false;
+    }
+
+    /// <summary>
     /// Applies the DNS server and type a host of the history was last looked up with (a host picked from the history,
-    /// not a typed host). A DNS server that was renamed or deleted since keeps the current DNS server.
+    /// not a typed host). A renamed DNS server has its new name (see DNSLookupSettingsViewModel), if the DNS servers are
+    /// no longer valid (e.g. deleted) the current DNS server is kept.
     /// </summary>
     /// <param name="host">Host as in the history.</param>
     public void ApplyHostHistory(string host)
