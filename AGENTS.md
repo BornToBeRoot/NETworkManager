@@ -186,7 +186,8 @@ Desktop, PuTTY, PowerShell, TigerVNC, WebView2) can't be animated, clipped or pu
   would break references). A changed default only applies to new installations.
 - **Open a tool from code**: `NavigationManager.Open(new ApplicationRequest(ApplicationName.X) { Target = ... })` or a
   derived request (`ApplicationRequest.cs`: `PortScannerRequest`, `DNSLookupRequest`, `RDAPRequest`, `WakeOnLANRequest`,
-  `SubnetCalculatorRequest`, `LookupRequest`). `Profile` runs a profile, `Start = false` only fills in the input.
+  `SubnetCalculatorRequest`, `LookupRequest`). Results of the tools use the shared **Open in** context menu
+  (`OpenInMenuItem` + `OpenInTarget`). `Profile` runs a profile, `Start = false` only fills in the input.
   `MainWindow` calls `IApplicationRequestHandler.Open(request)` on the tool's view (host views: `AddTab(...)`). Don't
   reference other tools' views or view models.
 - **Run command** (`Ctrl+Shift+P`, title bar box, optional global hotkey): parser in `NETworkManager.Models/RunCommand/`,
