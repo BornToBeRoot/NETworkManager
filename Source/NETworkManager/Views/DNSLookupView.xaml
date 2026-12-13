@@ -343,6 +343,17 @@
                             </Rectangle>
                         </MenuItem.Icon>
                     </MenuItem>
+                    <MenuItem Header="{x:Static Member=localization:Strings.IPGeolocation}"
+                              Command="{Binding RedirectDataToApplicationCommand}"
+                              CommandParameter="{x:Static models:ApplicationName.IPGeolocation}">
+                        <MenuItem.Icon>
+                            <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                                <Rectangle.OpacityMask>
+                                    <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=MapPin}" />
+                                </Rectangle.OpacityMask>
+                            </Rectangle>
+                        </MenuItem.Icon>
+                    </MenuItem>
                     <MenuItem Header="{x:Static Member=localization:Strings.RDAP}"
                               Command="{Binding RedirectDataToApplicationCommand}"
                               CommandParameter="{x:Static models:ApplicationName.RDAP}">
