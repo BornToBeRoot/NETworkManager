@@ -687,7 +687,7 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
 
     private void PingProfileAction()
     {
-        AddHost(SelectedProfile);
+        AddHost(SelectedProfile, StartProfile);
     }
 
     /// <summary>

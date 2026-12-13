@@ -89,6 +89,7 @@
                                  Style="{StaticResource ResourceKey=SearchTextBox}">
                             <TextBox.InputBindings>
                                 <KeyBinding Command="{Binding ElementName=This, Path=RunProfileCommand}" Key="Enter" />
+                                <KeyBinding Command="{Binding ElementName=This, Path=RunProfileCommand}" Key="Enter" Modifiers="Shift" />
                             </TextBox.InputBindings>
                             <interactivity:Interaction.Triggers>
                                 <interactivity:EventTrigger EventName="GotFocus">
@@ -271,6 +272,7 @@
                             <KeyBinding Command="{Binding Path=EditProfileCommand}" Key="F2" />
                             <KeyBinding Command="{Binding Path=DeleteProfileCommand}" Key="Delete" />
                             <KeyBinding Command="{Binding ElementName=This, Path=RunProfileCommand}" Key="Enter" />
+                            <KeyBinding Command="{Binding ElementName=This, Path=RunProfileCommand}" Key="Enter" Modifiers="Shift" />
                         </ListBox.InputBindings>
                         <ListBox.GroupStyle>
                             <GroupStyle>

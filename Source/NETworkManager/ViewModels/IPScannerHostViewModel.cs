@@ -127,7 +127,7 @@ public class IPScannerHostViewModel : ProfileHostViewModelBase
     /// </summary>
     private void ScanProfileAction()
     {
-        AddTab(SelectedProfile);
+        AddTab(SelectedProfile, StartProfile);
     }
 
     /// <summary>

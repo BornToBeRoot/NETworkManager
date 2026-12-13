@@ -208,11 +208,16 @@ public class WakeOnLANViewModel : ProfileHostViewModelBase
     /// <summary>
     /// Gets the command to wake up the selected profile.
     /// </summary>
-    public ICommand WakeUpProfileCommand => new RelayCommand(_ => WakeUpProfileAction());
+    public ICommand WakeUpProfileCommand => new RelayCommand(_ => WakeUpProfileAction(), WakeUpProfile_CanExecute);
+
+    private bool WakeUpProfile_CanExecute(object obj)
+    {
+        return !IsProfileSearching && SelectedProfile != null;
+    }
 
     private void WakeUpProfileAction()
     {
-        WakeUp(SelectedProfile);
+        WakeUp(SelectedProfile, StartProfile);
     }
 
     #endregion
