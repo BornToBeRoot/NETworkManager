@@ -49,6 +49,33 @@ public static class NamedReferenceInput
     }
 
     /// <summary>
+    ///     Replaces the name of a renamed item in an input (e.g. the last used input "Cloudflare; 9.9.9.9" after
+    ///     "Cloudflare" was renamed to "CF" -> "CF; 9.9.9.9"), or removes it if it was deleted (newName null). The
+    ///     input is unchanged if it doesn't contain the name.
+    /// </summary>
+    /// <param name="input">Input.</param>
+    /// <param name="oldName">Old name of the item (case-insensitive, leading / trailing spaces are ignored).</param>
+    /// <param name="newName">New name of the item, null to remove the entry.</param>
+    /// <returns>Input with the new name.</returns>
+    public static string ReplaceName(string input, string oldName, string newName)
+    {
+        if (string.IsNullOrWhiteSpace(input) || string.IsNullOrWhiteSpace(oldName))
+            return input;
+
+        var entries = input.Split(EntrySeparator);
+
+        bool IsOldName(string entry) =>
+            string.Equals(entry.Trim(), oldName.Trim(), StringComparison.OrdinalIgnoreCase);
+
+        if (!entries.Any(IsOldName))
+            return input;
+
+        return string.Join("; ", entries
+            .Select(entry => IsOldName(entry) ? newName?.Trim() : entry.Trim())
+            .Where(entry => !string.IsNullOrEmpty(entry)));
+    }
+
+    /// <summary>
     ///     Replaces the names of items in an input by references to their ID (e.g. "Webserver; 8080" ->
     ///     "{8f1c...}; 8080"). Entries without an item (or an item without an ID) are kept, trimmed.
     /// </summary>

@@ -13,6 +13,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq;
 using System.Net;
@@ -38,6 +39,9 @@ public class DNSLookupViewModel : ViewModelBase
     private bool _closed;
 
     private CancellationTokenSource _cancellationTokenSource;
+
+    // DNS server removed from the settings, a rename adds it again with the same ID (see DNSServers_CollectionChanged)
+    private DNSServerConnectionInfoProfile _removedDNSServer;
 
     /// <summary>
     /// Indicates whether the view model is loading.
@@ -303,9 +307,16 @@ public class DNSLookupViewModel : ViewModelBase
 
         HostHistoryView = CollectionViewSource.GetDefaultView(SettingsManager.Current.DNSLookup_HostHistory);
 
-        DNSServer = string.IsNullOrEmpty(SettingsManager.Current.DNSLookup_SelectedDNSServer_v2)
+        // The last used DNS server input, the first DNS server if it is no longer valid (e.g. a DNS server was deleted)
+        var selectedDNSServer = SettingsManager.Current.DNSLookup_SelectedDNSServer_v2;
+
+        DNSServer = string.IsNullOrWhiteSpace(selectedDNSServer) || Models.Network.DNSServer
+            .GetInvalidEntries(selectedDNSServer, SettingsManager.Current.DNSLookup_DNSServers).Count > 0
             ? SettingsManager.Current.DNSLookup_DNSServers.FirstOrDefault()?.Name
-            : SettingsManager.Current.DNSLookup_SelectedDNSServer_v2;
+            : selectedDNSServer;
+
+        // Follow a rename of a DNS server in the settings
+        SettingsManager.Current.DNSLookup_DNSServers.CollectionChanged += DNSServers_CollectionChanged;
 
         ResultsView = CollectionViewSource.GetDefaultView(Results);
         ResultsView.GroupDescriptions.Add(new PropertyGroupDescription(nameof(DNSLookupRecordInfo.NameServerAsString)));
@@ -588,6 +599,8 @@ public class DNSLookupViewModel : ViewModelBase
         if (IsRunning)
             Cancel();
 
+        SettingsManager.Current.DNSLookup_DNSServers.CollectionChanged -= DNSServers_CollectionChanged;
+
         ConfigurationManager.Current.DNSLookupTabCount--;
     }
 
@@ -663,6 +676,29 @@ public class DNSLookupViewModel : ViewModelBase
     #endregion
 
     #region Events
+
+    /// <summary>
+    /// A DNS server was edited in the settings (removed and added again with the same ID): a new name is replaced in
+    /// the DNS server input, so the input stays valid.
+    /// </summary>
+    private void DNSServers_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+    {
+        switch (e.Action)
+        {
+            case NotifyCollectionChangedAction.Remove:
+                _removedDNSServer = e.OldItems?.OfType<DNSServerConnectionInfoProfile>().FirstOrDefault();
+                break;
+            case NotifyCollectionChangedAction.Add:
+                var added = e.NewItems?.OfType<DNSServerConnectionInfoProfile>().FirstOrDefault();
+
+                if (_removedDNSServer != null && added != null && added.Id != Guid.Empty &&
+                    added.Id == _removedDNSServer.Id && added.Name != _removedDNSServer.Name)
+                    DNSServer = NamedReferenceInput.ReplaceName(DNSServer, _removedDNSServer.Name, added.Name);
+
+                _removedDNSServer = null;
+                break;
+        }
+    }
 
     /// <summary>
     /// Handles the RecordReceived event of the DNS lookup.

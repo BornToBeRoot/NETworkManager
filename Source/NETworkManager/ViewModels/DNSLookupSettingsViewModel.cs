@@ -385,6 +385,10 @@ public class DNSLookupSettingsViewModel : ViewModelBase
 
             SettingsManager.Current.DNSLookup_DNSServers.Remove(dnsServer);
             SettingsManager.Current.DNSLookup_DNSServers.Add(editedDNSServer);
+
+            // The last used DNS server input (new tabs) follows a rename
+            SettingsManager.Current.DNSLookup_SelectedDNSServer_v2 = NamedReferenceInput.ReplaceName(
+                SettingsManager.Current.DNSLookup_SelectedDNSServer_v2, dnsServer.Name, editedDNSServer.Name);
         }, _ =>
         {
             childWindow.IsOpen = false;
@@ -416,7 +420,13 @@ public class DNSLookupSettingsViewModel : ViewModelBase
         if (!result)
             return;
 
-        SettingsManager.Current.DNSLookup_DNSServers.Remove(SelectedDNSServer);
+        var dnsServer = SelectedDNSServer;
+
+        SettingsManager.Current.DNSLookup_DNSServers.Remove(dnsServer);
+
+        // The deleted DNS server is removed from the last used DNS server input (new tabs), see DNSLookupViewModel
+        SettingsManager.Current.DNSLookup_SelectedDNSServer_v2 = NamedReferenceInput.ReplaceName(
+            SettingsManager.Current.DNSLookup_SelectedDNSServer_v2, dnsServer.Name, null);
     }
 
     #endregion

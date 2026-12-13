@@ -92,4 +92,21 @@ public class NamedReferenceInputTests
         Assert.False(NamedReferenceInput.TryDecodeReferences(inputWithReferences, Items, out var input));
         Assert.Null(input);
     }
+
+    [Theory]
+    [InlineData("Cloudflare", "Cloudflare", "CF", "CF")]
+    [InlineData("cloudflare ; 9.9.9.9", "Cloudflare", "CF", "CF; 9.9.9.9")]
+    [InlineData("Google Public DNS;Cloudflare", "Cloudflare", "CF", "Google Public DNS; CF")]
+    // Not in the input: unchanged (also the format)
+    [InlineData("Google Public DNS;9.9.9.9", "Cloudflare", "CF", "Google Public DNS;9.9.9.9")]
+    // Only whole entries
+    [InlineData("Cloudflare Family", "Cloudflare", "CF", "Cloudflare Family")]
+    // Deleted (no new name): removed
+    [InlineData("Cloudflare; 9.9.9.9", "Cloudflare", null, "9.9.9.9")]
+    [InlineData("Cloudflare", "Cloudflare", null, "")]
+    [InlineData(null, "Cloudflare", "CF", null)]
+    public void ReplaceName(string input, string oldName, string newName, string expected)
+    {
+        Assert.Equal(expected, NamedReferenceInput.ReplaceName(input, oldName, newName));
+    }
 }
