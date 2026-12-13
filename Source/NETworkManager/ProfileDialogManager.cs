@@ -405,6 +405,8 @@ public static class ProfileDialogManager
             DNSLookup_OverrideDNSServer = instance.DNSLookup_OverrideDNSServer,
             DNSLookup_DNSServer = dnsLookupDNSServer,
             DNSLookup_DNSServerInput = dnsLookupDNSServerInput,
+            DNSLookup_OverrideQueryType = instance.DNSLookup_OverrideQueryType,
+            DNSLookup_QueryType = instance.DNSLookup_QueryType,
 
             // Remote Desktop
             RemoteDesktop_UseCredentials = instance.RemoteDesktop_Credentials.UseCredentials,

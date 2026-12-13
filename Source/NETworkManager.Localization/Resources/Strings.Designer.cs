@@ -6622,6 +6622,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Type for the profiles of the group with hostnames. Profiles with IP addresses are looked up with PTR, a profile with its own type keeps it..
+        /// </summary>
+        public static string HelpMessage_DNSLookupGroupQueryType {
+            get {
+                return ResourceManager.GetString("HelpMessage_DNSLookupGroupQueryType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The tabs of the tools (e.g. IP Scanner, Remote Desktop, PuTTY) are as wide as their title, up to the maximum tab width. Longer titles are shortened, the tooltip of the tab shows the full title. When disabled, all tabs have the same width..
         /// </summary>
         public static string HelpMessage_DynamicTabWidth {

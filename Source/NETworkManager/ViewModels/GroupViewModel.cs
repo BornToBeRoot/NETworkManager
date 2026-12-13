@@ -1,3 +1,4 @@
+using DnsClient;
 using NETworkManager.Models.Network;
 using NETworkManager.Models.PowerShell;
 using NETworkManager.Models.PuTTY;
@@ -449,6 +450,42 @@ public class GroupViewModel : ViewModelBase
     #endregion
 
     #region DNS Lookup
+
+    /// <summary>
+    /// Gets or sets whether the profiles of the group with hostnames use <see cref="DNSLookup_QueryType"/>.
+    /// </summary>
+    public bool DNSLookup_OverrideQueryType
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Query types of the group: without PTR (profiles with IP addresses use PTR automatically, hostnames can't be
+    /// looked up with PTR).
+    /// </summary>
+    public List<QueryType> DNSLookup_QueryTypes { get; } =
+        [.. Models.Network.DNSLookup.QueryTypes.Where(x => x != QueryType.PTR).OrderBy(x => x.ToString())];
+
+    public QueryType DNSLookup_QueryType
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
 
     public bool DNSLookup_OverrideDNSServer
     {
@@ -1777,6 +1814,10 @@ public class GroupViewModel : ViewModelBase
 
         // DNS Lookup
         DNSLookup_OverrideDNSServer = groupInfo.DNSLookup_OverrideDNSServer;
+        DNSLookup_OverrideQueryType = groupInfo.DNSLookup_OverrideQueryType;
+        DNSLookup_QueryType = DNSLookup_QueryTypes.Contains(groupInfo.DNSLookup_QueryType)
+            ? groupInfo.DNSLookup_QueryType
+            : QueryType.A;
         DNSLookup_DNSServer = DNSServer.Decode(groupInfo.DNSLookup_DNSServer, groupInfo.DNSLookup_DNSServerInput,
             SettingsManager.Current.DNSLookup_DNSServers, out var dnsServerNotFound);
         DNSLookup_DNSServerUnresolved = dnsServerNotFound

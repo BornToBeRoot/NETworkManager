@@ -969,6 +969,8 @@
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition Height="10" />
                                     <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="10" />
+                                    <RowDefinition Height="Auto" />
                                 </Grid.RowDefinitions>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="1*" />
@@ -1007,6 +1009,23 @@
                                         </Binding>
                                     </ComboBox.Text>
                                 </ComboBox>
+                                <!-- Type of the profiles with hostnames (profiles with IP addresses keep PTR, a profile
+                                     with its own type keeps it) -->
+                                <CheckBox Grid.Column="0" Grid.Row="6"
+                                          Content="{x:Static localization:Strings.Type}"
+                                          IsChecked="{Binding DNSLookup_OverrideQueryType}"
+                                          Style="{StaticResource DefaultCheckBox}" />
+                                <ComboBox Grid.Column="2" Grid.Row="6"
+                                          IsEnabled="{Binding DNSLookup_OverrideQueryType}"
+                                          ItemsSource="{Binding DNSLookup_QueryTypes}"
+                                          SelectedItem="{Binding DNSLookup_QueryType}" />
+                                <Rectangle Grid.Column="3" Grid.Row="6" Width="24" Height="24" Margin="10,0,0,0"
+                                           ToolTip="{x:Static localization:Strings.HelpMessage_DNSLookupGroupQueryType}"
+                                           Style="{StaticResource HelpImageRectangle}">
+                                    <Rectangle.Resources>
+                                        <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
+                                    </Rectangle.Resources>
+                                </Rectangle>
                             </Grid>
                         </StackPanel>
                     </ScrollViewer>

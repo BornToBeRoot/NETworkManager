@@ -115,6 +115,26 @@ public class DNSLookupTests
             DNSLookup.GetResult(new UnknownRecord(Info((ResourceRecordType)65), [0, 1, 0, 0, 1, 0, 3, 2, 104, 51])));
     }
 
+    [Theory]
+    // Profile type wins (also for IP addresses)
+    [InlineData("server-01", true, QueryType.MX, true, QueryType.TXT, QueryType.MX)]
+    [InlineData("10.0.0.1", true, QueryType.A, false, QueryType.A, QueryType.A)]
+    // IP addresses: PTR, also with a group type
+    [InlineData("10.0.0.1", false, QueryType.A, true, QueryType.AAAA, QueryType.PTR)]
+    [InlineData("10.0.0.1; ::1", false, QueryType.A, false, QueryType.A, QueryType.PTR)]
+    // Hostnames: group type, otherwise A
+    [InlineData("server-01", false, QueryType.A, true, QueryType.AAAA, QueryType.AAAA)]
+    [InlineData("server-01; 10.0.0.1", false, QueryType.A, true, QueryType.MX, QueryType.MX)]
+    [InlineData("server-01", false, QueryType.MX, false, QueryType.AAAA, QueryType.A)]
+    // A group type PTR (not offered, e.g. edited file) is not used for hostnames
+    [InlineData("server-01", false, QueryType.A, true, QueryType.PTR, QueryType.A)]
+    public void GetProfileQueryType(string hosts, bool profileOverride, QueryType profileQueryType, bool groupOverride,
+        QueryType groupQueryType, QueryType expected)
+    {
+        Assert.Equal(expected, DNSLookup.GetProfileQueryType(hosts, profileOverride, profileQueryType, groupOverride,
+            groupQueryType));
+    }
+
     [Fact]
     public void GetResult_SSHFP()
     {

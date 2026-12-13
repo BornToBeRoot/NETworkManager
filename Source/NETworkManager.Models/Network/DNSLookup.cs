@@ -160,6 +160,25 @@ public sealed class DNSLookup
     }
 
     /// <summary>
+    ///     Gets the query type of a profile: the type of the profile (if overridden), otherwise PTR for IP addresses,
+    ///     otherwise the type of the group (if overridden, only for hostnames - PTR is not used for hostnames), otherwise A.
+    /// </summary>
+    /// <param name="hosts">Hosts of the profile, separated by ";".</param>
+    /// <param name="profileOverride">The profile has its own type.</param>
+    /// <param name="profileQueryType">Type of the profile.</param>
+    /// <param name="groupOverride">The group of the profile has a type.</param>
+    /// <param name="groupQueryType">Type of the group.</param>
+    /// <returns>Query type.</returns>
+    public static QueryType GetProfileQueryType(string hosts, bool profileOverride, QueryType profileQueryType,
+        bool groupOverride, QueryType groupQueryType)
+    {
+        if (profileOverride)
+            return profileQueryType;
+
+        return GetAutomaticQueryType(hosts, groupOverride ? groupQueryType : QueryType.A);
+    }
+
+    /// <summary>
     ///     Get the DNS servers from Windows or get custom DNS servers from <see cref="DNSLookupSettings" />.
     /// </summary>
     /// <returns>List of DNS servers as <see cref="IPEndPoint" />.</returns>

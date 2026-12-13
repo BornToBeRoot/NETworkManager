@@ -148,7 +148,7 @@ A configured DNS server is referenced by the profile, so changes to it apply to 
 
 ### Type
 
-Record type to query instead of the automatic type: `PTR` for IP addresses, otherwise `A`.
+Record type to query instead of the automatic type: `PTR` for IP addresses, otherwise the [type of the group](#type-1) or `A`.
 
 **Type:** `QueryType`
 
@@ -174,6 +174,14 @@ DNS server for the profiles of the group that don't set their own [DNS server](#
 
 - `Cloudflare`
 - `10.1.0.53; 10.1.0.54`
+
+### Type
+
+Record type for the profiles of the group with hostnames that don't set their own [type](#type). Profiles with IP addresses are looked up with `PTR`, so `PTR` can't be selected.
+
+**Type:** `QueryType`
+
+**Default:** `Disabled` / `A`
 
 ## Settings
 

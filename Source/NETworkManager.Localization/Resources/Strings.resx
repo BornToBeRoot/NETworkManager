@@ -6164,4 +6164,7 @@ Do you want to close all hosts?</value>
   <data name="XErrors" xml:space="preserve">
     <value>{0} errors</value>
   </data>
+  <data name="HelpMessage_DNSLookupGroupQueryType" xml:space="preserve">
+    <value>Type for the profiles of the group with hostnames. Profiles with IP addresses are looked up with PTR, a profile with its own type keeps it.</value>
+  </data>
 </root>
