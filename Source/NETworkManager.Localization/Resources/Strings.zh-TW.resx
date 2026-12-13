@@ -4384,6 +4384,9 @@ URL: http://ip-api.com/</value>
   <data name="IcmpTypes" xml:space="preserve">
     <value>ICMP 類型</value>
   </data>
+  <data name="NetworkAdapter" xml:space="preserve">
+    <value>Network adapter</value>
+  </data>
   <data name="NetworkAdapters" xml:space="preserve">
     <value>網路卡</value>
   </data>
