@@ -61,6 +61,7 @@
                           ItemsSource="{Binding HostHistoryView}"
                           mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleHostnameAndOrIPAddress}" FontFamily="{StaticResource Fonts.Family.Mono}"
                           IsReadOnly="{Binding IsRunning}"
+                          controls:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
                           Style="{StaticResource HistoryComboBox}">
                     <ComboBox.Text>
                         <Binding Path="Host" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
@@ -80,6 +81,8 @@
                           ItemTemplate="{StaticResource InputSuggestionTemplate}"
                           controls:ComboBoxListCompletionBehavior.Items="{Binding DNSServerNames}"
                           controls:PasteBehavior.ConvertMultilineToSemicolon="True"
+                          IsReadOnly="{Binding IsRunning}"
+                          controls:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
                           Style="{StaticResource HistoryComboBox}">
                     <ComboBox.GroupStyle>
                         <GroupStyle HeaderTemplate="{StaticResource ComboBoxGroupHeaderTemplate}" />
@@ -96,7 +99,9 @@
                 <TextBlock Grid.Column="8" Grid.Row="0" Text="{x:Static localization:Strings.Type}"
                            Style="{DynamicResource DefaultTextBlock}" VerticalAlignment="Center" />
                 <ComboBox x:Name="ComboBoxTypes" Grid.Column="10" Grid.Row="0" ItemsSource="{Binding QueryTypes}"
-                          SelectedItem="{Binding QueryType}" Width="100" HorizontalAlignment="Left" />
+                          SelectedItem="{Binding QueryType}" Width="100" HorizontalAlignment="Left"
+                          IsReadOnly="{Binding IsRunning}"
+                          controls:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True" />
                 <Button Grid.Column="12" Grid.Row="0" Command="{Binding QueryCommand}"
                         IsDefault="{Binding IsRunning, Converter={StaticResource BooleanReverseConverter}}"
                         IsCancel="{Binding IsRunning}" HorizontalAlignment="Right">
