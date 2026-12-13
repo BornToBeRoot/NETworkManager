@@ -57,12 +57,12 @@ Release date: **xx.xx.2026**
 
 ## Improvements
 
-- Long status messages (e.g. one error per host or DNS server) show the first 5 lines and a **Show x more** link instead of pushing the results out of the view.
+- Long status messages (e.g. one error per host or DNS server) show the first 5 lines and a **Show x more** link instead of pushing the results out of the view. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
 - A URL pasted or dropped into a host input (tools, connect dialogs, profiles, hosts file entries) is converted to its host, e.g. `https://borntoberoot.net/docs` → `borntoberoot.net`. The run command does the same for commands that take a host (e.g. `trace https://borntoberoot.net/docs`). [#3759](https://github.com/BornToBeRoot/NETworkManager/pull/3759)
 - Chevrons of collapsible sections and rows point right when collapsed and down when expanded (before: up / down). [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
 - **IP Scanner**, **Port Scanner**, **WiFi** and **Ping Monitor** show their counters next to the result header (on a second line only if the window is too narrow), so the list gets more room; **Automatically scan every** / **Automatically update every** are now **Scan every** / **Update every**. In the **Ping Monitor**, a click on a counter (e.g. **● 1 Down**) shows / hides the hosts with this status (replaces the **Up** / **Down** / **Paused** checkboxes). [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
 - **IP Scanner**, **Port Scanner** and **WiFi** use the calmer list design of the Traceroute (no grid lines, a line below each row, in the **Port Scanner** each host is a section with its ports below, without repeating the IP address and hostname in every row; a column sorts the ports of each host). In the **IP Scanner**, **Expand all** / **Collapse all** in the context menu show or hide the details of all hosts; **Expand host view** now applies to new hosts. [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
-- **IP Scanner**, **Port Scanner**, **Ping Monitor**, **Traceroute** and **DNS Lookup** open a result in other tools with the same **Open in** submenu in the context menu (now with all tools, e.g. IP Geolocation and SNMP everywhere); **DNS Lookup** and **RDAP** use the IP address or the hostname, tools without a value for the result are disabled.
+- **IP Scanner**, **Port Scanner**, **Ping Monitor**, **Traceroute** and **DNS Lookup** open a result in other tools with the same **Open in** submenu in the context menu (now with all tools, e.g. IP Geolocation and SNMP everywhere); **DNS Lookup** and **RDAP** use the IP address or the hostname, tools without a value for the result are disabled. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
 
 **Network Interface**
 
@@ -116,23 +116,23 @@ Release date: **xx.xx.2026**
 
 **DNS Lookup**
 
-- A running lookup can be canceled (**Cancel** or `Esc`), and many hosts are queried in parallel without blocking the application.
-- Removed the setting **Use cache**: it had no effect, every lookup asks the DNS server.
-- New installations look up `A` records by default instead of `ANY`, which many DNS servers no longer answer with all records (RFC 8482).
-- Results of a DNS server that doesn't answer the query for its own name (e.g. an authoritative name server) are shown up to 6 seconds earlier.
-- The results are grouped by DNS server and host in the list design of the other tools, with the number of records and errors, a search and copy of several records, the DNS server or the host.
-- A host selected from the history gets the DNS server and type it was last looked up with.
-- New record types `DS`, `NAPTR`, `SSHFP` and `TLSA` (also in profiles and the run command).
-- Groups can set the type for their profiles with hostnames, like the DNS server (profiles with IP addresses keep `PTR`). See [Group](../application/dns-lookup.md#type-1).
-- The host a record points to (e.g. the address of an `A` record, the mail server of an `MX` record) can be opened in other tools with **Open in** in the context menu.
-- Every query shows its status, response code and response time, and each DNS server shows how many queries it answered with the average and maximum response time; errors (e.g. `NXDOMAIN`, timeouts) are shown in the list instead of below the input. The export has the new columns `Query`, `Status`, `ResponseCode` and `ResponseTime`. See [DNS Lookup](../application/dns-lookup.md) [#3738](https://github.com/BornToBeRoot/NETworkManager/issues/3738)
-- The lookup can be repeated automatically (**Query every**, from 15 seconds) and shows the records that are new or gone since the previous lookup (e.g. to wait until a changed DNS record is propagated), optionally with a notification. See [Repeat the lookup](../application/dns-lookup.md#repeat-the-lookup)
+- A running lookup can be canceled (**Cancel** or `Esc`), and many hosts are queried in parallel without blocking the application. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- Removed the setting **Use cache**: it had no effect, every lookup asks the DNS server. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- New installations look up `A` records by default instead of `ANY`, which many DNS servers no longer answer with all records (RFC 8482). [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- Results of a DNS server that doesn't answer the query for its own name (e.g. an authoritative name server) are shown up to 6 seconds earlier. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- The results are grouped by DNS server and host in the list design of the other tools, with the number of records and errors, a search and copy of several records, the DNS server or the host. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- A host selected from the history gets the DNS server and type it was last looked up with. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- New record types `DS`, `NAPTR`, `SSHFP` and `TLSA` (also in profiles and the run command). [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- Groups can set the type for their profiles with hostnames, like the DNS server (profiles with IP addresses keep `PTR`). See [Group](../application/dns-lookup.md#type-1). [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- The host a record points to (e.g. the address of an `A` record, the mail server of an `MX` record) can be opened in other tools with **Open in** in the context menu. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- Every query shows its status, response code and response time, and each DNS server shows how many queries it answered with the average and maximum response time; errors (e.g. `NXDOMAIN`, timeouts) are shown in the list instead of below the input. The export has the new columns `Query`, `Status`, `ResponseCode` and `ResponseTime`. See [DNS Lookup](../application/dns-lookup.md) [#3738](https://github.com/BornToBeRoot/NETworkManager/issues/3738) [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- The lookup can be repeated automatically (**Query every**, from 15 seconds) and shows the records that are new or gone since the previous lookup (e.g. to wait until a changed DNS record is propagated), optionally with a notification. See [Repeat the lookup](../application/dns-lookup.md#repeat-the-lookup) [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
 
 ## Bug Fixes
 
 **General**
 
-- Fixed a port profile or DNS server of a shared profile file being lost when a profile or group was edited on a computer that doesn't have it (Port Scanner, Ping Monitor, DNS Lookup).
+- Fixed a port profile or DNS server of a shared profile file being lost when a profile or group was edited on a computer that doesn't have it (Port Scanner, Ping Monitor, DNS Lookup). [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
 - Fixed the cursor being placed at the start of the pre-filled text in dialogs (e.g. Hosts File Editor, Firewall, export, profile import) instead of after it. [21ce40c](https://github.com/BornToBeRoot/NETworkManager/commit/21ce40c0dcf9873d3977422cabb776c5f273b2b4)
 - Fixed the last column of several lists not filling the width (e.g. profiles, DNS / SNTP servers, Hosts File Editor). [#3719](https://github.com/BornToBeRoot/NETworkManager/pull/3719)
 - Fixed names with a leading / trailing space not being detected as duplicates (port profiles, DNS / SNTP servers). [#3719](https://github.com/BornToBeRoot/NETworkManager/pull/3719)
@@ -188,18 +188,18 @@ Release date: **xx.xx.2026**
 
 **DNS Lookup**
 
-- Fixed records of some types (e.g. `HTTPS`, `HINFO`, `RRSIG`) being dropped without a message, so a lookup could end with an empty result; they are shown with their data now, in the order of the answer.
-- Fixed the lookup getting stuck (no **Query** button, read-only input) after an unexpected error, e.g. when the DNS servers of Windows couldn't be read; the error is shown.
-- Fixed records and errors of a lookup appearing in the next lookup when it was started right away.
-- Fixed a hostname opened from another tool or the run command (e.g. `dns borntoberoot.net`) not being looked up when `PTR` was the last used type; it is looked up with `A`.
-- Fixed an empty entry in the host input (e.g. a trailing `;`) being looked up as the root zone `.`.
-- The DNS server and the type can no longer be changed while a lookup runs, like the host.
-- Fixed the DNS server input becoming invalid (no **Query** button) after the selected DNS server was renamed or deleted in the settings; open tabs, new tabs and the history follow a rename, a deleted DNS server is removed from them.
-- Fixed an error when **Edit** (`F2`) or **Delete** (`Del`) was used without a selected DNS server in the settings; the delete confirmation names the DNS server.
-- Errors are shown in the language of the application with the response code of the DNS server (e.g. `NXDOMAIN`, `SERVFAIL`) instead of English messages of the DNS library.
-- Fixed the results being shown in a different order with every lookup: DNS servers and hosts are shown in the order of the input, records in the order of the answer, and sorting a column only sorts the records of each host.
-- Fixed `TXT` records that are split into several strings (e.g. DKIM keys) being shown with `, ` in between, the same DNS server being queried twice (e.g. `dns.google; 8.8.8.8`), and a lookup with the DNS servers of Windows ending without a message when none is configured.
-- `SOA` records are shown with the serial and the timers (like a zone file), so a changed serial is shown as a change.
+- Fixed records of some types (e.g. `HTTPS`, `HINFO`, `RRSIG`) being dropped without a message, so a lookup could end with an empty result; they are shown with their data now, in the order of the answer. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- Fixed the lookup getting stuck (no **Query** button, read-only input) after an unexpected error, e.g. when the DNS servers of Windows couldn't be read; the error is shown. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- Fixed records and errors of a lookup appearing in the next lookup when it was started right away. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- Fixed a hostname opened from another tool or the run command (e.g. `dns borntoberoot.net`) not being looked up when `PTR` was the last used type; it is looked up with `A`. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- Fixed an empty entry in the host input (e.g. a trailing `;`) being looked up as the root zone `.`. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- The DNS server and the type can no longer be changed while a lookup runs, like the host. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- Fixed the DNS server input becoming invalid (no **Query** button) after the selected DNS server was renamed or deleted in the settings; open tabs, new tabs and the history follow a rename, a deleted DNS server is removed from them. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- Fixed an error when **Edit** (`F2`) or **Delete** (`Del`) was used without a selected DNS server in the settings; the delete confirmation names the DNS server. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- Errors are shown in the language of the application with the response code of the DNS server (e.g. `NXDOMAIN`, `SERVFAIL`) instead of English messages of the DNS library. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- Fixed the results being shown in a different order with every lookup: DNS servers and hosts are shown in the order of the input, records in the order of the answer, and sorting a column only sorts the records of each host. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- Fixed `TXT` records that are split into several strings (e.g. DKIM keys) being shown with `, ` in between, the same DNS server being queried twice (e.g. `dns.google; 8.8.8.8`), and a lookup with the DNS servers of Windows ending without a message when none is configured. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- `SOA` records are shown with the serial and the timers (like a zone file), so a changed serial is shown as a change. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
 
 **About**
 
