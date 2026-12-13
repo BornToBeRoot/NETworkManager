@@ -226,7 +226,8 @@ const config = {
           // Redirect pre-versions to the corresponding new versions
           {
             from: [
-              "/docs/changelog/2026-11-22-0"
+              "/docs/changelog/2026-11-22-0",
+              "/docs/changelog/2026-12-13-0",
             ],
             to: "/docs/changelog/next-release",
           },
