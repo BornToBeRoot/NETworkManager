@@ -448,7 +448,8 @@ public sealed class DNSLookup
             MxRecord r => $"{r.Preference} {r.Exchange}",
             NsRecord r => $"{r.NSDName}",
             PtrRecord r => $"{r.PtrDomainName}",
-            SoaRecord r => $"{r.MName}, {r.RName}",
+            // Like a zone file, with the serial (e.g. to wait until a changed zone is propagated)
+            SoaRecord r => $"{r.MName} {r.RName} {r.Serial} {r.Refresh} {r.Retry} {r.Expire} {r.Minimum}",
             SrvRecord r => $"{r.Priority} {r.Weight} {r.Port} {r.Target}",
             // A long value is split into strings of up to 255 characters (e.g. a DKIM key), which belong together
             TxtRecord r => string.Concat(r.Text),

@@ -24,7 +24,7 @@ public static class DNSLookup
 
         var (dnsServer, dnsServerInput) = profile.DNSLookup_OverrideDNSServer
             ? (profile.DNSLookup_DNSServer, profile.DNSLookup_DNSServerInput)
-            : group.DNSLookup_OverrideDNSServer
+            : group?.DNSLookup_OverrideDNSServer == true
                 ? (group.DNSLookup_DNSServer, group.DNSLookup_DNSServerInput)
                 : (null, null);
 

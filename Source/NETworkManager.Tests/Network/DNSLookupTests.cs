@@ -80,7 +80,7 @@ public class DNSLookupTests
     [Fact]
     public void GetResult_SOA()
     {
-        Assert.Equal("ns1.example.com., hostmaster.example.com.",
+        Assert.Equal("ns1.example.com. hostmaster.example.com. 1 2 3 4 5",
             DNSLookup.GetResult(new SoaRecord(Info(ResourceRecordType.SOA),
                 DnsString.Parse("ns1.example.com"), DnsString.Parse("hostmaster.example.com"), 1, 2, 3, 4, 5)));
     }
@@ -150,7 +150,7 @@ public class DNSLookupTests
     [InlineData("MX", "0 .", null)]
     [InlineData("SRV", "0 0 0 .", null)]
     [InlineData("TXT", "v=spf1 -all", null)]
-    [InlineData("SOA", "ns1.example.com., hostmaster.example.com.", null)]
+    [InlineData("SOA", "ns1.example.com. hostmaster.example.com. 1 2 3 4 5", null)]
     [InlineData("A", "", null)]
     public void GetRecordTarget(string recordType, string result, string expected)
     {
