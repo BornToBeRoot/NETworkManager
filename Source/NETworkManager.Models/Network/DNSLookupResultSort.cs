@@ -32,6 +32,8 @@ public static class DNSLookupResultSort
             nameof(DNSLookupRecordInfo.RecordClass) => (x, y) => CompareText(x.RecordClass, y.RecordClass),
             nameof(DNSLookupRecordInfo.RecordType) => (x, y) => CompareText(x.RecordType, y.RecordType),
             nameof(DNSLookupRecordInfo.Result) => (x, y) => CompareText(x.Result, y.Result),
+            // Changes first (new, gone, changed), then the rows without a change
+            nameof(DNSLookupRecordInfo.Change) => (x, y) => GetChangeOrder(x.Change).CompareTo(GetChangeOrder(y.Change)),
             _ => null
         };
 
@@ -57,5 +59,13 @@ public static class DNSLookupResultSort
 
             return x.RecordIndex.CompareTo(y.RecordIndex);
         });
+    }
+
+    /// <summary>
+    ///     Order of a change when sorted ascending: the changes before the rows without a change.
+    /// </summary>
+    private static int GetChangeOrder(DNSLookupRecordChange change)
+    {
+        return change == DNSLookupRecordChange.None ? int.MaxValue : (int)change;
     }
 }

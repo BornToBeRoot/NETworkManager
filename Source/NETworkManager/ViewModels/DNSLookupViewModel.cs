@@ -817,6 +817,10 @@ public class DNSLookupViewModel : ViewModelBase
                     );
                 }
 
+                // The same DNS server only once (e.g. "dns.google; 8.8.8.8"), otherwise its rows and summary are counted
+                // twice
+                resolvedDNSServers = [.. resolvedDNSServers.DistinctBy(x => (x.Server, x.Port, x.TransportProtocol))];
+
                 // Create DNS lookup instance
                 if (resolvedDNSServers.Count > 0)
                 {
@@ -830,6 +834,16 @@ public class DNSLookupViewModel : ViewModelBase
 
                     return;
                 }
+            }
+
+            // No DNS server configured in Windows (e.g. no network connection)
+            if (!dnsLookup.HasServers)
+            {
+                AppendStatusMessage(Strings.CouldNotParseOrResolveDNSServers);
+
+                EndQueryBeforeStart();
+
+                return;
             }
 
             // Canceled (or the tab was closed) while the DNS servers were resolved
@@ -1176,7 +1190,10 @@ public class DNSLookupViewModel : ViewModelBase
         foreach (var row in Results)
             row.Change = DNSLookupRecordChange.None;
 
-        if (_baseline != null && string.Equals(_baselineInput, _lookupInput, StringComparison.OrdinalIgnoreCase))
+        var isSameInput = _baseline != null &&
+                          string.Equals(_baselineInput, _lookupInput, StringComparison.OrdinalIgnoreCase);
+
+        if (isSameInput)
         {
             var comparison = DNSLookupResultComparer.Compare(_baseline, Results);
 
@@ -1208,7 +1225,8 @@ public class DNSLookupViewModel : ViewModelBase
         // The changes are set after the rows were added (no live sorting / filtering)
         ResultsView.Refresh();
 
-        _baseline = DNSLookupResultComparer.CreateBaseline(Results);
+        // Records of a query that timed out are kept from the previous baseline (same input only)
+        _baseline = DNSLookupResultComparer.CreateBaseline(Results, isSameInput ? _baseline : null);
         _baselineInput = _lookupInput;
         LastQueryTime = DateTime.Now;
     }

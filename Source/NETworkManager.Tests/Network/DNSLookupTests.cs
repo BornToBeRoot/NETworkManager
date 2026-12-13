@@ -95,9 +95,10 @@ public class DNSLookupTests
     [Fact]
     public void GetResult_TXT()
     {
-        Assert.Equal("v=spf1 -all, second",
-            DNSLookup.GetResult(new TxtRecord(Info(ResourceRecordType.TXT), ["v=spf1 -all", "second"],
-                ["v=spf1 -all", "second"])));
+        // A long value is split into strings of up to 255 characters (e.g. a DKIM key): joined without a separator
+        Assert.Equal("v=DKIM1; k=rsa; p=MIIBIjAN",
+            DNSLookup.GetResult(new TxtRecord(Info(ResourceRecordType.TXT), ["v=DKIM1; k=rsa; p=MIIB", "IjAN"],
+                ["v=DKIM1; k=rsa; p=MIIB", "IjAN"])));
     }
 
     // RFC 8482: a DNS server may answer ANY with a single HINFO record - it must be shown, not dropped
@@ -143,6 +144,8 @@ public class DNSLookupTests
     [InlineData("PTR", "server-01.example.com.", "server-01.example.com")]
     [InlineData("MX", "10 mail.example.com.", "mail.example.com")]
     [InlineData("SRV", "0 5 5060 sip.example.com.", "sip.example.com")]
+    // Single-label name: keeps the dot, otherwise the DNS suffix would be appended
+    [InlineData("CNAME", "gateway.", "gateway.")]
     // Null MX / SRV target "." (RFC 7505 / 2782): no host
     [InlineData("MX", "0 .", null)]
     [InlineData("SRV", "0 0 0 .", null)]

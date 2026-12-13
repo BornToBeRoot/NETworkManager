@@ -70,6 +70,11 @@ public sealed class DNSLookup
     private readonly IEnumerable<IPEndPoint> _servers;
 
     /// <summary>
+    ///     Gets a value indicating whether there is a DNS server to query (Windows may have none configured).
+    /// </summary>
+    public bool HasServers => _servers.Any();
+
+    /// <summary>
     ///     Indicates whether the DNS suffix should be appended to the hostname.
     /// </summary>
     private readonly bool _addSuffix;
@@ -445,7 +450,8 @@ public sealed class DNSLookup
             PtrRecord r => $"{r.PtrDomainName}",
             SoaRecord r => $"{r.MName}, {r.RName}",
             SrvRecord r => $"{r.Priority} {r.Weight} {r.Port} {r.Target}",
-            TxtRecord r => string.Join(", ", r.Text),
+            // A long value is split into strings of up to 255 characters (e.g. a DKIM key), which belong together
+            TxtRecord r => string.Concat(r.Text),
             _ => GetRecordData(record)
         };
     }
@@ -453,7 +459,7 @@ public sealed class DNSLookup
     /// <summary>
     ///     Gets the host a record points to, to open it in another tool: the IP address of an A / AAAA record, the name
     ///     of a CNAME / NS / PTR record, the exchange of an MX record or the target of an SRV record (without the
-    ///     trailing dot).
+    ///     trailing dot, a single-label name keeps it).
     /// </summary>
     /// <param name="recordType">Type of the record (e.g. "MX").</param>
     /// <param name="result">Result of the record (see <see cref="GetResult" />).</param>
@@ -473,9 +479,11 @@ public sealed class DNSLookup
             _ => null
         };
 
-        target = target?.TrimEnd('.');
-
-        return string.IsNullOrEmpty(target) ? null : target;
+        // The root "." (null MX / SRV target) is no host. A single-label name keeps its dot, so the DNS suffix isn't
+        // appended when it is resolved again (see DNSClientHelper.TrimTrailingDot)
+        return string.IsNullOrEmpty(DNSClientHelper.SanitizeHostname(target))
+            ? null
+            : DNSClientHelper.TrimTrailingDot(target);
     }
 
     /// <summary>

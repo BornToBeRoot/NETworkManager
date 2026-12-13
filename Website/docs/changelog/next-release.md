@@ -198,6 +198,7 @@ Release date: **xx.xx.2026**
 - Fixed an error when **Edit** (`F2`) or **Delete** (`Del`) was used without a selected DNS server in the settings; the delete confirmation names the DNS server.
 - Errors are shown in the language of the application with the response code of the DNS server (e.g. `NXDOMAIN`, `SERVFAIL`) instead of English messages of the DNS library.
 - Fixed the results being shown in a different order with every lookup: DNS servers and hosts are shown in the order of the input, records in the order of the answer, and sorting a column only sorts the records of each host.
+- Fixed `TXT` records that are split into several strings (e.g. DKIM keys) being shown with `, ` in between, the same DNS server being queried twice (e.g. `dns.google; 8.8.8.8`), and a lookup with the DNS servers of Windows ending without a message when none is configured.
 
 **About**
 

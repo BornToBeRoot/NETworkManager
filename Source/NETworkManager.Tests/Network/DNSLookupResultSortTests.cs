@@ -50,6 +50,23 @@ public class DNSLookupResultSortTests
     }
 
     [Fact]
+    public void ChangesFirst()
+    {
+        List<DNSLookupRecordInfo> records =
+        [
+            Record(0, 0, 0, "192.0.2.1"),
+            Record(0, 0, 1, "192.0.2.2"),
+            Record(0, 0, 2, "192.0.2.3")
+        ];
+
+        records[1].Change = DNSLookupRecordChange.Gone;
+        records[2].Change = DNSLookupRecordChange.New;
+
+        Assert.Equal("002 001 000",
+            Order(records.Order(DNSLookupResultSort.Create(nameof(DNSLookupRecordInfo.Change)))));
+    }
+
+    [Fact]
     public void UnknownColumnCantBeSorted()
     {
         Assert.Null(DNSLookupResultSort.Create("NameServerAsString"));

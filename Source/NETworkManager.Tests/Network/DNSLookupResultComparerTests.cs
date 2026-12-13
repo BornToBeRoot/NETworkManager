@@ -142,4 +142,63 @@ public class DNSLookupResultComparerTests
 
         Assert.Empty(Compare(previous, current).New);
     }
+
+    [Fact]
+    public void RecordChangedDuringTimeout_IsFound()
+    {
+        // Lookup 1: record, lookup 2: timeout, lookup 3: another record
+        var baseline = DNSLookupResultComparer.CreateBaseline(Rows(Response(DNSLookupStatus.Answered), ("192.0.2.1", 300)));
+
+        var timeout = Rows(Response(DNSLookupStatus.Timeout, null));
+        Assert.Single(DNSLookupResultComparer.Compare(baseline, timeout).Changed);
+        baseline = DNSLookupResultComparer.CreateBaseline(timeout, baseline);
+
+        var comparison = DNSLookupResultComparer.Compare(baseline,
+            Rows(Response(DNSLookupStatus.Answered), ("192.0.2.2", 300)));
+
+        Assert.Equal("192.0.2.2", Assert.Single(comparison.New).Result);
+        Assert.Equal("192.0.2.1", Assert.Single(comparison.Gone).Result);
+    }
+
+    [Fact]
+    public void TimeoutAgain_IsNoChange()
+    {
+        var baseline = DNSLookupResultComparer.CreateBaseline(Rows(Response(DNSLookupStatus.Answered), ("192.0.2.1", 300)));
+        baseline = DNSLookupResultComparer.CreateBaseline(Rows(Response(DNSLookupStatus.Timeout, null)), baseline);
+
+        var comparison = DNSLookupResultComparer.Compare(baseline, Rows(Response(DNSLookupStatus.Timeout, null)));
+
+        Assert.Empty(comparison.New);
+        Assert.Empty(comparison.Gone);
+        Assert.Empty(comparison.Changed);
+    }
+
+    [Fact]
+    public void MissingQuery_KeepsItsRows()
+    {
+        // E.g. the DNS server couldn't be resolved in lookup 2
+        var baseline = DNSLookupResultComparer.CreateBaseline(Rows(Response(DNSLookupStatus.Answered), ("192.0.2.1", 300)));
+        baseline = DNSLookupResultComparer.CreateBaseline([], baseline);
+
+        var comparison = DNSLookupResultComparer.Compare(baseline,
+            Rows(Response(DNSLookupStatus.Answered), ("192.0.2.2", 300)));
+
+        Assert.Single(comparison.New);
+        Assert.Single(comparison.Gone);
+    }
+
+    [Fact]
+    public void GoneRecord_HasTheDNSServerOfThisLookup()
+    {
+        // Same group as the rows of this lookup, also if the hostname of the DNS server differs (e.g. its PTR timed out)
+        var previous = Rows(Response(DNSLookupStatus.Answered), ("192.0.2.1", 300))
+            .Select(x => new DNSLookupRecordInfo(x.DomainName, x.TTL, x.RecordClass, x.RecordType, x.Result,
+                x.NameServerIPAddress, "one.one.one.one", x.NameServerPort) { Query = x.Query, Response = x.Response })
+            .ToList();
+        var current = Rows(Response(DNSLookupStatus.Answered), ("192.0.2.2", 300));
+
+        var gone = Assert.Single(Compare(previous, current).Gone);
+
+        Assert.Equal(current[0].NameServerAsString, gone.NameServerAsString);
+    }
 }

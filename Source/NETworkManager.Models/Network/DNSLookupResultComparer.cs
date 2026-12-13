@@ -28,15 +28,45 @@ public static class DNSLookupResultComparer
     }
 
     /// <summary>
-    ///     Creates the baseline of the next comparison from the rows of a lookup (without the rows of gone records).
+    ///     Creates the baseline of the next comparison from the rows of a lookup (without the rows of gone records). A
+    ///     query without a response (e.g. a timeout) keeps the records of the last response of the previous baseline
+    ///     (after its own row, which has the status), a query that is missing (e.g. a DNS server that couldn't be
+    ///     resolved) keeps its rows - so a record that changed meanwhile is still found by the next comparison.
     /// </summary>
     /// <param name="rows">Rows of the lookup.</param>
+    /// <param name="previousBaseline">Baseline of the previous lookup of the same input, null if there is none.</param>
     /// <returns>Rows per query (see <see cref="GetQueryKey" />).</returns>
-    public static Dictionary<string, List<DNSLookupRecordInfo>> CreateBaseline(IEnumerable<DNSLookupRecordInfo> rows)
+    public static Dictionary<string, List<DNSLookupRecordInfo>> CreateBaseline(IEnumerable<DNSLookupRecordInfo> rows,
+        IReadOnlyDictionary<string, List<DNSLookupRecordInfo>> previousBaseline = null)
     {
-        return rows.Where(x => x.Change != DNSLookupRecordChange.Gone)
+        var baseline = rows.Where(x => x.Change != DNSLookupRecordChange.Gone)
             .GroupBy(GetQueryKey, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(x => x.Key, x => x.ToList(), StringComparer.OrdinalIgnoreCase);
+
+        if (previousBaseline == null)
+            return baseline;
+
+        foreach (var (key, previousRows) in previousBaseline)
+        {
+            if (!baseline.TryGetValue(key, out var queryRows))
+            {
+                baseline[key] = previousRows;
+                continue;
+            }
+
+            if (queryRows[0].Response is { HasResponse: false })
+                queryRows.AddRange(GetRespondedRows(previousRows));
+        }
+
+        return baseline;
+    }
+
+    /// <summary>
+    ///     Gets the rows of a query of the baseline the DNS server responded with (see <see cref="CreateBaseline" />).
+    /// </summary>
+    private static List<DNSLookupRecordInfo> GetRespondedRows(List<DNSLookupRecordInfo> rows)
+    {
+        return [.. rows.Where(x => x.Response is { HasResponse: true })];
     }
 
     /// <summary>
@@ -58,15 +88,18 @@ public static class DNSLookupResultComparer
 
             var current = query.ToList();
             var response = current[0].Response;
+
+            // Status of the previous lookup (first row), records of the last response (see CreateBaseline)
             var previousResponse = previousRows[0].Response;
+            var respondedRows = GetRespondedRows(previousRows);
 
             if (response == null || previousResponse == null)
                 continue;
 
-            // Records, if the DNS server responded both times
-            if (response.HasResponse && previousResponse.HasResponse)
+            // Records, if the DNS server responded this time and before
+            if (response.HasResponse && respondedRows.Count > 0)
             {
-                var previousKeys = previousRows.Where(x => x.IsRecord).Select(GetRecordKey)
+                var previousKeys = respondedRows.Where(x => x.IsRecord).Select(GetRecordKey)
                     .ToHashSet(StringComparer.OrdinalIgnoreCase);
                 var currentKeys = current.Where(x => x.IsRecord).Select(GetRecordKey)
                     .ToHashSet(StringComparer.OrdinalIgnoreCase);
@@ -74,10 +107,11 @@ public static class DNSLookupResultComparer
                 comparison.New.AddRange(current.Where(x => x.IsRecord && !previousKeys.Contains(GetRecordKey(x))));
 
                 // A copy of the gone record in the query of this lookup (after its records in the default order)
-                comparison.Gone.AddRange(previousRows
+                // The DNS server of this lookup (its hostname may differ, e.g. its PTR query timed out): the same group
+                comparison.Gone.AddRange(respondedRows
                     .Where(x => x.IsRecord && !currentKeys.Contains(GetRecordKey(x)))
                     .Select(x => new DNSLookupRecordInfo(x.DomainName, x.TTL, x.RecordClass, x.RecordType, x.Result,
-                        x.NameServerIPAddress, x.NameServerHostName, x.NameServerPort)
+                        current[0].NameServerIPAddress, current[0].NameServerHostName, current[0].NameServerPort)
                     {
                         Query = x.Query,
                         Response = response,
