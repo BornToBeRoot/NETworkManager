@@ -2986,6 +2986,24 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = [];
 
+    /// <summary>
+    ///     DNS server and type the hosts of the host history were last looked up with (restored when a host is selected
+    ///     from the history).
+    /// </summary>
+    public ObservableCollection<NETworkManager.Models.Network.DNSLookupHostHistoryInfo> DNSLookup_HostHistoryOptions
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            UpdateCollectionChanged(field, value);
+            field = value;
+            OnPropertyChanged();
+        }
+    } = [];
+
     public ObservableCollection<string> DNSLookup_DNSServerHistory
     {
         get;
@@ -5345,6 +5363,7 @@ public class SettingsInfo : INotifyPropertyChanged
 
         // DNS Lookup
         DNSLookup_HostHistory.CollectionChanged += CollectionChanged;
+        DNSLookup_HostHistoryOptions.CollectionChanged += CollectionChanged;
         DNSLookup_DNSServers.CollectionChanged += CollectionChanged;
         DNSLookup_DNSServerHistory.CollectionChanged += CollectionChanged;
 

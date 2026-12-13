@@ -335,6 +335,7 @@ public static class SettingsManager
         HostHistoryOptions.Prune(Current.PingMonitor_HostHistoryOptions, Current.PingMonitor_HostHistory);
         HostHistoryOptions.Prune(Current.PortScanner_HostHistoryOptions, Current.PortScanner_HostHistory);
         HostHistoryOptions.Prune(Current.Traceroute_HostHistoryOptions, Current.Traceroute_HostHistory);
+        HostHistoryOptions.Prune(Current.DNSLookup_HostHistoryOptions, Current.DNSLookup_HostHistory);
 
         // Serialize to file
         var filePath = GetSettingsFilePath();

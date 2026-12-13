@@ -120,6 +120,7 @@ Release date: **xx.xx.2026**
 - New installations look up `A` records by default instead of `ANY`, which many DNS servers no longer answer with all records (RFC 8482).
 - Results of a DNS server that doesn't answer the query for its own name (e.g. an authoritative name server) are shown up to 6 seconds earlier.
 - The results are grouped by DNS server and host in the list design of the other tools, with the number of records and errors, a search and copy of several records, the DNS server or the host.
+- A host selected from the history gets the DNS server and type it was last looked up with.
 
 ## Bug Fixes
 

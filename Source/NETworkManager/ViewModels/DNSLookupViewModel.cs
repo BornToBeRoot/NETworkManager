@@ -46,7 +46,7 @@ public class DNSLookupViewModel : ViewModelBase
     /// <summary>
     /// Indicates whether the view model is loading.
     /// </summary>
-    private readonly bool _isLoading;
+    private bool _isLoading;
 
     // Message of the tab, shown until the first lookup has started (see constructor)
     private string _message;
@@ -598,6 +598,10 @@ public class DNSLookupViewModel : ViewModelBase
             ListHelper.Modify(SettingsManager.Current.DNSLookup_HostHistory, Host,
                 SettingsManager.Current.General_HistoryListEntries);
 
+            HostHistoryOptions.Set(SettingsManager.Current.DNSLookup_HostHistoryOptions,
+                SettingsManager.Current.DNSLookup_HostHistory,
+                new DNSLookupHostHistoryInfo(Host, DNSServer?.Trim(), QueryType));
+
             // A single DNS server name is already in the list, only other inputs are added to the history
             if (Models.Network.DNSServer.FindByName(SettingsManager.Current.DNSLookup_DNSServers, DNSServer) == null)
                 ListHelper.Modify(SettingsManager.Current.DNSLookup_DNSServerHistory, DNSServer.Trim(),
@@ -697,6 +701,32 @@ public class DNSLookupViewModel : ViewModelBase
 
             IsRunning = false;
         }
+    }
+
+    /// <summary>
+    /// Applies the DNS server and type a host of the history was last looked up with (a host picked from the history,
+    /// not a typed host). A DNS server that was renamed or deleted since keeps the current DNS server.
+    /// </summary>
+    /// <param name="host">Host as in the history.</param>
+    public void ApplyHostHistory(string host)
+    {
+        if (IsRunning || IsCanceling)
+            return;
+
+        if (HostHistoryOptions.Find(SettingsManager.Current.DNSLookup_HostHistoryOptions, host) is not { } options)
+            return;
+
+        // Not selected by the user: not the default of new tabs (see DNSServer, QueryType)
+        _isLoading = true;
+
+        if (!string.IsNullOrWhiteSpace(options.DNSServer) && Models.Network.DNSServer
+                .GetInvalidEntries(options.DNSServer, SettingsManager.Current.DNSLookup_DNSServers).Count == 0)
+            DNSServer = options.DNSServer;
+
+        if (QueryTypes.Contains(options.QueryType))
+            QueryType = options.QueryType;
+
+        _isLoading = false;
     }
 
     /// <summary>

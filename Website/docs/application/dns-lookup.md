@@ -63,6 +63,8 @@ The DNS server can be selected from a list of configured servers or you can ente
 
 A pasted URL (e.g. `https://borntoberoot.net/docs`) is converted to its host.
 
+A host selected from the history gets the DNS server and type it was last looked up with (a DNS server that was renamed or deleted since keeps the current one).
+
 A running lookup can be canceled with **Cancel** or `Esc`.
 
 The records are grouped by DNS server and host, in the order of the input; the records of a host are in the order of the answer (e.g. a `CNAME` before the addresses it points to). A click on a column header sorts the records of each host. The number of records and errors is shown next to **Result**, the search filters the records by domain name, type, result, host or DNS server.

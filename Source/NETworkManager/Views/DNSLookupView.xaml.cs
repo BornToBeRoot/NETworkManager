@@ -6,6 +6,7 @@ using System.Windows.Data;
 using DnsClient;
 using NETworkManager.Controls;
 using NETworkManager.Models.Network;
+using NETworkManager.Utilities.WPF;
 using NETworkManager.ViewModels;
 
 namespace NETworkManager.Views;
@@ -24,6 +25,13 @@ public partial class DNSLookupView : IDragablzTabItem
         DataContext = _viewModel;
 
         Dispatcher.ShutdownStarted += Dispatcher_ShutdownStarted;
+
+        // A host picked from the history gets the DNS server and type it was last looked up with (not a typed host)
+        ComboBoxPickHelper.OnItemPicked(ComboBoxHost, item =>
+        {
+            if (item is string host)
+                _viewModel.ApplyHostHistory(host);
+        });
     }
 
     public void CloseTab()
