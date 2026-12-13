@@ -216,7 +216,9 @@
         <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray5}" />
     </Style>
 
-    <!-- Line of a section: label (header) and value (content, e.g. ListDataGridDetailsValueTextBox) -->
+    <!-- Line of a section: label (header) and value (content, e.g. ListDataGridDetailsValueTextBox). The labels of all
+         lines below an element with Grid.IsSharedSizeScope="True" get the same width (e.g. Network Interface), otherwise
+         each line sizes its own label. -->
     <Style x:Key="ListDataGridDetailsRow" TargetType="{x:Type HeaderedContentControl}">
         <Setter Property="Focusable" Value="False" />
         <Setter Property="IsTabStop" Value="False" />
@@ -225,7 +227,7 @@
                 <ControlTemplate TargetType="{x:Type HeaderedContentControl}">
                     <Grid>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition MinWidth="120" Width="Auto" />
+                            <ColumnDefinition MinWidth="120" Width="Auto" SharedSizeGroup="ListDataGridDetailsLabel" />
                             <ColumnDefinition Width="10" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
