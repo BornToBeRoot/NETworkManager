@@ -46,11 +46,15 @@ public sealed class DNSLookup
         QueryType.CAA,
         QueryType.CNAME,
         QueryType.DNSKEY,
+        QueryType.DS,
         QueryType.MX,
+        QueryType.NAPTR,
         QueryType.NS,
         QueryType.PTR,
         QueryType.SOA,
         QueryType.SRV,
+        QueryType.SSHFP,
+        QueryType.TLSA,
         QueryType.TXT
     ];
 

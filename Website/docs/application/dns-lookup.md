@@ -83,7 +83,7 @@ The header of a DNS server copies its IP address or hostname, the header of a ho
 Open the tool with `dnslookup`, `dns` or `nslookup`. Add hosts (validated like the input), optionally followed by the DNS server and / or the type (in any order):
 
 - **DNS server:** the name of a configured [DNS server](#dns-server-2) (case-insensitive, e.g. `cloudflare`) or a custom DNS server (an IP address or a host with a domain, with an optional port, e.g. `1.1.1.1`, `dns.google:53`), also several separated by `;` (e.g. `"Google Public DNS";cloudflare;9.9.9.9`, a name with spaces in quotes). Without a DNS server, the one selected in the tool is used.
-- **Type:** the record type (`a`, `aaaa`, `any`, `caa`, `cname`, `dnskey`, `mx`, `ns`, `ptr`, `soa`, `srv`, `txt`). Without a type, IP addresses are looked up with `ptr` and other hosts with the type selected in the tool.
+- **Type:** the record type (`a`, `aaaa`, `any`, `caa`, `cname`, `dnskey`, `ds`, `mx`, `naptr`, `ns`, `ptr`, `soa`, `srv`, `sshfp`, `tlsa`, `txt`). Without a type, IP addresses are looked up with `ptr` and other hosts with the type selected in the tool.
 
 The configured DNS servers (also after a `;`) and the types are suggested after the host:
 

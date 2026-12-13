@@ -114,4 +114,32 @@ public class DNSLookupTests
         Assert.Equal("AAEAAAEAAwJoMw==",
             DNSLookup.GetResult(new UnknownRecord(Info((ResourceRecordType)65), [0, 1, 0, 0, 1, 0, 3, 2, 104, 51])));
     }
+
+    [Fact]
+    public void GetResult_SSHFP()
+    {
+        var record = new SshfpRecord(new ResourceRecordInfo("example.com.", ResourceRecordType.SSHFP, QueryClass.IN, 300, 0),
+            SshfpAlgorithm.Ed25519, SshfpFingerprintType.SHA256, "ABCD");
+
+        Assert.Equal("4 2 ABCD", DNSLookup.GetResult(record));
+    }
+
+    [Fact]
+    public void GetResult_DS()
+    {
+        var record = new DsRecord(new ResourceRecordInfo("example.com.", ResourceRecordType.DS, QueryClass.IN, 300, 0),
+            2371, 13, 2, [0xAB, 0xCD]);
+
+        Assert.StartsWith("2371 ", DNSLookup.GetResult(record));
+        Assert.EndsWith(" 2 ABCD", DNSLookup.GetResult(record));
+    }
+
+    [Fact]
+    public void QueryTypes_ContainSecurityAndServiceTypes()
+    {
+        Assert.Contains(QueryType.DS, DNSLookup.QueryTypes);
+        Assert.Contains(QueryType.NAPTR, DNSLookup.QueryTypes);
+        Assert.Contains(QueryType.SSHFP, DNSLookup.QueryTypes);
+        Assert.Contains(QueryType.TLSA, DNSLookup.QueryTypes);
+    }
 }
