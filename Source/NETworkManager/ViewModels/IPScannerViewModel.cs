@@ -934,60 +934,6 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
     }
 
     /// <summary>
-    /// Gets the command to redirect the selected host to another application.
-    /// </summary>
-    public ICommand RedirectDataToApplicationCommand => new RelayCommand(RedirectDataToApplicationAction);
-
-    private void RedirectDataToApplicationAction(object name)
-    {
-        if (name is not ApplicationName applicationName)
-            return;
-
-        NavigationManager.Open(new ApplicationRequest(applicationName) { Target = GetSelectedHost() });
-    }
-
-    /// <summary>
-    /// Gets the host of the selected result for other tools: the DNS hostname, otherwise the IP address. Not a NetBIOS
-    /// name (shown as fallback), it may not be resolvable via DNS in the other tool.
-    /// </summary>
-    /// <returns>DNS hostname or IP address.</returns>
-    private string GetSelectedHost()
-    {
-        return !string.IsNullOrEmpty(SelectedResult.DNSHostname)
-            ? SelectedResult.DNSHostname
-            : SelectedResult.PingInfo.IPAddress.ToString();
-    }
-
-    /// <summary>
-    /// Gets the command to open the selected host in the Web Console (https / http depending on the open ports).
-    /// </summary>
-    public ICommand OpenWebConsoleCommand => new RelayCommand(_ => OpenWebConsoleAction());
-
-    private void OpenWebConsoleAction()
-    {
-        // The port and scheme of the web page whose title was read
-        if (Uri.TryCreate(SelectedResult.WebURL, UriKind.Absolute, out var webURL))
-        {
-            NavigationManager.Open(new ApplicationRequest(ApplicationName.WebConsole)
-            {
-                Target = WebConsoleUrlHelper.CreateUrl(GetSelectedHost(), webURL.Port, webURL.Scheme)
-            });
-
-            return;
-        }
-
-        // Ports may still be scanned - then http on the default port
-        var openPorts = SelectedResult.IsPortScanPending
-            ? []
-            : SelectedResult.Ports.Where(x => x.State == PortState.Open).Select(x => x.Port);
-
-        NavigationManager.Open(new ApplicationRequest(ApplicationName.WebConsole)
-        {
-            Target = WebConsoleUrlHelper.CreateUrl(GetSelectedHost(), openPorts)
-        });
-    }
-
-    /// <summary>
     /// Gets the command to wake up the selected host (sends the magic packet to its MAC address).
     /// </summary>
     public ICommand WakeOnLANCommand => new RelayCommand(_ => WakeOnLANAction());
@@ -995,46 +941,6 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
     private void WakeOnLANAction()
     {
         NavigationManager.Open(new WakeOnLANRequest { Target = SelectedResult.MACAddress });
-    }
-
-    /// <summary>
-    /// Gets the command to perform a DNS lookup for the selected IP address.
-    /// </summary>
-    public ICommand PerformDNSLookupIPAddressCommand => new RelayCommand(_ => PerformDNSLookupIPAddressAction());
-
-    private void PerformDNSLookupIPAddressAction()
-    {
-        NavigationManager.Open(new DNSLookupRequest { Target = SelectedResult.PingInfo.IPAddress.ToString() });
-    }
-
-    /// <summary>
-    /// Gets the command to perform a DNS lookup for the selected hostname.
-    /// </summary>
-    public ICommand PerformDNSLookupHostnameCommand => new RelayCommand(_ => PerformDNSLookupHostnameAction());
-
-    private void PerformDNSLookupHostnameAction()
-    {
-        NavigationManager.Open(new DNSLookupRequest { Target = SelectedResult.DNSHostname });
-    }
-
-    /// <summary>
-    /// Gets the command to query the registration data of the selected IP address via RDAP.
-    /// </summary>
-    public ICommand PerformRDAPQueryIPAddressCommand => new RelayCommand(_ => PerformRDAPQueryIPAddressAction());
-
-    private void PerformRDAPQueryIPAddressAction()
-    {
-        NavigationManager.Open(new RDAPRequest { Target = SelectedResult.PingInfo.IPAddress.ToString() });
-    }
-
-    /// <summary>
-    /// Gets the command to query the registration data of the selected hostname (its registered domain) via RDAP.
-    /// </summary>
-    public ICommand PerformRDAPQueryHostnameCommand => new RelayCommand(_ => PerformRDAPQueryHostnameAction());
-
-    private void PerformRDAPQueryHostnameAction()
-    {
-        NavigationManager.Open(new RDAPRequest { Target = SelectedResult.DNSHostname });
     }
 
     /// <summary>

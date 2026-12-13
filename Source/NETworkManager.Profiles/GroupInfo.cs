@@ -1,4 +1,5 @@
-﻿using NETworkManager.Models.Network;
+﻿using DnsClient;
+using NETworkManager.Models.Network;
 using NETworkManager.Models.PowerShell;
 using NETworkManager.Models.PuTTY;
 using NETworkManager.Models.RemoteDesktop;
@@ -84,6 +85,8 @@ public class GroupInfo
         DNSLookup_OverrideDNSServer = group.DNSLookup_OverrideDNSServer;
         DNSLookup_DNSServer = group.DNSLookup_DNSServer;
         DNSLookup_DNSServerInput = group.DNSLookup_DNSServerInput;
+        DNSLookup_OverrideQueryType = group.DNSLookup_OverrideQueryType;
+        DNSLookup_QueryType = group.DNSLookup_QueryType;
 
         // Remote Desktop
         RemoteDesktop_UseCredentials = group.RemoteDesktop_UseCredentials;
@@ -357,6 +360,17 @@ public class GroupInfo
     ///     <see cref="ProfileInfo.DNSLookup_DNSServerInput" />.
     /// </summary>
     public string DNSLookup_DNSServerInput { get; set; }
+
+    /// <summary>
+    ///     The profiles of the group with hostnames use <see cref="DNSLookup_QueryType" /> (profiles with IP addresses
+    ///     keep PTR, a profile with its own type keeps it).
+    /// </summary>
+    public bool DNSLookup_OverrideQueryType { get; set; }
+
+    /// <summary>
+    ///     Query type for the profiles of the group with hostnames (never PTR).
+    /// </summary>
+    public QueryType DNSLookup_QueryType { get; set; } = QueryType.A;
 
     public bool RemoteDesktop_UseCredentials { get; set; }
     public string RemoteDesktop_Username { get; set; }

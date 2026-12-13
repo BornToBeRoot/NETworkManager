@@ -7,6 +7,30 @@ namespace NETworkManager.Utilities;
 public static class StringHelper
 {
     /// <summary>
+    ///     Gets the first lines of a text (e.g. a status message with one line per error), the others are hidden.
+    /// </summary>
+    /// <param name="text">Text, may be null.</param>
+    /// <param name="maxLines">Maximum number of lines, 0 or less for all lines.</param>
+    /// <param name="hiddenLines">Number of hidden lines.</param>
+    /// <returns>The first lines (all if there are not more than <paramref name="maxLines" />).</returns>
+    public static string GetFirstLines(string text, int maxLines, out int hiddenLines)
+    {
+        hiddenLines = 0;
+
+        if (string.IsNullOrEmpty(text) || maxLines <= 0)
+            return text;
+
+        var lines = text.Split('\n');
+
+        if (lines.Length <= maxLines)
+            return text;
+
+        hiddenLines = lines.Length - maxLines;
+
+        return string.Join('\n', lines.Take(maxLines)).TrimEnd('\r');
+    }
+
+    /// <summary>
     ///     Method to remove whitespaces from a string.
     /// </summary>
     /// <param name="input">Text with whitespaces.</param>

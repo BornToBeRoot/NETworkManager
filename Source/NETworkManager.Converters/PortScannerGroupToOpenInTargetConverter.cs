@@ -1,26 +1,31 @@
-﻿using System;
+using System;
 using System.Globalization;
+using System.Linq;
 using System.Windows.Data;
+using NETworkManager.Models;
+using NETworkManager.Models.Network;
 
 namespace NETworkManager.Converters;
 
 /// <summary>
-///     Convert a hostname to <see cref="bool" />: true if it has a domain (e.g. "server01.borntoberoot.net"), false for
-///     a single label like a NetBIOS name ("SERVER01").
+///     Convert the group of a host in the Port Scanner (<see cref="CollectionViewGroup" /> of
+///     <see cref="PortScannerPortInfo" />) to its <see cref="OpenInTarget" /> ("Open in" menu of the group header).
 /// </summary>
-public sealed class HostnameHasDomainToBooleanConverter : IValueConverter
+public sealed class PortScannerGroupToOpenInTargetConverter : IValueConverter
 {
     /// <summary>
-    ///     Convert a hostname to <see cref="bool" />.
+    ///     Convert the group of a host to its <see cref="OpenInTarget" />.
     /// </summary>
-    /// <param name="value">Hostname as <see cref="string" />.</param>
+    /// <param name="value">Group as <see cref="CollectionViewGroup" />.</param>
     /// <param name="targetType"></param>
     /// <param name="parameter"></param>
     /// <param name="culture"></param>
-    /// <returns>True if the hostname has a domain, otherwise false.</returns>
+    /// <returns>Host of the group, null if it has no ports.</returns>
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
-        return value is string hostname && hostname.Trim('.').Contains('.');
+        return value is CollectionViewGroup group
+            ? PortScannerPortInfo.GetOpenInTarget(group.Items.OfType<PortScannerPortInfo>().ToList())
+            : null;
     }
 
     /// <summary>

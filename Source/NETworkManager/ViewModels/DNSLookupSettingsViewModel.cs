@@ -140,25 +140,6 @@ public class DNSLookupSettingsViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether to use cache.
-    /// </summary>
-    public bool UseCache
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-            if (!_isLoading)
-                SettingsManager.Current.DNSLookup_UseCache = value;
-
-            field = value;
-            OnPropertyChanged();
-        }
-    }
-
-    /// <summary>
     /// Gets the list of available query classes.
     /// </summary>
     public List<QueryClass> QueryClasses { get; private set; }
@@ -239,6 +220,63 @@ public class DNSLookupSettingsViewModel : ViewModelBase
         }
     }
 
+    /// <summary>
+    /// Gets or sets a value indicating whether a notification is shown when a repeated lookup found changes.
+    /// </summary>
+    public bool ShowNotificationPopup
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.DNSLookup_ShowNotificationPopup = value;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether a sound is played when a repeated lookup found changes.
+    /// </summary>
+    public bool NotificationSound
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.DNSLookup_NotificationSound = value;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets the seconds until the notification is closed.
+    /// </summary>
+    public int NotificationCloseTime
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.DNSLookup_NotificationCloseTime = value;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
     #endregion
 
     #region Constructor, load settings
@@ -277,12 +315,14 @@ public class DNSLookupSettingsViewModel : ViewModelBase
         UseCustomDNSSuffix = SettingsManager.Current.DNSLookup_UseCustomDNSSuffix;
         CustomDNSSuffix = SettingsManager.Current.DNSLookup_CustomDNSSuffix;
         Recursion = SettingsManager.Current.DNSLookup_Recursion;
-        UseCache = SettingsManager.Current.DNSLookup_UseCache;
         QueryClasses = [.. Enum.GetValues<QueryClass>().OrderBy(x => x.ToString())];
         QueryClass = QueryClasses.First(x => x == SettingsManager.Current.DNSLookup_QueryClass);
         UseTCPOnly = SettingsManager.Current.DNSLookup_UseTCPOnly;
         Retries = SettingsManager.Current.DNSLookup_Retries;
         Timeout = SettingsManager.Current.DNSLookup_Timeout;
+        ShowNotificationPopup = SettingsManager.Current.DNSLookup_ShowNotificationPopup;
+        NotificationSound = SettingsManager.Current.DNSLookup_NotificationSound;
+        NotificationCloseTime = SettingsManager.Current.DNSLookup_NotificationCloseTime;
     }
 
     #endregion
@@ -305,7 +345,7 @@ public class DNSLookupSettingsViewModel : ViewModelBase
     /// <summary>
     /// Gets the command to edit a DNS server.
     /// </summary>
-    public ICommand EditDNSServerCommand => new RelayCommand(_ => EditDNSServerAction());
+    public ICommand EditDNSServerCommand => new RelayCommand(_ => EditDNSServerAction(), DNSServerSelected_CanExecute);
 
     /// <summary>
     /// Action to edit a DNS server.
@@ -318,7 +358,15 @@ public class DNSLookupSettingsViewModel : ViewModelBase
     /// <summary>
     /// Gets the command to delete a DNS server.
     /// </summary>
-    public ICommand DeleteDNSServerCommand => new RelayCommand(_ => DeleteDNSServerAction());
+    public ICommand DeleteDNSServerCommand => new RelayCommand(_ => DeleteDNSServerAction(), DNSServerSelected_CanExecute);
+
+    /// <summary>
+    /// Checks if a DNS server is selected (edit / delete, also with F2 / Del in an empty list).
+    /// </summary>
+    private bool DNSServerSelected_CanExecute(object parameter)
+    {
+        return SelectedDNSServer != null;
+    }
 
     /// <summary>
     /// Action to delete a DNS server.
@@ -385,6 +433,9 @@ public class DNSLookupSettingsViewModel : ViewModelBase
 
             SettingsManager.Current.DNSLookup_DNSServers.Remove(dnsServer);
             SettingsManager.Current.DNSLookup_DNSServers.Add(editedDNSServer);
+
+            // The last used DNS server input (new tabs) and the host history follow a rename
+            ReplaceDNSServerName(dnsServer.Name, editedDNSServer.Name);
         }, _ =>
         {
             childWindow.IsOpen = false;
@@ -407,16 +458,63 @@ public class DNSLookupSettingsViewModel : ViewModelBase
     /// </summary>
     private async Task DeleteDNSServer()
     {
+        var dnsServer = SelectedDNSServer;
+
         var result = await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow,
             Strings.DeleteDNSServer,
-            Strings.DeleteDNSServerMessage,
+            Strings.DeleteDNSServerMessage + Environment.NewLine + Environment.NewLine +
+            DialogHelper.FormatItemList([dnsServer.Name]),
             ChildWindowIcon.Info,
             Strings.Delete);
 
         if (!result)
             return;
 
-        SettingsManager.Current.DNSLookup_DNSServers.Remove(SelectedDNSServer);
+        SettingsManager.Current.DNSLookup_DNSServers.Remove(dnsServer);
+
+        // The deleted DNS server is removed from the last used DNS server input (new tabs) and the host history, see
+        // DNSLookupViewModel
+        ReplaceDNSServerName(dnsServer.Name, null);
+    }
+
+    /// <summary>
+    /// Replaces the name of a DNS server in the last used DNS server input and in the DNS servers of the host history
+    /// (otherwise an old name would be looked up as a hostname).
+    /// </summary>
+    /// <param name="oldName">Old name of the DNS server.</param>
+    /// <param name="newName">New name, null if the DNS server was deleted.</param>
+    private static void ReplaceDNSServerName(string oldName, string newName)
+    {
+        SettingsManager.Current.DNSLookup_SelectedDNSServer_v2 = NamedReferenceInput.ReplaceName(
+            SettingsManager.Current.DNSLookup_SelectedDNSServer_v2, oldName, newName);
+
+        foreach (var entry in SettingsManager.Current.DNSLookup_HostHistoryOptions)
+            entry.DNSServer = NamedReferenceInput.ReplaceName(entry.DNSServer, oldName, newName);
+
+        // History of the DNS server input (e.g. "Cloudflare; 9.9.9.9"): an entry that is empty now, a single DNS
+        // server name (the list shows it) or a duplicate is removed
+        var history = SettingsManager.Current.DNSLookup_DNSServerHistory;
+        List<string> entries = [];
+
+        foreach (var entry in history)
+        {
+            var newEntry = NamedReferenceInput.ReplaceName(entry, oldName, newName);
+
+            if (string.IsNullOrWhiteSpace(newEntry) ||
+                DNSServer.FindByName(SettingsManager.Current.DNSLookup_DNSServers, newEntry) != null ||
+                entries.Contains(newEntry, StringComparer.OrdinalIgnoreCase))
+                continue;
+
+            entries.Add(newEntry);
+        }
+
+        if (entries.SequenceEqual(history))
+            return;
+
+        history.Clear();
+
+        foreach (var entry in entries)
+            history.Add(entry);
     }
 
     #endregion

@@ -57,10 +57,9 @@ Release date: **xx.xx.2026**
 
 ## Improvements
 
+- Long status messages (e.g. one error per host or DNS server) show the first 5 lines and a **Show x more** link instead of pushing the results out of the view. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
 - A URL pasted or dropped into a host input (tools, connect dialogs, profiles, hosts file entries) is converted to its host, e.g. `https://borntoberoot.net/docs` → `borntoberoot.net`. The run command does the same for commands that take a host (e.g. `trace https://borntoberoot.net/docs`). [#3759](https://github.com/BornToBeRoot/NETworkManager/pull/3759)
 - Chevrons of collapsible sections and rows point right when collapsed and down when expanded (before: up / down). [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
-- **IP Scanner**, **Port Scanner**, **WiFi** and **Ping Monitor** show their counters next to the result header (on a second line only if the window is too narrow), so the list gets more room; **Automatically scan every** / **Automatically update every** are now **Scan every** / **Update every**. In the **Ping Monitor**, a click on a counter (e.g. **● 1 Down**) shows / hides the hosts with this status (replaces the **Up** / **Down** / **Paused** checkboxes). [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
-- **IP Scanner**, **Port Scanner** and **WiFi** use the calmer list design of the Traceroute (no grid lines, a line below each row, in the **Port Scanner** each host is a section with its ports below, without repeating the IP address and hostname in every row; a column sorts the ports of each host). In the **IP Scanner**, **Expand all** / **Collapse all** in the context menu show or hide the details of all hosts; **Expand host view** now applies to new hosts. [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
 
 **Network Interface**
 
@@ -70,6 +69,8 @@ Release date: **xx.xx.2026**
 
 **WiFi**
 
+- The counters are shown next to the result header (on a second line only if the window is too narrow), so the list gets more room; **Automatically update every** is now **Update every**. [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
+- The list uses the calmer design of the Traceroute (no grid lines, a line below each row). [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
 - **Signal strength** with a status dot, like the WiFi widget, and a new column **Link speed** (also in the export). See [Columns](../application/wifi.md#columns). [#3750](https://github.com/BornToBeRoot/NETworkManager/pull/3750)
 - **Network connections...** button when no WiFi adapter was found. [daa27ab](https://github.com/BornToBeRoot/NETworkManager/commit/daa27ab438be4680ceb5b264b4a53d6e8ab4570b)
 
@@ -90,11 +91,18 @@ Release date: **xx.xx.2026**
 
 - The countdown moves smoothly, and the status window no longer grows and moves after it opened. [#3734](https://github.com/BornToBeRoot/NETworkManager/pull/3734)
 
+**IP Scanner**
+
+- The counters are shown next to the result header (on a second line only if the window is too narrow), so the list gets more room; **Automatically scan every** is now **Scan every**. [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
+- The list uses the calmer design of the Traceroute (no grid lines, a line below each row); **Expand all** / **Collapse all** in the context menu show or hide the details of all hosts, and **Expand host view** now applies to new hosts. [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
+- The context menu opens a host in all other tools with **Open in** (e.g. IP Geolocation, SNMP); **DNS Lookup** and **RDAP** use the IP address or the hostname. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+
 **Ping Monitor**
 
+- The counters are shown next to the result header (on a second line only if the window is too narrow), so the list gets more room; a click on a counter (e.g. **● 1 Down**) shows / hides the hosts with this status (replaces the **Up** / **Down** / **Paused** checkboxes). [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
 - New header **Monitored hosts**: show only the hosts that are up / down / paused, search, actions for the shown hosts, and a summary (`12 Hosts · ● 10 Up · ● 1 Down · ● 1 Paused`), also in every group header. See [Monitored hosts](../application/ping-monitor.md#monitored-hosts). [#3753](https://github.com/BornToBeRoot/NETworkManager/pull/3753)
 - Status changes of several hosts within one second (e.g. an uplink outage) are shown as one notification. See [Notifications](../application/ping-monitor.md#notifications). [#3753](https://github.com/BornToBeRoot/NETworkManager/pull/3753)
-- New context menu actions: **Pause** / **Resume**, **Close** and open the host in other tools (e.g. Port Scanner, Remote Desktop, PuTTY). The group actions also open with a right-click on the group header. See [Context menu](../application/ping-monitor.md#context-menu). [#3753](https://github.com/BornToBeRoot/NETworkManager/pull/3753)
+- New context menu actions: **Pause** / **Resume**, **Close** and **Open in** to open the host in all other tools (e.g. Port Scanner, Remote Desktop, IP Geolocation, SNMP). The group actions also open with a right-click on the group header. See [Context menu](../application/ping-monitor.md#context-menu). [#3753](https://github.com/BornToBeRoot/NETworkManager/pull/3753) [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
 - The tooltip of the counters and **Copy** show the minimum / average / maximum round-trip time and the jitter. [#3753](https://github.com/BornToBeRoot/NETworkManager/pull/3753)
 - A host that is already monitored in the same group is not added again. [#3753](https://github.com/BornToBeRoot/NETworkManager/pull/3753)
 - A host selected from the history gets the protocol and port it was last added with. [#3756](https://github.com/BornToBeRoot/NETworkManager/pull/3756)
@@ -102,15 +110,33 @@ Release date: **xx.xx.2026**
 
 **Port Scanner**
 
+- The counters are shown next to the result header (on a second line only if the window is too narrow), so the list gets more room; **Automatically scan every** is now **Scan every**. [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
+- The list uses the calmer design of the Traceroute: each host is a section with its ports below, without repeating the IP address and hostname in every row; a column sorts the ports of each host. [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
+- The context menu opens a host in all other tools with **Open in** (e.g. IP Geolocation, SNMP); **DNS Lookup** and **RDAP** use the IP address or the hostname. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
 - A new tab starts with the last scanned ports, and a host selected from the history gets the ports it was last scanned with. See [Ports](../application/port-scanner.md#ports). [#3756](https://github.com/BornToBeRoot/NETworkManager/pull/3756)
 
 **Traceroute**
 
+- The context menu opens a hop in all other tools with **Open in** (e.g. IP Geolocation, SNMP); **DNS Lookup** and **RDAP** use the IP address or the hostname. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
 - New setting **Don't fragment** (enabled by default, like before): disabled, a buffer larger than the MTU of a link is fragmented instead of ending the trace with "Packet too big" (IPv4 only). See [Don't fragment](../application/traceroute.md#dont-fragment) [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
 
 **Whois**
 
 - A subdomain (e.g. `www.borntoberoot.net`) is queried as its registered domain (`borntoberoot.net`), like in RDAP, since Whois servers only know registered domains. [#3759](https://github.com/BornToBeRoot/NETworkManager/pull/3759)
+
+**DNS Lookup**
+
+- A running lookup can be canceled (**Cancel** or `Esc`), and many hosts are queried in parallel without blocking the application. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- Removed the setting **Use cache**: it had no effect, every lookup asks the DNS server. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- New installations look up `A` records by default instead of `ANY`, which many DNS servers no longer answer with all records (RFC 8482). [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- Results of a DNS server that doesn't answer the query for its own name (e.g. an authoritative name server) are shown up to 6 seconds earlier. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- The results are grouped by DNS server and host in the list design of the other tools, with the number of records and errors, a search and copy of several records, the DNS server or the host. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- A host selected from the history gets the DNS server and type it was last looked up with. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- New record types `DS`, `NAPTR`, `SSHFP` and `TLSA` (also in profiles and the run command). [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- Groups can set the type for their profiles with hostnames, like the DNS server (profiles with IP addresses keep `PTR`). See [Group](../application/dns-lookup.md#type-1). [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- The host a record points to (e.g. the address of an `A` record, the mail server of an `MX` record) can be opened in other tools with **Open in** in the context menu. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- Every query shows its status, response code and response time, and each DNS server shows how many queries it answered with the average and maximum response time; errors (e.g. `NXDOMAIN`, timeouts) are shown in the list instead of below the input. The export has the new columns `Query`, `Status`, `ResponseCode` and `ResponseTime`. See [DNS Lookup](../application/dns-lookup.md) [#3738](https://github.com/BornToBeRoot/NETworkManager/issues/3738) [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- The lookup can be repeated automatically (**Query every**, from 15 seconds) and shows the records that are new or gone since the previous lookup (e.g. to wait until a changed DNS record is propagated), optionally with a notification. See [Repeat the lookup](../application/dns-lookup.md#repeat-the-lookup) [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
 
 ## Bug Fixes
 
@@ -125,7 +151,6 @@ Release date: **xx.xx.2026**
 
 - Fixed several problems when dragging tabs, e.g. a tab and its session being lost, a crash, wrong drop positions with display scaling, and embedded windows covering the drop zones. [#3717](https://github.com/BornToBeRoot/NETworkManager/pull/3717)
 - The tab headers show the focus ring of the application, and the tabs no longer slide while dragging if animations are disabled. [#3717](https://github.com/BornToBeRoot/NETworkManager/pull/3717)
-- Fixed a tab without title when a tool (Traceroute, DNS Lookup, IP Geolocation, RDAP, SNMP, Whois) was opened with an empty host, e.g. from a profile. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
 
 **Network Interface**
 
@@ -142,11 +167,12 @@ Release date: **xx.xx.2026**
 - Fixed the speed test running endlessly after the connection was lost, ending after a single failed request or without ISP information, jumping download values, and `Enter` / `Esc` starting / stopping it. [#3740](https://github.com/BornToBeRoot/NETworkManager/pull/3740) [#3741](https://github.com/BornToBeRoot/NETworkManager/pull/3741)
 - Fixed the IP geolocation and DNS resolver widgets showing old or empty values (e.g. after a network change or enabling the check), no or English error messages, and a refresh button that stayed disabled. [#3741](https://github.com/BornToBeRoot/NETworkManager/pull/3741)
 
-**IP Geolocation and Traceroute (ip-api.com)**
+**IP Geolocation**
 
-- Fixed the IP Geolocation tab getting stuck after an error or the rate limit. [#3741](https://github.com/BornToBeRoot/NETworkManager/pull/3741)
-- Fixed requests waiting up to 100 seconds (now 10 seconds), a wrong rate limit time, errors behind a proxy, empty answers shown as results, and English error texts (in the Traceroute once per hop). [#3741](https://github.com/BornToBeRoot/NETworkManager/pull/3741)
+- Fixed the tab getting stuck after an error or the rate limit. [#3741](https://github.com/BornToBeRoot/NETworkManager/pull/3741)
+- Fixed requests to ip-api.com waiting up to 100 seconds (now 10 seconds), a wrong rate limit time, errors behind a proxy, empty answers shown as results, and English error texts. [#3741](https://github.com/BornToBeRoot/NETworkManager/pull/3741)
 - Fixed the offset being shown as `-/-` for UTC+0, and IP addresses without a geolocation (e.g. private ones) shown as an empty result instead of the reason. [#3741](https://github.com/BornToBeRoot/NETworkManager/pull/3741)
+- Fixed a tab without title when the tool was opened with an empty host, e.g. from a profile. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
 
 **Status window**
 
@@ -155,6 +181,7 @@ Release date: **xx.xx.2026**
 
 **Ping Monitor**
 
+- Fixed a port profile of a shared profile file being lost when a profile or group was edited on a computer that doesn't have it. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
 - Hosts are pinged asynchronously: many hosts are added quickly, the application stays responsive and **Pause** reacts immediately. [#3753](https://github.com/BornToBeRoot/NETworkManager/pull/3753)
 - Fixed a host stopping for good after three errors (e.g. a disabled adapter or VPN): it is counted as lost and pinged again until it replies. [#3753](https://github.com/BornToBeRoot/NETworkManager/pull/3753)
 - Fixed the history of a host growing without limit: it is kept for [History (hours)](../application/ping-monitor.md#history-hours) (default 12). [#3753](https://github.com/BornToBeRoot/NETworkManager/pull/3753)
@@ -162,12 +189,47 @@ Release date: **xx.xx.2026**
 - A new host is shown as pending until its status is known, instead of down. A lost ping shows `-/-` instead of `0 ms`. [#3753](https://github.com/BornToBeRoot/NETworkManager/pull/3753)
 - A typed hostname is kept instead of being replaced by its DNS name (PTR). [#3753](https://github.com/BornToBeRoot/NETworkManager/pull/3753)
 
+**Port Scanner**
+
+- Fixed a port profile of a shared profile file being lost when a profile or group was edited on a computer that doesn't have it. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+
 **Traceroute**
 
+- Fixed requests to ip-api.com waiting up to 100 seconds (now 10 seconds), a wrong rate limit time, errors behind a proxy and English error texts (once per hop). [#3741](https://github.com/BornToBeRoot/NETworkManager/pull/3741)
+- Fixed a tab without title when the tool was opened with an empty host, e.g. from a profile. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
 - Fixed the application closing when a hop without reply was opened in another tool or looked up via DNS, and wrong values copied for the region, hosting, proxy and mobile. Copy items without a value (e.g. a timed out hop) are disabled, hops without geolocation no longer show "No" for hosting, proxy and mobile. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
 - The map draws the known path with solid arrows and gaps (hops without geolocation) with dashed gray ones, new hops fade in, and IP address and hostname are shown in the mono font; the setting **Check IP geolocation** explains which data is sent to ip-api.com. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
 - Fixed the **Trace** button staying disabled after **Cancel**, **Cancel** taking up to several seconds, and a single failed ping ending the trace; the reason of an error is shown. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
 - A "destination unreachable" or "packet too big" answer ends the trace at this hop with the reason (like `tracert`) instead of continuing to the maximum number of hops, and hops no longer wait for ip-api.com after it failed once. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
+
+**DNS Lookup**
+
+- Fixed a tab without title when the tool was opened with an empty host, e.g. from a profile. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
+- Fixed a DNS server of a shared profile file being lost when a profile or group was edited on a computer that doesn't have it. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- Fixed records of some types (e.g. `HTTPS`, `HINFO`, `RRSIG`) being dropped without a message, so a lookup could end with an empty result; they are shown with their data now, in the order of the answer. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- Fixed the lookup getting stuck (no **Query** button, read-only input) after an unexpected error, e.g. when the DNS servers of Windows couldn't be read; the error is shown. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- Fixed records and errors of a lookup appearing in the next lookup when it was started right away. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- Fixed a hostname opened from another tool or the run command (e.g. `dns borntoberoot.net`) not being looked up when `PTR` was the last used type; it is looked up with `A`. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- Fixed an empty entry in the host input (e.g. a trailing `;`) being looked up as the root zone `.`. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- The DNS server and the type can no longer be changed while a lookup runs, like the host. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- Fixed the DNS server input becoming invalid (no **Query** button) after the selected DNS server was renamed or deleted in the settings; open tabs, new tabs and the history follow a rename, a deleted DNS server is removed from them. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- Fixed an error when **Edit** (`F2`) or **Delete** (`Del`) was used without a selected DNS server in the settings; the delete confirmation names the DNS server. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- Errors are shown in the language of the application with the response code of the DNS server (e.g. `NXDOMAIN`, `SERVFAIL`) instead of English messages of the DNS library. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- Fixed the results being shown in a different order with every lookup: DNS servers and hosts are shown in the order of the input, records in the order of the answer, and sorting a column only sorts the records of each host. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- Fixed `TXT` records that are split into several strings (e.g. DKIM keys) being shown with `, ` in between, the same DNS server being queried twice (e.g. `dns.google; 8.8.8.8`), and a lookup with the DNS servers of Windows ending without a message when none is configured. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+- `SOA` records are shown with the serial and the timers (like a zone file), so a changed serial is shown as a change. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
+
+**RDAP**
+
+- Fixed a tab without title when the tool was opened with an empty host, e.g. from a profile. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
+
+**SNMP**
+
+- Fixed a tab without title when the tool was opened with an empty host, e.g. from a profile. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
+
+**Whois**
+
+- Fixed a tab without title when the tool was opened with an empty host, e.g. from a profile. [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
 
 **About**
 

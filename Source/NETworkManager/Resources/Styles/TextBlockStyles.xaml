@@ -142,11 +142,14 @@
     </Style>
 
     <!-- Status message of a tool (icons:StatusMessageText): icon (16) + text in the color of the level - info gray,
-         success green, warning yellow, error red. Implicit style -->
+         success green, warning yellow, error red. More than MaxLines (5) lines: "Show x more" / "Show less" link.
+         Implicit style -->
     <Style x:Key="DefaultStatusMessageText" TargetType="{x:Type icons:StatusMessageText}">
         <Setter Property="Focusable" Value="False" />
         <Setter Property="IsTabStop" Value="False" />
         <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray3}" />
+        <Setter Property="ShowMoreTextFormat" Value="{x:Static localization:Strings.ShowXMore}" />
+        <Setter Property="ShowLessText" Value="{x:Static localization:Strings.ShowLess}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type icons:StatusMessageText}">
@@ -161,10 +164,23 @@
                                           Foreground="{TemplateBinding Foreground}"
                                           VerticalAlignment="Top"
                                           Margin="0,2,8,0" />
-                        <TextBlock Grid.Column="1"
-                                   Text="{TemplateBinding Text}"
-                                   Foreground="{TemplateBinding Foreground}"
-                                   Style="{StaticResource WrapTextBlock}" />
+                        <StackPanel Grid.Column="1">
+                            <!-- Long messages (e.g. one error per host) are limited to MaxLines, expanded they scroll -->
+                            <ScrollViewer MaxHeight="300"
+                                          VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                          Focusable="False">
+                                <TextBlock Text="{TemplateBinding DisplayText}"
+                                           Foreground="{TemplateBinding Foreground}"
+                                           Style="{StaticResource WrapTextBlock}" />
+                            </ScrollViewer>
+                            <TextBlock x:Name="ExpandLink" Margin="0,4,0,0"
+                                       Style="{StaticResource DefaultTextBlock}">
+                                <Hyperlink Command="{Binding ToggleExpandedCommand, RelativeSource={RelativeSource TemplatedParent}}"
+                                           Style="{StaticResource LinkHyperlink}">
+                                    <Run Text="{Binding LinkText, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}" />
+                                </Hyperlink>
+                            </TextBlock>
+                        </StackPanel>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="Level" Value="Success">
@@ -175,6 +191,9 @@
                         </Trigger>
                         <Trigger Property="Level" Value="Error">
                             <Setter TargetName="Icon" Property="Kind" Value="CircleAlert" />
+                        </Trigger>
+                        <Trigger Property="LinkText" Value="{x:Null}">
+                            <Setter TargetName="ExpandLink" Property="Visibility" Value="Collapsed" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

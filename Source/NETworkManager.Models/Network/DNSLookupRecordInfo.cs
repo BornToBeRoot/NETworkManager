@@ -70,6 +70,59 @@ public class DNSLookupRecordInfo
     public string NameServerHostName { get; set; }
 
     /// <summary>
+    ///     DNS server as entered with its port (e.g. "dns.google:53"), null if it was entered as IP address (or the DNS
+    ///     servers of Windows are used). A hostname may resolve to another IP address with every lookup, the lookups are
+    ///     compared by it (see <see cref="DNSLookupResultComparer" />).
+    /// </summary>
+    public string NameServerInput { get; set; }
+
+    /// <summary>
+    ///     Query (host) the record was received for, e.g. "www.example.com" for its CNAME and the A record of the target.
+    /// </summary>
+    public string Query { get; init; }
+
+    /// <summary>
+    ///     Position of the DNS server in the input (order of the groups).
+    /// </summary>
+    public int ServerIndex { get; init; }
+
+    /// <summary>
+    ///     Position of the query in the host input (order of the queries of a DNS server).
+    /// </summary>
+    public int QueryIndex { get; init; }
+
+    /// <summary>
+    ///     Group of the query in the result (the same query of another DNS server is another group).
+    /// </summary>
+    public string QueryGroup => $"{ServerIndex}:{QueryIndex}";
+
+    /// <summary>
+    ///     Position of the record in the answer of the DNS server (e.g. a CNAME before the address it points to).
+    /// </summary>
+    public int RecordIndex { get; init; }
+
+    /// <summary>
+    ///     Response of the DNS server the record is part of (status, response code and time of the query).
+    /// </summary>
+    public DNSLookupResponseInfo Response { get; init; }
+
+    /// <summary>
+    ///     Change since the previous lookup of the same input (see <see cref="DNSLookupResultComparer" />).
+    /// </summary>
+    public DNSLookupRecordChange Change { get; set; }
+
+    /// <summary>
+    ///     False for the row of a query without records (e.g. NXDOMAIN, timeout): only the query and its response.
+    /// </summary>
+    public bool IsRecord => RecordType != null;
+
+    /// <summary>
+    ///     Host the record points to (e.g. the address of an A record, the exchange of an MX record) for the "Open in"
+    ///     menu, null for other records (e.g. TXT).
+    /// </summary>
+    public OpenInTarget OpenInTarget => OpenInTarget.FromHost(DNSLookup.GetRecordTarget(RecordType, Result));
+
+    /// <summary>
     ///     Hostname (if available) or/and IP address with port of the name server that provided the result.
     /// </summary>
     public string NameServerAsString => string.IsNullOrEmpty(NameServerHostName)

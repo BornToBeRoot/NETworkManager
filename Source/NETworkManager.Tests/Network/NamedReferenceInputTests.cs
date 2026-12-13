@@ -92,4 +92,48 @@ public class NamedReferenceInputTests
         Assert.False(NamedReferenceInput.TryDecodeReferences(inputWithReferences, Items, out var input));
         Assert.Null(input);
     }
+
+    [Theory]
+    [InlineData("Cloudflare", "Cloudflare", "CF", "CF")]
+    [InlineData("cloudflare ; 9.9.9.9", "Cloudflare", "CF", "CF; 9.9.9.9")]
+    [InlineData("Google Public DNS;Cloudflare", "Cloudflare", "CF", "Google Public DNS; CF")]
+    // Not in the input: unchanged (also the format)
+    [InlineData("Google Public DNS;9.9.9.9", "Cloudflare", "CF", "Google Public DNS;9.9.9.9")]
+    // Only whole entries
+    [InlineData("Cloudflare Family", "Cloudflare", "CF", "Cloudflare Family")]
+    // Deleted (no new name): removed
+    [InlineData("Cloudflare; 9.9.9.9", "Cloudflare", null, "9.9.9.9")]
+    [InlineData("Cloudflare", "Cloudflare", null, "")]
+    [InlineData(null, "Cloudflare", "CF", null)]
+    public void ReplaceName(string input, string oldName, string newName, string expected)
+    {
+        Assert.Equal(expected, NamedReferenceInput.ReplaceName(input, oldName, newName));
+    }
+
+    private static (string, string) EncodeForTest(string input) => ($"encoded {input}", null);
+
+    [Fact]
+    public void EncodeOrKeep_UnchangedInputKeepsSavedReference()
+    {
+        var unresolved = new NamedReferenceInput.Unresolved<string>("10.0.0.1", "10.0.0.1", "{11111111-1111-1111-1111-111111111111}");
+
+        Assert.Equal(("10.0.0.1", "{11111111-1111-1111-1111-111111111111}"),
+            NamedReferenceInput.Unresolved<string>.EncodeOrKeep(unresolved, " 10.0.0.1 ", EncodeForTest));
+    }
+
+    [Fact]
+    public void EncodeOrKeep_ChangedInputIsEncoded()
+    {
+        var unresolved = new NamedReferenceInput.Unresolved<string>("10.0.0.1", "10.0.0.1", "{11111111-1111-1111-1111-111111111111}");
+
+        Assert.Equal(("encoded 10.0.0.2", null),
+            NamedReferenceInput.Unresolved<string>.EncodeOrKeep(unresolved, "10.0.0.2", EncodeForTest));
+    }
+
+    [Fact]
+    public void EncodeOrKeep_WithoutUnresolvedReferenceIsEncoded()
+    {
+        Assert.Equal(("encoded 10.0.0.1", null),
+            NamedReferenceInput.Unresolved<string>.EncodeOrKeep(null, "10.0.0.1", EncodeForTest));
+    }
 }

@@ -10,6 +10,8 @@
              xmlns:mahAppsControls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:network="clr-namespace:NETworkManager.Models.Network;assembly=NETworkManager.Models"
+             xmlns:internalControls="clr-namespace:NETworkManager.Controls"
+             xmlns:models="clr-namespace:NETworkManager.Models;assembly=NETworkManager.Models"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
              xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.Utilities.WPF"
@@ -17,6 +19,10 @@
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:DNSLookupViewModel}">
     <UserControl.Resources>
         <converters:BooleanReverseConverter x:Key="BooleanReverseConverter" />
+        <converters:DNSLookupResponseToStringConverter x:Key="DNSLookupResponseToStringConverter" />
+        <converters:DNSLookupRecordChangeToStringConverter x:Key="DNSLookupRecordChangeToStringConverter" />
+        <converters:DNSLookupResponseToMessageConverter x:Key="DNSLookupResponseToMessageConverter" />
+        <converters:DNSLookupServerSummaryConverter x:Key="DNSLookupServerSummaryConverter" />
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
         <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />
     </UserControl.Resources>
@@ -61,6 +67,7 @@
                           ItemsSource="{Binding HostHistoryView}"
                           mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleHostnameAndOrIPAddress}" FontFamily="{StaticResource Fonts.Family.Mono}"
                           IsReadOnly="{Binding IsRunning}"
+                          controls:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
                           Style="{StaticResource HistoryComboBox}">
                     <ComboBox.Text>
                         <Binding Path="Host" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
@@ -80,6 +87,8 @@
                           ItemTemplate="{StaticResource InputSuggestionTemplate}"
                           controls:ComboBoxListCompletionBehavior.Items="{Binding DNSServerNames}"
                           controls:PasteBehavior.ConvertMultilineToSemicolon="True"
+                          IsReadOnly="{Binding IsRunning}"
+                          controls:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
                           Style="{StaticResource HistoryComboBox}">
                     <ComboBox.GroupStyle>
                         <GroupStyle HeaderTemplate="{StaticResource ComboBoxGroupHeaderTemplate}" />
@@ -96,10 +105,12 @@
                 <TextBlock Grid.Column="8" Grid.Row="0" Text="{x:Static localization:Strings.Type}"
                            Style="{DynamicResource DefaultTextBlock}" VerticalAlignment="Center" />
                 <ComboBox x:Name="ComboBoxTypes" Grid.Column="10" Grid.Row="0" ItemsSource="{Binding QueryTypes}"
-                          SelectedItem="{Binding QueryType}" Width="100" HorizontalAlignment="Left" />
+                          SelectedItem="{Binding QueryType}" Width="100" HorizontalAlignment="Left"
+                          IsReadOnly="{Binding IsRunning}"
+                          controls:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True" />
                 <Button Grid.Column="12" Grid.Row="0" Command="{Binding QueryCommand}"
                         IsDefault="{Binding IsRunning, Converter={StaticResource BooleanReverseConverter}}"
-                        HorizontalAlignment="Right">
+                        IsCancel="{Binding IsRunning}" HorizontalAlignment="Right">
                     <Button.Resources>
                         <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageWithTextButton}">
                             <Setter Property="IsEnabled" Value="True" />
@@ -112,7 +123,7 @@
                                              Value="True">
                                     <Setter Property="IsEnabled" Value="False" />
                                 </DataTrigger>
-                                <DataTrigger Binding="{Binding IsRunning}" Value="True">
+                                <DataTrigger Binding="{Binding IsCanceling}" Value="True">
                                     <Setter Property="IsEnabled" Value="False" />
                                 </DataTrigger>
                             </Style.Triggers>
@@ -128,16 +139,34 @@
                                 <Rectangle.Resources>
                                     <VisualBrush x:Key="VisualMagnify" Stretch="Uniform"
                                                  Visual="{icons:Lucide Kind=Search}" />
+                                    <VisualBrush x:Key="VisualClose" Stretch="Uniform"
+                                                 Visual="{icons:Lucide Kind=X}" />
                                 </Rectangle.Resources>
                                 <Rectangle.Style>
                                     <Style TargetType="{x:Type Rectangle}"
                                            BasedOn="{StaticResource ButtonWithImageRectangle}">
                                         <Setter Property="OpacityMask" Value="{StaticResource VisualMagnify}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsRunning}" Value="True">
+                                                <Setter Property="OpacityMask" Value="{StaticResource VisualClose}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
                                     </Style>
                                 </Rectangle.Style>
                             </Rectangle>
-                            <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.Query}"
-                                       Style="{StaticResource ButtonWithImageTextBlock}" />
+                            <TextBlock Grid.Column="1">
+                                <TextBlock.Style>
+                                    <Style TargetType="{x:Type TextBlock}"
+                                           BasedOn="{StaticResource ButtonWithImageTextBlock}">
+                                        <Setter Property="Text" Value="{x:Static localization:Strings.Query}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsRunning}" Value="True">
+                                                <Setter Property="Text" Value="{x:Static localization:Strings.Cancel}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
                         </Grid>
                     </Button.Content>
                 </Button>
@@ -158,14 +187,120 @@
                        Text="{Binding StatusMessage}"
                        Visibility="{Binding IsStatusMessageDisplayed, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" Margin="0,10,0,0" />
         </Grid>
-        <TextBlock Grid.Row="2" Text="{x:Static localization:Strings.Result}" Style="{StaticResource HeaderTextBlock}" />
+        <!-- Header of the result: counters (once a lookup was started) and search, like the Port Scanner -->
+        <icons:ResultHeaderPanel Grid.Row="2" Margin="0,0,0,10">
+            <TextBlock icons:ResultHeaderPanel.Slot="Title"
+                       Style="{StaticResource HeaderTextBlock}"
+                       Text="{x:Static localization:Strings.Result}"
+                       Margin="0" />
+            <StackPanel icons:ResultHeaderPanel.Slot="Summary"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Center"
+                        Visibility="{Binding HasLookup, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                <Ellipse Style="{StaticResource StatusDot}"
+                         Tag="{x:Static icons:StatusLevel.Success}"
+                         Margin="0,0,5,0" />
+                <TextBlock Style="{StaticResource DefaultTextBlock}"
+                           Foreground="{DynamicResource MahApps.Brushes.Gray5}">
+                    <TextBlock.Text>
+                        <Binding Path="RecordCount" StringFormat="{x:Static localization:Strings.XRecords}" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <TextBlock Text="·"
+                           Style="{StaticResource DefaultTextBlock}"
+                           Foreground="{DynamicResource MahApps.Brushes.Gray5}"
+                           Margin="6,0,6,0" />
+                <Ellipse Style="{StaticResource StatusDot}"
+                         Tag="{x:Static icons:StatusLevel.Error}"
+                         Margin="0,0,5,0" />
+                <TextBlock Style="{StaticResource DefaultTextBlock}"
+                           Foreground="{DynamicResource MahApps.Brushes.Gray5}">
+                    <TextBlock.Text>
+                        <Binding Path="ErrorCount" StringFormat="{x:Static localization:Strings.XErrors}" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <!-- Changes since the previous lookup of the same input -->
+                <StackPanel Orientation="Horizontal"
+                            Visibility="{Binding HasComparison, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="·"
+                               Style="{StaticResource DefaultTextBlock}"
+                               Foreground="{DynamicResource MahApps.Brushes.Gray5}"
+                               Margin="6,0,6,0" />
+                    <TextBlock Style="{StaticResource DefaultTextBlock}"
+                               Foreground="{DynamicResource MahApps.Brushes.Gray5}">
+                        <TextBlock.Text>
+                            <Binding Path="RecordsNew" StringFormat="{x:Static localization:Strings.XNew}" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="·"
+                               Style="{StaticResource DefaultTextBlock}"
+                               Foreground="{DynamicResource MahApps.Brushes.Gray5}"
+                               Margin="6,0,6,0" />
+                    <TextBlock Style="{StaticResource DefaultTextBlock}"
+                               Foreground="{DynamicResource MahApps.Brushes.Gray5}">
+                        <TextBlock.Text>
+                            <Binding Path="RecordsGone" StringFormat="{x:Static localization:Strings.XGone}" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="·"
+                               Style="{StaticResource DefaultTextBlock}"
+                               Foreground="{DynamicResource MahApps.Brushes.Gray5}"
+                               Margin="6,0,6,0" />
+                    <TextBlock Style="{StaticResource DefaultTextBlock}"
+                               Foreground="{DynamicResource MahApps.Brushes.Gray5}">
+                        <TextBlock.Text>
+                            <Binding Path="QueriesChanged" StringFormat="{x:Static localization:Strings.XChanged}" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                </StackPanel>
+                </StackPanel>
+            </StackPanel>
+            <internalControls:RefreshStatusControl icons:ResultHeaderPanel.Slot="Fill"
+                                                   HorizontalAlignment="Right"
+                                                   LastRefreshTime="{Binding LastQueryTime}"
+                                                   LastRefreshFormat="{x:Static localization:Strings.LastQueryAtX}"
+                                                   RemainingTime="{Binding Repeat.Timer.RemainingTime}"
+                                                   RemainingTimeFormat="{x:Static localization:Strings.NextQueryInX}"
+                                                   IsRefreshing="{Binding IsRunning}" />
+            <StackPanel icons:ResultHeaderPanel.Slot="Tools"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Center">
+                <internalControls:AutoRefreshControl IsChecked="{Binding Repeat.IsEnabled}"
+                                                     ItemsSource="{Binding Repeat.Times}"
+                                                     SelectedItem="{Binding Repeat.SelectedTime}"
+                                                     Text="{x:Static localization:Strings.AutomaticallyQueryEvery}" />
+                <TextBox Width="250"
+                         Margin="20,0,0,0"
+                         Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}"
+                         wpfHelpers:SearchTextBoxHelper.EnterCommand="{Binding ApplySearchCommand}"
+                         Style="{StaticResource SearchTextBox}" />
+            </StackPanel>
+        </icons:ResultHeaderPanel>
         <controls:MultiSelectDataGrid x:Name="DataGridResults" Grid.Row="3"
                                       ItemsSource="{Binding ResultsView}"
+                                      Style="{StaticResource ListDataGrid}"
                                       SelectedItem="{Binding SelectedResult}"
                                       SelectedItemsList="{Binding SelectedResults, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                      Sorting="DataGrid_OnSorting"
+                                      EnableRowVirtualization="True"
+                                      ScrollViewer.CanContentScroll="True"
+                                      VirtualizingPanel.IsVirtualizing="True"
+                                      VirtualizingPanel.IsVirtualizingWhenGrouping="True"
+                                      VirtualizingPanel.IsContainerVirtualizable="True"
+                                      VirtualizingPanel.VirtualizationMode="Recycling"
+                                      VirtualizingPanel.ScrollUnit="Pixel"
                                       wpfHelpers:DataGridHelper.FillRemainingWidth="True">
             <controls:MultiSelectDataGrid.Resources>
                 <ContextMenu x:Key="RowContextMenu" DataContext="{Binding Data, Source={StaticResource BindingProxy}}" MinWidth="150">
+                    <!-- The host the record points to (e.g. the address of an A record, the exchange of an MX record),
+                         disabled for other records (e.g. TXT) -->
+                    <internalControls:OpenInMenuItem Source="DNSLookup" Target="{Binding SelectedResult.OpenInTarget}" />
+                    <Separator />
                     <MenuItem Header="{x:Static Member=localization:Strings.CopyDots}"
                               Style="{StaticResource ResourceKey=CopyMenuItem}">
                         <MenuItem Header="{x:Static Member=localization:Strings.DomainName}"
@@ -200,6 +335,17 @@
                     </MenuItem>
                 </ContextMenu>
                 <ContextMenu x:Key="MultiRowContextMenu" DataContext="{Binding Data, Source={StaticResource BindingProxy}}" MinWidth="150">
+                    <MenuItem Header="{x:Static Member=localization:Strings.CopyDots}"
+                              Style="{StaticResource ResourceKey=CopyMenuItem}">
+                        <MenuItem Header="{x:Static Member=localization:Strings.DomainName}"
+                                  Command="{Binding Path=CopySelectedResultsCommand}"
+                                  CommandParameter="DomainName"
+                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                        <MenuItem Header="{x:Static Member=localization:Strings.Result}"
+                                  Command="{Binding Path=CopySelectedResultsCommand}"
+                                  CommandParameter="Result"
+                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                    </MenuItem>
                     <MenuItem Header="{x:Static localization:Strings.ExportDots}" Command="{Binding ExportCommand}">
                         <MenuItem.Icon>
                             <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
@@ -212,11 +358,11 @@
                 </ContextMenu>
             </controls:MultiSelectDataGrid.Resources>
             <controls:MultiSelectDataGrid.RowStyle>
-                <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource MahApps.Styles.DataGridRow}">
+                <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource ListDataGridRow}">
                     <Setter Property="ContextMenu" Value="{StaticResource MultiRowContextMenu}" />
                     <Style.Triggers>
                         <DataTrigger
-                            Binding="{Binding SelectedItems.Count, RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type DataGrid}}}"
+                            Binding="{Binding SelectedItems.Count, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}}"
                             Value="1">
                             <Setter Property="ContextMenu" Value="{StaticResource RowContextMenu}" />
                         </DataTrigger>
@@ -224,22 +370,103 @@
                 </Style>
             </controls:MultiSelectDataGrid.RowStyle>
             <controls:MultiSelectDataGrid.GroupStyle>
+                <!-- Level 1: DNS server - header like a row of the list (shared list design) -->
                 <GroupStyle>
                     <GroupStyle.ContainerStyle>
                         <Style TargetType="{x:Type GroupItem}">
                             <Setter Property="Template">
                                 <Setter.Value>
                                     <ControlTemplate TargetType="{x:Type GroupItem}">
-                                        <Expander IsExpanded="True" Style="{StaticResource DefaultExpander}"
-                                                  d:DataContext="{d:DesignInstance network:DNSLookupRecordInfo}">
+                                        <!-- The state of a group is kept (new records rebuild the groups) -->
+                                        <controls:GroupExpander Style="{StaticResource ListDataGridGroupExpander}"
+                                                                StateStore="{Binding Path=Data.GroupExpanderStateStore, Source={StaticResource BindingProxy}}"
+                                                                GroupName="{Binding Path=(CollectionViewGroup.Name)}">
+                                            <Expander.ContextMenu>
+                                                <ContextMenu MinWidth="150">
+                                                    <MenuItem Header="{x:Static Member=localization:Strings.CopyDots}"
+                                                              Style="{StaticResource ResourceKey=CopyMenuItem}">
+                                                        <MenuItem Header="{x:Static Member=localization:Strings.IPAddress}"
+                                                                  Command="{Binding Path=Data.CopyDataToClipboardCommand, Source={StaticResource BindingProxy}}"
+                                                                  CommandParameter="{Binding Path=Items[0].Items[0].NameServerIPAddress}"
+                                                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                                                        <MenuItem Header="{x:Static Member=localization:Strings.Hostname}"
+                                                                  Command="{Binding Path=Data.CopyDataToClipboardCommand, Source={StaticResource BindingProxy}}"
+                                                                  CommandParameter="{Binding Path=Items[0].Items[0].NameServerHostName}"
+                                                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                                                    </MenuItem>
+                                                </ContextMenu>
+                                            </Expander.ContextMenu>
                                             <Expander.Header>
-                                                <StackPanel Orientation="Horizontal">
-                                                    <TextBlock Text="{Binding  Path=(CollectionViewGroup.Name)}"
-                                                               Margin="0" />
+                                                <!-- DNS server and the summary of its responses -->
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Path=(CollectionViewGroup.Name)}"
+                                                               FontFamily="{StaticResource Fonts.Family.Mono}"
+                                                               Style="{StaticResource DefaultTextBlock}"
+                                                               VerticalAlignment="Center" />
+                                                    <TextBlock Style="{StaticResource DefaultTextBlock}"
+                                                               Foreground="{DynamicResource MahApps.Brushes.Gray5}"
+                                                               VerticalAlignment="Center"
+                                                               Margin="20,0,0,0">
+                                                        <TextBlock.Text>
+                                                            <MultiBinding Mode="OneWay"
+                                                                          Converter="{StaticResource DNSLookupServerSummaryConverter}">
+                                                                <Binding />
+                                                                <Binding Path="ItemCount" />
+                                                                <Binding Path="Data.ServerSummaries"
+                                                                         Source="{StaticResource BindingProxy}" />
+                                                            </MultiBinding>
+                                                        </TextBlock.Text>
+                                                    </TextBlock>
                                                 </StackPanel>
                                             </Expander.Header>
                                             <ItemsPresenter />
-                                        </Expander>
+                                        </controls:GroupExpander>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </GroupStyle.ContainerStyle>
+                </GroupStyle>
+                <!-- Level 2: query of the DNS server (e.g. a CNAME and the addresses it points to) -->
+                <GroupStyle>
+                    <GroupStyle.ContainerStyle>
+                        <Style TargetType="{x:Type GroupItem}">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type GroupItem}">
+                                        <controls:GroupExpander Style="{StaticResource ListDataGridSubGroupExpander}"
+                                                                StateStore="{Binding Path=Data.GroupExpanderStateStore, Source={StaticResource BindingProxy}}"
+                                                                GroupName="{Binding Path=(CollectionViewGroup.Name)}">
+                                            <Expander.ContextMenu>
+                                                <ContextMenu MinWidth="150">
+                                                    <MenuItem Header="{x:Static Member=localization:Strings.CopyDots}"
+                                                              Style="{StaticResource ResourceKey=CopyMenuItem}">
+                                                        <MenuItem Header="{x:Static Member=localization:Strings.Host}"
+                                                                  Command="{Binding Path=Data.CopyDataToClipboardCommand, Source={StaticResource BindingProxy}}"
+                                                                  CommandParameter="{Binding Path=Items[0].Query}"
+                                                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                                                    </MenuItem>
+                                                </ContextMenu>
+                                            </Expander.ContextMenu>
+                                            <Expander.Header>
+                                                <!-- Status, query and type · response code · time of the response -->
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Ellipse Style="{StaticResource StatusDot}"
+                                                             Tag="{Binding Path=Items[0].Response.StatusLevel}"
+                                                             Margin="0,0,8,0" />
+                                                    <TextBlock Text="{Binding Path=Items[0].Query}"
+                                                               FontFamily="{StaticResource Fonts.Family.Mono}"
+                                                               Style="{StaticResource DefaultTextBlock}"
+                                                               VerticalAlignment="Center" />
+                                                    <TextBlock Text="{Binding Path=Items[0].Response, Converter={StaticResource DNSLookupResponseToStringConverter}}"
+                                                               Style="{StaticResource DefaultTextBlock}"
+                                                               Foreground="{DynamicResource MahApps.Brushes.Gray5}"
+                                                               VerticalAlignment="Center"
+                                                               Margin="20,0,0,0" />
+                                                </StackPanel>
+                                            </Expander.Header>
+                                            <ItemsPresenter />
+                                        </controls:GroupExpander>
                                     </ControlTemplate>
                                 </Setter.Value>
                             </Setter>
@@ -248,6 +475,9 @@
                 </GroupStyle>
             </controls:MultiSelectDataGrid.GroupStyle>
             <controls:MultiSelectDataGrid.Columns>
+                <!-- Below the chevrons of the DNS server and the query: the records start under the query (DNS server
+                     and query are in the headers, copy and export still have them) -->
+                <DataGridTemplateColumn Width="64" CanUserResize="False" CanUserSort="False" />
                 <DataGridTextColumn Header="{x:Static localization:Strings.DomainName}" FontFamily="{StaticResource Fonts.Family.Mono}"
                                     Binding="{Binding Path=(network:DNSLookupRecordInfo.DomainName)}"
                                     SortMemberPath="DomainName"
@@ -255,7 +485,18 @@
                 <DataGridTextColumn Header="{x:Static localization:Strings.TTL}"
                                     Binding="{Binding Path=(network:DNSLookupRecordInfo.TTL)}"
                                     SortMemberPath="TTL"
-                                    MinWidth="80" />
+                                    MinWidth="80">
+                    <DataGridTextColumn.ElementStyle>
+                        <!-- No TTL in the row of a query without records -->
+                        <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource MahApps.Styles.TextBlock.DataGrid}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Path=(network:DNSLookupRecordInfo.IsRecord)}" Value="False">
+                                    <Setter Property="Visibility" Value="Hidden" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
                 <DataGridTextColumn Header="{x:Static localization:Strings.Class}"
                                     Binding="{Binding Path=(network:DNSLookupRecordInfo.RecordClass)}"
                                     SortMemberPath="RecordClass"
@@ -264,16 +505,83 @@
                                     Binding="{Binding Path=(network:DNSLookupRecordInfo.RecordType)}"
                                     SortMemberPath="RecordType"
                                     MinWidth="80" />
-                <DataGridTextColumn Header="{x:Static localization:Strings.Result}" FontFamily="{StaticResource Fonts.Family.Mono}"
-                                    Binding="{Binding Path=(network:DNSLookupRecordInfo.Result)}"
-                                    SortMemberPath="Result"
-                                    MinWidth="200">
-                    <DataGridTextColumn.ElementStyle>
-                        <Style>
-                            <Setter Property="TextBlock.TextWrapping" Value="Wrap" />
-                        </Style>
-                    </DataGridTextColumn.ElementStyle>
-                </DataGridTextColumn>
+                <!-- Change since the previous lookup of the same input, only if the result is compared -->
+                <!-- Same design as the status of the profile import (icon + text in its color) -->
+                <DataGridTemplateColumn Header="{x:Static localization:Strings.SinceLastQuery}"
+                                        SortMemberPath="Change"
+                                        MinWidth="140"
+                                        Visibility="{Binding Source={StaticResource BindingProxy}, Path=Data.HasComparison, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel x:Name="ChangePanel" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Rectangle x:Name="ChangeIcon" Width="12" Height="12" Margin="0,0,4,0" />
+                                <TextBlock x:Name="ChangeText"
+                                           Text="{Binding Change, Converter={StaticResource DNSLookupRecordChangeToStringConverter}}"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding Change}" Value="{x:Static network:DNSLookupRecordChange.None}">
+                                    <Setter TargetName="ChangePanel" Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Change}" Value="{x:Static network:DNSLookupRecordChange.New}">
+                                    <Setter TargetName="ChangeIcon" Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+                                    <Setter TargetName="ChangeIcon" Property="OpacityMask">
+                                        <Setter.Value>
+                                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Plus}" />
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Setter TargetName="ChangeText" Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Change}" Value="{x:Static network:DNSLookupRecordChange.Gone}">
+                                    <Setter TargetName="ChangeIcon" Property="Fill" Value="{DynamicResource Brushes.Status.Error}" />
+                                    <Setter TargetName="ChangeIcon" Property="OpacityMask">
+                                        <Setter.Value>
+                                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Minus}" />
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Setter TargetName="ChangeText" Property="Foreground" Value="{DynamicResource Brushes.Status.Error}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Change}" Value="{x:Static network:DNSLookupRecordChange.Changed}">
+                                    <Setter TargetName="ChangeIcon" Property="Fill" Value="{DynamicResource Brushes.Status.Warning}" />
+                                    <Setter TargetName="ChangeIcon" Property="OpacityMask">
+                                        <Setter.Value>
+                                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=RefreshCw}" />
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Setter TargetName="ChangeText" Property="Foreground" Value="{DynamicResource Brushes.Status.Warning}" />
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="{x:Static localization:Strings.Result}"
+                                        SortMemberPath="Result"
+                                        ClipboardContentBinding="{Binding Path=(network:DNSLookupRecordInfo.Result)}"
+                                        MinWidth="200">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate DataType="{x:Type network:DNSLookupRecordInfo}">
+                            <TextBlock VerticalAlignment="Center">
+                                <TextBlock.Style>
+                                    <!-- Long records (e.g. TXT, DNSKEY) wrap; a query without records shows its status
+                                         (e.g. timeout, NXDOMAIN) -->
+                                    <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource MahApps.Styles.TextBlock.DataGrid}">
+                                        <Setter Property="Text" Value="{Binding Result}" />
+                                        <Setter Property="TextWrapping" Value="Wrap" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsRecord}" Value="True">
+                                                <Setter Property="FontFamily" Value="{StaticResource Fonts.Family.Mono}" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding IsRecord}" Value="False">
+                                                <Setter Property="Text" Value="{Binding Response, Converter={StaticResource DNSLookupResponseToMessageConverter}}" />
+                                                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
             </controls:MultiSelectDataGrid.Columns>
         </controls:MultiSelectDataGrid>
     </Grid>

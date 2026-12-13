@@ -4,6 +4,7 @@ using NETworkManager.Controls;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Profiles;
+using NETworkManager.Settings;
 using NETworkManager.Utilities;
 using NETworkManager.Views;
 using System;
@@ -146,20 +147,37 @@ public class DNSLookupHostViewModel : ProfileHostViewModelBase
     #region Methods
 
     /// <summary>
+    /// Selects the tab with the id (e.g. from a notification of the tab), nothing if it was closed.
+    /// </summary>
+    /// <param name="tabId">Id of the tab.</param>
+    public void SelectTab(Guid tabId)
+    {
+        for (var i = 0; i < TabItems.Count; i++)
+        {
+            if (TabItems[i].Id != tabId)
+                continue;
+
+            SelectedTabIndex = i;
+            return;
+        }
+    }
+
+    /// <summary>
     /// Adds a new tab for the specified host.
     /// </summary>
     /// <param name="host">The host to lookup.</param>
     /// <param name="dnsServer">DNS server(s) to use. If null, the selected DNS server is used.</param>
     /// <param name="queryType">
     ///     Query type. If null, PTR is used for IP addresses (e.g. from the IP Scanner) and the selected query type for
-    ///     hosts.
+    ///     hosts (A if PTR is selected, it needs IP addresses).
     /// </param>
     /// <param name="start">Starts it on the first load. If false, the input is only filled in.</param>
     public void AddTab(string host = null, string dnsServer = null, QueryType? queryType = null, bool start = true,
         string message = null)
     {
-        if (queryType == null && IPAddressHelper.AreIPAddresses(host))
-            queryType = QueryType.PTR;
+        if (queryType == null && !string.IsNullOrWhiteSpace(host))
+            queryType = Models.Network.DNSLookup.GetAutomaticQueryType(host,
+                SettingsManager.Current.DNSLookup_QueryType);
 
         var tabId = Guid.NewGuid();
 

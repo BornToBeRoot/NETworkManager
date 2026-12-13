@@ -71,12 +71,7 @@ A new tab starts with the last scanned ports (also after a restart). A host sele
 | Action          | Description                                                                                                    |
 | --------------- | -------------------------------------------------------------------------------------------------------------- |
 | **Rescan**      | Scans the selected port(s) again with the settings of the shown scan and updates their state in place. Every rescanned port is shown with its new state, also if it is closed now and closed ports are not shown (until the next scan). Not available while a scan is running |
-| **Ping Monitor** / **Traceroute** | Opens the host (hostname if resolved, otherwise the IP address) in the tool |
-| **DNS lookup...** > **IP address** / **Hostname** | Looks up the IP address (`PTR`) or the hostname in [DNS Lookup](./dns-lookup) |
-| **RDAP...** > **IP address** / **Hostname** | Queries the registration data of the IP address or the registered domain of the hostname in [RDAP](./rdap) |
-| **Remote Desktop** / **PowerShell** / **PuTTY** / **TigerVNC** | Opens the host (hostname if resolved, otherwise the IP address) in the tool (with its default port) |
-| **Web Console** | Opens the open web port (`80`, `443`, `8080`, `8443`) in the [Web Console](./web-console) (https for 443 / 8443) |
-| **SNMP** | Opens the host (hostname if resolved, otherwise the IP address) in [SNMP](./snmp) |
+| **Open in**   | Opens the host (hostname if resolved, otherwise the IP address) in another tool (the remote tools with their default port). **DNS Lookup** looks up the IP address (`PTR`) or the hostname, **RDAP** queries the registration data of the IP address or the registered domain of the hostname. The [Web Console](./web-console) opens the open web port (`80`, `443`, `8080`, `8443`, https for 443 / 8443), it is disabled for other ports |
 | **Add profile...** | Creates a new profile with the host (IP address), the hostname as name and the ports of the shown scan for the Port Scanner |
 | **Copy**        | Copies the selected information to the clipboard                                                               |
 | **Export...** | Exports the results shown (all or the selected ones) to a file in the order shown, see [Export format](../faq/export-format.md) |
@@ -88,7 +83,7 @@ Right-click the header of a host (group) for the actions of the host:
 | Action          | Description                                                                                                    |
 | --------------- | -------------------------------------------------------------------------------------------------------------- |
 | **Rescan host** | Scans the host again with all ports and settings of the shown scan and replaces its results (e.g. to find ports that are open now). A canceled rescan keeps the previous results. Not available while a scan is running |
-| **Ping Monitor** / **Traceroute** / **DNS lookup...** / **RDAP...** / **Remote Desktop** / **PowerShell** / **PuTTY** / **TigerVNC** / **SNMP** | Opens the host like the context menu of a result |
+| **Open in**   | Opens the host like the context menu of a result; the [Web Console](./web-console) opens the preferred open web port of the host (`443`, `80`, `8443`, `8080`) |
 | **Add profile...** | Creates a new profile with the host and the ports of the shown scan |
 | **Copy** > **IP address** / **Hostname** / **Open ports** | Copies the IP address, the hostname or the open ports of the host (e.g. `22; 80; 443`) |
 

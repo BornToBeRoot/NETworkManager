@@ -158,7 +158,8 @@ Windows have rounded corners on Windows 11 (`WindowCornerHelper.RoundCorners`).
 - Empty areas: `EmptyStateMessage` (`Icon`, `Text`); loading texts stay `MessageTextBlock`. Not elevated:
   `AdminNotice` (`*AdminMessage` + restart button) below the list.
 - Status messages below the input: `StatusMessageText` (`Text`, `Level` = `StatusLevel`); the view model sets
-  `StatusMessageLevel` with every `StatusMessage`. Never the accent color for messages.
+  `StatusMessageLevel` with every `StatusMessage`. Never the accent color for messages. More than `MaxLines` (5)
+  lines (e.g. one error per host) collapse to a "Show x more" link - append one line per error, don't cap it yourself.
 - Template copies of MahApps / SimpleChildWindow (keep in sync when updating these packages): ComboBox toggle, ToolTip,
   ContextMenu / submenu, scrollbar thumb, `DefaultChildWindowTemplate`, `MahApps.Styles.DataGridRow`.
 
@@ -185,7 +186,8 @@ Desktop, PuTTY, PowerShell, TigerVNC, WebView2) can't be animated, clipped or pu
   would break references). A changed default only applies to new installations.
 - **Open a tool from code**: `NavigationManager.Open(new ApplicationRequest(ApplicationName.X) { Target = ... })` or a
   derived request (`ApplicationRequest.cs`: `PortScannerRequest`, `DNSLookupRequest`, `RDAPRequest`, `WakeOnLANRequest`,
-  `SubnetCalculatorRequest`, `LookupRequest`). `Profile` runs a profile, `Start = false` only fills in the input.
+  `SubnetCalculatorRequest`, `LookupRequest`). Results of the tools use the shared **Open in** context menu
+  (`OpenInMenuItem` + `OpenInTarget`). `Profile` runs a profile, `Start = false` only fills in the input.
   `MainWindow` calls `IApplicationRequestHandler.Open(request)` on the tool's view (host views: `AddTab(...)`). Don't
   reference other tools' views or view models.
 - **Run command** (`Ctrl+Shift+P`, title bar box, optional global hotkey): parser in `NETworkManager.Models/RunCommand/`,
@@ -232,9 +234,11 @@ Desktop, PuTTY, PowerShell, TigerVNC, WebView2) can't be animated, clipped or pu
   link. Keep it short and simple - users skim it:
   - One line per change, usually one sentence (at most two), written for users: what changed and why it matters, not
     how it was implemented (no thread counts, internal class names, timings, translation details).
-  - Merge related changes into one entry (several fixes of one area, the same change in several tools); a merged entry
-    keeps all its PR / commit links. Prefer merging over dropping.
-  - Put an entry under the tool it affects (`**Tool**` heading), changes of several tools at the top of the section.
+  - Merge related changes of one tool into one entry (e.g. several fixes of one area); a merged entry keeps all its PR /
+    commit links. Prefer merging over dropping.
+  - Put an entry under the tool it affects (`**Tool**` heading). A change in several tools gets an entry under each
+    tool (don't list several tools in one entry); only changes of the whole application (e.g. all host inputs, all
+    dialogs) go at the top of the section.
   - Breaking changes keep every fact users need to adapt (renamed settings, export columns / keys, changed formats).
   - Link the docs (`See [Section](../application/<tool>.md#anchor)`) only for new features or settings, with existing
     anchors.

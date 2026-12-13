@@ -1618,6 +1618,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Query every.
+        /// </summary>
+        public static string AutomaticallyQueryEvery {
+            get {
+                return ResourceManager.GetString("AutomaticallyQueryEvery", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Scan every.
         /// </summary>
         public static string AutomaticallyScanEvery {
@@ -1650,6 +1659,15 @@ namespace NETworkManager.Localization.Resources {
         public static string AverageTime {
             get {
                 return ResourceManager.GetString("AverageTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to avg {0} ms · max {1} ms.
+        /// </summary>
+        public static string AverageXMsMaximumXMs {
+            get {
+                return ResourceManager.GetString("AverageXMsMaximumXMs", resourceCulture);
             }
         }
         
@@ -6622,6 +6640,24 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Only when the lookup is repeated automatically (&quot;Query every&quot;): one notification per lookup with the changes since the previous lookup (new or gone records, e.g. a changed DNS record that was propagated)..
+        /// </summary>
+        public static string HelpMessage_DNSLookupChangesNotification {
+            get {
+                return ResourceManager.GetString("HelpMessage_DNSLookupChangesNotification", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Type for the profiles of the group with hostnames. Profiles with IP addresses are looked up with PTR, a profile with its own type keeps it..
+        /// </summary>
+        public static string HelpMessage_DNSLookupGroupQueryType {
+            get {
+                return ResourceManager.GetString("HelpMessage_DNSLookupGroupQueryType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The tabs of the tools (e.g. IP Scanner, Remote Desktop, PuTTY) are as wide as their title, up to the maximum tab width. Longer titles are shortened, the tooltip of the tab shows the full title. When disabled, all tabs have the same width..
         /// </summary>
         public static string HelpMessage_DynamicTabWidth {
@@ -8344,6 +8380,15 @@ namespace NETworkManager.Localization.Resources {
         public static string LastChecked {
             get {
                 return ResourceManager.GetString("LastChecked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last query at {0}.
+        /// </summary>
+        public static string LastQueryAtX {
+            get {
+                return ResourceManager.GetString("LastQueryAtX", resourceCulture);
             }
         }
         
@@ -10113,6 +10158,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Next query in {0}.
+        /// </summary>
+        public static string NextQueryInX {
+            get {
+                return ResourceManager.GetString("NextQueryInX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Next refresh in {0}.
         /// </summary>
         public static string NextRefreshInX {
@@ -10641,6 +10695,15 @@ namespace NETworkManager.Localization.Resources {
         public static string OpenHostsFile {
             get {
                 return ResourceManager.GetString("OpenHostsFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open in.
+        /// </summary>
+        public static string OpenIn {
+            get {
+                return ResourceManager.GetString("OpenIn", resourceCulture);
             }
         }
         
@@ -12274,6 +12337,15 @@ namespace NETworkManager.Localization.Resources {
         public static string ReconnectIfTheConnectionIsDropped {
             get {
                 return ResourceManager.GetString("ReconnectIfTheConnectionIsDropped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Changed.
+        /// </summary>
+        public static string RecordChange_Changed {
+            get {
+                return ResourceManager.GetString("RecordChange_Changed", resourceCulture);
             }
         }
         
@@ -15044,6 +15116,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Show less.
+        /// </summary>
+        public static string ShowLess {
+            get {
+                return ResourceManager.GetString("ShowLess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Show local licenses.
         /// </summary>
         public static string ShowLocalLicenses {
@@ -15076,15 +15157,6 @@ namespace NETworkManager.Localization.Resources {
         public static string ShowNotificationPopupOnStatusChange {
             get {
                 return ResourceManager.GetString("ShowNotificationPopupOnStatusChange", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Show only most common query types.
-        /// </summary>
-        public static string ShowOnlyMostCommonQueryTypes {
-            get {
-                return ResourceManager.GetString("ShowOnlyMostCommonQueryTypes", resourceCulture);
             }
         }
         
@@ -15170,6 +15242,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Show {0} more.
+        /// </summary>
+        public static string ShowXMore {
+            get {
+                return ResourceManager.GetString("ShowXMore", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Sienna.
         /// </summary>
         public static string Sienna {
@@ -15193,6 +15274,15 @@ namespace NETworkManager.Localization.Resources {
         public static string SignalStrength {
             get {
                 return ResourceManager.GetString("SignalStrength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Since last query.
+        /// </summary>
+        public static string SinceLastQuery {
+            get {
+                return ResourceManager.GetString("SinceLastQuery", resourceCulture);
             }
         }
         
@@ -16872,15 +16962,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use cache.
-        /// </summary>
-        public static string UseCache {
-            get {
-                return ResourceManager.GetString("UseCache", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Use credentials.
         /// </summary>
         public static string UseCredentials {
@@ -17699,6 +17780,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} errors.
+        /// </summary>
+        public static string XErrors {
+            get {
+                return ResourceManager.GetString("XErrors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0} (expired).
         /// </summary>
         public static string XExpired {
@@ -17771,6 +17861,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0}/{1} answered.
+        /// </summary>
+        public static string XOfXAnswered {
+            get {
+                return ResourceManager.GetString("XOfXAnswered", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0} Open.
         /// </summary>
         public static string XOpen {
@@ -17794,6 +17893,15 @@ namespace NETworkManager.Localization.Resources {
         public static string XPoweredBy {
             get {
                 return ResourceManager.GetString("XPoweredBy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} records.
+        /// </summary>
+        public static string XRecords {
+            get {
+                return ResourceManager.GetString("XRecords", resourceCulture);
             }
         }
         

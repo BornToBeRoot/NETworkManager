@@ -302,15 +302,8 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
 
             field = value;
             OnPropertyChanged();
-            OnPropertyChanged(nameof(IsWebConsoleAvailable));
         }
     }
-
-    /// <summary>
-    /// Gets a value indicating whether the selected result is an open web port (80, 443, 8080, 8443).
-    /// </summary>
-    public bool IsWebConsoleAvailable => SelectedResult is { State: PortState.Open } selectedResult &&
-                                         WebConsoleUrlHelper.IsWebPort(selectedResult.Port);
 
     /// <summary>
     /// Gets or sets the list of currently selected scan results (for multi-selection).
@@ -761,81 +754,6 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
     }
 
     /// <summary>
-    /// Gets the command to open a host in another application. Parameter: the application (host of the selected
-    /// result), or the application and the group of a group header (see <see cref="GetHostRow"/>).
-    /// </summary>
-    public ICommand RedirectDataToApplicationCommand => new RelayCommand(RedirectDataToApplicationAction);
-
-    private void RedirectDataToApplicationAction(object parameter)
-    {
-        var (name, hostParameter) = parameter is object[] { Length: 2 } values
-            ? (values[0], values[1])
-            : (parameter, null);
-
-        if (name is not ApplicationName applicationName)
-            return;
-
-        NavigationManager.Open(new ApplicationRequest(applicationName) { Target = GetHost(GetHostRow(hostParameter)) });
-    }
-
-    /// <summary>
-    /// Gets the host of a result for other tools: the hostname (always a DNS hostname from the PTR record), otherwise
-    /// the IP address.
-    /// </summary>
-    /// <param name="row">Result of the host.</param>
-    /// <returns>Hostname or IP address.</returns>
-    private static string GetHost(PortScannerPortInfo row)
-    {
-        return !string.IsNullOrEmpty(row.Hostname) ? row.Hostname : row.IPAddress.ToString();
-    }
-
-    /// <summary>
-    /// Gets the command to perform a DNS lookup for the IP address of a host (see <see cref="GetHostRow"/>).
-    /// </summary>
-    public ICommand PerformDNSLookupIPAddressCommand =>
-        new RelayCommand(parameter => PerformDNSLookupIPAddressAction(GetHostRow(parameter)));
-
-    private static void PerformDNSLookupIPAddressAction(PortScannerPortInfo row)
-    {
-        NavigationManager.Open(new DNSLookupRequest { Target = row.IPAddress.ToString() });
-    }
-
-    /// <summary>
-    /// Gets the command to perform a DNS lookup for the hostname of a host (see <see cref="GetHostRow"/>).
-    /// </summary>
-    public ICommand PerformDNSLookupHostnameCommand =>
-        new RelayCommand(parameter => PerformDNSLookupHostnameAction(GetHostRow(parameter)));
-
-    private static void PerformDNSLookupHostnameAction(PortScannerPortInfo row)
-    {
-        NavigationManager.Open(new DNSLookupRequest { Target = row.Hostname });
-    }
-
-    /// <summary>
-    /// Gets the command to query the registration data of the IP address of a host via RDAP (see
-    /// <see cref="GetHostRow"/>).
-    /// </summary>
-    public ICommand PerformRDAPQueryIPAddressCommand =>
-        new RelayCommand(parameter => PerformRDAPQueryIPAddressAction(GetHostRow(parameter)));
-
-    private static void PerformRDAPQueryIPAddressAction(PortScannerPortInfo row)
-    {
-        NavigationManager.Open(new RDAPRequest { Target = row.IPAddress.ToString() });
-    }
-
-    /// <summary>
-    /// Gets the command to query the registration data of the hostname (its registered domain) of a host via RDAP
-    /// (see <see cref="GetHostRow"/>).
-    /// </summary>
-    public ICommand PerformRDAPQueryHostnameCommand =>
-        new RelayCommand(parameter => PerformRDAPQueryHostnameAction(GetHostRow(parameter)));
-
-    private static void PerformRDAPQueryHostnameAction(PortScannerPortInfo row)
-    {
-        NavigationManager.Open(new RDAPRequest { Target = row.Hostname });
-    }
-
-    /// <summary>
     /// Gets the command to copy the open ports of the host of a group header (e.g. "22; 80; 443", sorted). Parameter:
     /// the <see cref="CollectionViewGroup"/>. Not available if the host has no open port.
     /// </summary>
@@ -884,22 +802,6 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
 
         await ProfileDialogManager.ShowAddProfileDialog(window, this, profileInfo, null,
             ApplicationName.PortScanner);
-    }
-
-    /// <summary>
-    /// Gets the command to open the selected open web port in the Web Console.
-    /// </summary>
-    public ICommand OpenWebConsoleCommand => new RelayCommand(_ => OpenWebConsoleAction());
-
-    private void OpenWebConsoleAction()
-    {
-        if (!IsWebConsoleAvailable)
-            return;
-
-        NavigationManager.Open(new ApplicationRequest(ApplicationName.WebConsole)
-        {
-            Target = WebConsoleUrlHelper.CreateUrl(GetHost(SelectedResult), SelectedResult.Port)
-        });
     }
 
     /// <summary>

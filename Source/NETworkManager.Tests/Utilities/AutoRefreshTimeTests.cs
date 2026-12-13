@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using NETworkManager.Utilities;
 using Xunit;
 
@@ -17,6 +18,19 @@ public class AutoRefreshTimeTests
     {
         Assert.Equal(TimeSpan.FromSeconds(expectedSeconds),
             AutoRefreshTime.CalculateTimeSpan(new AutoRefreshTimeInfo(value, timeUnit)));
+    }
+
+    [Fact]
+    public void DNSLookupDefaults_ShortIntervalsAndTheScanIntervals()
+    {
+        var seconds = AutoRefreshTime.GetDNSLookupDefaults.Select(x => AutoRefreshTime.CalculateTimeSpan(x).TotalSeconds)
+            .ToList();
+
+        Assert.Equal([15, 30], seconds.Take(2));
+        Assert.Equal(AutoRefreshTime.GetScanDefaults.Select(x => AutoRefreshTime.CalculateTimeSpan(x).TotalSeconds),
+            seconds.Skip(2));
+        // Ascending: the list of the tool
+        Assert.Equal(seconds.Order(), seconds);
     }
 
     [Fact]

@@ -2986,6 +2986,24 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = [];
 
+    /// <summary>
+    ///     DNS server and type the hosts of the host history were last looked up with (restored when a host is selected
+    ///     from the history).
+    /// </summary>
+    public ObservableCollection<NETworkManager.Models.Network.DNSLookupHostHistoryInfo> DNSLookup_HostHistoryOptions
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            UpdateCollectionChanged(field, value);
+            field = value;
+            OnPropertyChanged();
+        }
+    } = [];
+
     public ObservableCollection<string> DNSLookup_DNSServerHistory
     {
         get;
@@ -3120,19 +3138,6 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = GlobalStaticConfiguration.DNSLookup_Recursion;
 
-    public bool DNSLookup_UseCache
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-            field = value;
-            OnPropertyChanged();
-        }
-    }
-
     public bool DNSLookup_UseTCPOnly
     {
         get;
@@ -3171,6 +3176,70 @@ public class SettingsInfo : INotifyPropertyChanged
             OnPropertyChanged();
         }
     } = GlobalStaticConfiguration.DNSLookup_Timeout;
+
+    /// <summary>
+    ///     Interval of "Automatically query every" (the checkbox is per tab and not saved, see the view model).
+    /// </summary>
+    public AutoRefreshTimeInfo DNSLookup_AutoRefreshTime
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.DNSLookup_AutoRefreshTime;
+
+    /// <summary>
+    ///     Show a notification when a repeated lookup found changes.
+    /// </summary>
+    public bool DNSLookup_ShowNotificationPopup
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.DNSLookup_ShowNotificationPopup;
+
+    /// <summary>
+    ///     Play a sound when a repeated lookup found changes.
+    /// </summary>
+    public bool DNSLookup_NotificationSound
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.DNSLookup_NotificationSound;
+
+    /// <summary>
+    ///     Seconds until the notification of a repeated lookup is closed.
+    /// </summary>
+    public int DNSLookup_NotificationCloseTime
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.DNSLookup_NotificationCloseTime;
 
     public string DNSLookup_ExportFilePath
     {
@@ -5358,6 +5427,7 @@ public class SettingsInfo : INotifyPropertyChanged
 
         // DNS Lookup
         DNSLookup_HostHistory.CollectionChanged += CollectionChanged;
+        DNSLookup_HostHistoryOptions.CollectionChanged += CollectionChanged;
         DNSLookup_DNSServers.CollectionChanged += CollectionChanged;
         DNSLookup_DNSServerHistory.CollectionChanged += CollectionChanged;
 

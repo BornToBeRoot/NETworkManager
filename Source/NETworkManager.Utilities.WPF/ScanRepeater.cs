@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -37,21 +38,25 @@ public sealed class ScanRepeater : INotifyPropertyChanged
     /// <param name="isScanRunning">Checks if a scan (or rescan) is running - no repeated scan then.</param>
     /// <param name="savedInterval">Saved interval, the first interval if it is not in the list.</param>
     /// <param name="saveInterval">Saves a changed interval.</param>
+    /// <param name="times">
+    ///     Intervals to choose from, <see cref="AutoRefreshTime.GetScanDefaults" /> if null (e.g. shorter ones for the DNS
+    ///     Lookup, <see cref="AutoRefreshTime.GetDNSLookupDefaults" />).
+    /// </param>
     public ScanRepeater(Func<Task> startRepeatedScan, Func<bool> isScanRunning, AutoRefreshTimeInfo savedInterval,
-        Action<AutoRefreshTimeInfo> saveInterval)
+        Action<AutoRefreshTimeInfo> saveInterval, IEnumerable<AutoRefreshTimeInfo> times = null)
     {
         _startRepeatedScan = startRepeatedScan;
         _isScanRunning = isScanRunning;
 
         Timer = new AutoRefreshTimer(RepeatAsync, () => !_isScanRunning());
 
-        Times = CollectionViewSource.GetDefaultView(AutoRefreshTime.GetScanDefaults);
+        Times = CollectionViewSource.GetDefaultView(times ?? AutoRefreshTime.GetScanDefaults);
 
-        var times = Times.SourceCollection.Cast<AutoRefreshTimeInfo>().ToList();
+        var timeList = Times.SourceCollection.Cast<AutoRefreshTimeInfo>().ToList();
 
         // Not in the list (e.g. a removed interval of an old settings file): the first one
-        SelectedTime = times.FirstOrDefault(x =>
-            x.Value == savedInterval?.Value && x.TimeUnit == savedInterval?.TimeUnit) ?? times.First();
+        SelectedTime = timeList.FirstOrDefault(x =>
+            x.Value == savedInterval?.Value && x.TimeUnit == savedInterval?.TimeUnit) ?? timeList.First();
 
         // Set after the first interval, so loading doesn't save it
         _saveInterval = saveInterval;

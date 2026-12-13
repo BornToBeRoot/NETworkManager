@@ -170,7 +170,9 @@ Reference: `HostsFileEditorView.xaml`, `FirewallView.xaml`.
   `WarnToolTip`, `ErrorToolTip` (`ToolTipStyles.xaml`, `RectangleStyles.xaml`).
 - Status messages: `StatusMessageText` (`Text`, `Level` = `StatusLevel`: icon + color), shown via
   `IsStatusMessageDisplayed`; the view model sets `StatusMessageLevel` with every message (appended messages:
-  `StatusLevel.MostSevere`). Never the accent color for messages.
+  `StatusLevel.MostSevere`). Never the accent color for messages. Long messages (more than `MaxLines`, default 5
+  lines) show the first lines and a "Show x more" / "Show less" link (scrolls when expanded); reset when the
+  message is cleared. Tools that append one line per host / server rely on it instead of their own limit.
 
 ## Layout
 
@@ -226,7 +228,12 @@ Reference: `HostsFileEditorView.xaml`, `FirewallView.xaml`.
 
 Reference: `NavigationManager`, `ApplicationRequest`, `IPScannerHostView.Open`, `RunCommandManager`.
 
-- "Open in <other tool>" (context menus, buttons) calls `NavigationManager.Open(new ApplicationRequest(app) { Target = ... })`
+- Results of a tool (rows, group headers) open in other tools with the shared **Open in** submenu:
+  `<internalControls:OpenInMenuItem Source="<Tool>" Target="{Binding SelectedResult.OpenInTarget}" />`. The row only
+  provides an `OpenInTarget` (IP address, hostname, AS number, port, Web Console URL; built in `NETworkManager.Models`,
+  tested); `OpenInTarget` decides the tools (one list, the tool itself hidden) and the value each tool gets (entries
+  without a value are disabled). No redirect commands per tool.
+- Other "open in" actions (buttons, dashboard widgets) call `NavigationManager.Open(new ApplicationRequest(app) { Target = ... })`
   or a derived request with the tool's extra options (`PortScannerRequest.Ports`, `DNSLookupRequest`, `RDAPRequest`,
   `WakeOnLANRequest`, ...). Don't reference other view models or views directly.
 - The main window switches to the tool and calls `IApplicationRequestHandler.Open(request)` on its view; host views

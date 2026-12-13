@@ -1,4 +1,6 @@
-﻿using System.Net;
+﻿using System.Collections.Generic;
+using System.Linq;
+using System.Net;
 using NETworkManager.Models.Lookup;
 
 namespace NETworkManager.Models.Network;
@@ -32,6 +34,36 @@ public class PortScannerPortInfo : PortInfo
     ///     Hostname of the host.
     /// </summary>
     public string Hostname { get; set; }
+
+    /// <summary>
+    ///     Host of the port for the "Open in" menu, see <see cref="GetOpenInTarget" />.
+    /// </summary>
+    public OpenInTarget OpenInTarget => GetOpenInTarget([this]);
+
+    /// <summary>
+    ///     Gets the host of ports (a row or the ports of a host group) for the "Open in" menu: the Web Console opens the
+    ///     preferred open web port (443, 80, 8443, 8080), it is disabled if no web port is open.
+    /// </summary>
+    /// <param name="ports">Ports of one host.</param>
+    /// <returns>Host, null without ports.</returns>
+    public static OpenInTarget GetOpenInTarget(IReadOnlyCollection<PortScannerPortInfo> ports)
+    {
+        if (ports.FirstOrDefault() is not { } first)
+            return null;
+
+        var hostname = string.IsNullOrEmpty(first.Hostname) ? null : first.Hostname;
+        var webPorts = ports.Where(x => x.State == PortState.Open && WebConsoleUrlHelper.IsWebPort(x.Port))
+            .Select(x => x.Port).ToList();
+
+        return new OpenInTarget
+        {
+            IPAddress = first.IPAddress.ToString(),
+            Hostname = hostname,
+            Url = webPorts.Count > 0
+                ? WebConsoleUrlHelper.CreateUrl(hostname ?? first.IPAddress.ToString(), webPorts)
+                : null
+        };
+    }
 
     /// <summary>
     ///     Hostname and IP address of the host (e.g. "server.example.com (10.0.0.1)"), only the IP address if there is

@@ -24,7 +24,7 @@ public static class DNSLookup
 
         var (dnsServer, dnsServerInput) = profile.DNSLookup_OverrideDNSServer
             ? (profile.DNSLookup_DNSServer, profile.DNSLookup_DNSServerInput)
-            : group.DNSLookup_OverrideDNSServer
+            : group?.DNSLookup_OverrideDNSServer == true
                 ? (group.DNSLookup_DNSServer, group.DNSLookup_DNSServerInput)
                 : (null, null);
 
@@ -40,17 +40,17 @@ public static class DNSLookup
     }
 
     /// <summary>
-    ///     Gets the query type for a profile: its own type (if overridden), otherwise PTR for IP addresses and A for
-    ///     hostnames.
+    ///     Gets the query type for a profile: its own type (if overridden), otherwise PTR for IP addresses, otherwise the
+    ///     type of its group (if overridden), otherwise A (see <see cref="Models.Network.DNSLookup.GetProfileQueryType" />).
     /// </summary>
     /// <param name="profile">Profile to get the query type for.</param>
     /// <returns>Query type.</returns>
     public static QueryType GetQueryType(ProfileInfo profile)
     {
-        return profile.DNSLookup_OverrideQueryType
-            ? profile.DNSLookup_QueryType
-            : IPAddressHelper.AreIPAddresses(profile.DNSLookup_Host)
-                ? QueryType.PTR
-                : QueryType.A;
+        var group = ProfileManager.GetGroupByName(profile.Group);
+
+        return Models.Network.DNSLookup.GetProfileQueryType(profile.DNSLookup_Host,
+            profile.DNSLookup_OverrideQueryType, profile.DNSLookup_QueryType,
+            group?.DNSLookup_OverrideQueryType == true, group?.DNSLookup_QueryType ?? QueryType.A);
     }
 }

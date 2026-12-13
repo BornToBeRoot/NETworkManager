@@ -34,6 +34,22 @@ public static class AutoRefreshTime
     };
 
     /// <summary>
+    ///     Method returns a list with <see cref="AutoRefreshTimeInfo" />s to repeat a DNS lookup: the intervals of a scan
+    ///     (<see cref="GetScanDefaults" />) and shorter ones, a lookup takes only milliseconds (e.g. to wait until a
+    ///     changed DNS record is propagated).
+    /// </summary>
+    public static IEnumerable<AutoRefreshTimeInfo> GetDNSLookupDefaults => new List<AutoRefreshTimeInfo>
+    {
+        new(15, TimeUnit.Second),
+        new(30, TimeUnit.Second),
+        new(1, TimeUnit.Minute),
+        new(5, TimeUnit.Minute),
+        new(15, TimeUnit.Minute),
+        new(30, TimeUnit.Minute),
+        new(1, TimeUnit.Hour)
+    };
+
+    /// <summary>
     ///     Method to calculate a <see cref="TimeSpan" /> based on <see cref="AutoRefreshTimeInfo" />.
     /// </summary>
     /// <param name="info"><see cref="AutoRefreshTimeInfo" /> to calculate <see cref="TimeSpan" /></param>
