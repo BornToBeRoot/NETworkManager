@@ -125,7 +125,7 @@ Release date: **xx.xx.2026**
 
 - The context menu opens a hop in all other tools with **Open in** (e.g. IP Geolocation, SNMP); **DNS Lookup** and **RDAP** use the IP address or the hostname. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
 - New setting **Don't fragment** (enabled by default, like before): disabled, a buffer larger than the MTU of a link is fragmented instead of ending the trace with "Packet too big" (IPv4 only). See [Don't fragment](../application/traceroute.md#dont-fragment) [#3771](https://github.com/BornToBeRoot/NETworkManager/pull/3771)
-- **Export...** is disabled while there are no hops. [#3788](https://github.com/BornToBeRoot/NETworkManager/pull/3788)
+- The **⋮** menu next to **Route** is always shown, like in the other tools; **Export...** is disabled while there are no hops. [#3788](https://github.com/BornToBeRoot/NETworkManager/pull/3788)
 
 **Whois**
 

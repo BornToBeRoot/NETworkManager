@@ -233,8 +233,7 @@
             <Button Grid.Column="2"
                     wpfHelpers:ContextMenuButtonHelper.OpenOnClick="True"
                     Style="{StaticResource ResourceKey=CleanButton}"
-                    ToolTip="{x:Static Member=localization:Strings.Actions}"
-                    Visibility="{Binding Path=Results.Count, Converter={StaticResource ResourceKey=IntNotZeroToVisibilityCollapsedConverter}}">
+                    ToolTip="{x:Static Member=localization:Strings.Actions}">
                 <Rectangle Style="{StaticResource ResourceKey=ToolbarIconRectangle}">
                     <Rectangle.OpacityMask>
                         <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=EllipsisVertical}" />
