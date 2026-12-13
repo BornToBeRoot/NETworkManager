@@ -212,7 +212,8 @@ public class WakeOnLANViewModel : ProfileHostViewModelBase
 
     private bool WakeUpProfile_CanExecute(object obj)
     {
-        return !IsProfileSearching && SelectedProfile != null;
+        // Not while a magic packet is sent: the inputs are read-only then (like the selection of a profile)
+        return !IsRunning && !IsProfileSearching && SelectedProfile != null;
     }
 
     private void WakeUpProfileAction()
