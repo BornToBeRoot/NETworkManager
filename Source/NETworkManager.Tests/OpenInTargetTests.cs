@@ -1,4 +1,5 @@
 using NETworkManager.Models;
+using NETworkManager.Models.Network;
 using Xunit;
 
 namespace NETworkManager.Tests;
@@ -94,6 +95,31 @@ public class OpenInTargetTests
         Assert.Null(target.IPAddress);
         Assert.Equal("mail.borntoberoot.net", target.Hostname);
         Assert.Equal("https://mail.borntoberoot.net/", target.Url);
+    }
+
+    [Fact]
+    public void PortScannerHostUsesThePreferredOpenWebPort()
+    {
+        PortScannerPortInfo Port(int port, PortState state) =>
+            new(System.Net.IPAddress.Parse("10.0.0.1"), "server01.", port, null, state);
+
+        var target = PortScannerPortInfo.GetOpenInTarget([
+            Port(22, PortState.Open), Port(8080, PortState.Open), Port(443, PortState.Closed)
+        ]);
+
+        Assert.Equal("10.0.0.1", target.IPAddress);
+        Assert.Equal("server01.", target.Hostname);
+        Assert.Equal("http://server01:8080/", target.Url);
+    }
+
+    [Fact]
+    public void PortScannerPortWithoutOpenWebPortHasNoUrl()
+    {
+        var target = new PortScannerPortInfo(System.Net.IPAddress.Parse("10.0.0.1"), "", 22, null, PortState.Open)
+            .OpenInTarget;
+
+        Assert.Null(target.Hostname);
+        Assert.Null(target.Url);
     }
 
     [Theory]
