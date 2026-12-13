@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace NETworkManager.Models.Network;
@@ -133,39 +134,53 @@ public sealed class DNSLookup
     }
 
     /// <summary>
-    ///     Resolve hostname, fqdn or ip address.
+    ///     Maximum number of queries sent to a DNS server at the same time (e.g. many hosts pasted into the input).
+    /// </summary>
+    private const int MaxConcurrentQueriesPerServer = 16;
+
+    /// <summary>
+    ///     Resolve hostname, fqdn or ip address. Runs in the background, <see cref="LookupComplete" /> is raised when
+    ///     every DNS server answered, timed out or the lookup was canceled.
     /// </summary>
     /// <param name="hosts">List of hostnames, FQDNs or ip addresses.</param>
-    public void ResolveAsync(IEnumerable<string> hosts)
+    /// <param name="cancellationToken">Cancels the lookup (queries that are running are stopped).</param>
+    public void ResolveAsync(IEnumerable<string> hosts, CancellationToken cancellationToken = default)
     {
-        Task.Run(() =>
+        var hostList = hosts.ToList();
+
+        Task.Run(async () =>
         {
             try
             {
-                Resolve(hosts);
+                await ResolveAsync(hostList, cancellationToken);
+            }
+            catch (Exception) when (cancellationToken.IsCancellationRequested)
+            {
+                // Canceled by the user (also if the lookup client wraps the cancellation in its own exception)
             }
             catch (Exception ex)
             {
-                // Unexpected error (e.g. a DNS server the lookup client doesn't accept): shown, the lookup ends
-                OnLookupError(new DNSLookupErrorArgs(string.Join("; ", hosts), string.Empty, string.Empty, ex.Message));
+                // Unexpected error: shown, the lookup ends
+                OnLookupError(new DNSLookupErrorArgs(string.Join("; ", hostList), string.Empty, string.Empty,
+                    ex.Message));
             }
             finally
             {
                 OnLookupComplete();
             }
-        });
+        }, CancellationToken.None);
     }
 
     /// <summary>
-    ///     Resolves the hosts with every DNS server (see <see cref="ResolveAsync" />).
+    ///     Resolves the hosts with every DNS server (see <see cref="ResolveAsync(IEnumerable{string}, CancellationToken)" />).
     /// </summary>
-    private void Resolve(IEnumerable<string> hosts)
+    private async Task ResolveAsync(List<string> hosts, CancellationToken cancellationToken)
     {
         // Append dns suffix to hostname, if the option is set, otherwise copy the list
-        var queries = _addSuffix && _settings.QueryType != QueryType.PTR ? GetHostsWithSuffix(hosts) : hosts;
+        var queries = _addSuffix && _settings.QueryType != QueryType.PTR ? GetHostsWithSuffix(hosts).ToList() : hosts;
 
         // For each dns server
-        Parallel.ForEach(_servers, dnsServer =>
+        await Parallel.ForEachAsync(_servers, cancellationToken, async (dnsServer, token) =>
         {
             // Init each dns server once - an error only ends the lookup of this DNS server
             LookupClient lookupClient;
@@ -194,7 +209,7 @@ public sealed class DNSLookup
 
             try
             {
-                var result = lookupClient.QueryReverse(dnsServer.Address);
+                var result = await lookupClient.QueryReverseAsync(dnsServer.Address, token);
 
                 if (!result.HasError)
                 {
@@ -204,50 +219,53 @@ public sealed class DNSLookup
                         dnsServerHostName = record.PtrDomainName;
                 }
             }
-            catch
+            catch (Exception) when (!token.IsCancellationRequested)
             {
                 // ignored
             }
 
             // For each host
-            Parallel.ForEach(queries, query =>
-            {
-                try
+            await Parallel.ForEachAsync(queries,
+                new ParallelOptions { MaxDegreeOfParallelism = MaxConcurrentQueriesPerServer, CancellationToken = token },
+                async (query, queryToken) =>
                 {
-                    // Resolve A, AAAA, CNAME, PTR, etc.
-                    var dnsResponse = _settings.QueryType == QueryType.PTR
-                        ? lookupClient.QueryReverse(IPAddress.Parse(query))
-                        : lookupClient.Query(query, _settings.QueryType, _settings.QueryClass);
+                    try
+                    {
+                        // Resolve A, AAAA, CNAME, PTR, etc.
+                        var dnsResponse = _settings.QueryType == QueryType.PTR
+                            ? await lookupClient.QueryReverseAsync(IPAddress.Parse(query), queryToken)
+                            : await lookupClient.QueryAsync(query, _settings.QueryType, _settings.QueryClass,
+                                queryToken);
 
-                    // Pass the error we got from the lookup client (dns server).
-                    if (dnsResponse.HasError)
+                        // Pass the error we got from the lookup client (dns server).
+                        if (dnsResponse.HasError)
+                        {
+                            OnLookupError(new DNSLookupErrorArgs(query, $"{dnsServer.Address}",
+                                $"{dnsServer.Address}:{dnsServer.Port}", dnsResponse.ErrorMessage));
+
+                            return; // continue
+                        }
+
+                        if (dnsResponse.Answers.Count == 0)
+                        {
+                            var digAdditionalCommand = _settings.QueryType == QueryType.PTR ? " -x " : " ";
+
+                            OnLookupError(new DNSLookupErrorArgs(query, $"{dnsServer.Address}",
+                                $"{dnsServer.Address}:{dnsServer.Port}",
+                                $"No DNS resource records received for query \"{query}\" (Query type: \"{_settings.QueryType}\") and the DNS server did not return an error. Try to check your DNS server with: dig @{dnsServer.Address}{digAdditionalCommand}{query}"));
+
+                            return; // continue
+                        }
+
+                        // Process the results...
+                        ProcessDnsAnswers(dnsResponse.Answers, dnsResponse.NameServer, dnsServerHostName);
+                    }
+                    catch (Exception ex) when (!queryToken.IsCancellationRequested)
                     {
                         OnLookupError(new DNSLookupErrorArgs(query, $"{dnsServer.Address}",
-                            $"{dnsServer.Address}:{dnsServer.Port}", dnsResponse.ErrorMessage));
-
-                        return; // continue
+                            $"{dnsServer.Address}:{dnsServer.Port}", ex.Message));
                     }
-
-                    if (dnsResponse.Answers.Count == 0)
-                    {
-                        var digAdditionalCommand = _settings.QueryType == QueryType.PTR ? " -x " : " ";
-
-                        OnLookupError(new DNSLookupErrorArgs(query, $"{dnsServer.Address}",
-                            $"{dnsServer.Address}:{dnsServer.Port}",
-                            $"No DNS resource records received for query \"{query}\" (Query type: \"{_settings.QueryType}\") and the DNS server did not return an error. Try to check your DNS server with: dig @{dnsServer.Address}{digAdditionalCommand}{query}"));
-
-                        return; // continue
-                    }
-
-                    // Process the results...
-                    ProcessDnsAnswers(dnsResponse.Answers, dnsResponse.NameServer, dnsServerHostName);
-                }
-                catch (Exception ex)
-                {
-                    OnLookupError(new DNSLookupErrorArgs(query, $"{dnsServer.Address}",
-                        $"{dnsServer.Address}:{dnsServer.Port}", ex.Message));
-                }
-            });
+                });
         });
     }
 

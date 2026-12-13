@@ -16,6 +16,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Net;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Data;
@@ -35,6 +36,8 @@ public class DNSLookupViewModel : ViewModelBase
     private readonly Guid _tabId;
     private bool _firstLoad = true;
     private bool _closed;
+
+    private CancellationTokenSource _cancellationTokenSource;
 
     /// <summary>
     /// Indicates whether the view model is loading.
@@ -136,6 +139,22 @@ public class DNSLookupViewModel : ViewModelBase
     /// Gets or sets a value indicating whether the lookup is running.
     /// </summary>
     public bool IsRunning
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the lookup is being canceled.
+    /// </summary>
+    public bool IsCanceling
     {
         get;
         set
@@ -347,7 +366,7 @@ public class DNSLookupViewModel : ViewModelBase
     #region ICommands & Actions
 
     /// <summary>
-    /// Gets the command to start the query.
+    /// Gets the command to start the query, or to cancel it while it is running.
     /// </summary>
     public ICommand QueryCommand => new RelayCommand(_ => QueryAction(), Query_CanExecute);
 
@@ -362,11 +381,13 @@ public class DNSLookupViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Action to start the query.
+    /// Action to start the query, or to cancel it while it is running.
     /// </summary>
     private void QueryAction()
     {
-        if (!IsRunning)
+        if (IsRunning)
+            Cancel();
+        else
             _ = QueryAsync();
     }
 
@@ -524,7 +545,10 @@ public class DNSLookupViewModel : ViewModelBase
             dnsLookup.LookupError += DNSLookup_LookupError;
             dnsLookup.LookupComplete += DNSLookup_LookupComplete;
 
-            dnsLookup.ResolveAsync(hosts);
+            _cancellationTokenSource?.Dispose();
+            _cancellationTokenSource = new CancellationTokenSource();
+
+            dnsLookup.ResolveAsync(hosts, _cancellationTokenSource.Token);
         }
         catch (Exception ex)
         {
@@ -537,6 +561,18 @@ public class DNSLookupViewModel : ViewModelBase
     }
 
     /// <summary>
+    /// Cancels the running lookup.
+    /// </summary>
+    private void Cancel()
+    {
+        if (IsCanceling)
+            return;
+
+        IsCanceling = true;
+        _cancellationTokenSource?.Cancel();
+    }
+
+    /// <summary>
     /// Called when the view is closed.
     /// </summary>
     public void OnClose()
@@ -546,6 +582,10 @@ public class DNSLookupViewModel : ViewModelBase
             return;
 
         _closed = true;
+
+        // Stop a running lookup
+        if (IsRunning)
+            Cancel();
 
         ConfigurationManager.Current.DNSLookupTabCount--;
     }
@@ -651,7 +691,14 @@ public class DNSLookupViewModel : ViewModelBase
         // Queued like the records and errors of the lookup (same priority), so they are all shown before the lookup
         // ends - otherwise a new lookup started right away would clear the results first and get the old ones after.
         Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal,
-            new Action(() => IsRunning = false));
+            new Action(() =>
+            {
+                if (IsCanceling)
+                    AppendStatusMessage(Strings.CanceledByUserMessage, StatusLevel.None);
+
+                IsCanceling = false;
+                IsRunning = false;
+            }));
     }
 
     #endregion

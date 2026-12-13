@@ -63,6 +63,8 @@ The DNS server can be selected from a list of configured servers or you can ente
 
 A pasted URL (e.g. `https://borntoberoot.net/docs`) is converted to its host.
 
+A running lookup can be canceled with **Cancel** or `Esc`.
+
 ### Context menu
 
 | Action        | Description                                      |

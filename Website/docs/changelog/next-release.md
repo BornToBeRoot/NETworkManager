@@ -112,6 +112,11 @@ Release date: **xx.xx.2026**
 
 - A subdomain (e.g. `www.borntoberoot.net`) is queried as its registered domain (`borntoberoot.net`), like in RDAP, since Whois servers only know registered domains. [#3759](https://github.com/BornToBeRoot/NETworkManager/pull/3759)
 
+**DNS Lookup**
+
+- A running lookup can be canceled (**Cancel** or `Esc`), and many hosts are queried in parallel without blocking the application.
+
+
 ## Bug Fixes
 
 **General**
