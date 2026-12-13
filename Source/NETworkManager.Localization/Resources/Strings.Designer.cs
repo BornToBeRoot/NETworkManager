@@ -10699,6 +10699,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Open in.
+        /// </summary>
+        public static string OpenIn {
+            get {
+                return ResourceManager.GetString("OpenIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Open in Whois.
         /// </summary>
         public static string OpenInWhois {
