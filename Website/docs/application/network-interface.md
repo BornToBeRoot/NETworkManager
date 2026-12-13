@@ -29,7 +29,7 @@ On the **Information** tab, you can see all the important details of the selecte
 
 | Button                     | Description                                                                                        |
 | -------------------------- | -------------------------------------------------------------------------------------------------- |
-| **Export...**              | Exports the information to a CSV, XML, or JSON file (icon next to **Details**)                     |
+| **Export...**              | Exports the information to a CSV, XML, or JSON file (actions menu next to **Details**)             |
 | **Network connections...** | Opens the `Control Panel > Network and Internet > Network Connections` window (bottom left)        |
 | **IP Scanner**             | Opens the [IP Scanner](./ip-scanner) with the IPv4 address and subnet mask of the selected adapter (bottom left) |
 
@@ -101,7 +101,7 @@ If a change fails (e.g. due to missing permissions), the error message of Window
 | **Release & Renew > IPv6 > Renew**                | Renews the IPv6 address via DHCPv6 for the selected adapter (`ipconfig /renew6 <ADAPTER>`)                                               |
 | **Additional config... > Add IPv4 address...**    | Opens a dialog to add an IPv4 address with a subnet mask or CIDR to the selected adapter                                                 |
 | **Additional config... > Remove IPv4 address...** | Opens a dialog to remove an IPv4 address from the selected adapter                                                                       |
-| **Reset** (icon next to **Configure**)            | Shows the current configuration of the selected adapter again (e.g. after a profile was selected or values were changed) |
+| **Reset** (actions menu next to **Configure**)    | Shows the current configuration of the selected adapter again (e.g. after a profile was selected or values were changed) |
 | **Add profile...**                                | Opens the profile dialog with the IP and DNS configuration of this tab, bound to the selected adapter (see [Bind to network interface](#bind-to-network-interface)) |
 | **Apply**                                         | Applies the IP and DNS configuration to the selected adapter                                                                             |
 

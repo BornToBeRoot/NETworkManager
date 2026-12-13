@@ -1,3 +1,5 @@
+using System.Windows;
+using System.Windows.Controls;
 using NETworkManager.ViewModels;
 
 namespace NETworkManager.Views;
@@ -25,5 +27,15 @@ public partial class NetworkInterfaceView : IApplicationRequestHandler
     public void Open(ApplicationRequest request)
     {
         _viewModel.Open(request);
+    }
+
+    /// <summary>
+    ///     Opens the actions (context menu) of a section header below its button, like the Traceroute.
+    /// </summary>
+    private void ActionsButton_Click(object sender, RoutedEventArgs e)
+    {
+        var button = (Button)sender;
+        button.ContextMenu.PlacementTarget = button;
+        button.ContextMenu.IsOpen = true;
     }
 }

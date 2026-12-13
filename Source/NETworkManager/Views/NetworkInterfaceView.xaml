@@ -25,6 +25,7 @@
         <KeyBinding Key="F5" Command="{Binding ReloadNetworkInterfacesCommand}" />
     </UserControl.InputBindings>
     <UserControl.Resources>
+        <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />
         <converters:BooleanReverseConverter x:Key="BooleanReverseConverter" />
         <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
@@ -210,7 +211,7 @@
                                         </Button>
                                     </Grid>
                                 </StackPanel>
-                                <!-- Section header with the export of the information -->
+                                <!-- Section header with the actions of the information (like the route of the Traceroute) -->
                                 <Grid Grid.Row="1" Margin="0,0,0,10">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*" />
@@ -219,14 +220,28 @@
                                     <TextBlock Grid.Column="0" Text="{x:Static localization:Strings.Details}"
                                                Style="{StaticResource HeaderTextBlock}" VerticalAlignment="Center" Margin="0" />
                                     <Button Grid.Column="1"
-                                            Command="{Binding ExportCommand}"
+                                            Click="ActionsButton_Click"
                                             Style="{StaticResource CleanButton}"
-                                            ToolTip="{x:Static localization:Strings.ExportDots}">
+                                            ToolTip="{x:Static localization:Strings.Actions}">
                                         <Rectangle Style="{StaticResource ToolbarIconRectangle}">
                                             <Rectangle.OpacityMask>
-                                                <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=FileOutput}" />
+                                                <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=EllipsisVertical}" />
                                             </Rectangle.OpacityMask>
                                         </Rectangle>
+                                        <Button.ContextMenu>
+                                            <ContextMenu Style="{StaticResource DefaultContextMenu}" MinWidth="150">
+                                                <MenuItem Header="{x:Static localization:Strings.ExportDots}"
+                                                          Command="{Binding Path=Data.ExportCommand, Source={StaticResource BindingProxy}}">
+                                                    <MenuItem.Icon>
+                                                        <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                                                            <Rectangle.OpacityMask>
+                                                                <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=FileOutput}" />
+                                                            </Rectangle.OpacityMask>
+                                                        </Rectangle>
+                                                    </MenuItem.Icon>
+                                                </MenuItem>
+                                            </ContextMenu>
+                                        </Button.ContextMenu>
                                     </Button>
                                 </Grid>
                                 <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
@@ -669,39 +684,33 @@
                                         <TextBlock Grid.Column="0" Style="{StaticResource HeaderTextBlock}"
                                                    Text="{x:Static localization:Strings.Configure}"
                                                    VerticalAlignment="Center" />
-                                        <!-- Reset the values below to the current configuration of the network adapter.
+                                        <!-- Actions (reset the values below to the current configuration of the network adapter).
                                              Same width as the reload button above, so both icons are in one column -->
-                                        <Button Grid.Column="1" Command="{Binding ResetConfigurationCommand}"
+                                        <Button Grid.Column="1"
                                                 Width="{Binding ElementName=ButtonReloadNetworkInterfaces, Path=ActualWidth}"
+                                                VerticalAlignment="Center" Margin="10,0,0,10"
+                                                Click="ActionsButton_Click"
                                                 Style="{StaticResource CleanButton}"
-                                                ToolTip="{x:Static localization:Strings.Reset}"
-                                                VerticalAlignment="Center" Margin="10,0,0,10">
-                                            <Rectangle Width="18" Height="18">
+                                                ToolTip="{x:Static localization:Strings.Actions}">
+                                            <Rectangle Style="{StaticResource ToolbarIconRectangle}">
                                                 <Rectangle.OpacityMask>
-                                                    <VisualBrush Stretch="Uniform"
-                                                                 Visual="{icons:Lucide Kind=Undo2}" />
+                                                    <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=EllipsisVertical}" />
                                                 </Rectangle.OpacityMask>
-                                                <Rectangle.Style>
-                                                    <Style TargetType="{x:Type Rectangle}">
-                                                        <Setter Property="Fill"
-                                                                Value="{DynamicResource MahApps.Brushes.Gray3}" />
-                                                        <Style.Triggers>
-                                                            <DataTrigger
-                                                                Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsMouseOver}"
-                                                                Value="True">
-                                                                <Setter Property="Fill"
-                                                                        Value="{DynamicResource MahApps.Brushes.Gray5}" />
-                                                            </DataTrigger>
-                                                            <DataTrigger
-                                                                Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsEnabled}"
-                                                                Value="False">
-                                                                <!-- e.g. while a configuration is applied -->
-                                                                <Setter Property="Opacity" Value="0.4" />
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </Rectangle.Style>
                                             </Rectangle>
+                                            <Button.ContextMenu>
+                                                <ContextMenu Style="{StaticResource DefaultContextMenu}" MinWidth="150">
+                                                    <MenuItem Header="{x:Static localization:Strings.Reset}"
+                                                              Command="{Binding Path=Data.ResetConfigurationCommand, Source={StaticResource BindingProxy}}">
+                                                        <MenuItem.Icon>
+                                                            <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                                                                <Rectangle.OpacityMask>
+                                                                    <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Undo2}" />
+                                                                </Rectangle.OpacityMask>
+                                                            </Rectangle>
+                                                        </MenuItem.Icon>
+                                                    </MenuItem>
+                                                </ContextMenu>
+                                            </Button.ContextMenu>
                                         </Button>
                                     </Grid>
                                     <ScrollViewer Grid.Row="2">
