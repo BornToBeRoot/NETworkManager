@@ -66,6 +66,7 @@ Release date: **xx.xx.2026**
 - **Add profile...** saves the shown configuration as a profile, **Reset** shows the current configuration of the adapter again, and a double-click on a profile fills in its values again. [#3728](https://github.com/BornToBeRoot/NETworkManager/pull/3728)
 - Run command `networkinterface @profile` fills in the values of a profile. The tooltip of a profile shows its network interface and IP configuration. [#3728](https://github.com/BornToBeRoot/NETworkManager/pull/3728)
 - **Refresh** button when no network adapter was found, like in **WiFi**. [2f8a5d5](https://github.com/BornToBeRoot/NETworkManager/commit/2f8a5d597e2c06205e4f214867c759891537fe0a)
+- New design like the other tools: the adapter is selected in one row at the top of each tab, the information is grouped in sections (IPv4, IPv6, DNS) with the IP addresses opening in other tools via the context menu, **Network connections...**, **IP Scanner** and **Export...** are in the **Actions** menu, and the bandwidth shows download and upload as cards above the chart. [c37dd42](https://github.com/BornToBeRoot/NETworkManager/commit/c37dd42185ed92cf4e68dabac9d08a6a7e777e88) [c45ba95](https://github.com/BornToBeRoot/NETworkManager/commit/c45ba950141ead9508fa3d8fc4ebee4ba46ed5f2) [463951d](https://github.com/BornToBeRoot/NETworkManager/commit/463951d5fa0f01c95f71c26bef7989dc9c584c82) [c900ec8](https://github.com/BornToBeRoot/NETworkManager/commit/c900ec8f77ab877be034e51c2a0091aee67a4a64)
 
 **WiFi**
 
@@ -73,6 +74,7 @@ Release date: **xx.xx.2026**
 - The list uses the calmer design of the Traceroute (no grid lines, a line below each row). [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
 - **Signal strength** with a status dot, like the WiFi widget, and a new column **Link speed** (also in the export). See [Columns](../application/wifi.md#columns). [#3750](https://github.com/BornToBeRoot/NETworkManager/pull/3750)
 - **Network connections...** button when no WiFi adapter was found. [daa27ab](https://github.com/BornToBeRoot/NETworkManager/commit/daa27ab438be4680ceb5b264b4a53d6e8ab4570b)
+- The adapter is selected in one row at the top, like in the **Network Interface**, also on the **Channels** tab, so it can be changed there; the channel charts are shown in cards. [c37dd42](https://github.com/BornToBeRoot/NETworkManager/commit/c37dd42185ed92cf4e68dabac9d08a6a7e777e88) [f2e27ec](https://github.com/BornToBeRoot/NETworkManager/commit/f2e27ec64512b3814d571ba16501a40c1424acd3)
 
 **LLDP / CDP Capture**
 

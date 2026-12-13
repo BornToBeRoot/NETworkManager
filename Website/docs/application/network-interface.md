@@ -17,27 +17,30 @@ keywords:
 
 The **Network Interface** shows all network adapters on the computer with their most important information, such as IP addresses and DNS servers. It also lets you monitor bandwidth usage for connected adapters and configure settings such as IP addresses and DNS servers using profiles.
 
+Select the network adapter in **Interface** at the top of each tab (the dot is green if the adapter is connected). The button next to it reloads the adapters (`F5`).
+
 ## Information
 
-On the **Information** tab, you can see all the important details of the selected network adapter such as the configured IP addresses, DNS servers, MAC address, and more. If information such as IPv6 configuration is not available, it is hidden in the view.
+On the **Information** tab, you can see all the important details of the selected network adapter. The name, description, status, type, speed, MAC address and network profile are shown at the top, the configuration below in the sections **IPv4** (incl. DHCP), **IPv6** and **DNS**. A section is hidden if the adapter is not connected or the protocol is not available.
 
 ![Network Interface - Information](../img/network-interface--information.png)
 
-### Toolbar
+### Actions
 
-The following buttons are available at the bottom left:
+The **Actions** menu (button next to **Details**) contains:
 
-| Button                 | Description                                                                                                  |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------ |
-| **Network connections...** | Opens the `Control Panel > Network and Internet > Network Connections` window                            |
-| **IP Scanner**         | Opens the [IP Scanner](./ip-scanner) with the IPv4 address and subnet mask of the selected adapter           |
-| **Export...**          | Exports the information to a CSV, XML, or JSON file                                                          |
+| Action                     | Description                                                                                        |
+| -------------------------- | -------------------------------------------------------------------------------------------------- |
+| **Network connections...** | Opens the `Control Panel > Network and Internet > Network Connections` window                      |
+| **IP Scanner**             | Opens the [IP Scanner](./ip-scanner) with the IPv4 address and subnet mask of the selected adapter |
+| **Export...**              | Exports the information to a CSV, XML, or JSON file                                                |
 
 ### Context menu
 
-| Action   | Description                                      |
-| -------- | ------------------------------------------------ |
-| **Copy** | Copies the selected information to the clipboard |
+| Action      | Description                                                                                                           |
+| ----------- | --------------------------------------------------------------------------------------------------------------------- |
+| **Open in** | Opens the IP address (address, gateway, DHCP server, DNS server) in another tool, e.g. the Ping Monitor or Traceroute |
+| **Copy**    | Copies the selected information to the clipboard                                                                      |
 
 ## Bandwidth
 
@@ -47,7 +50,7 @@ The chart plots the download and upload speed over time. By default it displays 
 
 Speeds are shown in bit/s and automatically scale to KBit/s, MBit/s, or GBit/s depending on the bandwidth in use. Hover over a value to see the equivalent in byte/s.
 
-Below the chart, additional statistics are displayed: the current download and upload speed, the total amount received and sent by the adapter, when the measurement started and how long it has been running, and the amount downloaded and uploaded since the measurement started. Hover over a byte value to see the exact number of bytes.
+The current download and upload speed are shown above the chart (the dot has the color of the line in the chart). Below the chart, additional statistics are displayed: when the measurement started and how long it has been running, the amount downloaded and uploaded since the measurement started, and the total amount received and sent by the adapter. Hover over a byte value to see the exact number of bytes.
 
 ![Network Interface - Bandwidth](../img/network-interface--bandwidth.png)
 
