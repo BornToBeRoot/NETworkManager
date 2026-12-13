@@ -1025,7 +1025,13 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
     /// <summary>
     /// Gets the command to export the scan results.
     /// </summary>
-    public ICommand ExportCommand => new RelayCommand(_ => ExportAction());
+    public ICommand ExportCommand => new RelayCommand(_ => ExportAction(), Export_CanExecute);
+
+    /// <summary>
+    /// Export only if there is something to export (the shown items: search and filters applied), also from the
+    /// actions menu of the header, which is always visible.
+    /// </summary>
+    private bool Export_CanExecute(object parameter) => !ResultsView.IsEmpty;
 
     private void ExportAction()
     {

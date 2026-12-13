@@ -748,7 +748,13 @@ public class WiFiViewModel : ViewModelBase
             NetworksView.GetSelectedItemsInViewOrder<WiFiNetworkInfo>(SelectedNetworks).Select(selector).Where(x => !string.IsNullOrEmpty(x)).Distinct()));
     }
 
-    public ICommand ExportCommand => new RelayCommand(_ => ExportAction());
+    public ICommand ExportCommand => new RelayCommand(_ => ExportAction(), Export_CanExecute);
+
+    /// <summary>
+    /// Export only if there is something to export (the shown items: search and filters applied), also from the
+    /// actions menu of the header, which is always visible.
+    /// </summary>
+    private bool Export_CanExecute(object parameter) => !NetworksView.IsEmpty;
 
     private void ExportAction()
     {

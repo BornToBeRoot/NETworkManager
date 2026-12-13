@@ -814,7 +814,12 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     /// <summary>
     /// Gets the command to export the ping monitoring results of this host.
     /// </summary>
-    public ICommand ExportCommand => new RelayCommand(_ => ExportAction());
+    public ICommand ExportCommand => new RelayCommand(_ => ExportAction(), Export_CanExecute);
+
+    /// <summary>
+    /// Export only if there are ping results (e.g. not right after the host was added).
+    /// </summary>
+    private bool Export_CanExecute(object parameter) => _pingInfoList.Count > 0;
 
     private void ExportAction()
     {

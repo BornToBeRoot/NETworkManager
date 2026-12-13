@@ -924,7 +924,12 @@ public class NetworkInterfaceViewModel : ProfileHostViewModelBase
     /// <summary>
     /// Gets the command to export the network interfaces.
     /// </summary>
-    public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); });
+    public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); }, Export_CanExecute);
+
+    /// <summary>
+    /// Export only if a network adapter is selected (e.g. not while the adapters are loaded).
+    /// </summary>
+    private bool Export_CanExecute(object parameter) => SelectedNetworkInterface != null;
 
     /// <summary>
     /// Action to export the network interfaces.
