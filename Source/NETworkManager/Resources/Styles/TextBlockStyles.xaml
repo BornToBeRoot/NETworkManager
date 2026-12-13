@@ -141,6 +141,25 @@
         <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
 
+    <!--
+        Link inside a TextBlock, looks like LinkTextBlock but is keyboard accessible (Tab + Enter).
+        Defined before DefaultStatusMessageText, which uses it (StaticResource can't look ahead).
+        Usage: <TextBlock><Hyperlink Command="..." Style="{StaticResource LinkHyperlink}"><Run Text="..." /></Hyperlink></TextBlock>
+    -->
+    <Style x:Key="LinkHyperlink" TargetType="{x:Type Hyperlink}">
+        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}" />
+        <Setter Property="TextDecorations" Value="{x:Null}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent2}" />
+            </Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter Property="TextDecorations" Value="Underline" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
     <!-- Status message of a tool (icons:StatusMessageText): icon (16) + text in the color of the level - info gray,
          success green, warning yellow, error red. More than MaxLines (5) lines: "Show x more" / "Show less" link.
          Implicit style -->
@@ -235,24 +254,6 @@
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent2}" />
-            </Trigger>
-        </Style.Triggers>
-    </Style>
-
-    <!--
-        Link inside a TextBlock, looks like LinkTextBlock but is keyboard accessible (Tab + Enter).
-        Usage: <TextBlock><Hyperlink Command="..." Style="{StaticResource LinkHyperlink}"><Run Text="..." /></Hyperlink></TextBlock>
-    -->
-    <Style x:Key="LinkHyperlink" TargetType="{x:Type Hyperlink}">
-        <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent}" />
-        <Setter Property="TextDecorations" Value="{x:Null}" />
-        <Setter Property="Cursor" Value="Hand" />
-        <Style.Triggers>
-            <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Accent2}" />
-            </Trigger>
-            <Trigger Property="IsKeyboardFocused" Value="True">
-                <Setter Property="TextDecorations" Value="Underline" />
             </Trigger>
         </Style.Triggers>
     </Style>
