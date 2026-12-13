@@ -95,8 +95,9 @@ public partial class PingMonitorView : IPingMonitorHostStatus
     }
 
     /// <summary>
-    /// Opens the context menu of the card (Pause / Resume, Close, Copy, Export) below the actions button. Opening it from
-    /// code doesn't raise ContextMenuOpening, so the status time is refreshed here too.
+    /// Opens the context menu of the card below the actions button, without Pause / Resume and Close (the buttons are next
+    /// to it; the button has Tag "Actions", see the XAML). Opening it from code doesn't raise ContextMenuOpening, so the
+    /// status time is refreshed here too.
     /// </summary>
     private void ActionsButton_Click(object sender, RoutedEventArgs e)
     {

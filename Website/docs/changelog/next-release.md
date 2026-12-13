@@ -111,7 +111,7 @@ Release date: **xx.xx.2026**
 - A host that is already monitored in the same group is not added again. [#3753](https://github.com/BornToBeRoot/NETworkManager/pull/3753)
 - A host selected from the history gets the protocol and port it was last added with. [#3756](https://github.com/BornToBeRoot/NETworkManager/pull/3756)
 - The host and IP address (or URL) of a host are shown in a monospace font, the latency in the normal text color (like the other tools). [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
-- **⋮** button on each host (between **Pause** / **Resume** and **Close**) opens the actions of the host, like a right-click. **Export...** is disabled until the host has pings. [#3788](https://github.com/BornToBeRoot/NETworkManager/pull/3788)
+- **⋮** button on each host (between **Pause** / **Resume** and **Close**) opens **Open in**, **Copy** and **Export...** of the host. **Export...** is disabled until the host has pings. [#3788](https://github.com/BornToBeRoot/NETworkManager/pull/3788)
 
 **Port Scanner**
 
