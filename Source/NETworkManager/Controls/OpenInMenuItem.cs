@@ -8,6 +8,7 @@ using NETworkManager.Localization;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.RDAP;
+using NETworkManager.Settings;
 
 namespace NETworkManager.Controls;
 
@@ -123,11 +124,16 @@ public sealed class OpenInMenuItem : MenuItem
 
         var target = Target;
 
+        // Hidden tools can't be opened (see MainWindow)
+        var hiddenApplications = SettingsManager.Current.General_ApplicationList.Where(x => !x.IsVisible)
+            .Select(x => x.Name).ToHashSet();
+
         foreach (var item in Items.OfType<MenuItem>())
         {
             var entry = (Entry)item.Tag;
 
-            item.Visibility = OpenInTarget.IsShown(entry.Application, Source)
+            item.Visibility = OpenInTarget.IsShown(entry.Application, Source) &&
+                              !hiddenApplications.Contains(entry.Application)
                 ? Visibility.Visible
                 : Visibility.Collapsed;
 
@@ -150,6 +156,17 @@ public sealed class OpenInMenuItem : MenuItem
             }
 
             item.IsEnabled = item.Items.OfType<MenuItem>().Any(x => x.IsEnabled);
+        }
+
+        // Separator of the remote tools: hidden with them
+        foreach (var separator in Items.OfType<Separator>())
+        {
+            var index = Items.IndexOf(separator);
+
+            separator.Visibility = Items.Cast<object>().Skip(index + 1).OfType<MenuItem>()
+                .Any(x => x.Visibility == Visibility.Visible)
+                ? Visibility.Visible
+                : Visibility.Collapsed;
         }
     }
 
