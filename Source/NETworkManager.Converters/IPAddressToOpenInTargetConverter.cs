@@ -20,7 +20,7 @@ public sealed class IPAddressToOpenInTargetConverter : IValueConverter
     /// <param name="targetType"></param>
     /// <param name="parameter"></param>
     /// <param name="culture"></param>
-    /// <returns>Target with the IP address, null for other values.</returns>
+    /// <returns>Target with the IP address and the URL of the Web Console, null for other values.</returns>
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
         var ipAddress = value switch
@@ -30,7 +30,8 @@ public sealed class IPAddressToOpenInTargetConverter : IValueConverter
             _ => null
         };
 
-        return ipAddress == null ? null : new OpenInTarget { IPAddress = ipAddress.ToString() };
+        // FromHost also sets the URL of the Web Console (e.g. the web interface of the gateway)
+        return ipAddress == null ? null : OpenInTarget.FromHost(ipAddress.ToString());
     }
 
     /// <summary>
