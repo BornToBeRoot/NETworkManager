@@ -136,13 +136,13 @@ For security reasons, a referral is only followed if it uses HTTPS and does not 
 
 **Default:** `Enabled`
 
-### Timeout (ms)
+### Timeout (s)
 
-Timeout in milliseconds for each request to an RDAP server, after which the request is considered lost. The IANA bootstrap files are downloaded with a fixed timeout of 30 seconds.
+Timeout in seconds for each request to an RDAP server, after which the request is considered lost. The IANA bootstrap files are downloaded with a fixed timeout of 30 seconds.
 
-**Type:** `Integer` [Min `1000`, Max `60000`]
+**Type:** `Integer` [Min `1`, Max `60`]
 
-**Default:** `10000`
+**Default:** `10`
 
 ## Troubleshooting and limits
 

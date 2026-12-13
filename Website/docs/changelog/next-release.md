@@ -146,6 +146,14 @@ Release date: **xx.xx.2026**
 - **⋮** menu right of the search box with **Export...** for the whole list (before only in the context menu of a row). [#3788](https://github.com/BornToBeRoot/NETworkManager/pull/3788)
 - The lookup can be repeated automatically (**Query every**, from 15 seconds) and shows the records that are new or gone since the previous lookup (e.g. to wait until a changed DNS record is propagated), optionally with a notification. See [Repeat the lookup](../application/dns-lookup.md#repeat-the-lookup) [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
 
+**RDAP**
+
+- The timeout is set in seconds instead of milliseconds (default `10`); an existing value is converted. [#3790](https://github.com/BornToBeRoot/NETworkManager/pull/3790)
+
+**SNMP**
+
+- The timeout is set in seconds instead of milliseconds (default `60`); an existing value is converted. [#3790](https://github.com/BornToBeRoot/NETworkManager/pull/3790)
+
 ## Bug Fixes
 
 **General**

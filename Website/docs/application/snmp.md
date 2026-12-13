@@ -453,13 +453,13 @@ Walk mode for the SNMP request.
 - `Default`
 - `WithinSubtree`
 
-### Timeout (ms)
+### Timeout (s)
 
-Timeout in milliseconds after which the SNMP request is canceled.
+Timeout in seconds after which the SNMP request is canceled.
 
-**Type:** `Integer` [Min `100`, Max `900000`]
+**Type:** `Integer` [Min `1`, Max `900`]
 
-**Default:** `60000`
+**Default:** `60`
 
 ### Port
 
@@ -471,7 +471,7 @@ UDP port to use for SNMP requests.
 
 ## Troubleshooting and limits
 
-- SNMP v1 / v2c: a device with another community usually doesn't answer at all, so the request ends after the [timeout](#timeout-ms) (default 60 seconds) without a result. Check the community and the access list of the device (many devices only answer to the IP addresses of the management network).
+- SNMP v1 / v2c: a device with another community usually doesn't answer at all, so the request ends after the [timeout](#timeout-s) (default 60 seconds) without a result. Check the community and the access list of the device (many devices only answer to the IP addresses of the management network).
 - SNMP v3: wrong credentials are answered with an error (e.g. unknown user name, wrong digest). The security level, the authentication and privacy protocol must match the user on the device.
 - The device must answer on UDP port `161` (or the [port](#port) of the settings); a firewall in between or on the device can drop the requests.
 - An OID that doesn't exist on the device (or isn't visible for the community / user) returns no value (`get`) or no rows (`walk`). A `walk` of a large subtree (e.g. `.1.3.6.1`) can take long and returns many rows.

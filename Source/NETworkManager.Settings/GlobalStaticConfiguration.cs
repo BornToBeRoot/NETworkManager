@@ -461,7 +461,7 @@ public static class GlobalStaticConfiguration
 
     // SNMP
     public static WalkMode SNMP_WalkMode => WalkMode.WithinSubtree;
-    public static int SNMP_Timeout => 60000; // ms
+    public static int SNMP_Timeout_v2 => 60; // s
     public static SNMPMode SNMP_Mode => SNMPMode.Walk;
     public static SNMPVersion SNMP_Version => SNMPVersion.V2C;
     public static SNMPV3Security SNMP_Security => SNMPV3Security.AuthPriv;
@@ -510,7 +510,7 @@ public static class GlobalStaticConfiguration
     // RDAP
     public static RDAPQueryType RDAP_QueryType => RDAPQueryType.Auto;
     public static bool RDAP_FollowReferral => true;
-    public static int RDAP_Timeout => 10000; // ms
+    public static int RDAP_Timeout => 10; // s
     public static ExportFileType RDAP_ExportFileType => ExportFileType.Json;
 
     // RDAP (constants)

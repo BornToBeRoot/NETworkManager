@@ -4295,6 +4295,8 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = [];
 
+    [Obsolete("Use SNMP_Timeout_v2 instead (seconds). Only read to migrate the value (milliseconds), 0 = migrated.")]
+    [field: Obsolete("Use SNMP_Timeout_v2 instead (seconds). Only read to migrate the value (milliseconds), 0 = migrated.")]
     public int SNMP_Timeout
     {
         get;
@@ -4306,7 +4308,20 @@ public class SettingsInfo : INotifyPropertyChanged
             field = value;
             OnPropertyChanged();
         }
-    } = GlobalStaticConfiguration.SNMP_Timeout;
+    }
+
+    public int SNMP_Timeout_v2
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.SNMP_Timeout_v2;
 
     public WalkMode SNMP_WalkMode
     {
