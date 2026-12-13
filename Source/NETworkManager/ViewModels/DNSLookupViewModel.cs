@@ -320,8 +320,10 @@ public class DNSLookupViewModel : ViewModelBase
 
         ResultsView = CollectionViewSource.GetDefaultView(Results);
         ResultsView.GroupDescriptions.Add(new PropertyGroupDescription(nameof(DNSLookupRecordInfo.NameServerAsString)));
-        ResultsView.SortDescriptions.Add(new SortDescription(nameof(DNSLookupRecordInfo.NameServerIPAddress),
-            ListSortDirection.Descending));
+
+        // DNS servers and queries in the order of the input, records in the order of the answer - results are added
+        // in the order the queries finish (a column sorts the records of each query, see DNSLookupView.DataGrid_OnSorting)
+        ((ListCollectionView)ResultsView).CustomSort = DNSLookupResultSort.Create();
 
         LoadSettings();
 

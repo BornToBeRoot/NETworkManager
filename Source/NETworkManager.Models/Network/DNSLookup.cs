@@ -231,9 +231,13 @@ public sealed class DNSLookup
         // Append dns suffix to hostname, if the option is set, otherwise copy the list
         var queries = _addSuffix && _settings.QueryType != QueryType.PTR ? GetHostsWithSuffix(hosts).ToList() : hosts;
 
-        // For each dns server
-        await Parallel.ForEachAsync(_servers, cancellationToken, async (dnsServer, token) =>
+        // For each dns server (with its position in the input: results are shown in the order of the input, not in
+        // the order the queries finish)
+        await Parallel.ForEachAsync(_servers.Select((server, index) => (server, index)), cancellationToken,
+            async (serverItem, token) =>
         {
+            var (dnsServer, serverIndex) = serverItem;
+
             // Init each dns server once - an error only ends the lookup of this DNS server
             LookupClient lookupClient;
 
@@ -288,10 +292,12 @@ public sealed class DNSLookup
             }
 
             // For each host
-            await Parallel.ForEachAsync(queries,
+            await Parallel.ForEachAsync(queries.Select((query, index) => (query, index)),
                 new ParallelOptions { MaxDegreeOfParallelism = MaxConcurrentQueriesPerServer, CancellationToken = token },
-                async (query, queryToken) =>
+                async (queryItem, queryToken) =>
                 {
+                    var (query, queryIndex) = queryItem;
+
                     try
                     {
                         // Resolve A, AAAA, CNAME, PTR, etc.
@@ -319,7 +325,8 @@ public sealed class DNSLookup
                         }
 
                         // Process the results...
-                        ProcessDnsAnswers(dnsResponse.Answers, dnsResponse.NameServer, dnsServerHostName);
+                        ProcessDnsAnswers(dnsResponse.Answers, dnsResponse.NameServer, dnsServerHostName, query,
+                            serverIndex, queryIndex);
                     }
                     catch (DnsResponseException ex) when (!queryToken.IsCancellationRequested &&
                                                           ex.Code == DnsResponseCode.ConnectionTimeout)
@@ -342,14 +349,25 @@ public sealed class DNSLookup
     /// <param name="answers">List of DNS resource records.</param>
     /// <param name="nameServer">DNS name server that answered the query.</param>
     /// <param name="nameServerHostname">DNS name server hostname.</param>
+    /// <param name="query">Query (host) of the answer.</param>
+    /// <param name="serverIndex">Position of the DNS server in the input.</param>
+    /// <param name="queryIndex">Position of the query in the host input.</param>
     private void ProcessDnsAnswers(IEnumerable<DnsResourceRecord> answers, NameServer nameServer,
-        string nameServerHostname = null)
+        string nameServerHostname, string query, int serverIndex, int queryIndex)
     {
+        var recordIndex = 0;
+
         foreach (var record in answers)
             OnRecordReceived(new DNSLookupRecordReceivedArgs(
                 new DNSLookupRecordInfo(
                     record.DomainName, record.TimeToLive, $"{record.RecordClass}", $"{record.RecordType}",
-                    GetResult(record), $"{nameServer.Address}", nameServerHostname, nameServer.Port)));
+                    GetResult(record), $"{nameServer.Address}", nameServerHostname, nameServer.Port)
+                {
+                    Query = query,
+                    ServerIndex = serverIndex,
+                    QueryIndex = queryIndex,
+                    RecordIndex = recordIndex++
+                }));
     }
 
     /// <summary>
