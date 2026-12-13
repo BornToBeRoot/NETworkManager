@@ -2,6 +2,7 @@
 using log4net;
 using MahApps.Metro.SimpleChildWindow;
 using NETworkManager.Controls;
+using NETworkManager.Converters;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.Export;
@@ -52,6 +53,14 @@ public class DNSLookupViewModel : ViewModelBase
     // Message of the tab, shown until the first lookup has started (see constructor)
     private string _message;
 
+    // Repeated lookup: the rows of the last lookup stay until it is completed, the new rows are collected here
+    private List<DNSLookupRecordInfo> _repeatRows;
+
+    // Input of the running lookup and of the baseline (the last completed lookup): only the same input is compared
+    private string _lookupInput;
+    private string _baselineInput;
+    private Dictionary<string, List<DNSLookupRecordInfo>> _baseline;
+
     /// <summary>
     /// Gets or sets the host to lookup.
     /// </summary>
@@ -65,6 +74,8 @@ public class DNSLookupViewModel : ViewModelBase
 
             field = value;
             OnPropertyChanged();
+
+            Repeat?.OnInputChanged();
         }
     }
 
@@ -102,6 +113,8 @@ public class DNSLookupViewModel : ViewModelBase
 
             field = value;
             OnPropertyChanged();
+
+            Repeat?.OnInputChanged();
         }
     }
 
@@ -137,6 +150,8 @@ public class DNSLookupViewModel : ViewModelBase
 
             field = value;
             OnPropertyChanged();
+
+            Repeat?.OnInputChanged();
         }
     }
 
@@ -175,17 +190,7 @@ public class DNSLookupViewModel : ViewModelBase
     /// <summary>
     /// Gets or sets the collection of lookup results.
     /// </summary>
-    public ObservableCollection<DNSLookupRecordInfo> Results
-    {
-        get;
-        set
-        {
-            if (Equals(value, field))
-                return;
-
-            field = value;
-        }
-    } = [];
+    public ObservableRangeCollection<DNSLookupRecordInfo> Results { get; } = [];
 
     /// <summary>
     /// Gets the collection view for lookup results.
@@ -196,6 +201,91 @@ public class DNSLookupViewModel : ViewModelBase
     /// Expanded / collapsed state of the DNS servers and queries (groups), kept while the results are rebuilt.
     /// </summary>
     public GroupExpanderStateStore GroupExpanderStateStore { get; } = new();
+
+    /// <summary>
+    /// Repeat of the lookup ("Query every"): the checkbox is per tab, the interval is saved.
+    /// </summary>
+    public ScanRepeater Repeat { get; }
+
+    /// <summary>
+    /// The result was compared with the previous lookup of the same input (change column and counters).
+    /// </summary>
+    public bool HasComparison
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Number of records that are new since the previous lookup.
+    /// </summary>
+    public int RecordsNew
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Number of records that are gone since the previous lookup.
+    /// </summary>
+    public int RecordsGone
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Number of queries without records whose status changed since the previous lookup.
+    /// </summary>
+    public int QueriesChanged
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Time of the last completed lookup.
+    /// </summary>
+    public DateTime? LastQueryTime
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
 
     /// <summary>
     /// Delays filtering the results while the user is typing (see <see cref="Search"/>).
@@ -387,6 +477,11 @@ public class DNSLookupViewModel : ViewModelBase
     public DNSLookupViewModel(Guid tabId, string host, string dnsServer = null, QueryType? queryType = null,
         bool start = true, string message = null)
     {
+        // Repeat of the lookup (before the input is set, see its setter): not while a lookup is running
+        Repeat = new ScanRepeater(() => QueryAsync(isRepeat: true), () => IsRunning,
+            SettingsManager.Current.DNSLookup_AutoRefreshTime, x => SettingsManager.Current.DNSLookup_AutoRefreshTime = x,
+            AutoRefreshTime.GetDNSLookupDefaults);
+
         _firstLoad = start;
 
         if (!string.IsNullOrEmpty(message))
@@ -585,7 +680,11 @@ public class DNSLookupViewModel : ViewModelBase
     /// <summary>
     /// Performs the DNS query.
     /// </summary>
-    private async Task QueryAsync()
+    /// <param name="isRepeat">
+    /// Repeated automatically (see <see cref="Repeat"/>): the rows of the last lookup stay until this one is completed
+    /// and the groups keep their state; the history isn't changed.
+    /// </param>
+    private async Task QueryAsync(bool isRepeat = false)
     {
         IsStatusMessageDisplayed = false;
         StatusMessage = string.Empty;
@@ -605,15 +704,36 @@ public class DNSLookupViewModel : ViewModelBase
         // of Windows can't be read) is shown, otherwise the tab would stay running (no Query button, read-only input).
         try
         {
-            Results.Clear();
+            // Compared with the previous lookup of the same input when this one is completed (see LookupComplete)
+            _lookupInput = $"{Host}|{DNSServer}|{QueryType}";
+
+            if (isRepeat)
+            {
+                _repeatRows = [];
+            }
+            else
+            {
+                _repeatRows = null;
+
+                Results.Clear();
+
+                RecordCount = 0;
+                ErrorCount = 0;
+                ServerSummaries = [];
+
+                // A new lookup starts with all groups expanded
+                GroupExpanderStateStore.LoadState(null);
+
+                // Repeated from the end of this lookup (see LookupComplete)
+                Repeat.Disarm();
+
+                HasComparison = false;
+                RecordsNew = 0;
+                RecordsGone = 0;
+                QueriesChanged = 0;
+            }
 
             HasLookup = true;
-            RecordCount = 0;
-            ErrorCount = 0;
-            ServerSummaries = [];
-
-            // A new lookup starts with all groups expanded
-            GroupExpanderStateStore.LoadState(null);
 
             DragablzTabItem.SetTabHeader(_tabId, Host);
 
@@ -639,17 +759,20 @@ public class DNSLookupViewModel : ViewModelBase
                 return;
             }
 
-            ListHelper.Modify(SettingsManager.Current.DNSLookup_HostHistory, Host,
-                SettingsManager.Current.General_HistoryListEntries);
-
-            HostHistoryOptions.Set(SettingsManager.Current.DNSLookup_HostHistoryOptions,
-                SettingsManager.Current.DNSLookup_HostHistory,
-                new DNSLookupHostHistoryInfo(Host, DNSServer?.Trim(), QueryType));
-
-            // A single DNS server name is already in the list, only other inputs are added to the history
-            if (Models.Network.DNSServer.FindByName(SettingsManager.Current.DNSLookup_DNSServers, DNSServer) == null)
-                ListHelper.Modify(SettingsManager.Current.DNSLookup_DNSServerHistory, DNSServer.Trim(),
+            if (!isRepeat)
+            {
+                ListHelper.Modify(SettingsManager.Current.DNSLookup_HostHistory, Host,
                     SettingsManager.Current.General_HistoryListEntries);
+
+                HostHistoryOptions.Set(SettingsManager.Current.DNSLookup_HostHistoryOptions,
+                    SettingsManager.Current.DNSLookup_HostHistory,
+                    new DNSLookupHostHistoryInfo(Host, DNSServer?.Trim(), QueryType));
+
+                // A single DNS server name is already in the list, only other inputs are added to the history
+                if (Models.Network.DNSServer.FindByName(SettingsManager.Current.DNSLookup_DNSServers, DNSServer) == null)
+                    ListHelper.Modify(SettingsManager.Current.DNSLookup_DNSServerHistory, DNSServer.Trim(),
+                        SettingsManager.Current.General_HistoryListEntries);
+            }
 
             DNSLookupSettings dnsSettings = new()
             {
@@ -796,6 +919,9 @@ public class DNSLookupViewModel : ViewModelBase
 
         _closed = true;
 
+        // No repeated lookup in the background
+        Repeat.Close();
+
         // Stop a running lookup
         if (IsRunning)
             Cancel();
@@ -910,25 +1036,40 @@ public class DNSLookupViewModel : ViewModelBase
         Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal,
             new Action(delegate
             {
-                // Before the rows: the header of the DNS server is updated when a row is added
-                var server = e.Rows[0].NameServerAsString;
-
-                if (!ServerSummaries.TryGetValue(server, out var summary))
+                // Repeated lookup: shown when it is completed (see LookupComplete)
+                if (_repeatRows != null)
                 {
-                    summary = new DNSLookupServerSummary();
-                    ServerSummaries[server] = summary;
+                    _repeatRows.AddRange(e.Rows);
+                    return;
                 }
 
-                summary.Add(e.Response);
+                // Before the rows: the header of the DNS server is updated when a row is added
+                AddToCounters(ServerSummaries, e.Rows[0]);
 
                 foreach (var row in e.Rows)
                     Results.Add(row);
-
-                RecordCount += e.Response.RecordCount;
-
-                if (e.Response.Status != DNSLookupStatus.Answered)
-                    ErrorCount++;
             }));
+    }
+
+    /// <summary>
+    /// Counts the response of the row of a query: summary of the DNS server, records and errors.
+    /// </summary>
+    private void AddToCounters(Dictionary<string, DNSLookupServerSummary> summaries, DNSLookupRecordInfo row)
+    {
+        var server = row.NameServerAsString;
+
+        if (!summaries.TryGetValue(server, out var summary))
+        {
+            summary = new DNSLookupServerSummary();
+            summaries[server] = summary;
+        }
+
+        summary.Add(row.Response);
+
+        RecordCount += row.Response.RecordCount;
+
+        if (row.Response.Status != DNSLookupStatus.Answered)
+            ErrorCount++;
     }
 
     /// <summary>
@@ -955,12 +1096,140 @@ public class DNSLookupViewModel : ViewModelBase
         Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal,
             new Action(() =>
             {
-                if (IsCanceling)
+                var isCanceled = IsCanceling;
+                var isRepeat = _repeatRows != null;
+
+                if (isCanceled)
                     AppendStatusMessage(Strings.CanceledByUserMessage, StatusLevel.None);
+
+                // Repeated lookup: the new rows replace the rows of the last lookup (a canceled one keeps them)
+                if (isRepeat && !isCanceled)
+                {
+                    RecordCount = 0;
+                    ErrorCount = 0;
+
+                    Dictionary<string, DNSLookupServerSummary> summaries = [];
+
+                    foreach (var row in _repeatRows.DistinctBy(x => x.Response))
+                        AddToCounters(summaries, row);
+
+                    ServerSummaries = summaries;
+                    Results.ReplaceAll(_repeatRows);
+                }
+
+                _repeatRows = null;
+
+                if (!isCanceled)
+                    CompareWithPreviousLookup(isRepeat);
+
+                Repeat.OnScanEnded(!isCanceled, isCanceled);
 
                 IsCanceling = false;
                 IsRunning = false;
             }));
+    }
+
+    /// <summary>
+    /// Compares the completed lookup with the previous completed lookup of the same input in this tab: marks the new
+    /// records and the queries whose status changed, adds a row for a gone record. The lookup becomes the baseline of
+    /// the next one. Called on the UI thread.
+    /// </summary>
+    /// <param name="isRepeat">The lookup was repeated automatically: changes are notified (see settings).</param>
+    private void CompareWithPreviousLookup(bool isRepeat)
+    {
+        // The changes of the last comparison (manual lookup: rows of the last lookup were cleared)
+        foreach (var row in Results)
+            row.Change = DNSLookupRecordChange.None;
+
+        if (_baseline != null && string.Equals(_baselineInput, _lookupInput, StringComparison.OrdinalIgnoreCase))
+        {
+            var comparison = DNSLookupResultComparer.Compare(_baseline, Results);
+
+            foreach (var row in comparison.New)
+                row.Change = DNSLookupRecordChange.New;
+
+            foreach (var row in comparison.Changed)
+                row.Change = DNSLookupRecordChange.Changed;
+
+            foreach (var row in comparison.Gone)
+                Results.Add(row);
+
+            RecordsNew = comparison.New.Count;
+            RecordsGone = comparison.Gone.Count;
+            QueriesChanged = comparison.Changed.Count;
+            HasComparison = true;
+
+            if (isRepeat)
+                NotifyChanges(comparison);
+        }
+        else
+        {
+            HasComparison = false;
+            RecordsNew = 0;
+            RecordsGone = 0;
+            QueriesChanged = 0;
+        }
+
+        // The changes are set after the rows were added (no live sorting / filtering)
+        ResultsView.Refresh();
+
+        _baseline = DNSLookupResultComparer.CreateBaseline(Results);
+        _baselineInput = _lookupInput;
+        LastQueryTime = DateTime.Now;
+    }
+
+    /// <summary>
+    /// Shows a notification / plays a sound (see settings) with the changes of a repeated lookup: one notification per
+    /// lookup, up to three changes one per line, otherwise the counters. New records = up, gone records = down.
+    /// </summary>
+    private void NotifyChanges(DNSLookupComparison comparison)
+    {
+        var showPopup = SettingsManager.Current.DNSLookup_ShowNotificationPopup;
+        var playSound = SettingsManager.Current.DNSLookup_NotificationSound;
+
+        if (!showPopup && !playSound)
+            return;
+
+        // The same change at several DNS servers is one line (e.g. a record that was propagated)
+        var lines = comparison.New.Select(x => (Row: x, Change: DNSLookupRecordChange.New))
+            .Concat(comparison.Gone.Select(x => (Row: x, Change: DNSLookupRecordChange.Gone)))
+            .Concat(comparison.Changed.Select(x => (Row: x, Change: DNSLookupRecordChange.Changed)))
+            .Select(x => new NotificationLine(
+                NotificationLine.JoinText(x.Row.Query,
+                    x.Row.IsRecord
+                        ? $"{x.Row.RecordType} {x.Row.Result}"
+                        : DNSLookupResponseToStringConverter.ToLocalizedString(x.Row.Response)),
+                DNSLookupRecordChangeToStringConverter.ToLocalizedString(x.Change),
+                x.Change switch
+                {
+                    DNSLookupRecordChange.New => NotificationStatus.Up,
+                    DNSLookupRecordChange.Gone => NotificationStatus.Down,
+                    _ => NotificationStatus.Changed
+                }))
+            .Distinct()
+            .ToList();
+
+        if (lines.Count == 0)
+            return;
+
+        var summary = new[]
+            {
+                (Count: RecordsNew, Format: Strings.XNew, Status: NotificationStatus.Up),
+                (Count: RecordsGone, Format: Strings.XGone, Status: NotificationStatus.Down),
+                (Count: QueriesChanged, Format: Strings.XChanged, Status: NotificationStatus.Changed)
+            }
+            .Where(x => x.Count > 0)
+            .Select(x => new NotificationLine(null, string.Format(x.Format, x.Count), x.Status)).ToList();
+
+        var status = NotificationStatusHelper.FromChanges(RecordsNew, RecordsGone, QueriesChanged);
+
+        NotificationManager.Show(new NotificationInfo(ApplicationName.DNSLookup, status, Host,
+                NotificationManager.FormatChanges(lines, summary),
+                SettingsManager.Current.DNSLookup_NotificationCloseTime)
+            {
+                Request = new ShowTabRequest(ApplicationName.DNSLookup, _tabId)
+            },
+            showPopup, playSound);
     }
 
     #endregion

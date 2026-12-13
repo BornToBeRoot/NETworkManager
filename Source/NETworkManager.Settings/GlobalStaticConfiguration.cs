@@ -390,6 +390,13 @@ public static class GlobalStaticConfiguration
     public static bool DNSLookup_UseTCPOnly => false;
     public static int DNSLookup_Retries => 3;
     public static int DNSLookup_Timeout => 2; // s
+
+    public static AutoRefreshTimeInfo DNSLookup_AutoRefreshTime =>
+        AutoRefreshTime.GetDNSLookupDefaults.First(x => x.Value == 1 && x.TimeUnit == TimeUnit.Minute);
+
+    public static bool DNSLookup_ShowNotificationPopup => true;
+    public static bool DNSLookup_NotificationSound => false;
+    public static int DNSLookup_NotificationCloseTime => 10; // s
     public static ExportFileType DNSLookup_ExportFileType => ExportFileType.Csv;
 
     // Remote Desktop

@@ -3177,6 +3177,70 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = GlobalStaticConfiguration.DNSLookup_Timeout;
 
+    /// <summary>
+    ///     Interval of "Automatically query every" (the checkbox is per tab and not saved, see the view model).
+    /// </summary>
+    public AutoRefreshTimeInfo DNSLookup_AutoRefreshTime
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.DNSLookup_AutoRefreshTime;
+
+    /// <summary>
+    ///     Show a notification when a repeated lookup found changes.
+    /// </summary>
+    public bool DNSLookup_ShowNotificationPopup
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.DNSLookup_ShowNotificationPopup;
+
+    /// <summary>
+    ///     Play a sound when a repeated lookup found changes.
+    /// </summary>
+    public bool DNSLookup_NotificationSound
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.DNSLookup_NotificationSound;
+
+    /// <summary>
+    ///     Seconds until the notification of a repeated lookup is closed.
+    /// </summary>
+    public int DNSLookup_NotificationCloseTime
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.DNSLookup_NotificationCloseTime;
+
     public string DNSLookup_ExportFilePath
     {
         get;

@@ -220,6 +220,63 @@ public class DNSLookupSettingsViewModel : ViewModelBase
         }
     }
 
+    /// <summary>
+    /// Gets or sets a value indicating whether a notification is shown when a repeated lookup found changes.
+    /// </summary>
+    public bool ShowNotificationPopup
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.DNSLookup_ShowNotificationPopup = value;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether a sound is played when a repeated lookup found changes.
+    /// </summary>
+    public bool NotificationSound
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.DNSLookup_NotificationSound = value;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets the seconds until the notification is closed.
+    /// </summary>
+    public int NotificationCloseTime
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.DNSLookup_NotificationCloseTime = value;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
     #endregion
 
     #region Constructor, load settings
@@ -263,6 +320,9 @@ public class DNSLookupSettingsViewModel : ViewModelBase
         UseTCPOnly = SettingsManager.Current.DNSLookup_UseTCPOnly;
         Retries = SettingsManager.Current.DNSLookup_Retries;
         Timeout = SettingsManager.Current.DNSLookup_Timeout;
+        ShowNotificationPopup = SettingsManager.Current.DNSLookup_ShowNotificationPopup;
+        NotificationSound = SettingsManager.Current.DNSLookup_NotificationSound;
+        NotificationCloseTime = SettingsManager.Current.DNSLookup_NotificationCloseTime;
     }
 
     #endregion

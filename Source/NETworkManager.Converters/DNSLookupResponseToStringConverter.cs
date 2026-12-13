@@ -15,9 +15,16 @@ public sealed class DNSLookupResponseToStringConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
-        if (value is not DNSLookupResponseInfo response)
-            return string.Empty;
+        return value is DNSLookupResponseInfo response ? ToLocalizedString(response) : string.Empty;
+    }
 
+    /// <summary>
+    ///     Gets the text of a response, e.g. "A · NOERROR · 12 ms" or "A · Timeout".
+    /// </summary>
+    /// <param name="response">Response of the query.</param>
+    /// <returns>Text of the response.</returns>
+    public static string ToLocalizedString(DNSLookupResponseInfo response)
+    {
         List<string> parts = [response.QueryType];
 
         parts.Add(response.Status switch

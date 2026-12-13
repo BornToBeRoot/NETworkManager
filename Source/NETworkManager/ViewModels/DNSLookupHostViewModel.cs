@@ -147,6 +147,22 @@ public class DNSLookupHostViewModel : ProfileHostViewModelBase
     #region Methods
 
     /// <summary>
+    /// Selects the tab with the id (e.g. from a notification of the tab), nothing if it was closed.
+    /// </summary>
+    /// <param name="tabId">Id of the tab.</param>
+    public void SelectTab(Guid tabId)
+    {
+        for (var i = 0; i < TabItems.Count; i++)
+        {
+            if (TabItems[i].Id != tabId)
+                continue;
+
+            SelectedTabIndex = i;
+            return;
+        }
+    }
+
+    /// <summary>
     /// Adds a new tab for the specified host.
     /// </summary>
     /// <param name="host">The host to lookup.</param>

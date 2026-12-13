@@ -290,7 +290,7 @@ public class ExportManagerToolTests
 
         AssertConsistent(files,
             "DomainName,TTL,RecordClass,RecordType,Result,NameServerIPAddress,NameServerHostName,NameServerPort," +
-            "Query,Status,ResponseCode,ResponseTime");
+            "Query,Status,ResponseCode,ResponseTime,Change");
         Assert.Equal("v=spf1 a, mx \"x\"", files.CsvValue("Result"));
         Assert.Equal(300, (int)files.JsonValue("TTL"));
         Assert.Equal("Answered", files.CsvValue("Status"));

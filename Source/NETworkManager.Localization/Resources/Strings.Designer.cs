@@ -1618,6 +1618,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Query every.
+        /// </summary>
+        public static string AutomaticallyQueryEvery {
+            get {
+                return ResourceManager.GetString("AutomaticallyQueryEvery", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Scan every.
         /// </summary>
         public static string AutomaticallyScanEvery {
@@ -6631,6 +6640,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Only when the lookup is repeated automatically (&quot;Query every&quot;): one notification per lookup with the changes since the previous lookup (new or gone records, e.g. a changed DNS record that was propagated)..
+        /// </summary>
+        public static string HelpMessage_DNSLookupChangesNotification {
+            get {
+                return ResourceManager.GetString("HelpMessage_DNSLookupChangesNotification", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Type for the profiles of the group with hostnames. Profiles with IP addresses are looked up with PTR, a profile with its own type keeps it..
         /// </summary>
         public static string HelpMessage_DNSLookupGroupQueryType {
@@ -8362,6 +8380,15 @@ namespace NETworkManager.Localization.Resources {
         public static string LastChecked {
             get {
                 return ResourceManager.GetString("LastChecked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last query at {0}.
+        /// </summary>
+        public static string LastQueryAtX {
+            get {
+                return ResourceManager.GetString("LastQueryAtX", resourceCulture);
             }
         }
         
@@ -10127,6 +10154,15 @@ namespace NETworkManager.Localization.Resources {
         public static string Next {
             get {
                 return ResourceManager.GetString("Next", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Next query in {0}.
+        /// </summary>
+        public static string NextQueryInX {
+            get {
+                return ResourceManager.GetString("NextQueryInX", resourceCulture);
             }
         }
         
@@ -12292,6 +12328,15 @@ namespace NETworkManager.Localization.Resources {
         public static string ReconnectIfTheConnectionIsDropped {
             get {
                 return ResourceManager.GetString("ReconnectIfTheConnectionIsDropped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Changed.
+        /// </summary>
+        public static string RecordChange_Changed {
+            get {
+                return ResourceManager.GetString("RecordChange_Changed", resourceCulture);
             }
         }
         
@@ -15220,6 +15265,15 @@ namespace NETworkManager.Localization.Resources {
         public static string SignalStrength {
             get {
                 return ResourceManager.GetString("SignalStrength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Since last query.
+        /// </summary>
+        public static string SinceLastQuery {
+            get {
+                return ResourceManager.GetString("SinceLastQuery", resourceCulture);
             }
         }
         

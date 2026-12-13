@@ -77,6 +77,16 @@ A recursive DNS server (e.g. `1.1.1.1`) answers from its cache, so the response 
 
 :::
 
+### Changes since the last query
+
+A lookup is compared with the previous lookup of the same input (host, DNS server and type) in this tab. The column **Since last query** shows records that are `New` or `Gone` (a gone record is shown again with its last values), and hosts without records whose status `Changed` (e.g. `NXDOMAIN` or a timeout instead of records). The TTL is ignored. The number of changes is shown next to **Result** and in the export (`Change`). A timeout doesn't make records gone.
+
+### Repeat the lookup
+
+**Query every** right of the **Result** header repeats the lookup after the selected interval (`15 s` to `1 h`), e.g. to wait until a changed DNS record is propagated. The repetition starts with the next completed lookup; the header shows the countdown and the time of the last query. A repeated lookup replaces the rows when it is completed (collapsed groups stay) and isn't added to the history again.
+
+The repetition stops when a lookup is canceled, the host, DNS server or type is changed or the tab is closed. The checkbox is per tab and not saved, the interval is saved. Changes of a repeated lookup can be shown as a notification, see [Show notification popup on changes](#show-notification-popup-on-changes).
+
 ### Context menu
 
 | Action        | Description                                      |
@@ -283,6 +293,30 @@ Timeout in seconds for the DNS query, after which the query is considered lost.
 **Type:** `Integer` [Min `1`, Max `15`]
 
 **Default:** `2`
+
+### Show notification popup on changes
+
+Show a notification popup when a [repeated lookup](#repeat-the-lookup) found changes since the previous lookup (see [Changes since the last query](#changes-since-the-last-query)). One notification per lookup: up to three changes, one per line with the host, the record and the change (e.g. `example.com · A 192.0.2.1 · New`), otherwise one line per counter (e.g. `5 New`). Not for a lookup that was started manually. A click opens the tab of the lookup.
+
+**Type:** `Boolean`
+
+**Default:** `Enabled`
+
+### Play sound on changes
+
+Play a system sound when a [repeated lookup](#repeat-the-lookup) found changes since the previous lookup.
+
+**Type:** `Boolean`
+
+**Default:** `Disabled`
+
+### Display duration (seconds)
+
+Seconds until the notification popup is closed.
+
+**Type:** `Integer` [Min `3`, Max `60`]
+
+**Default:** `10`
 
 ## Troubleshooting and limits
 

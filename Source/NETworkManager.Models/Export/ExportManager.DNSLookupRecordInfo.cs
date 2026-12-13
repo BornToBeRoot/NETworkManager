@@ -22,7 +22,9 @@ public static partial class ExportManager
         new(nameof(DNSLookupRecordInfo.Query), x => x.Query, true),
         new(nameof(DNSLookupResponseInfo.Status), x => x.Response?.Status),
         new(nameof(DNSLookupResponseInfo.ResponseCode), x => x.Response?.ResponseCode),
-        new(nameof(DNSLookupResponseInfo.ResponseTime), x => x.Response?.ResponseTime)
+        new(nameof(DNSLookupResponseInfo.ResponseTime), x => x.Response?.ResponseTime),
+        // Change since the previous lookup of the same input (empty without a previous lookup / change)
+        new(nameof(DNSLookupRecordInfo.Change), x => x.Change == DNSLookupRecordChange.None ? null : x.Change)
     ];
 
     /// <summary>

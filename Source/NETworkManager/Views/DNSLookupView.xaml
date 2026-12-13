@@ -10,6 +10,7 @@
              xmlns:mahAppsControls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:network="clr-namespace:NETworkManager.Models.Network;assembly=NETworkManager.Models"
+             xmlns:internalControls="clr-namespace:NETworkManager.Controls"
              xmlns:models="clr-namespace:NETworkManager.Models;assembly=NETworkManager.Models"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
              xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
@@ -19,6 +20,7 @@
     <UserControl.Resources>
         <converters:BooleanReverseConverter x:Key="BooleanReverseConverter" />
         <converters:DNSLookupResponseToStringConverter x:Key="DNSLookupResponseToStringConverter" />
+        <converters:DNSLookupRecordChangeToStringConverter x:Key="DNSLookupRecordChangeToStringConverter" />
         <converters:DNSLookupResponseToMessageConverter x:Key="DNSLookupResponseToMessageConverter" />
         <converters:DNSLookupServerSummaryConverter x:Key="DNSLookupServerSummaryConverter" />
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
@@ -217,11 +219,63 @@
                         <Binding Path="ErrorCount" StringFormat="{x:Static localization:Strings.XErrors}" />
                     </TextBlock.Text>
                 </TextBlock>
+                <!-- Changes since the previous lookup of the same input -->
+                <StackPanel Orientation="Horizontal"
+                            Visibility="{Binding HasComparison, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="·"
+                               Style="{StaticResource DefaultTextBlock}"
+                               Foreground="{DynamicResource MahApps.Brushes.Gray5}"
+                               Margin="6,0,6,0" />
+                    <TextBlock Style="{StaticResource DefaultTextBlock}"
+                               Foreground="{DynamicResource MahApps.Brushes.Gray5}">
+                        <TextBlock.Text>
+                            <Binding Path="RecordsNew" StringFormat="{x:Static localization:Strings.XNew}" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="·"
+                               Style="{StaticResource DefaultTextBlock}"
+                               Foreground="{DynamicResource MahApps.Brushes.Gray5}"
+                               Margin="6,0,6,0" />
+                    <TextBlock Style="{StaticResource DefaultTextBlock}"
+                               Foreground="{DynamicResource MahApps.Brushes.Gray5}">
+                        <TextBlock.Text>
+                            <Binding Path="RecordsGone" StringFormat="{x:Static localization:Strings.XGone}" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="·"
+                               Style="{StaticResource DefaultTextBlock}"
+                               Foreground="{DynamicResource MahApps.Brushes.Gray5}"
+                               Margin="6,0,6,0" />
+                    <TextBlock Style="{StaticResource DefaultTextBlock}"
+                               Foreground="{DynamicResource MahApps.Brushes.Gray5}">
+                        <TextBlock.Text>
+                            <Binding Path="QueriesChanged" StringFormat="{x:Static localization:Strings.XChanged}" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                </StackPanel>
+                </StackPanel>
             </StackPanel>
+            <internalControls:RefreshStatusControl icons:ResultHeaderPanel.Slot="Fill"
+                                                   HorizontalAlignment="Right"
+                                                   LastRefreshTime="{Binding LastQueryTime}"
+                                                   LastRefreshFormat="{x:Static localization:Strings.LastQueryAtX}"
+                                                   RemainingTime="{Binding Repeat.Timer.RemainingTime}"
+                                                   RemainingTimeFormat="{x:Static localization:Strings.NextQueryInX}"
+                                                   IsRefreshing="{Binding IsRunning}" />
             <StackPanel icons:ResultHeaderPanel.Slot="Tools"
                         Orientation="Horizontal"
                         VerticalAlignment="Center">
+                <internalControls:AutoRefreshControl IsChecked="{Binding Repeat.IsEnabled}"
+                                                     ItemsSource="{Binding Repeat.Times}"
+                                                     SelectedItem="{Binding Repeat.SelectedTime}"
+                                                     Text="{x:Static localization:Strings.AutomaticallyQueryEvery}" />
                 <TextBox Width="250"
+                         Margin="20,0,0,0"
                          Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}"
                          wpfHelpers:SearchTextBoxHelper.EnterCommand="{Binding ApplySearchCommand}"
                          Style="{StaticResource SearchTextBox}" />
@@ -505,6 +559,55 @@
                                     Binding="{Binding Path=(network:DNSLookupRecordInfo.RecordType)}"
                                     SortMemberPath="RecordType"
                                     MinWidth="80" />
+                <!-- Change since the previous lookup of the same input, only if the result is compared -->
+                <!-- Same design as the status of the profile import (icon + text in its color) -->
+                <DataGridTemplateColumn Header="{x:Static localization:Strings.SinceLastQuery}"
+                                        SortMemberPath="Change"
+                                        MinWidth="140"
+                                        Visibility="{Binding Source={StaticResource BindingProxy}, Path=Data.HasComparison, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel x:Name="ChangePanel" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Rectangle x:Name="ChangeIcon" Width="12" Height="12" Margin="0,0,4,0" />
+                                <TextBlock x:Name="ChangeText"
+                                           Text="{Binding Change, Converter={StaticResource DNSLookupRecordChangeToStringConverter}}"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding Change}" Value="{x:Static network:DNSLookupRecordChange.None}">
+                                    <Setter TargetName="ChangePanel" Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Change}" Value="{x:Static network:DNSLookupRecordChange.New}">
+                                    <Setter TargetName="ChangeIcon" Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+                                    <Setter TargetName="ChangeIcon" Property="OpacityMask">
+                                        <Setter.Value>
+                                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Plus}" />
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Setter TargetName="ChangeText" Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Change}" Value="{x:Static network:DNSLookupRecordChange.Gone}">
+                                    <Setter TargetName="ChangeIcon" Property="Fill" Value="{DynamicResource Brushes.Status.Error}" />
+                                    <Setter TargetName="ChangeIcon" Property="OpacityMask">
+                                        <Setter.Value>
+                                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Minus}" />
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Setter TargetName="ChangeText" Property="Foreground" Value="{DynamicResource Brushes.Status.Error}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Change}" Value="{x:Static network:DNSLookupRecordChange.Changed}">
+                                    <Setter TargetName="ChangeIcon" Property="Fill" Value="{DynamicResource Brushes.Status.Warning}" />
+                                    <Setter TargetName="ChangeIcon" Property="OpacityMask">
+                                        <Setter.Value>
+                                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=RefreshCw}" />
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Setter TargetName="ChangeText" Property="Foreground" Value="{DynamicResource Brushes.Status.Warning}" />
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
                 <DataGridTemplateColumn Header="{x:Static localization:Strings.Result}"
                                         SortMemberPath="Result"
                                         ClipboardContentBinding="{Binding Path=(network:DNSLookupRecordInfo.Result)}"
