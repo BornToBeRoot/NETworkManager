@@ -135,6 +135,25 @@ public class DNSLookupTests
             groupQueryType));
     }
 
+    [Theory]
+    [InlineData("A", "192.0.2.1", "192.0.2.1")]
+    [InlineData("AAAA", "2001:db8::1", "2001:db8::1")]
+    [InlineData("CNAME", "example.com.", "example.com")]
+    [InlineData("NS", "ns1.example.com.", "ns1.example.com")]
+    [InlineData("PTR", "server-01.example.com.", "server-01.example.com")]
+    [InlineData("MX", "10 mail.example.com.", "mail.example.com")]
+    [InlineData("SRV", "0 5 5060 sip.example.com.", "sip.example.com")]
+    // Null MX / SRV target "." (RFC 7505 / 2782): no host
+    [InlineData("MX", "0 .", null)]
+    [InlineData("SRV", "0 0 0 .", null)]
+    [InlineData("TXT", "v=spf1 -all", null)]
+    [InlineData("SOA", "ns1.example.com., hostmaster.example.com.", null)]
+    [InlineData("A", "", null)]
+    public void GetRecordTarget(string recordType, string result, string expected)
+    {
+        Assert.Equal(expected, DNSLookup.GetRecordTarget(recordType, result));
+    }
+
     [Fact]
     public void GetResult_SSHFP()
     {

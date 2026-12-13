@@ -73,6 +73,7 @@ The records are grouped by DNS server and host, in the order of the input; the r
 
 | Action        | Description                                      |
 | ------------- | ------------------------------------------------ |
+| **Port Scanner**, **Ping Monitor**, **Traceroute**, **DNS Lookup**, **RDAP** | Opens the host the record points to in the tool: the IP address of an `A` / `AAAA` record, the name of a `CNAME` / `NS` / `PTR` record, the mail server of an `MX` record or the target of an `SRV` record |
 | **Copy**      | Copies a value of the selected record to the clipboard; with several records selected the domain names or results (one per line) |
 | **Export...** | Exports the results shown (all or the selected ones) to a file in the order shown, see [Export format](../faq/export-format.md) |
 

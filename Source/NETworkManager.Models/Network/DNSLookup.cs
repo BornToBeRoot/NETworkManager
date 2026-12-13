@@ -421,6 +421,34 @@ public sealed class DNSLookup
     }
 
     /// <summary>
+    ///     Gets the host a record points to, to open it in another tool: the IP address of an A / AAAA record, the name
+    ///     of a CNAME / NS / PTR record, the exchange of an MX record or the target of an SRV record (without the
+    ///     trailing dot).
+    /// </summary>
+    /// <param name="recordType">Type of the record (e.g. "MX").</param>
+    /// <param name="result">Result of the record (see <see cref="GetResult" />).</param>
+    /// <returns>Host, null if the record doesn't point to a host (e.g. TXT, the root ".").</returns>
+    public static string GetRecordTarget(string recordType, string result)
+    {
+        if (string.IsNullOrWhiteSpace(result))
+            return null;
+
+        var parts = result.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+        var target = recordType switch
+        {
+            "A" or "AAAA" or "CNAME" or "NS" or "PTR" when parts.Length == 1 => parts[0],
+            "MX" when parts.Length == 2 => parts[1],
+            "SRV" when parts.Length == 4 => parts[3],
+            _ => null
+        };
+
+        target = target?.TrimEnd('.');
+
+        return string.IsNullOrEmpty(target) ? null : target;
+    }
+
+    /// <summary>
     ///     Gets the data of a DNS resource record from its text form ("&lt;name&gt; &lt;ttl&gt; &lt;class&gt; &lt;type&gt;
     ///     &lt;data&gt;", e.g. "example.com. 300 IN HINFO \"RFC8482\" \"\"").
     /// </summary>

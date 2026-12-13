@@ -122,7 +122,8 @@ Release date: **xx.xx.2026**
 - The results are grouped by DNS server and host in the list design of the other tools, with the number of records and errors, a search and copy of several records, the DNS server or the host.
 - A host selected from the history gets the DNS server and type it was last looked up with.
 - New record types `DS`, `NAPTR`, `SSHFP` and `TLSA` (also in profiles and the run command).
-- Groups can set the type for their profiles with hostnames, like the DNS server (profiles with IP addresses keep `PTR`). See [Group](../application/dns-lookup.md#type-1)
+- Groups can set the type for their profiles with hostnames, like the DNS server (profiles with IP addresses keep `PTR`). See [Group](../application/dns-lookup.md#type-1).
+- The host a record points to (e.g. the address of an `A` record, the mail server of an `MX` record) can be opened in the Port Scanner, Ping Monitor, Traceroute, DNS Lookup or RDAP from the context menu.
 
 ## Bug Fixes
 
