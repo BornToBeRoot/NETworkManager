@@ -1,4 +1,5 @@
 using NETworkManager.Localization.Resources;
+using NETworkManager.Models;
 using NETworkManager.Models.Network;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
@@ -106,6 +107,20 @@ public class TracerouteHopViewModel : ViewModelBase
     ///     Gets the AS number of the IP geolocation (e.g. "AS15169"), <see langword="null" /> without one.
     /// </summary>
     public string ASN => TracerouteHop.GetASN(Info.IPGeolocationResult?.Info?.As);
+
+    /// <summary>
+    ///     Gets the hop for the "Open in" menu (with its AS number for RDAP), &lt;see langword="null" /&gt; for a timed out
+    ///     hop.
+    /// </summary>
+    public OpenInTarget OpenInTarget => Info.IPAddress == null
+        ? null
+        : OpenInTarget.FromHost(Info.IPAddress.ToString()) with
+        {
+            Hostname = string.IsNullOrEmpty(Info.Hostname) ? null : Info.Hostname,
+            ASN = ASN,
+            Url = WebConsoleUrlHelper.CreateUrl(
+                string.IsNullOrEmpty(Info.Hostname) ? Info.IPAddress.ToString() : Info.Hostname, 443)
+        };
 
     #endregion
 

@@ -47,6 +47,15 @@ public class OpenInTargetTests
         Assert.Null(target.GetValue(application, value));
     }
 
+    [Fact]
+    public void RDAPNeedsAHostnameWithDomain()
+    {
+        var target = new OpenInTarget { Hostname = "gateway." };
+
+        Assert.Null(target.GetValue(ApplicationName.RDAP, OpenInValue.Hostname));
+        Assert.Equal("gateway.", target.GetValue(ApplicationName.DNSLookup, OpenInValue.Hostname));
+    }
+
     [Theory]
     [InlineData(ApplicationName.PortScanner, ApplicationName.PortScanner, false)]
     [InlineData(ApplicationName.Traceroute, ApplicationName.Traceroute, false)]

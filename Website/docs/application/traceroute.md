@@ -77,10 +77,7 @@ A pasted URL (e.g. `https://borntoberoot.net/docs`) is converted to its host.
 
 | Action | Description |
 |--------|-------------|
-| **IP Scanner** / **Port Scanner** / **Ping Monitor** | Opens the IP address of the hop in the tool |
-| **DNS lookup...** > **IP address** / **Hostname** | Looks up the IP address (`PTR`) or the hostname in [DNS Lookup](./dns-lookup) |
-| **RDAP...** > **IP address** / **Hostname** / **ASN** | Queries the registration data (e.g. network and owner) of the IP address, the domain of the hostname or the AS number in [RDAP](./rdap) |
-| **Remote Desktop** / **PowerShell** / **PuTTY** / **TigerVNC** / **SNMP** | Opens the IP address of the hop in the tool |
+| **Open in** | Opens the hop in another tool: the hostname, otherwise the IP address (the Web Console with `https://<host>/`). **DNS Lookup** looks up the IP address (`PTR`) or the hostname, **RDAP** queries the registration data (e.g. network and owner) of the IP address, the domain of the hostname or the AS number |
 | **Copy...** | Copies a value of the hop (hop, times, IP address, hostname, IP geolocation) |
 | **Export...** | Exports all or the selected hops in the order shown, see [Export format](../faq/export-format.md) |
 

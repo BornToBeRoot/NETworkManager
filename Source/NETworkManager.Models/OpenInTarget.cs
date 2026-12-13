@@ -117,6 +117,9 @@ public sealed record OpenInTarget
         var target = value switch
         {
             OpenInValue.IPAddress => IPAddress,
+            // RDAP queries the registered domain, a single label (e.g. NetBIOS) has none
+            OpenInValue.Hostname when application == ApplicationName.RDAP &&
+                                      Hostname?.Trim('.').Contains('.') != true => null,
             OpenInValue.Hostname => Hostname,
             OpenInValue.ASN => ASN,
             _ when application == ApplicationName.WebConsole => Url,

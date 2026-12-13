@@ -481,67 +481,6 @@ public class TracerouteViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Gets the command to redirect the selected result's data to another application.
-    /// </summary>
-    public ICommand RedirectDataToApplicationCommand => new RelayCommand(RedirectDataToApplicationAction);
-
-    private void RedirectDataToApplicationAction(object name)
-    {
-        // Timed out hops have no IP address (the menu items are disabled)
-        if (name is not ApplicationName applicationName || SelectedResult?.Info.IPAddress == null)
-            return;
-
-        var host = !string.IsNullOrEmpty(SelectedResult.Info.Hostname)
-            ? SelectedResult.Info.Hostname
-            : SelectedResult.Info.IPAddress.ToString();
-
-        NavigationManager.Open(new ApplicationRequest(applicationName) { Target = host });
-    }
-
-    /// <summary>
-    /// Gets the command to perform a DNS lookup for the selected hop.
-    /// </summary>
-    public ICommand PerformDNSLookupCommand => new RelayCommand(PerformDNSLookupAction);
-
-    private void PerformDNSLookupAction(object data)
-    {
-        // E.g. the IP address of a timed out hop (the menu item is disabled)
-        if (data == null)
-            return;
-
-        NavigationManager.Open(new DNSLookupRequest { Target = data.ToString() });
-    }
-
-    /// <summary>
-    /// Gets the command to query the registration data of the selected hop's IP address or hostname (its registered
-    /// domain) via RDAP.
-    /// </summary>
-    public ICommand PerformRDAPQueryCommand => new RelayCommand(PerformRDAPQueryAction);
-
-    private void PerformRDAPQueryAction(object data)
-    {
-        if (data == null)
-            return;
-
-        NavigationManager.Open(new RDAPRequest { Target = data.ToString() });
-    }
-
-    /// <summary>
-    /// Gets the command to query the registration data of the selected hop's AS number via RDAP.
-    /// </summary>
-    public ICommand PerformRDAPQueryASNCommand =>
-        new RelayCommand(PerformRDAPQueryASNAction, data => TracerouteHop.GetASN(data as string) != null);
-
-    private void PerformRDAPQueryASNAction(object data)
-    {
-        // The AS of the IP geolocation contains the name as well (e.g. "AS15169 Google LLC").
-        if (TracerouteHop.GetASN(data as string) is not { } asn)
-            return;
-
-        NavigationManager.Open(new RDAPRequest { Target = asn, QueryType = RDAPQueryType.ASN });
-    }
-
-    /// <summary>
     /// Gets the command to copy the round-trip time to the clipboard.
     /// </summary>
     public ICommand CopyTimeToClipboardCommand => new RelayCommand(CopyTimeToClipboardAction);
