@@ -25,15 +25,13 @@ On the **Information** tab, you can see all the important details of the selecte
 
 ![Network Interface - Information](../img/network-interface--information.png)
 
-### Actions
+### Toolbar
 
-The **Actions** menu (button next to **Details**) contains:
-
-| Action                     | Description                                                                                        |
+| Button                     | Description                                                                                        |
 | -------------------------- | -------------------------------------------------------------------------------------------------- |
-| **Network connections...** | Opens the `Control Panel > Network and Internet > Network Connections` window                      |
-| **IP Scanner**             | Opens the [IP Scanner](./ip-scanner) with the IPv4 address and subnet mask of the selected adapter |
-| **Export...**              | Exports the information to a CSV, XML, or JSON file                                                |
+| **Export...**              | Exports the information to a CSV, XML, or JSON file (icon next to **Details**)                     |
+| **Network connections...** | Opens the `Control Panel > Network and Internet > Network Connections` window (bottom left)        |
+| **IP Scanner**             | Opens the [IP Scanner](./ip-scanner) with the IPv4 address and subnet mask of the selected adapter (bottom left) |
 
 ### Context menu
 
