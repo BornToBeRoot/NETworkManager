@@ -4478,6 +4478,9 @@ All'account deve essere consentito enumerare gli oggetti del computer nella base
   <data name="IcmpTypes" xml:space="preserve">
     <value>Tipi ICMP</value>
   </data>
+  <data name="NetworkAdapter" xml:space="preserve">
+    <value>Network adapter</value>
+  </data>
   <data name="NetworkAdapters" xml:space="preserve">
     <value>Schede di rete</value>
   </data>
