@@ -622,9 +622,14 @@ public class DNSLookupViewModel : ViewModelBase
         if (name is not ApplicationName applicationName || GetSelectedResultTarget() is not { } target)
             return;
 
-        NavigationManager.Open(applicationName == ApplicationName.DNSLookup
-            ? new DNSLookupRequest { Target = target }
-            : new ApplicationRequest(applicationName) { Target = target });
+        NavigationManager.Open(applicationName switch
+        {
+            ApplicationName.DNSLookup => new DNSLookupRequest { Target = target },
+            // A record usually points to a website: https
+            ApplicationName.WebConsole => new ApplicationRequest(applicationName)
+                { Target = WebConsoleUrlHelper.CreateUrl(target, 443) },
+            _ => new ApplicationRequest(applicationName) { Target = target }
+        });
     }
 
     /// <summary>
