@@ -63,7 +63,7 @@ The DNS server can be selected from a list of configured servers or you can ente
 
 A pasted URL (e.g. `https://borntoberoot.net/docs`) is converted to its host.
 
-A host selected from the history gets the DNS server and type it was last looked up with (a DNS server that was renamed or deleted since keeps the current one).
+A host selected from the history gets the DNS server and type it was last looked up with (a renamed DNS server is used with its new name, if it was deleted the current DNS server is kept).
 
 A running lookup can be canceled with **Cancel** or `Esc`.
 

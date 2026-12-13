@@ -434,9 +434,8 @@ public class DNSLookupSettingsViewModel : ViewModelBase
             SettingsManager.Current.DNSLookup_DNSServers.Remove(dnsServer);
             SettingsManager.Current.DNSLookup_DNSServers.Add(editedDNSServer);
 
-            // The last used DNS server input (new tabs) follows a rename
-            SettingsManager.Current.DNSLookup_SelectedDNSServer_v2 = NamedReferenceInput.ReplaceName(
-                SettingsManager.Current.DNSLookup_SelectedDNSServer_v2, dnsServer.Name, editedDNSServer.Name);
+            // The last used DNS server input (new tabs) and the host history follow a rename
+            ReplaceDNSServerName(dnsServer.Name, editedDNSServer.Name);
         }, _ =>
         {
             childWindow.IsOpen = false;
@@ -473,9 +472,24 @@ public class DNSLookupSettingsViewModel : ViewModelBase
 
         SettingsManager.Current.DNSLookup_DNSServers.Remove(dnsServer);
 
-        // The deleted DNS server is removed from the last used DNS server input (new tabs), see DNSLookupViewModel
+        // The deleted DNS server is removed from the last used DNS server input (new tabs) and the host history, see
+        // DNSLookupViewModel
+        ReplaceDNSServerName(dnsServer.Name, null);
+    }
+
+    /// <summary>
+    /// Replaces the name of a DNS server in the last used DNS server input and in the DNS servers of the host history
+    /// (otherwise an old name would be looked up as a hostname).
+    /// </summary>
+    /// <param name="oldName">Old name of the DNS server.</param>
+    /// <param name="newName">New name, null if the DNS server was deleted.</param>
+    private static void ReplaceDNSServerName(string oldName, string newName)
+    {
         SettingsManager.Current.DNSLookup_SelectedDNSServer_v2 = NamedReferenceInput.ReplaceName(
-            SettingsManager.Current.DNSLookup_SelectedDNSServer_v2, dnsServer.Name, null);
+            SettingsManager.Current.DNSLookup_SelectedDNSServer_v2, oldName, newName);
+
+        foreach (var entry in SettingsManager.Current.DNSLookup_HostHistoryOptions)
+            entry.DNSServer = NamedReferenceInput.ReplaceName(entry.DNSServer, oldName, newName);
     }
 
     #endregion
