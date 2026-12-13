@@ -100,6 +100,11 @@ public class DNSLookupRecordInfo
     public DNSLookupResponseInfo Response { get; init; }
 
     /// <summary>
+    ///     Change since the previous lookup of the same input (see <see cref="DNSLookupResultComparer" />).
+    /// </summary>
+    public DNSLookupRecordChange Change { get; set; }
+
+    /// <summary>
     ///     False for the row of a query without records (e.g. NXDOMAIN, timeout): only the query and its response.
     /// </summary>
     public bool IsRecord => RecordType != null;
