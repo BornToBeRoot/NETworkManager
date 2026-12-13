@@ -278,12 +278,39 @@ public class ExportManagerToolTests
     public void DNSLookup_Consistent()
     {
         var files = ExportAll((f, t) => ExportManager.Export(f, t,
-            [new DNSLookupRecordInfo("example.com", 300, "IN", "TXT", "v=spf1 a, mx \"x\"", "1.1.1.1", "one.one", 53)]));
+            [new DNSLookupRecordInfo("example.com", 300, "IN", "TXT", "v=spf1 a, mx \"x\"", "1.1.1.1", "one.one", 53)
+            {
+                Query = "example.com",
+                Response = new DNSLookupResponseInfo
+                {
+                    Query = "example.com", QueryType = "TXT", Status = DNSLookupStatus.Answered,
+                    ResponseCode = "NOERROR", ResponseTime = 12, RecordCount = 1
+                }
+            }]));
 
         AssertConsistent(files,
-            "DomainName,TTL,RecordClass,RecordType,Result,NameServerIPAddress,NameServerHostName,NameServerPort");
+            "DomainName,TTL,RecordClass,RecordType,Result,NameServerIPAddress,NameServerHostName,NameServerPort," +
+            "Query,Status,ResponseCode,ResponseTime");
         Assert.Equal("v=spf1 a, mx \"x\"", files.CsvValue("Result"));
         Assert.Equal(300, (int)files.JsonValue("TTL"));
+        Assert.Equal("Answered", files.CsvValue("Status"));
+        Assert.Equal(12, (int)files.JsonValue("ResponseTime"));
+    }
+
+    [Fact]
+    public void DNSLookup_QueryWithoutRecords()
+    {
+        var response = new DNSLookupResponseInfo
+            { Query = "example.invalid", QueryType = "A", Status = DNSLookupStatus.Timeout };
+
+        var files = ExportAll((f, t) => ExportManager.Export(f, t,
+            DNSLookup.GetRows(response, [], new IPEndPoint(IPAddress.Parse("1.1.1.1"), 53), "", 0, 0)));
+
+        Assert.Equal("Timeout", files.CsvValue("Status"));
+        Assert.Equal("example.invalid", files.CsvValue("Query"));
+        // No record: no TTL, no response code / time
+        Assert.Equal(JTokenType.Null, files.JsonValue("TTL").Type);
+        Assert.Equal(JTokenType.Null, files.JsonValue("ResponseTime").Type);
     }
 
     #endregion

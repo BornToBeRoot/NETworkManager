@@ -3,20 +3,20 @@
 namespace NETworkManager.Models.Network;
 
 /// <summary>
-///     Error of a query of a <see cref="DNSLookup" /> (e.g. a DNS server that did not respond or answered NXDOMAIN).
+///     Unexpected error of a <see cref="DNSLookup" /> that ends the lookup of a DNS server or of all DNS servers (errors of
+///     a query are part of its <see cref="DNSLookupResponseInfo" />).
 /// </summary>
 public class DNSLookupErrorArgs : EventArgs
 {
-    public DNSLookupErrorArgs(string query, string ipEndPoint, DNSLookupErrorType errorType, string errorMessage = null)
+    public DNSLookupErrorArgs(string query, string ipEndPoint, string errorMessage)
     {
         Query = query;
         IPEndPoint = ipEndPoint;
-        ErrorType = errorType;
         ErrorMessage = errorMessage;
     }
 
     /// <summary>
-    ///     Query (host) of the error, several separated by "; " if the error affects all of them.
+    ///     Queries (hosts) of the error, separated by "; ".
     /// </summary>
     public string Query { get; }
 
@@ -26,14 +26,7 @@ public class DNSLookupErrorArgs : EventArgs
     public string IPEndPoint { get; }
 
     /// <summary>
-    ///     Type of the error.
-    /// </summary>
-    public DNSLookupErrorType ErrorType { get; }
-
-    /// <summary>
-    ///     Response code of the DNS server (e.g. "NXDOMAIN", see <see cref="DNSLookup.GetResponseCodeName" />) for
-    ///     <see cref="DNSLookupErrorType.ResponseError" />, the message of an unexpected
-    ///     <see cref="DNSLookupErrorType.Error" />.
+    ///     Message of the error.
     /// </summary>
     public string ErrorMessage { get; }
 }

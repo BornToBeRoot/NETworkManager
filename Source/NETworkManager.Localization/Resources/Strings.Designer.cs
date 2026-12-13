@@ -1654,6 +1654,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to avg {0} ms · max {1} ms.
+        /// </summary>
+        public static string AverageXMsMaximumXMs {
+            get {
+                return ResourceManager.GetString("AverageXMsMaximumXMs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to back.
         /// </summary>
         public static string Back {
@@ -17785,6 +17794,15 @@ namespace NETworkManager.Localization.Resources {
         public static string XNowOpen {
             get {
                 return ResourceManager.GetString("XNowOpen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}/{1} answered.
+        /// </summary>
+        public static string XOfXAnswered {
+            get {
+                return ResourceManager.GetString("XOfXAnswered", resourceCulture);
             }
         }
         

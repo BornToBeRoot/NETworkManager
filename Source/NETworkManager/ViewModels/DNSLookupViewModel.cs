@@ -275,6 +275,21 @@ public class DNSLookupViewModel : ViewModelBase
     }
 
     /// <summary>
+    /// Summary of the responses per DNS server (key: name of the group, see
+    /// <see cref="DNSLookupRecordInfo.NameServerAsString"/>), shown in the header of the DNS server. A new dictionary
+    /// with every lookup.
+    /// </summary>
+    public Dictionary<string, DNSLookupServerSummary> ServerSummaries
+    {
+        get;
+        private set
+        {
+            field = value;
+            OnPropertyChanged();
+        }
+    } = [];
+
+    /// <summary>
     /// Gets or sets the selected lookup result.
     /// </summary>
     public DNSLookupRecordInfo SelectedResult
@@ -595,6 +610,7 @@ public class DNSLookupViewModel : ViewModelBase
             HasLookup = true;
             RecordCount = 0;
             ErrorCount = 0;
+            ServerSummaries = [];
 
             // A new lookup starts with all groups expanded
             GroupExpanderStateStore.LoadState(null);
@@ -712,7 +728,7 @@ public class DNSLookupViewModel : ViewModelBase
                 }
             }
 
-            dnsLookup.RecordReceived += DNSLookup_RecordReceived;
+            dnsLookup.ResponseReceived += DNSLookup_ResponseReceived;
             dnsLookup.LookupError += DNSLookup_LookupError;
             dnsLookup.LookupComplete += DNSLookup_LookupComplete;
 
@@ -886,50 +902,47 @@ public class DNSLookupViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Handles the RecordReceived event of the DNS lookup.
+    /// Handles the ResponseReceived event of the DNS lookup: adds the rows of the query (records, or one row with the
+    /// status) and counts the response for the summary of the DNS server.
     /// </summary>
-    private void DNSLookup_RecordReceived(object sender, DNSLookupRecordReceivedArgs e)
+    private void DNSLookup_ResponseReceived(object sender, DNSLookupResponseReceivedArgs e)
     {
         Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal,
             new Action(delegate
             {
-                Results.Add(e.Args);
-                RecordCount++;
+                // Before the rows: the header of the DNS server is updated when a row is added
+                var server = e.Rows[0].NameServerAsString;
+
+                if (!ServerSummaries.TryGetValue(server, out var summary))
+                {
+                    summary = new DNSLookupServerSummary();
+                    ServerSummaries[server] = summary;
+                }
+
+                summary.Add(e.Response);
+
+                foreach (var row in e.Rows)
+                    Results.Add(row);
+
+                RecordCount += e.Response.RecordCount;
+
+                if (e.Response.Status != DNSLookupStatus.Answered)
+                    ErrorCount++;
             }));
     }
 
     /// <summary>
-    /// Handles the LookupError event of the DNS lookup.
+    /// Handles the LookupError event of the DNS lookup (unexpected error that ends the lookup of a DNS server).
     /// </summary>
     private void DNSLookup_LookupError(object sender, DNSLookupErrorArgs e)
     {
         Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal,
             new Action(() =>
             {
-                ErrorCount++;
-                AppendStatusMessage(GetErrorMessage(e));
+                AppendStatusMessage(string.IsNullOrEmpty(e.IPEndPoint)
+                    ? $"{e.Query} ==> {e.ErrorMessage}"
+                    : $"{e.Query} @ {e.IPEndPoint} ==> {e.ErrorMessage}");
             }));
-    }
-
-    /// <summary>
-    /// Gets the (translated) status message of an error of the lookup: "query @ DNS server ==> error".
-    /// </summary>
-    private static string GetErrorMessage(DNSLookupErrorArgs e)
-    {
-        var error = e.ErrorType switch
-        {
-            // Timeout after all retries
-            DNSLookupErrorType.Timeout => string.Format(Strings.XXXDidNotRespondWithinXXXSecondsMessage,
-                Strings.DNSServer,
-                SettingsManager.Current.DNSLookup_Timeout * (SettingsManager.Current.DNSLookup_Retries + 1)),
-            DNSLookupErrorType.NoRecords => string.Format(Strings.NoDNSRecordFoundCheckYourInputAndSettings, e.Query),
-            // Response code (e.g. NXDOMAIN) or the message of an unexpected error
-            _ => e.ErrorMessage
-        };
-
-        return string.IsNullOrEmpty(e.IPEndPoint)
-            ? $"{e.Query} ==> {error}"
-            : $"{e.Query} @ {e.IPEndPoint} ==> {error}";
     }
 
     /// <summary>

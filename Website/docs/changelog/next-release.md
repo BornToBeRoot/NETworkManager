@@ -124,6 +124,7 @@ Release date: **xx.xx.2026**
 - New record types `DS`, `NAPTR`, `SSHFP` and `TLSA` (also in profiles and the run command).
 - Groups can set the type for their profiles with hostnames, like the DNS server (profiles with IP addresses keep `PTR`). See [Group](../application/dns-lookup.md#type-1).
 - The host a record points to (e.g. the address of an `A` record, the mail server of an `MX` record) can be opened in the Port Scanner, Ping Monitor, Traceroute, DNS Lookup or RDAP from the context menu.
+- Every query shows its status, response code and response time, and each DNS server shows how many queries it answered with the average and maximum response time; errors (e.g. `NXDOMAIN`, timeouts) are shown in the list instead of below the input. The export has the new columns `Query`, `Status`, `ResponseCode` and `ResponseTime`. See [DNS Lookup](../application/dns-lookup.md) [#3738](https://github.com/BornToBeRoot/NETworkManager/issues/3738)
 
 ## Bug Fixes
 

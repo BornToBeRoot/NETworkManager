@@ -95,6 +95,16 @@ public class DNSLookupRecordInfo
     public int RecordIndex { get; init; }
 
     /// <summary>
+    ///     Response of the DNS server the record is part of (status, response code and time of the query).
+    /// </summary>
+    public DNSLookupResponseInfo Response { get; init; }
+
+    /// <summary>
+    ///     False for the row of a query without records (e.g. NXDOMAIN, timeout): only the query and its response.
+    /// </summary>
+    public bool IsRecord => RecordType != null;
+
+    /// <summary>
     ///     Hostname (if available) or/and IP address with port of the name server that provided the result.
     /// </summary>
     public string NameServerAsString => string.IsNullOrEmpty(NameServerHostName)

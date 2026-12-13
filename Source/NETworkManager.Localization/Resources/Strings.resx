@@ -6167,4 +6167,10 @@ Do you want to close all hosts?</value>
   <data name="HelpMessage_DNSLookupGroupQueryType" xml:space="preserve">
     <value>Type for the profiles of the group with hostnames. Profiles with IP addresses are looked up with PTR, a profile with its own type keeps it.</value>
   </data>
+  <data name="XOfXAnswered" xml:space="preserve">
+    <value>{0}/{1} answered</value>
+  </data>
+  <data name="AverageXMsMaximumXMs" xml:space="preserve">
+    <value>avg {0} ms · max {1} ms</value>
+  </data>
 </root>

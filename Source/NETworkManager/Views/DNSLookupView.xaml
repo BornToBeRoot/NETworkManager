@@ -18,6 +18,9 @@
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:DNSLookupViewModel}">
     <UserControl.Resources>
         <converters:BooleanReverseConverter x:Key="BooleanReverseConverter" />
+        <converters:DNSLookupResponseToStringConverter x:Key="DNSLookupResponseToStringConverter" />
+        <converters:DNSLookupResponseToMessageConverter x:Key="DNSLookupResponseToMessageConverter" />
+        <converters:DNSLookupServerSummaryConverter x:Key="DNSLookupServerSummaryConverter" />
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
         <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />
     </UserControl.Resources>
@@ -394,10 +397,27 @@
                                                 </ContextMenu>
                                             </Expander.ContextMenu>
                                             <Expander.Header>
-                                                <TextBlock Text="{Binding Path=(CollectionViewGroup.Name)}"
-                                                           FontFamily="{StaticResource Fonts.Family.Mono}"
-                                                           Style="{StaticResource DefaultTextBlock}"
-                                                           VerticalAlignment="Center" />
+                                                <!-- DNS server and the summary of its responses -->
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Path=(CollectionViewGroup.Name)}"
+                                                               FontFamily="{StaticResource Fonts.Family.Mono}"
+                                                               Style="{StaticResource DefaultTextBlock}"
+                                                               VerticalAlignment="Center" />
+                                                    <TextBlock Style="{StaticResource DefaultTextBlock}"
+                                                               Foreground="{DynamicResource MahApps.Brushes.Gray5}"
+                                                               VerticalAlignment="Center"
+                                                               Margin="20,0,0,0">
+                                                        <TextBlock.Text>
+                                                            <MultiBinding Mode="OneWay"
+                                                                          Converter="{StaticResource DNSLookupServerSummaryConverter}">
+                                                                <Binding />
+                                                                <Binding Path="ItemCount" />
+                                                                <Binding Path="Data.ServerSummaries"
+                                                                         Source="{StaticResource BindingProxy}" />
+                                                            </MultiBinding>
+                                                        </TextBlock.Text>
+                                                    </TextBlock>
+                                                </StackPanel>
                                             </Expander.Header>
                                             <ItemsPresenter />
                                         </controls:GroupExpander>
@@ -429,10 +449,21 @@
                                                 </ContextMenu>
                                             </Expander.ContextMenu>
                                             <Expander.Header>
-                                                <TextBlock Text="{Binding Path=Items[0].Query}"
-                                                           FontFamily="{StaticResource Fonts.Family.Mono}"
-                                                           Style="{StaticResource DefaultTextBlock}"
-                                                           VerticalAlignment="Center" />
+                                                <!-- Status, query and type · response code · time of the response -->
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Ellipse Style="{StaticResource StatusDot}"
+                                                             Tag="{Binding Path=Items[0].Response.StatusLevel}"
+                                                             Margin="0,0,8,0" />
+                                                    <TextBlock Text="{Binding Path=Items[0].Query}"
+                                                               FontFamily="{StaticResource Fonts.Family.Mono}"
+                                                               Style="{StaticResource DefaultTextBlock}"
+                                                               VerticalAlignment="Center" />
+                                                    <TextBlock Text="{Binding Path=Items[0].Response, Converter={StaticResource DNSLookupResponseToStringConverter}}"
+                                                               Style="{StaticResource DefaultTextBlock}"
+                                                               Foreground="{DynamicResource MahApps.Brushes.Gray5}"
+                                                               VerticalAlignment="Center"
+                                                               Margin="20,0,0,0" />
+                                                </StackPanel>
                                             </Expander.Header>
                                             <ItemsPresenter />
                                         </controls:GroupExpander>
@@ -454,7 +485,18 @@
                 <DataGridTextColumn Header="{x:Static localization:Strings.TTL}"
                                     Binding="{Binding Path=(network:DNSLookupRecordInfo.TTL)}"
                                     SortMemberPath="TTL"
-                                    MinWidth="80" />
+                                    MinWidth="80">
+                    <DataGridTextColumn.ElementStyle>
+                        <!-- No TTL in the row of a query without records -->
+                        <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource MahApps.Styles.TextBlock.DataGrid}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Path=(network:DNSLookupRecordInfo.IsRecord)}" Value="False">
+                                    <Setter Property="Visibility" Value="Hidden" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
                 <DataGridTextColumn Header="{x:Static localization:Strings.Class}"
                                     Binding="{Binding Path=(network:DNSLookupRecordInfo.RecordClass)}"
                                     SortMemberPath="RecordClass"
@@ -463,17 +505,34 @@
                                     Binding="{Binding Path=(network:DNSLookupRecordInfo.RecordType)}"
                                     SortMemberPath="RecordType"
                                     MinWidth="80" />
-                <DataGridTextColumn Header="{x:Static localization:Strings.Result}" FontFamily="{StaticResource Fonts.Family.Mono}"
-                                    Binding="{Binding Path=(network:DNSLookupRecordInfo.Result)}"
-                                    SortMemberPath="Result"
-                                    MinWidth="200">
-                    <DataGridTextColumn.ElementStyle>
-                        <!-- Long records (e.g. TXT, DNSKEY) wrap -->
-                        <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource MahApps.Styles.TextBlock.DataGrid}">
-                            <Setter Property="TextWrapping" Value="Wrap" />
-                        </Style>
-                    </DataGridTextColumn.ElementStyle>
-                </DataGridTextColumn>
+                <DataGridTemplateColumn Header="{x:Static localization:Strings.Result}"
+                                        SortMemberPath="Result"
+                                        ClipboardContentBinding="{Binding Path=(network:DNSLookupRecordInfo.Result)}"
+                                        MinWidth="200">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate DataType="{x:Type network:DNSLookupRecordInfo}">
+                            <TextBlock VerticalAlignment="Center">
+                                <TextBlock.Style>
+                                    <!-- Long records (e.g. TXT, DNSKEY) wrap; a query without records shows its status
+                                         (e.g. timeout, NXDOMAIN) -->
+                                    <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource MahApps.Styles.TextBlock.DataGrid}">
+                                        <Setter Property="Text" Value="{Binding Result}" />
+                                        <Setter Property="TextWrapping" Value="Wrap" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsRecord}" Value="True">
+                                                <Setter Property="FontFamily" Value="{StaticResource Fonts.Family.Mono}" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding IsRecord}" Value="False">
+                                                <Setter Property="Text" Value="{Binding Response, Converter={StaticResource DNSLookupResponseToMessageConverter}}" />
+                                                <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
             </controls:MultiSelectDataGrid.Columns>
         </controls:MultiSelectDataGrid>
     </Grid>

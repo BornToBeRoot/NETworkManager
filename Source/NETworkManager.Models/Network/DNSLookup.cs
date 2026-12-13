@@ -3,6 +3,7 @@ using DnsClient.Protocol;
 using NETworkManager.Utilities;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Net;
 using System.Threading;
@@ -82,11 +83,14 @@ public sealed class DNSLookup
 
     #region Events
 
-    public event EventHandler<DNSLookupRecordReceivedArgs> RecordReceived;
+    /// <summary>
+    ///     Raised for every query (host) of every DNS server with its response (records, no records, error code, timeout).
+    /// </summary>
+    public event EventHandler<DNSLookupResponseReceivedArgs> ResponseReceived;
 
-    private void OnRecordReceived(DNSLookupRecordReceivedArgs e)
+    private void OnResponseReceived(DNSLookupResponseReceivedArgs e)
     {
-        RecordReceived?.Invoke(this, e);
+        ResponseReceived?.Invoke(this, e);
     }
 
     public event EventHandler<DNSLookupErrorArgs> LookupError;
@@ -236,8 +240,7 @@ public sealed class DNSLookup
             catch (Exception ex)
             {
                 // Unexpected error: shown, the lookup ends
-                OnLookupError(new DNSLookupErrorArgs(string.Join("; ", hostList), string.Empty,
-                    DNSLookupErrorType.Error, ex.Message));
+                OnLookupError(new DNSLookupErrorArgs(string.Join("; ", hostList), string.Empty, ex.Message));
             }
             finally
             {
@@ -278,8 +281,7 @@ public sealed class DNSLookup
             }
             catch (Exception ex)
             {
-                OnLookupError(new DNSLookupErrorArgs(string.Join("; ", queries), $"{dnsServer}",
-                    DNSLookupErrorType.Error, ex.Message));
+                OnLookupError(new DNSLookupErrorArgs(string.Join("; ", queries), $"{dnsServer}", ex.Message));
 
                 return;
             }
@@ -321,6 +323,13 @@ public sealed class DNSLookup
                 {
                     var (query, queryIndex) = queryItem;
 
+                    var queryType = $"{_settings.QueryType}";
+                    DNSLookupResponseInfo response;
+                    IReadOnlyCollection<DnsResourceRecord> answers = [];
+
+                    // Time until the response, including retries (the lookup client doesn't expose them)
+                    var stopwatch = Stopwatch.StartNew();
+
                     try
                     {
                         // Resolve A, AAAA, CNAME, PTR, etc.
@@ -329,68 +338,89 @@ public sealed class DNSLookup
                             : await lookupClient.QueryAsync(query, _settings.QueryType, _settings.QueryClass,
                                 queryToken);
 
-                        // Pass the error we got from the lookup client (dns server).
-                        if (dnsResponse.HasError)
+                        stopwatch.Stop();
+
+                        // Records only without an error code (e.g. not of a SERVFAIL)
+                        var status = dnsResponse.HasError
+                            ? DNSLookupStatus.ResponseError
+                            : dnsResponse.Answers.Count == 0
+                                ? DNSLookupStatus.NoRecords
+                                : DNSLookupStatus.Answered;
+
+                        if (status == DNSLookupStatus.Answered)
+                            answers = dnsResponse.Answers;
+
+                        response = new DNSLookupResponseInfo
                         {
-                            OnLookupError(new DNSLookupErrorArgs(query, $"{dnsServer}",
-                                DNSLookupErrorType.ResponseError,
-                                GetResponseCodeName(dnsResponse.Header.ResponseCode)));
-
-                            return; // continue
-                        }
-
-                        if (dnsResponse.Answers.Count == 0)
-                        {
-                            OnLookupError(new DNSLookupErrorArgs(query, $"{dnsServer}",
-                                DNSLookupErrorType.NoRecords));
-
-                            return; // continue
-                        }
-
-                        // Process the results...
-                        ProcessDnsAnswers(dnsResponse.Answers, dnsResponse.NameServer, dnsServerHostName, query,
-                            serverIndex, queryIndex);
+                            Query = query,
+                            QueryType = queryType,
+                            Status = status,
+                            ResponseCode = GetResponseCodeName(dnsResponse.Header.ResponseCode),
+                            ResponseTime = stopwatch.ElapsedMilliseconds,
+                            RecordCount = answers.Count
+                        };
                     }
                     catch (DnsResponseException ex) when (!queryToken.IsCancellationRequested &&
                                                           ex.Code == DnsResponseCode.ConnectionTimeout)
                     {
-                        OnLookupError(new DNSLookupErrorArgs(query, $"{dnsServer}", DNSLookupErrorType.Timeout));
+                        response = new DNSLookupResponseInfo
+                            { Query = query, QueryType = queryType, Status = DNSLookupStatus.Timeout };
                     }
                     catch (Exception ex) when (!queryToken.IsCancellationRequested)
                     {
-                        OnLookupError(new DNSLookupErrorArgs(query, $"{dnsServer}", DNSLookupErrorType.Error,
-                            ex.Message));
+                        response = new DNSLookupResponseInfo
+                        {
+                            Query = query, QueryType = queryType, Status = DNSLookupStatus.Error,
+                            ErrorMessage = ex.Message
+                        };
                     }
+
+                    OnResponseReceived(new DNSLookupResponseReceivedArgs(response,
+                        GetRows(response, answers, dnsServer, dnsServerHostName, serverIndex, queryIndex)));
                 });
         });
     }
 
     /// <summary>
-    ///     Process the DNS answers (in the order of the answer, e.g. a CNAME before the address it points to) and raise
-    ///     the <see cref="RecordReceived" /> event for every record.
+    ///     Gets the rows of a response: the records in the order of the answer (e.g. a CNAME before the address it points
+    ///     to), or one row without a record (<see cref="DNSLookupRecordInfo.IsRecord" />) if there is none, so every query
+    ///     is shown with its status.
     /// </summary>
-    /// <param name="answers">List of DNS resource records.</param>
-    /// <param name="nameServer">DNS name server that answered the query.</param>
-    /// <param name="nameServerHostname">DNS name server hostname.</param>
-    /// <param name="query">Query (host) of the answer.</param>
+    /// <param name="response">Response of the DNS server.</param>
+    /// <param name="answers">Records of the answer.</param>
+    /// <param name="nameServer">DNS server (IP address and port).</param>
+    /// <param name="nameServerHostname">Hostname of the DNS server, empty if unknown.</param>
     /// <param name="serverIndex">Position of the DNS server in the input.</param>
     /// <param name="queryIndex">Position of the query in the host input.</param>
-    private void ProcessDnsAnswers(IEnumerable<DnsResourceRecord> answers, NameServer nameServer,
-        string nameServerHostname, string query, int serverIndex, int queryIndex)
+    /// <returns>Rows of the response.</returns>
+    public static List<DNSLookupRecordInfo> GetRows(DNSLookupResponseInfo response,
+        IEnumerable<DnsResourceRecord> answers, IPEndPoint nameServer, string nameServerHostname, int serverIndex,
+        int queryIndex)
     {
         var recordIndex = 0;
 
-        foreach (var record in answers)
-            OnRecordReceived(new DNSLookupRecordReceivedArgs(
-                new DNSLookupRecordInfo(
-                    record.DomainName, record.TimeToLive, $"{record.RecordClass}", $"{record.RecordType}",
-                    GetResult(record), $"{nameServer.Address}", nameServerHostname, nameServer.Port)
-                {
-                    Query = query,
-                    ServerIndex = serverIndex,
-                    QueryIndex = queryIndex,
-                    RecordIndex = recordIndex++
-                }));
+        var rows = answers.Select(record => new DNSLookupRecordInfo(
+            record.DomainName, record.TimeToLive, $"{record.RecordClass}", $"{record.RecordType}",
+            GetResult(record), $"{nameServer.Address}", nameServerHostname, nameServer.Port)
+        {
+            Query = response.Query,
+            Response = response,
+            ServerIndex = serverIndex,
+            QueryIndex = queryIndex,
+            RecordIndex = recordIndex++
+        }).ToList();
+
+        if (rows.Count == 0)
+            rows.Add(new DNSLookupRecordInfo(null, 0, null, null, null, $"{nameServer.Address}", nameServerHostname,
+                nameServer.Port)
+            {
+                Query = response.Query,
+                Response = response,
+                ServerIndex = serverIndex,
+                QueryIndex = queryIndex
+            });
+
+        return rows;
     }
 
     /// <summary>

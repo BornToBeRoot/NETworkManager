@@ -11,13 +11,18 @@ public static partial class ExportManager
     private static readonly ExportField<DNSLookupRecordInfo>[] DNSLookupRecordInfoExportFields =
     [
         new(nameof(DNSLookupRecordInfo.DomainName), x => x.DomainName, true),
-        new(nameof(DNSLookupRecordInfo.TTL), x => x.TTL),
+        new(nameof(DNSLookupRecordInfo.TTL), x => x.IsRecord ? x.TTL : null),
         new(nameof(DNSLookupRecordInfo.RecordClass), x => x.RecordClass),
         new(nameof(DNSLookupRecordInfo.RecordType), x => x.RecordType),
         new(nameof(DNSLookupRecordInfo.Result), x => x.Result, true),
         new(nameof(DNSLookupRecordInfo.NameServerIPAddress), x => x.NameServerIPAddress),
         new(nameof(DNSLookupRecordInfo.NameServerHostName), x => x.NameServerHostName, true),
-        new(nameof(DNSLookupRecordInfo.NameServerPort), x => x.NameServerPort)
+        new(nameof(DNSLookupRecordInfo.NameServerPort), x => x.NameServerPort),
+        // Response of the query (also exported for a query without records, its record fields are empty)
+        new(nameof(DNSLookupRecordInfo.Query), x => x.Query, true),
+        new(nameof(DNSLookupResponseInfo.Status), x => x.Response?.Status),
+        new(nameof(DNSLookupResponseInfo.ResponseCode), x => x.Response?.ResponseCode),
+        new(nameof(DNSLookupResponseInfo.ResponseTime), x => x.Response?.ResponseTime)
     ];
 
     /// <summary>

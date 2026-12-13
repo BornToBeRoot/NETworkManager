@@ -69,6 +69,14 @@ A running lookup can be canceled with **Cancel** or `Esc`.
 
 The records are grouped by DNS server and host, in the order of the input; the records of a host are in the order of the answer (e.g. a `CNAME` before the addresses it points to). A click on a column header sorts the records of each host. The number of records and errors is shown next to **Result**, the search filters the records by domain name, type, result, host or DNS server.
 
+The header of a DNS server shows how many queries it answered and the average and maximum response time (e.g. `3/3 answered · avg 12 ms · max 20 ms`). The header of a host shows the status, the type, the response code and the response time (e.g. `A · NOERROR · 12 ms`). A host without records (e.g. `NXDOMAIN`, a timeout) is shown with a row that tells why. The response time includes retries.
+
+:::tip
+
+A recursive DNS server (e.g. `1.1.1.1`) answers from its cache, so the response time and a changed record show the state of this DNS server. To see the records of the domain itself, query its name servers (`NS` records) with [Recursion](#recursion) turned off.
+
+:::
+
 ### Context menu
 
 | Action        | Description                                      |
