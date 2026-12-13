@@ -14,6 +14,19 @@ public class DNSLookupTests
     }
 
     [Theory]
+    [InlineData("server-01", new[] { "server-01" })]
+    [InlineData(" server-01 ; 10.0.0.1 ", new[] { "server-01", "10.0.0.1" })]
+    // Empty entries would be queried as the root zone "."
+    [InlineData("server-01;", new[] { "server-01" })]
+    [InlineData("server-01;; ;10.0.0.1", new[] { "server-01", "10.0.0.1" })]
+    [InlineData("", new string[0])]
+    [InlineData(null, new string[0])]
+    public void GetHosts(string input, string[] expected)
+    {
+        Assert.Equal(expected, DNSLookup.GetHosts(input));
+    }
+
+    [Theory]
     [InlineData("10.0.0.1", QueryType.A, QueryType.PTR)]
     [InlineData("10.0.0.1; 2001:db8::1", QueryType.MX, QueryType.PTR)]
     [InlineData("server-01.borntoberoot.net", QueryType.MX, QueryType.MX)]

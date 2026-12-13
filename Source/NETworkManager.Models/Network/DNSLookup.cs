@@ -104,6 +104,17 @@ public sealed class DNSLookup
     #region Methods
 
     /// <summary>
+    ///     Gets the hosts of an input, separated by ";" (e.g. "server-01; 10.0.0.1"). Empty entries (e.g. a trailing
+    ///     ";") are skipped - they would be queried as the root zone ".".
+    /// </summary>
+    /// <param name="input">Hosts, separated by ";".</param>
+    /// <returns>Hosts.</returns>
+    public static List<string> GetHosts(string input)
+    {
+        return [.. (input ?? string.Empty).Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)];
+    }
+
+    /// <summary>
     ///     Gets the query type for hosts without an explicit type (e.g. opened from another tool, a profile without its
     ///     own type): PTR for IP addresses, otherwise the given type. PTR can only be looked up for IP addresses, so
     ///     hostnames get A instead of PTR (e.g. the last used type was PTR).

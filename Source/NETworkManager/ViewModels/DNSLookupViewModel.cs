@@ -434,7 +434,7 @@ public class DNSLookupViewModel : ViewModelBase
 
             DragablzTabItem.SetTabHeader(_tabId, Host);
 
-            List<string> hosts = [.. Host.Split(';').Select(x => x.Trim())];
+            var hosts = DNSLookup.GetHosts(Host);
 
             // PTR needs IP addresses (e.g. from a profile or the run command): hostnames are skipped with a message
             // instead of the error of the lookup ("An invalid IP address was specified"). Checked before the DNS servers
@@ -442,17 +442,18 @@ public class DNSLookupViewModel : ViewModelBase
             // can parse is valid (also shortened IPv4 forms like "127.1").
             if (QueryType == QueryType.PTR)
             {
-                foreach (var host in hosts.Where(x => x.Length > 0 && !IPAddress.TryParse(x, out _)))
+                foreach (var host in hosts.Where(x => !IPAddress.TryParse(x, out _)))
                     AppendStatusMessage(string.Format(Strings.PTRRequiresIPAddressX, host));
 
                 hosts = [.. hosts.Where(x => IPAddress.TryParse(x, out _))];
+            }
 
-                if (hosts.Count == 0)
-                {
-                    IsRunning = false;
+            // Nothing to look up (e.g. only ";" or only hostnames with PTR)
+            if (hosts.Count == 0)
+            {
+                IsRunning = false;
 
-                    return;
-                }
+                return;
             }
 
             ListHelper.Modify(SettingsManager.Current.DNSLookup_HostHistory, Host,

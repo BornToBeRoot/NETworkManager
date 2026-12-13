@@ -179,6 +179,7 @@ Release date: **xx.xx.2026**
 - Fixed the lookup getting stuck (no **Query** button, read-only input) after an unexpected error, e.g. when the DNS servers of Windows couldn't be read; the error is shown.
 - Fixed records and errors of a lookup appearing in the next lookup when it was started right away.
 - Fixed a hostname opened from another tool or the run command (e.g. `dns borntoberoot.net`) not being looked up when `PTR` was the last used type; it is looked up with `A`.
+- Fixed an empty entry in the host input (e.g. a trailing `;`) being looked up as the root zone `.`.
 
 **About**
 
