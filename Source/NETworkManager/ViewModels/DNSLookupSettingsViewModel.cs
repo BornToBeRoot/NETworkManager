@@ -490,6 +490,31 @@ public class DNSLookupSettingsViewModel : ViewModelBase
 
         foreach (var entry in SettingsManager.Current.DNSLookup_HostHistoryOptions)
             entry.DNSServer = NamedReferenceInput.ReplaceName(entry.DNSServer, oldName, newName);
+
+        // History of the DNS server input (e.g. "Cloudflare; 9.9.9.9"): an entry that is empty now, a single DNS
+        // server name (the list shows it) or a duplicate is removed
+        var history = SettingsManager.Current.DNSLookup_DNSServerHistory;
+        List<string> entries = [];
+
+        foreach (var entry in history)
+        {
+            var newEntry = NamedReferenceInput.ReplaceName(entry, oldName, newName);
+
+            if (string.IsNullOrWhiteSpace(newEntry) ||
+                DNSServer.FindByName(SettingsManager.Current.DNSLookup_DNSServers, newEntry) != null ||
+                entries.Contains(newEntry, StringComparer.OrdinalIgnoreCase))
+                continue;
+
+            entries.Add(newEntry);
+        }
+
+        if (entries.SequenceEqual(history))
+            return;
+
+        history.Clear();
+
+        foreach (var entry in entries)
+            history.Add(entry);
     }
 
     #endregion

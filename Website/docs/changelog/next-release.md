@@ -194,7 +194,7 @@ Release date: **xx.xx.2026**
 - Fixed a hostname opened from another tool or the run command (e.g. `dns borntoberoot.net`) not being looked up when `PTR` was the last used type; it is looked up with `A`.
 - Fixed an empty entry in the host input (e.g. a trailing `;`) being looked up as the root zone `.`.
 - The DNS server and the type can no longer be changed while a lookup runs, like the host.
-- Fixed the DNS server input becoming invalid (no **Query** button) after the selected DNS server was renamed or deleted in the settings; open tabs and new tabs follow a rename.
+- Fixed the DNS server input becoming invalid (no **Query** button) after the selected DNS server was renamed or deleted in the settings; open tabs, new tabs and the history follow a rename, a deleted DNS server is removed from them.
 - Fixed an error when **Edit** (`F2`) or **Delete** (`Del`) was used without a selected DNS server in the settings; the delete confirmation names the DNS server.
 - Errors are shown in the language of the application with the response code of the DNS server (e.g. `NXDOMAIN`, `SERVFAIL`) instead of English messages of the DNS library.
 - Fixed the results being shown in a different order with every lookup: DNS servers and hosts are shown in the order of the input, records in the order of the answer, and sorting a column only sorts the records of each host.

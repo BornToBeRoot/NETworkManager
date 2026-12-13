@@ -749,8 +749,10 @@ public class DNSLookupViewModel : ViewModelBase
                     SettingsManager.Current.DNSLookup_HostHistory,
                     new DNSLookupHostHistoryInfo(Host, DNSServer?.Trim(), QueryType));
 
-                // A single DNS server name is already in the list, only other inputs are added to the history
-                if (Models.Network.DNSServer.FindByName(SettingsManager.Current.DNSLookup_DNSServers, DNSServer) == null)
+                // A single DNS server name is already in the list, only other inputs are added to the history (none if
+                // the input is empty, e.g. no DNS server configured and a lookup started from another tool)
+                if (!string.IsNullOrWhiteSpace(DNSServer) &&
+                    Models.Network.DNSServer.FindByName(SettingsManager.Current.DNSLookup_DNSServers, DNSServer) == null)
                     ListHelper.Modify(SettingsManager.Current.DNSLookup_DNSServerHistory, DNSServer.Trim(),
                         SettingsManager.Current.General_HistoryListEntries);
             }
@@ -789,6 +791,10 @@ public class DNSLookupViewModel : ViewModelBase
 
                 foreach (var dnsServerToResolve in dnsServersToResolve)
                 {
+                    // Canceled (or the tab was closed): the other hostnames aren't resolved
+                    if (cancellationToken.IsCancellationRequested)
+                        break;
+
                     // Check if already an IP address
                     if (IPAddress.TryParse(dnsServerToResolve.Server, out _))
                     {
@@ -817,6 +823,18 @@ public class DNSLookupViewModel : ViewModelBase
                     );
                 }
 
+                // Canceled (or the tab was closed) while the DNS servers were resolved
+                if (cancellationToken.IsCancellationRequested)
+                {
+                    AppendStatusMessage(Strings.CanceledByUserMessage, StatusLevel.None);
+
+                    Repeat.OnScanEnded(false, true);
+
+                    EndQueryBeforeStart();
+
+                    return;
+                }
+
                 // The same DNS server only once (e.g. "dns.google; 8.8.8.8"), otherwise its rows and summary are counted
                 // twice
                 resolvedDNSServers = [.. resolvedDNSServers.DistinctBy(x => (x.Server, x.Port, x.TransportProtocol))];
@@ -840,18 +858,6 @@ public class DNSLookupViewModel : ViewModelBase
             if (!dnsLookup.HasServers)
             {
                 AppendStatusMessage(Strings.CouldNotParseOrResolveDNSServers);
-
-                EndQueryBeforeStart();
-
-                return;
-            }
-
-            // Canceled (or the tab was closed) while the DNS servers were resolved
-            if (cancellationToken.IsCancellationRequested)
-            {
-                AppendStatusMessage(Strings.CanceledByUserMessage, StatusLevel.None);
-
-                Repeat.OnScanEnded(false, true);
 
                 EndQueryBeforeStart();
 
@@ -1021,14 +1027,27 @@ public class DNSLookupViewModel : ViewModelBase
 
     /// <summary>
     /// A DNS server was edited in the settings (removed and added again with the same ID): a new name is replaced in
-    /// the DNS server input, so the input stays valid.
+    /// the DNS server input, so the input stays valid. A deleted DNS server is removed from the input (otherwise its
+    /// name would be looked up as a hostname).
     /// </summary>
     private void DNSServers_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
     {
         switch (e.Action)
         {
             case NotifyCollectionChangedAction.Remove:
-                _removedDNSServer = e.OldItems?.OfType<DNSServerConnectionInfoProfile>().FirstOrDefault();
+                var removed = e.OldItems?.OfType<DNSServerConnectionInfoProfile>().FirstOrDefault();
+                _removedDNSServer = removed;
+
+                // Not added again right after (edit, see DNSLookupSettingsViewModel): deleted
+                if (removed != null)
+                    Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal, new Action(() =>
+                    {
+                        if (!ReferenceEquals(_removedDNSServer, removed))
+                            return;
+
+                        _removedDNSServer = null;
+                        RemoveDNSServer(removed.Name);
+                    }));
                 break;
             case NotifyCollectionChangedAction.Add:
                 var added = e.NewItems?.OfType<DNSServerConnectionInfoProfile>().FirstOrDefault();
@@ -1074,6 +1093,28 @@ public class DNSLookupViewModel : ViewModelBase
 
         if (_baselineInput == oldLookupInput)
             _baselineInput = newLookupInput;
+    }
+
+    /// <summary>
+    /// Removes the name of a deleted DNS server from the input, the first DNS server if no other one is left (like a new
+    /// tab). The last used input of new tabs is changed by DNSLookupSettingsViewModel.
+    /// </summary>
+    private void RemoveDNSServer(string name)
+    {
+        var newInput = NamedReferenceInput.ReplaceName(DNSServer, name, null);
+
+        if (newInput == DNSServer)
+            return;
+
+        var isLoading = _isLoading;
+
+        _isLoading = true;
+
+        DNSServer = string.IsNullOrWhiteSpace(newInput)
+            ? SettingsManager.Current.DNSLookup_DNSServers.FirstOrDefault()?.Name
+            : newInput;
+
+        _isLoading = isLoading;
     }
 
     /// <summary>

@@ -201,4 +201,48 @@ public class DNSLookupResultComparerTests
 
         Assert.Equal(current[0].NameServerAsString, gone.NameServerAsString);
     }
+
+    [Fact]
+    public void DataIsCaseSensitive_NameIsNot()
+    {
+        // E.g. a TXT token or a key in Base64
+        List<DNSLookupRecordInfo> Txt(string text) =>
+        [
+            .. Rows(Response(DNSLookupStatus.Answered), (text, 300)).Select(x => new DNSLookupRecordInfo(x.DomainName,
+                    x.TTL, x.RecordClass, "TXT", x.Result, x.NameServerIPAddress, x.NameServerHostName, x.NameServerPort)
+                { Query = x.Query, Response = x.Response })
+        ];
+
+        var comparison = Compare(Txt("token=abcDEF"), Txt("token=ABCdef"));
+
+        Assert.Single(comparison.New);
+        Assert.Single(comparison.Gone);
+
+        var previous = Rows(Response(DNSLookupStatus.Answered), ("192.0.2.1", 300));
+        var current = Rows(Response(DNSLookupStatus.Answered), ("192.0.2.1", 300))
+            .Select(x => new DNSLookupRecordInfo(x.DomainName.ToUpperInvariant(), x.TTL, x.RecordClass, x.RecordType,
+                x.Result, x.NameServerIPAddress, x.NameServerHostName, x.NameServerPort)
+            { Query = x.Query, Response = x.Response })
+            .ToList();
+
+        Assert.Empty(Compare(previous, current).New);
+    }
+
+    [Fact]
+    public void SameHostTwice_IsComparedPerPosition()
+    {
+        // E.g. "example.com; example.com": each change once per host
+        List<DNSLookupRecordInfo> Lookup(string result) =>
+        [
+            .. Enumerable.Range(0, 2).SelectMany(index => Rows(Response(DNSLookupStatus.Answered), (result, 300))
+                .Select(x => new DNSLookupRecordInfo(x.DomainName, x.TTL, x.RecordClass, x.RecordType, x.Result,
+                    x.NameServerIPAddress, x.NameServerHostName, x.NameServerPort)
+                { Query = x.Query, Response = x.Response, QueryIndex = index }))
+        ];
+
+        var comparison = Compare(Lookup("192.0.2.1"), Lookup("192.0.2.2"));
+
+        Assert.Equal(2, comparison.New.Count);
+        Assert.Equal([0, 1], comparison.Gone.Select(x => x.QueryIndex).Order());
+    }
 }

@@ -12,19 +12,26 @@ namespace NETworkManager.Models.Network;
 public static class DNSLookupResultComparer
 {
     /// <summary>
-    ///     Gets the key of the query of a row: DNS server, type and query.
+    ///     Gets the key of the query of a row: DNS server, type, position of the host in the input (the same host can be
+    ///     in it twice, e.g. "server; server.example.com" with the DNS suffix) and query.
     /// </summary>
     public static string GetQueryKey(DNSLookupRecordInfo row)
     {
-        return $"{row.NameServerIPAddress}:{row.NameServerPort}|{row.Response?.QueryType}|{row.Query}";
+        return $"{row.NameServerIPAddress}:{row.NameServerPort}|{row.Response?.QueryType}|{row.QueryIndex}|{row.Query}";
     }
 
     /// <summary>
-    ///     Gets the key of a record (without the TTL).
+    ///     Gets the key of a record (without the TTL), compared ordinal: names case-insensitive (some resolvers randomize
+    ///     the case, DNS 0x20), also in the data of a record that points to a name or an address (e.g. CNAME, MX), other data
+    ///     case-sensitive (e.g. a TXT token or a key in Base64).
     /// </summary>
     public static string GetRecordKey(DNSLookupRecordInfo row)
     {
-        return $"{row.DomainName}|{row.RecordClass}|{row.RecordType}|{row.Result}";
+        var result = row.RecordType is "A" or "AAAA" or "CNAME" or "DNAME" or "NS" or "PTR" or "MX" or "SRV" or "SOA"
+            ? row.Result?.ToLowerInvariant()
+            : row.Result;
+
+        return $"{row.DomainName?.ToLowerInvariant()}|{row.RecordClass}|{row.RecordType}|{result}";
     }
 
     /// <summary>
@@ -100,9 +107,9 @@ public static class DNSLookupResultComparer
             if (response.HasResponse && respondedRows.Count > 0)
             {
                 var previousKeys = respondedRows.Where(x => x.IsRecord).Select(GetRecordKey)
-                    .ToHashSet(StringComparer.OrdinalIgnoreCase);
+                    .ToHashSet(StringComparer.Ordinal);
                 var currentKeys = current.Where(x => x.IsRecord).Select(GetRecordKey)
-                    .ToHashSet(StringComparer.OrdinalIgnoreCase);
+                    .ToHashSet(StringComparer.Ordinal);
 
                 comparison.New.AddRange(current.Where(x => x.IsRecord && !previousKeys.Contains(GetRecordKey(x))));
 
