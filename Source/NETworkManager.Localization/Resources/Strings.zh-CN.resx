@@ -316,7 +316,7 @@
     <value>配置已应用</value>
   </data>
   <data name="NetworkInterfaceConfigureAdminMessage" xml:space="preserve">
-    <value>Configuring the network interface requires elevated rights (administrator or member of the "Network Configuration Operators" group)!</value>
+    <value>配置网络接口需要提升权限（管理员或“网络配置操作员”组成员）！</value>
   </data>
   <data name="NewTab" xml:space="preserve">
     <value>新标签</value>
@@ -4023,16 +4023,16 @@ URL: http://ip-api.com/</value>
     <value>Next scan in {0}</value>
   </data>
   <data name="AutomaticallyScanEvery" xml:space="preserve">
-    <value>Scan every</value>
+    <value>每隔…扫描一次</value>
   </data>
   <data name="ShowNotificationPopupOnChanges" xml:space="preserve">
-    <value>Show notification popup on changes</value>
+    <value>在发生更改时显示通知弹窗</value>
   </data>
   <data name="PlaySoundOnChanges" xml:space="preserve">
-    <value>Play sound on changes</value>
+    <value>在发生更改时播放声音</value>
   </data>
   <data name="HelpMessage_ScanChangesNotification" xml:space="preserve">
-    <value>Only when the scan is repeated automatically ("Scan every"): one notification per scan with the changes since the previous scan.</value>
+    <value>仅在自动重复扫描时（“每隔…扫描一次”）：每次扫描发送一条通知，包含自上次扫描以来的更改。</value>
   </data>
   <data name="FailedToLoadHostsFileMessage" xml:space="preserve">
     <value>加载 hosts 文件失败：{0}</value>
@@ -4357,53 +4357,53 @@ URL: http://ip-api.com/</value>
     <value>防火墙规则</value>
   </data>
   <data name="HelpMessage_FirewallShowAllRules" xml:space="preserve">
-    <value>Show all active Windows Firewall rules (e.g. Windows built-in rules, rules created by other applications or from Group Policy) instead of only the rules managed by NETworkManager. Rules not managed by NETworkManager can be enabled, disabled, deleted or copied, but not edited. Rules from a policy (e.g. Group Policy or MDM) can only be copied.</value>
+    <value>显示所有活动的 Windows 防火墙规则（例如 Windows 内置规则、其他应用程序创建的规则或组策略创建的规则），而不仅仅是 NETworkManager 管理的规则。非 NETworkManager 管理的规则可以启用、禁用、删除或复制，但不能编辑。来自策略的规则（例如组策略或 MDM）只能复制。</value>
   </data>
   <data name="FirewallRuleUnsupportedValuesMessage" xml:space="preserve">
-    <value>This rule uses values that are not supported by NETworkManager (e.g. port keywords like RPC, a combination of interface types, a protocol like IGMP or the program System). Editing or copying the rule is not supported (yet), because these values would be lost and the new rule could apply to more traffic (e.g. to all ports).</value>
+    <value>此规则使用了 NETworkManager 不支持的值（例如 RPC 等端口关键字、接口类型的组合、IGMP 等协议或 System 程序）。不支持（尚不支持）编辑或复制该规则，因为这些值会丢失，而且新规则可能会应用于更多流量（例如应用于所有端口）。</value>
   </data>
   <data name="FirewallRuleManagedByGroupPolicyMessage" xml:space="preserve">
-    <value>Managed by Group Policy. The rule can't be changed locally, but it can be copied.</value>
+    <value>由组策略管理。该规则无法在本地更改，但可以复制。</value>
   </data>
   <data name="FirewallRuleManagedByMDMMessage" xml:space="preserve">
-    <value>Managed by Mobile Device Management (MDM), e.g. Microsoft Intune. The rule can't be changed locally, but it can be copied.</value>
+    <value>由移动设备管理 (MDM) 管理，例如 Microsoft Intune。该规则无法在本地更改，但可以复制。</value>
   </data>
   <data name="FirewallRuleManagedByOtherMessage" xml:space="preserve">
-    <value>Created by Windows at runtime (e.g. dynamic or hardcoded rule). The rule can't be changed locally, but it can be copied.</value>
+    <value>由 Windows 在运行时创建（例如动态规则或硬编码规则）。该规则无法在本地更改，但可以复制。</value>
   </data>
   <data name="FirewallRulesManagedByPolicyMessage" xml:space="preserve">
-    <value>At least one of the selected rules is managed by a policy (e.g. Group Policy or MDM) or created by Windows at runtime and can't be changed locally.</value>
+    <value>所选规则中至少有一条由策略管理（例如组策略或 MDM）或由 Windows 在运行时创建，无法在本地更改。</value>
   </data>
   <data name="FirewallRulesNoLongerExistMessage" xml:space="preserve">
-    <value>One or more of the selected firewall rules no longer exist (e.g. deleted in the Windows Firewall management console). Nothing was changed.</value>
+    <value>所选防火墙规则中有一个或多个已不存在（例如在Windows防火墙管理控制台中已删除）。未做任何更改。</value>
   </data>
   <data name="LoadingFirewallRulesDots" xml:space="preserve">
-    <value>Loading firewall rules...</value>
+    <value>正在加载防火墙规则…</value>
   </data>
   <data name="NoFirewallRulesFoundMessage" xml:space="preserve">
-    <value>No firewall rules found. Use "Add rule..." to create a rule or enable "Show all rules" in the settings to show all Windows Firewall rules.</value>
+    <value>未找到防火墙规则。使用“添加规则…”创建规则，或在设置中启用“显示所有规则”以显示所有 Windows 防火墙规则。</value>
   </data>
   <data name="IcmpTypes" xml:space="preserve">
-    <value>ICMP types</value>
+    <value>ICMP 类型</value>
   </data>
   <data name="NetworkAdapter" xml:space="preserve">
-    <value>Network adapter</value>
+    <value>网络适配器</value>
   </data>
   <data name="NetworkAdapters" xml:space="preserve">
-    <value>Network adapters</value>
+    <value>网络适配器</value>
   </data>
   <data name="UsersAndAuthentication" xml:space="preserve">
-    <value>Users and authentication</value>
+    <value>用户与身份验证</value>
   </data>
   <data name="AppPackage" xml:space="preserve">
-    <value>App package</value>
+    <value>应用程序包</value>
   </data>
   <data name="CopyFirewallRuleHiddenPropertiesMessage" xml:space="preserve">
-    <value>The rule "{0}" uses the following properties, which are not supported by NETworkManager and are not copied:
+    <value>规则“{0}”使用了以下属性，NETworkManager 不支持这些属性，因此不会复制：
 
 {1}
 
-The new rule may apply to more traffic than the original rule (e.g. to all services of a program instead of a single one). Please review the new rule carefully before saving it.</value>
+新规则可能比原规则应用于更多流量（例如应用于程序的所有服务而非单个服务）。保存前请仔细检查新规则。</value>
   </data>
   <data name="ShowAllRules" xml:space="preserve">
     <value>Show all rules</value>
@@ -4542,19 +4542,19 @@ The new rule may apply to more traffic than the original rule (e.g. to all servi
     <value>允许</value>
   </data>
   <data name="FirewallRuleSource_Local" xml:space="preserve">
-    <value>Local</value>
+    <value>本地</value>
   </data>
   <data name="FirewallRuleSource_GroupPolicy" xml:space="preserve">
-    <value>Group Policy</value>
+    <value>组策略</value>
   </data>
   <data name="FirewallRuleSource_MDM" xml:space="preserve">
-    <value>Mobile Device Management (MDM)</value>
+    <value>移动设备管理 (MDM)</value>
   </data>
   <data name="FirewallRuleSource_Other" xml:space="preserve">
-    <value>Windows (runtime)</value>
+    <value>Windows（运行时）</value>
   </data>
   <data name="UnsupportedProperties" xml:space="preserve">
-    <value>Unsupported properties</value>
+    <value>不支持的属性</value>
   </data>
   <data name="LocalPorts" xml:space="preserve">
     <value>本地端口</value>
@@ -4569,7 +4569,7 @@ The new rule may apply to more traffic than the original rule (e.g. to all servi
     <value>远程地址</value>
   </data>
   <data name="EnterValidFirewallLocalAddress" xml:space="preserve">
-    <value>Enter a valid IP address, subnet (e.g. 10.0.0.0/8), range (e.g. 10.0.0.1-10.0.0.10), or the keyword Any. Other keywords (e.g. LocalSubnet) are only valid for remote addresses.</value>
+    <value>请输入有效的 IP 地址、子网（例如 10.0.0.0/8）、范围（例如 10.0.0.1-10.0.0.10）或关键字 Any。其他关键字（例如 LocalSubnet）仅对远程地址有效。</value>
   </data>
   <data name="EnterValidFirewallAddress" xml:space="preserve">
     <value>请输入有效的 IP 地址、子网（例如 10.0.0.0/8）、范围（例如 10.0.0.1-10.0.0.10）或关键字（Any、LocalSubnet、DNS、DHCP、WINS、DefaultGateway、Internet、Intranet、IntranetRemoteAccess、PlayToDevice、CaptivePortal）</value>
@@ -4632,7 +4632,7 @@ The new rule may apply to more traffic than the original rule (e.g. to all servi
     <value>停止</value>
   </data>
   <data name="NotSet" xml:space="preserve">
-    <value>Not set</value>
+    <value>未设置</value>
   </data>
   <data name="RDAP" xml:space="preserve">
     <value>RDAP</value>
@@ -4641,160 +4641,160 @@ The new rule may apply to more traffic than the original rule (e.g. to all servi
     <value>RDAP</value>
   </data>
   <data name="RDAPQueryType_Domain" xml:space="preserve">
-    <value>Domain</value>
+    <value>域</value>
   </data>
   <data name="RDAPQueryType_TLD" xml:space="preserve">
     <value>TLD</value>
   </data>
   <data name="RDAPQueryType_IPAddress" xml:space="preserve">
-    <value>IP address</value>
+    <value>IP 地址</value>
   </data>
   <data name="RDAPQueryType_ASN" xml:space="preserve">
     <value>ASN</value>
   </data>
   <data name="RDAPQueryType_Entity" xml:space="preserve">
-    <value>Entity</value>
+    <value>实体</value>
   </data>
   <data name="AddATabToQueryRDAP" xml:space="preserve">
-    <value>Add a tab to query RDAP...</value>
+    <value>添加一个用于查询 RDAP 的标签页…</value>
   </data>
   <data name="EnterAQueryToQueryRDAPDots" xml:space="preserve">
-    <value>Enter a domain, IP address, AS number or entity handle to query RDAP...</value>
+    <value>请输入域名、IP 地址、AS 号或实体标识符以查询 RDAP…</value>
   </data>
   <data name="Actor" xml:space="preserve">
-    <value>Actor</value>
+    <value>行为者</value>
   </data>
   <data name="Address" xml:space="preserve">
-    <value>Address</value>
+    <value>地址</value>
   </data>
   <data name="Algorithm" xml:space="preserve">
-    <value>Algorithm</value>
+    <value>算法</value>
   </data>
   <data name="BootstrapFiles" xml:space="preserve">
-    <value>Bootstrap files</value>
+    <value>引导文件</value>
   </data>
   <data name="BootstrapFilesAreUpToDate" xml:space="preserve">
-    <value>The bootstrap files are up to date.</value>
+    <value>引导文件已是最新。</value>
   </data>
   <data name="Conformance" xml:space="preserve">
-    <value>Conformance</value>
+    <value>一致性</value>
   </data>
   <data name="Contacts" xml:space="preserve">
-    <value>Contacts</value>
+    <value>联系人</value>
   </data>
   <data name="DNSSEC" xml:space="preserve">
     <value>DNSSEC</value>
   </data>
   <data name="Date" xml:space="preserve">
-    <value>Date</value>
+    <value>日期</value>
   </data>
   <data name="DelegationSigned" xml:space="preserve">
-    <value>Delegation signed</value>
+    <value>委派已签名</value>
   </data>
   <data name="Digest" xml:space="preserve">
-    <value>Digest</value>
+    <value>摘要</value>
   </data>
   <data name="DigestType" xml:space="preserve">
-    <value>Digest type</value>
+    <value>摘要类型</value>
   </data>
   <data name="Downloaded" xml:space="preserve">
-    <value>Downloaded</value>
+    <value>已下载</value>
   </data>
   <data name="Email" xml:space="preserve">
-    <value>Email</value>
+    <value>邮箱</value>
   </data>
   <data name="EnterValidASN" xml:space="preserve">
-    <value>Enter a valid AS number (e.g., "AS15169")!</value>
+    <value>请输入有效的 AS 号（例如“AS15169”）！</value>
   </data>
   <data name="EnterValidEntityHandle" xml:space="preserve">
-    <value>Enter a valid entity handle (e.g., "ORG-RIEN1-RIPE")!</value>
+    <value>请输入有效的实体标识符（例如“ORG-RIEN1-RIPE”）！</value>
   </data>
   <data name="EnterValidIPAddressOrCIDR" xml:space="preserve">
-    <value>Enter a valid IP address or CIDR (e.g., "192.0.2.0/24")!</value>
+    <value>请输入有效的 IP 地址或 CIDR（例如“192.0.2.0/24”）！</value>
   </data>
   <data name="EnterValidTLD" xml:space="preserve">
-    <value>Enter a valid top-level domain (e.g., "de")!</value>
+    <value>请输入有效的顶级域名（例如“de”）！</value>
   </data>
   <data name="Events" xml:space="preserve">
-    <value>Events</value>
+    <value>事件</value>
   </data>
   <data name="Fax" xml:space="preserve">
-    <value>Fax</value>
+    <value>传真</value>
   </data>
   <data name="FollowReferralToRegistrar" xml:space="preserve">
-    <value>Follow referral to registrar</value>
+    <value>跟随至注册商推荐</value>
   </data>
   <data name="Handle" xml:space="preserve">
-    <value>Handle</value>
+    <value>处理</value>
   </data>
   <data name="HelpMessage_RDAPBootstrapFiles" xml:space="preserve">
-    <value>The IANA bootstrap files are used to find the RDAP server for a domain, IP address, AS number or entity. They are downloaded with the first query and refreshed automatically once a week.</value>
+    <value>IANA 引导文件用于查找域名、IP 地址、AS 号或实体对应的 RDAP 服务器。这些文件在首次查询时下载，并每周自动刷新一次。</value>
   </data>
   <data name="HelpMessage_RDAPFollowReferral" xml:space="preserve">
-    <value>For many domains (e.g., .com and .net), the registry only returns basic data and refers to the RDAP server of the registrar for details. If enabled, the RDAP server of the registrar is queried as well.</value>
+    <value>对于许多域名（例如 .com 和 .net），注册管理机构仅返回基本数据，并会指向注册商的 RDAP 服务器以获取详细信息。如果启用此项，也会查询注册商的 RDAP 服务器。</value>
   </data>
   <data name="KeyTag" xml:space="preserve">
-    <value>Key tag</value>
+    <value>密钥标签</value>
   </data>
   <data name="LastChecked" xml:space="preserve">
-    <value>Last checked</value>
+    <value>上次检查时间</value>
   </data>
   <data name="Nameservers" xml:space="preserve">
-    <value>Nameservers</value>
+    <value>名称服务器</value>
   </data>
   <data name="Notices" xml:space="preserve">
-    <value>Notices</value>
+    <value>声明</value>
   </data>
   <data name="ObjectClass" xml:space="preserve">
-    <value>Object class</value>
+    <value>对象类</value>
   </data>
   <data name="OpenInWhois" xml:space="preserve">
-    <value>Open in Whois</value>
+    <value>在 Whois 中打开</value>
   </data>
   <data name="ParentHandle" xml:space="preserve">
-    <value>Parent handle</value>
+    <value>父标识符</value>
   </data>
   <data name="Phone" xml:space="preserve">
-    <value>Phone</value>
+    <value>电话</value>
   </data>
   <data name="Port43" xml:space="preserve">
-    <value>Port 43 (Whois)</value>
+    <value>端口 43 (Whois)</value>
   </data>
   <data name="PublicIDs" xml:space="preserve">
-    <value>Public IDs</value>
+    <value>公共 ID</value>
   </data>
   <data name="Publication" xml:space="preserve">
-    <value>Publication</value>
+    <value>发布时间</value>
   </data>
   <data name="RDAPBadRequestX" xml:space="preserve">
-    <value>The server could not process the query: {0}</value>
+    <value>服务器无法处理该查询：{0}</value>
   </data>
   <data name="RDAPBootstrapUnavailableX" xml:space="preserve">
     <value>The IANA bootstrap files could not be downloaded: {0}</value>
   </data>
   <data name="RDAPHttpErrorX" xml:space="preserve">
-    <value>The server returned an error: {0}</value>
+    <value>服务器返回错误：{0}</value>
   </data>
   <data name="RDAPInsecureRedirectX" xml:space="preserve">
-    <value>The server redirected to an insecure URL, which was not followed: {0}</value>
+    <value>服务器重定向到了不安全的 URL，未跟随该重定向：{0}</value>
   </data>
   <data name="RDAPInvalidResponseX" xml:space="preserve">
-    <value>The server returned an invalid response: {0}</value>
+    <value>服务器返回了无效响应：{0}</value>
   </data>
   <data name="RDAPNetworkErrorX" xml:space="preserve">
-    <value>Could not connect to the RDAP server: {0}</value>
+    <value>无法连接到 RDAP 服务器：{0}</value>
   </data>
   <data name="RDAPNoServerForX" xml:space="preserve">
-    <value>No RDAP server is known for "{0}". The registry may only provide Whois.</value>
+    <value>没有已知的 RDAP 服务器可用于“{0}”。注册管理机构可能仅提供 Whois。</value>
   </data>
   <data name="RDAPNoServerForEntityX" xml:space="preserve">
-    <value>No RDAP server is known for "{0}". Entity handles can only be resolved if they end with a known service provider tag (e.g., "-RIPE" or "-ARIN").</value>
+    <value>没有已知的 RDAP 服务器可用于“{0}”。实体标识符只有在其以已知的服务提供商标签结尾时（例如“-RIPE”或“-ARIN”）才能被解析。</value>
   </data>
   <data name="RDAPNotFoundX" xml:space="preserve">
-    <value>No data found for "{0}".</value>
+    <value>未找到“{0}”的数据。</value>
   </data>
   <data name="RDAPNotImplemented" xml:space="preserve">
-    <value>The server does not support this query.</value>
+    <value>服务器不支持此查询。</value>
   </data>
   <data name="RDAPRateLimited" xml:space="preserve">
     <value>The server limits the number of queries. Try again later.</value>
