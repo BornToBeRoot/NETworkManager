@@ -6096,105 +6096,105 @@ Windows の設定 &gt; プライバシーとセキュリティ &gt; 位置情報
     <value>宛先スコープの不一致。</value>
   </data>
   <data name="Continuous" xml:space="preserve">
-    <value>Continuous</value>
+    <value>連続</value>
   </data>
   <data name="ExpandHopView" xml:space="preserve">
-    <value>Expand hop view</value>
+    <value>ホップビューを展開</value>
   </data>
   <data name="HelpMessage_TracerouteWaitTime" xml:space="preserve">
-    <value>Time between two pings of a hop in the continuous mode (500 - 15,000 ms). Routers limit their ICMP replies: a shorter time can show packet loss on a hop that is not a problem of the path.</value>
+    <value>連続モードでのホップへの 2回の ping の間隔 (500～15,000 ms)。ルーターは ICMP 応答を制限するため、間隔が短いと経路の問題ではないホップでパケット損失が表示されることがあります。</value>
   </data>
   <data name="TracerouteDestinationDidNotReplyMessage" xml:space="preserve">
-    <value>The destination did not reply. The hops up to the last hop that replied are monitored.</value>
+    <value>宛先が応答しませんでした。応答した最後のホップまでのホップが監視されます。</value>
   </data>
   <data name="TracerouteHopStateOkMessage" xml:space="preserve">
-    <value>No packet loss.</value>
+    <value>パケット損失なし。</value>
   </data>
   <data name="TracerouteHopStateLossMessage" xml:space="preserve">
-    <value>Packet loss that continues to the following hops.</value>
+    <value>後続のホップにも続くパケット損失。</value>
   </data>
   <data name="TracerouteHopStateRateLimitedMessage" xml:space="preserve">
-    <value>Packet loss only on this hop: the router limits its replies (ICMP rate limiting), but forwards the traffic.</value>
+    <value>このホップのみのパケット損失 : ルーターが応答を制限しています (ICMP レート制限) が、トラフィックは転送しています。</value>
   </data>
   <data name="TracerouteHopStateNoReplyMessage" xml:space="preserve">
-    <value>No replies: the router does not reply to pings, but forwards the traffic.</value>
+    <value>応答なし : ルーターは ping に応答しませんが、トラフィックは転送しています。</value>
   </data>
   <data name="TracerouteHopStateDownMessage" xml:space="preserve">
-    <value>No replies, also not from the following hops.</value>
+    <value>応答なし。後続のホップからも応答がありません。</value>
   </data>
   <data name="TracerouteHopStateUnreachableMessage" xml:space="preserve">
-    <value>Replies only with an error (e.g. destination unreachable): the path ends at this hop.</value>
+    <value>エラー (例 : 宛先到達不能) でのみ応答 : 経路はこのホップで終端します。</value>
   </data>
   <data name="TracerouteNoHopRepliedMessage" xml:space="preserve">
-    <value>No hop replied up to the maximum number of hops ({0}).</value>
+    <value>最大ホップ数 ({0}) までに応答したホップがありませんでした。</value>
   </data>
   <data name="Sent" xml:space="preserve">
-    <value>Sent</value>
+    <value>送信</value>
   </data>
   <data name="Last" xml:space="preserve">
-    <value>Last</value>
+    <value>最後</value>
   </data>
   <data name="Start" xml:space="preserve">
-    <value>Start</value>
+    <value>開始</value>
   </data>
   <data name="Addresses" xml:space="preserve">
-    <value>Addresses</value>
+    <value>アドレス</value>
   </data>
   <data name="Local" xml:space="preserve">
-    <value>Local</value>
+    <value>ローカル</value>
   </data>
   <data name="RunningSinceX" xml:space="preserve">
-    <value>Running since {0}</value>
+    <value>{0} から実行中</value>
   </data>
   <data name="LastTraceAtX" xml:space="preserve">
-    <value>Last trace at {0}</value>
+    <value>最終トレース : {0}</value>
   </data>
   <data name="StoppedAtX" xml:space="preserve">
-    <value>Stopped at {0}</value>
+    <value>{0} に停止</value>
   </data>
   <data name="ShowOrHideHostsWithThisStatus" xml:space="preserve">
-    <value>Show or hide the hosts with this status</value>
+    <value>このステータスのホストを表示または非表示</value>
   </data>
   <data name="ShowXMore" xml:space="preserve">
-    <value>Show {0} more</value>
+    <value>さらに {0} 件表示</value>
   </data>
   <data name="ShowLess" xml:space="preserve">
-    <value>Show less</value>
+    <value>表示を減らす</value>
   </data>
   <data name="XRecords" xml:space="preserve">
-    <value>{0} records</value>
+    <value>{0} 件のレコード</value>
   </data>
   <data name="XErrors" xml:space="preserve">
-    <value>{0} errors</value>
+    <value>{0} 件のエラー</value>
   </data>
   <data name="HelpMessage_DNSLookupGroupQueryType" xml:space="preserve">
-    <value>Type for the profiles of the group with hostnames. Profiles with IP addresses are looked up with PTR, a profile with its own type keeps it.</value>
+    <value>ホスト名を含むグループのプロファイルに使用するタイプ。IP アドレスを含むプロファイルは PTR で検索され、独自のタイプを持つプロファイルはそのタイプを維持します。</value>
   </data>
   <data name="XOfXAnswered" xml:space="preserve">
-    <value>{0}/{1} answered</value>
+    <value>{0}/{1} が応答</value>
   </data>
   <data name="AverageXMsMaximumXMs" xml:space="preserve">
-    <value>avg {0} ms · max {1} ms</value>
+    <value>平均 {0} ms · 最大 {1} ms</value>
   </data>
   <data name="HelpMessage_DNSLookupChangesNotification" xml:space="preserve">
-    <value>Only when the lookup is repeated automatically ("Query every"): one notification per lookup with the changes since the previous lookup (new or gone records, e.g. a changed DNS record that was propagated).</value>
+    <value>検索が自動的に繰り返される場合 (「クエリ間隔」)のみ : 前回の検索からの変更 (新規または消失したレコード、例 : 伝播された変更済みDNSレコード) を含む、検索ごとに 1回の通知。</value>
   </data>
   <data name="AutomaticallyQueryEvery" xml:space="preserve">
-    <value>Query every</value>
+    <value>クエリ間隔</value>
   </data>
   <data name="LastQueryAtX" xml:space="preserve">
-    <value>Last query at {0}</value>
+    <value>最終クエリ : {0}</value>
   </data>
   <data name="NextQueryInX" xml:space="preserve">
-    <value>Next query in {0}</value>
+    <value>次のクエリまで {0}</value>
   </data>
   <data name="SinceLastQuery" xml:space="preserve">
-    <value>Since last query</value>
+    <value>前回のクエリ以降</value>
   </data>
   <data name="RecordChange_Changed" xml:space="preserve">
-    <value>Changed</value>
+    <value>変更あり</value>
   </data>
   <data name="OpenIn" xml:space="preserve">
-    <value>Open in</value>
+    <value>開く</value>
   </data>
 </root>
