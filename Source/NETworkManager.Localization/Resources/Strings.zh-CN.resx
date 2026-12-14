@@ -4797,43 +4797,43 @@ URL: http://ip-api.com/</value>
     <value>服务器不支持此查询。</value>
   </data>
   <data name="RDAPRateLimited" xml:space="preserve">
-    <value>The server limits the number of queries. Try again later.</value>
+    <value>服务器限制了查询次数。请稍后重试。</value>
   </data>
   <data name="RDAPRateLimitedTryAgainInXSeconds" xml:space="preserve">
-    <value>The server limits the number of queries. Try again in {0} seconds.</value>
+    <value>服务器限制了查询次数。请在{0} 秒后重试。</value>
   </data>
   <data name="RDAPReferralFailedX" xml:space="preserve">
-    <value>The RDAP server of the registrar could not be queried: {0}</value>
+    <value>无法查询注册商的 RDAP 服务器：{0}</value>
   </data>
   <data name="RDAPTooManyRedirects" xml:space="preserve">
-    <value>Too many redirects.</value>
+    <value>重定向次数过多。</value>
   </data>
   <data name="Range" xml:space="preserve">
-    <value>Range</value>
+    <value>范围</value>
   </data>
   <data name="RawJSON" xml:space="preserve">
-    <value>Raw JSON</value>
+    <value>原始 JSON</value>
   </data>
   <data name="Registrar" xml:space="preserve">
-    <value>Registrar</value>
+    <value>注册商</value>
   </data>
   <data name="Registry" xml:space="preserve">
-    <value>Registry</value>
+    <value>注册管理机构</value>
   </data>
   <data name="Roles" xml:space="preserve">
-    <value>Roles</value>
+    <value>职位</value>
   </data>
   <data name="Size" xml:space="preserve">
-    <value>Size</value>
+    <value>大小</value>
   </data>
   <data name="UpdateNow" xml:space="preserve">
-    <value>Update now</value>
+    <value>立即更新</value>
   </data>
   <data name="RDAPReferralInsecureX" xml:space="preserve">
-    <value>The referral to the RDAP server of the registrar was not followed, because it does not use a secure connection (HTTPS): {0}</value>
+    <value>未跟随指向注册商 RDAP 服务器的推荐链接，因为它未使用安全连接 (HTTPS)：{0}</value>
   </data>
   <data name="RDAPReferralPrivateAddressX" xml:space="preserve">
-    <value>The referral to the RDAP server of the registrar was not followed, because it points to a local or private address: {0}</value>
+    <value>未跟随指向注册商 RDAP 服务器的推荐链接，因为它指向本地或私有地址：{0}</value>
   </data>
   <data name="DomainCannotBeQueriedViaRDAPTryWhois" xml:space="preserve">
     <value>This domain cannot be queried via RDAP. Try Whois instead.</value>
