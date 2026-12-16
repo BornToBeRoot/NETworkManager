@@ -13,7 +13,8 @@ Scanner, WiFi), diagnostics (Ping Monitor, Traceroute, DNS Lookup, ...) and syst
 
 ```
 Source/                           # Solution NETworkManager.sln (15 projects)
-├── NETworkManager/               # WPF application (Views, ViewModels, Controls, Resources/Styles)
+├── NETworkManager/               # WPF application (Views, ViewModels, Controls, Resources/Styles; helpers by area:
+│                                 # Animations, Charts, Dialogs, Navigation, Notifications, RunCommand)
 ├── NETworkManager.Models/        # Business logic and data models (network tools, export, run command parser)
 ├── NETworkManager.Utilities/     # Helpers (no WPF)
 ├── NETworkManager.Utilities.WPF/ # WPF helpers (attached properties, behaviors)
@@ -80,6 +81,9 @@ website changes also need `Build Website`), Transifex (`transifex.yml`: syncs th
 
 - MVVM: views in `Source/NETworkManager/Views/`, view models (`ViewModelBase`, `RelayCommand`) in `ViewModels/`, logic
   in `NETworkManager.Models`. No logic in code-behind, no DI container. Style: `Source/.editorconfig`.
+- Where code goes: controls / WPF helpers without dependencies on the application in `NETworkManager.Controls` /
+  `NETworkManager.Utilities.WPF`; helpers of the application in the folder of their area in `Source/NETworkManager/`
+  (namespace = folder, e.g. `Charts/`, `Dialogs/`), not in its root.
 - **UI and code conventions** (commands, refresh / modify, admin rights, context menus, dialogs, tooltips, layout,
   export, settings, profiles, HTTP requests, PowerShell, shared helpers): `.claude/skills/feature-review/references/conventions.md`
   - read it before changing UI or view model code. Follow existing patterns; keep the code simple (no abstraction for a
@@ -186,13 +190,13 @@ Desktop, PuTTY, PowerShell, TigerVNC, WebView2) can't be animated, clipped or pu
   would break references). A changed default only applies to new installations. The position of the main window is
   saved in the settings too (`Window_Placement`, `MainWindowPlacementSettings`).
 - **Open a tool from code**: `NavigationManager.Open(new ApplicationRequest(ApplicationName.X) { Target = ... })` or a
-  derived request (`ApplicationRequest.cs`: `PortScannerRequest`, `DNSLookupRequest`, `RDAPRequest`, `WakeOnLANRequest`,
+  derived request (`Navigation/ApplicationRequest.cs`: `PortScannerRequest`, `DNSLookupRequest`, `RDAPRequest`, `WakeOnLANRequest`,
   `SubnetCalculatorRequest`, `LookupRequest`). Results of the tools use the shared **Open in** context menu
   (`OpenInMenuItem` + `OpenInTarget`). `Profile` runs a profile, `Start = false` only fills in the input.
   `MainWindow` calls `IApplicationRequestHandler.Open(request)` on the tool's view (host views: `AddTab(...)`). Don't
   reference other tools' views or view models.
 - **Run command** (`Ctrl+Shift+P`, title bar box, optional global hotkey): parser in `NETworkManager.Models/RunCommand/`,
-  commands, validation and requests in `Source/NETworkManager/RunCommandManager.cs`, dialog `RunCommandViewModel` /
+  commands, validation and requests in `Source/NETworkManager/RunCommand/RunCommandManager.cs`, dialog `RunCommandViewModel` /
   `RunCommandChildWindow`, docs `Website/docs/run-command.md`. A target is validated with the same validator as the
   tool's input field and profile dialog.
 - **Large lists**: `ObservableRangeCollection<T>.ReplaceAll(items)` for lists that are reloaded completely (one
