@@ -6,6 +6,7 @@ using System.Windows.Input;
 using log4net;
 using NETworkManager.Controls;
 using NETworkManager.Localization.Resources;
+using NETworkManager.Localization;
 using NETworkManager.Models;
 using NETworkManager.Models.IPApi;
 using NETworkManager.Settings;

@@ -11,6 +11,7 @@ using LiveChartsCore.SkiaSharpView;
 using log4net;
 using NETworkManager.Controls;
 using NETworkManager.Localization.Resources;
+using NETworkManager.Localization;
 using NETworkManager.Models.Cloudflare;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;

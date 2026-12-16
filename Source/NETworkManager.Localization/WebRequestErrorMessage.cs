@@ -3,7 +3,7 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using NETworkManager.Localization.Resources;
 
-namespace NETworkManager;
+namespace NETworkManager.Localization;
 
 /// <summary>
 /// Localized message for a failed web request of a dashboard widget (instead of the English exception text of .NET,
