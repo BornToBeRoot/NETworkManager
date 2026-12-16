@@ -9,7 +9,7 @@ namespace NETworkManager.Controls;
 /// soft shadow, a small padding around the items and a small gap below the ComboBox (above it if there is no space
 /// below).
 ///
-/// The drop-down is part of the template of MahApps (<c>PART_Popup</c> with the <c>PopupBorder</c>, 2.4.11). It is
+/// The drop-down is part of the template of MahApps (<c>PART_Popup</c> with the <c>PopupBorder</c>, 3.0.0). It is
 /// changed when the drop-down is opened instead of copying the whole ComboBox template (~400 lines, which would have
 /// to be kept in sync with MahApps). If the parts are not found (e.g. another template), nothing is changed.
 /// </summary>

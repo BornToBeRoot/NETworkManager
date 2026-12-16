@@ -9,8 +9,9 @@
             <!-- Disabled: hide the semi-transparent white overlay of MahApps (washed out, especially in the dark theme)
                  and dim the control instead, see trigger -->
             <SolidColorBrush x:Key="MahApps.Brushes.Control.Disabled" Color="Transparent" />
-            <!-- Drop-down toggle of MahApps (MahApps.Styles.ToggleButton.ComboBoxDropDown, 2.4.11) with subtle mouse over /
-                 pressed backgrounds (see AppearanceManager.ApplyControlStateBrushes) instead of Gray5 / Gray3 / Gray7 -->
+            <!-- Drop-down toggle of MahApps (MahApps.Styles.ToggleButton.ComboBoxDropDown, 2.4.11, clear button like 3.0.0,
+                 without TextBoxHelper.Buttons) with subtle mouse over / pressed backgrounds (see
+                 AppearanceManager.ApplyControlStateBrushes) instead of Gray5 / Gray3 / Gray7 -->
             <Style x:Key="MahApps.Styles.ToggleButton.ComboBoxDropDown" TargetType="{x:Type ToggleButton}">
                 <Setter Property="ClickMode" Value="Press" />
                 <Setter Property="Focusable" Value="False" />
