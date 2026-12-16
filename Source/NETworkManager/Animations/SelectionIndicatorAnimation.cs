@@ -4,7 +4,7 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using NETworkManager.Settings;
 
-namespace NETworkManager;
+namespace NETworkManager.Animations;
 
 /// <summary>
 /// Attached property for the accent indicator of a selected item (e.g. the navigation): bind it to the selection of

@@ -2,7 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:mahAppsControls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
                     xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
-                    xmlns:networkManager="clr-namespace:NETworkManager">
+                    xmlns:animations="clr-namespace:NETworkManager.Animations">
     <Style x:Key="ExpanderDownHeader"
            BasedOn="{StaticResource ResourceKey=MahApps.Styles.ToggleButton.ExpanderHeader.Down}"
            TargetType="{x:Type TypeName=ToggleButton}">
@@ -82,7 +82,7 @@
         <Setter Property="mahAppsControls:ExpanderHelper.HeaderDownStyle"
                 Value="{DynamicResource ResourceKey=ExpanderDownHeader}" />
         <!-- Chevron rotates, content fades in when expanded -->
-        <Setter Property="networkManager:ExpanderAnimation.IsEnabled" Value="True" />
+        <Setter Property="animations:ExpanderAnimation.IsEnabled" Value="True" />
     </Style>
 
     <!--
@@ -257,8 +257,8 @@
                 Value="{DynamicResource ResourceKey=ProfileExpanderClosed}" />
         <!-- ‹ (collapsed header) and › (button in the panel) are different elements: the new one turns into its
              direction; the profiles fade in -->
-        <Setter Property="networkManager:ExpanderAnimation.IsEnabled" Value="True" />
-        <Setter Property="networkManager:ExpanderAnimation.SwapChevron" Value="True" />
+        <Setter Property="animations:ExpanderAnimation.IsEnabled" Value="True" />
+        <Setter Property="animations:ExpanderAnimation.SwapChevron" Value="True" />
         <Style.Triggers>
             <Trigger Property="IsExpanded" Value="True">
                 <Setter Property="ExpandDirection" Value="Down" />

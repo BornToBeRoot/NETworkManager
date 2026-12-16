@@ -15,6 +15,7 @@
                  xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Settings"                 
                  xmlns:resources="clr-namespace:NETworkManager.Properties"
                  xmlns:networkManager="clr-namespace:NETworkManager"
+                 xmlns:animations="clr-namespace:NETworkManager.Animations"
                  xmlns:models="clr-namespace:NETworkManager.Models;assembly=NETworkManager.Models"
                  mc:Ignorable="d"
                  Style="{DynamicResource ResourceKey=FrameWindow}"
@@ -755,7 +756,7 @@
                                         <Rectangle Grid.Column="0" Width="3" Height="18" Margin="4,0,0,0"
                                                    RadiusX="1.5" RadiusY="1.5"
                                                    HorizontalAlignment="Left" VerticalAlignment="Center"
-                                                   networkManager:SelectionIndicatorAnimation.IsSelected="{Binding Path=IsSelected, RelativeSource={RelativeSource AncestorType={x:Type ListViewItem}}}">
+                                                   animations:SelectionIndicatorAnimation.IsSelected="{Binding Path=IsSelected, RelativeSource={RelativeSource AncestorType={x:Type ListViewItem}}}">
                                             <Rectangle.Style>
                                                 <Style TargetType="{x:Type Rectangle}">
                                                     <Style.Triggers>

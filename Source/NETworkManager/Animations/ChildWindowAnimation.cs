@@ -6,7 +6,7 @@ using System.Windows.Threading;
 using MahApps.Metro.Controls;
 using NETworkManager.Settings;
 
-namespace NETworkManager;
+namespace NETworkManager.Animations;
 
 /// <summary>
 /// Attached properties that animate a dialog (<see cref="ChildWindow"/> with the <c>DefaultChildWindowTemplate</c>)

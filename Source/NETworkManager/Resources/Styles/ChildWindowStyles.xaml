@@ -3,7 +3,7 @@
                     xmlns:mahControls="http://metro.mahapps.com/winfx/xaml/controls"
                     xmlns:mahConverters="http://metro.mahapps.com/winfx/xaml/shared"
                     xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
-                    xmlns:networkManager="clr-namespace:NETworkManager">
+                    xmlns:animations="clr-namespace:NETworkManager.Animations">
 
     <!--
         Template of MahApps.Metro 3.0.0 (Themes/ChildWindow.xaml, MahApps.Templates.ChildWindow) with:
@@ -241,7 +241,7 @@
     <Style x:Key="DefaultChildWindow" TargetType="{x:Type mah:ChildWindow}">
         <Setter Property="Template" Value="{StaticResource DefaultChildWindowTemplate}" />
         <!-- Zoom when opened / closed -->
-        <Setter Property="networkManager:ChildWindowAnimation.IsEnabled" Value="True" />
+        <Setter Property="animations:ChildWindowAnimation.IsEnabled" Value="True" />
         <Setter Property="ShowTitleBar" Value="True" />
         <Setter Property="ShowTitleBarCloseButton" Value="True" />
         <Setter Property="CloseByEscape" Value="False" />

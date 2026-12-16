@@ -6,6 +6,7 @@
                  xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
                  xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
                  xmlns:networkManager="clr-namespace:NETworkManager"
+                 xmlns:animations="clr-namespace:NETworkManager.Animations"
                  xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.Converters"
                  xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
                  mc:Ignorable="d" d:DataContext="{d:DesignInstance networkManager:StatusWindow}"
@@ -60,7 +61,7 @@
                               Margin="0"
                               Minimum="0"
                               Maximum="{Binding TimeMax, Mode=OneWay}"
-                              networkManager:SmoothProgress.Value="{Binding Time, Mode=OneWay}"
+                              animations:SmoothProgress.Value="{Binding Time, Mode=OneWay}"
                               Visibility="{Binding ShowTime, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
                               BorderThickness="0"
                               Padding="0" />

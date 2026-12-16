@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:networkManager="clr-namespace:NETworkManager"
+             xmlns:animations="clr-namespace:NETworkManager.Animations"
              xmlns:mahappsControls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
              xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
@@ -297,7 +297,7 @@
                     <!-- Progress of the duration (until stopped / stopping: indeterminate) -->
                     <mahappsControls:MetroProgressBar Grid.Row="1" Margin="0,10,0,0"
                                                       Maximum="{Binding BrowseDuration}"
-                                                      networkManager:SmoothProgress.Value="{Binding SecondsElapsed}"
+                                                      animations:SmoothProgress.Value="{Binding SecondsElapsed}"
                                                       Visibility="{Binding IsRunning, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
                         <mahappsControls:MetroProgressBar.Style>
                             <Style TargetType="{x:Type mahappsControls:MetroProgressBar}"

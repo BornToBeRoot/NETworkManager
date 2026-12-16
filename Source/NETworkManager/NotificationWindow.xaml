@@ -7,6 +7,7 @@
                  xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
                  xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
                  xmlns:networkManager="clr-namespace:NETworkManager"
+                 xmlns:animations="clr-namespace:NETworkManager.Animations"
                  mc:Ignorable="d"
                  d:DataContext="{d:DesignInstance networkManager:NotificationWindow}"
                  Style="{DynamicResource DefaultWindow}"
@@ -135,7 +136,7 @@
         <mah:MetroProgressBar Grid.Row="1"
                               Minimum="0"
                               Maximum="{Binding TimeMax, Mode=OneWay}"
-                              networkManager:SmoothProgress.Value="{Binding TimeRemaining, Mode=OneWay}"
+                              animations:SmoothProgress.Value="{Binding TimeRemaining, Mode=OneWay}"
                               BorderThickness="0"
                               Padding="0" />
     </Grid>

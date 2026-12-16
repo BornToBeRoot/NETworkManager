@@ -6,7 +6,7 @@ using System.Windows.Media.Animation;
 using System.Windows.Threading;
 using NETworkManager.Settings;
 
-namespace NETworkManager;
+namespace NETworkManager.Animations;
 
 /// <summary>
 /// Attached property for the value of a progress bar (bind it instead of <see cref="RangeBase.Value"/>, e.g. the

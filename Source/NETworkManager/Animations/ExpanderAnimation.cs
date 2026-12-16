@@ -7,7 +7,7 @@ using System.Windows.Media.Animation;
 using System.Windows.Threading;
 using NETworkManager.Settings;
 
-namespace NETworkManager;
+namespace NETworkManager.Animations;
 
 /// <summary>
 /// Attached property for an <see cref="Expander"/> (DefaultExpander and the styles based on it): when it is opened or
