@@ -4,6 +4,7 @@ using NETworkManager.Localization.Resources;
 using NETworkManager.Models.RDAP;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;

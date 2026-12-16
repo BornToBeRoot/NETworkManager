@@ -8,6 +8,7 @@ using log4net;
 using NETworkManager.Profiles;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 using NETworkManager.Utilities.ActiveDirectory;
 
 namespace NETworkManager.ViewModels;

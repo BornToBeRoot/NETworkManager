@@ -11,6 +11,7 @@ using NETworkManager.Localization.Resources;
 using NETworkManager.Models.PuTTY;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 using PuTTY = NETworkManager.Settings.Application.PuTTY;
 
 namespace NETworkManager.ViewModels;

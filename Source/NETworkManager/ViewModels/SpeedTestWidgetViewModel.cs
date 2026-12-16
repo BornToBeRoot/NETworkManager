@@ -12,12 +12,12 @@ using log4net;
 using NETworkManager.Appearance;
 using NETworkManager.Charts;
 using NETworkManager.Controls;
-using NETworkManager.Localization.Resources;
 using NETworkManager.Localization;
+using NETworkManager.Localization.Resources;
 using NETworkManager.Models.Cloudflare;
 using NETworkManager.Settings;
-using NETworkManager.Utilities.WPF;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 
 namespace NETworkManager.ViewModels;
 

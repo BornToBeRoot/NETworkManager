@@ -1,6 +1,7 @@
 using log4net;
 using NETworkManager.Models.Network;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 using NETworkManager.Settings;
 using System;
 using System.Security;

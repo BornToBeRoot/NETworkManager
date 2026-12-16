@@ -5,14 +5,14 @@ using System.Threading.Tasks;
 using System.Windows.Input;
 using log4net;
 using NETworkManager.Controls;
-using NETworkManager.Localization.Resources;
 using NETworkManager.Localization;
+using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.IPApi;
 using NETworkManager.Navigation;
 using NETworkManager.Settings;
-using NETworkManager.Utilities.WPF;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 
 namespace NETworkManager.ViewModels;
 

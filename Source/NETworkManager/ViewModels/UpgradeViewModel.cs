@@ -1,6 +1,7 @@
 using NETworkManager.Documentation;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 using System;
 using System.Windows.Input;
 

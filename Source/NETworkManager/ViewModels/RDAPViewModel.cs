@@ -9,6 +9,7 @@ using NETworkManager.Models.RDAP;
 using NETworkManager.Navigation;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 using NETworkManager.Validators;
 using NETworkManager.Views;
 using System;

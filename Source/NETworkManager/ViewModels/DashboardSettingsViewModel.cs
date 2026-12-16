@@ -10,6 +10,7 @@ using NETworkManager.Controls;
 using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 using NETworkManager.Views;
 using NETworkManager.Models.Network;
 using NETworkManager.Settings;

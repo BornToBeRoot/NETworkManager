@@ -5,6 +5,7 @@ using NETworkManager.Models;
 using NETworkManager.Models.RDAP;
 using NETworkManager.Profiles;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 using NETworkManager.Views;
 using System;
 using System.Collections.ObjectModel;

@@ -2,6 +2,7 @@ using System;
 using System.Windows.Input;
 using NETworkManager.Profiles;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 
 namespace NETworkManager.ViewModels;
 

@@ -8,6 +8,7 @@ using NETworkManager.Profiles;
 using NETworkManager.RunCommand;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 using System;
 using System.Collections.Generic;
 using System.Globalization;

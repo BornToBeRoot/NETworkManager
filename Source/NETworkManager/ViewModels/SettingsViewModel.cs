@@ -10,6 +10,7 @@ using NETworkManager.Localization;
 using NETworkManager.Models;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 using NETworkManager.Views;
 
 namespace NETworkManager.ViewModels;

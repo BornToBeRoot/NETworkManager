@@ -9,6 +9,7 @@ using NETworkManager.Localization.Resources;
 using NETworkManager.Models.TigerVNC;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 
 namespace NETworkManager.Controls;
 

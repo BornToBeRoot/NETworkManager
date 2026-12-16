@@ -5,6 +5,7 @@ using NETworkManager.Documentation;
 using NETworkManager.Models;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 
 namespace NETworkManager.ViewModels;
 
