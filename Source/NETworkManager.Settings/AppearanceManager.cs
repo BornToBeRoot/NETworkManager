@@ -309,7 +309,20 @@ public static class AppearanceManager
         foreach (var file in Directory.GetFiles(Path.Combine(ConfigurationManager.Current.ExecutionPath,
                      ThemeFolderName)))
         {
-            LibraryTheme libraryTheme = new(new Uri(file), MahAppsLibraryThemeProvider.DefaultInstance);
+            var resources = new ResourceDictionary { Source = new Uri(file) };
+
+            // MahApps.Metro 3: a theme holds the keys of its accent and merges the base of its light / dark theme (keys
+            // that don't change with the accent, e.g. of the text boxes and buttons). A theme in the format of
+            // MahApps.Metro 2 has all keys in one file and lacks the new ones: merge the base, the keys of the file win.
+            if (resources.MergedDictionaries.Count == 0 &&
+                resources["Theme.BaseColorScheme"] is string baseColorScheme and ("Light" or "Dark"))
+                resources.MergedDictionaries.Add(new ResourceDictionary
+                {
+                    Source = new Uri(
+                        $"pack://application:,,,/MahApps.Metro;component/Styles/ThemeBase/{baseColorScheme}.xaml")
+                });
+
+            LibraryTheme libraryTheme = new(resources, MahAppsLibraryThemeProvider.DefaultInstance);
 
             customThemes.Add(new ThemeInfo(libraryTheme.Name, libraryTheme.DisplayName));
 

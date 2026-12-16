@@ -164,10 +164,23 @@ public static class ThemeVariants
         var copy = new ResourceDictionary();
 
         foreach (var dictionary in source.GetAllResources())
-        foreach (var key in dictionary.Keys)
-            copy[key] = dictionary[key];
+            CopyResources(dictionary, copy);
 
         return copy;
+    }
+
+    /// <summary>
+    ///     Copies the resources of a dictionary and of its merged dictionaries into one flat dictionary. A theme of
+    ///     MahApps.Metro 3 holds only the accent and merges the base of its light / dark theme (Styles/ThemeBase), so the
+    ///     merged dictionaries come first and the keys of the dictionary itself win.
+    /// </summary>
+    private static void CopyResources(ResourceDictionary source, ResourceDictionary target)
+    {
+        foreach (var merged in source.MergedDictionaries)
+            CopyResources(merged, target);
+
+        foreach (var key in source.Keys)
+            target[key] = source[key];
     }
 
     private static void RecolorAccent(ResourceDictionary resources, Color accent)
