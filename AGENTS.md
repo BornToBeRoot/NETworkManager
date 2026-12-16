@@ -38,7 +38,7 @@ Tests/Environments/               # Test environments for manual testing (SNMP, 
 Also: `Chocolatey/`, `WinGet/` (package definitions), `Images/`. 18 languages (English + 17 translations; the
 enabled languages are listed in `LocalizationManager.cs`).
 
-**Key libraries**: MahApps.Metro (+ SimpleChildWindow), Dragablz (tabs), gong-wpf-dragdrop, LiveChartsCore (charts),
+**Key libraries**: MahApps.Metro 3 (incl. the child windows), Dragablz (tabs), gong-wpf-dragdrop, LiveChartsCore (charts),
 DnsClient, IPNetwork2, Lextm.SharpSnmpLib, Microsoft.PowerShell.SDK, Microsoft.Windows.CsWinRT (e.g. WiFi), WebView2,
 Octokit (update check), log4net, System.Text.Json (settings / profiles), Newtonsoft.Json (JSON export), NetBeauty2
 (dependency folder), WiX (installer). Distribution: setup (MSI), portable and archive on GitHub Releases, Chocolatey,
@@ -138,7 +138,7 @@ Corner radii `CornerRadius.Control` 4, `.Control.Inner` 3, `.Overlay` / `.Card` 
 `FocusVisual.Ring` (gray, no accent). Type scale (`TextBlockStyles.xaml`): `DefaultTextBlock` 14, `HeaderTextBlock` 16
 SemiBold, `MessageTextBlock` 16 gray.
 
-**Layout**: the window frame (`FrameWindow`) holds the navigation and rounded boxes (`ViewBox`, gap 6) for the view and
+**Layout**: the window frame (`FrameWindow`) holds the navigation and rounded boxes (`ViewBox`, gap 6, content in a `ClippedContent` grid) for the view and
 the profiles; host views set `ViewLayoutHelper.HasOwnBoxes`. Cards (dashboard widgets, Ping Monitor hosts):
 `CardBorder`; groups: `SectionExpander`. Headers 36 high. Tabs (VS Code-like, Dragablz): change the tab look only in
 `DragablzStyles.xaml`; a single tab is shown as the view title; dragged-out tabs merge on the whole tab bar
@@ -160,7 +160,7 @@ Windows have rounded corners on Windows 11 (`WindowCornerHelper.RoundCorners`).
 - Status messages below the input: `StatusMessageText` (`Text`, `Level` = `StatusLevel`); the view model sets
   `StatusMessageLevel` with every `StatusMessage`. Never the accent color for messages. More than `MaxLines` (5)
   lines (e.g. one error per host) collapse to a "Show x more" link - append one line per error, don't cap it yourself.
-- Template copies of MahApps / SimpleChildWindow (keep in sync when updating these packages): ComboBox toggle, ToolTip,
+- Template copies of MahApps (keep in sync when updating the package): ComboBox toggle, ToolTip,
   ContextMenu / submenu, scrollbar thumb, `DefaultChildWindowTemplate`, `MahApps.Styles.DataGridRow`.
 
 **Motion**: only `Opacity` / `RenderTransform`, 150-250 ms, quadratic ease-out, no bounce, no staggered lists, no view
@@ -183,7 +183,8 @@ Desktop, PuTTY, PowerShell, TigerVNC, WebView2) can't be animated, clipped or pu
   `SettingsManager`: `UpgradeToLatest` runs on **every** update until the release - its blocks move into the dated
   `UpgradeTo_<version>` method at release, otherwise e.g. deleted default entries come back. Default list entries with
   an ID are added on the first start / in the upgrade step, not in the property initializer (new IDs on every start
-  would break references). A changed default only applies to new installations.
+  would break references). A changed default only applies to new installations. The position of the main window is
+  saved in the settings too (`Window_Placement`, `MainWindowPlacementSettings`).
 - **Open a tool from code**: `NavigationManager.Open(new ApplicationRequest(ApplicationName.X) { Target = ... })` or a
   derived request (`ApplicationRequest.cs`: `PortScannerRequest`, `DNSLookupRequest`, `RDAPRequest`, `WakeOnLANRequest`,
   `SubnetCalculatorRequest`, `LookupRequest`). Results of the tools use the shared **Open in** context menu

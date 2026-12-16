@@ -57,6 +57,8 @@ Release date: **xx.xx.2026**
 
 ## Improvements
 
+- The position and size of the main window are saved in the settings file, so they are kept with the portable version and a custom settings location (after the update the window opens centered once). If its title bar isn't on a screen any more (e.g. a monitor was removed), the window opens centered with the default size. [#1623](https://github.com/BornToBeRoot/NETworkManager/issues/1623)
+- Slightly thinner scroll bars. On Windows 11, hovering the maximize button shows the snap layouts.
 - Long status messages (e.g. one error per host or DNS server) show the first 5 lines and a **Show x more** link instead of pushing the results out of the view. [#3786](https://github.com/BornToBeRoot/NETworkManager/pull/3786)
 - A URL pasted or dropped into a host input (tools, connect dialogs, profiles, hosts file entries) is converted to its host, e.g. `https://borntoberoot.net/docs` → `borntoberoot.net`. The run command does the same for commands that take a host (e.g. `trace https://borntoberoot.net/docs`). [#3759](https://github.com/BornToBeRoot/NETworkManager/pull/3759)
 - Chevrons of collapsible sections and rows point right when collapsed and down when expanded (before: up / down). [#3774](https://github.com/BornToBeRoot/NETworkManager/pull/3774)
@@ -259,6 +261,7 @@ Release date: **xx.xx.2026**
 ## Dependencies, Refactoring & Documentation
 
 - Code cleanup & refactoring
+- MahApps.Metro 3.0 (UI library). MahApps.Metro.SimpleChildWindow is no longer needed, the dialogs are part of MahApps.Metro now. Custom themes in the format of MahApps.Metro 2 still work.
 - Dragablz (tab control) is now part of the repository (`Source/3rdparty/Dragablz`, stripped to the code we use) instead of a git submodule. Existing clones: see the [README](https://github.com/BornToBeRoot/NETworkManager/tree/main/Source/3rdparty/Dragablz#existing-clones-with-the-old-submodule) of the folder. [#3717](https://github.com/BornToBeRoot/NETworkManager/pull/3717)
 - Language files updated via [#transifex](https://github.com/BornToBeRoot/NETworkManager/pulls?q=author%3Aapp%2Ftransifex-integration)
 - Dependencies updated via [#dependabot](https://github.com/BornToBeRoot/NETworkManager/pulls?q=author%3Aapp%2Fdependabot)
