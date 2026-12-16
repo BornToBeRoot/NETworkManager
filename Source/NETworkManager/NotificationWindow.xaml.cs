@@ -92,7 +92,7 @@ public partial class NotificationWindow : INotifyPropertyChanged
 
         _request = notification.Request ?? new ApplicationRequest(notification.Application);
 
-        ApplicationIconBrush = new VisualBrush(ApplicationManager.GetIcon(notification.Application))
+        ApplicationIconBrush = new VisualBrush(ApplicationIconManager.GetIcon(notification.Application))
         {
             Stretch = Stretch.Uniform
         };

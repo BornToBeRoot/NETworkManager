@@ -3,13 +3,13 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.Converters"
+             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
-             xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.Utilities.WPF"
+             xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
              xmlns:rdap="clr-namespace:NETworkManager.Models.RDAP;assembly=NETworkManager.Models"
-             xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
+             xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:RDAPSettingsViewModel}">
     <UserControl.Resources>
         <converters:DateTimeToStringConverter x:Key="DateTimeToStringConverter" />

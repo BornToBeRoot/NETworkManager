@@ -10,7 +10,7 @@
         <TargetPlatformVersion>10.0.22621.0</TargetPlatformVersion>
         <IsPackable>false</IsPackable>
         <IsTestProject>true</IsTestProject>
-        <!-- WPF for the tests of NETworkManager.Utilities.WPF (e.g. CollectionViewExtensions) -->
+        <!-- WPF for the tests of the WPF helpers of NETworkManager.UI (e.g. CollectionViewExtensions) -->
         <UseWPF>true</UseWPF>
     </PropertyGroup>
     <ItemGroup>
@@ -22,9 +22,8 @@
         <PackageReference Include="xunit.v3" Version="4.0.4" />
     </ItemGroup>
     <ItemGroup>
-        <ProjectReference Include="..\NETworkManager.Converters\NETworkManager.Converters.csproj" />
         <ProjectReference Include="..\NETworkManager.Models\NETworkManager.Models.csproj" />
         <ProjectReference Include="..\NETworkManager.Profiles\NETworkManager.Profiles.csproj" />
-        <ProjectReference Include="..\NETworkManager.Utilities.WPF\NETworkManager.Utilities.WPF.csproj" />
+        <ProjectReference Include="..\NETworkManager.UI\NETworkManager.UI.csproj" />
     </ItemGroup>
 </Project>

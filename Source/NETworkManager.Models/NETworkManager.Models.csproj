@@ -50,7 +50,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\NETworkManager.Controls\NETworkManager.Controls.csproj" />
         <ProjectReference Include="..\NETworkManager.Utilities\NETworkManager.Utilities.csproj" />
     </ItemGroup>
 

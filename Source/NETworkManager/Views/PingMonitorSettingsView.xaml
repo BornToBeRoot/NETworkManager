@@ -6,12 +6,12 @@
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
-             xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
-             xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
+             xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
+             xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:network="clr-namespace:NETworkManager.Models.Network;assembly=NETworkManager.Models"
-             xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.Utilities.WPF"
-             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.Converters"
-             xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.Validators"
+             xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
+             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
+             xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.UI"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:PingMonitorSettingsViewModel}">
     <UserControl.Resources>
         <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />

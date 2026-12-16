@@ -93,17 +93,14 @@
     </ItemDefinitionGroup>
     <ItemGroup>
         <ProjectReference Include="..\3rdparty\Dragablz\Dragablz.csproj" />
-        <ProjectReference Include="..\NETworkManager.Controls\NETworkManager.Controls.csproj" />
-        <ProjectReference Include="..\NETworkManager.Converters\NETworkManager.Converters.csproj" />
         <ProjectReference Include="..\NETworkManager.Documentation\NETworkManager.Documentation.csproj" />
         <ProjectReference Include="..\NETworkManager.Localization\NETworkManager.Localization.csproj" />
         <ProjectReference Include="..\NETworkManager.Models\NETworkManager.Models.csproj" />
         <ProjectReference Include="..\NETworkManager.Profiles\NETworkManager.Profiles.csproj" />
         <ProjectReference Include="..\NETworkManager.Settings\NETworkManager.Settings.csproj" />
+        <ProjectReference Include="..\NETworkManager.UI\NETworkManager.UI.csproj" />
         <ProjectReference Include="..\NETworkManager.Update\NETworkManager.Update.csproj" />
-        <ProjectReference Include="..\NETworkManager.Utilities.WPF\NETworkManager.Utilities.WPF.csproj" />
         <ProjectReference Include="..\NETworkManager.Utilities\NETworkManager.Utilities.csproj" />
-        <ProjectReference Include="..\NETworkManager.Validators\NETworkManager.Validators.csproj" />
     </ItemGroup>
     <ItemGroup>
         <Resource Include="NETworkManager.ico" />

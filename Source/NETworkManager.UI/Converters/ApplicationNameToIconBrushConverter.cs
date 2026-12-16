@@ -2,6 +2,7 @@ using System;
 using System.Globalization;
 using System.Windows.Data;
 using System.Windows.Media;
+using NETworkManager.Controls;
 using NETworkManager.Models;
 
 namespace NETworkManager.Converters;
@@ -25,7 +26,7 @@ public sealed class ApplicationNameToIconBrushConverter : IValueConverter
     {
         return value is not ApplicationName name
             ? null
-            : new VisualBrush(ApplicationManager.GetIcon(name)) { Stretch = Stretch.Uniform };
+            : new VisualBrush(ApplicationIconManager.GetIcon(name)) { Stretch = Stretch.Uniform };
     }
 
     /// <summary>

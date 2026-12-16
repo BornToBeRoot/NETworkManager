@@ -1,6 +1,6 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls">
+                    xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI">
     <!--
     Drag-preview adorner shown while a GridSplitter with ShowsPreview="True" is being dragged.
     Without an explicit PreviewStyle, WPF falls back to its own built-in default (an opaque

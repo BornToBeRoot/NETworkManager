@@ -86,7 +86,7 @@ public sealed class OpenInMenuItem : MenuItem
         {
             Header = header,
             Tag = new Entry(application, value),
-            Icon = hasIcon ? CreateIcon(ApplicationManager.GetIcon(application)) : null
+            Icon = hasIcon ? CreateIcon(ApplicationIconManager.GetIcon(application)) : null
         };
     }
 
