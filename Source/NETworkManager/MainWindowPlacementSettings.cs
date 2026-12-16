@@ -20,6 +20,12 @@ namespace NETworkManager;
 /// <param name="window">Window to save the placement of.</param>
 public class MainWindowPlacementSettings(MetroWindow window) : IWindowPlacementSettings
 {
+    /// <summary>
+    ///     Settings folder the placement was loaded from. When the location of the settings is changed (or restored),
+    ///     the settings are saved before the restart, nothing may be written to the new folder when the window closes.
+    /// </summary>
+    private string _settingsFolderLocation;
+
     public WindowPlacementSetting Placement { get; set; }
 
     public bool UpgradeSettings
@@ -30,6 +36,8 @@ public class MainWindowPlacementSettings(MetroWindow window) : IWindowPlacementS
 
     public void Reload()
     {
+        _settingsFolderLocation = LocalSettingsManager.Current.Settings_FolderLocation;
+
         var placement = SettingsManager.Current.Window_Placement;
 
         Placement = placement != null && IsTitleBarVisible(placement)
@@ -48,6 +56,10 @@ public class MainWindowPlacementSettings(MetroWindow window) : IWindowPlacementS
     public void Save()
     {
         if (Placement == null || Placement.normalPosition.IsEmpty)
+            return;
+
+        if (!string.Equals(_settingsFolderLocation, LocalSettingsManager.Current.Settings_FolderLocation,
+                StringComparison.OrdinalIgnoreCase))
             return;
 
         // The settings are saved with the other settings when the application is closed
