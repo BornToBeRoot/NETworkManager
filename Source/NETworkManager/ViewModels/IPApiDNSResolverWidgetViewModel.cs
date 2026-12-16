@@ -3,7 +3,6 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using log4net;
-using NETworkManager.Controls;
 using NETworkManager.Localization;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;

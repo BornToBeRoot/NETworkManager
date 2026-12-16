@@ -4,7 +4,6 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using Dragablz;
-using NETworkManager.Utilities;
 using NETworkManager.Utilities.WPF;
 using NETworkManager.ViewModels;
 

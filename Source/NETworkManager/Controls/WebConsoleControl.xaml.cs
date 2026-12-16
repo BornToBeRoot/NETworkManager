@@ -2,7 +2,6 @@
 using Microsoft.Web.WebView2.Core;
 using NETworkManager.Models.WebConsole;
 using NETworkManager.Settings;
-using NETworkManager.Utilities;
 using NETworkManager.Utilities.WPF;
 using System;
 using System.Threading;

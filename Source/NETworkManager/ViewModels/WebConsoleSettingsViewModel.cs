@@ -1,7 +1,5 @@
 ﻿using log4net;
-using MahApps.Metro.Controls;
 using Microsoft.Web.WebView2.Core;
-using NETworkManager.Controls;
 using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Settings;

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Windows.Input;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Profiles;
-using NETworkManager.Utilities;
 using NETworkManager.Utilities.WPF;
 
 namespace NETworkManager.ViewModels;

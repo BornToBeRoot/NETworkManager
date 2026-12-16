@@ -5,7 +5,6 @@ using Dragablz;
 using NETworkManager.Controls;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
-using NETworkManager.Utilities;
 using NETworkManager.Utilities.WPF;
 using NETworkManager.Views;
 

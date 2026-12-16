@@ -5,7 +5,6 @@ using System.Windows.Media.Animation;
 using System.Windows.Threading;
 using MahApps.Metro.Controls;
 using NETworkManager.Appearance;
-using NETworkManager.Settings;
 
 namespace NETworkManager.Animations;
 

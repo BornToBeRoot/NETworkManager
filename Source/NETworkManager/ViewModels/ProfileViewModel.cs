@@ -1,6 +1,5 @@
 using DnsClient;
 using log4net;
-using NETworkManager.Controls;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.Network;

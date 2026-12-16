@@ -2,7 +2,6 @@ using MahApps.Metro.Controls;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models.Network;
 using NETworkManager.Settings;
-using NETworkManager.Utilities;
 using NETworkManager.Utilities.WPF;
 using NETworkManager.Views;
 using System.Threading.Tasks;

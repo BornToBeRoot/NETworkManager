@@ -3,7 +3,6 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using NETworkManager.Appearance;
-using NETworkManager.Settings;
 
 namespace NETworkManager.Animations;
 

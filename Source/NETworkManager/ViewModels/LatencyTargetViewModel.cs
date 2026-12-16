@@ -10,7 +10,6 @@ using LiveChartsCore;
 using LiveChartsCore.Kernel.Sketches;
 using log4net;
 using NETworkManager.Charts;
-using NETworkManager.Controls;
 using NETworkManager.Localization;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;

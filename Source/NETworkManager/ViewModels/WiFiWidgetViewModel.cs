@@ -8,7 +8,6 @@ using LiveChartsCore.Kernel.Sketches;
 using log4net;
 using NETworkManager.Appearance;
 using NETworkManager.Charts;
-using NETworkManager.Controls;
 using NETworkManager.Converters;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;

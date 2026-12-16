@@ -4,7 +4,6 @@ using NETworkManager.Charts;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models.IPApi;
 using NETworkManager.Models.Network;
-using NETworkManager.Settings;
 using System;
 using System.Collections;
 using System.Collections.Generic;

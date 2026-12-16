@@ -1,5 +1,4 @@
 using log4net;
-using NETworkManager.Controls;
 using NETworkManager.Converters;
 using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;

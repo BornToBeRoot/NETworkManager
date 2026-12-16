@@ -10,7 +10,6 @@ using NETworkManager.Localization;
 using NETworkManager.Models.RDAP;
 using NETworkManager.Profiles;
 using NETworkManager.Settings;
-using NETworkManager.Utilities;
 using NETworkManager.Utilities.WPF;
 
 namespace NETworkManager.ViewModels;

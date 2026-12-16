@@ -5,7 +5,6 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Media.Animation;
 using System.Windows.Threading;
 using NETworkManager.Appearance;
-using NETworkManager.Settings;
 
 namespace NETworkManager.Animations;
 
