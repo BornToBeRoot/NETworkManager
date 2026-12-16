@@ -7,6 +7,7 @@ using System.Windows.Data;
 using System.Windows.Input;
 using MahApps.Metro.Controls;
 using NETworkManager.Controls;
+using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Utilities;
 using NETworkManager.Views;

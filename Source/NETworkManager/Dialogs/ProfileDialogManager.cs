@@ -16,7 +16,7 @@ using System.Security;
 using System.Threading.Tasks;
 using System.Windows;
 
-namespace NETworkManager;
+namespace NETworkManager.Dialogs;
 
 public static class ProfileDialogManager
 {

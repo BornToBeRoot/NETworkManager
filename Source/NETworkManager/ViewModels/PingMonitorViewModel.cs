@@ -5,6 +5,7 @@ using LiveChartsCore.SkiaSharpView;
 using log4net;
 using MahApps.Metro.Controls;
 using NETworkManager.Charts;
+using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.Export;

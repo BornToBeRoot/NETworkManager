@@ -4,6 +4,7 @@ using System.Net;
 using System.Windows;
 using System.Windows.Data;
 using System.Windows.Input;
+using NETworkManager.Dialogs;
 using NETworkManager.Models.Network;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;

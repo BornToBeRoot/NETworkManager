@@ -10,7 +10,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 
-namespace NETworkManager
+namespace NETworkManager.Dialogs
 {
     /// <summary>
     /// Helper class for showing dialog messages.

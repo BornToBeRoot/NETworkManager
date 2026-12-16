@@ -1,4 +1,5 @@
-﻿using NETworkManager.Profiles;
+﻿using NETworkManager.Dialogs;
+using NETworkManager.Profiles;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
 using NETworkManager.Utilities.WPF;

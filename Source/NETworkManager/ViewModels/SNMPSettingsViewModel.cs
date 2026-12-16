@@ -1,5 +1,6 @@
 ﻿using Lextm.SharpSnmpLib.Messaging;
 using MahApps.Metro.Controls;
+using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models.Network;
 using NETworkManager.Settings;

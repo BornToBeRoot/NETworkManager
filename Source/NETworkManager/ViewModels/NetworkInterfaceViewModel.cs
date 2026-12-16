@@ -7,6 +7,7 @@ using log4net;
 using MahApps.Metro.Controls;
 using NETworkManager.Charts;
 using NETworkManager.Controls;
+using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.Export;

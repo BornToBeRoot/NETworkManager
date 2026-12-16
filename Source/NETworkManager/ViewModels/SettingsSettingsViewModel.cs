@@ -1,4 +1,5 @@
-﻿using NETworkManager.Localization.Resources;
+﻿using NETworkManager.Dialogs;
+using NETworkManager.Localization.Resources;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
 using System;

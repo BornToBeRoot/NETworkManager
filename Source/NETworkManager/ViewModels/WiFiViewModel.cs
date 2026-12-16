@@ -8,6 +8,7 @@ using MahApps.Metro.Controls;
 using NETworkManager.Charts;
 using NETworkManager.Controls;
 using NETworkManager.Converters;
+using NETworkManager.Dialogs;
 using NETworkManager.Localization;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;

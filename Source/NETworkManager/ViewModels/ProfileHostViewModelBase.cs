@@ -1,4 +1,5 @@
 using NETworkManager.Controls;
+using NETworkManager.Dialogs;
 using NETworkManager.Models;
 using NETworkManager.Profiles;
 using NETworkManager.Settings;

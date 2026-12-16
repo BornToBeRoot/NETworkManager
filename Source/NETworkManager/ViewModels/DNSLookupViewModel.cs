@@ -3,6 +3,7 @@ using log4net;
 using MahApps.Metro.Controls;
 using NETworkManager.Controls;
 using NETworkManager.Converters;
+using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.Export;
