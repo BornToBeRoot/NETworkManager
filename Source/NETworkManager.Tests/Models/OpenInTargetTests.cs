@@ -2,7 +2,7 @@ using NETworkManager.Models;
 using NETworkManager.Models.Network;
 using Xunit;
 
-namespace NETworkManager.Tests;
+namespace NETworkManager.Tests.Models;
 
 public class OpenInTargetTests
 {

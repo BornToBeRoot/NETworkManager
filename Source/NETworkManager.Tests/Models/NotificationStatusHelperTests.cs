@@ -1,7 +1,7 @@
 ﻿using NETworkManager.Models;
 using Xunit;
 
-namespace NETworkManager.Tests;
+namespace NETworkManager.Tests.Models;
 
 public class NotificationStatusHelperTests
 {
