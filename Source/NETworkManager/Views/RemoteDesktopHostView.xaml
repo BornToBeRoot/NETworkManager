@@ -91,8 +91,8 @@
                               MaxWidth="{x:Static settings:GlobalStaticConfiguration.Profile_MaxWidthExpanded}" />
         </Grid.ColumnDefinitions>
         <!-- Tool area: box on the frame of the main window (the profile panel is the second box) -->
-        <mah:ClipBorder Grid.Column="0" Grid.Row="0" Style="{StaticResource ViewBox}">
-            <Grid>
+        <Border Grid.Column="0" Grid.Row="0" Style="{StaticResource ViewBox}">
+            <Grid Style="{StaticResource ClippedContent}">
                 <dockablz:Layout Grid.Column="0" Grid.Row="0"
                                  Partition="{Binding InterTabPartition}">
                     <dockablz:Layout.Resources>
@@ -349,7 +349,7 @@
                     </Button>
                 </Grid>
             </Grid>
-        </mah:ClipBorder>
+        </Border>
         <GridSplitter Grid.Column="1" Grid.Row="0"
                       Focusable="False"
                       Style="{StaticResource VerticalGapGridSplitter}" />

@@ -361,9 +361,9 @@
                  shows through - the glow brush is mapped to the window, not repainted here; no border, like the side
                  bar of VS Code), the main view and the profiles are the boxes. Same margins as the boxes
                  (aligned header / tab lines). -->
-            <mah:ClipBorder Grid.Column="0" Grid.Row="0" Margin="6,6,0,6" Style="{StaticResource ViewBox}"
-                            Background="Transparent"
-                            BorderThickness="0">
+            <Border Grid.Column="0" Grid.Row="0" Margin="6,6,0,6" Style="{StaticResource ViewBox}"
+                    Background="Transparent"
+                    BorderThickness="0">
                 <Grid x:Name="ApplicationViewGrid">
                     <Grid.RowDefinitions>
                         <!-- 1 = Search, 2 = ApplicationList, 3 = Settings-->
@@ -372,7 +372,7 @@
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
                     <Grid.Style>
-                        <Style TargetType="{x:Type Grid}">
+                        <Style TargetType="{x:Type Grid}" BasedOn="{StaticResource ClippedContent}">
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding ApplicationViewIsExpanded}" Value="True">
                                     <Setter Property="MinWidth" Value="250" />
@@ -1045,11 +1045,11 @@
                         </interactivity:EventTrigger>
                     </interactivity:Interaction.Triggers>
                 </Grid>
-            </mah:ClipBorder>
+            </Border>
             <!-- Main view: box on the frame, unless the view has its own boxes (tool area + profile panel) -->
-            <mah:ClipBorder Grid.Column="1" Grid.Row="0" Margin="6,6,6,6">
-                <mah:ClipBorder.Style>
-                    <Style TargetType="{x:Type mah:ClipBorder}" BasedOn="{StaticResource ViewBox}">
+            <Border Grid.Column="1" Grid.Row="0" Margin="6,6,6,6">
+                <Border.Style>
+                    <Style TargetType="{x:Type Border}" BasedOn="{StaticResource ViewBox}">
                         <Style.Triggers>
                             <DataTrigger
                                 Binding="{Binding ElementName=ContentControlApplication, Path=Content.(networkManagerControls:ViewLayoutHelper.HasOwnBoxes)}"
@@ -1059,12 +1059,14 @@
                             </DataTrigger>
                         </Style.Triggers>
                     </Style>
-                </mah:ClipBorder.Style>
-                <networkManagerControls:AirspacePanel
-                    FixAirspace="{Binding Source={x:Static settings:ConfigurationManager.Current}, Path=FixAirspace}">
-                    <ContentControl x:Name="ContentControlApplication" />
-                </networkManagerControls:AirspacePanel>
-            </mah:ClipBorder>
+                </Border.Style>
+                <Grid Style="{StaticResource ClippedContent}">
+                    <networkManagerControls:AirspacePanel
+                        FixAirspace="{Binding Source={x:Static settings:ConfigurationManager.Current}, Path=FixAirspace}">
+                        <ContentControl x:Name="ContentControlApplication" />
+                    </networkManagerControls:AirspacePanel>
+                </Grid>
+            </Border>
         </Grid>
         <Grid>
             <Grid.Style>
@@ -1078,8 +1080,8 @@
                 </Style>
             </Grid.Style>
             <!-- Settings: box on the frame of the window -->
-            <mah:ClipBorder Margin="6,6,6,6" Style="{StaticResource ViewBox}">
-                <Grid>
+            <Border Margin="6,6,6,6" Style="{StaticResource ViewBox}">
+                <Grid Style="{StaticResource ClippedContent}">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="49" />
                         <RowDefinition Height="*" />
@@ -1146,7 +1148,7 @@
                     </Border>
                     <ContentControl Grid.Row="1" x:Name="ContentControlSettings" />
                 </Grid>
-            </mah:ClipBorder>
+            </Border>
         </Grid>
     </Grid>
 </mah:MetroWindow>

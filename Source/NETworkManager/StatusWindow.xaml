@@ -50,10 +50,12 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         <!-- Content in a box on the frame of the window, like the main window (the countdown at the bottom edge) -->
-        <mah:ClipBorder Grid.Column="0" Grid.Row="0" Margin="6" Style="{StaticResource ViewBox}">
-            <ContentControl x:Name="ContentControlNetworkConnection"
-                            Margin="10" />
-        </mah:ClipBorder>
+        <Border Grid.Column="0" Grid.Row="0" Margin="6" Style="{StaticResource ViewBox}">
+            <Grid Style="{StaticResource ClippedContent}">
+                <ContentControl x:Name="ContentControlNetworkConnection"
+                                Margin="10" />
+            </Grid>
+        </Border>
         <mah:MetroProgressBar Grid.Column="0" Grid.Row="1"
                               Margin="0"
                               Minimum="0"

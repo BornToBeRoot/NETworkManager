@@ -64,116 +64,118 @@
                             UseLayoutRounding="True"
                             Visibility="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=EnableDropShadow, Mode=OneWay, Converter={StaticResource Converters.BooleanToVisibility}}" />
 
-                    <mahControls:ClipBorder x:Name="PART_Border"
-                                            Background="{TemplateBinding Background}"
-                                            BorderBrush="{TemplateBinding BorderBrush}"
-                                            BorderThickness="{TemplateBinding BorderThickness}"
-                                            CornerRadius="{TemplateBinding CornerRadius}"
-                                            FocusVisualStyle="{x:Null}"
-                                            KeyboardNavigation.TabNavigation="None"
-                                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
-                                            UseLayoutRounding="True">
+                    <Border x:Name="PART_Border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            FocusVisualStyle="{x:Null}"
+                            KeyboardNavigation.TabNavigation="None"
+                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
+                            UseLayoutRounding="True">
 
-                        <AdornerDecorator>
-                            <Grid KeyboardNavigation.ControlTabNavigation="Cycle"
-                                  KeyboardNavigation.DirectionalNavigation="Cycle"
-                                  KeyboardNavigation.TabNavigation="Cycle">
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="*" />
-                                </Grid.RowDefinitions>
+                        <Grid Style="{StaticResource ClippedContent}">
+                            <AdornerDecorator>
+                                <Grid KeyboardNavigation.ControlTabNavigation="Cycle"
+                                      KeyboardNavigation.DirectionalNavigation="Cycle"
+                                      KeyboardNavigation.TabNavigation="Cycle">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
 
-                                <Rectangle x:Name="PART_TitleBarBackground"
-                                           Grid.Row="0"
-                                           Grid.Column="0"
-                                           Fill="{TemplateBinding TitleBarBackground}"
-                                           Focusable="False"
-                                           StrokeThickness="0"
-                                           Visibility="{TemplateBinding ShowTitleBar, Converter={StaticResource Converters.BooleanToVisibility}}" />
+                                    <Rectangle x:Name="PART_TitleBarBackground"
+                                               Grid.Row="0"
+                                               Grid.Column="0"
+                                               Fill="{TemplateBinding TitleBarBackground}"
+                                               Focusable="False"
+                                               StrokeThickness="0"
+                                               Visibility="{TemplateBinding ShowTitleBar, Converter={StaticResource Converters.BooleanToVisibility}}" />
 
-                                <Grid x:Name="PART_TitleBar"
-                                      Grid.Row="0"
-                                      Grid.Column="0"
-                                      Height="{Binding TitleBarHeight, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"
-                                      Focusable="False"
-                                      Visibility="{TemplateBinding ShowTitleBar, Converter={StaticResource Converters.BooleanToVisibility}}">
+                                    <Grid x:Name="PART_TitleBar"
+                                          Grid.Row="0"
+                                          Grid.Column="0"
+                                          Height="{Binding TitleBarHeight, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"
+                                          Focusable="False"
+                                          Visibility="{TemplateBinding ShowTitleBar, Converter={StaticResource Converters.BooleanToVisibility}}">
 
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
 
-                                    <!--  icon  -->
-                                    <ContentControl x:Name="PART_TitleBarIcon"
-                                                    Grid.Column="0"
-                                                    Height="{Binding TitleBarHeight, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"
-                                                    MinWidth="{Binding TitleBarHeight, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"
-                                                    HorizontalContentAlignment="Stretch"
-                                                    VerticalContentAlignment="Stretch"
-                                                    Content="{TemplateBinding TitleBarIcon}"
-                                                    ContentTemplate="{TemplateBinding TitleBarIconTemplate}"
-                                                    Focusable="False" />
+                                        <!--  icon  -->
+                                        <ContentControl x:Name="PART_TitleBarIcon"
+                                                        Grid.Column="0"
+                                                        Height="{Binding TitleBarHeight, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"
+                                                        MinWidth="{Binding TitleBarHeight, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"
+                                                        HorizontalContentAlignment="Stretch"
+                                                        VerticalContentAlignment="Stretch"
+                                                        Content="{TemplateBinding TitleBarIcon}"
+                                                        ContentTemplate="{TemplateBinding TitleBarIconTemplate}"
+                                                        Focusable="False" />
 
-                                    <!--  title  -->
-                                    <mahControls:MetroThumbContentControl x:Name="PART_TitleBarThumb"
-                                                                          Grid.Column="1"
-                                                                          Height="{Binding TitleBarHeight, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"
-                                                                          HorizontalAlignment="Stretch"
-                                                                          VerticalAlignment="Stretch"
-                                                                          HorizontalContentAlignment="{TemplateBinding TitleHorizontalAlignment}"
-                                                                          VerticalContentAlignment="{TemplateBinding TitleVerticalAlignment}"
-                                                                          Content="{TemplateBinding Title}"
-                                                                          ContentCharacterCasing="{TemplateBinding TitleCharacterCasing}"
-                                                                          ContentTemplate="{TemplateBinding TitleTemplate}"
-                                                                          Focusable="False"
-                                                                          FontFamily="{TemplateBinding TitleFontFamily}"
-                                                                          FontSize="{TemplateBinding TitleFontSize}">
-                                        <ContentControl.Foreground>
-                                            <MultiBinding Converter="{x:Static mahConverters:BackgroundToForegroundConverter.Instance}">
-                                                <Binding Mode="OneWay"
-                                                         Path="TitleBarBackground"
-                                                         RelativeSource="{RelativeSource TemplatedParent}" />
-                                                <Binding Mode="OneWay"
-                                                         Path="TitleBarForeground"
-                                                         RelativeSource="{RelativeSource TemplatedParent}" />
-                                            </MultiBinding>
-                                        </ContentControl.Foreground>
-                                    </mahControls:MetroThumbContentControl>
+                                        <!--  title  -->
+                                        <mahControls:MetroThumbContentControl x:Name="PART_TitleBarThumb"
+                                                                              Grid.Column="1"
+                                                                              Height="{Binding TitleBarHeight, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"
+                                                                              HorizontalAlignment="Stretch"
+                                                                              VerticalAlignment="Stretch"
+                                                                              HorizontalContentAlignment="{TemplateBinding TitleHorizontalAlignment}"
+                                                                              VerticalContentAlignment="{TemplateBinding TitleVerticalAlignment}"
+                                                                              Content="{TemplateBinding Title}"
+                                                                              ContentCharacterCasing="{TemplateBinding TitleCharacterCasing}"
+                                                                              ContentTemplate="{TemplateBinding TitleTemplate}"
+                                                                              Focusable="False"
+                                                                              FontFamily="{TemplateBinding TitleFontFamily}"
+                                                                              FontSize="{TemplateBinding TitleFontSize}">
+                                            <ContentControl.Foreground>
+                                                <MultiBinding Converter="{x:Static mahConverters:BackgroundToForegroundConverter.Instance}">
+                                                    <Binding Mode="OneWay"
+                                                             Path="TitleBarBackground"
+                                                             RelativeSource="{RelativeSource TemplatedParent}" />
+                                                    <Binding Mode="OneWay"
+                                                             Path="TitleBarForeground"
+                                                             RelativeSource="{RelativeSource TemplatedParent}" />
+                                                </MultiBinding>
+                                            </ContentControl.Foreground>
+                                        </mahControls:MetroThumbContentControl>
 
-                                    <!--  close button  -->
-                                    <Button x:Name="PART_TitleBarCloseButton"
-                                            Grid.Column="2"
-                                            Height="{Binding TitleBarHeight, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"
-                                            FocusVisualStyle="{StaticResource FocusVisual.Ring}"
-                                            Focusable="False"
-                                            IsTabStop="True"
-                                            Style="{TemplateBinding TitleBarCloseButtonStyle}"
-                                            ToolTip="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:ChildWindow}}, Path=TitleBarCloseButtonToolTip, Mode=OneWay}"
-                                            Visibility="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ShowTitleBarCloseButton, Mode=OneWay, Converter={StaticResource Converters.BooleanToVisibility}}">
-                                        <Path Data="M 10.009,1.704 L 8.331,0.026 5.03,3.327 1.703,0 0,1.704 3.326,5.031 0.025,8.332 1.703,10.009 5.004,6.708 8.305,10.009 10.009,8.305 6.708,5.005"
-                                              Fill="{TemplateBinding TitleBarForeground}"
-                                              SnapsToDevicePixels="True" />
-                                    </Button>
+                                        <!--  close button  -->
+                                        <Button x:Name="PART_TitleBarCloseButton"
+                                                Grid.Column="2"
+                                                Height="{Binding TitleBarHeight, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"
+                                                FocusVisualStyle="{StaticResource FocusVisual.Ring}"
+                                                Focusable="False"
+                                                IsTabStop="True"
+                                                Style="{TemplateBinding TitleBarCloseButtonStyle}"
+                                                ToolTip="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:ChildWindow}}, Path=TitleBarCloseButtonToolTip, Mode=OneWay}"
+                                                Visibility="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ShowTitleBarCloseButton, Mode=OneWay, Converter={StaticResource Converters.BooleanToVisibility}}">
+                                            <Path Data="M 10.009,1.704 L 8.331,0.026 5.03,3.327 1.703,0 0,1.704 3.326,5.031 0.025,8.332 1.703,10.009 5.004,6.708 8.305,10.009 10.009,8.305 6.708,5.005"
+                                                  Fill="{TemplateBinding TitleBarForeground}"
+                                                  SnapsToDevicePixels="True" />
+                                        </Button>
+                                    </Grid>
+
+                                    <Grid Grid.Row="1"
+                                          Grid.Column="0"
+                                          UseLayoutRounding="False">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <ContentPresenter x:Name="PART_Content"
+                                                          Grid.Column="1"
+                                                          Content="{TemplateBinding Content}"
+                                                          ContentStringFormat="{TemplateBinding ContentStringFormat}"
+                                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                          ContentTemplateSelector="{TemplateBinding ContentTemplateSelector}" />
+                                    </Grid>
                                 </Grid>
-
-                                <Grid Grid.Row="1"
-                                      Grid.Column="0"
-                                      UseLayoutRounding="False">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
-                                    <ContentPresenter x:Name="PART_Content"
-                                                      Grid.Column="1"
-                                                      Content="{TemplateBinding Content}"
-                                                      ContentStringFormat="{TemplateBinding ContentStringFormat}"
-                                                      ContentTemplate="{TemplateBinding ContentTemplate}"
-                                                      ContentTemplateSelector="{TemplateBinding ContentTemplateSelector}" />
-                                </Grid>
-                            </Grid>
-                        </AdornerDecorator>
-                    </mahControls:ClipBorder>
+                            </AdornerDecorator>
+                        </Grid>
+                    </Border>
                 </Grid>
             </Grid>
 

@@ -12,13 +12,32 @@
 
     <!--
         Box of the main window layout (navigation, main view, tool area of a host view, settings) on the frame
-        (Brushes.Surface.Frame). Profile panel: ProfileExpander. ClipBorder clips the content to the rounded corners
-        (not native windows like Remote Desktop / PuTTY).
+        (Brushes.Surface.Frame). Profile panel: ProfileExpander. The content is clipped to the rounded corners with a
+        ClippedContent grid (not native windows like Remote Desktop / PuTTY).
     -->
-    <Style x:Key="ViewBox" TargetType="{x:Type mah:ClipBorder}">
+    <Style x:Key="ViewBox" TargetType="{x:Type Border}">
         <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.ThemeBackground}" />
         <Setter Property="BorderBrush" Value="{DynamicResource Brushes.Surface.Border}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="{StaticResource CornerRadius.Card}" />
+    </Style>
+
+    <!--
+        Content of a rounded Border clipped to its corners (MahApps.Metro 3, instead of the obsolete ClipBorder): the
+        only child of the Border, e.g. <Border Style="{StaticResource ViewBox}"><Grid Style="{StaticResource
+        ClippedContent}">...</Grid></Border>. Also inside templates (the Border is the nearest ancestor).
+    -->
+    <Style x:Key="ClippedContent" TargetType="{x:Type Grid}">
+        <Setter Property="Clip">
+            <Setter.Value>
+                <MultiBinding Converter="{x:Static mah:ClipGeometryConverter.Instance}">
+                    <Binding Path="ActualWidth" RelativeSource="{RelativeSource Self}" />
+                    <Binding Path="ActualHeight" RelativeSource="{RelativeSource Self}" />
+                    <Binding Path="CornerRadius" RelativeSource="{RelativeSource AncestorType={x:Type Border}}" />
+                    <Binding Path="BorderThickness" RelativeSource="{RelativeSource AncestorType={x:Type Border}}" />
+                    <Binding Path="Padding" RelativeSource="{RelativeSource AncestorType={x:Type Border}}" />
+                </MultiBinding>
+            </Setter.Value>
+        </Setter>
     </Style>
 </ResourceDictionary>

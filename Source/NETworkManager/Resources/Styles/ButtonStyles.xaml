@@ -12,14 +12,14 @@
         (MahApps.Styles.Button.Flat, 2.4.11) with the two layers.
     -->
     <ControlTemplate x:Key="DefaultButtonTemplate" TargetType="{x:Type ButtonBase}">
-        <mah:ClipBorder x:Name="Border"
-                        Margin="0"
-                        Background="{TemplateBinding Background}"
-                        BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{TemplateBinding mah:ControlsHelper.CornerRadius}"
-                        SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
-            <Grid>
+        <Border x:Name="Border"
+                Margin="0"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding mah:ControlsHelper.CornerRadius}"
+                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
+            <Grid Style="{StaticResource ClippedContent}">
                 <Border x:Name="MouseOverOverlay" Opacity="0" IsHitTestVisible="False"
                         Background="{TemplateBinding networkManager:ButtonHelper.MouseOverOverlay}" />
                 <Border x:Name="PressedOverlay" Opacity="0" IsHitTestVisible="False"
@@ -36,7 +36,7 @@
                                       RecognizesAccessKey="{TemplateBinding mah:ControlsHelper.RecognizesAccessKey}"
                                       SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
             </Grid>
-        </mah:ClipBorder>
+        </Border>
         <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
                 <Trigger.EnterActions>
