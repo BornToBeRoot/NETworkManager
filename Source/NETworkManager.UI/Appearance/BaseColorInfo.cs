@@ -1,6 +1,6 @@
 ﻿using System.Windows.Media;
 
-namespace NETworkManager.Models.Appearance;
+namespace NETworkManager.Appearance;
 
 /// <summary>
 ///     Base class for MahApps.Metro theme/accent information's.

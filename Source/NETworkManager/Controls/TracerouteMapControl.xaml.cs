@@ -1,4 +1,5 @@
 using log4net;
+using NETworkManager.Appearance;
 using NETworkManager.Charts;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models.IPApi;

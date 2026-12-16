@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Threading;
 using System.Windows.Input;
+using NETworkManager.Appearance;
 using NETworkManager.Models.Network;
 using NETworkManager.Navigation;
 using NETworkManager.Settings;

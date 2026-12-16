@@ -1,3 +1,4 @@
+using NETworkManager.Appearance;
 using NETworkManager.Charts;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;

@@ -1,5 +1,6 @@
 ﻿using log4net;
 using MahApps.Metro.Controls;
+using NETworkManager.Appearance;
 using NETworkManager.Controls;
 using NETworkManager.Dialogs;
 using NETworkManager.Documentation;

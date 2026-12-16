@@ -4,6 +4,7 @@ using LiveChartsCore.Painting;
 using LiveChartsCore.SkiaSharpView;
 using LiveChartsCore.SkiaSharpView.Painting;
 using LiveChartsCore.SkiaSharpView.Painting.Effects;
+using NETworkManager.Appearance;
 using NETworkManager.Settings;
 using SkiaSharp;
 

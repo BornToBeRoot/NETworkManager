@@ -221,34 +221,8 @@
 
     <!-- Settings -->
     <ItemGroup>
-        <Page Remove="Settings\Themes\Dark.Accent1.xaml" />
-        <Page Remove="Settings\Themes\Dark.Accent2.xaml" />
-        <Page Remove="Settings\Themes\Light.Accent1.xaml" />
-        <Page Remove="Settings\Themes\Light.Accent2.xaml" />
-    </ItemGroup>
-    <ItemGroup>
         <Content Include="Settings\config.json.example" TargetPath="config.json.example">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-        </Content>
-        <Content Include="Settings\Themes\Dark.Accent1.xaml" TargetPath="Themes\Dark.Accent1.xaml">
-            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-            <SubType>Designer</SubType>
-            <Generator></Generator>
-        </Content>
-        <Content Include="Settings\Themes\Dark.Accent2.xaml" TargetPath="Themes\Dark.Accent2.xaml">
-            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-            <SubType>Designer</SubType>
-            <Generator></Generator>
-        </Content>
-        <Content Include="Settings\Themes\Light.Accent1.xaml" TargetPath="Themes\Light.Accent1.xaml">
-            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-            <SubType>Designer</SubType>
-            <Generator></Generator>
-        </Content>
-        <Content Include="Settings\Themes\Light.Accent2.xaml" TargetPath="Themes\Light.Accent2.xaml">
-            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-            <SubType>Designer</SubType>
-            <Generator></Generator>
         </Content>
     </ItemGroup>
 </Project>

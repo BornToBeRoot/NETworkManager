@@ -1,6 +1,7 @@
 ﻿using ControlzEx.Theming;
 using MahApps.Metro.Theming;
 using NETworkManager.Models.Appearance;
+using NETworkManager.Settings;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -8,7 +9,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Media;
 
-namespace NETworkManager.Settings;
+namespace NETworkManager.Appearance;
 
 /// <summary>
 ///     Class provides static variables and methods to change the theme and accent of the application.

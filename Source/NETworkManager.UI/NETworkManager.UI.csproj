@@ -18,6 +18,35 @@
     <ItemGroup>
         <Compile Include="..\GlobalAssemblyInfo.cs" Link="Properties\GlobalAssemblyInfo.cs" />
     </ItemGroup>
+    <!-- Appearance: own themes, loaded from the Themes folder of the application -->
+    <ItemGroup>
+        <Page Remove="Appearance\Themes\Dark.Accent1.xaml" />
+        <Page Remove="Appearance\Themes\Dark.Accent2.xaml" />
+        <Page Remove="Appearance\Themes\Light.Accent1.xaml" />
+        <Page Remove="Appearance\Themes\Light.Accent2.xaml" />
+    </ItemGroup>
+    <ItemGroup>
+        <Content Include="Appearance\Themes\Dark.Accent1.xaml" TargetPath="Themes\Dark.Accent1.xaml">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <SubType>Designer</SubType>
+            <Generator></Generator>
+        </Content>
+        <Content Include="Appearance\Themes\Dark.Accent2.xaml" TargetPath="Themes\Dark.Accent2.xaml">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <SubType>Designer</SubType>
+            <Generator></Generator>
+        </Content>
+        <Content Include="Appearance\Themes\Light.Accent1.xaml" TargetPath="Themes\Light.Accent1.xaml">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <SubType>Designer</SubType>
+            <Generator></Generator>
+        </Content>
+        <Content Include="Appearance\Themes\Light.Accent2.xaml" TargetPath="Themes\Light.Accent2.xaml">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <SubType>Designer</SubType>
+            <Generator></Generator>
+        </Content>
+    </ItemGroup>
     <ItemGroup>
         <PackageReference Include="Lextm.SharpSnmpLib" Version="12.5.9" />
         <PackageReference Include="MahApps.Metro" Version="3.0.0" />

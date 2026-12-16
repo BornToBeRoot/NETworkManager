@@ -1,4 +1,5 @@
 ﻿using Dragablz;
+using NETworkManager.Appearance;
 using NETworkManager.Localization;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;

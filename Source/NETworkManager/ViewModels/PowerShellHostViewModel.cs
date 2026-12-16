@@ -1,6 +1,7 @@
 using Dragablz;
 using log4net;
 using MahApps.Metro.Controls;
+using NETworkManager.Appearance;
 using NETworkManager.Controls;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;

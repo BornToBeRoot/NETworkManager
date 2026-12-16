@@ -7,7 +7,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Media;
 
-namespace NETworkManager.Settings;
+namespace NETworkManager.Appearance;
 
 /// <summary>
 ///     Additional themes (Black, Midnight, Steel, Indigo) and accents (Sky, Ocean, ...) of the application, in addition

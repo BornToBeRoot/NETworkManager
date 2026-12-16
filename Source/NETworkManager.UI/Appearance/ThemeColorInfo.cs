@@ -1,4 +1,4 @@
-﻿namespace NETworkManager.Models.Appearance;
+﻿namespace NETworkManager.Appearance;
 
 /// <summary>
 ///     Class contains information's about MahApps.Metro themes.
