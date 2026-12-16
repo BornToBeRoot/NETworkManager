@@ -1,4 +1,5 @@
-﻿using NETworkManager.ViewModels;
+﻿using NETworkManager.Utilities.WPF;
+using NETworkManager.ViewModels;
 using System;
 using System.Windows;
 using System.Windows.Threading;

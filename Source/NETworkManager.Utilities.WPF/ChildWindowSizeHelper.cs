@@ -1,7 +1,7 @@
 ﻿using System.Windows;
 using MahApps.Metro.Controls;
 
-namespace NETworkManager;
+namespace NETworkManager.Utilities.WPF;
 
 /// <summary>
 ///     Size of a dialog relative to its parent window (85 %, limited by ChildWindowMaxWidth / -Height of the dialog),

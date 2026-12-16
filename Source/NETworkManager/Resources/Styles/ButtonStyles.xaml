@@ -1,7 +1,7 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
-                    xmlns:networkManager="clr-namespace:NETworkManager">
+                    xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.Utilities.WPF">
     <!--
         Buttons: primary (HighlightedButton, accent fill), secondary (DefaultButton, ImageWithTextButton: subtle fill of
         the theme foreground, no border) and icon-only (ImageButton: transparent until the mouse is over it). The
@@ -21,9 +21,9 @@
                 SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
             <Grid Style="{StaticResource ClippedContent}">
                 <Border x:Name="MouseOverOverlay" Opacity="0" IsHitTestVisible="False"
-                        Background="{TemplateBinding networkManager:ButtonHelper.MouseOverOverlay}" />
+                        Background="{TemplateBinding wpfHelpers:ButtonHelper.MouseOverOverlay}" />
                 <Border x:Name="PressedOverlay" Opacity="0" IsHitTestVisible="False"
-                        Background="{TemplateBinding networkManager:ButtonHelper.PressedOverlay}" />
+                        Background="{TemplateBinding wpfHelpers:ButtonHelper.PressedOverlay}" />
                 <mah:ContentControlEx x:Name="PART_ContentPresenter"
                                       Padding="{TemplateBinding Padding}"
                                       HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -87,8 +87,8 @@
         <Setter Property="mah:ControlsHelper.CornerRadius" Value="{StaticResource CornerRadius.Control}" />
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual.Ring}" />
         <Setter Property="Template" Value="{StaticResource DefaultButtonTemplate}" />
-        <Setter Property="networkManager:ButtonHelper.MouseOverOverlay" Value="{DynamicResource Brushes.Button.MouseOverOverlay}" />
-        <Setter Property="networkManager:ButtonHelper.PressedOverlay" Value="{DynamicResource Brushes.Control.PressedOverlay}" />
+        <Setter Property="wpfHelpers:ButtonHelper.MouseOverOverlay" Value="{DynamicResource Brushes.Button.MouseOverOverlay}" />
+        <Setter Property="wpfHelpers:ButtonHelper.PressedOverlay" Value="{DynamicResource Brushes.Control.PressedOverlay}" />
         <Style.Triggers>
             <!-- Disabled: keep the background (also of HighlightedButton) and the foreground (MahApps Flat sets Gray2),
                  dim the button instead, like the inputs -->
@@ -110,8 +110,8 @@
     <!-- Accent: switches to Accent2 / Accent3 (no layers) -->
     <Style x:Key="HighlightedButton" TargetType="{x:Type Button}" BasedOn="{StaticResource DefaultButton}">
         <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Accent}" />
-        <Setter Property="networkManager:ButtonHelper.MouseOverOverlay" Value="Transparent" />
-        <Setter Property="networkManager:ButtonHelper.PressedOverlay" Value="Transparent" />
+        <Setter Property="wpfHelpers:ButtonHelper.MouseOverOverlay" Value="Transparent" />
+        <Setter Property="wpfHelpers:ButtonHelper.PressedOverlay" Value="Transparent" />
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter Property="Background" Value="{DynamicResource MahApps.Brushes.Accent2}" />
@@ -133,7 +133,7 @@
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         <Setter Property="Background" Value="Transparent" />
         <!-- Transparent until the mouse is over it: 8 % layer, about 12 % pressed -->
-        <Setter Property="networkManager:ButtonHelper.MouseOverOverlay" Value="{DynamicResource Brushes.Control.MouseOver}" />
+        <Setter Property="wpfHelpers:ButtonHelper.MouseOverOverlay" Value="{DynamicResource Brushes.Control.MouseOver}" />
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter Property="Background" Value="Transparent" />

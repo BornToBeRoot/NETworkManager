@@ -1,7 +1,7 @@
 ﻿using System.Windows;
 using System.Windows.Media;
 
-namespace NETworkManager;
+namespace NETworkManager.Utilities.WPF;
 
 /// <summary>
 /// Attached properties for the button template of <c>DefaultButton</c> (ButtonStyles.xaml): the layers above the
