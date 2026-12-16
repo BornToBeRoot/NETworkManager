@@ -6,6 +6,7 @@ using NETworkManager.Models.Lookup;
 using NETworkManager.Models.Network;
 using NETworkManager.Models.RDAP;
 using NETworkManager.Models.RunCommand;
+using NETworkManager.Navigation;
 using NETworkManager.Profiles;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;

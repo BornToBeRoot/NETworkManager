@@ -5,6 +5,7 @@ using NETworkManager.Controls;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.WebConsole;
+using NETworkManager.Navigation;
 using NETworkManager.Profiles;
 using NETworkManager.Profiles.Application;
 using NETworkManager.Settings;

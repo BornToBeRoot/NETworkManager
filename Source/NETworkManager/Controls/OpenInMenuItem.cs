@@ -8,6 +8,7 @@ using NETworkManager.Localization;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.RDAP;
+using NETworkManager.Navigation;
 using NETworkManager.Settings;
 
 namespace NETworkManager.Controls;

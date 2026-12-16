@@ -4,6 +4,7 @@ using NETworkManager.Controls;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models.Export;
 using NETworkManager.Models.Network;
+using NETworkManager.Navigation;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
 using NETworkManager.Utilities.WPF;

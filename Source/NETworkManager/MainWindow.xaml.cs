@@ -6,6 +6,7 @@ using NETworkManager.Localization;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.Network;
+using NETworkManager.Navigation;
 using NETworkManager.Profiles;
 using NETworkManager.Settings;
 using NETworkManager.Update;

@@ -1,4 +1,4 @@
-﻿namespace NETworkManager;
+﻿namespace NETworkManager.Navigation;
 
 /// <summary>
 ///     Application view that can handle an <see cref="ApplicationRequest" /> with a target or a profile (e.g. open a new

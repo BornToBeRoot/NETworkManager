@@ -1,4 +1,5 @@
 ﻿using NETworkManager.Models.Lookup;
+using NETworkManager.Navigation;
 using NETworkManager.ViewModels;
 
 namespace NETworkManager.Views;

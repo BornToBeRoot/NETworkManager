@@ -5,6 +5,7 @@ using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.Export;
 using NETworkManager.Models.RDAP;
+using NETworkManager.Navigation;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
 using NETworkManager.Validators;

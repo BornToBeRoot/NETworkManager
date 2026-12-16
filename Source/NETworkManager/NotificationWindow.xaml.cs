@@ -1,6 +1,7 @@
 using NETworkManager.Controls;
 using NETworkManager.Localization;
 using NETworkManager.Models;
+using NETworkManager.Navigation;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
 using NETworkManager.Utilities.WPF;

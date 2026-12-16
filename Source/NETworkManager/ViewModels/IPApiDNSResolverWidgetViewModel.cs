@@ -8,6 +8,7 @@ using NETworkManager.Localization.Resources;
 using NETworkManager.Localization;
 using NETworkManager.Models;
 using NETworkManager.Models.IPApi;
+using NETworkManager.Navigation;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
 

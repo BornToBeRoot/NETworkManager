@@ -6,7 +6,7 @@ using NETworkManager.Models.Network;
 using NETworkManager.Models.RDAP;
 using NETworkManager.Profiles;
 
-namespace NETworkManager;
+namespace NETworkManager.Navigation;
 
 /// <summary>
 ///     Request to open an application (tool), optionally with a target or a profile, e.g. from the run command or from

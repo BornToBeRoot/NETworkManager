@@ -4,6 +4,7 @@ using System.Windows.Input;
 using NETworkManager.Localization;
 using NETworkManager.Models;
 using NETworkManager.Models.Network;
+using NETworkManager.Navigation;
 using NETworkManager.Utilities;
 
 namespace NETworkManager.ViewModels;

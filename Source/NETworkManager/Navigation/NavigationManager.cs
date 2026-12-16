@@ -1,7 +1,7 @@
 ﻿using NETworkManager.Models;
 using System;
 
-namespace NETworkManager;
+namespace NETworkManager.Navigation;
 
 /// <summary>
 ///     Navigation between the applications (tools) and the settings. The main window handles the requests.
