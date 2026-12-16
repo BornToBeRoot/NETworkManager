@@ -16,7 +16,7 @@
              xmlns:profiles="clr-namespace:NETworkManager.Profiles;assembly=NETworkManager.Profiles"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.Utilities.WPF"
              xmlns:networkManager="clr-namespace:NETworkManager"
-             xmlns:hostControls="clr-namespace:NETworkManager.Views.Controls"
+             xmlns:appControls="clr-namespace:NETworkManager.Controls"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:SNMPHostViewModel}">
     <UserControl.Resources>
         <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
@@ -169,7 +169,7 @@
         <GridSplitter Grid.Column="1" Grid.Row="0"
                       Focusable="False"
                       Style="{StaticResource VerticalGapGridSplitter}" />
-        <hostControls:ProfileExpanderPanel Grid.Column="2" Grid.Row="0"
+        <appControls:ProfileExpanderPanel Grid.Column="2" Grid.Row="0"
                                             ProfileItemTemplate="{StaticResource ResourceKey=SNMPProfileItemTemplate}"
                                             ProfileContextMenuExtraItems="{StaticResource ResourceKey=SNMPProfileContextMenuExtraItems}"
                                             RunProfileCommand="{Binding Path=AddTabProfileCommand}" />

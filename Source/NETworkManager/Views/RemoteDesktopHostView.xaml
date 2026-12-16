@@ -17,7 +17,6 @@
              xmlns:profiles="clr-namespace:NETworkManager.Profiles;assembly=NETworkManager.Profiles"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.Utilities.WPF"
              xmlns:networkManager="clr-namespace:NETworkManager"
-             xmlns:hostControls="clr-namespace:NETworkManager.Views.Controls"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:RemoteDesktopHostViewModel}">
     <UserControl.Resources>
         <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
@@ -353,7 +352,7 @@
         <GridSplitter Grid.Column="1" Grid.Row="0"
                       Focusable="False"
                       Style="{StaticResource VerticalGapGridSplitter}" />
-        <hostControls:ProfileExpanderPanel Grid.Column="2" Grid.Row="0"
+        <internalControls:ProfileExpanderPanel Grid.Column="2" Grid.Row="0"
                                             ProfileItemTemplate="{StaticResource ResourceKey=RemoteDesktopProfileItemTemplate}"
                                             ProfileContextMenuExtraItems="{StaticResource ResourceKey=RemoteDesktopProfileContextMenuExtraItems}"
                                             RunProfileCommand="{Binding Path=ConnectProfileCommand}" />

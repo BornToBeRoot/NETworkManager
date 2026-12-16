@@ -4,7 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
-namespace NETworkManager.Views.Controls;
+namespace NETworkManager.Controls;
 
 /// <summary>
 ///     Reusable profile panel (search, tag filter, group list) shared by every tool view that hosts profiles.

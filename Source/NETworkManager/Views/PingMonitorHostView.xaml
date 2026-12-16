@@ -17,7 +17,7 @@
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.Utilities.WPF"
              xmlns:utilities="clr-namespace:NETworkManager.Utilities;assembly=NETworkManager.Utilities"
              xmlns:networkManager="clr-namespace:NETworkManager"
-             xmlns:hostControls="clr-namespace:NETworkManager.Views.Controls"
+             xmlns:appControls="clr-namespace:NETworkManager.Controls"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:PingMonitorHostViewModel}">
     <UserControl.Resources>
         <converters:BooleanReverseConverter x:Key="BooleanReverseConverter" />
@@ -745,7 +745,7 @@
         <GridSplitter Grid.Column="1" Grid.Row="0"
                       Focusable="False"
                       Style="{StaticResource VerticalGapGridSplitter}" />
-        <hostControls:ProfileExpanderPanel Grid.Column="2" Grid.Row="0"
+        <appControls:ProfileExpanderPanel Grid.Column="2" Grid.Row="0"
                                            ProfileItemTemplate="{StaticResource ResourceKey=PingMonitorProfileItemTemplate}"
                                            ProfileContextMenuExtraItems="{StaticResource ResourceKey=PingMonitorProfileContextMenuExtraItems}"
                                            RunProfileCommand="{Binding Path=PingProfileCommand}" />

@@ -87,7 +87,7 @@ public class PowerShellHostViewModel : ProfileHostViewModelBase
 
     /// <summary>
     /// Gets or sets a value indicating whether the profile context menu is open. Bound to
-    /// <see cref="Views.Controls.ProfileExpanderPanel.ProfileContextMenuIsOpen"/> so <see cref="FocusEmbeddedWindow"/>
+    /// <see cref="Controls.ProfileExpanderPanel.ProfileContextMenuIsOpen"/> so <see cref="FocusEmbeddedWindow"/>
     /// can avoid stealing focus while it is open.
     /// </summary>
     public bool ProfileContextMenuIsOpen

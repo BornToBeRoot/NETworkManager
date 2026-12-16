@@ -17,7 +17,6 @@
              xmlns:profiles="clr-namespace:NETworkManager.Profiles;assembly=NETworkManager.Profiles"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.Utilities.WPF"
              xmlns:networkManager="clr-namespace:NETworkManager"
-             xmlns:hostControls="clr-namespace:NETworkManager.Views.Controls"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:TigerVNCHostViewModel}">
     <UserControl.Resources>
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
@@ -246,7 +245,7 @@
             <GridSplitter Grid.Column="1" Grid.Row="0"
                           Focusable="False"
                           Style="{StaticResource VerticalGapGridSplitter}" />
-            <hostControls:ProfileExpanderPanel Grid.Column="2" Grid.Row="0"
+            <internalControls:ProfileExpanderPanel Grid.Column="2" Grid.Row="0"
                                                 ProfileItemTemplate="{StaticResource ResourceKey=TigerVNCProfileItemTemplate}"
                                                 ProfileContextMenuExtraItems="{StaticResource ResourceKey=TigerVNCProfileContextMenuExtraItems}"
                                                 RunProfileCommand="{Binding Path=ConnectProfileCommand}" />

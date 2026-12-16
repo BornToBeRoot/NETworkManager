@@ -1,4 +1,4 @@
-<UserControl x:Class="NETworkManager.Views.Controls.ProfileExpanderPanel"
+<UserControl x:Class="NETworkManager.Controls.ProfileExpanderPanel"
              x:Name="This"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
