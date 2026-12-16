@@ -8,6 +8,7 @@
              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.Converters"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Settings"
+             xmlns:settingsViews="clr-namespace:NETworkManager.Settings"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.Utilities.WPF"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:SettingsViewModel}">
@@ -98,7 +99,7 @@
                                                     </Rectangle.Style>
                                                 </Rectangle>
                                                 <TextBlock Grid.Column="1"
-                                                           Text="{Binding (settings:SettingsViewInfo.Name), Converter={StaticResource SettingsNameToTranslatedStringConverter}}">
+                                                           Text="{Binding (settingsViews:SettingsViewInfo.Name), Converter={StaticResource SettingsNameToTranslatedStringConverter}}">
                                                     <TextBlock.Style>
                                                         <Style TargetType="{x:Type TextBlock}">
                                                             <Setter Property="Foreground"

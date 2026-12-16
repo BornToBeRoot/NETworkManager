@@ -19,6 +19,7 @@
                                xmlns:interactivity="http://schemas.microsoft.com/xaml/behaviors"
                                xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
                                xmlns:profiles="clr-namespace:NETworkManager.Profiles;assembly=NETworkManager.Profiles"
+                               xmlns:profileViews="clr-namespace:NETworkManager.Profiles"
                                xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"                               
                                TitleBarCloseButtonCommand="{Binding CancelCommand}"
                                Style="{StaticResource DefaultChildWindow}"
@@ -1062,7 +1063,7 @@
                                         </Rectangle.Style>
                                     </Rectangle>
                                     <TextBlock Grid.Column="1"
-                                               Text="{Binding (profiles:ProfileViewInfo.Name), Converter={StaticResource ProfileNameToTranslatedStringConverter}}">
+                                               Text="{Binding (profileViews:ProfileViewInfo.Name), Converter={StaticResource ProfileNameToTranslatedStringConverter}}">
                                         <TextBlock.Style>
                                             <Style TargetType="{x:Type TextBlock}">
                                                 <Setter Property="Foreground"
@@ -1099,55 +1100,55 @@
                                                     </Setter.Value>
                                                 </Setter>
                                                 <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.General}">
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.General}">
                                                         <Setter Property="ContentTemplate" Value="{StaticResource PageErrorTemplate.General}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.NetworkInterface}">
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.NetworkInterface}">
                                                         <Setter Property="ContentTemplate" Value="{StaticResource PageErrorTemplate.NetworkInterface}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.IPScanner}">
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.IPScanner}">
                                                         <Setter Property="ContentTemplate" Value="{StaticResource PageErrorTemplate.IPScanner}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.PortScanner}">
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.PortScanner}">
                                                         <Setter Property="ContentTemplate" Value="{StaticResource PageErrorTemplate.PortScanner}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.PingMonitor}">
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.PingMonitor}">
                                                         <Setter Property="ContentTemplate" Value="{StaticResource PageErrorTemplate.PingMonitor}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.Traceroute}">
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.Traceroute}">
                                                         <Setter Property="ContentTemplate" Value="{StaticResource PageErrorTemplate.Traceroute}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.DNSLookup}">
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.DNSLookup}">
                                                         <Setter Property="ContentTemplate" Value="{StaticResource PageErrorTemplate.DNSLookup}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.RemoteDesktop}">
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.RemoteDesktop}">
                                                         <Setter Property="ContentTemplate" Value="{StaticResource PageErrorTemplate.RemoteDesktop}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.PowerShell}">
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.PowerShell}">
                                                         <Setter Property="ContentTemplate" Value="{StaticResource PageErrorTemplate.PowerShell}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.PuTTY}">
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.PuTTY}">
                                                         <Setter Property="ContentTemplate" Value="{StaticResource PageErrorTemplate.PuTTY}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.TigerVNC}">
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.TigerVNC}">
                                                         <Setter Property="ContentTemplate" Value="{StaticResource PageErrorTemplate.TigerVNC}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.WebConsole}">
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.WebConsole}">
                                                         <Setter Property="ContentTemplate" Value="{StaticResource PageErrorTemplate.WebConsole}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.SNMP}">
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.SNMP}">
                                                         <Setter Property="ContentTemplate" Value="{StaticResource PageErrorTemplate.SNMP}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.WakeOnLAN}">
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.WakeOnLAN}">
                                                         <Setter Property="ContentTemplate" Value="{StaticResource PageErrorTemplate.WakeOnLAN}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.RDAP}">
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.RDAP}">
                                                         <Setter Property="ContentTemplate" Value="{StaticResource PageErrorTemplate.RDAP}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.Whois}">
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.Whois}">
                                                         <Setter Property="ContentTemplate" Value="{StaticResource PageErrorTemplate.Whois}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.IPGeolocation}">
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}" Value="{x:Static profiles:ProfileName.IPGeolocation}">
                                                         <Setter Property="ContentTemplate" Value="{StaticResource PageErrorTemplate.IPGeolocation}" />
                                                     </DataTrigger>
                                                 </Style.Triggers>
@@ -1159,86 +1160,86 @@
                                             <Style TargetType="{x:Type CheckBox}"
                                                    BasedOn="{StaticResource DefaultCheckBox}">
                                                 <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}"
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}"
                                                                  Value="{x:Static profiles:ProfileName.General}">
                                                         <Setter Property="Visibility" Value="Hidden" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}"
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}"
                                                                  Value="{x:Static profiles:ProfileName.NetworkInterface}">
                                                         <Setter Property="IsChecked"
                                                                 Value="{Binding DataContext.NetworkInterface_Enabled, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:ChildWindow}}}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}"
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}"
                                                                  Value="{x:Static profiles:ProfileName.IPScanner}">
                                                         <Setter Property="IsChecked"
                                                                 Value="{Binding DataContext.IPScanner_Enabled, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:ChildWindow}}}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}"
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}"
                                                                  Value="{x:Static profiles:ProfileName.PortScanner}">
                                                         <Setter Property="IsChecked"
                                                                 Value="{Binding DataContext.PortScanner_Enabled, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:ChildWindow}}}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}"
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}"
                                                                  Value="{x:Static profiles:ProfileName.PingMonitor}">
                                                         <Setter Property="IsChecked"
                                                                 Value="{Binding DataContext.PingMonitor_Enabled, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:ChildWindow}}}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}"
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}"
                                                                  Value="{x:Static profiles:ProfileName.Traceroute}">
                                                         <Setter Property="IsChecked"
                                                                 Value="{Binding DataContext.Traceroute_Enabled, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:ChildWindow}}}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}"
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}"
                                                                  Value="{x:Static profiles:ProfileName.DNSLookup}">
                                                         <Setter Property="IsChecked"
                                                                 Value="{Binding DataContext.DNSLookup_Enabled, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:ChildWindow}}}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}"
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}"
                                                                  Value="{x:Static profiles:ProfileName.RemoteDesktop}">
                                                         <Setter Property="IsChecked"
                                                                 Value="{Binding DataContext.RemoteDesktop_Enabled, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:ChildWindow}}}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}"
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}"
                                                                  Value="{x:Static profiles:ProfileName.PowerShell}">
                                                         <Setter Property="IsChecked"
                                                                 Value="{Binding DataContext.PowerShell_Enabled, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:ChildWindow}}}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}"
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}"
                                                                  Value="{x:Static profiles:ProfileName.PuTTY}">
                                                         <Setter Property="IsChecked"
                                                                 Value="{Binding DataContext.PuTTY_Enabled, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:ChildWindow}}}" />
                                                     </DataTrigger>                                                    
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}"
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}"
                                                                  Value="{x:Static profiles:ProfileName.TigerVNC}">
                                                         <Setter Property="IsChecked"
                                                                 Value="{Binding DataContext.TigerVNC_Enabled, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:ChildWindow}}}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}"
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}"
                                                                  Value="{x:Static profiles:ProfileName.WebConsole}">
                                                         <Setter Property="IsChecked"
                                                                 Value="{Binding DataContext.WebConsole_Enabled, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:ChildWindow}}}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}"
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}"
                                                                  Value="{x:Static profiles:ProfileName.SNMP}">
                                                         <Setter Property="IsChecked"
                                                                 Value="{Binding DataContext.SNMP_Enabled, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:ChildWindow}}}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}"
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}"
                                                                  Value="{x:Static profiles:ProfileName.WakeOnLAN}">
                                                         <Setter Property="IsChecked"
                                                                 Value="{Binding DataContext.WakeOnLAN_Enabled, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:ChildWindow}}}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}"
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}"
                                                                  Value="{x:Static profiles:ProfileName.RDAP}">
                                                         <Setter Property="IsChecked"
                                                                 Value="{Binding DataContext.RDAP_Enabled, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:ChildWindow}}}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}"
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}"
                                                                  Value="{x:Static profiles:ProfileName.Whois}">
                                                         <Setter Property="IsChecked"
                                                                 Value="{Binding DataContext.Whois_Enabled, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:ChildWindow}}}" />
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding (profiles:ProfileViewInfo.Name)}"
+                                                    <DataTrigger Binding="{Binding (profileViews:ProfileViewInfo.Name)}"
                                                                  Value="{x:Static profiles:ProfileName.IPGeolocation}">
                                                         <Setter Property="IsChecked"
                                                                 Value="{Binding DataContext.IPGeolocation_Enabled, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:ChildWindow}}}" />
