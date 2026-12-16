@@ -474,6 +474,10 @@
                                      mah:TextBoxHelper.ClearTextButton="True"
                                      CommandManager.PreviewExecuted="TextBoxApplicationSearch_OnPreviewExecuted"
                                      Margin="10,0,0,0">
+                                <TextBox.Resources>
+                                    <!-- MahApps.Metro 3 sets this border thickness while the input has the focus -->
+                                    <Thickness x:Key="TextControlBorderThemeThicknessFocused">0</Thickness>
+                                </TextBox.Resources>
                                 <TextBox.ContextMenu>
                                     <!-- Disable context menu -->
                                     <ContextMenu Visibility="Collapsed" />

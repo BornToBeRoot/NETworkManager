@@ -113,6 +113,10 @@
                          PreviewKeyDown="TextBoxInput_OnPreviewKeyDown">
                     <TextBox.Style>
                         <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource DefaultTextBox}">
+                            <Style.Resources>
+                                <!-- MahApps.Metro 3 sets this border thickness while the input has the focus -->
+                                <Thickness x:Key="TextControlBorderThemeThicknessFocused">0</Thickness>
+                            </Style.Resources>
                             <Setter Property="BorderThickness" Value="0" />
                             <Setter Property="Background" Value="Transparent" />
                             <!-- Clear button only with text, like the search -->
