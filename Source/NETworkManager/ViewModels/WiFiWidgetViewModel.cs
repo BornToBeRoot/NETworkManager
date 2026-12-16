@@ -6,6 +6,7 @@ using System.Windows.Input;
 using LiveChartsCore;
 using LiveChartsCore.Kernel.Sketches;
 using log4net;
+using NETworkManager.Charts;
 using NETworkManager.Controls;
 using NETworkManager.Converters;
 using NETworkManager.Localization.Resources;

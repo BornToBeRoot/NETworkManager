@@ -7,6 +7,7 @@ using LiveChartsCore.Kernel;
 using LiveChartsCore.Kernel.Sketches;
 using LiveChartsCore.SkiaSharpView;
 using LiveChartsCore.SkiaSharpView.Painting;
+using NETworkManager.Charts;
 using NETworkManager.Converters;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models.Network;

@@ -9,6 +9,7 @@ using LiveChartsCore.Drawing;
 using LiveChartsCore.Kernel.Sketches;
 using LiveChartsCore.SkiaSharpView;
 using log4net;
+using NETworkManager.Charts;
 using NETworkManager.Controls;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Localization;

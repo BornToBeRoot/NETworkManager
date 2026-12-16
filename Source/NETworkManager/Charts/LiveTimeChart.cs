@@ -6,7 +6,7 @@ using LiveChartsCore.Drawing;
 using LiveChartsCore.Kernel.Sketches;
 using LiveChartsCore.SkiaSharpView;
 
-namespace NETworkManager;
+namespace NETworkManager.Charts;
 
 /// <summary>
 /// Small line chart of live values in a time window up to now (e.g. the latency of the last minute in the dashboard):

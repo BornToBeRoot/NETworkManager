@@ -1,7 +1,7 @@
 using System;
 using LiveChartsCore.Defaults;
 
-namespace NETworkManager;
+namespace NETworkManager.Charts;
 
 /// <summary>
 /// Point of the signal chart of the WiFi widget: the signal quality (0 - 100 %, the Y value) and the signal strength

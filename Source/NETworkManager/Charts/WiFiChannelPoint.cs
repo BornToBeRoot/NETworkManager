@@ -1,6 +1,6 @@
 using NETworkManager.Models.Network;
 
-namespace NETworkManager.Controls;
+namespace NETworkManager.Charts;
 
 /// <summary>
 ///     A single data point of a Wi-Fi channel chart series. The X coordinate is expressed in

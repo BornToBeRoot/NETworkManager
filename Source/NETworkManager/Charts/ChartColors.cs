@@ -7,7 +7,7 @@ using LiveChartsCore.SkiaSharpView.Painting.Effects;
 using NETworkManager.Settings;
 using SkiaSharp;
 
-namespace NETworkManager;
+namespace NETworkManager.Charts;
 
 /// <summary>
 /// Colors of the charts and maps (Ping Monitor, bandwidth of the Network Interface, speed test, WiFi channels,
