@@ -5,11 +5,11 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
-             xmlns:network="clr-namespace:NETworkManager.Models.Network;assembly=NETworkManager.Models"
+             xmlns:network="clr-namespace:NETworkManager.Models.Network;assembly=NETworkManager.Core"
              xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.UI"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
-             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
+             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:SNMPSettingsViewModel}">
     <UserControl.Resources>
         <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />

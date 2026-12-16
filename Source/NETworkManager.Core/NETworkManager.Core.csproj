@@ -1,0 +1,254 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <ProjectGuid>{8A2859DC-38B6-4E9D-A6B2-1828DC6641B3}</ProjectGuid>
+        <OutputType>Library</OutputType>
+        <!-- Folders by area (e.g. Models/, Settings/), the namespace follows the folder (e.g. NETworkManager.Models) -->
+        <RootNamespace>NETworkManager</RootNamespace>
+        <AssemblyName>NETworkManager.Core</AssemblyName>
+        <!-- Windows SDK version as TargetPlatformVersion instead of in the TFM (net10.0-windows10.0.22621.0), otherwise
+             Dependabot can't update the NuGet packages (https://github.com/dependabot/dependabot-core/issues/13278) -->
+        <TargetFramework>net10.0-windows</TargetFramework>
+        <TargetPlatformIdentifier>Windows</TargetPlatformIdentifier>
+        <TargetPlatformVersion>10.0.22621.0</TargetPlatformVersion>
+        <SelfContained>false</SelfContained>
+        <CsWinRTWindowsMetadata>sdk</CsWinRTWindowsMetadata>
+        <UseWPF>true</UseWPF>
+        <UseWindowsForms>true</UseWindowsForms>
+        <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+        <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+        <NoWarn>1701;1702;CA1712</NoWarn>
+    </PropertyGroup>
+    <ItemGroup>
+        <Compile Include="..\GlobalAssemblyInfo.cs" Link="Properties\GlobalAssemblyInfo.cs" />
+    </ItemGroup>
+    <ItemGroup>
+        <PackageReference Include="DnsClient" Version="1.8.0" />
+        <PackageReference Include="IPNetwork2" Version="5.0.2" />
+        <PackageReference Include="Lextm.SharpSnmpLib" Version="12.5.9" />
+        <PackageReference Include="log4net" Version="3.6.0" />
+        <PackageReference Include="MahApps.Metro" Version="3.0.0" />
+        <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
+        <PackageReference Include="Microsoft.Windows.CsWinRT" Version="2.3.1" />
+        <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+        <PackageReference Include="Octokit" Version="14.0.0" />
+        <PackageReference Include="Microsoft.PowerShell.SDK" Version="7.6.11" />
+        <!-- Microsoft.PowerShell.SDK pulls in 10.0.10 of these packages, which has known vulnerabilities (NuGet audit
+             NU1902 / NU1903). The application uses the copies of the Windows Desktop runtime anyway, but referencing the
+             patched versions keeps the dependency graph clean. Can be removed once the PowerShell SDK references them. -->
+        <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />
+        <PackageReference Include="System.Security.Cryptography.Xml" Version="11.0.1" />
+    </ItemGroup>
+
+    <!-- Documentation -->
+    <ItemGroup>
+        <None Remove="Documentation\Licenses\AirspaceFixer.txt" />
+        <None Remove="Documentation\Licenses\AirspaceFixerDotNet.txt" />
+        <None Remove="Documentation\Licenses\ControlzEx.txt" />
+        <None Remove="Documentation\Licenses\DnsClient.NET.txt" />
+        <None Remove="Documentation\Licenses\Dragablz.txt" />
+        <None Remove="Documentation\Licenses\GongSolutions.Wpf.DragDrop.txt" />
+        <None Remove="Documentation\Licenses\IPNetwork.txt" />
+        <None Remove="Documentation\Licenses\LiveCharts2.txt" />
+        <None Remove="Documentation\Licenses\Lucide.txt" />
+        <None Remove="Documentation\Licenses\MahApps.Metro.txt" />
+        <None Remove="Documentation\Licenses\Microsoft.PowerShell.SDK.txt" />
+        <None Remove="Documentation\Licenses\Microsoft.Web.WebView2.txt" />
+        <None Remove="Documentation\Licenses\Microsoft.Windows.CsWinRT.txt" />
+        <None Remove="Documentation\Licenses\Microsoft.Xaml.Behaviors.Wpf.txt" />
+        <None Remove="Documentation\Licenses\NETworkManager.txt" />
+        <None Remove="Documentation\Licenses\Newtonsoft.Json.txt" />
+        <None Remove="Documentation\Licenses\Octokit.txt" />
+        <None Remove="Documentation\Licenses\PSDiscoveryProtocol.txt" />
+        <None Remove="Documentation\Licenses\SharpSnmpLib.txt" />
+        <None Remove="Documentation\Licenses\log4net.txt" />
+        <None Remove="Documentation\Licenses\nulastudio.NetBeauty.txt" />
+    </ItemGroup>
+    <ItemGroup>
+        <Content Include="Documentation\Licenses\AirspaceFixer.txt" TargetPath="Licenses\AirspaceFixer.txt">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="Documentation\Licenses\AirspaceFixerDotNet.txt" TargetPath="Licenses\AirspaceFixerDotNet.txt">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="Documentation\Licenses\ControlzEx.txt" TargetPath="Licenses\ControlzEx.txt">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="Documentation\Licenses\DnsClient.NET.txt" TargetPath="Licenses\DnsClient.NET.txt">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="Documentation\Licenses\Dragablz.txt" TargetPath="Licenses\Dragablz.txt">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="Documentation\Licenses\GongSolutions.Wpf.DragDrop.txt" TargetPath="Licenses\GongSolutions.Wpf.DragDrop.txt">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="Documentation\Licenses\IPNetwork.txt" TargetPath="Licenses\IPNetwork.txt">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="Documentation\Licenses\LiveCharts2.txt" TargetPath="Licenses\LiveCharts2.txt">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="Documentation\Licenses\Lucide.txt" TargetPath="Licenses\Lucide.txt">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="Documentation\Licenses\MahApps.Metro.txt" TargetPath="Licenses\MahApps.Metro.txt">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="Documentation\Licenses\Microsoft.PowerShell.SDK.txt" TargetPath="Licenses\Microsoft.PowerShell.SDK.txt">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="Documentation\Licenses\Microsoft.Web.WebView2.txt" TargetPath="Licenses\Microsoft.Web.WebView2.txt">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="Documentation\Licenses\Microsoft.Windows.CsWinRT.txt" TargetPath="Licenses\Microsoft.Windows.CsWinRT.txt">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="Documentation\Licenses\Microsoft.Xaml.Behaviors.Wpf.txt" TargetPath="Licenses\Microsoft.Xaml.Behaviors.Wpf.txt">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="Documentation\Licenses\NETworkManager.txt" TargetPath="Licenses\NETworkManager.txt">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="Documentation\Licenses\Newtonsoft.Json.txt" TargetPath="Licenses\Newtonsoft.Json.txt">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="Documentation\Licenses\Octokit.txt" TargetPath="Licenses\Octokit.txt">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="Documentation\Licenses\PSDiscoveryProtocol.txt" TargetPath="Licenses\PSDiscoveryProtocol.txt">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="Documentation\Licenses\SharpSnmpLib.txt" TargetPath="Licenses\SharpSnmpLib.txt">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="Documentation\Licenses\log4net.txt" TargetPath="Licenses\log4net.txt">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="Documentation\Licenses\nulastudio.NetBeauty.txt" TargetPath="Licenses\nulastudio.NetBeauty.txt">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+    </ItemGroup>
+
+    <!-- Localization -->
+    <ItemGroup>
+        <None Remove="Localization\Resources\Flags\cs-CZ.png" />
+        <None Remove="Localization\Resources\Flags\de-DE.png" />
+        <None Remove="Localization\Resources\Flags\en-US.png" />
+        <None Remove="Localization\Resources\Flags\es-ES.png" />
+        <None Remove="Localization\Resources\Flags\fr-FR.png" />
+        <None Remove="Localization\Resources\Flags\hu-HU.png" />
+        <None Remove="Localization\Resources\Flags\it-IT.png" />
+        <None Remove="Localization\Resources\Flags\ja-JP.png" />
+        <None Remove="Localization\Resources\Flags\ko-KR.png" />
+        <None Remove="Localization\Resources\Flags\lb-LU.png" />
+        <None Remove="Localization\Resources\Flags\nl-NL.png" />
+        <None Remove="Localization\Resources\Flags\pl-PL.png" />
+        <None Remove="Localization\Resources\Flags\pt-BR.png" />
+        <None Remove="Localization\Resources\Flags\ru-RU.png" />
+        <None Remove="Localization\Resources\Flags\sl-SI.png" />
+        <None Remove="Localization\Resources\Flags\uk-UA.png" />
+        <None Remove="Localization\Resources\Flags\zh-CN.png" />
+        <None Remove="Localization\Resources\Flags\zh-TW.png" />
+    </ItemGroup>
+    <ItemGroup>
+        <Resource Include="Localization\Resources\Flags\cs-CZ.png" />
+        <Resource Include="Localization\Resources\Flags\de-DE.png" />
+        <Resource Include="Localization\Resources\Flags\en-US.png" />
+        <Resource Include="Localization\Resources\Flags\es-ES.png" />
+        <Resource Include="Localization\Resources\Flags\fr-FR.png" />
+        <Resource Include="Localization\Resources\Flags\hu-HU.png" />
+        <Resource Include="Localization\Resources\Flags\it-IT.png" />
+        <Resource Include="Localization\Resources\Flags\ja-JP.png" />
+        <Resource Include="Localization\Resources\Flags\ko-KR.png" />
+        <Resource Include="Localization\Resources\Flags\lb-LU.png" />
+        <Resource Include="Localization\Resources\Flags\nl-NL.png" />
+        <Resource Include="Localization\Resources\Flags\pl-PL.png" />
+        <Resource Include="Localization\Resources\Flags\pt-BR.png" />
+        <Resource Include="Localization\Resources\Flags\ru-RU.png" />
+        <Resource Include="Localization\Resources\Flags\sl-SI.png" />
+        <Resource Include="Localization\Resources\Flags\uk-UA.png" />
+        <Resource Include="Localization\Resources\Flags\zh-CN.png" />
+        <Resource Include="Localization\Resources\Flags\zh-TW.png" />
+    </ItemGroup>
+    <ItemGroup>
+        <Compile Update="Localization\Resources\StaticStrings.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>StaticStrings.resx</DependentUpon>
+        </Compile>
+        <Compile Update="Localization\Resources\Strings.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>Strings.resx</DependentUpon>
+        </Compile>
+    </ItemGroup>
+    <ItemGroup>
+        <EmbeddedResource Update="Localization\Resources\StaticStrings.resx">
+            <Generator>PublicResXFileCodeGenerator</Generator>
+            <LastGenOutput>StaticStrings.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <EmbeddedResource Update="Localization\Resources\Strings.resx">
+            <Generator>PublicResXFileCodeGenerator</Generator>
+            <LastGenOutput>Strings.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+    </ItemGroup>
+
+    <!-- Models -->
+    <ItemGroup>
+        <None Remove="Models\Resources\OUI.xml" />
+        <None Remove="Models\Resources\Ports.xml" />
+        <None Remove="Models\Resources\PSDiscoveryProtocol.psm1" />
+        <None Remove="Models\Resources\PublicSuffixList.dat" />
+        <None Remove="Models\Resources\RDAPStealthEndpoints.json" />
+        <None Remove="Models\Resources\WhoisServers.xml" />
+    </ItemGroup>
+    <ItemGroup>
+        <EmbeddedResource Include="Models\Resources\PSDiscoveryProtocol.psm1" />
+        <EmbeddedResource Include="Models\Resources\PublicSuffixList.dat" />
+        <EmbeddedResource Include="Models\Resources\RDAPStealthEndpoints.json" />
+    </ItemGroup>
+    <ItemGroup>
+        <Content Include="Models\Resources\OUI.xml" TargetPath="Resources\OUI.xml">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="Models\Resources\Ports.xml" TargetPath="Resources\Ports.xml">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="Models\Resources\WhoisServers.xml" TargetPath="Resources\WhoisServers.xml">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+    </ItemGroup>
+
+    <!-- Settings -->
+    <ItemGroup>
+        <Page Remove="Settings\Themes\Dark.Accent1.xaml" />
+        <Page Remove="Settings\Themes\Dark.Accent2.xaml" />
+        <Page Remove="Settings\Themes\Light.Accent1.xaml" />
+        <Page Remove="Settings\Themes\Light.Accent2.xaml" />
+    </ItemGroup>
+    <ItemGroup>
+        <Content Include="Settings\config.json.example" TargetPath="config.json.example">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="Settings\Themes\Dark.Accent1.xaml" TargetPath="Themes\Dark.Accent1.xaml">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <SubType>Designer</SubType>
+            <Generator></Generator>
+        </Content>
+        <Content Include="Settings\Themes\Dark.Accent2.xaml" TargetPath="Themes\Dark.Accent2.xaml">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <SubType>Designer</SubType>
+            <Generator></Generator>
+        </Content>
+        <Content Include="Settings\Themes\Light.Accent1.xaml" TargetPath="Themes\Light.Accent1.xaml">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <SubType>Designer</SubType>
+            <Generator></Generator>
+        </Content>
+        <Content Include="Settings\Themes\Light.Accent2.xaml" TargetPath="Themes\Light.Accent2.xaml">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <SubType>Designer</SubType>
+            <Generator></Generator>
+        </Content>
+    </ItemGroup>
+</Project>

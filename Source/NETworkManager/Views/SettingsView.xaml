@@ -7,10 +7,10 @@
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
-             xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Settings"
+             xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Core"
              xmlns:settingsViews="clr-namespace:NETworkManager.Settings"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
-             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
+             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:SettingsViewModel}">
     <UserControl.Resources>
         <converters:VisualToVisualBrushConverter x:Key="VisualToVisualBrushConverter" />

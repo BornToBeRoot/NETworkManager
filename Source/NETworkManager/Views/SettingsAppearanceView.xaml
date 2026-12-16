@@ -6,9 +6,9 @@
              xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
-             xmlns:appearance="clr-namespace:NETworkManager.Models.Appearance;assembly=NETworkManager.Models"
+             xmlns:appearance="clr-namespace:NETworkManager.Models.Appearance;assembly=NETworkManager.Core"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
-             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
+             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:SettingsAppearanceViewModel}">
     <UserControl.Resources>
         <converters:AccentToStringConverter x:Key="AccentToStringConverter" />

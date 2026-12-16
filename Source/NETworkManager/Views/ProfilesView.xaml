@@ -8,10 +8,10 @@
              xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
-             xmlns:profiles="clr-namespace:NETworkManager.Profiles;assembly=NETworkManager.Profiles"
+             xmlns:profiles="clr-namespace:NETworkManager.Profiles;assembly=NETworkManager.Core"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
-             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
-             xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Settings"
+             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
+             xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Core"
              xmlns:networkManager="clr-namespace:NETworkManager"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:ProfilesViewModel}">
     <UserControl.Resources>

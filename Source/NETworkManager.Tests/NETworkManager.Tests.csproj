@@ -22,8 +22,7 @@
         <PackageReference Include="xunit.v3" Version="4.0.4" />
     </ItemGroup>
     <ItemGroup>
-        <ProjectReference Include="..\NETworkManager.Models\NETworkManager.Models.csproj" />
-        <ProjectReference Include="..\NETworkManager.Profiles\NETworkManager.Profiles.csproj" />
+        <ProjectReference Include="..\NETworkManager.Core\NETworkManager.Core.csproj" />
         <ProjectReference Include="..\NETworkManager.UI\NETworkManager.UI.csproj" />
     </ItemGroup>
 </Project>

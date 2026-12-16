@@ -9,7 +9,7 @@
                        xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
                        xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
                        xmlns:networkManagerControls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
-                       xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Settings"
+                       xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Core"
                        xmlns:webview="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
                        mc:Ignorable="d" Loaded="UserControl_Loaded"
                        d:DataContext="{d:DesignInstance local:WebConsoleControl}">

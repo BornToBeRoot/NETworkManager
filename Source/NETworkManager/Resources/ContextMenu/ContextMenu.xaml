@@ -1,8 +1,8 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
-                    xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
-                    xmlns:models="clr-namespace:NETworkManager.Models;assembly=NETworkManager.Models">
+                    xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
+                    xmlns:models="clr-namespace:NETworkManager.Models;assembly=NETworkManager.Core">
     <ContextMenu x:Key="CutCopyPasteContextMenu" MinWidth="150">
         <MenuItem Header="{x:Static localization:Strings.Cut}" Command="Cut">
             <MenuItem.Icon>

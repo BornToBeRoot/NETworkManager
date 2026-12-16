@@ -1,5 +1,5 @@
 # Filepath in the resources
-[string]$OutFilePath = Join-Path -Path (Split-Path $PSScriptRoot -Parent) -ChildPath "Source\NETworkManager.Models\Resources\PublicSuffixList.dat"
+[string]$OutFilePath = Join-Path -Path (Split-Path $PSScriptRoot -Parent) -ChildPath "Source\NETworkManager.Core\Models\Resources\PublicSuffixList.dat"
 
 # Download the public suffix list (MPL 2.0) from publicsuffix.org
 $List = (Invoke-WebRequest -Uri "https://publicsuffix.org/list/public_suffix_list.dat").Content -split "[`r`n]+"
