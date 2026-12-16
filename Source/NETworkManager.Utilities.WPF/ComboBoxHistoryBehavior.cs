@@ -3,7 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
 
-namespace NETworkManager.Controls;
+namespace NETworkManager.Utilities.WPF;
 
 /// <summary>
 /// Attached property that keeps the text of an editable <see cref="ComboBox"/> that shows a history (e.g. the hosts of

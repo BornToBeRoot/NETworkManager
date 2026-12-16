@@ -1,7 +1,7 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
-                    xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
+                    xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.Utilities.WPF"
                     xmlns:utilities="clr-namespace:NETworkManager.Utilities;assembly=NETworkManager.Utilities"
                     xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.Converters">
 
@@ -170,9 +170,9 @@
         <Setter Property="mah:ControlsHelper.FocusBorderBrush" Value="{DynamicResource MahApps.Brushes.Gray5}" />
         <Setter Property="mah:ControlsHelper.MouseOverBorderBrush" Value="{DynamicResource Brushes.Control.Border.MouseOver}" />
         <Setter Property="Validation.ErrorTemplate" Value="{StaticResource DefaultErrorTemplate}" />
-        <Setter Property="controls:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly" Value="True" />
+        <Setter Property="wpfHelpers:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly" Value="True" />
         <!-- Drop-down rounded with a shadow like the context menu -->
-        <Setter Property="controls:ComboBoxPopupBehavior.IsRounded" Value="True" />
+        <Setter Property="wpfHelpers:ComboBoxPopupBehavior.IsRounded" Value="True" />
         <Setter Property="mah:ControlsHelper.CornerRadius" Value="{StaticResource CornerRadius.Control}" />
         <Style.Triggers>
             <!-- Not editable: subtle mouse over background instead of Gray9 of MahApps (a style trigger wins over the
@@ -200,7 +200,7 @@
     <Style x:Key="HistoryComboBox" TargetType="{x:Type ComboBox}" BasedOn="{StaticResource DefaultComboBox}">
         <Setter Property="IsEditable" Value="True" />
         <!-- The history is changed in place, removing the selected entry would clear the text -->
-        <Setter Property="controls:ComboBoxHistoryBehavior.KeepTextWhenSelectedItemIsRemoved" Value="True" />
+        <Setter Property="wpfHelpers:ComboBoxHistoryBehavior.KeepTextWhenSelectedItemIsRemoved" Value="True" />
         <Setter Property="ContextMenu" Value="{StaticResource CutCopyPasteContextMenu}" />
     </Style>
 

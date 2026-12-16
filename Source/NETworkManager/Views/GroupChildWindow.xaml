@@ -11,7 +11,6 @@
              xmlns:network="clr-namespace:NETworkManager.Models.Network;assembly=NETworkManager.Models"
              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.Converters"
              xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.Validators"
-             xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:internalControls="clr-namespace:NETworkManager.Controls"
@@ -698,7 +697,7 @@
                                           ItemsSource="{Binding PortScanner_PortsSuggestions}"
                                           TextSearch.TextPath="Text"
                                           ItemTemplate="{StaticResource InputSuggestionTemplate}"
-                                          controls:ComboBoxListCompletionBehavior.Items="{Binding PortScanner_PortProfileNames}"
+                                          wpfHelpers:ComboBoxListCompletionBehavior.Items="{Binding PortScanner_PortProfileNames}"
                                           mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExamplePortScanRange}" FontFamily="{StaticResource Fonts.Family.Mono}"
                                           Style="{StaticResource HistoryComboBox}">
                                     <ComboBox.GroupStyle>
@@ -783,7 +782,7 @@
                                               ItemsSource="{Binding PingMonitor_PortSuggestions}"
                                               TextSearch.TextPath="Text"
                                               ItemTemplate="{StaticResource InputSuggestionTemplate}"
-                                              controls:ComboBoxListCompletionBehavior.Items="{Binding PingMonitor_PortProfileNames}"
+                                              wpfHelpers:ComboBoxListCompletionBehavior.Items="{Binding PingMonitor_PortProfileNames}"
                                               mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExamplePort22}" FontFamily="{StaticResource Fonts.Family.Mono}"
                                               Style="{StaticResource HistoryComboBox}">
                                         <ComboBox.GroupStyle>
@@ -994,7 +993,7 @@
                                           ItemsSource="{Binding DNSLookup_DNSServerSuggestions}"
                                           TextSearch.TextPath="Text"
                                           ItemTemplate="{StaticResource InputSuggestionTemplate}"
-                                          controls:ComboBoxListCompletionBehavior.Items="{Binding DNSLookup_DNSServerNames}"
+                                          wpfHelpers:ComboBoxListCompletionBehavior.Items="{Binding DNSLookup_DNSServerNames}"
                                           Style="{StaticResource HistoryComboBox}">
                                     <ComboBox.GroupStyle>
                                         <GroupStyle HeaderTemplate="{StaticResource ComboBoxGroupHeaderTemplate}" />
@@ -1269,7 +1268,7 @@
                                            Text="{x:Static localization:Strings.ServerName}" Margin="24,0,0,0"
                                            VerticalAlignment="Center" Style="{StaticResource DisabledTextBlock}" />
                                 <TextBox x:Name="TextBoxRemoteDesktopGatewayServerHostname" 
-                                         controls:PasteBehavior.ConvertUrlsToHosts="True"
+                                         wpfHelpers:PasteBehavior.ConvertUrlsToHosts="True"
                                          Grid.Column="2" Grid.Row="22"
                                          mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleGatewayDomain}" FontFamily="{StaticResource Fonts.Family.Mono}">
                                     <TextBox.Style>

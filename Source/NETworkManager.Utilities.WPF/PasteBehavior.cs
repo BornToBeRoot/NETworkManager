@@ -3,7 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using NETworkManager.Utilities;
 
-namespace NETworkManager.Controls;
+namespace NETworkManager.Utilities.WPF;
 
 /// <summary>
 ///     Attached properties that convert text pasted (or dropped) into a TextBox or an editable ComboBox:

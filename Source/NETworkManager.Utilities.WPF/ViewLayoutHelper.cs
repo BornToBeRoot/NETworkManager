@@ -1,6 +1,6 @@
 using System.Windows;
 
-namespace NETworkManager.Controls;
+namespace NETworkManager.Utilities.WPF;
 
 /// <summary>
 /// Attached property for the layout of the main window with boxes (navigation, main view, profiles): a view that sets

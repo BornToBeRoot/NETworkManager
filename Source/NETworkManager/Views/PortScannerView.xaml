@@ -63,12 +63,12 @@
                            Style="{StaticResource DefaultTextBlock}"
                            VerticalAlignment="Center" />
                 <ComboBox Grid.Column="2" Grid.Row="0"
-                          controls:PasteBehavior.ConvertUrlsToHosts="True"
+                          wpfHelpers:PasteBehavior.ConvertUrlsToHosts="True"
                           x:Name="ComboBoxHost"
                           ItemsSource="{Binding HostHistoryView}"
                           mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleHostRange}" FontFamily="{StaticResource Fonts.Family.Mono}"
                           IsReadOnly="{Binding Path=IsRunning}"
-                          controls:PasteBehavior.ConvertMultilineToSemicolon="True"
+                          wpfHelpers:PasteBehavior.ConvertMultilineToSemicolon="True"
                           Style="{StaticResource HistoryComboBox}">
                     <ComboBox.Text>
                         <Binding Path="Host" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
@@ -88,10 +88,10 @@
                           ItemsSource="{Binding PortsSuggestions}"
                           TextSearch.TextPath="Text"
                           ItemTemplate="{StaticResource InputSuggestionTemplate}"
-                          controls:ComboBoxListCompletionBehavior.Items="{Binding PortProfileNames}"
+                          wpfHelpers:ComboBoxListCompletionBehavior.Items="{Binding PortProfileNames}"
                           mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExamplePortScanRange}" FontFamily="{StaticResource Fonts.Family.Mono}"
                           IsReadOnly="{Binding Path=IsRunning}"
-                          controls:PasteBehavior.ConvertMultilineToSemicolon="True"
+                          wpfHelpers:PasteBehavior.ConvertMultilineToSemicolon="True"
                           Style="{StaticResource HistoryComboBox}">
                     <!-- Port profiles (name and ports) and history, like the DNS servers of DNS Lookup -->
                     <ComboBox.GroupStyle>

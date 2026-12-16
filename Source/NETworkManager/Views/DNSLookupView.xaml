@@ -62,13 +62,13 @@
                            Style="{DynamicResource DefaultTextBlock}"
                            VerticalAlignment="Center" />
                 <ComboBox Grid.Column="2" Grid.Row="0"
-                          controls:PasteBehavior.ConvertMultilineToSemicolon="True"
-                          controls:PasteBehavior.ConvertUrlsToHosts="True"
+                          wpfHelpers:PasteBehavior.ConvertMultilineToSemicolon="True"
+                          wpfHelpers:PasteBehavior.ConvertUrlsToHosts="True"
                           x:Name="ComboBoxHost"
                           ItemsSource="{Binding HostHistoryView}"
                           mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleHostnameAndOrIPAddress}" FontFamily="{StaticResource Fonts.Family.Mono}"
                           IsReadOnly="{Binding IsRunning}"
-                          controls:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
+                          wpfHelpers:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
                           Style="{StaticResource HistoryComboBox}">
                     <ComboBox.Text>
                         <Binding Path="Host" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
@@ -86,10 +86,10 @@
                           ItemsSource="{Binding DNSServers}"
                           TextSearch.TextPath="Text"
                           ItemTemplate="{StaticResource InputSuggestionTemplate}"
-                          controls:ComboBoxListCompletionBehavior.Items="{Binding DNSServerNames}"
-                          controls:PasteBehavior.ConvertMultilineToSemicolon="True"
+                          wpfHelpers:ComboBoxListCompletionBehavior.Items="{Binding DNSServerNames}"
+                          wpfHelpers:PasteBehavior.ConvertMultilineToSemicolon="True"
                           IsReadOnly="{Binding IsRunning}"
-                          controls:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
+                          wpfHelpers:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
                           Style="{StaticResource HistoryComboBox}">
                     <ComboBox.GroupStyle>
                         <GroupStyle HeaderTemplate="{StaticResource ComboBoxGroupHeaderTemplate}" />
@@ -108,7 +108,7 @@
                 <ComboBox x:Name="ComboBoxTypes" Grid.Column="10" Grid.Row="0" ItemsSource="{Binding QueryTypes}"
                           SelectedItem="{Binding QueryType}" Width="100" HorizontalAlignment="Left"
                           IsReadOnly="{Binding IsRunning}"
-                          controls:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True" />
+                          wpfHelpers:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True" />
                 <Button Grid.Column="12" Grid.Row="0" Command="{Binding QueryCommand}"
                         IsDefault="{Binding IsRunning, Converter={StaticResource BooleanReverseConverter}}"
                         IsCancel="{Binding IsRunning}" HorizontalAlignment="Right">

@@ -146,7 +146,7 @@
                                   SelectedItem="{Binding SelectedInterface}"
                                   DisplayMemberPath="Name"
                                   IsReadOnly="{Binding IsRunning}"
-                                  controls:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
+                                  wpfHelpers:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
                                   Style="{StaticResource DefaultComboBox}" />
                         <Button Grid.Column="3"
                                 Width="{Binding RelativeSource={RelativeSource Mode=Self}, Path=ActualHeight}"
@@ -183,12 +183,12 @@
                                   ItemsSource="{Binding ServiceTypeSuggestions}"
                                   TextSearch.TextPath="Text"
                                   ItemTemplate="{StaticResource InputSuggestionTemplate}"
-                                  controls:ComboBoxListCompletionBehavior.Items="{Binding ServiceTypeProfileNames}"
-                                  controls:PasteBehavior.ConvertMultilineToSemicolon="True"
+                                  wpfHelpers:ComboBoxListCompletionBehavior.Items="{Binding ServiceTypeProfileNames}"
+                                  wpfHelpers:PasteBehavior.ConvertMultilineToSemicolon="True"
                                   mahappsControls:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleMDNSServiceTypeInput}"
                                   FontFamily="{StaticResource Fonts.Family.Mono}"
                                   IsReadOnly="{Binding IsRunning}"
-                                  controls:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
+                                  wpfHelpers:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
                                   Style="{StaticResource HistoryComboBox}"
                                   ToolTipService.ShowDuration="30000">
                             <ComboBox.GroupStyle>
@@ -215,7 +215,7 @@
                                   ItemsSource="{Binding Durations}"
                                   SelectedItem="{Binding SelectedDuration}"
                                   IsReadOnly="{Binding IsRunning}"
-                                  controls:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
+                                  wpfHelpers:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
                                   Style="{StaticResource DefaultComboBox}">
                             <ComboBox.ItemTemplate>
                                 <DataTemplate>

@@ -7,7 +7,7 @@ using System.Windows.Input;
 using System.Windows.Threading;
 using NETworkManager.Utilities;
 
-namespace NETworkManager.Controls;
+namespace NETworkManager.Utilities.WPF;
 
 /// <summary>
 ///     Tab completion for an editable <see cref="ComboBox" /> with a list separated by ";" (e.g. the ports of the Port

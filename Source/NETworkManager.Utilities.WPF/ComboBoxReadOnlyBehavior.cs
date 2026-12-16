@@ -2,7 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
-namespace NETworkManager.Controls;
+namespace NETworkManager.Utilities.WPF;
 
 /// <summary>
 /// Attached property that prevents changing the value of a read-only <see cref="ComboBox"/> (e.g. the host of the

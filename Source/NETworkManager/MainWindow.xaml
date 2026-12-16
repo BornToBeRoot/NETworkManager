@@ -1056,7 +1056,7 @@
                     <Style TargetType="{x:Type Border}" BasedOn="{StaticResource ViewBox}">
                         <Style.Triggers>
                             <DataTrigger
-                                Binding="{Binding ElementName=ContentControlApplication, Path=Content.(networkManagerControls:ViewLayoutHelper.HasOwnBoxes)}"
+                                Binding="{Binding ElementName=ContentControlApplication, Path=Content.(wpfHelpers:ViewLayoutHelper.HasOwnBoxes)}"
                                 Value="True">
                                 <Setter Property="Background" Value="Transparent" />
                                 <Setter Property="BorderThickness" Value="0" />

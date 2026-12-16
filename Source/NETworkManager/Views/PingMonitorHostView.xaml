@@ -1,5 +1,5 @@
 ﻿<UserControl x:Class="NETworkManager.Views.PingMonitorHostView"
-             controls:ViewLayoutHelper.HasOwnBoxes="True"
+             wpfHelpers:ViewLayoutHelper.HasOwnBoxes="True"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -9,7 +9,6 @@
              xmlns:mahAppsControls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
              xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.Validators"
              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.Converters"
-             xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
              xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Settings"
@@ -198,12 +197,12 @@
                                     </TextBlock>
                                     <!-- Hosts for ICMP / TCP, URLs for HTTP(S): validation, watermark and the conversion of a pasted URL follow the protocol -->
                                     <ComboBox Grid.Column="1" Grid.Row="0" Margin="10,0"
-                                              controls:PasteBehavior.ConvertUrlsToHosts="{Binding Path=IsHttp, Converter={StaticResource BooleanReverseConverter}}"
+                                              wpfHelpers:PasteBehavior.ConvertUrlsToHosts="{Binding Path=IsHttp, Converter={StaticResource BooleanReverseConverter}}"
                                               x:Name="ComboBoxHost"
                                               ItemsSource="{Binding Path=HostHistoryView}"
                                               FontFamily="{StaticResource Fonts.Family.Mono}"
                                               IsReadOnly="{Binding Path=IsRunning}"
-                                              controls:PasteBehavior.ConvertMultilineToSemicolon="True">
+                                              wpfHelpers:PasteBehavior.ConvertMultilineToSemicolon="True">
                                         <ComboBox.Style>
                                             <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource ResourceKey=HistoryComboBox}">
                                                 <Setter Property="mah:TextBoxHelper.Watermark" Value="{x:Static Member=localization:StaticStrings.ExampleHostRange}" />
@@ -243,11 +242,11 @@
                                                    Style="{DynamicResource ResourceKey=DefaultTextBlock}" VerticalAlignment="Center" Margin="0,0,10,0" />
                                         <ComboBox x:Name="ComboBoxPort" Width="150" Margin="0,0,10,0"
                                                   IsReadOnly="{Binding Path=IsRunning}"
-                                                  controls:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
+                                                  wpfHelpers:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
                                                   ItemsSource="{Binding PortSuggestions}"
                                                   TextSearch.TextPath="Text"
                                                   ItemTemplate="{StaticResource InputSuggestionTemplate}"
-                                                  controls:ComboBoxListCompletionBehavior.Items="{Binding PortProfileNames}"
+                                                  wpfHelpers:ComboBoxListCompletionBehavior.Items="{Binding PortProfileNames}"
                                                   mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExamplePort22}" FontFamily="{StaticResource Fonts.Family.Mono}"
                                                   Style="{StaticResource HistoryComboBox}">
                                             <ComboBox.GroupStyle>
@@ -270,7 +269,7 @@
                                         <ComboBox Width="100" Margin="0,0,10,0" ItemsSource="{Binding Path=HostMonitorMethods}"
                                                   SelectedItem="{Binding Path=Method}"
                                                   IsReadOnly="{Binding Path=IsRunning}"
-                                                  controls:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
+                                                  wpfHelpers:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
                                                   Style="{StaticResource DefaultComboBox}">
                                             <ComboBox.ItemTemplate>
                                                 <DataTemplate>
