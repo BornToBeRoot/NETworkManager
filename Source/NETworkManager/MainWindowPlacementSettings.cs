@@ -1,5 +1,7 @@
+using System;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Forms;
 using MahApps.Metro.Controls;
@@ -74,18 +76,52 @@ public class MainWindowPlacementSettings(MetroWindow window) : IWindowPlacementS
         if (placement.Width <= 0 || placement.Height <= 0)
             return false;
 
-        // The size is saved in device-independent pixels (MahApps.Metro restores it with the DPI of the window)
-        var dpi = System.Windows.Media.VisualTreeHelper.GetDpi(window);
+        // The size is saved in device-independent pixels: scaled with the display scaling of the monitor the window was
+        // on. Not with the DPI of the window, it doesn't have its monitor yet (different scaling per monitor).
+        var screen = Screen.FromPoint(new System.Drawing.Point((int)placement.X, (int)placement.Y));
+        var scale = GetScale(screen);
 
-        var bounds = new Rectangle((int)placement.X, (int)placement.Y, (int)(placement.Width * dpi.DpiScaleX),
-            (int)(placement.Height * dpi.DpiScaleY));
+        var bounds = new Rectangle((int)placement.X, (int)placement.Y, (int)(placement.Width * scale),
+            (int)(placement.Height * scale));
 
         // The position is relative to the work area of the monitor (workspace coordinates), e.g. a taskbar on the left
-        var screen = Screen.FromRectangle(bounds);
         bounds.Offset(screen.WorkingArea.X - screen.Bounds.X, screen.WorkingArea.Y - screen.Bounds.Y);
 
-        var titleBar = bounds with { Height = (int)(window.TitleBarHeight * dpi.DpiScaleY) };
+        var titleBar = bounds with { Height = (int)(window.TitleBarHeight * scale) };
 
         return WindowPlacementHelper.IsTitleBarVisible(titleBar, Screen.AllScreens.Select(x => x.WorkingArea));
     }
+
+    /// <summary>
+    ///     Display scaling of a monitor (1.0 = 100 %), the DPI of the window if it can't be read.
+    /// </summary>
+    private double GetScale(Screen screen)
+    {
+        var monitor = MonitorFromPoint(new POINT { X = screen.Bounds.X, Y = screen.Bounds.Y }, MonitorDefaultToNearest);
+
+        if (monitor != IntPtr.Zero && GetDpiForMonitor(monitor, MdtEffectiveDpi, out var dpiX, out _) == 0)
+            return dpiX / 96.0;
+
+        return System.Windows.Media.VisualTreeHelper.GetDpi(window).DpiScaleX;
+    }
+
+    #region Native methods
+
+    private const uint MonitorDefaultToNearest = 2;
+    private const int MdtEffectiveDpi = 0;
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct POINT
+    {
+        public int X;
+        public int Y;
+    }
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr MonitorFromPoint(POINT pt, uint dwFlags);
+
+    [DllImport("shcore.dll")]
+    private static extern int GetDpiForMonitor(IntPtr hmonitor, int dpiType, out uint dpiX, out uint dpiY);
+
+    #endregion
 }
