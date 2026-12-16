@@ -1,0 +1,28 @@
+---
+sidebar_position: 0
+description: "Changelog for the NETworkManager release after the next one — MahApps.Metro 3 and the restructured code."
+keywords:  [NETworkManager, changelog, release notes, next release, upcoming features, bug fixes]
+---
+
+# Next Release (v2)
+
+Version: **Release after the next release** <br />
+Release date: **xx.xx.2026**
+
+| File | `SHA256` |
+| ---- | -------- |
+
+**System requirements**
+
+- Windows 10 / Server x64/ARM64 (22H2 or later)
+- [.NET Desktop Runtime 10.0 (LTS) - x64/ARM64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0/runtime)
+
+## Improvements
+
+- The position and size of the main window are saved in the settings file, so they are kept with the portable version and a custom settings location (after the update the window opens centered once). If its title bar isn't on a screen any more (e.g. a monitor was removed), the window opens centered with the default size. [#1623](https://github.com/BornToBeRoot/NETworkManager/issues/1623)
+- Slightly thinner scroll bars. On Windows 11, hovering the maximize button shows the snap layouts.
+
+## Dependencies, Refactoring & Documentation
+
+- MahApps.Metro 3.0 (UI library). MahApps.Metro.SimpleChildWindow is no longer needed, the dialogs are part of MahApps.Metro now. Custom themes in the format of MahApps.Metro 2 still work.
+- The libraries of the application are merged into `NETworkManager.Core` (logic) and `NETworkManager.UI` (controls, converters, validators, themes): fewer files in the `lib` folder.
