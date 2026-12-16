@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using NETworkManager.Controls;
+using NETworkManager.Utilities;
 using Xunit;
 
-namespace NETworkManager.Tests.Controls;
+namespace NETworkManager.Tests.Utilities;
 
 public class GroupExpanderStateStoreTests
 {

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 
-namespace NETworkManager.Controls
+namespace NETworkManager.Utilities
 {
     public class GroupExpanderStateStore : INotifyPropertyChanged
     {

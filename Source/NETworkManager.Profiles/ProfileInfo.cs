@@ -8,6 +8,7 @@ using NETworkManager.Models.PuTTY;
 using NETworkManager.Models.RDAP;
 using NETworkManager.Models.RemoteDesktop;
 using NETworkManager.Settings;
+using NETworkManager.Utilities;
 using System.Security;
 using System.Xml.Serialization;
 

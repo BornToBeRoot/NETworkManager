@@ -7,6 +7,7 @@
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.Validators"
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
+             xmlns:utilities="clr-namespace:NETworkManager.Utilities;assembly=NETworkManager.Utilities"
              xmlns:mahAppsControls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:network="clr-namespace:NETworkManager.Models.Network;assembly=NETworkManager.Models"
@@ -225,7 +226,7 @@
                  of the IP Scanner -->
             <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"
                         Margin="20,0,10,0">
-                <Ellipse Style="{StaticResource StatusDot}" Tag="{x:Static Member=icons:StatusLevel.Success}"
+                <Ellipse Style="{StaticResource StatusDot}" Tag="{x:Static Member=utilities:StatusLevel.Success}"
                          Visibility="{Binding IsMonitoring, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
                 <internalControls:RefreshStatusControl LastRefreshTime="{Binding StatusTime}"
                                                        LastRefreshFormat="{Binding StatusTimeFormat}" />

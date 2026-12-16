@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Collections.ObjectModel;
 
-namespace NETworkManager.Controls;
+namespace NETworkManager.Utilities;
 
 public class ObservableSetCollection<T> : ObservableCollection<T>
 {

@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Windows.Data;
 using NETworkManager.Controls;
 using NETworkManager.Models.Firewall;
+using NETworkManager.Utilities;
 
 namespace NETworkManager.Converters;
 

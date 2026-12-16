@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
+using NETworkManager.Utilities;
 
 namespace NETworkManager.Profiles;
 
@@ -171,7 +172,7 @@ public class ProfileFileData : INotifyPropertyChanged
                     // (e.g. "servers" -> "Servers"), which kept the old name and couldn't find their group
                     Group = gs.Name,
                     TagsCollection = (ps.TagsCollection == null || ps.TagsCollection.Count == 0) && !string.IsNullOrEmpty(ps.Tags)
-                        ? new Controls.ObservableSetCollection<string>(ps.Tags.Split([';'], StringSplitOptions.RemoveEmptyEntries))
+                        ? new Utilities.ObservableSetCollection<string>(ps.Tags.Split([';'], StringSplitOptions.RemoveEmptyEntries))
                         : ps.TagsCollection,
                     IPScanner_SNMPCommunity = !string.IsNullOrEmpty(ps.IPScanner_SNMPCommunity)
                         ? Utilities.SecureStringHelper.ConvertToSecureString(ps.IPScanner_SNMPCommunity)

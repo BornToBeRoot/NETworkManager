@@ -6,6 +6,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:network="clr-namespace:NETworkManager.Models.Network;assembly=NETworkManager.Models"
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
+             xmlns:utilities="clr-namespace:NETworkManager.Utilities;assembly=NETworkManager.Utilities"
              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.Converters"
              xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
              xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.Validators"
@@ -270,7 +271,7 @@
                                                         <Style TargetType="{x:Type Ellipse}" BasedOn="{StaticResource StatusDot}">
                                                             <Style.Triggers>
                                                                 <DataTrigger Binding="{Binding SelectedNetworkInterface.IsOperational}" Value="True">
-                                                                    <Setter Property="Tag" Value="{x:Static icons:StatusLevel.Success}" />
+                                                                    <Setter Property="Tag" Value="{x:Static utilities:StatusLevel.Success}" />
                                                                 </DataTrigger>
                                                             </Style.Triggers>
                                                         </Style>

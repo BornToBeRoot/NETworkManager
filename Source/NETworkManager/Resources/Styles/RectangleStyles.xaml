@@ -1,6 +1,7 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls">
+                    xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
+                    xmlns:utilities="clr-namespace:NETworkManager.Utilities;assembly=NETworkManager.Utilities">
     <Style x:Key="ButtonWithImageRectangle" TargetType="{x:Type Rectangle}">
         <Setter Property="Width" Value="20" />
         <Setter Property="Height" Value="20" />
@@ -188,13 +189,13 @@
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray5}" />
         <Style.Triggers>
-            <Trigger Property="Tag" Value="{x:Static icons:StatusLevel.Success}">
+            <Trigger Property="Tag" Value="{x:Static utilities:StatusLevel.Success}">
                 <Setter Property="Fill" Value="{DynamicResource Brushes.Status.Success}" />
             </Trigger>
-            <Trigger Property="Tag" Value="{x:Static icons:StatusLevel.Warning}">
+            <Trigger Property="Tag" Value="{x:Static utilities:StatusLevel.Warning}">
                 <Setter Property="Fill" Value="{DynamicResource Brushes.Status.Warning}" />
             </Trigger>
-            <Trigger Property="Tag" Value="{x:Static icons:StatusLevel.Error}">
+            <Trigger Property="Tag" Value="{x:Static utilities:StatusLevel.Error}">
                 <Setter Property="Fill" Value="{DynamicResource Brushes.Status.Error}" />
             </Trigger>
         </Style.Triggers>

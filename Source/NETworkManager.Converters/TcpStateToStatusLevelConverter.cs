@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Net.NetworkInformation;
 using System.Windows.Data;
 using NETworkManager.Controls;
+using NETworkManager.Utilities;
 
 namespace NETworkManager.Converters;
 

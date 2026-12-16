@@ -1,6 +1,6 @@
 using System;
 
-namespace NETworkManager.Controls
+namespace NETworkManager.Utilities
 {
     public class GroupExpandedChangedArgs(string groupName, bool isExpanded) : EventArgs
     {

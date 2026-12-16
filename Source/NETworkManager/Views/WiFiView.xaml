@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
+             xmlns:utilities="clr-namespace:NETworkManager.Utilities;assembly=NETworkManager.Utilities"
              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.Converters"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
              xmlns:internalControls="clr-namespace:NETworkManager.Controls"
@@ -56,7 +57,7 @@
             </Grid>
             <DataTemplate.Triggers>
                 <DataTrigger Binding="{Binding Path=IsOperational}" Value="True">
-                    <Setter TargetName="StatusDot" Property="Tag" Value="{x:Static icons:StatusLevel.Success}" />
+                    <Setter TargetName="StatusDot" Property="Tag" Value="{x:Static utilities:StatusLevel.Success}" />
                 </DataTrigger>
             </DataTemplate.Triggers>
         </DataTemplate>

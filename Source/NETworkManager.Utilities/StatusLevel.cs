@@ -1,4 +1,4 @@
-﻿namespace NETworkManager.Controls;
+﻿namespace NETworkManager.Utilities;
 
 /// <summary>
 ///     Status of a value or message: colored dot in front of a value in a list (style <c>StatusDot</c>, the level as

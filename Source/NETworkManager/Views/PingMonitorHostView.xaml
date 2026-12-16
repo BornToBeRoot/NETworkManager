@@ -401,7 +401,7 @@
                                                   ToolTip="{x:Static Member=localization:Strings.ShowOrHideHostsWithThisStatus}">
                                         <StackPanel Orientation="Horizontal">
                                             <Ellipse Style="{StaticResource ResourceKey=StatusDot}"
-                                                     Tag="{x:Static Member=icons:StatusLevel.Success}"
+                                                     Tag="{x:Static Member=utilities:StatusLevel.Success}"
                                                      Margin="0,0,5,0" />
                                             <TextBlock Style="{StaticResource ResourceKey=DefaultTextBlock}"
                                                        Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}"
@@ -414,7 +414,7 @@
                                                   ToolTip="{x:Static Member=localization:Strings.ShowOrHideHostsWithThisStatus}">
                                         <StackPanel Orientation="Horizontal">
                                             <Ellipse Style="{StaticResource ResourceKey=StatusDot}"
-                                                     Tag="{x:Static Member=icons:StatusLevel.Error}"
+                                                     Tag="{x:Static Member=utilities:StatusLevel.Error}"
                                                      Margin="0,0,5,0" />
                                             <TextBlock Style="{StaticResource ResourceKey=DefaultTextBlock}"
                                                        Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}"
@@ -427,7 +427,7 @@
                                                   ToolTip="{x:Static Member=localization:Strings.ShowOrHideHostsWithThisStatus}">
                                         <StackPanel Orientation="Horizontal">
                                             <Ellipse Style="{StaticResource ResourceKey=StatusDot}"
-                                                     Tag="{x:Static Member=icons:StatusLevel.None}"
+                                                     Tag="{x:Static Member=utilities:StatusLevel.None}"
                                                      Margin="0,0,5,0" />
                                             <TextBlock Style="{StaticResource ResourceKey=DefaultTextBlock}"
                                                        Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}"
@@ -575,7 +575,7 @@
                                                                                            Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}"
                                                                                            Margin="6,0,6,0" />
                                                                                 <Ellipse Style="{StaticResource ResourceKey=StatusDot}"
-                                                                                         Tag="{x:Static Member=icons:StatusLevel.Success}"
+                                                                                         Tag="{x:Static Member=utilities:StatusLevel.Success}"
                                                                                          Margin="0,0,5,0" />
                                                                                 <TextBlock Style="{StaticResource ResourceKey=DefaultTextBlock}"
                                                                                            Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}">
@@ -596,7 +596,7 @@
                                                                                            Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}"
                                                                                            Margin="6,0,6,0" />
                                                                                 <Ellipse Style="{StaticResource ResourceKey=StatusDot}"
-                                                                                         Tag="{x:Static Member=icons:StatusLevel.Error}"
+                                                                                         Tag="{x:Static Member=utilities:StatusLevel.Error}"
                                                                                          Margin="0,0,5,0" />
                                                                                 <TextBlock Style="{StaticResource ResourceKey=DefaultTextBlock}"
                                                                                            Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}">
@@ -617,7 +617,7 @@
                                                                                            Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}"
                                                                                            Margin="6,0,6,0" />
                                                                                 <Ellipse Style="{StaticResource ResourceKey=StatusDot}"
-                                                                                         Tag="{x:Static Member=icons:StatusLevel.None}"
+                                                                                         Tag="{x:Static Member=utilities:StatusLevel.None}"
                                                                                          Margin="0,0,5,0" />
                                                                                 <TextBlock Style="{StaticResource ResourceKey=DefaultTextBlock}"
                                                                                            Foreground="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}">

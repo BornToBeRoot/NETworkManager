@@ -4,7 +4,7 @@ using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq;
 
-namespace NETworkManager.Controls;
+namespace NETworkManager.Utilities;
 
 /// <summary>
 /// <see cref="ObservableCollection{T}"/> that can replace all items at once with a single

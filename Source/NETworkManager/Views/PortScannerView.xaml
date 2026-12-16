@@ -6,6 +6,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
+             xmlns:utilities="clr-namespace:NETworkManager.Utilities;assembly=NETworkManager.Utilities"
              xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.Validators"
              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.Converters"
              xmlns:mahappsControls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
@@ -233,7 +234,7 @@
                         VerticalAlignment="Center"
                         Visibility="{Binding Path=PortsToScan, Converter={StaticResource IntNotZeroToVisibilityCollapsedConverter}}">
                 <Ellipse Style="{StaticResource StatusDot}"
-                         Tag="{x:Static icons:StatusLevel.Success}"
+                         Tag="{x:Static utilities:StatusLevel.Success}"
                          Margin="0,0,5,0" />
                 <TextBlock Style="{StaticResource DefaultTextBlock}"
                            Foreground="{DynamicResource MahApps.Brushes.Gray5}">
@@ -246,7 +247,7 @@
                            Foreground="{DynamicResource MahApps.Brushes.Gray5}"
                            Margin="6,0,6,0" />
                 <Ellipse Style="{StaticResource StatusDot}"
-                         Tag="{x:Static icons:StatusLevel.Error}"
+                         Tag="{x:Static utilities:StatusLevel.Error}"
                          Margin="0,0,5,0" />
                 <TextBlock Style="{StaticResource DefaultTextBlock}"
                            Foreground="{DynamicResource MahApps.Brushes.Gray5}">
@@ -259,7 +260,7 @@
                            Foreground="{DynamicResource MahApps.Brushes.Gray5}"
                            Margin="6,0,6,0" />
                 <Ellipse Style="{StaticResource StatusDot}"
-                         Tag="{x:Static icons:StatusLevel.None}"
+                         Tag="{x:Static utilities:StatusLevel.None}"
                          Margin="0,0,5,0" />
                 <TextBlock Style="{StaticResource DefaultTextBlock}"
                            Foreground="{DynamicResource MahApps.Brushes.Gray5}">

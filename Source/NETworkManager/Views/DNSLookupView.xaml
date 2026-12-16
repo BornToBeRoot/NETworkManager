@@ -7,6 +7,7 @@
              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.Converters"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
+             xmlns:utilities="clr-namespace:NETworkManager.Utilities;assembly=NETworkManager.Utilities"
              xmlns:mahAppsControls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:network="clr-namespace:NETworkManager.Models.Network;assembly=NETworkManager.Models"
@@ -198,7 +199,7 @@
                         VerticalAlignment="Center"
                         Visibility="{Binding HasLookup, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
                 <Ellipse Style="{StaticResource StatusDot}"
-                         Tag="{x:Static icons:StatusLevel.Success}"
+                         Tag="{x:Static utilities:StatusLevel.Success}"
                          Margin="0,0,5,0" />
                 <TextBlock Style="{StaticResource DefaultTextBlock}"
                            Foreground="{DynamicResource MahApps.Brushes.Gray5}">
@@ -211,7 +212,7 @@
                            Foreground="{DynamicResource MahApps.Brushes.Gray5}"
                            Margin="6,0,6,0" />
                 <Ellipse Style="{StaticResource StatusDot}"
-                         Tag="{x:Static icons:StatusLevel.Error}"
+                         Tag="{x:Static utilities:StatusLevel.Error}"
                          Margin="0,0,5,0" />
                 <TextBlock Style="{StaticResource DefaultTextBlock}"
                            Foreground="{DynamicResource MahApps.Brushes.Gray5}">
