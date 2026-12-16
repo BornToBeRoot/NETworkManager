@@ -1,4 +1,4 @@
-﻿namespace NETworkManager;
+﻿namespace NETworkManager.RunCommand;
 
 /// <summary>
 ///     Part of the syntax hint in the run command dialog (e.g. "[DNS server]").

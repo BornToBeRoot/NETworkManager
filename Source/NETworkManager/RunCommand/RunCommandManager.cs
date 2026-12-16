@@ -17,7 +17,7 @@ using System.Linq;
 using System.Net;
 using System.Windows.Controls;
 
-namespace NETworkManager;
+namespace NETworkManager.RunCommand;
 
 /// <summary>
 ///     Commands of the run command dialog: definitions, profiles, validation and the request to run.

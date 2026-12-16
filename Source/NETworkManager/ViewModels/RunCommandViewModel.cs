@@ -4,6 +4,7 @@ using NETworkManager.Models.Network;
 using NETworkManager.Models.RunCommand;
 using NETworkManager.Controls;
 using NETworkManager.Profiles;
+using NETworkManager.RunCommand;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
 using System;

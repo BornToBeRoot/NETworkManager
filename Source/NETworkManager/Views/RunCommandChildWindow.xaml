@@ -4,7 +4,7 @@
                                xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
                                xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                                xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
-                               xmlns:networkManager="clr-namespace:NETworkManager"
+                               xmlns:runCommand="clr-namespace:NETworkManager.RunCommand"
                                xmlns:animations="clr-namespace:NETworkManager.Animations"
                                xmlns:views="clr-namespace:NETworkManager.Views"
                                xmlns:models="clr-namespace:NETworkManager.Models;assembly=NETworkManager.Models"
@@ -170,7 +170,7 @@
                 </ItemsPanelTemplate>
             </ItemsControl.ItemsPanel>
             <ItemsControl.ItemTemplate>
-                <DataTemplate DataType="{x:Type networkManager:RunCommandHintPart}">
+                <DataTemplate DataType="{x:Type runCommand:RunCommandHintPart}">
                     <TextBlock Text="{Binding Text}"
                                FontFamily="{StaticResource Fonts.Family.Mono}"
                                Margin="0,0,7,0">
@@ -202,7 +202,7 @@
                 </ItemsPanelTemplate>
             </ItemsControl.ItemsPanel>
             <ItemsControl.ItemTemplate>
-                <DataTemplate DataType="{x:Type networkManager:RunCommandChip}">
+                <DataTemplate DataType="{x:Type runCommand:RunCommandChip}">
                     <Border Background="{DynamicResource MahApps.Brushes.Gray10}"
                             CornerRadius="{StaticResource CornerRadius.Control}"
                             Padding="6,2"
@@ -252,7 +252,7 @@
                 </Style>
             </ListBox.ItemContainerStyle>
             <ListBox.ItemTemplate>
-                <DataTemplate DataType="{x:Type networkManager:RunCommandSuggestion}">
+                <DataTemplate DataType="{x:Type runCommand:RunCommandSuggestion}">
                     <!-- 10 on the right like the Ping Monitor (e.g. the remove button) -->
                     <Grid Margin="5,5,10,5">
                         <Grid.ColumnDefinitions>
@@ -275,38 +275,38 @@
                                                     Value="{StaticResource RunCommandSettingsIcon}" />
                                         </DataTrigger>
                                         <DataTrigger Binding="{Binding Kind}"
-                                                     Value="{x:Static networkManager:RunCommandSuggestionKind.Profile}">
+                                                     Value="{x:Static runCommand:RunCommandSuggestionKind.Profile}">
                                             <Setter Property="OpacityMask"
                                                     Value="{StaticResource RunCommandProfileIcon}" />
                                         </DataTrigger>
                                         <DataTrigger Binding="{Binding Kind}"
-                                                     Value="{x:Static networkManager:RunCommandSuggestionKind.History}">
+                                                     Value="{x:Static runCommand:RunCommandSuggestionKind.History}">
                                             <Setter Property="OpacityMask"
                                                     Value="{StaticResource RunCommandHistoryIcon}" />
                                         </DataTrigger>
                                         <DataTrigger Binding="{Binding Kind}"
-                                                     Value="{x:Static networkManager:RunCommandSuggestionKind.Type}">
+                                                     Value="{x:Static runCommand:RunCommandSuggestionKind.Type}">
                                             <Setter Property="OpacityMask"
                                                     Value="{StaticResource RunCommandTypeIcon}" />
                                         </DataTrigger>
                                         <DataTrigger Binding="{Binding Kind}"
-                                                     Value="{x:Static networkManager:RunCommandSuggestionKind.DNSServer}">
+                                                     Value="{x:Static runCommand:RunCommandSuggestionKind.DNSServer}">
                                             <Setter Property="OpacityMask"
                                                     Value="{StaticResource RunCommandDNSServerIcon}" />
                                         </DataTrigger>
                                         <DataTrigger Binding="{Binding Kind}"
-                                                     Value="{x:Static networkManager:RunCommandSuggestionKind.PortProfile}">
+                                                     Value="{x:Static runCommand:RunCommandSuggestionKind.PortProfile}">
                                             <Setter Property="OpacityMask"
                                                     Value="{StaticResource RunCommandPortProfileIcon}" />
                                         </DataTrigger>
                                         <DataTrigger Binding="{Binding Kind}"
-                                                     Value="{x:Static networkManager:RunCommandSuggestionKind.Duration}">
+                                                     Value="{x:Static runCommand:RunCommandSuggestionKind.Duration}">
                                             <Setter Property="OpacityMask"
                                                     Value="{StaticResource RunCommandDurationIcon}" />
                                         </DataTrigger>
                                         <!-- A list of service types, like a port profile -->
                                         <DataTrigger Binding="{Binding Kind}"
-                                                     Value="{x:Static networkManager:RunCommandSuggestionKind.ServiceTypeProfile}">
+                                                     Value="{x:Static runCommand:RunCommandSuggestionKind.ServiceTypeProfile}">
                                             <Setter Property="OpacityMask"
                                                     Value="{StaticResource RunCommandPortProfileIcon}" />
                                         </DataTrigger>
@@ -323,19 +323,19 @@
                                         <Style.Triggers>
                                             <!-- Commands are shown in the font of the input -->
                                             <DataTrigger Binding="{Binding Kind}"
-                                                         Value="{x:Static networkManager:RunCommandSuggestionKind.History}">
+                                                         Value="{x:Static runCommand:RunCommandSuggestionKind.History}">
                                                 <Setter Property="FontFamily" Value="{StaticResource Fonts.Family.Mono}" />
                                             </DataTrigger>
                                             <DataTrigger Binding="{Binding Kind}"
-                                                         Value="{x:Static networkManager:RunCommandSuggestionKind.Target}">
+                                                         Value="{x:Static runCommand:RunCommandSuggestionKind.Target}">
                                                 <Setter Property="FontFamily" Value="{StaticResource Fonts.Family.Mono}" />
                                             </DataTrigger>
                                             <DataTrigger Binding="{Binding Kind}"
-                                                         Value="{x:Static networkManager:RunCommandSuggestionKind.Clipboard}">
+                                                         Value="{x:Static runCommand:RunCommandSuggestionKind.Clipboard}">
                                                 <Setter Property="FontFamily" Value="{StaticResource Fonts.Family.Mono}" />
                                             </DataTrigger>
                                             <DataTrigger Binding="{Binding Kind}"
-                                                         Value="{x:Static networkManager:RunCommandSuggestionKind.Example}">
+                                                         Value="{x:Static runCommand:RunCommandSuggestionKind.Example}">
                                                 <Setter Property="FontFamily" Value="{StaticResource Fonts.Family.Mono}" />
                                             </DataTrigger>
                                         </Style.Triggers>
@@ -367,13 +367,13 @@
                                     <Setter Property="Visibility" Value="Collapsed" />
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding Kind}"
-                                                     Value="{x:Static networkManager:RunCommandSuggestionKind.History}">
+                                                     Value="{x:Static runCommand:RunCommandSuggestionKind.History}">
                                             <Setter Property="Visibility" Value="Hidden" />
                                         </DataTrigger>
                                         <MultiDataTrigger>
                                             <MultiDataTrigger.Conditions>
                                                 <Condition Binding="{Binding Kind}"
-                                                           Value="{x:Static networkManager:RunCommandSuggestionKind.History}" />
+                                                           Value="{x:Static runCommand:RunCommandSuggestionKind.History}" />
                                                 <Condition
                                                     Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}"
                                                     Value="True" />
@@ -383,7 +383,7 @@
                                         <MultiDataTrigger>
                                             <MultiDataTrigger.Conditions>
                                                 <Condition Binding="{Binding Kind}"
-                                                           Value="{x:Static networkManager:RunCommandSuggestionKind.History}" />
+                                                           Value="{x:Static runCommand:RunCommandSuggestionKind.History}" />
                                                 <Condition
                                                     Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}"
                                                     Value="True" />

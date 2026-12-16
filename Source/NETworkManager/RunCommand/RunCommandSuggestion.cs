@@ -1,7 +1,7 @@
 ﻿using NETworkManager.Models;
 using NETworkManager.Profiles;
 
-namespace NETworkManager;
+namespace NETworkManager.RunCommand;
 
 /// <summary>
 ///     Kind of a suggestion in the run command dialog.

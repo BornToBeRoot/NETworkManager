@@ -1,4 +1,4 @@
-﻿namespace NETworkManager;
+﻿namespace NETworkManager.RunCommand;
 
 /// <summary>
 ///     How the run command dialog runs a command.
