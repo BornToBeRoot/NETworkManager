@@ -428,6 +428,16 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         InitializeComponent();
         DataContext = this;
 
+        // Position, size and state of the window from the settings file. Without one (e.g. first start or the saved
+        // position is not on the screens any more), the window opens centered with the default size.
+        var windowPlacementSettings = new MainWindowPlacementSettings(this);
+        windowPlacementSettings.Reload();
+
+        if (windowPlacementSettings.Placement == null)
+            WindowStartupLocation = WindowStartupLocation.CenterScreen;
+
+        WindowPlacementSettings = windowPlacementSettings;
+
         if (CommandLineManager.Current.Screenshot)
             ConfigureScreenshotMode();
 

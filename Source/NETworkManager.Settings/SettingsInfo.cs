@@ -236,6 +236,23 @@ public class SettingsInfo : INotifyPropertyChanged
             OnPropertyChanged();
         }
     }
+    /// <summary>
+    ///     Position, size and state of the main window (saved when it is closed), <see langword="null" /> if there is none:
+    ///     the window opens centered with the default size.
+    /// </summary>
+    public WindowPlacementInfo Window_Placement
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
 
     public bool Window_MinimizeToTrayInsteadOfTaskbar
     {
