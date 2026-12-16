@@ -1,4 +1,4 @@
-﻿using MahApps.Metro.SimpleChildWindow;
+﻿using MahApps.Metro.Controls;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models.Network;
 using NETworkManager.Settings;

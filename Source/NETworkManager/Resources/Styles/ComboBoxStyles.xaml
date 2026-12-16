@@ -27,7 +27,9 @@
                                 <Button x:Name="PART_ClearText"
                                         Grid.Column="1"
                                         Width="{TemplateBinding mah:TextBoxHelper.ButtonWidth}"
-                                        mah:TextBoxHelper.IsClearTextButtonBehaviorEnabled="{Binding RelativeSource={RelativeSource AncestorType={x:Type ComboBox}}, Path=(mah:TextBoxHelper.ClearTextButton), Mode=OneWay}"
+                                        Command="{TemplateBinding mah:TextBoxHelper.ButtonCommand}"
+                                        CommandParameter="{TemplateBinding mah:TextBoxHelper.ButtonCommandParameter}"
+                                        CommandTarget="{TemplateBinding mah:TextBoxHelper.ButtonCommandTarget}"
                                         Content="{TemplateBinding mah:TextBoxHelper.ButtonContent}"
                                         ContentTemplate="{TemplateBinding mah:TextBoxHelper.ButtonContentTemplate}"
                                         Focusable="False"
@@ -56,6 +58,9 @@
                                 </Border>
                             </Grid>
                             <ControlTemplate.Triggers>
+                                <Trigger Property="mah:TextBoxHelper.ClearTextButton" Value="True">
+                                    <Setter TargetName="PART_ClearText" Property="Command" Value="{x:Static mah:MahAppsCommands.ClearControlCommand}" />
+                                </Trigger>
                                 <Trigger SourceName="BtnArrowBackground" Property="IsMouseOver" Value="True">
                                     <Setter TargetName="BtnArrowBackground" Property="Background" Value="{DynamicResource Brushes.Control.MouseOver}" />
                                 </Trigger>

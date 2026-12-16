@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Data;
 using System.Windows.Input;
-using MahApps.Metro.SimpleChildWindow;
+using MahApps.Metro.Controls;
 using NETworkManager.Controls;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Utilities;

@@ -4,7 +4,7 @@ using LiveChartsCore.Kernel;
 using LiveChartsCore.SkiaSharpView;
 using LiveChartsCore.SkiaSharpView.Painting;
 using log4net;
-using MahApps.Metro.SimpleChildWindow;
+using MahApps.Metro.Controls;
 using NETworkManager.Controls;
 using NETworkManager.Converters;
 using NETworkManager.Localization;

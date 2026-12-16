@@ -1,5 +1,5 @@
 using Dragablz;
-using MahApps.Metro.SimpleChildWindow;
+using MahApps.Metro.Controls;
 using Microsoft.Web.WebView2.Core;
 using NETworkManager.Controls;
 using NETworkManager.Localization.Resources;

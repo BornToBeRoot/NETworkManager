@@ -2,18 +2,18 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:mahControls="http://metro.mahapps.com/winfx/xaml/controls"
                     xmlns:mahConverters="http://metro.mahapps.com/winfx/xaml/shared"
-                    xmlns:simpleChildWindow="clr-namespace:MahApps.Metro.SimpleChildWindow;assembly=MahApps.Metro.SimpleChildWindow"
+                    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
                     xmlns:networkManager="clr-namespace:NETworkManager">
 
     <!--
-        Template of MahApps.Metro.SimpleChildWindow 2.2.1 (Themes/ChildWindow.xaml, MahApps.Templates.ChildWindow) with:
+        Template of MahApps.Metro 3.0.0 (Themes/ChildWindow.xaml, MahApps.Templates.ChildWindow) with:
         - no square background behind the rounded border (PART_Window), the dialog is rounded (CornerRadius)
         - a soft black shadow below the dialog instead of a glow in the color of GlowBrush
         - the keyboard focus ring of the application for the close button
         - without the image of ChildWindowImage (not used)
         Keep the PART_* names and the storyboard "HideStoryboard", the ChildWindow uses them.
     -->
-    <ControlTemplate x:Key="DefaultChildWindowTemplate" TargetType="{x:Type simpleChildWindow:ChildWindow}">
+    <ControlTemplate x:Key="DefaultChildWindowTemplate" TargetType="{x:Type mah:ChildWindow}">
         <Grid x:Name="PART_Overlay"
               Background="{TemplateBinding OverlayBrush}"
               ClipToBounds="True"
@@ -91,7 +91,7 @@
                                            StrokeThickness="0"
                                            Visibility="{TemplateBinding ShowTitleBar, Converter={StaticResource Converters.BooleanToVisibility}}" />
 
-                                <Grid x:Name="PART_Header"
+                                <Grid x:Name="PART_TitleBar"
                                       Grid.Row="0"
                                       Grid.Column="0"
                                       Height="{Binding TitleBarHeight, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"
@@ -105,18 +105,18 @@
                                     </Grid.ColumnDefinitions>
 
                                     <!--  icon  -->
-                                    <ContentControl x:Name="PART_Icon"
+                                    <ContentControl x:Name="PART_TitleBarIcon"
                                                     Grid.Column="0"
                                                     Height="{Binding TitleBarHeight, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"
                                                     MinWidth="{Binding TitleBarHeight, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"
                                                     HorizontalContentAlignment="Stretch"
                                                     VerticalContentAlignment="Stretch"
-                                                    Content="{TemplateBinding Icon}"
-                                                    ContentTemplate="{TemplateBinding IconTemplate}"
+                                                    Content="{TemplateBinding TitleBarIcon}"
+                                                    ContentTemplate="{TemplateBinding TitleBarIconTemplate}"
                                                     Focusable="False" />
 
                                     <!--  title  -->
-                                    <mahControls:MetroThumbContentControl x:Name="PART_HeaderThumb"
+                                    <mahControls:MetroThumbContentControl x:Name="PART_TitleBarThumb"
                                                                           Grid.Column="1"
                                                                           Height="{Binding TitleBarHeight, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"
                                                                           HorizontalAlignment="Stretch"
@@ -135,24 +135,24 @@
                                                          Path="TitleBarBackground"
                                                          RelativeSource="{RelativeSource TemplatedParent}" />
                                                 <Binding Mode="OneWay"
-                                                         Path="TitleForeground"
+                                                         Path="TitleBarForeground"
                                                          RelativeSource="{RelativeSource TemplatedParent}" />
                                             </MultiBinding>
                                         </ContentControl.Foreground>
                                     </mahControls:MetroThumbContentControl>
 
                                     <!--  close button  -->
-                                    <Button x:Name="PART_CloseButton"
+                                    <Button x:Name="PART_TitleBarCloseButton"
                                             Grid.Column="2"
                                             Height="{Binding TitleBarHeight, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"
                                             FocusVisualStyle="{StaticResource FocusVisual.Ring}"
                                             Focusable="False"
                                             IsTabStop="True"
-                                            Style="{TemplateBinding CloseButtonStyle}"
-                                            ToolTip="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type simpleChildWindow:ChildWindow}}, Path=CloseButtonToolTip, Mode=OneWay}"
-                                            Visibility="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ShowCloseButton, Mode=OneWay, Converter={StaticResource Converters.BooleanToVisibility}}">
+                                            Style="{TemplateBinding TitleBarCloseButtonStyle}"
+                                            ToolTip="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type mah:ChildWindow}}, Path=TitleBarCloseButtonToolTip, Mode=OneWay}"
+                                            Visibility="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ShowTitleBarCloseButton, Mode=OneWay, Converter={StaticResource Converters.BooleanToVisibility}}">
                                         <Path Data="M 10.009,1.704 L 8.331,0.026 5.03,3.327 1.703,0 0,1.704 3.326,5.031 0.025,8.332 1.703,10.009 5.004,6.708 8.305,10.009 10.009,8.305 6.708,5.005"
-                                              Fill="{TemplateBinding TitleForeground}"
+                                              Fill="{TemplateBinding TitleBarForeground}"
                                               SnapsToDevicePixels="True" />
                                     </Button>
                                 </Grid>
@@ -219,10 +219,10 @@
             </Trigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
-                    <Condition Property="Icon" Value="{x:Null}" />
-                    <Condition Property="IconTemplate" Value="{x:Null}" />
+                    <Condition Property="TitleBarIcon" Value="{x:Null}" />
+                    <Condition Property="TitleBarIconTemplate" Value="{x:Null}" />
                 </MultiTrigger.Conditions>
-                <Setter TargetName="PART_Icon" Property="Visibility" Value="Collapsed" />
+                <Setter TargetName="PART_TitleBarIcon" Property="Visibility" Value="Collapsed" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
@@ -231,17 +231,17 @@
                 </MultiTrigger.Conditions>
                 <Setter TargetName="PART_Border" Property="BorderBrush" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=NonActiveBorderBrush, Mode=OneWay}" />
                 <Setter TargetName="PART_GlowEffect" Property="Effect" Value="{DynamicResource NonActiveGlowBrushEffect}" />
-                <Setter TargetName="PART_Header" Property="Background" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TitleBarNonActiveBackground, Mode=OneWay}" />
+                <Setter TargetName="PART_TitleBar" Property="Background" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TitleBarNonActiveBackground, Mode=OneWay}" />
             </MultiTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
-    <Style x:Key="DefaultChildWindow" TargetType="{x:Type simpleChildWindow:ChildWindow}">
+    <Style x:Key="DefaultChildWindow" TargetType="{x:Type mah:ChildWindow}">
         <Setter Property="Template" Value="{StaticResource DefaultChildWindowTemplate}" />
         <!-- Zoom when opened / closed -->
         <Setter Property="networkManager:ChildWindowAnimation.IsEnabled" Value="True" />
         <Setter Property="ShowTitleBar" Value="True" />
-        <Setter Property="ShowCloseButton" Value="True" />
+        <Setter Property="ShowTitleBarCloseButton" Value="True" />
         <Setter Property="CloseByEscape" Value="False" />
         <Setter Property="AllowMove" Value="True" />
         <Setter Property="TitleBarBackground" Value="Transparent" />
@@ -254,7 +254,7 @@
         <Setter Property="EnableDropShadow" Value="True" />
         <!-- Dims the window behind the dialog (same in light and dark theme) -->
         <Setter Property="OverlayBrush" Value="{StaticResource Brushes.Overlay}" />
-        <Setter Property="TitleForeground" Value="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}" />
+        <Setter Property="TitleBarForeground" Value="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}" />
         <Setter Property="ChildWindowWidth" Value="500" />
         <Setter Property="ChildWindowMaxHeight" Value="500" />
     </Style>

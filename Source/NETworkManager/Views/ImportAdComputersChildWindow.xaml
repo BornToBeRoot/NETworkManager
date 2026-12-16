@@ -1,4 +1,4 @@
-<simpleChildWindow:ChildWindow x:Class="NETworkManager.Views.ImportAdComputersChildWindow"
+<mah:ChildWindow x:Class="NETworkManager.Views.ImportAdComputersChildWindow"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -11,14 +11,13 @@
              xmlns:networkManager="clr-namespace:NETworkManager"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
-             xmlns:simpleChildWindow="clr-namespace:MahApps.Metro.SimpleChildWindow;assembly=MahApps.Metro.SimpleChildWindow"
-             CloseButtonCommand="{Binding CancelCommand}"
+             TitleBarCloseButtonCommand="{Binding CancelCommand}"
              Style="{StaticResource DefaultChildWindow}"
              Loaded="ChildWindow_OnLoaded"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:ImportAdComputersViewModel}">
-    <simpleChildWindow:ChildWindow.Resources>
+    <mah:ChildWindow.Resources>
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
-    </simpleChildWindow:ChildWindow.Resources>
+    </mah:ChildWindow.Resources>
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -259,4 +258,4 @@
             </StackPanel>
         </Grid>
     </Grid>
-</simpleChildWindow:ChildWindow>
+</mah:ChildWindow>

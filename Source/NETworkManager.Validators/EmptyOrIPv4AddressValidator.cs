@@ -1,5 +1,4 @@
-﻿using ControlzEx.Standard;
-using NETworkManager.Localization.Resources;
+﻿using NETworkManager.Localization.Resources;
 using NETworkManager.Utilities;
 using System.Globalization;
 using System.Text.RegularExpressions;

@@ -611,8 +611,16 @@ public static class AppearanceManager
 
         foreach (var key in source.Keys)
         {
-            if (source[key] is SolidColorBrush brush)
-                _themeOverrideDictionary[key] = CreateFrozenBrush(ThemeVariants.TintGray(brush.Color, theme), 1);
+            if (source[key] is not SolidColorBrush brush)
+                continue;
+
+            var color = ThemeVariants.TintGray(brush.Color, theme);
+
+            _themeOverrideDictionary[key] = CreateFrozenBrush(color, 1);
+
+            // The window glow takes a color (MetroWindow.GlowColor, see WindowStyles.xaml): same gray as the brush
+            if (key is "MahApps.Brushes.Gray8")
+                _themeOverrideDictionary["MahApps.Colors.Gray8"] = color;
         }
 
         appResources.MergedDictionaries.Add(_themeOverrideDictionary);

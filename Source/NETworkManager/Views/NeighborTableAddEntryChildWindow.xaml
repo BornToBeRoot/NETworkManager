@@ -1,4 +1,4 @@
-<simpleChildWindow:ChildWindow x:Class="NETworkManager.Views.NeighborTableAddEntryChildWindow"
+<mah:ChildWindow x:Class="NETworkManager.Views.NeighborTableAddEntryChildWindow"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -7,8 +7,7 @@
              xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.Validators"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
-             xmlns:simpleChildWindow="clr-namespace:MahApps.Metro.SimpleChildWindow;assembly=MahApps.Metro.SimpleChildWindow"
-             CloseButtonCommand="{Binding Path=CancelCommand}"
+             TitleBarCloseButtonCommand="{Binding Path=CancelCommand}"
              Style="{StaticResource DefaultChildWindow}"
              Loaded="ChildWindow_OnLoaded"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:NeighborTableAddEntryViewModel}">
@@ -94,4 +93,4 @@
             Style="{StaticResource DefaultButton}" />
         </StackPanel>
     </Grid>
-</simpleChildWindow:ChildWindow>
+</mah:ChildWindow>

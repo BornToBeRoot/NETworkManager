@@ -1,6 +1,6 @@
 ﻿using DnsClient;
 using log4net;
-using MahApps.Metro.SimpleChildWindow;
+using MahApps.Metro.Controls;
 using NETworkManager.Controls;
 using NETworkManager.Converters;
 using NETworkManager.Localization.Resources;

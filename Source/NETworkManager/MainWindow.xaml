@@ -7,7 +7,7 @@
                  xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
                  xmlns:dd="clr-namespace:GongSolutions.Wpf.DragDrop;assembly=GongSolutions.Wpf.DragDrop"
                  xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
-                 xmlns:shell="clr-namespace:ControlzEx.Windows.Shell;assembly=ControlzEx"
+                 xmlns:shell="urn:controlzex"
                  xmlns:controls="clr-namespace:NETworkManager.Controls"
                  xmlns:interactivity="http://schemas.microsoft.com/xaml/behaviors"
                  xmlns:networkManagerControls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
