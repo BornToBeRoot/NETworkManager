@@ -262,6 +262,7 @@ Release date: **xx.xx.2026**
 
 - Code cleanup & refactoring
 - MahApps.Metro 3.0 (UI library). MahApps.Metro.SimpleChildWindow is no longer needed, the dialogs are part of MahApps.Metro now. Custom themes in the format of MahApps.Metro 2 still work.
+- The libraries of the application are merged into `NETworkManager.Core` (logic) and `NETworkManager.UI` (controls, converters, validators, themes): fewer files in the `lib` folder.
 - Dragablz (tab control) is now part of the repository (`Source/3rdparty/Dragablz`, stripped to the code we use) instead of a git submodule. Existing clones: see the [README](https://github.com/BornToBeRoot/NETworkManager/tree/main/Source/3rdparty/Dragablz#existing-clones-with-the-old-submodule) of the folder. [#3717](https://github.com/BornToBeRoot/NETworkManager/pull/3717)
 - Language files updated via [#transifex](https://github.com/BornToBeRoot/NETworkManager/pulls?q=author%3Aapp%2Ftransifex-integration)
 - Dependencies updated via [#dependabot](https://github.com/BornToBeRoot/NETworkManager/pulls?q=author%3Aapp%2Fdependabot)

@@ -12,20 +12,23 @@ Scanner, WiFi), diagnostics (Ping Monitor, Traceroute, DNS Lookup, ...) and syst
 ## Project Structure
 
 ```
-Source/                           # Solution NETworkManager.sln (15 projects)
+Source/                           # Solution NETworkManager.sln (6 projects; references: application -> UI -> Core)
 ├── NETworkManager/               # WPF application (Views, ViewModels, Controls, Resources/Styles; helpers by area:
 │                                 # Animations, Charts, Dialogs, Navigation, Notifications, RunCommand)
-├── NETworkManager.Models/        # Business logic and data models (network tools, export, run command parser)
-├── NETworkManager.Utilities/     # Helpers (no WPF)
-├── NETworkManager.Utilities.WPF/ # WPF helpers (attached properties, behaviors)
-├── NETworkManager.Converters/    # WPF value converters
-├── NETworkManager.Validators/    # Input validation (one validator per input format)
-├── NETworkManager.Controls/      # Custom controls (LucideIcon, ObservableRangeCollection, ...)
-├── NETworkManager.Localization/  # Strings.resx (+ translations from Transifex)
-├── NETworkManager.Settings/      # Settings (SettingsInfo, GlobalStaticConfiguration, SettingsManager)
-├── NETworkManager.Profiles/      # Profiles and groups
-├── NETworkManager.Update/        # Update check
-├── NETworkManager.Documentation/ # Help links, licenses of third-party code
+├── NETworkManager.Core/          # Logic and data without views / controls; a folder per area, namespace = folder:
+│   ├── Models/                   #   business logic and data models (network tools, export, run command parser)
+│   ├── Utilities/                #   helpers (ObservableRangeCollection, StatusLevel, native methods, ...)
+│   ├── Settings/                 #   settings (SettingsInfo, GlobalStaticConfiguration, SettingsManager)
+│   ├── Profiles/                 #   profiles and groups
+│   ├── Localization/             #   Strings.resx (+ translations from Transifex)
+│   ├── Documentation/            #   help links, licenses of third-party code
+│   └── Update/                   #   update check
+├── NETworkManager.UI/            # WPF building blocks without dependencies on the application (namespace = folder):
+│   ├── Controls/                 #   custom controls (LucideIcon, StatusMessageText, ApplicationIconManager, ...)
+│   ├── Converters/               #   value converters
+│   ├── Validators/               #   input validation (one validator per input format)
+│   ├── Utilities.WPF/            #   WPF helpers (attached properties, behaviors, RelayCommand)
+│   └── Appearance/               #   themes and accents (AppearanceManager, ThemeVariants, own theme files)
 ├── NETworkManager.Setup/         # WiX installer
 ├── NETworkManager.Tests/         # xUnit tests (run by AppVeyor)
 └── 3rdparty/Dragablz/            # Dragablz (MIT), stripped to what we use, modified (README.md / CHANGELOG.md)
@@ -80,9 +83,9 @@ website changes also need `Build Website`), Transifex (`transifex.yml`: syncs th
 ## Code Conventions
 
 - MVVM: views in `Source/NETworkManager/Views/`, view models (`ViewModelBase`, `RelayCommand`) in `ViewModels/`, logic
-  in `NETworkManager.Models`. No logic in code-behind, no DI container. Style: `Source/.editorconfig`.
-- Where code goes: controls / WPF helpers without dependencies on the application in `NETworkManager.Controls` /
-  `NETworkManager.Utilities.WPF`; helpers of the application in the folder of their area in `Source/NETworkManager/`
+  in `NETworkManager.Core` (`Models/`). No logic in code-behind, no DI container. Style: `Source/.editorconfig`.
+- Where code goes: logic and data without UI in `NETworkManager.Core`; controls / WPF helpers without dependencies on
+  the application in `NETworkManager.UI` (`Controls/`, `Utilities.WPF/`); helpers of the application in the folder of their area in `Source/NETworkManager/`
   (namespace = folder, e.g. `Charts/`, `Dialogs/`), not in its root.
 - **UI and code conventions** (commands, refresh / modify, admin rights, context menus, dialogs, tooltips, layout,
   export, settings, profiles, HTTP requests, PowerShell, shared helpers): `.claude/skills/feature-review/references/conventions.md`
@@ -91,18 +94,18 @@ website changes also need `Build Website`), Transifex (`transifex.yml`: syncs th
 - **Localization**: never hard-code user-visible text (also not in Models: map exceptions to localized strings in the
   view model). Add strings only to `Strings.resx` (English) and, in alphabetical order, to `Strings.Designer.cs`;
   reuse existing strings. Translations come from [Transifex](https://app.transifex.com/BornToBeRoot/NETworkManager/dashboard/).
-- **Icons**: Lucide only - `{icons:Lucide Kind=Router}` (`xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"`),
+- **Icons**: Lucide only - `{icons:Lucide Kind=Router}` (`xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"`),
   usually as `Visual` of a `VisualBrush` (opacity mask of a 16 × 16 `Rectangle`, fill `MahApps.Brushes.Gray3`), in C#
   `new LucideIcon { Kind = LucideIconKind.Router }`. A new icon: add it to `$Icons` in `Scripts/Create-LucideIcons.ps1` and
   run the script (don't edit `LucideIcons.cs`).
-- **Third-party code**: license in `Source/NETworkManager.Documentation/Licenses/` (+ `Content` entry in the csproj), an
+- **Third-party code**: license in `Source/NETworkManager.Core/Documentation/Licenses/` (+ `Content` entry in the csproj), an
   entry in `LibraryManager` and in the README; embedded single files keep their license header (e.g. `AirspacePanel.cs`).
   `Source/3rdparty/Dragablz`: change only when needed, keep changes small, don't reformat, add an entry to its `CHANGELOG.md`.
 - **Generated lists** (OUI, ports, WHOIS servers, public suffixes, world map, Lucide icons) are updated with the scripts
   in `Scripts/`, not by hand.
 - **Tests**: xUnit in `Source/NETworkManager.Tests/<Area>/<Class>Tests.cs`. Put testable logic (parsing, mapping,
-  decisions) in small public static methods in `NETworkManager.Models` (no `InternalsVisibleTo`); helpers that
-  `NETworkManager.Controls` uses go to `NETworkManager.Utilities` (Models references Controls), e.g. `InputConverter`.
+  decisions) in small public static methods in `NETworkManager.Core` (no `InternalsVisibleTo`), also the logic of the
+  controls in `NETworkManager.UI` (e.g. `InputConverter`).
   UI, system APIs and network behaviour are tested manually on Windows.
 - **Plans and reviews**: local, not committed: `.claude/plans/` and `.claude/reviews/` (e.g. `ping-monitor.md`). Read the
   file of the area first - it records verified findings, decisions and open items.
@@ -112,7 +115,7 @@ website changes also need `Build Website`), Transifex (`transifex.yml`: syncs th
 Calm look on top of MahApps.Metro (no WPF Fluent / WPF-UI). Use the existing tokens and styles instead of local colors,
 sizes or templates; theme-dependent brushes always with `DynamicResource`.
 
-**Themes** (`NETworkManager.Settings`): MahApps `Light` / `Dark` plus own themes from `ThemeVariants` (dark Black,
+**Themes** (`Appearance/` in `NETworkManager.UI`): MahApps `Light` / `Dark` plus own themes from `ThemeVariants` (dark Black,
 Midnight, Steel, Indigo; light Mist, Soft, Paper) and own accents (Sky, Ocean, Mint, Rose, Coral, Gold, Lavender,
 Slate, Graphite), created on demand in `AppearanceManager.ChangeTheme` (on failure: the default theme). A theme is dark
 by the brightness of its background (`ThemeVariants.IsDark`), not by its name. Default accent: Mint. Settings:
@@ -179,7 +182,7 @@ Desktop, PuTTY, PowerShell, TigerVNC, WebView2) can't be animated, clipped or pu
 
 - **Profiles**: JSON files (legacy XML migrated), optionally AES-encrypted (`.encrypted`); settings are JSON too.
   Profile fields `<Tool>_*` in `ProfileInfo`, group defaults in `GroupInfo` (profile → group → settings), resolved in
-  `NETworkManager.Profiles/Application/<Tool>.cs`. A reference to a named list entry of the settings (DNS server, port
+  `NETworkManager.Core/Profiles/Application/<Tool>.cs`. A reference to a named list entry of the settings (DNS server, port
   profile) stores its ID and the values as fallback (`INamedReference`, `NamedReferenceInput`), so a renamed entry is
   still found and a shared profile file works without it. The tool lists of the profile / group dialog are sorted by
   the `ProfileName` / `GroupViewName` enum value: add a new value at its visible position.
@@ -195,7 +198,7 @@ Desktop, PuTTY, PowerShell, TigerVNC, WebView2) can't be animated, clipped or pu
   (`OpenInMenuItem` + `OpenInTarget`). `Profile` runs a profile, `Start = false` only fills in the input.
   `MainWindow` calls `IApplicationRequestHandler.Open(request)` on the tool's view (host views: `AddTab(...)`). Don't
   reference other tools' views or view models.
-- **Run command** (`Ctrl+Shift+P`, title bar box, optional global hotkey): parser in `NETworkManager.Models/RunCommand/`,
+- **Run command** (`Ctrl+Shift+P`, title bar box, optional global hotkey): parser in `NETworkManager.Core/Models/RunCommand/`,
   commands, validation and requests in `Source/NETworkManager/RunCommand/RunCommandManager.cs`, dialog `RunCommandViewModel` /
   `RunCommandChildWindow`, docs `Website/docs/run-command.md`. A target is validated with the same validator as the
   tool's input field and profile dialog.
@@ -212,7 +215,7 @@ Desktop, PuTTY, PowerShell, TigerVNC, WebView2) can't be animated, clipped or pu
 ## Common Scenarios
 
 **New network tool**
-1. Model in `NETworkManager.Models/`, view model in `ViewModels/`, view in `Views/`.
+1. Model in `NETworkManager.Core/Models/`, view model in `ViewModels/`, view in `Views/`.
 2. Register it in `ApplicationName` / `ApplicationManager`, show / hide it in `MainWindow.xaml.cs`
    (`OnApplicationViewVisible` / `OnApplicationViewHide`) and add it to the application list of existing users in
    `SettingsManager` (upgrade step).

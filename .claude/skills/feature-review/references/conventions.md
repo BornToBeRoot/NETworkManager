@@ -116,7 +116,7 @@ Reference: `HostsFileEditorView.xaml`, `FirewallView.xaml`.
   Exception: the Hosts File Editor has a bulk edit for the comment of several entries.
 - Shortcuts: `F5` refresh, `F2` edit, `Del` delete; double-click a row = edit.
 - Lists that are replaced completely on refresh (e.g. 1000+ firewall rules) use
-  `ObservableRangeCollection<T>.ReplaceAll(items)` (`NETworkManager.Controls`): one `Reset` notification,
+  `ObservableRangeCollection<T>.ReplaceAll(items)` (`NETworkManager.Utilities`): one `Reset` notification,
   so the filtered/sorted view is rebuilt only once. Don't wrap `Clear()`/`Add()` in
   `ICollectionView.DeferRefresh()` — the DataGrid accesses the view (selection / current item) while the
   items change, which throws "Cannot change or check the contents or Current position of CollectionView
@@ -269,7 +269,7 @@ Reference: `IPGeolocationService`, `DNSResolverService`, `SpeedTestService`, `Ne
 
 ## PowerShell and external processes
 
-Reference: `Source/NETworkManager.Models/Firewall/Firewall.cs`.
+Reference: `Source/NETworkManager.Core/Models/Firewall/Firewall.cs`.
 
 - PowerShell runs on a shared runspace guarded by a `SemaphoreSlim`; one script per action, also for batches
   (pass arrays instead of one call per item).
@@ -307,7 +307,7 @@ adds a new helper. Check the class for the exact methods.
 - Lists and texts: `PlaceholderHelper` (`{{Name}}` placeholders), `DateTimeHelper`,
   `ClipboardHelper`, `DialogHelper` (confirmations, `FormatItemList`).
 - WPF: `BindingProxy`, `DataGridHelper`, `SearchTextBoxHelper`, `PermissionToolTipHelper` (Utilities.WPF),
-  `ObservableRangeCollection` (Controls), converters in `NETworkManager.Converters` (e.g. `PendingToStringConverter`),
+  `ObservableRangeCollection` (Utilities), converters in `NETworkManager.Converters` (e.g. `PendingToStringConverter`),
   shared styles in `Source/NETworkManager/Resources/Styles/`.
 - PowerShell: `PowerShellHelper.EscapeSingleQuotes`; arrays (`ToPsArray`) and the shared runspace are still private to
   `Firewall.cs` - a second user of them is a reason to move them to `PowerShellHelper`.
