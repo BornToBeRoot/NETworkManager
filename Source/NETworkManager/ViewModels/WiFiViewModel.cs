@@ -13,6 +13,7 @@ using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.Export;
 using NETworkManager.Models.Network;
+using NETworkManager.Notifications;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
 using NETworkManager.Utilities.WPF;

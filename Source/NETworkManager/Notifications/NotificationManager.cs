@@ -8,7 +8,7 @@ using System.Media;
 using System.Threading;
 using System.Windows;
 
-namespace NETworkManager;
+namespace NETworkManager.Notifications;
 
 /// <summary>
 /// Shows and manages stackable notification popups. Follows the same pattern as

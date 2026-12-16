@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 
-namespace NETworkManager;
+namespace NETworkManager.Notifications;
 
 /// <summary>
 ///     A notification of a tool (see <see cref="NotificationManager.Show" />): the same design for every tool - the tool

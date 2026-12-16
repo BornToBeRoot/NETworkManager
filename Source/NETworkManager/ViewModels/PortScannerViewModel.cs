@@ -9,6 +9,7 @@ using NETworkManager.Models.Export;
 using NETworkManager.Models.Lookup;
 using NETworkManager.Models.Network;
 using NETworkManager.Navigation;
+using NETworkManager.Notifications;
 using NETworkManager.Profiles;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
