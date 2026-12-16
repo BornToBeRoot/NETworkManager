@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Windows;
 
-namespace NETworkManager.Utilities;
+namespace NETworkManager.Utilities.WPF;
 
 /// <summary>
 /// Provides helper methods for traversing and querying the visual tree of WPF elements.

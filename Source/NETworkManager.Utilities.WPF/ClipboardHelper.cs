@@ -2,7 +2,7 @@
 using System.Windows;
 using log4net;
 
-namespace NETworkManager.Utilities;
+namespace NETworkManager.Utilities.WPF;
 
 /// <summary>
 ///     Class provides static methods to interact with the clipboard.

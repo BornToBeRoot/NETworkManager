@@ -1,5 +1,6 @@
 using NETworkManager.Models.Network;
 using NETworkManager.Settings;
+using NETworkManager.Utilities.WPF;
 using NETworkManager.Utilities;
 using System;
 using System.Linq;

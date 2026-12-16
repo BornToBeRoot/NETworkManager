@@ -17,6 +17,7 @@ using NETworkManager.Models;
 using NETworkManager.Models.Network;
 using NETworkManager.Navigation;
 using NETworkManager.Settings;
+using NETworkManager.Utilities.WPF;
 using NETworkManager.Utilities;
 
 namespace NETworkManager.ViewModels;
