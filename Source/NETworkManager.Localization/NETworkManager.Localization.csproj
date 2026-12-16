@@ -65,12 +65,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\NETworkManager.Models\NETworkManager.Models.csproj" />
-        <ProjectReference Include="..\NETworkManager.Profiles\NETworkManager.Profiles.csproj" />
-        <ProjectReference Include="..\NETworkManager.Utilities\NETworkManager.Utilities.csproj" />
-    </ItemGroup>
-
-    <ItemGroup>
         <Compile Update="Resources\StaticStrings.Designer.cs">
             <DesignTime>True</DesignTime>
             <AutoGen>True</AutoGen>
