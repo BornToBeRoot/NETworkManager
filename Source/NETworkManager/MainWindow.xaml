@@ -8,7 +8,6 @@
                  xmlns:dd="clr-namespace:GongSolutions.Wpf.DragDrop;assembly=GongSolutions.Wpf.DragDrop"
                  xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
                  xmlns:shell="urn:controlzex"
-                 xmlns:controls="clr-namespace:NETworkManager.Controls"
                  xmlns:interactivity="http://schemas.microsoft.com/xaml/behaviors"
                  xmlns:networkManagerControls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
                  xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.Utilities.WPF"
@@ -264,7 +263,7 @@
     <!-- Title on the left and the run command in the center of the window (like the command center of VS Code) -->
     <mah:MetroWindow.TitleTemplate>
         <DataTemplate>
-            <controls:TitleBarPanel>
+            <networkManagerControls:TitleBarPanel>
                 <!-- Like the default title of MahApps -->
                 <TextBlock Text="{Binding}"
                            Margin="8,-1,1,0"
@@ -337,7 +336,7 @@
                         </ControlTemplate>
                     </Button.Template>
                 </Button>
-            </controls:TitleBarPanel>
+            </networkManagerControls:TitleBarPanel>
         </DataTemplate>
     </mah:MetroWindow.TitleTemplate>
     <Grid>
