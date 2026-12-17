@@ -26,6 +26,7 @@ public class MessageConfirmationViewModel : ViewModelBase
         CancelCommand = new RelayCommand(_ => cancelHandler(this));
 
         Message = message;
+        Icon = icon;
 
         ConfirmButtonText = confirmButtonText ?? Localization.Resources.Strings.OK;
         CancelButtonText = cancelButtonText ?? Localization.Resources.Strings.Cancel;
