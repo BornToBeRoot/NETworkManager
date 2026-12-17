@@ -72,8 +72,4 @@
         </Grid>
         -->
     </ControlTemplate>
-
-    <ControlTemplate x:Key="ErrorTemplateOffset">
-
-    </ControlTemplate>
 </ResourceDictionary>

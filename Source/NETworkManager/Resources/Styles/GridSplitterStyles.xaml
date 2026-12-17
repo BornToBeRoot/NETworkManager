@@ -133,15 +133,10 @@
     </Style>
 
     <!--
-    Transparent variants: same hit area, drag preview, etc. as their base style, but with no
+    Transparent variant: same hit area, drag preview, etc. as its base style, but with no
     visible divider line. Use where the splitter should read as open space between two areas
-    of the same panel rather than a boundary between distinct panels (e.g. VerticalGridSplitter
-    marking applications vs. profiles).
+    of the same panel rather than a boundary between distinct panels.
     -->
-    <Style x:Key="VerticalGridSplitterTransparent" TargetType="{x:Type GridSplitter}" BasedOn="{StaticResource VerticalGridSplitter}">
-        <Setter Property="Background" Value="Transparent" />
-    </Style>
-
     <Style x:Key="HorizontalGridSplitterTransparent" TargetType="{x:Type GridSplitter}" BasedOn="{StaticResource HorizontalGridSplitter}">
         <Setter Property="Background" Value="Transparent" />
     </Style>

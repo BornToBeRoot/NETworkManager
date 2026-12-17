@@ -64,10 +64,6 @@
         </Style.Triggers>
     </Style>
 
-    <Style x:Key="ReadOnlyTextBox" TargetType="{x:Type TextBox}" BasedOn="{StaticResource DefaultTextBox}">
-        <Setter Property="IsReadOnly" Value="True" />
-    </Style>
-
     <Style x:Key="TextBlockAsTextBox" TargetType="{x:Type TextBox}" BasedOn="{StaticResource DefaultTextBox}">
         <Style.Resources>
             <!-- MahApps.Metro 3 sets this border thickness while the input has the focus -->
