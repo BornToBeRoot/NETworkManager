@@ -54,7 +54,7 @@
             <Border BorderThickness="0,0,1,0" BorderBrush="{DynamicResource Brushes.Surface.Border}">
                 <ScrollViewer ManipulationBoundaryFeedback="ScrollViewer_ManipulationBoundaryFeedback"
                               Margin="0,0,10,0">
-                    <ListBox x:Name="ListBoxViews" ItemsSource="{Binding GroupViews}" Margin="0,0,10,0">
+                    <ListBox x:Name="ListBoxViews" ItemsSource="{Binding GroupViews}">
                         <ListBox.Resources>
                             <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />
                             <!-- Error marker of a page: each page has its own template with only its checks (instead of the checks of
@@ -453,7 +453,7 @@
                                         <ColumnDefinition Width="10" />
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
-                                    <Rectangle Grid.Column="0" Width="20" Height="20" Margin="10,0"
+                                    <Rectangle Grid.Column="0" Width="20" Height="20" Margin="12,0,10,0"
                                                OpacityMask="{Binding Icon, Converter={StaticResource VisualToVisualBrushConverter}}">
                                         <Rectangle.Style>
                                             <Style TargetType="{x:Type Rectangle}">
@@ -547,21 +547,9 @@
                                 </Grid>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
+                        <!-- Pill and accent indicator like the navigation of the main window -->
                         <ListBox.ItemContainerStyle>
-                            <Style TargetType="{x:Type ListBoxItem}">
-                                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-                                <Setter Property="Template">
-                                    <Setter.Value>
-                                        <ControlTemplate TargetType="{x:Type ListBoxItem}">
-                                            <Border Background="Transparent" BorderThickness="0">
-                                                <Grid MinHeight="30">
-                                                    <ContentPresenter />
-                                                </Grid>
-                                            </Border>
-                                        </ControlTemplate>
-                                    </Setter.Value>
-                                </Setter>
-                            </Style>
+                            <Style TargetType="{x:Type ListBoxItem}" BasedOn="{StaticResource NavigationListBoxItem}" />
                         </ListBox.ItemContainerStyle>
                         <!-- BUGFIX This has to be set, to enable mouse wheel scrolling -->
                         <ListBox.Template>

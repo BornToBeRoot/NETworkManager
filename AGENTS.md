@@ -155,6 +155,9 @@ the profiles; host views set `ViewLayoutHelper.HasOwnBoxes`. Cards (dashboard wi
 `DragablzStyles.xaml`; a single tab is shown as the view title; dragged-out tabs merge on the whole tab bar
 (`MergeTargetArea="HeaderPanel"`, `ShowMergeHint`) - features of our modified Dragablz. Data grids: rows 30 high; list design (rows 36 high, chevron, details as part of the row, groups with `ListDataGridGroupExpander`): `ListDataGrid` (`ListDataGridStyles.xaml`,
 first used by the Traceroute).
+Navigation lists (main window, settings, pages of the profile / group dialog): rounded pill on mouse over / selected and
+an accent indicator of the selected item (`NavigationListBoxItem`, `ListBoxStyles.xaml`); lists and tables keep a
+full-width row highlight.
 Windows have rounded corners on Windows 11 (`WindowCornerHelper.RoundCorners`).
 
 **Controls**:
