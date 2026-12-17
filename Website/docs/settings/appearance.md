@@ -119,7 +119,7 @@ Enables or disables the custom themes.
 
 **Default:** `Disabled`
 
-Custom themes can be placed in the `Themes` folder in the application folder (e.g. `C:\Program Files\NETworkManager\Themes`). The file name has the format `<THEME>.<ACCENT>.xaml`. For instructions on how to create custom themes, see the [MahApp.Metro documentation](https://mahapps.com/docs/themes/thememanager#creating-custom-themes).
+Custom themes can be placed in the `Themes` folder in the application folder (e.g. `C:\Program Files\NETworkManager\Themes`). The file name has the format `<THEME>.<ACCENT>.xaml`. For instructions on how to create custom themes, see the [MahApps.Metro documentation](https://mahapps.com/docs/themes/thememanager#creating-custom-themes).
 
 :::note
 
