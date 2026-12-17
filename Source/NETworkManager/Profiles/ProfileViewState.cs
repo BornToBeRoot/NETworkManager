@@ -27,24 +27,29 @@ public sealed class ProfileViewState : PropertyChangedBase
 
     private readonly bool _isLoading;
     private bool _canProfileWidthChange = true;
-    private double _tempProfileWidth;
 
     private ProfileViewState()
     {
         _isLoading = true;
 
-        // Must be set before ExpandProfileView below, since assigning it can synchronously trigger
-        // ResizeProfile(false), which reads _tempProfileWidth.
-        _tempProfileWidth = SettingsManager.Current.Profile_Width;
-
         ExpandProfileView = SettingsManager.Current.Profile_ExpandView;
 
         ProfileWidth = ExpandProfileView
-            ? new GridLength(SettingsManager.Current.Profile_Width)
+            ? new GridLength(ExpandedWidth)
             : new GridLength(GlobalStaticConfiguration.Profile_WidthCollapsed);
 
         _isLoading = false;
     }
+
+    /// <summary>
+    /// Width of the expanded panel: the last width it had while expanded (saved on every change, also while
+    /// dragging the splitter), the default width if there is none.
+    /// </summary>
+    private static double ExpandedWidth =>
+        Math.Abs(SettingsManager.Current.Profile_Width - GlobalStaticConfiguration.Profile_WidthCollapsed) <
+        GlobalStaticConfiguration.FloatPointFix
+            ? GlobalStaticConfiguration.Profile_DefaultWidthExpanded
+            : SettingsManager.Current.Profile_Width;
 
     /// <summary>
     /// Gets or sets a value indicating whether the profile panel is expanded, shared across all tools.
@@ -104,19 +109,9 @@ public sealed class ProfileViewState : PropertyChangedBase
         }
         else
         {
-            if (ExpandProfileView)
-            {
-                ProfileWidth =
-                    Math.Abs(_tempProfileWidth - GlobalStaticConfiguration.Profile_WidthCollapsed) <
-                    GlobalStaticConfiguration.FloatPointFix
-                        ? new GridLength(GlobalStaticConfiguration.Profile_DefaultWidthExpanded)
-                        : new GridLength(_tempProfileWidth);
-            }
-            else
-            {
-                _tempProfileWidth = ProfileWidth.Value;
-                ProfileWidth = new GridLength(GlobalStaticConfiguration.Profile_WidthCollapsed);
-            }
+            ProfileWidth = new GridLength(ExpandProfileView
+                ? ExpandedWidth
+                : GlobalStaticConfiguration.Profile_WidthCollapsed);
         }
 
         _canProfileWidthChange = true;

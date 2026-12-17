@@ -25,6 +25,7 @@ Release date: **xx.xx.2026**
 ## Bug Fixes
 
 - Confirmation dialogs show the question or warning icon instead of always the info icon.
+- The profile panel expands to the width it was last resized to, also after it was collapsed by dragging the splitter.
 
 ## Dependencies, Refactoring & Documentation
 
