@@ -70,15 +70,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Steel.
-        /// </summary>
-        public static string Accen_Steel {
-            get {
-                return ResourceManager.GetString("Accen_Steel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Accent.
         /// </summary>
         public static string Accent {
@@ -475,33 +466,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Active Directory import failed..
-        /// </summary>
-        public static string ActiveDirectoryImportFailed {
-            get {
-                return ResourceManager.GetString("ActiveDirectoryImportFailed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Options.
-        /// </summary>
-        public static string ActiveDirectoryImportOptions {
-            get {
-                return ResourceManager.GetString("ActiveDirectoryImportOptions", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Uses your current Windows credentials to read from Active Directory. The account must be allowed to enumerate computer objects under the search base (subtree)..
-        /// </summary>
-        public static string ActiveDirectoryImportUsesCurrentCredentials {
-            get {
-                return ResourceManager.GetString("ActiveDirectoryImportUsesCurrentCredentials", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to No computers found for the given search base and filter..
         /// </summary>
         public static string ActiveDirectoryNoComputersFound {
@@ -592,15 +556,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Add a tab to perform a ping....
-        /// </summary>
-        public static string AddATabToPerformAPing {
-            get {
-                return ResourceManager.GetString("AddATabToPerformAPing", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Add a tab to perform a port scan....
         /// </summary>
         public static string AddATabToPerformAPortScan {
@@ -651,15 +606,6 @@ namespace NETworkManager.Localization.Resources {
         public static string AddATabToQueryWhois {
             get {
                 return ResourceManager.GetString("AddATabToQueryWhois", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Add credentials.
-        /// </summary>
-        public static string AddCredentials {
-            get {
-                return ResourceManager.GetString("AddCredentials", resourceCulture);
             }
         }
         
@@ -781,15 +727,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Additionals.
-        /// </summary>
-        public static string Additionals {
-            get {
-                return ResourceManager.GetString("Additionals", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Add OID profile.
         /// </summary>
         public static string AddOIDProfile {
@@ -894,15 +831,6 @@ namespace NETworkManager.Localization.Resources {
         public static string AddTab {
             get {
                 return ResourceManager.GetString("AddTab", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Add tab....
-        /// </summary>
-        public static string AddTabDots {
-            get {
-                return ResourceManager.GetString("AddTabDots", resourceCulture);
             }
         }
         
@@ -1047,15 +975,6 @@ namespace NETworkManager.Localization.Resources {
         public static string AlwaysShowIconInTray {
             get {
                 return ResourceManager.GetString("AlwaysShowIconInTray", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Amber.
-        /// </summary>
-        public static string Amber {
-            get {
-                return ResourceManager.GetString("Amber", resourceCulture);
             }
         }
         
@@ -1429,15 +1348,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The application will be restarted afterwards!.
-        /// </summary>
-        public static string ApplicationWillBeRestartedAfterwards {
-            get {
-                return ResourceManager.GetString("ApplicationWillBeRestartedAfterwards", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Apply.
         /// </summary>
         public static string Apply {
@@ -1564,15 +1474,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to At least one application must be visible!.
-        /// </summary>
-        public static string AtLeastOneApplicationMustBeVisible {
-            get {
-                return ResourceManager.GetString("AtLeastOneApplicationMustBeVisible", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Attempts.
         /// </summary>
         public static string Attempts {
@@ -1605,15 +1506,6 @@ namespace NETworkManager.Localization.Resources {
         public static string AuthenticationLevel {
             get {
                 return ResourceManager.GetString("AuthenticationLevel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Authorities.
-        /// </summary>
-        public static string Authorities {
-            get {
-                return ResourceManager.GetString("Authorities", resourceCulture);
             }
         }
         
@@ -1839,15 +1731,6 @@ namespace NETworkManager.Localization.Resources {
         public static string Broadcast {
             get {
                 return ResourceManager.GetString("Broadcast", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Brown.
-        /// </summary>
-        public static string Brown {
-            get {
-                return ResourceManager.GetString("Brown", resourceCulture);
             }
         }
         
@@ -2225,24 +2108,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Check your network adapter configuration (dns) and if your dns server is configured correctly..
-        /// </summary>
-        public static string CheckNetworkAdapterConfigurationAndDNSServerConfigurationMessage {
-            get {
-                return ResourceManager.GetString("CheckNetworkAdapterConfigurationAndDNSServerConfigurationMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Check your network adapter configuration (dhcp, static ip) and if you are connected to a network..
-        /// </summary>
-        public static string CheckNetworkAdapterConfigurationAndNetworkConnectionMessage {
-            get {
-                return ResourceManager.GetString("CheckNetworkAdapterConfigurationAndNetworkConnectionMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Check your network connection and try again in a few seconds..
         /// </summary>
         public static string CheckNetworkConnectionTryAgainMessage {
@@ -2358,42 +2223,6 @@ namespace NETworkManager.Localization.Resources {
         public static string CloseGroup {
             get {
                 return ResourceManager.GetString("CloseGroup", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Closing in {0} seconds....
-        /// </summary>
-        public static string ClosingInXSecondsDots {
-            get {
-                return ResourceManager.GetString("ClosingInXSecondsDots", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Could not export file! See error message: &quot;{0}&quot;.
-        /// </summary>
-        public static string ClouldNotExportFileSeeErrorMessageXX {
-            get {
-                return ResourceManager.GetString("ClouldNotExportFileSeeErrorMessageXX", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Could not import file! See error message: &quot;{0}&quot;.
-        /// </summary>
-        public static string ClouldNotImportFileSeeErrorMessageXX {
-            get {
-                return ResourceManager.GetString("ClouldNotImportFileSeeErrorMessageXX", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Cobalt.
-        /// </summary>
-        public static string Cobalt {
-            get {
-                return ResourceManager.GetString("Cobalt", resourceCulture);
             }
         }
         
@@ -2601,15 +2430,6 @@ namespace NETworkManager.Localization.Resources {
         public static string ConnectAs {
             get {
                 return ResourceManager.GetString("ConnectAs", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Connect as....
-        /// </summary>
-        public static string ConnectAsDots {
-            get {
-                return ResourceManager.GetString("ConnectAsDots", resourceCulture);
             }
         }
         
@@ -2857,33 +2677,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Error.
-        /// </summary>
-        public static string ConnectionState_Error {
-            get {
-                return ResourceManager.GetString("ConnectionState_Error", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to OK.
-        /// </summary>
-        public static string ConnectionState_OK {
-            get {
-                return ResourceManager.GetString("ConnectionState_OK", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Warning.
-        /// </summary>
-        public static string ConnectionState_Warning {
-            get {
-                return ResourceManager.GetString("ConnectionState_Warning", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to The connection via the proxy server failed: {0}.
         /// </summary>
         public static string ConnectionViaProxyFailedX {
@@ -3068,15 +2861,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Could not detect gateway ip address!.
-        /// </summary>
-        public static string CouldNotDetectGatewayIPAddressMessage {
-            get {
-                return ResourceManager.GetString("CouldNotDetectGatewayIPAddressMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Could not detect local ip address!.
         /// </summary>
         public static string CouldNotDetectLocalIPAddressMessage {
@@ -3113,15 +2897,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Could not get public ip address via WebRequest (http/https) from &quot;{0}&quot;! Check your network connection (firewall, proxy, etc.)..
-        /// </summary>
-        public static string CouldNotGetPublicIPAddressFromXXXMessage {
-            get {
-                return ResourceManager.GetString("CouldNotGetPublicIPAddressFromXXXMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Could not parse or resolve any of the specified DNS servers..
         /// </summary>
         public static string CouldNotParseOrResolveDNSServers {
@@ -3131,29 +2906,11 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Could not parse public ip address from &quot;{0}&quot;! Try another service or use the default... .
-        /// </summary>
-        public static string CouldNotParsePublicIPAddressFromXXXMessage {
-            get {
-                return ResourceManager.GetString("CouldNotParsePublicIPAddressFromXXXMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Could not parse &quot;{0}&quot;..
         /// </summary>
         public static string CouldNotParseX {
             get {
                 return ResourceManager.GetString("CouldNotParseX", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Could not resolve hostname for: &quot;{0}&quot;.
-        /// </summary>
-        public static string CouldNotResolveHostnameFor {
-            get {
-                return ResourceManager.GetString("CouldNotResolveHostnameFor", resourceCulture);
             }
         }
         
@@ -3194,15 +2951,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Credential.
-        /// </summary>
-        public static string Credential {
-            get {
-                return ResourceManager.GetString("Credential", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Credentials.
         /// </summary>
         public static string Credentials {
@@ -3217,15 +2965,6 @@ namespace NETworkManager.Localization.Resources {
         public static string CredentialSecuritySupportProvider {
             get {
                 return ResourceManager.GetString("CredentialSecuritySupportProvider", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Crimson.
-        /// </summary>
-        public static string Crimson {
-            get {
-                return ResourceManager.GetString("Crimson", resourceCulture);
             }
         }
         
@@ -3302,15 +3041,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Current download speed.
-        /// </summary>
-        public static string CurrentDownloadSpeed {
-            get {
-                return ResourceManager.GetString("CurrentDownloadSpeed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Currently downloaded.
         /// </summary>
         public static string CurrentlyDownloaded {
@@ -3338,29 +3068,11 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Current upload speed.
-        /// </summary>
-        public static string CurrentUploadSpeed {
-            get {
-                return ResourceManager.GetString("CurrentUploadSpeed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Custom.
         /// </summary>
         public static string Custom {
             get {
                 return ResourceManager.GetString("Custom", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Custom:.
-        /// </summary>
-        public static string CustomColon {
-            get {
-                return ResourceManager.GetString("CustomColon", resourceCulture);
             }
         }
         
@@ -3401,15 +3113,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Cyan.
-        /// </summary>
-        public static string Cyan {
-            get {
-                return ResourceManager.GetString("Cyan", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Dashboard.
         /// </summary>
         public static string Dashboard {
@@ -3446,24 +3149,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Credentials must be decrypted and loaded to manage them..
-        /// </summary>
-        public static string DecryptAndLoadCredentialsMessage {
-            get {
-                return ResourceManager.GetString("DecryptAndLoadCredentialsMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Decrypt and load....
-        /// </summary>
-        public static string DecryptAndLoadDots {
-            get {
-                return ResourceManager.GetString("DecryptAndLoadDots", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Decryption error.
         /// </summary>
         public static string DecryptionError {
@@ -3491,15 +3176,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Default application.
-        /// </summary>
-        public static string DefaultApplication {
-            get {
-                return ResourceManager.GetString("DefaultApplication", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Default-Gateway.
         /// </summary>
         public static string DefaultGateway {
@@ -3514,24 +3190,6 @@ namespace NETworkManager.Localization.Resources {
         public static string DefaultPort {
             get {
                 return ResourceManager.GetString("DefaultPort", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Default profile.
-        /// </summary>
-        public static string DefaultProfile {
-            get {
-                return ResourceManager.GetString("DefaultProfile", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Default region.
-        /// </summary>
-        public static string DefaultRegion {
-            get {
-                return ResourceManager.GetString("DefaultRegion", resourceCulture);
             }
         }
         
@@ -3568,24 +3226,6 @@ namespace NETworkManager.Localization.Resources {
         public static string DeleteBrowsingDataMessage {
             get {
                 return ResourceManager.GetString("DeleteBrowsingDataMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The selected credential will be deleted permanently..
-        /// </summary>
-        public static string DeleteCredentialMessage {
-            get {
-                return ResourceManager.GetString("DeleteCredentialMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Delete credentials.
-        /// </summary>
-        public static string DeleteCredentials {
-            get {
-                return ResourceManager.GetString("DeleteCredentials", resourceCulture);
             }
         }
         
@@ -3640,15 +3280,6 @@ namespace NETworkManager.Localization.Resources {
         public static string DeleteDNSServerMessage {
             get {
                 return ResourceManager.GetString("DeleteDNSServerMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Delete....
-        /// </summary>
-        public static string DeleteDots {
-            get {
-                return ResourceManager.GetString("DeleteDots", resourceCulture);
             }
         }
         
@@ -3987,15 +3618,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Detecting  network....
-        /// </summary>
-        public static string DetectingNetworkDots {
-            get {
-                return ResourceManager.GetString("DetectingNetworkDots", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Detect local ip address and subnetmask.
         /// </summary>
         public static string DetectLocalIPAddressAndSubnetmask {
@@ -4221,15 +3843,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to DNS Lookup....
-        /// </summary>
-        public static string DNSLookupDots {
-            get {
-                return ResourceManager.GetString("DNSLookupDots", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to DNS resolver.
         /// </summary>
         public static string DNSResolver {
@@ -4281,15 +3894,6 @@ namespace NETworkManager.Localization.Resources {
         public static string DNSServers {
             get {
                 return ResourceManager.GetString("DNSServers", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to A DNS server with this name already exists!.
-        /// </summary>
-        public static string DNSServerWithThisNameAlreadyExists {
-            get {
-                return ResourceManager.GetString("DNSServerWithThisNameAlreadyExists", resourceCulture);
             }
         }
         
@@ -4421,38 +4025,11 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Dynamic IPv4 address.
-        /// </summary>
-        public static string DynamicIPv4Address {
-            get {
-                return ResourceManager.GetString("DynamicIPv4Address", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Dynamic IPv4 DNS server.
-        /// </summary>
-        public static string DynamicIPv4DNSServer {
-            get {
-                return ResourceManager.GetString("DynamicIPv4DNSServer", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Dynamic tab width.
         /// </summary>
         public static string DynamicTabWidth {
             get {
                 return ResourceManager.GetString("DynamicTabWidth", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Edit credentials.
-        /// </summary>
-        public static string EditCredentials {
-            get {
-                return ResourceManager.GetString("EditCredentials", resourceCulture);
             }
         }
         
@@ -4646,15 +4223,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Emerald.
-        /// </summary>
-        public static string Emerald {
-            get {
-                return ResourceManager.GetString("Emerald", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Enable.
         /// </summary>
         public static string Enable {
@@ -4726,15 +4294,6 @@ namespace NETworkManager.Localization.Resources {
         public static string EnableEntry {
             get {
                 return ResourceManager.GetString("EnableEntry", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Enable for.
-        /// </summary>
-        public static string EnableFor {
-            get {
-                return ResourceManager.GetString("EnableFor", resourceCulture);
             }
         }
         
@@ -4820,15 +4379,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to End time.
-        /// </summary>
-        public static string EndTime {
-            get {
-                return ResourceManager.GetString("EndTime", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Enter a command!.
         /// </summary>
         public static string EnterACommand {
@@ -4897,24 +4447,6 @@ namespace NETworkManager.Localization.Resources {
         public static string EnterMasterPasswordToUnlockProfile {
             get {
                 return ResourceManager.GetString("EnterMasterPasswordToUnlockProfile", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Enter one or more valid IP addresses!.
-        /// </summary>
-        public static string EnterOneOrMoreValidIPAddresses {
-            get {
-                return ResourceManager.GetString("EnterOneOrMoreValidIPAddresses", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Enter password....
-        /// </summary>
-        public static string EnterPasswordDots {
-            get {
-                return ResourceManager.GetString("EnterPasswordDots", resourceCulture);
             }
         }
         
@@ -5315,24 +4847,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Error in response!.
-        /// </summary>
-        public static string ErrorInResponse {
-            get {
-                return ResourceManager.GetString("ErrorInResponse", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Error in response! Check if you have write permissions..
-        /// </summary>
-        public static string ErrorInResponseCheckIfYouHaveWritePermissions {
-            get {
-                return ResourceManager.GetString("ErrorInResponseCheckIfYouHaveWritePermissions", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to The name is already used!.
         /// </summary>
         public static string ErrorMessage_NameIsAlreadyUsed {
@@ -5401,15 +4915,6 @@ namespace NETworkManager.Localization.Resources {
         public static string Events {
             get {
                 return ResourceManager.GetString("Events", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Everything.
-        /// </summary>
-        public static string Everything {
-            get {
-                return ResourceManager.GetString("Everything", resourceCulture);
             }
         }
         
@@ -5711,15 +5216,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to File exported to &quot;{0}&quot;!.
-        /// </summary>
-        public static string FileExportedToXX {
-            get {
-                return ResourceManager.GetString("FileExportedToXX", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to File path.
         /// </summary>
         public static string FilePath {
@@ -5752,15 +5248,6 @@ namespace NETworkManager.Localization.Resources {
         public static string FilterByTags {
             get {
                 return ResourceManager.GetString("FilterByTags", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Filter....
-        /// </summary>
-        public static string FilterDots {
-            get {
-                return ResourceManager.GetString("FilterDots", resourceCulture);
             }
         }
         
@@ -6361,15 +5848,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Got &quot;{0}&quot; as public ip address from &quot;{1}&quot;!.
-        /// </summary>
-        public static string GotXXXAsPublicIPAddressFromXXXMessage {
-            get {
-                return ResourceManager.GetString("GotXXXAsPublicIPAddressFromXXXMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Green.
         /// </summary>
         public static string Green {
@@ -6595,15 +6073,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Decrypt and load your credentials to select them..
-        /// </summary>
-        public static string HelpMessage_Credentials {
-            get {
-                return ResourceManager.GetString("HelpMessage_Credentials", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Arguments passed to the file or executable. The following placeholders can be used:.
         /// </summary>
         public static string HelpMessage_CustomCommandArguments {
@@ -6791,15 +6260,6 @@ namespace NETworkManager.Localization.Resources {
         public static string HelpMessage_ParameterResetSettings {
             get {
                 return ResourceManager.GetString("HelpMessage_ParameterResetSettings", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The password is not displayed when editing, but can be overwritten..
-        /// </summary>
-        public static string HelpMessage_PasswordNotDisplayedCanBeOverwritten {
-            get {
-                return ResourceManager.GetString("HelpMessage_PasswordNotDisplayedCanBeOverwritten", resourceCulture);
             }
         }
         
@@ -7240,15 +6700,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Hidden applications.
-        /// </summary>
-        public static string HiddenApplications {
-            get {
-                return ResourceManager.GetString("HiddenApplications", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Hidden Network.
         /// </summary>
         public static string HiddenNetwork {
@@ -7263,15 +6714,6 @@ namespace NETworkManager.Localization.Resources {
         public static string Hide {
             get {
                 return ResourceManager.GetString("Hide", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Highlight timeouts.
-        /// </summary>
-        public static string HighlightTimeouts {
-            get {
-                return ResourceManager.GetString("HighlightTimeouts", resourceCulture);
             }
         }
         
@@ -7380,15 +6822,6 @@ namespace NETworkManager.Localization.Resources {
         public static string Hostname {
             get {
                 return ResourceManager.GetString("Hostname", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Hostname or IP address.
-        /// </summary>
-        public static string HostnameOrIPAddress {
-            get {
-                return ResourceManager.GetString("HostnameOrIPAddress", resourceCulture);
             }
         }
         
@@ -7555,15 +6988,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to HTTP Headers.
-        /// </summary>
-        public static string HTTPHeaders {
-            get {
-                return ResourceManager.GetString("HTTPHeaders", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Headers contain &quot;{0}&quot;.
         /// </summary>
         public static string HttpHeadersContainX {
@@ -7668,24 +7092,6 @@ namespace NETworkManager.Localization.Resources {
         public static string ImportComputersFromActiveDirectory {
             get {
                 return ResourceManager.GetString("ImportComputersFromActiveDirectory", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Import computers from Active Directory....
-        /// </summary>
-        public static string ImportComputersFromActiveDirectoryDots {
-            get {
-                return ResourceManager.GetString("ImportComputersFromActiveDirectoryDots", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Import / Export.
-        /// </summary>
-        public static string ImportExport {
-            get {
-                return ResourceManager.GetString("ImportExport", resourceCulture);
             }
         }
         
@@ -7870,15 +7276,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Instance ID.
-        /// </summary>
-        public static string InstanceId {
-            get {
-                return ResourceManager.GetString("InstanceId", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Interface.
         /// </summary>
         public static string Interface {
@@ -7929,15 +7326,6 @@ namespace NETworkManager.Localization.Resources {
         public static string IPAddresses {
             get {
                 return ResourceManager.GetString("IPAddresses", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to IP address to detect local ip address based on routing.
-        /// </summary>
-        public static string IPAddressToDetectLocalIPAddressBasedOnRouting {
-            get {
-                return ResourceManager.GetString("IPAddressToDetectLocalIPAddressBasedOnRouting", resourceCulture);
             }
         }
         
@@ -8308,15 +7696,6 @@ namespace NETworkManager.Localization.Resources {
         public static string KeyEsc {
             get {
                 return ResourceManager.GetString("KeyEsc", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Key must have 8 characters or more!.
-        /// </summary>
-        public static string KeyMustHave8CharactersOrMore {
-            get {
-                return ResourceManager.GetString("KeyMustHave8CharactersOrMore", resourceCulture);
             }
         }
         
@@ -8952,24 +8331,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Location....
-        /// </summary>
-        public static string LocationDots {
-            get {
-                return ResourceManager.GetString("LocationDots", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Location of the import file....
-        /// </summary>
-        public static string LocationOfTheImport {
-            get {
-                return ResourceManager.GetString("LocationOfTheImport", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Lock (Win+L).
         /// </summary>
         public static string Lock {
@@ -9069,24 +8430,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to MAC address or vendor.
-        /// </summary>
-        public static string MACAddressOrVendor {
-            get {
-                return ResourceManager.GetString("MACAddressOrVendor", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Magenta.
-        /// </summary>
-        public static string Magenta {
-            get {
-                return ResourceManager.GetString("Magenta", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Magic packet successfully sent!.
         /// </summary>
         public static string MagicPacketSentMessage {
@@ -9128,15 +8471,6 @@ namespace NETworkManager.Localization.Resources {
         public static string Match {
             get {
                 return ResourceManager.GetString("Match", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Mauve.
-        /// </summary>
-        public static string Mauve {
-            get {
-                return ResourceManager.GetString("Mauve", resourceCulture);
             }
         }
         
@@ -9681,15 +9015,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Move &amp; Restart.
-        /// </summary>
-        public static string MoveAndRestart {
-            get {
-                return ResourceManager.GetString("MoveAndRestart", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Multicast.
         /// </summary>
         public static string Multicast {
@@ -9848,15 +9173,6 @@ namespace NETworkManager.Localization.Resources {
         public static string NetBIOSIsDisabled {
             get {
                 return ResourceManager.GetString("NetBIOSIsDisabled", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to NetBIOS reachable.
-        /// </summary>
-        public static string NetBIOSReachable {
-            get {
-                return ResourceManager.GetString("NetBIOSReachable", resourceCulture);
             }
         }
         
@@ -10032,15 +9348,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The network address cannot be reached. Check if your computer is connected to the network. For information about network troubleshooting, see Windows Help..
-        /// </summary>
-        public static string NetworkLocationCannotBeReachedMessage {
-            get {
-                return ResourceManager.GetString("NetworkLocationCannotBeReachedMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Analysing network packets requires elevated rights!.
         /// </summary>
         public static string NetworkPacketsCaptureAdminMessage {
@@ -10095,15 +9402,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Network unavailable!.
-        /// </summary>
-        public static string NetworkUnavailable {
-            get {
-                return ResourceManager.GetString("NetworkUnavailable", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Network usage.
         /// </summary>
         public static string NetworkUsage {
@@ -10136,15 +9434,6 @@ namespace NETworkManager.Localization.Resources {
         public static string NewSubnetMask {
             get {
                 return ResourceManager.GetString("NewSubnetMask", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to New subnetmask or CIDR.
-        /// </summary>
-        public static string NewSubnetmaskOrCIDR {
-            get {
-                return ResourceManager.GetString("NewSubnetmaskOrCIDR", resourceCulture);
             }
         }
         
@@ -10221,15 +9510,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to No A dns records resolved for &quot;{0}&quot;!.
-        /// </summary>
-        public static string NoADNSRecordsResolvedForXXXMessage {
-            get {
-                return ResourceManager.GetString("NoADNSRecordsResolvedForXXXMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to No answer.
         /// </summary>
         public static string NoAnswer {
@@ -10284,15 +9564,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to No matching commands!.
-        /// </summary>
-        public static string NoMatchingCommands {
-            get {
-                return ResourceManager.GetString("NoMatchingCommands", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to No open ports found!.
         /// </summary>
         public static string NoOpenPortsFound {
@@ -10317,15 +9588,6 @@ namespace NETworkManager.Localization.Resources {
         public static string NoProfilesFoundCreateOne {
             get {
                 return ResourceManager.GetString("NoProfilesFoundCreateOne", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to No PTR dns record resolved for &quot;{0}&quot;!.
-        /// </summary>
-        public static string NoPTRDNSRecordResolvedForXXXMessage {
-            get {
-                return ResourceManager.GetString("NoPTRDNSRecordResolvedForXXXMessage", resourceCulture);
             }
         }
         
@@ -10402,15 +9664,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Nothing to do. Check your input!.
-        /// </summary>
-        public static string NothingToDoCheckYourInput {
-            get {
-                return ResourceManager.GetString("NothingToDoCheckYourInput", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Notices.
         /// </summary>
         public static string Notices {
@@ -10474,15 +9727,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to No valid file found to import..
-        /// </summary>
-        public static string NoValidFileFoundToImport {
-            get {
-                return ResourceManager.GetString("NoValidFileFoundToImport", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to A valid path to PowerShell should end with &quot;pwsh.exe&quot; or &quot;powershell.exe&quot;!.
         /// </summary>
         public static string NoValidPowerShellPath {
@@ -10533,15 +9777,6 @@ namespace NETworkManager.Localization.Resources {
         public static string NoWiFiNetworksFound {
             get {
                 return ResourceManager.GetString("NoWiFiNetworksFound", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Number of errors after which is canceled:.
-        /// </summary>
-        public static string NumberOfErrorsAfterWhichIsCanceled {
-            get {
-                return ResourceManager.GetString("NumberOfErrorsAfterWhichIsCanceled", resourceCulture);
             }
         }
         
@@ -10636,15 +9871,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Olive.
-        /// </summary>
-        public static string Olive {
-            get {
-                return ResourceManager.GetString("Olive", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to On.
         /// </summary>
         public static string On {
@@ -10668,15 +9894,6 @@ namespace NETworkManager.Localization.Resources {
         public static string OnlyNumbersCanBeEntered {
             get {
                 return ResourceManager.GetString("OnlyNumbersCanBeEntered", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Only when using the full screen.
-        /// </summary>
-        public static string OnlyWhenUsingTheFullScreen {
-            get {
-                return ResourceManager.GetString("OnlyWhenUsingTheFullScreen", resourceCulture);
             }
         }
         
@@ -10825,15 +10042,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Orange.
-        /// </summary>
-        public static string Orange {
-            get {
-                return ResourceManager.GetString("Orange", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Organization.
         /// </summary>
         public static string Organization {
@@ -10915,15 +10123,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Overwrite?.
-        /// </summary>
-        public static string OverwriteQuestion {
-            get {
-                return ResourceManager.GetString("OverwriteQuestion", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Own row.
         /// </summary>
         public static string OwnRow {
@@ -10938,15 +10137,6 @@ namespace NETworkManager.Localization.Resources {
         public static string PacketLoss {
             get {
                 return ResourceManager.GetString("PacketLoss", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Packets transmitted.
-        /// </summary>
-        public static string PacketsTransmitted {
-            get {
-                return ResourceManager.GetString("PacketsTransmitted", resourceCulture);
             }
         }
         
@@ -11001,15 +10191,6 @@ namespace NETworkManager.Localization.Resources {
         public static string Paste {
             get {
                 return ResourceManager.GetString("Paste", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Patch.
-        /// </summary>
-        public static string Patch {
-            get {
-                return ResourceManager.GetString("Patch", resourceCulture);
             }
         }
         
@@ -11241,15 +10422,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Pink.
-        /// </summary>
-        public static string Pink {
-            get {
-                return ResourceManager.GetString("Pink", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Placeholder.
         /// </summary>
         public static string Placeholder {
@@ -11354,15 +10526,6 @@ namespace NETworkManager.Localization.Resources {
         public static string PortIsPartOfTheUrlMessage {
             get {
                 return ResourceManager.GetString("PortIsPartOfTheUrlMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Port or service.
-        /// </summary>
-        public static string PortOrService {
-            get {
-                return ResourceManager.GetString("PortOrService", resourceCulture);
             }
         }
         
@@ -11511,15 +10674,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Preview.
-        /// </summary>
-        public static string Preview {
-            get {
-                return ResourceManager.GetString("Preview", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Previously: {0}.
         /// </summary>
         public static string PreviouslyX {
@@ -11630,15 +10784,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Profile file.
-        /// </summary>
-        public static string ProfileFile {
-            get {
-                return ResourceManager.GetString("ProfileFile", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Profile file could not be loaded!.
         /// </summary>
         public static string ProfileFileCouldNotBeLoaded {
@@ -11737,33 +10882,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Profiles and regions to synchronize.
-        /// </summary>
-        public static string ProfilesAndRegionsToSync {
-            get {
-                return ResourceManager.GetString("ProfilesAndRegionsToSync", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Profiles reloaded.
-        /// </summary>
-        public static string ProfilesReloaded {
-            get {
-                return ResourceManager.GetString("ProfilesReloaded", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to A profile with this name already exists!.
-        /// </summary>
-        public static string ProfileWithThisNameAlreadyExists {
-            get {
-                return ResourceManager.GetString("ProfileWithThisNameAlreadyExists", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Profile &quot;{0}&quot; not found!.
         /// </summary>
         public static string ProfileXNotFound {
@@ -11805,15 +10923,6 @@ namespace NETworkManager.Localization.Resources {
         public static string Proxy {
             get {
                 return ResourceManager.GetString("Proxy", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to PTR dns record resolved for &quot;{0}&quot;!.
-        /// </summary>
-        public static string PTRDNSRecordResolvedForXXXMessage {
-            get {
-                return ResourceManager.GetString("PTRDNSRecordResolvedForXXXMessage", resourceCulture);
             }
         }
         
@@ -11863,16 +10972,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Public IP address check
-        ///is disabled!.
-        /// </summary>
-        public static string PublicIPAddressCheckIsDisabled {
-            get {
-                return ResourceManager.GetString("PublicIPAddressCheckIsDisabled", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Public IPv4 address.
         /// </summary>
         public static string PublicIPv4Address {
@@ -11887,15 +10986,6 @@ namespace NETworkManager.Localization.Resources {
         public static string PublicIPv6Address {
             get {
                 return ResourceManager.GetString("PublicIPv6Address", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Purple.
-        /// </summary>
-        public static string Purple {
-            get {
-                return ResourceManager.GetString("Purple", resourceCulture);
             }
         }
         
@@ -11963,15 +11053,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Questions.
-        /// </summary>
-        public static string Questions {
-            get {
-                return ResourceManager.GetString("Questions", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Range.
         /// </summary>
         public static string Range {
@@ -12031,15 +11112,6 @@ namespace NETworkManager.Localization.Resources {
         public static string RDAPBootstrapUnavailableX {
             get {
                 return ResourceManager.GetString("RDAPBootstrapUnavailableX", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to RDAP....
-        /// </summary>
-        public static string RDAPDots {
-            get {
-                return ResourceManager.GetString("RDAPDots", resourceCulture);
             }
         }
         
@@ -12314,15 +11386,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Received / Lost.
-        /// </summary>
-        public static string ReceivedLost {
-            get {
-                return ResourceManager.GetString("ReceivedLost", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Recent.
         /// </summary>
         public static string Recent {
@@ -12454,15 +11517,6 @@ namespace NETworkManager.Localization.Resources {
         public static string Refresh {
             get {
                 return ResourceManager.GetString("Refresh", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Refreshing....
-        /// </summary>
-        public static string RefreshingDots {
-            get {
-                return ResourceManager.GetString("RefreshingDots", resourceCulture);
             }
         }
         
@@ -13565,15 +12619,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Report on GitHub.
-        /// </summary>
-        public static string ReportOnGitHub {
-            get {
-                return ResourceManager.GetString("ReportOnGitHub", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Request method.
         /// </summary>
         public static string RequestMethod {
@@ -13619,15 +12664,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to All profiles in this profile file will be permanently deleted!.
-        /// </summary>
-        public static string ResetProfilesMessage {
-            get {
-                return ResourceManager.GetString("ResetProfilesMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Reset settings?.
         /// </summary>
         public static string ResetSettingsQuestion {
@@ -13646,38 +12682,11 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Resolve CNAME on ANY requests.
-        /// </summary>
-        public static string ResolveCNAMEOnANYRequests {
-            get {
-                return ResourceManager.GetString("ResolveCNAMEOnANYRequests", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Resolved &quot;{0}&quot; as hostname for ip address &quot;{1}&quot;!.
-        /// </summary>
-        public static string ResolvedXXXAsHostnameForIPAddressXXXMessage {
-            get {
-                return ResourceManager.GetString("ResolvedXXXAsHostnameForIPAddressXXXMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Resolve hostname.
         /// </summary>
         public static string ResolveHostname {
             get {
                 return ResourceManager.GetString("ResolveHostname", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Resolve Hostname is disabled!.
-        /// </summary>
-        public static string ResolveHostnameIsDisabled {
-            get {
-                return ResourceManager.GetString("ResolveHostnameIsDisabled", resourceCulture);
             }
         }
         
@@ -13691,15 +12700,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Resolve IPv4 address for this host.
-        /// </summary>
-        public static string ResolveIPv4AddressForThisHost {
-            get {
-                return ResourceManager.GetString("ResolveIPv4AddressForThisHost", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Resolve MAC address and vendor.
         /// </summary>
         public static string ResolveMACAddressAndVendor {
@@ -13709,29 +12709,11 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Resolve MAC address is disabled!.
-        /// </summary>
-        public static string ResolveMACAddressIsDisabled {
-            get {
-                return ResourceManager.GetString("ResolveMACAddressIsDisabled", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Resolve mDNS hostname.
         /// </summary>
         public static string ResolveMDNSHostname {
             get {
                 return ResourceManager.GetString("ResolveMDNSHostname", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Resolve PTR.
-        /// </summary>
-        public static string ResolvePTR {
-            get {
-                return ResourceManager.GetString("ResolvePTR", resourceCulture);
             }
         }
         
@@ -13826,15 +12808,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Restart now.
-        /// </summary>
-        public static string RestartNow {
-            get {
-                return ResourceManager.GetString("RestartNow", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Restart required.
         /// </summary>
         public static string RestartRequired {
@@ -13858,15 +12831,6 @@ namespace NETworkManager.Localization.Resources {
         public static string RestartSession {
             get {
                 return ResourceManager.GetString("RestartSession", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Restart the application to change the language!.
-        /// </summary>
-        public static string RestartTheApplicationToChangeTheLanguage {
-            get {
-                return ResourceManager.GetString("RestartTheApplicationToChangeTheLanguage", resourceCulture);
             }
         }
         
@@ -14024,15 +12988,6 @@ namespace NETworkManager.Localization.Resources {
         public static string Route {
             get {
                 return ResourceManager.GetString("Route", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Routing.
-        /// </summary>
-        public static string Routing {
-            get {
-                return ResourceManager.GetString("Routing", resourceCulture);
             }
         }
         
@@ -14451,15 +13406,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Save settings in the application folder.
-        /// </summary>
-        public static string SaveSettingsInApplicationFolder {
-            get {
-                return ResourceManager.GetString("SaveSettingsInApplicationFolder", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Scan.
         /// </summary>
         public static string Scan {
@@ -14514,15 +13460,6 @@ namespace NETworkManager.Localization.Resources {
         public static string ScanManyPortsMessage {
             get {
                 return ResourceManager.GetString("ScanManyPortsMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Scanned.
-        /// </summary>
-        public static string Scanned {
-            get {
-                return ResourceManager.GetString("Scanned", resourceCulture);
             }
         }
         
@@ -14689,15 +13626,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Select a profile....
-        /// </summary>
-        public static string SelectAProfileDots {
-            get {
-                return ResourceManager.GetString("SelectAProfileDots", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Select a screen resolution.
         /// </summary>
         public static string SelectAScreenResolution {
@@ -14820,15 +13748,6 @@ namespace NETworkManager.Localization.Resources {
         public static string SetMasterPassword {
             get {
                 return ResourceManager.GetString("SetMasterPassword", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Set Master Password....
-        /// </summary>
-        public static string SetMasterPasswordDots {
-            get {
-                return ResourceManager.GetString("SetMasterPasswordDots", resourceCulture);
             }
         }
         
@@ -14999,15 +13918,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Settings reset!.
-        /// </summary>
-        public static string SettingsResetExclamationMark {
-            get {
-                return ResourceManager.GetString("SettingsResetExclamationMark", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Set Windows credentials....
         /// </summary>
         public static string SetWindowsCredentialsDots {
@@ -15089,29 +13999,11 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Show current application title.
-        /// </summary>
-        public static string ShowCurrentApplicationTitle {
-            get {
-                return ResourceManager.GetString("ShowCurrentApplicationTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Show Desktop (Win+D).
         /// </summary>
         public static string ShowDesktop {
             get {
                 return ResourceManager.GetString("ShowDesktop", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Show error message.
-        /// </summary>
-        public static string ShowErrorMessage {
-            get {
-                return ResourceManager.GetString("ShowErrorMessage", resourceCulture);
             }
         }
         
@@ -15188,15 +14080,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Show statistics.
-        /// </summary>
-        public static string ShowStatistics {
-            get {
-                return ResourceManager.GetString("ShowStatistics", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Show status bar.
         /// </summary>
         public static string ShowStatusBar {
@@ -15211,15 +14094,6 @@ namespace NETworkManager.Localization.Resources {
         public static string ShowStatusWindowOnNetworkChange {
             get {
                 return ResourceManager.GetString("ShowStatusWindowOnNetworkChange", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Show the following application on startup:.
-        /// </summary>
-        public static string ShowTheFollowingApplicationOnStartup {
-            get {
-                return ResourceManager.GetString("ShowTheFollowingApplicationOnStartup", resourceCulture);
             }
         }
         
@@ -15256,15 +14130,6 @@ namespace NETworkManager.Localization.Resources {
         public static string ShowXMore {
             get {
                 return ResourceManager.GetString("ShowXMore", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Sienna.
-        /// </summary>
-        public static string Sienna {
-            get {
-                return ResourceManager.GetString("Sienna", resourceCulture);
             }
         }
         
@@ -15611,15 +14476,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to An SNTP server with this name already exists!.
-        /// </summary>
-        public static string SNTPServerWithThisNameAlreadyExists {
-            get {
-                return ResourceManager.GetString("SNTPServerWithThisNameAlreadyExists", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Socket.
         /// </summary>
         public static string Socket {
@@ -15788,24 +14644,6 @@ namespace NETworkManager.Localization.Resources {
         public static string State {
             get {
                 return ResourceManager.GetString("State", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Static IPv4 address.
-        /// </summary>
-        public static string StaticIPv4Address {
-            get {
-                return ResourceManager.GetString("StaticIPv4Address", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Static IPv4 DNS server.
-        /// </summary>
-        public static string StaticIPv4DNSServer {
-            get {
-                return ResourceManager.GetString("StaticIPv4DNSServer", resourceCulture);
             }
         }
         
@@ -15999,15 +14837,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Synchronization is disabled!.
-        /// </summary>
-        public static string SyncIsDisabled {
-            get {
-                return ResourceManager.GetString("SyncIsDisabled", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Tabs.
         /// </summary>
         public static string Tabs {
@@ -16044,38 +14873,11 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Taupe.
-        /// </summary>
-        public static string Taupe {
-            get {
-                return ResourceManager.GetString("Taupe", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to TCP.
         /// </summary>
         public static string TCP {
             get {
                 return ResourceManager.GetString("TCP", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to TCP/IP stack is available. &quot;{0}&quot; is reachable via ICMP!.
-        /// </summary>
-        public static string TCPIPStackIsAvailableMessage {
-            get {
-                return ResourceManager.GetString("TCPIPStackIsAvailableMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to TCP/IP stack is not available... &quot;{0}&quot; is not reachable via ICMP!.
-        /// </summary>
-        public static string TCPIPStackIsNotAvailableMessage {
-            get {
-                return ResourceManager.GetString("TCPIPStackIsNotAvailableMessage", resourceCulture);
             }
         }
         
@@ -16260,15 +15062,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The application will be restarted....
-        /// </summary>
-        public static string TheApplicationWillBeRestarted {
-            get {
-                return ResourceManager.GetString("TheApplicationWillBeRestarted", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to The following hostnames could not be resolved:.
         /// </summary>
         public static string TheFollowingHostnamesCouldNotBeResolved {
@@ -16404,38 +15197,11 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The settings location is not affected!.
-        /// </summary>
-        public static string TheSettingsLocationIsNotAffected {
-            get {
-                return ResourceManager.GetString("TheSettingsLocationIsNotAffected", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to This computer.
         /// </summary>
         public static string ThisComputer {
             get {
                 return ResourceManager.GetString("ThisComputer", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to This will reset all settings!.
-        /// </summary>
-        public static string ThisWillResetAllSettings {
-            get {
-                return ResourceManager.GetString("ThisWillResetAllSettings", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Threads.
-        /// </summary>
-        public static string Threads {
-            get {
-                return ResourceManager.GetString("Threads", resourceCulture);
             }
         }
         
@@ -16557,15 +15323,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Timeout when querying the DNS server with the IP address &quot;{0}&quot;!.
-        /// </summary>
-        public static string TimeoutWhenQueryingDNSServerMessage {
-            get {
-                return ResourceManager.GetString("TimeoutWhenQueryingDNSServerMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Timestamp.
         /// </summary>
         public static string Timestamp {
@@ -16652,24 +15409,6 @@ namespace NETworkManager.Localization.Resources {
         public static string TotalBytesSent {
             get {
                 return ResourceManager.GetString("TotalBytesSent", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Total download.
-        /// </summary>
-        public static string TotalDownload {
-            get {
-                return ResourceManager.GetString("TotalDownload", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Total upload.
-        /// </summary>
-        public static string TotalUpload {
-            get {
-                return ResourceManager.GetString("TotalUpload", resourceCulture);
             }
         }
         
@@ -17061,33 +15800,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use other.
-        /// </summary>
-        public static string UseOther {
-            get {
-                return ResourceManager.GetString("UseOther", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Use resolver cache.
-        /// </summary>
-        public static string UseResolverCache {
-            get {
-                return ResourceManager.GetString("UseResolverCache", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to User interface locked!.
-        /// </summary>
-        public static string UserInterfaceLocked {
-            get {
-                return ResourceManager.GetString("UserInterfaceLocked", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Username.
         /// </summary>
         public static string Username {
@@ -17142,15 +15854,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to v1/v2c.
-        /// </summary>
-        public static string v1v2c {
-            get {
-                return ResourceManager.GetString("v1v2c", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to v3.
         /// </summary>
         public static string v3 {
@@ -17165,15 +15868,6 @@ namespace NETworkManager.Localization.Resources {
         public static string Validate {
             get {
                 return ResourceManager.GetString("Validate", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Validation failed!.
-        /// </summary>
-        public static string ValidationFailed {
-            get {
-                return ResourceManager.GetString("ValidationFailed", resourceCulture);
             }
         }
         
@@ -17237,33 +15931,6 @@ namespace NETworkManager.Localization.Resources {
         public static string ViewOnlyDescription {
             get {
                 return ResourceManager.GetString("ViewOnlyDescription", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Violet.
-        /// </summary>
-        public static string Violet {
-            get {
-                return ResourceManager.GetString("Violet", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Visible applications.
-        /// </summary>
-        public static string VisibleApplications {
-            get {
-                return ResourceManager.GetString("VisibleApplications", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Visible applications in the bar:.
-        /// </summary>
-        public static string VisibleApplicationsInTheBar {
-            get {
-                return ResourceManager.GetString("VisibleApplicationsInTheBar", resourceCulture);
             }
         }
         
@@ -17365,24 +16032,6 @@ namespace NETworkManager.Localization.Resources {
         public static string WebConsole {
             get {
                 return ResourceManager.GetString("WebConsole", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Website.
-        /// </summary>
-        public static string Website {
-            get {
-                return ResourceManager.GetString("Website", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The WebView control (Microsoft Edge) cannot connect to websites with an invalid certificate!.
-        /// </summary>
-        public static string WebViewControlCertificateIsInvalidMessage {
-            get {
-                return ResourceManager.GetString("WebViewControlCertificateIsInvalidMessage", resourceCulture);
             }
         }
         
@@ -17663,15 +16312,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Windows DNS settings.
-        /// </summary>
-        public static string WindowsDNSSettings {
-            get {
-                return ResourceManager.GetString("WindowsDNSSettings", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Windows Firewall settings.
         /// </summary>
         public static string WindowsFirewallSettings {
@@ -17740,24 +16380,6 @@ namespace NETworkManager.Localization.Resources {
         public static string WrongPasswordDecryptionFailedMessage {
             get {
                 return ResourceManager.GetString("WrongPasswordDecryptionFailedMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The entered password is wrong..
-        /// </summary>
-        public static string WrongPasswordMessage {
-            get {
-                return ResourceManager.GetString("WrongPasswordMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to &quot;{0}&quot; A dns records resolved for &quot;{1}&quot;!.
-        /// </summary>
-        public static string XADNSRecordsResolvedForXXXMessage {
-            get {
-                return ResourceManager.GetString("XADNSRecordsResolvedForXXXMessage", resourceCulture);
             }
         }
         
@@ -17951,24 +16573,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &quot;{0}&quot; detected as gateway ip address!.
-        /// </summary>
-        public static string XXXDetectedAsGatewayIPAddress {
-            get {
-                return ResourceManager.GetString("XXXDetectedAsGatewayIPAddress", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to &quot;{0}&quot; detected as local ip address!.
-        /// </summary>
-        public static string XXXDetectedAsLocalIPAddressMessage {
-            get {
-                return ResourceManager.GetString("XXXDetectedAsLocalIPAddressMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to {0} did not respond within {1} seconds..
         /// </summary>
         public static string XXXDidNotRespondWithinXXXSecondsMessage {
@@ -17996,24 +16600,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &quot;{0}&quot; is not reachable via ICMP!.
-        /// </summary>
-        public static string XXXIsNotReachableViaICMPMessage {
-            get {
-                return ResourceManager.GetString("XXXIsNotReachableViaICMPMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to &quot;{0}&quot; is reachable via ICMP!.
-        /// </summary>
-        public static string XXXIsReachableViaICMPMessage {
-            get {
-                return ResourceManager.GetString("XXXIsReachableViaICMPMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Yellow.
         /// </summary>
         public static string Yellow {
@@ -18028,15 +16614,6 @@ namespace NETworkManager.Localization.Resources {
         public static string Yes {
             get {
                 return ResourceManager.GetString("Yes", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Your system OS is incompatible with the latest release!.
-        /// </summary>
-        public static string YourSystemOSIsIncompatibleWithTheLatestRelease {
-            get {
-                return ResourceManager.GetString("YourSystemOSIsIncompatibleWithTheLatestRelease", resourceCulture);
             }
         }
         

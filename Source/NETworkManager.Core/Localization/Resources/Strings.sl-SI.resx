@@ -123,9 +123,6 @@
   <data name="Accent" xml:space="preserve">
     <value>Poudarek</value>
   </data>
-  <data name="AddCredentials" xml:space="preserve">
-    <value>Dodaj poverilnice</value>
-  </data>
   <data name="AddEntry" xml:space="preserve">
     <value>Dodaj vnos</value>
   </data>
@@ -198,12 +195,6 @@
   <data name="Data" xml:space="preserve">
     <value>Podatki</value>
   </data>
-  <data name="DefaultApplication" xml:space="preserve">
-    <value>Privzeti program</value>
-  </data>
-  <data name="DeleteCredentials" xml:space="preserve">
-    <value>Izbriši poverilnice</value>
-  </data>
   <data name="DeleteProfile" xml:space="preserve">
     <value>Izbriši profil</value>
   </data>
@@ -231,9 +222,6 @@
   <data name="Down" xml:space="preserve">
     <value>Down</value>
   </data>
-  <data name="EditCredentials" xml:space="preserve">
-    <value>Uredi poverilnice</value>
-  </data>
   <data name="EditGroup" xml:space="preserve">
     <value>Uredi skupino</value>
   </data>
@@ -260,9 +248,6 @@
   </data>
   <data name="HotKeys" xml:space="preserve">
     <value>Vroče tipke</value>
-  </data>
-  <data name="HTTPHeaders" xml:space="preserve">
-    <value>Glave HTTP</value>
   </data>
   <data name="Import" xml:space="preserve">
     <value>Uvozi</value>
@@ -330,9 +315,6 @@
   <data name="Options" xml:space="preserve">
     <value>Options</value>
   </data>
-  <data name="OverwriteQuestion" xml:space="preserve">
-    <value>Želite prepisati?</value>
-  </data>
   <data name="Ping" xml:space="preserve">
     <value>Ping</value>
   </data>
@@ -360,9 +342,6 @@
   <data name="Reset" xml:space="preserve">
     <value>Ponastavi</value>
   </data>
-  <data name="ResolvePTR" xml:space="preserve">
-    <value>Reši PTR</value>
-  </data>
   <data name="Resources" xml:space="preserve">
     <value>Viri</value>
   </data>
@@ -377,9 +356,6 @@
   </data>
   <data name="Search" xml:space="preserve">
     <value>Poišči</value>
-  </data>
-  <data name="SelectAProfileDots" xml:space="preserve">
-    <value>Izberi profil...</value>
   </data>
   <data name="SetMasterPassword" xml:space="preserve">
     <value>Nastavi glavno geslo</value>
@@ -420,20 +396,11 @@
   <data name="Update" xml:space="preserve">
     <value>Posodobi</value>
   </data>
-  <data name="v1v2c" xml:space="preserve">
-    <value>v1/v2c</value>
-  </data>
   <data name="v3" xml:space="preserve">
     <value>v3</value>
   </data>
-  <data name="ValidationFailed" xml:space="preserve">
-    <value>Preverjanje ni uspelo!</value>
-  </data>
   <data name="WakeOnLAN" xml:space="preserve">
     <value>Zbudi lokalno omrežje</value>
-  </data>
-  <data name="Website" xml:space="preserve">
-    <value>Spletna stran</value>
   </data>
   <data name="Window" xml:space="preserve">
     <value>Okno</value>
@@ -474,9 +441,6 @@
   <data name="DefaultGateway" xml:space="preserve">
     <value>Privzeti prehod</value>
   </data>
-  <data name="DeleteDots" xml:space="preserve">
-    <value>Izbriši...</value>
-  </data>
   <data name="Description" xml:space="preserve">
     <value>Opis</value>
   </data>
@@ -509,12 +473,6 @@
   </data>
   <data name="DNSSuffix" xml:space="preserve">
     <value>Pripona DNS</value>
-  </data>
-  <data name="DynamicIPv4Address" xml:space="preserve">
-    <value>Dinamični naslov IPv4</value>
-  </data>
-  <data name="DynamicIPv4DNSServer" xml:space="preserve">
-    <value>Dinamični strežnik DNS IPv4</value>
   </data>
   <data name="Hop" xml:space="preserve">
     <value>Skok</value>
@@ -609,9 +567,6 @@
   <data name="NetworkAddress" xml:space="preserve">
     <value>Omrežni naslov</value>
   </data>
-  <data name="NewSubnetmaskOrCIDR" xml:space="preserve">
-    <value>Nova maska podomrežja ali CIDR</value>
-  </data>
   <data name="No" xml:space="preserve">
     <value>Ne</value>
   </data>
@@ -624,11 +579,6 @@
   <data name="PacketLoss" xml:space="preserve">
     <value>Izguba paketov</value>
   </data>
-  <data name="PacketsTransmitted" xml:space="preserve">
-    <value>Preneseni paketi
- 
- </value>
-  </data>
   <data name="PhysicalAddress" xml:space="preserve">
     <value>Fizični naslov</value>
   </data>
@@ -638,26 +588,17 @@
   <data name="PrimaryDNSServer" xml:space="preserve">
     <value>Primarni strežnik DNS</value>
   </data>
-  <data name="ReceivedLost" xml:space="preserve">
-    <value>Prejeto/izgubljeno</value>
-  </data>
   <data name="ResolveHostname" xml:space="preserve">
     <value>Razreši ime gostitelja</value>
   </data>
   <data name="RestartRequired" xml:space="preserve">
     <value>Potreben je ponovni zagon</value>
   </data>
-  <data name="SaveSettingsInApplicationFolder" xml:space="preserve">
-    <value>Shrani nastavitve v mapo programa</value>
-  </data>
   <data name="SecondaryDNSServer" xml:space="preserve">
     <value>Sekundarni strežnik DNS</value>
   </data>
   <data name="Show" xml:space="preserve">
     <value>Prikaži</value>
-  </data>
-  <data name="ShowTheFollowingApplicationOnStartup" xml:space="preserve">
-    <value>Pri zagonu prikaži naslednji program:</value>
   </data>
   <data name="Slogan" xml:space="preserve">
     <value>A powerful open-source tool for managing networks and troubleshooting network problems!</value>
@@ -671,17 +612,8 @@
   <data name="StartWithWindows" xml:space="preserve">
     <value>Zaženi ob zagonu Windows (trenutni uporabnik)</value>
   </data>
-  <data name="StaticIPv4Address" xml:space="preserve">
-    <value>Statični naslov IPv4</value>
-  </data>
-  <data name="StaticIPv4DNSServer" xml:space="preserve">
-    <value>Statični strežnik DNS IPv4</value>
-  </data>
   <data name="SubnetMask" xml:space="preserve">
     <value>Maska podomrežja</value>
-  </data>
-  <data name="Threads" xml:space="preserve">
-    <value>Niti</value>
   </data>
   <data name="Time" xml:space="preserve">
     <value>Čas</value>
@@ -734,9 +666,6 @@
   <data name="AddATabToPerformAnSNMPAction" xml:space="preserve">
     <value>Dodaj zavihek za izvedbo akcije SNMP...</value>
   </data>
-  <data name="AddATabToPerformAPing" xml:space="preserve">
-    <value>Dodaj zavihek za izvedbo pinga...</value>
-  </data>
   <data name="AddATabToPerformAPortScan" xml:space="preserve">
     <value>Dodaj zavihek za izvedbo pregleda vrat...</value>
   </data>
@@ -749,9 +678,6 @@
   <data name="AdditionalCommandLine" xml:space="preserve">
     <value>Dodatna ukazna vrstica</value>
   </data>
-  <data name="Additionals" xml:space="preserve">
-    <value>Dodatki</value>
-  </data>
   <data name="AddProfileDots" xml:space="preserve">
     <value>Dodaj profil...</value>
   </data>
@@ -760,9 +686,6 @@
   </data>
   <data name="Answers" xml:space="preserve">
     <value>Odgovori</value>
-  </data>
-  <data name="ApplicationWillBeRestartedAfterwards" xml:space="preserve">
-    <value>Aplikacija se bo nato znova zagnala! </value>
   </data>
   <data name="Apply" xml:space="preserve">
     <value>Uporabi</value>
@@ -775,9 +698,6 @@
   </data>
   <data name="AuthenticationLevel" xml:space="preserve">
     <value>Raven preverjanja pristnosti</value>
-  </data>
-  <data name="Authorities" xml:space="preserve">
-    <value>Pooblaščenci</value>
   </data>
   <data name="AutomaticallyUpdateEvery" xml:space="preserve">
     <value>Update every</value>
@@ -824,9 +744,6 @@
   <data name="ConfirmCloseMessage" xml:space="preserve">
     <value>Ali ste prepričani, da želite zapreti program?</value>
   </data>
-  <data name="ConnectAsDots" xml:space="preserve">
-    <value>Poveži kot...</value>
-  </data>
   <data name="ConnectExternal" xml:space="preserve">
     <value>Poveži zunanjo</value>
   </data>
@@ -842,12 +759,6 @@
   <data name="CopyDots" xml:space="preserve">
     <value>Kopiraj...</value>
   </data>
-  <data name="CouldNotResolveHostnameFor" xml:space="preserve">
-    <value>Ni bilo mogoče razrešiti imena gostitelja za: "{0}"</value>
-  </data>
-  <data name="Credential" xml:space="preserve">
-    <value>Poverilnica</value>
-  </data>
   <data name="ProfileEncryptionDisclaimer" xml:space="preserve">
     <value>Datoteke profila so šifrirane na disku z uporabo AES z velikostjo ključa 256 bitov in velikostjo bloka 128 bitov v načinu CBC. Šifrirni ključ je pridobljen iz glavnega gesla z uporabo Rfc2898DeriveBytes (PBKDF2) z 1.000.000 ponovitvami. Med izvajanjem so gesla shranjena kot SecureString, ko je datoteka profila naložena. Za nekatere funkcije je treba geslo pretvoriti v običajni niz in ostane nešifrirano v pomnilniku, dokler jih zbiralnik smeti ne počisti.Najprej naredite varnostno kopijo datotek svojega profila, preden omogočite šifriranje!</value>
   </data>
@@ -859,9 +770,6 @@
   </data>
   <data name="DataHasBeenUpdated" xml:space="preserve">
     <value>Podatki so posodobljeni!</value>
-  </data>
-  <data name="DecryptAndLoadCredentialsMessage" xml:space="preserve">
-    <value>Poverilnice je treba dešifrirati in naložiti za njihovo upravljanje.</value>
   </data>
   <data name="Default" xml:space="preserve">
     <value>Privzeto</value>
@@ -881,9 +789,6 @@
   <data name="TelnetPort" xml:space="preserve">
     <value>Vrata Telneta</value>
   </data>
-  <data name="DeleteCredentialMessage" xml:space="preserve">
-    <value>Izbrana poverilnica bo trajno izbrisana.</value>
-  </data>
   <data name="DeleteEntry" xml:space="preserve">
     <value>Izbriši vnos</value>
   </data>
@@ -892,9 +797,6 @@
   </data>
   <data name="DNSAutoconfiguration" xml:space="preserve">
     <value>Nastavitve DNS</value>
-  </data>
-  <data name="DNSLookupDots" xml:space="preserve">
-    <value>Iskanje DNS...</value>
   </data>
   <data name="DNSServer" xml:space="preserve">
     <value>Strežnik DNS</value>
@@ -914,9 +816,6 @@
   <data name="EnableCredentialSecuritySupportProvider" xml:space="preserve">
     <value>Omogoči ponudnika podpore za varnost poverilnic</value>
   </data>
-  <data name="EndTime" xml:space="preserve">
-    <value>Končni čas</value>
-  </data>
   <data name="EnterASubnetToCalculateItDots" xml:space="preserve">
     <value>Vnesi podomrežje za njegov izračun...</value>
   </data>
@@ -925,12 +824,6 @@
   </data>
   <data name="ErrorCheckingApiGithubComVerifyYourNetworkConnection" xml:space="preserve">
     <value>Ni bilo mogoče vzpostaviti povezave z 'api.github.com'. Preverite svojo omrežno povezavo!</value>
-  </data>
-  <data name="ErrorInResponse" xml:space="preserve">
-    <value>Napaka v odgovoru!</value>
-  </data>
-  <data name="ErrorInResponseCheckIfYouHaveWritePermissions" xml:space="preserve">
-    <value>Napaka v odgovoru! Preverite, ali imate dovoljenja za pisanje.</value>
   </data>
   <data name="Expand" xml:space="preserve">
     <value>Razširi</value>
@@ -953,9 +846,6 @@
   <data name="Host" xml:space="preserve">
     <value>Gostitelj</value>
   </data>
-  <data name="HostnameOrIPAddress" xml:space="preserve">
-    <value>Ime gostitelja ali naslov IP</value>
-  </data>
   <data name="Hosts" xml:space="preserve">
     <value>Gostitelji</value>
   </data>
@@ -977,9 +867,6 @@
   <data name="LocalPort" xml:space="preserve">
     <value>Lokalna vrata</value>
   </data>
-  <data name="MACAddressOrVendor" xml:space="preserve">
-    <value>Naslov MAC ali prodajalec</value>
-  </data>
   <data name="MagicPacketSentMessage" xml:space="preserve">
     <value>Čarobni paket je uspešno poslan!</value>
   </data>
@@ -997,9 +884,6 @@
   </data>
   <data name="MultipleInstances" xml:space="preserve">
     <value>Več primerkov</value>
-  </data>
-  <data name="NetworkLocationCannotBeReachedMessage" xml:space="preserve">
-    <value>Omrežnega naslova ni mogoče doseči. Preverite, ali je računalnik povezan v omrežje. Za informacije o odpravljanju težav z omrežjem glejte pomoč za Windows.</value>
   </data>
   <data name="NewConnectionDots" xml:space="preserve">
     <value>Nova povezava...</value>
@@ -1020,20 +904,11 @@ Ustvarite enega...</value>
   <data name="NothingFound" xml:space="preserve">
     <value>Nič ni bilo mogoče najti!</value>
   </data>
-  <data name="NothingToDoCheckYourInput" xml:space="preserve">
-    <value>Nič za početi. Preverite svoj vnos!</value>
-  </data>
   <data name="NoUpdateAvailable" xml:space="preserve">
     <value>Posodobitev ni na voljo!</value>
   </data>
-  <data name="NoValidFileFoundToImport" xml:space="preserve">
-    <value>Najti ni bilo mogoče nobene veljavne datoteke za uvoz.</value>
-  </data>
   <data name="NoVendorFoundCheckYourInput" xml:space="preserve">
     <value>Nobenega prodajalca ni bilo mogoče najti. Preverite svoj vnos!</value>
-  </data>
-  <data name="NumberOfErrorsAfterWhichIsCanceled" xml:space="preserve">
-    <value>Število napak, po katerih je preklicano:</value>
   </data>
   <data name="NumberOfStoredEntries" xml:space="preserve">
     <value>Število shranjenih vnosov</value>
@@ -1043,9 +918,6 @@ Ustvarite enega...</value>
   </data>
   <data name="OnlyCsvFilesAllowed" xml:space="preserve">
     <value>Only CSV files are allowed!</value>
-  </data>
-  <data name="OnlyWhenUsingTheFullScreen" xml:space="preserve">
-    <value>Samo pri uporabi celotnega zaslona</value>
   </data>
   <data name="RemoteDesktopKeyboardHookMode_OnTheRemoteComputer" xml:space="preserve">
     <value>Na oddaljenem računalniku</value>
@@ -1080,9 +952,6 @@ Ustvarite enega...</value>
   <data name="Path" xml:space="preserve">
     <value>Pot</value>
   </data>
-  <data name="PortOrService" xml:space="preserve">
-    <value>Vrata ali storitev</value>
-  </data>
   <data name="Ports" xml:space="preserve">
     <value>Vrata</value>
   </data>
@@ -1092,17 +961,11 @@ Ustvarite enega...</value>
   <data name="Profile" xml:space="preserve">
     <value>Profil</value>
   </data>
-  <data name="ProfilesReloaded" xml:space="preserve">
-    <value>Profili so znova naloženi</value>
-  </data>
   <data name="Protocol" xml:space="preserve">
     <value>Protokol</value>
   </data>
   <data name="PuTTYProcessHasEnded" xml:space="preserve">
     <value>Proces PuTTY se je končal!</value>
-  </data>
-  <data name="Questions" xml:space="preserve">
-    <value>Vprašanja</value>
   </data>
   <data name="RAW" xml:space="preserve">
     <value>SUROV</value>
@@ -1140,17 +1003,11 @@ Ustvarite enega...</value>
   <data name="Repeat" xml:space="preserve">
     <value>Ponovi</value>
   </data>
-  <data name="ResolveCNAMEOnANYRequests" xml:space="preserve">
-    <value>Razreši CNAME na VSEH zahtevah</value>
-  </data>
   <data name="Responses" xml:space="preserve">
     <value>Odzivi</value>
   </data>
   <data name="Rlogin" xml:space="preserve">
     <value>R prijava</value>
-  </data>
-  <data name="Scanned" xml:space="preserve">
-    <value>Pregledano</value>
   </data>
   <data name="SearchedApplicationNotFound" xml:space="preserve">
     <value>Iskanega programa ni mogoče najti!</value>
@@ -1167,9 +1024,6 @@ Ustvarite enega...</value>
   <data name="SelectAScreenResolution" xml:space="preserve">
     <value>Izberite ločljivost zaslona</value>
   </data>
-  <data name="ThisWillResetAllSettings" xml:space="preserve">
-    <value>To bo ponastavilo vse nastavitve!</value>
-  </data>
   <data name="Serial" xml:space="preserve">
     <value>Serijsko</value>
   </data>
@@ -1185,14 +1039,8 @@ Ustvarite enega...</value>
   <data name="ShowClosedPorts" xml:space="preserve">
     <value>Prikaži zaprta vrata</value>
   </data>
-  <data name="ShowCurrentApplicationTitle" xml:space="preserve">
-    <value>Prikaži naslov trenutnega programa</value>
-  </data>
   <data name="ShowUnreachableIPAddressesAndPorts" xml:space="preserve">
     <value>Prikaži nedosegljive naslove IP in vrata</value>
-  </data>
-  <data name="ShowStatistics" xml:space="preserve">
-    <value>Prikaži statistiko</value>
   </data>
   <data name="SSH" xml:space="preserve">
     <value>SSH</value>
@@ -1230,14 +1078,8 @@ Ustvarite enega...</value>
   <data name="TheProcessCanTakeUpSomeTimeAndResources" xml:space="preserve">
     <value>Proces lahko vzame nekaj časa in virov (CPE/RAM).</value>
   </data>
-  <data name="TheSettingsLocationIsNotAffected" xml:space="preserve">
-    <value>Nastavitev lokacije ni prizadeta!</value>
-  </data>
   <data name="TimeoutOnSNMPQuery" xml:space="preserve">
     <value>Časovna omejitev pri poizvedbi SNMP. Morda gostitelj ni dosegljiv ali pa je skupnost/geslo napačno.</value>
-  </data>
-  <data name="TimeoutWhenQueryingDNSServerMessage" xml:space="preserve">
-    <value>Časovna omejitev pri poizvedbi strežnika DNS z naslovom IP "{0}"!</value>
   </data>
   <data name="Timestamp" xml:space="preserve">
     <value>Časovni žig</value>
@@ -1269,12 +1111,6 @@ Ustvarite enega...</value>
   <data name="UseCustomDNSSuffix" xml:space="preserve">
     <value>Uporabi pripono DNS po meri</value>
   </data>
-  <data name="UseResolverCache" xml:space="preserve">
-    <value>Uporabi predpomnilnik razreševalnika</value>
-  </data>
-  <data name="UserInterfaceLocked" xml:space="preserve">
-    <value>Uporabniški vmesnik je zaklenjen!</value>
-  </data>
   <data name="Username" xml:space="preserve">
     <value>Uporabniško ime</value>
   </data>
@@ -1295,9 +1131,6 @@ Ustvarite enega...</value>
   </data>
   <data name="WrongPasswordDecryptionFailedMessage" xml:space="preserve">
     <value>Datoteke profila ni bilo mogoče dešifrirati z danim geslom.</value>
-  </data>
-  <data name="WrongPasswordMessage" xml:space="preserve">
-    <value>Vneseno geslo je napačno.</value>
   </data>
   <data name="AddDots" xml:space="preserve">
     <value>Dodaj...</value>
@@ -1366,14 +1199,8 @@ Ustvarite enega...</value>
   <data name="Continue" xml:space="preserve">
     <value>Nadaljuj</value>
   </data>
-  <data name="CustomColon" xml:space="preserve">
-    <value>Po meri:</value>
-  </data>
   <data name="Cut" xml:space="preserve">
     <value>Izreži</value>
-  </data>
-  <data name="DecryptAndLoadDots" xml:space="preserve">
-    <value>Dešifriraj in naloži...</value>
   </data>
   <data name="Delete" xml:space="preserve">
     <value>Izbriši</value>
@@ -1384,29 +1211,17 @@ Ustvarite enega...</value>
   <data name="EnterLocationDots" xml:space="preserve">
     <value>Vnesi lokacijo...</value>
   </data>
-  <data name="Everything" xml:space="preserve">
-    <value>Vse</value>
-  </data>
-  <data name="FilterDots" xml:space="preserve">
-    <value>Filtriraj...</value>
-  </data>
   <data name="FlushDNSCache" xml:space="preserve">
     <value>Izprazni predpomnilnik DNS</value>
   </data>
   <data name="FlushDNSCacheSuccessfully" xml:space="preserve">
     <value>DNS cache flushed</value>
   </data>
-  <data name="HelpMessage_Credentials" xml:space="preserve">
-    <value>Dešifrirajte in naložite svoje poverilnice, da jih izberete.</value>
-  </data>
   <data name="HelpMessage_ParameterHelp" xml:space="preserve">
     <value>Prikaže to pogovorno okno</value>
   </data>
   <data name="HelpMessage_ParameterResetSettings" xml:space="preserve">
     <value>Ponastavi vse nastavitve programa</value>
-  </data>
-  <data name="HelpMessage_PasswordNotDisplayedCanBeOverwritten" xml:space="preserve">
-    <value>Geslo se med urejanjem ne prikaže, lahko pa ga prepišete.</value>
   </data>
   <data name="HelpMessage_RDPAuthenticationLevel" xml:space="preserve">
     <value>[0] Če ne uspe preverjanje pristnosti strežnika, se brez opozorila poveži z računalnikom. 
@@ -1420,14 +1235,8 @@ Ustvarite enega...</value>
   <data name="TimeUnit_Hour" xml:space="preserve">
     <value>Ur</value>
   </data>
-  <data name="LocationOfTheImport" xml:space="preserve">
-    <value>Lokacija datoteke za uvoz...</value>
-  </data>
   <data name="TimeUnit_Minute" xml:space="preserve">
     <value>Minut</value>
-  </data>
-  <data name="MoveAndRestart" xml:space="preserve">
-    <value>Premakni in znova zaženi</value>
   </data>
   <data name="NetworkConnectionsDots" xml:space="preserve">
     <value>Omrežne povezave....</value>
@@ -1465,9 +1274,6 @@ Ustvarite enega...</value>
   <data name="Refresh" xml:space="preserve">
     <value>Osveži</value>
   </data>
-  <data name="RestartNow" xml:space="preserve">
-    <value>Znova zaženi zdaj</value>
-  </data>
   <data name="Save" xml:space="preserve">
     <value>Shrani</value>
   </data>
@@ -1479,9 +1285,6 @@ Ustvarite enega...</value>
   </data>
   <data name="Send" xml:space="preserve">
     <value>Pošlji</value>
-  </data>
-  <data name="SetMasterPasswordDots" xml:space="preserve">
-    <value>Nastavi glavno geslo...</value>
   </data>
   <data name="ShowLocalLicenses" xml:space="preserve">
     <value>Prikaži lokalne licence</value>
@@ -1525,9 +1328,6 @@ Ustvarite enega...</value>
   <data name="Listeners" xml:space="preserve">
     <value>Poslušalci</value>
   </data>
-  <data name="Amber" xml:space="preserve">
-    <value>Jantar</value>
-  </data>
   <data name="Appearance" xml:space="preserve">
     <value>Videz</value>
   </data>
@@ -1545,24 +1345,6 @@ Ustvarite enega...</value>
   </data>
   <data name="Blue" xml:space="preserve">
     <value>Modra</value>
-  </data>
-  <data name="Brown" xml:space="preserve">
-    <value>Rjava</value>
-  </data>
-  <data name="Cobalt" xml:space="preserve">
-    <value>Kobaltna</value>
-  </data>
-  <data name="Crimson" xml:space="preserve">
-    <value>Škrlatna</value>
-  </data>
-  <data name="Cyan" xml:space="preserve">
-    <value>Cijan</value>
-  </data>
-  <data name="Emerald" xml:space="preserve">
-    <value>Smaragdna</value>
-  </data>
-  <data name="EnterOneOrMoreValidIPAddresses" xml:space="preserve">
-    <value>Vnesite enega ali več veljavnih naslovov IP!</value>
   </data>
   <data name="EnterValidBaud" xml:space="preserve">
     <value>Vnesite veljavno hitrost!</value>
@@ -1594,9 +1376,6 @@ Ustvarite enega...</value>
   <data name="Green" xml:space="preserve">
     <value>Zelena</value>
   </data>
-  <data name="ImportExport" xml:space="preserve">
-    <value>Uvozi/Izvozi</value>
-  </data>
   <data name="Indigo" xml:space="preserve">
     <value>Indigo modra</value>
   </data>
@@ -1624,35 +1403,14 @@ Ustvarite enega...</value>
   <data name="IPStatus_TtlExpired" xml:space="preserve">
     <value>TTL je potekel med prevozom.</value>
   </data>
-  <data name="KeyMustHave8CharactersOrMore" xml:space="preserve">
-    <value>Ključ mora imeti 8 ali več znakov!</value>
-  </data>
   <data name="Lime" xml:space="preserve">
     <value>Limeta</value>
   </data>
   <data name="Live" xml:space="preserve">
     <value>Live</value>
   </data>
-  <data name="Magenta" xml:space="preserve">
-    <value>Škrlatna</value>
-  </data>
-  <data name="Mauve" xml:space="preserve">
-    <value>Lila</value>
-  </data>
-  <data name="Olive" xml:space="preserve">
-    <value>Olivna</value>
-  </data>
   <data name="OnlyNumbersCanBeEntered" xml:space="preserve">
     <value>Vnašati je mogoče samo številke!</value>
-  </data>
-  <data name="Orange" xml:space="preserve">
-    <value>Oranžna</value>
-  </data>
-  <data name="Pink" xml:space="preserve">
-    <value>Roza</value>
-  </data>
-  <data name="Purple" xml:space="preserve">
-    <value>Vijolična</value>
   </data>
   <data name="Red" xml:space="preserve">
     <value>Rdeča</value>
@@ -1798,17 +1556,11 @@ Ustvarite enega...</value>
   <data name="RemoteDesktopDisconnectReason_WinsockSendFailed" xml:space="preserve">
     <value>Klic pošiljanja Windows vtičnic ni uspel.</value>
   </data>
-  <data name="Sienna" xml:space="preserve">
-    <value>Sienna</value>
-  </data>
   <data name="SpacesAreNotAllowed" xml:space="preserve">
     <value>Presledki niso dovoljeni!</value>
   </data>
   <data name="Steel" xml:space="preserve">
     <value>Jeklo</value>
-  </data>
-  <data name="Taupe" xml:space="preserve">
-    <value>Siva z rjavim odtenkom</value>
   </data>
   <data name="TcpState_Closed" xml:space="preserve">
     <value>Zaprto</value>
@@ -1852,35 +1604,17 @@ Ustvarite enega...</value>
   <data name="Teal" xml:space="preserve">
     <value>Zelenomodra</value>
   </data>
-  <data name="Violet" xml:space="preserve">
-    <value>Vijolična</value>
-  </data>
   <data name="White" xml:space="preserve">
     <value>Bela</value>
   </data>
   <data name="Yellow" xml:space="preserve">
     <value>Rumena</value>
   </data>
-  <data name="ProfileWithThisNameAlreadyExists" xml:space="preserve">
-    <value>Profil s tem imenom že obstaja!</value>
-  </data>
   <data name="PortState_Closed" xml:space="preserve">
     <value>Zaprto</value>
   </data>
   <data name="PortState_Open" xml:space="preserve">
     <value>Odpri</value>
-  </data>
-  <data name="AtLeastOneApplicationMustBeVisible" xml:space="preserve">
-    <value>Vsaj eden program mora biti viden!</value>
-  </data>
-  <data name="HiddenApplications" xml:space="preserve">
-    <value>Skriti programi</value>
-  </data>
-  <data name="VisibleApplications" xml:space="preserve">
-    <value>Vidni programi</value>
-  </data>
-  <data name="VisibleApplicationsInTheBar" xml:space="preserve">
-    <value>Vidni programi v vrstici:</value>
   </data>
   <data name="Whois" xml:space="preserve">
     <value>Whois</value>
@@ -1897,9 +1631,6 @@ Ustvarite enega...</value>
   <data name="WhoisServerNotFoundForTheDomain" xml:space="preserve">
     <value>Whois strežnika ni mogoče najti za domeno: "{0}"</value>
   </data>
-  <data name="Routing" xml:space="preserve">
-    <value>Usmerjanje</value>
-  </data>
   <data name="Release" xml:space="preserve">
     <value>Sprosti</value>
   </data>
@@ -1908,9 +1639,6 @@ Ustvarite enega...</value>
   </data>
   <data name="Renew" xml:space="preserve">
     <value>Obnovi</value>
-  </data>
-  <data name="WindowsDNSSettings" xml:space="preserve">
-    <value>Nastavitve Windows DNS</value>
   </data>
   <data name="DeleteDNSServer" xml:space="preserve">
     <value>Izbriši strežnik DNS</value>
@@ -1923,9 +1651,6 @@ Ustvarite enega...</value>
   </data>
   <data name="EditDNSServer" xml:space="preserve">
     <value>Uredi strežnik DNS</value>
-  </data>
-  <data name="DNSServerWithThisNameAlreadyExists" xml:space="preserve">
-    <value>Strežnik DNS s tem imenom že obstaja!</value>
   </data>
   <data name="RestartSession" xml:space="preserve">
     <value>Znova zaženi sejo</value>
@@ -1957,9 +1682,6 @@ Ustvarite enega...</value>
   <data name="ExportSelected" xml:space="preserve">
     <value>Izvozi izbrano</value>
   </data>
-  <data name="LocationDots" xml:space="preserve">
-    <value>Lokacija...</value>
-  </data>
   <data name="File" xml:space="preserve">
     <value>Datoteka</value>
   </data>
@@ -1981,17 +1703,11 @@ Ustvarite enega...</value>
   <data name="Design" xml:space="preserve">
     <value>Oblikovanje</value>
   </data>
-  <data name="HighlightTimeouts" xml:space="preserve">
-    <value>Označi časovne omejitve</value>
-  </data>
   <data name="EnterSubnetsToCreateAWideSubnet" xml:space="preserve">
     <value>Vnesite podomrežja, da ustvarite široko podomrežje...</value>
   </data>
   <data name="WideSubnet" xml:space="preserve">
     <value>Široko podomrežje</value>
-  </data>
-  <data name="AddTabDots" xml:space="preserve">
-    <value>Dodaj zavihek...</value>
   </data>
   <data name="AddIPv4AddressDots" xml:space="preserve">
     <value>Dodaj naslov IPv4...</value>
@@ -2029,9 +1745,6 @@ Ustvarite enega...</value>
   <data name="OverrideDefaultSettings" xml:space="preserve">
     <value>Preglasi privzete nastaitve</value>
   </data>
-  <data name="ResolveIPv4AddressForThisHost" xml:space="preserve">
-    <value>Razreši naslov IPv4 za tega gostitelja</value>
-  </data>
   <data name="Hide" xml:space="preserve">
     <value>Skrij</value>
   </data>
@@ -2068,9 +1781,6 @@ Spremembe te vrednosti bodo uveljavljene po ponovnem zagonu aplikacije.</value>
   </data>
   <data name="RunBackgroundJobEveryXMinute" xml:space="preserve">
     <value>Zaženi posel v ozadju vsakih x-minut</value>
-  </data>
-  <data name="YourSystemOSIsIncompatibleWithTheLatestRelease" xml:space="preserve">
-    <value>Vaš operacijski sistem ni združljiv z najnovejšo izdajo!</value>
   </data>
   <data name="Dashboard" xml:space="preserve">
     <value>Armaturna plošča</value>
@@ -2128,69 +1838,14 @@ If the ping and the public IP address check are disabled, only the internet conn
   <data name="Internet" xml:space="preserve">
     <value>Internet</value>
   </data>
-  <data name="CheckNetworkAdapterConfigurationAndDNSServerConfigurationMessage" xml:space="preserve">
-    <value>Preverite nastavitve svoje omrežne kartice (DNS) in ali je strežnik DNS pravilno nastavljen.</value>
-  </data>
-  <data name="CheckNetworkAdapterConfigurationAndNetworkConnectionMessage" xml:space="preserve">
-    <value>Preverite nastavitve svoje omrežne kartice (DHCP, statiččni IP)  in ali ste povezani v omrežje.</value>
-  </data>
-  <data name="CouldNotDetectGatewayIPAddressMessage" xml:space="preserve">
-    <value>Ni bilo mogoče zaznati prehoda naslova IP!</value>
-  </data>
   <data name="CouldNotDetectLocalIPAddressMessage" xml:space="preserve">
     <value>Ni bilo mogoče zaznati lokalnega naslova IP!</value>
-  </data>
-  <data name="CouldNotGetPublicIPAddressFromXXXMessage" xml:space="preserve">
-    <value> Ni bilo mogoče dobitit javnega naslova IP prek storitve WebRequestip (http/https) z "{0}"! Preverite svojo omrežno povezavo (požarni zid, namestniški strežnik itd.).</value>
-  </data>
-  <data name="NoADNSRecordsResolvedForXXXMessage" xml:space="preserve">
-    <value>Noben A DNS zapis ni razrešen za "{0}"!</value>
-  </data>
-  <data name="NoPTRDNSRecordResolvedForXXXMessage" xml:space="preserve">
-    <value>Noben PTR zapis ni razrešen za "{0}"!</value>
-  </data>
-  <data name="XADNSRecordsResolvedForXXXMessage" xml:space="preserve">
-    <value>"{0}"A DNS zapisov je razrešeno za "{1}"!</value>
-  </data>
-  <data name="PTRDNSRecordResolvedForXXXMessage" xml:space="preserve">
-    <value>PTR DNS zapisov je razrešeno za "{0}"! </value>
-  </data>
-  <data name="GotXXXAsPublicIPAddressFromXXXMessage" xml:space="preserve">
-    <value>Dobili ste "{0}" kot javni naslov IP od "{1}"!</value>
-  </data>
-  <data name="ResolvedXXXAsHostnameForIPAddressXXXMessage" xml:space="preserve">
-    <value>Razrešeno je "{0}" kot ime gostitelja za naslov IP "{1}"!</value>
-  </data>
-  <data name="PublicIPAddressCheckIsDisabled" xml:space="preserve">
-    <value>Preverjanje javnega naslova IP
-je onemogočeno!</value>
-  </data>
-  <data name="TCPIPStackIsAvailableMessage" xml:space="preserve">
-    <value>Na voljo je sklad TCP/IP. "{0}" je dosegljiv prek ICMP!</value>
-  </data>
-  <data name="TCPIPStackIsNotAvailableMessage" xml:space="preserve">
-    <value>Sklad TCP/IP ni na voljo... "{0}" ni dosegljiv prek ICMP!</value>
-  </data>
-  <data name="XXXDetectedAsGatewayIPAddress" xml:space="preserve">
-    <value>"{0}" je zaznan kot prehod naslova IP!</value>
-  </data>
-  <data name="XXXDetectedAsLocalIPAddressMessage" xml:space="preserve">
-    <value>"{0}" je zaznan kot lokalni naslov IP!</value>
-  </data>
-  <data name="XXXIsNotReachableViaICMPMessage" xml:space="preserve">
-    <value>"{0}" ni dosegljiv prek ICMP!</value>
-  </data>
-  <data name="XXXIsReachableViaICMPMessage" xml:space="preserve">
-    <value>"{0}" je dosegljiv prek ICMP!</value>
   </data>
   <data name="UseCustomIPv4AddressAPI" xml:space="preserve">
     <value>Uporabi API poljubnega naslova IPv4</value>
   </data>
   <data name="HelpMessage_CustomPublicIPv4AddressAPI" xml:space="preserve">
     <value>URL to a web service that can be reached via http or https and returns an IPv4 address e.g., "xx.xx.xx.xx" as response (plain text, or a JSON object with the address as a string value).</value>
-  </data>
-  <data name="CouldNotParsePublicIPAddressFromXXXMessage" xml:space="preserve">
-    <value>Javnega naslova IP ni bilo mogoče razčleniti iz "{0}"! Poskusite drugo storitev ali uporabite privzeto...</value>
   </data>
   <data name="CouldNotConnectToXXXMessage" xml:space="preserve">
     <value>Ni bilo mogoče vzpostaviti povezave z "{0}"!</value>
@@ -2372,18 +2027,6 @@ je onemogočeno!</value>
   <data name="CouldNotDetectSubnetmask" xml:space="preserve">
     <value>Ni bilo mogoče zaznati maske podomrežja!</value>
   </data>
-  <data name="DetectingNetworkDots" xml:space="preserve">
-    <value>Zaznavanje omrežja...</value>
-  </data>
-  <data name="ClosingInXSecondsDots" xml:space="preserve">
-    <value>Zapiranje po {0} sekundah...</value>
-  </data>
-  <data name="NetworkUnavailable" xml:space="preserve">
-    <value>Omrežje ni na voljo!</value>
-  </data>
-  <data name="IPAddressToDetectLocalIPAddressBasedOnRouting" xml:space="preserve">
-    <value>Naslov IP za zaznavanje lokalnega naslova IP na podlagi usmerjanja</value>
-  </data>
   <data name="ShowStatusWindowOnNetworkChange" xml:space="preserve">
     <value>Prikaži statusno okno ob spremembi omrežja</value>
   </data>
@@ -2426,23 +2069,11 @@ je onemogočeno!</value>
   <data name="SignalStrength" xml:space="preserve">
     <value>Moč signala</value>
   </data>
-  <data name="CurrentDownloadSpeed" xml:space="preserve">
-    <value>Trenutna hitrost prenosa</value>
-  </data>
-  <data name="CurrentUploadSpeed" xml:space="preserve">
-    <value>Trenutna hitrost nalaganja</value>
-  </data>
   <data name="MeasuredTime" xml:space="preserve">
     <value>Izmerjeni čas</value>
   </data>
   <data name="NetworkUsage" xml:space="preserve">
     <value>Uporaba omrežja</value>
-  </data>
-  <data name="TotalDownload" xml:space="preserve">
-    <value>Skupni prenos</value>
-  </data>
-  <data name="TotalUpload" xml:space="preserve">
-    <value>Skupno nalaganje</value>
   </data>
   <data name="Retries" xml:space="preserve">
     <value>Ponovitve</value>
@@ -2479,9 +2110,6 @@ je onemogočeno!</value>
   </data>
   <data name="Uptime" xml:space="preserve">
     <value>Čas delovanja</value>
-  </data>
-  <data name="ShowErrorMessage" xml:space="preserve">
-    <value>Prikaži sporočilo o napaki</value>
   </data>
   <data name="PingMonitor" xml:space="preserve">
     <value>Spremljaj Ping</value>
@@ -2528,18 +2156,6 @@ je onemogočeno!</value>
   <data name="NotificationDurationInSeconds" xml:space="preserve">
     <value>Display duration (seconds)</value>
   </data>
-  <data name="TheApplicationWillBeRestarted" xml:space="preserve">
-    <value>Program se bo znova zagnal...</value>
-  </data>
-  <data name="ClouldNotExportFileSeeErrorMessageXX" xml:space="preserve">
-    <value>Ni bilo mogoče izvoziti datoteke! Glejte sporočilo o napaki: "{0}"</value>
-  </data>
-  <data name="FileExportedToXX" xml:space="preserve">
-    <value>Datoteka je izvožena v "{0}"!</value>
-  </data>
-  <data name="ClouldNotImportFileSeeErrorMessageXX" xml:space="preserve">
-    <value>Ni bilo mogoče uvoziti datoteke! Glejte sporočilo o napaki: "{0}"</value>
-  </data>
   <data name="LocationCannotBeChangedInThePortableVersion" xml:space="preserve">
     <value>Ni mogoče spremeniti lokacije v prenosni različici!</value>
   </data>
@@ -2575,15 +2191,6 @@ je onemogočeno!</value>
   </data>
   <data name="DeleteProfileFile" xml:space="preserve">
     <value>Izbriši profilno datoteko</value>
-  </data>
-  <data name="ResetProfilesMessage" xml:space="preserve">
-    <value>Vse profilne datoteke v tem profilu bodo trajno izbrisane!</value>
-  </data>
-  <data name="Patch" xml:space="preserve">
-    <value>Popravek</value>
-  </data>
-  <data name="RestartTheApplicationToChangeTheLanguage" xml:space="preserve">
-    <value>Za spremembo jezika znova zaženite program!</value>
   </data>
   <data name="CurrentlyDownloaded" xml:space="preserve">
     <value>Trenutno preneseno</value>
@@ -2659,9 +2266,6 @@ je onemogočeno!</value>
   </data>
   <data name="Browser" xml:space="preserve">
     <value>Brskalnik</value>
-  </data>
-  <data name="WebViewControlCertificateIsInvalidMessage" xml:space="preserve">
-    <value>Kontrolnik WebView (Microsoft Edge) se ne more povezati s spletnimi stranmi z neveljavnim potrdilom!</value>
   </data>
   <data name="MicrosoftWindowsSDKContractsIsNotAvailable" xml:space="preserve">
     <value>Microsoft.Windows.SDK.Contracts je potreben za to funkcijo, vendar ni na voljo v tem sistemu (npr. na Windows Strežnik).</value>
@@ -2894,9 +2498,6 @@ je onemogočeno!</value>
   <data name="PrivateKeyFile" xml:space="preserve">
     <value>Datoteka z zasebnim ključem</value>
   </data>
-  <data name="Preview" xml:space="preserve">
-    <value>Predogled</value>
-  </data>
   <data name="PortProfiles" xml:space="preserve">
     <value>Profili vrat</value>
   </data>
@@ -2982,9 +2583,6 @@ je onemogočeno!</value>
   </data>
   <data name="Merge" xml:space="preserve">
     <value>Združi</value>
-  </data>
-  <data name="UseOther" xml:space="preserve">
-    <value>Uporabi drugo</value>
   </data>
   <data name="Move" xml:space="preserve">
     <value>Premakni</value>
@@ -3142,9 +2740,6 @@ je onemogočeno!</value>
   <data name="Migrate" xml:space="preserve">
     <value>Preseli</value>
   </data>
-  <data name="ReportOnGitHub" xml:space="preserve">
-    <value>Prijavi na GitHubu</value>
-  </data>
   <data name="Groups" xml:space="preserve">
     <value>Skupine</value>
   </data>
@@ -3178,12 +2773,6 @@ je onemogočeno!</value>
   <data name="ResetSettingsQuestion" xml:space="preserve">
     <value>Želite ponastaviti nastavitve?</value>
   </data>
-  <data name="SettingsResetExclamationMark" xml:space="preserve">
-    <value>Nastavitve so ponastavljene!</value>
-  </data>
-  <data name="InstanceId" xml:space="preserve">
-    <value>ID primerka</value>
-  </data>
   <data name="LocalConnection" xml:space="preserve">
     <value>Lokalna povezava</value>
   </data>
@@ -3199,23 +2788,11 @@ je onemogočeno!</value>
   <data name="Region" xml:space="preserve">
     <value>Regija</value>
   </data>
-  <data name="ProfilesAndRegionsToSync" xml:space="preserve">
-    <value>Profili in regije za sinhronizacijo</value>
-  </data>
-  <data name="DefaultProfile" xml:space="preserve">
-    <value>Privzeti profil</value>
-  </data>
-  <data name="DefaultRegion" xml:space="preserve">
-    <value>Privzeta regija</value>
-  </data>
   <data name="GroupNameCannotStartWithX" xml:space="preserve">
     <value>Ime skupine se ne sme začeti z "{0}"!</value>
   </data>
   <data name="CheckForPreReleases" xml:space="preserve">
     <value>Preveri obstoj predizdaj</value>
-  </data>
-  <data name="SyncIsDisabled" xml:space="preserve">
-    <value>Sinhronizacija je onemogočena!</value>
   </data>
   <data name="Command" xml:space="preserve">
     <value>Ukaz</value>
@@ -3360,9 +2937,6 @@ If the option is disabled again, the values are no longer modified. However, the
   </data>
   <data name="EditSNTPServer" xml:space="preserve">
     <value>Uredi strežnik SNTP</value>
-  </data>
-  <data name="SNTPServerWithThisNameAlreadyExists" xml:space="preserve">
-    <value>Strežnik SNTP s tem imenom že obstaja!</value>
   </data>
   <data name="EnterValidHostnameOrIPAddress" xml:space="preserve">
     <value>Enter a valid hostname (e.g., "server-01" or "example.com") or a valid IP address (e.g., 192.168.178.1)!</value>
@@ -3622,9 +3196,6 @@ If the option is disabled again, the values are no longer modified. However, the
   <data name="EditOIDProfile" xml:space="preserve">
     <value>Uredi profil OID</value>
   </data>
-  <data name="EnterPasswordDots" xml:space="preserve">
-    <value>Vnesi geslo...</value>
-  </data>
   <data name="AddTab" xml:space="preserve">
     <value>Dodaj zavihek</value>
   </data>
@@ -3749,9 +3320,6 @@ URL: http://ip-api.com/</value>
   <data name="HTTPStatusCode" xml:space="preserve">
     <value>Koda stanja HTTP</value>
   </data>
-  <data name="Accen_Steel" xml:space="preserve">
-    <value>Jeklo</value>
-  </data>
   <data name="RateLimitReachedTryAgainInXSeconds" xml:space="preserve">
     <value>Omejitev stopnje je dosežena! Poskusite znova čez {0} sekund ...</value>
   </data>
@@ -3857,9 +3425,6 @@ URL: http://ip-api.com/</value>
   <data name="CannotSetHostWhileRunningMessage" xml:space="preserve">
     <value>Gostitelja ni mogoče nastaviti, medtem ko se dodajajo drugi gostitelji. Počakajte, da se proces konča, in poskusite znova.</value>
   </data>
-  <data name="NoMatchingCommands" xml:space="preserve">
-    <value>Ni ujemajočega se ukaza!</value>
-  </data>
   <data name="RemoteHostname" xml:space="preserve">
     <value>Ime oddaljenega gostitelja</value>
   </data>
@@ -3878,32 +3443,14 @@ URL: http://ip-api.com/</value>
   <data name="ComputerName" xml:space="preserve">
     <value>Ime računalnika</value>
   </data>
-  <data name="ConnectionState_Error" xml:space="preserve">
-    <value>Napaka</value>
-  </data>
-  <data name="ConnectionState_OK" xml:space="preserve">
-    <value>Vredu</value>
-  </data>
-  <data name="ConnectionState_Warning" xml:space="preserve">
-    <value>Opozorilo</value>
-  </data>
   <data name="GroupDomain" xml:space="preserve">
     <value>Group / domain</value>
-  </data>
-  <data name="NetBIOSReachable" xml:space="preserve">
-    <value>NetBIOS dosegljiv</value>
   </data>
   <data name="ScanForNetBIOS" xml:space="preserve">
     <value>Iskanje NetBIOSa</value>
   </data>
   <data name="NetBIOSIsDisabled" xml:space="preserve">
     <value>Iskanje NetBIOSa je onemogočeno!</value>
-  </data>
-  <data name="ResolveHostnameIsDisabled" xml:space="preserve">
-    <value>Razrešitev imena gostitelja je onemogočena!</value>
-  </data>
-  <data name="ResolveMACAddressIsDisabled" xml:space="preserve">
-    <value>Razrešitev naslova MAC je onemogočena!</value>
   </data>
   <data name="CloseGroup" xml:space="preserve">
     <value>Close group</value>
@@ -3968,9 +3515,6 @@ Right-click for more options.</value>
   <data name="Donate" xml:space="preserve">
     <value>Donate</value>
   </data>
-  <data name="ProfileFile" xml:space="preserve">
-    <value>Profile file</value>
-  </data>
   <data name="ApplicationName_HostsFileEditor" xml:space="preserve">
     <value>Hosts File Editor</value>
   </data>
@@ -4000,9 +3544,6 @@ Right-click for more options.</value>
   </data>
   <data name="DisableEntry" xml:space="preserve">
     <value>Disable entry</value>
-  </data>
-  <data name="RefreshingDots" xml:space="preserve">
-    <value>Refreshing...</value>
   </data>
   <data name="ReloadedAtX" xml:space="preserve">
     <value>Reloaded at {0}</value>
@@ -4209,16 +3750,7 @@ You can copy your profile files from “{0}” to “{1}” to migrate your exis
   <data name="NetworkStatus" xml:space="preserve">
     <value>Network Status</value>
   </data>
-  <data name="ActiveDirectoryImportFailed" xml:space="preserve">
-    <value>Active Directory import failed.</value>
-  </data>
-  <data name="ActiveDirectoryImportOptions" xml:space="preserve">
-    <value>Options</value>
-  </data>
 
-  <data name="ActiveDirectoryImportUsesCurrentCredentials" xml:space="preserve">
-    <value>Uses your current Windows credentials to read from Active Directory. The account must be allowed to enumerate computer objects under the search base (subtree).</value>
-  </data>
   <data name="ActiveDirectorySearchBase" xml:space="preserve">
     <value>Search base (DN)</value>
   </data>
@@ -4266,9 +3798,6 @@ You can copy your profile files from “{0}” to “{1}” to migrate your exis
   </data>
   <data name="DeselectAll" xml:space="preserve">
     <value>Deselect all</value>
-  </data>
-  <data name="EnableFor" xml:space="preserve">
-    <value>Enable for</value>
   </data>
   <data name="SkipAlreadyImported" xml:space="preserve">
     <value>Skip already imported</value>
@@ -4322,9 +3851,6 @@ You can copy your profile files from “{0}” to “{1}” to migrate your exis
   </data>
   <data name="ImportComputersFromActiveDirectory" xml:space="preserve">
     <value>Import computers from Active Directory</value>
-  </data>
-  <data name="ImportComputersFromActiveDirectoryDots" xml:space="preserve">
-    <value>Import computers from Active Directory...</value>
   </data>
   <data name="ImportProfiles" xml:space="preserve">
     <value>Import profiles</value>
@@ -4884,9 +4410,6 @@ Cloudflare may log your IP address and network information. See Cloudflare's pri
   </data>
   <data name="ASNumbers" xml:space="preserve">
     <value>AS numbers</value>
-  </data>
-  <data name="RDAPDots" xml:space="preserve">
-    <value>RDAP...</value>
   </data>
   <data name="RDAPXIsNotARegisteredDomainShowingY" xml:space="preserve">
     <value>"{0}" is not a registered domain, showing the registration data of "{1}".</value>

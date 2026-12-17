@@ -123,9 +123,6 @@
   <data name="Accent" xml:space="preserve">
     <value>强调</value>
   </data>
-  <data name="AddCredentials" xml:space="preserve">
-    <value>新增凭据</value>
-  </data>
   <data name="AddEntry" xml:space="preserve">
     <value>新增条目</value>
   </data>
@@ -198,12 +195,6 @@
   <data name="Data" xml:space="preserve">
     <value>数据</value>
   </data>
-  <data name="DefaultApplication" xml:space="preserve">
-    <value>默认应用</value>
-  </data>
-  <data name="DeleteCredentials" xml:space="preserve">
-    <value>删除凭据</value>
-  </data>
   <data name="DeleteProfile" xml:space="preserve">
     <value>删除配置文件</value>
   </data>
@@ -231,9 +222,6 @@
   <data name="Down" xml:space="preserve">
     <value>下移</value>
   </data>
-  <data name="EditCredentials" xml:space="preserve">
-    <value>编辑凭据</value>
-  </data>
   <data name="EditGroup" xml:space="preserve">
     <value>编辑组</value>
   </data>
@@ -260,9 +248,6 @@
   </data>
   <data name="HotKeys" xml:space="preserve">
     <value>热键</value>
-  </data>
-  <data name="HTTPHeaders" xml:space="preserve">
-    <value>HTTP 头</value>
   </data>
   <data name="Import" xml:space="preserve">
     <value>导入</value>
@@ -330,9 +315,6 @@
   <data name="Options" xml:space="preserve">
     <value>选项</value>
   </data>
-  <data name="OverwriteQuestion" xml:space="preserve">
-    <value>是否覆盖?</value>
-  </data>
   <data name="Ping" xml:space="preserve">
     <value>Ping</value>
   </data>
@@ -360,9 +342,6 @@
   <data name="Reset" xml:space="preserve">
     <value>重置</value>
   </data>
-  <data name="ResolvePTR" xml:space="preserve">
-    <value>反向解析</value>
-  </data>
   <data name="Resources" xml:space="preserve">
     <value>资源</value>
   </data>
@@ -377,9 +356,6 @@
   </data>
   <data name="Search" xml:space="preserve">
     <value>搜索</value>
-  </data>
-  <data name="SelectAProfileDots" xml:space="preserve">
-    <value>选择一个配置文件...</value>
   </data>
   <data name="SetMasterPassword" xml:space="preserve">
     <value>设置主密码</value>
@@ -420,20 +396,11 @@
   <data name="Update" xml:space="preserve">
     <value>更新</value>
   </data>
-  <data name="v1v2c" xml:space="preserve">
-    <value>v1/v2c</value>
-  </data>
   <data name="v3" xml:space="preserve">
     <value>v3</value>
   </data>
-  <data name="ValidationFailed" xml:space="preserve">
-    <value>验证失败！</value>
-  </data>
   <data name="WakeOnLAN" xml:space="preserve">
     <value>局域网唤醒</value>
-  </data>
-  <data name="Website" xml:space="preserve">
-    <value>网站</value>
   </data>
   <data name="Window" xml:space="preserve">
     <value>窗口</value>
@@ -474,9 +441,6 @@
   <data name="DefaultGateway" xml:space="preserve">
     <value>默认路由</value>
   </data>
-  <data name="DeleteDots" xml:space="preserve">
-    <value>删除...</value>
-  </data>
   <data name="Description" xml:space="preserve">
     <value>说明</value>
   </data>
@@ -509,12 +473,6 @@
   </data>
   <data name="DNSSuffix" xml:space="preserve">
     <value>DNS 后缀</value>
-  </data>
-  <data name="DynamicIPv4Address" xml:space="preserve">
-    <value>动态IPv4地址</value>
-  </data>
-  <data name="DynamicIPv4DNSServer" xml:space="preserve">
-    <value>动态IPv4 DNS地址</value>
   </data>
   <data name="Hop" xml:space="preserve">
     <value>跃点</value>
@@ -609,9 +567,6 @@
   <data name="NetworkAddress" xml:space="preserve">
     <value>网络地址</value>
   </data>
-  <data name="NewSubnetmaskOrCIDR" xml:space="preserve">
-    <value>新的子网掩码或 CIDR</value>
-  </data>
   <data name="No" xml:space="preserve">
     <value>否</value>
   </data>
@@ -624,9 +579,6 @@
   <data name="PacketLoss" xml:space="preserve">
     <value>丢包</value>
   </data>
-  <data name="PacketsTransmitted" xml:space="preserve">
-    <value>传输的数据包</value>
-  </data>
   <data name="PhysicalAddress" xml:space="preserve">
     <value>物理地址</value>
   </data>
@@ -636,26 +588,17 @@
   <data name="PrimaryDNSServer" xml:space="preserve">
     <value>主 DNS 服务器</value>
   </data>
-  <data name="ReceivedLost" xml:space="preserve">
-    <value>接收 / 丢失</value>
-  </data>
   <data name="ResolveHostname" xml:space="preserve">
     <value>解析主机名</value>
   </data>
   <data name="RestartRequired" xml:space="preserve">
     <value>需要重新启动</value>
   </data>
-  <data name="SaveSettingsInApplicationFolder" xml:space="preserve">
-    <value>保存设置到应用文件夹</value>
-  </data>
   <data name="SecondaryDNSServer" xml:space="preserve">
     <value>辅助 DNS 服务器</value>
   </data>
   <data name="Show" xml:space="preserve">
     <value>显示</value>
-  </data>
-  <data name="ShowTheFollowingApplicationOnStartup" xml:space="preserve">
-    <value>在启动后显示以下应用：</value>
   </data>
   <data name="Slogan" xml:space="preserve">
     <value>一款功能强大的开源工具，用于管理网络和排查网络故障！</value>
@@ -669,17 +612,8 @@
   <data name="StartWithWindows" xml:space="preserve">
     <value>开始菜单（当前用户）</value>
   </data>
-  <data name="StaticIPv4Address" xml:space="preserve">
-    <value>静态 IPv4 地址</value>
-  </data>
-  <data name="StaticIPv4DNSServer" xml:space="preserve">
-    <value>静态 IPv4 DNS 服务器</value>
-  </data>
   <data name="SubnetMask" xml:space="preserve">
     <value>子网掩码</value>
-  </data>
-  <data name="Threads" xml:space="preserve">
-    <value>线程</value>
   </data>
   <data name="Time" xml:space="preserve">
     <value>时间</value>
@@ -732,9 +666,6 @@
   <data name="AddATabToPerformAnSNMPAction" xml:space="preserve">
     <value>添加一个 SNMP 动作页...</value>
   </data>
-  <data name="AddATabToPerformAPing" xml:space="preserve">
-    <value>添加一个 Ping 操作页...</value>
-  </data>
   <data name="AddATabToPerformAPortScan" xml:space="preserve">
     <value>添加一个端口扫描页...</value>
   </data>
@@ -747,9 +678,6 @@
   <data name="AdditionalCommandLine" xml:space="preserve">
     <value>附加到命令行</value>
   </data>
-  <data name="Additionals" xml:space="preserve">
-    <value>附加</value>
-  </data>
   <data name="AddProfileDots" xml:space="preserve">
     <value>新增配置文件...</value>
   </data>
@@ -758,9 +686,6 @@
   </data>
   <data name="Answers" xml:space="preserve">
     <value>响应</value>
-  </data>
-  <data name="ApplicationWillBeRestartedAfterwards" xml:space="preserve">
-    <value>之后将重新启动应用程序！</value>
   </data>
   <data name="Apply" xml:space="preserve">
     <value>应用</value>
@@ -773,9 +698,6 @@
   </data>
   <data name="AuthenticationLevel" xml:space="preserve">
     <value>验证级别</value>
-  </data>
-  <data name="Authorities" xml:space="preserve">
-    <value>授权</value>
   </data>
   <data name="AutomaticallyUpdateEvery" xml:space="preserve">
     <value>Update every</value>
@@ -822,9 +744,6 @@
   <data name="ConfirmCloseMessage" xml:space="preserve">
     <value>您确定要关闭该应用吗？</value>
   </data>
-  <data name="ConnectAsDots" xml:space="preserve">
-    <value>连接方式...</value>
-  </data>
   <data name="ConnectExternal" xml:space="preserve">
     <value>连接外部</value>
   </data>
@@ -840,12 +759,6 @@
   <data name="CopyDots" xml:space="preserve">
     <value>复制...</value>
   </data>
-  <data name="CouldNotResolveHostnameFor" xml:space="preserve">
-    <value>无法解析主机名："{0}"</value>
-  </data>
-  <data name="Credential" xml:space="preserve">
-    <value>凭据</value>
-  </data>
   <data name="ProfileEncryptionDisclaimer" xml:space="preserve">
     <value>配置文件在磁盘上使用 AES 加密，密钥大小为 256 位，块大小为 128 位，采用 CBC 模式。加密密钥使用 Rfc2898DeriveBytes (PBKDF2) 从主密码中提取，迭代次数为 1,000,000 次。运行时，一旦加载配置文件，密码就会以 SecureString 的形式存储。对于某些函数，密码必须转换为普通字符串，并在内存中保持未加密状态，直到垃圾回收器将其清理干净。
 
@@ -859,9 +772,6 @@
   </data>
   <data name="DataHasBeenUpdated" xml:space="preserve">
     <value>数据已更新！</value>
-  </data>
-  <data name="DecryptAndLoadCredentialsMessage" xml:space="preserve">
-    <value>必须解密并加载凭据才能进行管理。</value>
   </data>
   <data name="Default" xml:space="preserve">
     <value>默认</value>
@@ -881,9 +791,6 @@
   <data name="TelnetPort" xml:space="preserve">
     <value>Telnet 端口</value>
   </data>
-  <data name="DeleteCredentialMessage" xml:space="preserve">
-    <value>选定的凭据将被永久删除。</value>
-  </data>
   <data name="DeleteEntry" xml:space="preserve">
     <value>删除条目</value>
   </data>
@@ -892,9 +799,6 @@
   </data>
   <data name="DNSAutoconfiguration" xml:space="preserve">
     <value>DNS 配置</value>
-  </data>
-  <data name="DNSLookupDots" xml:space="preserve">
-    <value>DNS 查询</value>
   </data>
   <data name="DNSServer" xml:space="preserve">
     <value>DNS 服务器</value>
@@ -914,9 +818,6 @@
   <data name="EnableCredentialSecuritySupportProvider" xml:space="preserve">
     <value>启用凭据安全支持提供程序</value>
   </data>
-  <data name="EndTime" xml:space="preserve">
-    <value>结束时间</value>
-  </data>
   <data name="EnterASubnetToCalculateItDots" xml:space="preserve">
     <value>输入子网进行计算…</value>
   </data>
@@ -925,12 +826,6 @@
   </data>
   <data name="ErrorCheckingApiGithubComVerifyYourNetworkConnection" xml:space="preserve">
     <value>无法连接到“api.github.com”，请检查网络连接！</value>
-  </data>
-  <data name="ErrorInResponse" xml:space="preserve">
-    <value>响应出错！</value>
-  </data>
-  <data name="ErrorInResponseCheckIfYouHaveWritePermissions" xml:space="preserve">
-    <value>响应出错！请检查你是否有写权限。</value>
   </data>
   <data name="Expand" xml:space="preserve">
     <value>展开</value>
@@ -953,9 +848,6 @@
   <data name="Host" xml:space="preserve">
     <value>主机</value>
   </data>
-  <data name="HostnameOrIPAddress" xml:space="preserve">
-    <value>主机名或 IP 地址</value>
-  </data>
   <data name="Hosts" xml:space="preserve">
     <value>主机</value>
   </data>
@@ -977,9 +869,6 @@
   <data name="LocalPort" xml:space="preserve">
     <value>本地端口</value>
   </data>
-  <data name="MACAddressOrVendor" xml:space="preserve">
-    <value>MAC地址或供应商</value>
-  </data>
   <data name="MagicPacketSentMessage" xml:space="preserve">
     <value>唤醒数据包发送成功！</value>
   </data>
@@ -997,9 +886,6 @@
   </data>
   <data name="MultipleInstances" xml:space="preserve">
     <value>多实例</value>
-  </data>
-  <data name="NetworkLocationCannotBeReachedMessage" xml:space="preserve">
-    <value>无法访问此地址，请确认你的计算机已连接到此网络。有关网络故障排除的信息，请参阅 Windows 帮助。</value>
   </data>
   <data name="NewConnectionDots" xml:space="preserve">
     <value>创建新连接</value>
@@ -1020,20 +906,11 @@
   <data name="NothingFound" xml:space="preserve">
     <value>未找到！</value>
   </data>
-  <data name="NothingToDoCheckYourInput" xml:space="preserve">
-    <value>无法完成任务，请检查你的输入！</value>
-  </data>
   <data name="NoUpdateAvailable" xml:space="preserve">
     <value>无可用更新！</value>
   </data>
-  <data name="NoValidFileFoundToImport" xml:space="preserve">
-    <value>找不到要导入的有效文件。</value>
-  </data>
   <data name="NoVendorFoundCheckYourInput" xml:space="preserve">
     <value>找不到供应商。检查你的输入！</value>
-  </data>
-  <data name="NumberOfErrorsAfterWhichIsCanceled" xml:space="preserve">
-    <value>取消之后的错误数：</value>
   </data>
   <data name="NumberOfStoredEntries" xml:space="preserve">
     <value>存储的条目数</value>
@@ -1043,9 +920,6 @@
   </data>
   <data name="OnlyCsvFilesAllowed" xml:space="preserve">
     <value>仅允许上传 CSV 文件！</value>
-  </data>
-  <data name="OnlyWhenUsingTheFullScreen" xml:space="preserve">
-    <value>仅在全屏模式可用</value>
   </data>
   <data name="RemoteDesktopKeyboardHookMode_OnTheRemoteComputer" xml:space="preserve">
     <value>在远程计算机上</value>
@@ -1080,9 +954,6 @@
   <data name="Path" xml:space="preserve">
     <value>路径</value>
   </data>
-  <data name="PortOrService" xml:space="preserve">
-    <value>端口或服务</value>
-  </data>
   <data name="Ports" xml:space="preserve">
     <value>端口</value>
   </data>
@@ -1092,17 +963,11 @@
   <data name="Profile" xml:space="preserve">
     <value>配置文件</value>
   </data>
-  <data name="ProfilesReloaded" xml:space="preserve">
-    <value>配置已重新加载</value>
-  </data>
   <data name="Protocol" xml:space="preserve">
     <value>协议</value>
   </data>
   <data name="PuTTYProcessHasEnded" xml:space="preserve">
     <value>PuTTY  进程已终止！</value>
-  </data>
-  <data name="Questions" xml:space="preserve">
-    <value>问题</value>
   </data>
   <data name="RAW" xml:space="preserve">
     <value>原始</value>
@@ -1140,17 +1005,11 @@
   <data name="Repeat" xml:space="preserve">
     <value>重复</value>
   </data>
-  <data name="ResolveCNAMEOnANYRequests" xml:space="preserve">
-    <value>解析所有请求的 CNAME</value>
-  </data>
   <data name="Responses" xml:space="preserve">
     <value>响应</value>
   </data>
   <data name="Rlogin" xml:space="preserve">
     <value>Rlogin</value>
-  </data>
-  <data name="Scanned" xml:space="preserve">
-    <value>已扫描</value>
   </data>
   <data name="SearchedApplicationNotFound" xml:space="preserve">
     <value>未找到搜索的应用程序！</value>
@@ -1166,9 +1025,6 @@
   </data>
   <data name="SelectAScreenResolution" xml:space="preserve">
     <value>选择一个分辨率</value>
-  </data>
-  <data name="ThisWillResetAllSettings" xml:space="preserve">
-    <value>这将重置所有设置！</value>
   </data>
   <data name="Serial" xml:space="preserve">
     <value>串口</value>
@@ -1189,14 +1045,8 @@
   <data name="ShowClosedPorts" xml:space="preserve">
     <value>显示已关闭端口</value>
   </data>
-  <data name="ShowCurrentApplicationTitle" xml:space="preserve">
-    <value>显示当前程序标题</value>
-  </data>
   <data name="ShowUnreachableIPAddressesAndPorts" xml:space="preserve">
     <value>显示不可达的 IP 地址和端口</value>
-  </data>
-  <data name="ShowStatistics" xml:space="preserve">
-    <value>显示统计</value>
   </data>
   <data name="SSH" xml:space="preserve">
     <value>SSH</value>
@@ -1234,14 +1084,8 @@
   <data name="TheProcessCanTakeUpSomeTimeAndResources" xml:space="preserve">
     <value>此进程将耗费一些时间和资源（CPU/RAM）。</value>
   </data>
-  <data name="TheSettingsLocationIsNotAffected" xml:space="preserve">
-    <value>此设置位置无效!</value>
-  </data>
   <data name="TimeoutOnSNMPQuery" xml:space="preserve">
     <value>SNMP 查询超时。可能是主机无法访问或社区字符串/密码错误。</value>
-  </data>
-  <data name="TimeoutWhenQueryingDNSServerMessage" xml:space="preserve">
-    <value>从DNS服务器查询IP地址“{0}”超时！</value>
   </data>
   <data name="Timestamp" xml:space="preserve">
     <value>时间戳</value>
@@ -1273,12 +1117,6 @@
   <data name="UseCustomDNSSuffix" xml:space="preserve">
     <value>使用自定义DNS后缀</value>
   </data>
-  <data name="UseResolverCache" xml:space="preserve">
-    <value>使用解析缓存</value>
-  </data>
-  <data name="UserInterfaceLocked" xml:space="preserve">
-    <value>用户界面已锁定！</value>
-  </data>
   <data name="Username" xml:space="preserve">
     <value>用户名</value>
   </data>
@@ -1299,9 +1137,6 @@
   </data>
   <data name="WrongPasswordDecryptionFailedMessage" xml:space="preserve">
     <value>无法用给定的密码解密配置文件。</value>
-  </data>
-  <data name="WrongPasswordMessage" xml:space="preserve">
-    <value>输入密码有误。</value>
   </data>
   <data name="AddDots" xml:space="preserve">
     <value>添加</value>
@@ -1370,14 +1205,8 @@
   <data name="Continue" xml:space="preserve">
     <value>继续</value>
   </data>
-  <data name="CustomColon" xml:space="preserve">
-    <value>自定义：</value>
-  </data>
   <data name="Cut" xml:space="preserve">
     <value>剪切</value>
-  </data>
-  <data name="DecryptAndLoadDots" xml:space="preserve">
-    <value>解密并加载...</value>
   </data>
   <data name="Delete" xml:space="preserve">
     <value>删除</value>
@@ -1388,29 +1217,17 @@
   <data name="EnterLocationDots" xml:space="preserve">
     <value>输入位置...</value>
   </data>
-  <data name="Everything" xml:space="preserve">
-    <value>所有</value>
-  </data>
-  <data name="FilterDots" xml:space="preserve">
-    <value>过滤器...</value>
-  </data>
   <data name="FlushDNSCache" xml:space="preserve">
     <value>清理 DNS 缓存</value>
   </data>
   <data name="FlushDNSCacheSuccessfully" xml:space="preserve">
     <value>已刷新 DNS 缓存</value>
   </data>
-  <data name="HelpMessage_Credentials" xml:space="preserve">
-    <value>解密并载入你选择的的凭据。</value>
-  </data>
   <data name="HelpMessage_ParameterHelp" xml:space="preserve">
     <value>查看此对话框。</value>
   </data>
   <data name="HelpMessage_ParameterResetSettings" xml:space="preserve">
     <value>重置所有应用程序设置。</value>
-  </data>
-  <data name="HelpMessage_PasswordNotDisplayedCanBeOverwritten" xml:space="preserve">
-    <value>编辑时将不会显示密码明文，但你可以重置它。</value>
   </data>
   <data name="HelpMessage_RDPAuthenticationLevel" xml:space="preserve">
     <value>[0]如果服务器身份验证失败，请在没有警告的情况下连接到计算机。
@@ -1424,14 +1241,8 @@
   <data name="TimeUnit_Hour" xml:space="preserve">
     <value>小时(H)</value>
   </data>
-  <data name="LocationOfTheImport" xml:space="preserve">
-    <value>导入文件的位置…</value>
-  </data>
   <data name="TimeUnit_Minute" xml:space="preserve">
     <value>分钟(M)</value>
-  </data>
-  <data name="MoveAndRestart" xml:space="preserve">
-    <value>移动并重启</value>
   </data>
   <data name="NetworkConnectionsDots" xml:space="preserve">
     <value>网络连接</value>
@@ -1469,9 +1280,6 @@
   <data name="Refresh" xml:space="preserve">
     <value>刷新</value>
   </data>
-  <data name="RestartNow" xml:space="preserve">
-    <value>现在重启</value>
-  </data>
   <data name="Save" xml:space="preserve">
     <value>保存</value>
   </data>
@@ -1483,9 +1291,6 @@
   </data>
   <data name="Send" xml:space="preserve">
     <value>发送</value>
-  </data>
-  <data name="SetMasterPasswordDots" xml:space="preserve">
-    <value>设置主密码...</value>
   </data>
   <data name="ShowLocalLicenses" xml:space="preserve">
     <value>显示本地许可证</value>
@@ -1529,9 +1334,6 @@
   <data name="Listeners" xml:space="preserve">
     <value>监听器</value>
   </data>
-  <data name="Amber" xml:space="preserve">
-    <value>琥珀色</value>
-  </data>
   <data name="Appearance" xml:space="preserve">
     <value>外观</value>
   </data>
@@ -1549,24 +1351,6 @@
   </data>
   <data name="Blue" xml:space="preserve">
     <value>蓝色</value>
-  </data>
-  <data name="Brown" xml:space="preserve">
-    <value>棕色</value>
-  </data>
-  <data name="Cobalt" xml:space="preserve">
-    <value>深蓝色</value>
-  </data>
-  <data name="Crimson" xml:space="preserve">
-    <value>深红色</value>
-  </data>
-  <data name="Cyan" xml:space="preserve">
-    <value>青色</value>
-  </data>
-  <data name="Emerald" xml:space="preserve">
-    <value>深绿色</value>
-  </data>
-  <data name="EnterOneOrMoreValidIPAddresses" xml:space="preserve">
-    <value>输入一个或多个有效的 IP 地址！</value>
   </data>
   <data name="EnterValidBaud" xml:space="preserve">
     <value>输入有效的波特率！</value>
@@ -1598,9 +1382,6 @@
   <data name="Green" xml:space="preserve">
     <value>绿色</value>
   </data>
-  <data name="ImportExport" xml:space="preserve">
-    <value>导入／导出</value>
-  </data>
   <data name="Indigo" xml:space="preserve">
     <value>靛蓝色</value>
   </data>
@@ -1628,35 +1409,14 @@
   <data name="IPStatus_TtlExpired" xml:space="preserve">
     <value>TTL 在传输过程中过期。</value>
   </data>
-  <data name="KeyMustHave8CharactersOrMore" xml:space="preserve">
-    <value>密钥必须有 8 个字符或更多!</value>
-  </data>
   <data name="Lime" xml:space="preserve">
     <value>亮绿色</value>
   </data>
   <data name="Live" xml:space="preserve">
     <value>Live</value>
   </data>
-  <data name="Magenta" xml:space="preserve">
-    <value>洋红色</value>
-  </data>
-  <data name="Mauve" xml:space="preserve">
-    <value>紫红色</value>
-  </data>
-  <data name="Olive" xml:space="preserve">
-    <value>橄榄色</value>
-  </data>
   <data name="OnlyNumbersCanBeEntered" xml:space="preserve">
     <value>只能输入数字！</value>
-  </data>
-  <data name="Orange" xml:space="preserve">
-    <value>橙色</value>
-  </data>
-  <data name="Pink" xml:space="preserve">
-    <value>粉红色</value>
-  </data>
-  <data name="Purple" xml:space="preserve">
-    <value>紫色</value>
   </data>
   <data name="Red" xml:space="preserve">
     <value>红色</value>
@@ -1803,17 +1563,11 @@
   <data name="RemoteDesktopDisconnectReason_WinsockSendFailed" xml:space="preserve">
     <value>Windows 套接字 send 调用失败。</value>
   </data>
-  <data name="Sienna" xml:space="preserve">
-    <value>赭色</value>
-  </data>
   <data name="SpacesAreNotAllowed" xml:space="preserve">
     <value>不允许有空格!</value>
   </data>
   <data name="Steel" xml:space="preserve">
     <value>铁灰色</value>
-  </data>
-  <data name="Taupe" xml:space="preserve">
-    <value>褐灰色</value>
   </data>
   <data name="TcpState_Closed" xml:space="preserve">
     <value>已关闭</value>
@@ -1857,35 +1611,17 @@
   <data name="Teal" xml:space="preserve">
     <value>蓝绿色</value>
   </data>
-  <data name="Violet" xml:space="preserve">
-    <value>紫罗兰色</value>
-  </data>
   <data name="White" xml:space="preserve">
     <value>白色</value>
   </data>
   <data name="Yellow" xml:space="preserve">
     <value>黄色</value>
   </data>
-  <data name="ProfileWithThisNameAlreadyExists" xml:space="preserve">
-    <value>已存在具有此名称的配置！</value>
-  </data>
   <data name="PortState_Closed" xml:space="preserve">
     <value>已关闭</value>
   </data>
   <data name="PortState_Open" xml:space="preserve">
     <value>打开</value>
-  </data>
-  <data name="AtLeastOneApplicationMustBeVisible" xml:space="preserve">
-    <value>至少要有一个可见的应用！</value>
-  </data>
-  <data name="HiddenApplications" xml:space="preserve">
-    <value>已隐藏应用</value>
-  </data>
-  <data name="VisibleApplications" xml:space="preserve">
-    <value>可见应用</value>
-  </data>
-  <data name="VisibleApplicationsInTheBar" xml:space="preserve">
-    <value>侧边栏中可见的应用：</value>
   </data>
   <data name="Whois" xml:space="preserve">
     <value>Whois</value>
@@ -1902,9 +1638,6 @@
   <data name="WhoisServerNotFoundForTheDomain" xml:space="preserve">
     <value>未找到该域名的 Whois 服务器：“{0}”</value>
   </data>
-  <data name="Routing" xml:space="preserve">
-    <value>路由</value>
-  </data>
   <data name="Release" xml:space="preserve">
     <value>释放</value>
   </data>
@@ -1913,9 +1646,6 @@
   </data>
   <data name="Renew" xml:space="preserve">
     <value>更新</value>
-  </data>
-  <data name="WindowsDNSSettings" xml:space="preserve">
-    <value>Windows DNS 设置</value>
   </data>
   <data name="DeleteDNSServer" xml:space="preserve">
     <value>删除 DNS 服务器</value>
@@ -1928,9 +1658,6 @@
   </data>
   <data name="EditDNSServer" xml:space="preserve">
     <value>编辑 DNS 服务器</value>
-  </data>
-  <data name="DNSServerWithThisNameAlreadyExists" xml:space="preserve">
-    <value>已存在具有此名称的 DNS 服务器！</value>
   </data>
   <data name="RestartSession" xml:space="preserve">
     <value>重启会话</value>
@@ -1962,9 +1689,6 @@
   <data name="ExportSelected" xml:space="preserve">
     <value>导出所选</value>
   </data>
-  <data name="LocationDots" xml:space="preserve">
-    <value>位置...</value>
-  </data>
   <data name="File" xml:space="preserve">
     <value>文件</value>
   </data>
@@ -1987,17 +1711,11 @@
   <data name="Design" xml:space="preserve">
     <value>设计</value>
   </data>
-  <data name="HighlightTimeouts" xml:space="preserve">
-    <value>突出显示超时</value>
-  </data>
   <data name="EnterSubnetsToCreateAWideSubnet" xml:space="preserve">
     <value>输入子网以创建宽子网...</value>
   </data>
   <data name="WideSubnet" xml:space="preserve">
     <value>宽子网</value>
-  </data>
-  <data name="AddTabDots" xml:space="preserve">
-    <value>添加标签...</value>
   </data>
   <data name="AddIPv4AddressDots" xml:space="preserve">
     <value>添加 IPv4 地址</value>
@@ -2035,9 +1753,6 @@
   <data name="OverrideDefaultSettings" xml:space="preserve">
     <value>覆盖默认设置</value>
   </data>
-  <data name="ResolveIPv4AddressForThisHost" xml:space="preserve">
-    <value>解析此主机的 IPv4 地址</value>
-  </data>
   <data name="Hide" xml:space="preserve">
     <value>隐藏</value>
   </data>
@@ -2074,9 +1789,6 @@
   </data>
   <data name="RunBackgroundJobEveryXMinute" xml:space="preserve">
     <value>每隔 x 分钟运行后台任务</value>
-  </data>
-  <data name="YourSystemOSIsIncompatibleWithTheLatestRelease" xml:space="preserve">
-    <value>您的操作系统与最新版本不兼容！</value>
   </data>
   <data name="Dashboard" xml:space="preserve">
     <value>仪表盘</value>
@@ -2134,68 +1846,14 @@ If the ping and the public IP address check are disabled, only the internet conn
   <data name="Internet" xml:space="preserve">
     <value>Internet</value>
   </data>
-  <data name="CheckNetworkAdapterConfigurationAndDNSServerConfigurationMessage" xml:space="preserve">
-    <value>检查网络适配器配置（dns）以及是否正确配置了dns服务器。</value>
-  </data>
-  <data name="CheckNetworkAdapterConfigurationAndNetworkConnectionMessage" xml:space="preserve">
-    <value>检查网络适配器配置（dhcp，静态 IP）以及是否已连接到网络。</value>
-  </data>
-  <data name="CouldNotDetectGatewayIPAddressMessage" xml:space="preserve">
-    <value>无法检测网关 IP 地址！</value>
-  </data>
   <data name="CouldNotDetectLocalIPAddressMessage" xml:space="preserve">
     <value>无法检测本地 IP 地址！</value>
-  </data>
-  <data name="CouldNotGetPublicIPAddressFromXXXMessage" xml:space="preserve">
-    <value>无法通过 WebRequest（http/https）从"{0}"获得公网 IP 地址! 检查你的网络连接（防火墙、代理等）。</value>
-  </data>
-  <data name="NoADNSRecordsResolvedForXXXMessage" xml:space="preserve">
-    <value>无法解析“{0}”的 A 记录！</value>
-  </data>
-  <data name="NoPTRDNSRecordResolvedForXXXMessage" xml:space="preserve">
-    <value>无法解析“{0}”的 PTR 记录！</value>
-  </data>
-  <data name="XADNSRecordsResolvedForXXXMessage" xml:space="preserve">
-    <value>"{0}" 解析的 dns 记录 "{1}"!</value>
-  </data>
-  <data name="PTRDNSRecordResolvedForXXXMessage" xml:space="preserve">
-    <value>解析的 PTR dns 记录"{0}"!</value>
-  </data>
-  <data name="GotXXXAsPublicIPAddressFromXXXMessage" xml:space="preserve">
-    <value>获得“{0}”作为公网 IP 地址"{1}"!</value>
-  </data>
-  <data name="ResolvedXXXAsHostnameForIPAddressXXXMessage" xml:space="preserve">
-    <value>解析“{0}”为ip地址主机名"{1}"!</value>
-  </data>
-  <data name="PublicIPAddressCheckIsDisabled" xml:space="preserve">
-    <value>已禁用公网 IP 地址检测！</value>
-  </data>
-  <data name="TCPIPStackIsAvailableMessage" xml:space="preserve">
-    <value>TCP/IP 堆栈可用。"{0}" 可通过 ICMP 访问!</value>
-  </data>
-  <data name="TCPIPStackIsNotAvailableMessage" xml:space="preserve">
-    <value>TCP/IP 堆栈不可用..."{0}" 无法通过 ICMP 访问！!</value>
-  </data>
-  <data name="XXXDetectedAsGatewayIPAddress" xml:space="preserve">
-    <value>“{0}” 是网关IP地址！</value>
-  </data>
-  <data name="XXXDetectedAsLocalIPAddressMessage" xml:space="preserve">
-    <value>“{0}” 是本机IP地址！</value>
-  </data>
-  <data name="XXXIsNotReachableViaICMPMessage" xml:space="preserve">
-    <value>“{0}” 无ICMP响应！</value>
-  </data>
-  <data name="XXXIsReachableViaICMPMessage" xml:space="preserve">
-    <value>“{0}” 有ICMP响应！</value>
   </data>
   <data name="UseCustomIPv4AddressAPI" xml:space="preserve">
     <value>使用自定义 IPv4 地址 API</value>
   </data>
   <data name="HelpMessage_CustomPublicIPv4AddressAPI" xml:space="preserve">
     <value>URL to a web service that can be reached via http or https and returns an IPv4 address e.g., "xx.xx.xx.xx" as response (plain text, or a JSON object with the address as a string value).</value>
-  </data>
-  <data name="CouldNotParsePublicIPAddressFromXXXMessage" xml:space="preserve">
-    <value>无法解析公网 IP 地址"{0}"! 尝试其他服务或使用默认的... </value>
   </data>
   <data name="CouldNotConnectToXXXMessage" xml:space="preserve">
     <value>不能连接到“{0}”！</value>
@@ -2377,18 +2035,6 @@ If the ping and the public IP address check are disabled, only the internet conn
   <data name="CouldNotDetectSubnetmask" xml:space="preserve">
     <value>无法检测到子网掩码！</value>
   </data>
-  <data name="DetectingNetworkDots" xml:space="preserve">
-    <value>正在检测网络</value>
-  </data>
-  <data name="ClosingInXSecondsDots" xml:space="preserve">
-    <value>将在 “{0}” 秒后关闭</value>
-  </data>
-  <data name="NetworkUnavailable" xml:space="preserve">
-    <value>网络不可用！</value>
-  </data>
-  <data name="IPAddressToDetectLocalIPAddressBasedOnRouting" xml:space="preserve">
-    <value>基于路由检测本地IP地址</value>
-  </data>
   <data name="ShowStatusWindowOnNetworkChange" xml:space="preserve">
     <value>网络变化时显示状态窗口</value>
   </data>
@@ -2431,23 +2077,11 @@ If the ping and the public IP address check are disabled, only the internet conn
   <data name="SignalStrength" xml:space="preserve">
     <value>信号强度</value>
   </data>
-  <data name="CurrentDownloadSpeed" xml:space="preserve">
-    <value>当前下载速度</value>
-  </data>
-  <data name="CurrentUploadSpeed" xml:space="preserve">
-    <value>当前的上传速度</value>
-  </data>
   <data name="MeasuredTime" xml:space="preserve">
     <value>测量时间</value>
   </data>
   <data name="NetworkUsage" xml:space="preserve">
     <value>网络用量</value>
-  </data>
-  <data name="TotalDownload" xml:space="preserve">
-    <value>总下载量</value>
-  </data>
-  <data name="TotalUpload" xml:space="preserve">
-    <value>总上传量</value>
   </data>
   <data name="Retries" xml:space="preserve">
     <value>重试</value>
@@ -2484,9 +2118,6 @@ If the ping and the public IP address check are disabled, only the internet conn
   </data>
   <data name="Uptime" xml:space="preserve">
     <value>正常运行时间</value>
-  </data>
-  <data name="ShowErrorMessage" xml:space="preserve">
-    <value>显示错误信息</value>
   </data>
   <data name="PingMonitor" xml:space="preserve">
     <value>Ping 监控</value>
@@ -2533,18 +2164,6 @@ If the ping and the public IP address check are disabled, only the internet conn
   <data name="NotificationDurationInSeconds" xml:space="preserve">
     <value>显示持续时间（秒）</value>
   </data>
-  <data name="TheApplicationWillBeRestarted" xml:space="preserve">
-    <value>应用程序将重新启动...</value>
-  </data>
-  <data name="ClouldNotExportFileSeeErrorMessageXX" xml:space="preserve">
-    <value>无法导出文件！ 查看错误信息: "{0}"</value>
-  </data>
-  <data name="FileExportedToXX" xml:space="preserve">
-    <value>文件导出到 "{0}"!</value>
-  </data>
-  <data name="ClouldNotImportFileSeeErrorMessageXX" xml:space="preserve">
-    <value>无法导入文件！ 查看错误信息: "{0}"</value>
-  </data>
   <data name="LocationCannotBeChangedInThePortableVersion" xml:space="preserve">
     <value>便携版无法更改位置！</value>
   </data>
@@ -2580,15 +2199,6 @@ If the ping and the public IP address check are disabled, only the internet conn
   </data>
   <data name="DeleteProfileFile" xml:space="preserve">
     <value>删除配置文件</value>
-  </data>
-  <data name="ResetProfilesMessage" xml:space="preserve">
-    <value>此配置文件中的所有配置文件将被永久删除!</value>
-  </data>
-  <data name="Patch" xml:space="preserve">
-    <value>修复</value>
-  </data>
-  <data name="RestartTheApplicationToChangeTheLanguage" xml:space="preserve">
-    <value>重新启动应用程序以更改语言!</value>
   </data>
   <data name="CurrentlyDownloaded" xml:space="preserve">
     <value>当前下载</value>
@@ -2664,9 +2274,6 @@ If the ping and the public IP address check are disabled, only the internet conn
   </data>
   <data name="Browser" xml:space="preserve">
     <value>浏览器</value>
-  </data>
-  <data name="WebViewControlCertificateIsInvalidMessage" xml:space="preserve">
-    <value>WebView控件（Microsoft Edge）无法连接到具有无效证书的网站!</value>
   </data>
   <data name="MicrosoftWindowsSDKContractsIsNotAvailable" xml:space="preserve">
     <value>Microsoft.Windows.SDK.Contracts是该功能的必要条件，但在该系统上不可用（例如在Windows Server上）。</value>
@@ -2899,9 +2506,6 @@ If the ping and the public IP address check are disabled, only the internet conn
   <data name="PrivateKeyFile" xml:space="preserve">
     <value>私钥文件</value>
   </data>
-  <data name="Preview" xml:space="preserve">
-    <value>预览</value>
-  </data>
   <data name="PortProfiles" xml:space="preserve">
     <value>端口配置文件</value>
   </data>
@@ -2988,9 +2592,6 @@ If the ping and the public IP address check are disabled, only the internet conn
   </data>
   <data name="Merge" xml:space="preserve">
     <value>合并</value>
-  </data>
-  <data name="UseOther" xml:space="preserve">
-    <value>使用其他</value>
   </data>
   <data name="Move" xml:space="preserve">
     <value>移动</value>
@@ -3150,9 +2751,6 @@ If the ping and the public IP address check are disabled, only the internet conn
   <data name="Migrate" xml:space="preserve">
     <value>迁移</value>
   </data>
-  <data name="ReportOnGitHub" xml:space="preserve">
-    <value>在 GitHub 上提交报告</value>
-  </data>
   <data name="Groups" xml:space="preserve">
     <value>组</value>
   </data>
@@ -3186,12 +2784,6 @@ If the ping and the public IP address check are disabled, only the internet conn
   <data name="ResetSettingsQuestion" xml:space="preserve">
     <value>重置设置？</value>
   </data>
-  <data name="SettingsResetExclamationMark" xml:space="preserve">
-    <value>设置已重置！</value>
-  </data>
-  <data name="InstanceId" xml:space="preserve">
-    <value>实例 ID</value>
-  </data>
   <data name="LocalConnection" xml:space="preserve">
     <value>本地连接</value>
   </data>
@@ -3207,23 +2799,11 @@ If the ping and the public IP address check are disabled, only the internet conn
   <data name="Region" xml:space="preserve">
     <value>区域</value>
   </data>
-  <data name="ProfilesAndRegionsToSync" xml:space="preserve">
-    <value>要同步的配置文件和区域</value>
-  </data>
-  <data name="DefaultProfile" xml:space="preserve">
-    <value>默认配置文件</value>
-  </data>
-  <data name="DefaultRegion" xml:space="preserve">
-    <value>默认区域</value>
-  </data>
   <data name="GroupNameCannotStartWithX" xml:space="preserve">
     <value>组名不能以“{0}”开头！</value>
   </data>
   <data name="CheckForPreReleases" xml:space="preserve">
     <value>检查预发布版本</value>
-  </data>
-  <data name="SyncIsDisabled" xml:space="preserve">
-    <value>同步已禁用！</value>
   </data>
   <data name="Command" xml:space="preserve">
     <value>命令</value>
@@ -3369,9 +2949,6 @@ https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance 了解
   </data>
   <data name="EditSNTPServer" xml:space="preserve">
     <value>编辑 SNTP 服务器</value>
-  </data>
-  <data name="SNTPServerWithThisNameAlreadyExists" xml:space="preserve">
-    <value>已经存在此名称的 SNTP 服务器!</value>
   </data>
   <data name="EnterValidHostnameOrIPAddress" xml:space="preserve">
     <value>请输入有效的主机名（例如“server-01”或“example.com”）或有效的 IP 地址（例如 192.168.178.1）！</value>
@@ -3631,9 +3208,6 @@ https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance 了解
   <data name="EditOIDProfile" xml:space="preserve">
     <value>编辑 OID 配置文件</value>
   </data>
-  <data name="EnterPasswordDots" xml:space="preserve">
-    <value>输入密码...</value>
-  </data>
   <data name="AddTab" xml:space="preserve">
     <value>添加标签</value>
   </data>
@@ -3758,9 +3332,6 @@ URL: http://ip-api.com/</value>
   <data name="HTTPStatusCode" xml:space="preserve">
     <value>HTTP 状态码</value>
   </data>
-  <data name="Accen_Steel" xml:space="preserve">
-    <value>铁灰色</value>
-  </data>
   <data name="RateLimitReachedTryAgainInXSeconds" xml:space="preserve">
     <value>达到速率限制！请{0}秒钟后再试...</value>
   </data>
@@ -3866,9 +3437,6 @@ URL: http://ip-api.com/</value>
   <data name="CannotSetHostWhileRunningMessage" xml:space="preserve">
     <value>正在添加其他主机时无法设置主机。请等待进程完成后再试。</value>
   </data>
-  <data name="NoMatchingCommands" xml:space="preserve">
-    <value>没有匹配的命令！</value>
-  </data>
   <data name="RemoteHostname" xml:space="preserve">
     <value>远程主机名</value>
   </data>
@@ -3887,32 +3455,14 @@ URL: http://ip-api.com/</value>
   <data name="ComputerName" xml:space="preserve">
     <value>计算机名</value>
   </data>
-  <data name="ConnectionState_Error" xml:space="preserve">
-    <value>错误</value>
-  </data>
-  <data name="ConnectionState_OK" xml:space="preserve">
-    <value>确定</value>
-  </data>
-  <data name="ConnectionState_Warning" xml:space="preserve">
-    <value>警告</value>
-  </data>
   <data name="GroupDomain" xml:space="preserve">
     <value>群组 / 域</value>
-  </data>
-  <data name="NetBIOSReachable" xml:space="preserve">
-    <value>NetBIOS 可访问</value>
   </data>
   <data name="ScanForNetBIOS" xml:space="preserve">
     <value>扫描 NetBIOS</value>
   </data>
   <data name="NetBIOSIsDisabled" xml:space="preserve">
     <value>NetBIOS 扫描被禁用！</value>
-  </data>
-  <data name="ResolveHostnameIsDisabled" xml:space="preserve">
-    <value>解析主机名被禁用！</value>
-  </data>
-  <data name="ResolveMACAddressIsDisabled" xml:space="preserve">
-    <value>解析 MAC 地址被禁用！</value>
   </data>
   <data name="CloseGroup" xml:space="preserve">
     <value>关闭组</value>
@@ -3977,9 +3527,6 @@ URL: http://ip-api.com/</value>
   <data name="Donate" xml:space="preserve">
     <value>捐款</value>
   </data>
-  <data name="ProfileFile" xml:space="preserve">
-    <value>配置文件</value>
-  </data>
   <data name="ApplicationName_HostsFileEditor" xml:space="preserve">
     <value>Hosts 文件编辑器</value>
   </data>
@@ -4009,9 +3556,6 @@ URL: http://ip-api.com/</value>
   </data>
   <data name="DisableEntry" xml:space="preserve">
     <value>禁用条目</value>
-  </data>
-  <data name="RefreshingDots" xml:space="preserve">
-    <value>正在刷新...</value>
   </data>
   <data name="ReloadedAtX" xml:space="preserve">
     <value>重新加载于：{0}</value>
@@ -4218,16 +3762,7 @@ URL: http://ip-api.com/</value>
   <data name="NetworkStatus" xml:space="preserve">
     <value>网络状态</value>
   </data>
-  <data name="ActiveDirectoryImportFailed" xml:space="preserve">
-    <value>活动目录导入失败</value>
-  </data>
-  <data name="ActiveDirectoryImportOptions" xml:space="preserve">
-    <value>选项</value>
-  </data>
 
-  <data name="ActiveDirectoryImportUsesCurrentCredentials" xml:space="preserve">
-    <value>使用您当前的 Windows 凭据从活动目录读取数据。该账户必须被允许在搜索基准（子树）下枚举计算机对象。</value>
-  </data>
   <data name="ActiveDirectorySearchBase" xml:space="preserve">
     <value>搜索基准 (DN)</value>
   </data>
@@ -4275,9 +3810,6 @@ URL: http://ip-api.com/</value>
   </data>
   <data name="DeselectAll" xml:space="preserve">
     <value>取消全选</value>
-  </data>
-  <data name="EnableFor" xml:space="preserve">
-    <value>启用于</value>
   </data>
   <data name="SkipAlreadyImported" xml:space="preserve">
     <value>跳过已导入的项</value>
@@ -4331,9 +3863,6 @@ URL: http://ip-api.com/</value>
   </data>
   <data name="ImportComputersFromActiveDirectory" xml:space="preserve">
     <value>从活动目录导入计算机</value>
-  </data>
-  <data name="ImportComputersFromActiveDirectoryDots" xml:space="preserve">
-    <value>从活动目录导入计算机...</value>
   </data>
   <data name="ImportProfiles" xml:space="preserve">
     <value>导入配置文件</value>
@@ -4892,9 +4421,6 @@ URL: http://ip-api.com/</value>
   </data>
   <data name="ASNumbers" xml:space="preserve">
     <value>AS numbers</value>
-  </data>
-  <data name="RDAPDots" xml:space="preserve">
-    <value>RDAP...</value>
   </data>
   <data name="RDAPXIsNotARegisteredDomainShowingY" xml:space="preserve">
     <value>"{0}" is not a registered domain, showing the registration data of "{1}".</value>

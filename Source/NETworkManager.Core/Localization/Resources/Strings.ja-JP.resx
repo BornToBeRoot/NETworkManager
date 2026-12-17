@@ -123,9 +123,6 @@
   <data name="Accent" xml:space="preserve">
     <value>強調</value>
   </data>
-  <data name="AddCredentials" xml:space="preserve">
-    <value>資格情報の追加</value>
-  </data>
   <data name="AddEntry" xml:space="preserve">
     <value>エントリの追加</value>
   </data>
@@ -198,12 +195,6 @@
   <data name="Data" xml:space="preserve">
     <value>データ</value>
   </data>
-  <data name="DefaultApplication" xml:space="preserve">
-    <value>既定のアプリ</value>
-  </data>
-  <data name="DeleteCredentials" xml:space="preserve">
-    <value>資格情報の削除</value>
-  </data>
   <data name="DeleteProfile" xml:space="preserve">
     <value>プロファイルの削除</value>
   </data>
@@ -231,9 +222,6 @@
   <data name="Down" xml:space="preserve">
     <value>下へ</value>
   </data>
-  <data name="EditCredentials" xml:space="preserve">
-    <value>資格情報の編集</value>
-  </data>
   <data name="EditGroup" xml:space="preserve">
     <value>グループの編集</value>
   </data>
@@ -260,9 +248,6 @@
   </data>
   <data name="HotKeys" xml:space="preserve">
     <value>ホットキー</value>
-  </data>
-  <data name="HTTPHeaders" xml:space="preserve">
-    <value>HTTP ヘッダ</value>
   </data>
   <data name="Import" xml:space="preserve">
     <value>インポート</value>
@@ -330,9 +315,6 @@
   <data name="Options" xml:space="preserve">
     <value>オプション</value>
   </data>
-  <data name="OverwriteQuestion" xml:space="preserve">
-    <value>上書きしますか?</value>
-  </data>
   <data name="Ping" xml:space="preserve">
     <value>Ping</value>
   </data>
@@ -360,9 +342,6 @@
   <data name="Reset" xml:space="preserve">
     <value>リセット</value>
   </data>
-  <data name="ResolvePTR" xml:space="preserve">
-    <value>PTRの解決</value>
-  </data>
   <data name="Resources" xml:space="preserve">
     <value>リソース</value>
   </data>
@@ -377,9 +356,6 @@
   </data>
   <data name="Search" xml:space="preserve">
     <value>検索</value>
-  </data>
-  <data name="SelectAProfileDots" xml:space="preserve">
-    <value>プロファイルの選択...</value>
   </data>
   <data name="SetMasterPassword" xml:space="preserve">
     <value>マスター パスワードの設定</value>
@@ -420,20 +396,11 @@
   <data name="Update" xml:space="preserve">
     <value>更新</value>
   </data>
-  <data name="v1v2c" xml:space="preserve">
-    <value>v1/v2c</value>
-  </data>
   <data name="v3" xml:space="preserve">
     <value>v3</value>
   </data>
-  <data name="ValidationFailed" xml:space="preserve">
-    <value>検証失敗!</value>
-  </data>
   <data name="WakeOnLAN" xml:space="preserve">
     <value>Wake on LAN</value>
-  </data>
-  <data name="Website" xml:space="preserve">
-    <value>ウェブサイト</value>
   </data>
   <data name="Window" xml:space="preserve">
     <value>Window</value>
@@ -474,9 +441,6 @@
   <data name="DefaultGateway" xml:space="preserve">
     <value>デフォルト ゲートウェイ</value>
   </data>
-  <data name="DeleteDots" xml:space="preserve">
-    <value>削除...</value>
-  </data>
   <data name="Description" xml:space="preserve">
     <value>説明</value>
   </data>
@@ -509,12 +473,6 @@
   </data>
   <data name="DNSSuffix" xml:space="preserve">
     <value>DNS サフィックス</value>
-  </data>
-  <data name="DynamicIPv4Address" xml:space="preserve">
-    <value>動的 IPv4 アドレス</value>
-  </data>
-  <data name="DynamicIPv4DNSServer" xml:space="preserve">
-    <value>動的 IPv4 DNS サーバー</value>
   </data>
   <data name="Hop" xml:space="preserve">
     <value>ホップ</value>
@@ -609,9 +567,6 @@
   <data name="NetworkAddress" xml:space="preserve">
     <value>ネットワーク アドレス</value>
   </data>
-  <data name="NewSubnetmaskOrCIDR" xml:space="preserve">
-    <value>新しいサブネットマスクまたは CIDR</value>
-  </data>
   <data name="No" xml:space="preserve">
     <value>いいえ</value>
   </data>
@@ -624,9 +579,6 @@
   <data name="PacketLoss" xml:space="preserve">
     <value>パケット損失</value>
   </data>
-  <data name="PacketsTransmitted" xml:space="preserve">
-    <value>送信済パケット</value>
-  </data>
   <data name="PhysicalAddress" xml:space="preserve">
     <value>物理アドレス</value>
   </data>
@@ -636,26 +588,17 @@
   <data name="PrimaryDNSServer" xml:space="preserve">
     <value>プライマリ DNS サーバー</value>
   </data>
-  <data name="ReceivedLost" xml:space="preserve">
-    <value>受信 / 損失</value>
-  </data>
   <data name="ResolveHostname" xml:space="preserve">
     <value>ホスト名の解決</value>
   </data>
   <data name="RestartRequired" xml:space="preserve">
     <value>要再起動</value>
   </data>
-  <data name="SaveSettingsInApplicationFolder" xml:space="preserve">
-    <value>アプリケーションフォルダーに設定を保存</value>
-  </data>
   <data name="SecondaryDNSServer" xml:space="preserve">
     <value>セカンダリ DNS サーバー</value>
   </data>
   <data name="Show" xml:space="preserve">
     <value>表示</value>
-  </data>
-  <data name="ShowTheFollowingApplicationOnStartup" xml:space="preserve">
-    <value>起動時に次のアプリを表示 :</value>
   </data>
   <data name="Slogan" xml:space="preserve">
     <value>ネットワーク管理とトラブルシューティングのための強力なオープンソースツール！</value>
@@ -669,17 +612,8 @@
   <data name="StartWithWindows" xml:space="preserve">
     <value>ウィンドウで起動 (現在のユーザー)</value>
   </data>
-  <data name="StaticIPv4Address" xml:space="preserve">
-    <value>静的 IPv4 アドレス</value>
-  </data>
-  <data name="StaticIPv4DNSServer" xml:space="preserve">
-    <value>静的 IPv4 DNS サーバー</value>
-  </data>
   <data name="SubnetMask" xml:space="preserve">
     <value>サブネットマスク</value>
-  </data>
-  <data name="Threads" xml:space="preserve">
-    <value>スレッド</value>
   </data>
   <data name="Time" xml:space="preserve">
     <value>時間</value>
@@ -732,9 +666,6 @@
   <data name="AddATabToPerformAnSNMPAction" xml:space="preserve">
     <value>SNMPアクションを実行するタブの追加...</value>
   </data>
-  <data name="AddATabToPerformAPing" xml:space="preserve">
-    <value>pingを実行するタブの追加...</value>
-  </data>
   <data name="AddATabToPerformAPortScan" xml:space="preserve">
     <value>ポートスキャンを実行するタブの追加...</value>
   </data>
@@ -747,9 +678,6 @@
   <data name="AdditionalCommandLine" xml:space="preserve">
     <value>追加のコマンドライン</value>
   </data>
-  <data name="Additionals" xml:space="preserve">
-    <value>追加</value>
-  </data>
   <data name="AddProfileDots" xml:space="preserve">
     <value>プロファイルの追加...</value>
   </data>
@@ -758,9 +686,6 @@
   </data>
   <data name="Answers" xml:space="preserve">
     <value>応答</value>
-  </data>
-  <data name="ApplicationWillBeRestartedAfterwards" xml:space="preserve">
-    <value>アプリケーションは後で再起動されます!</value>
   </data>
   <data name="Apply" xml:space="preserve">
     <value>適用</value>
@@ -773,9 +698,6 @@
   </data>
   <data name="AuthenticationLevel" xml:space="preserve">
     <value>認証レベル</value>
-  </data>
-  <data name="Authorities" xml:space="preserve">
-    <value>権限</value>
   </data>
   <data name="AutomaticallyUpdateEvery" xml:space="preserve">
     <value>Update every</value>
@@ -822,9 +744,6 @@
   <data name="ConfirmCloseMessage" xml:space="preserve">
     <value>アプリケーションを閉じますか?</value>
   </data>
-  <data name="ConnectAsDots" xml:space="preserve">
-    <value>接続形式...</value>
-  </data>
   <data name="ConnectExternal" xml:space="preserve">
     <value>外部接続</value>
   </data>
@@ -840,12 +759,6 @@
   <data name="CopyDots" xml:space="preserve">
     <value>コピー...</value>
   </data>
-  <data name="CouldNotResolveHostnameFor" xml:space="preserve">
-    <value>解決できなかったホスト名 : "{0}"</value>
-  </data>
-  <data name="Credential" xml:space="preserve">
-    <value>資格情報</value>
-  </data>
   <data name="ProfileEncryptionDisclaimer" xml:space="preserve">
     <value>プロファイルファイルは、ディスク上でAES (鍵長256ビット、ブロックサイズ128ビット、CBCモード)を使用して暗号化されます。暗号化鍵は、マスターパスワードからRFC2898DeriveBytes (PBKDF2)を用いて1,000,000回の反復処理で生成されます。実行時には、プロファイルファイルが読み込まれると、パスワードはSecureStringとして保存されます。一部の関数では、パスワードを通常の文字列に変換する必要があり、ガベージコレクタによってクリーンアップされるまで、暗号化されていない状態でメモリ内に残ります。
 
@@ -859,9 +772,6 @@
   </data>
   <data name="DataHasBeenUpdated" xml:space="preserve">
     <value>データが更新されました!</value>
-  </data>
-  <data name="DecryptAndLoadCredentialsMessage" xml:space="preserve">
-    <value>資格情報を管理するには、それを復号化して読み込む必要があります。</value>
   </data>
   <data name="Default" xml:space="preserve">
     <value>既定</value>
@@ -881,9 +791,6 @@
   <data name="TelnetPort" xml:space="preserve">
     <value>Telnet ポート</value>
   </data>
-  <data name="DeleteCredentialMessage" xml:space="preserve">
-    <value>選択した資格情報は完全に削除されます。</value>
-  </data>
   <data name="DeleteEntry" xml:space="preserve">
     <value>エントリを削除</value>
   </data>
@@ -892,9 +799,6 @@
   </data>
   <data name="DNSAutoconfiguration" xml:space="preserve">
     <value>DNS 自動設定</value>
-  </data>
-  <data name="DNSLookupDots" xml:space="preserve">
-    <value>DNS Lookup...</value>
   </data>
   <data name="DNSServer" xml:space="preserve">
     <value>DNS サーバー</value>
@@ -914,9 +818,6 @@
   <data name="EnableCredentialSecuritySupportProvider" xml:space="preserve">
     <value>資格情報セキュリティサポートプロバイダーを有効にする</value>
   </data>
-  <data name="EndTime" xml:space="preserve">
-    <value>終了時間</value>
-  </data>
   <data name="EnterASubnetToCalculateItDots" xml:space="preserve">
     <value>計算するサブネットの入力...</value>
   </data>
@@ -925,12 +826,6 @@
   </data>
   <data name="ErrorCheckingApiGithubComVerifyYourNetworkConnection" xml:space="preserve">
     <value>'api.github.com' に接続できませんでした。ネットワーク接続を確認してください!</value>
-  </data>
-  <data name="ErrorInResponse" xml:space="preserve">
-    <value>応答エラー!</value>
-  </data>
-  <data name="ErrorInResponseCheckIfYouHaveWritePermissions" xml:space="preserve">
-    <value>応答エラー! 書き込み権限があるか確認してください。</value>
   </data>
   <data name="Expand" xml:space="preserve">
     <value>拡張</value>
@@ -953,9 +848,6 @@
   <data name="Host" xml:space="preserve">
     <value>ホスト</value>
   </data>
-  <data name="HostnameOrIPAddress" xml:space="preserve">
-    <value>ホスト名 または IP アップ</value>
-  </data>
   <data name="Hosts" xml:space="preserve">
     <value>ホスト</value>
   </data>
@@ -977,9 +869,6 @@
   <data name="LocalPort" xml:space="preserve">
     <value>ローカル ポート</value>
   </data>
-  <data name="MACAddressOrVendor" xml:space="preserve">
-    <value>MAC アドレス または ベンダー</value>
-  </data>
   <data name="MagicPacketSentMessage" xml:space="preserve">
     <value>マジックパケットが正常に送信されました!</value>
   </data>
@@ -997,9 +886,6 @@
   </data>
   <data name="MultipleInstances" xml:space="preserve">
     <value>複数インスタンス</value>
-  </data>
-  <data name="NetworkLocationCannotBeReachedMessage" xml:space="preserve">
-    <value>ネットワークアドレスにアクセスできません。コンピュータがネットワークに接続されているかどうかを確認してください。ネットワークのトラブルシューティングについては、Windowsヘルプを参照してください。</value>
   </data>
   <data name="NewConnectionDots" xml:space="preserve">
     <value>新しい接続...</value>
@@ -1020,20 +906,11 @@
   <data name="NothingFound" xml:space="preserve">
     <value>何も見つかりません!</value>
   </data>
-  <data name="NothingToDoCheckYourInput" xml:space="preserve">
-    <value>何もすることはありません。入力を確認してください。</value>
-  </data>
   <data name="NoUpdateAvailable" xml:space="preserve">
     <value>更新プログラムはありません!</value>
   </data>
-  <data name="NoValidFileFoundToImport" xml:space="preserve">
-    <value>インポートする有効なファイルが見つかりません。</value>
-  </data>
   <data name="NoVendorFoundCheckYourInput" xml:space="preserve">
     <value>ベンダーが見つかりません。入力内容を確認してください!</value>
-  </data>
-  <data name="NumberOfErrorsAfterWhichIsCanceled" xml:space="preserve">
-    <value>キャンセルされるまでのエラー数 :</value>
   </data>
   <data name="NumberOfStoredEntries" xml:space="preserve">
     <value>保存されたエントリの数</value>
@@ -1043,9 +920,6 @@
   </data>
   <data name="OnlyCsvFilesAllowed" xml:space="preserve">
     <value>CSV ファイルのみ許可されています！</value>
-  </data>
-  <data name="OnlyWhenUsingTheFullScreen" xml:space="preserve">
-    <value>全画面表示時のみ</value>
   </data>
   <data name="RemoteDesktopKeyboardHookMode_OnTheRemoteComputer" xml:space="preserve">
     <value>リモートコンピューター上</value>
@@ -1080,9 +954,6 @@
   <data name="Path" xml:space="preserve">
     <value>パス</value>
   </data>
-  <data name="PortOrService" xml:space="preserve">
-    <value>ポート または サービス</value>
-  </data>
   <data name="Ports" xml:space="preserve">
     <value>ポート</value>
   </data>
@@ -1092,17 +963,11 @@
   <data name="Profile" xml:space="preserve">
     <value>プロファイル</value>
   </data>
-  <data name="ProfilesReloaded" xml:space="preserve">
-    <value>再読み込みされたプロファイル</value>
-  </data>
   <data name="Protocol" xml:space="preserve">
     <value>プロトコル</value>
   </data>
   <data name="PuTTYProcessHasEnded" xml:space="preserve">
     <value>PuTTYプロセスが終了しました！</value>
-  </data>
-  <data name="Questions" xml:space="preserve">
-    <value>質問</value>
   </data>
   <data name="RAW" xml:space="preserve">
     <value>RAW</value>
@@ -1140,17 +1005,11 @@
   <data name="Repeat" xml:space="preserve">
     <value>繰り返し</value>
   </data>
-  <data name="ResolveCNAMEOnANYRequests" xml:space="preserve">
-    <value>すべてのリクエストでCNAMEを解決</value>
-  </data>
   <data name="Responses" xml:space="preserve">
     <value>応答</value>
   </data>
   <data name="Rlogin" xml:space="preserve">
     <value>Rlogin</value>
-  </data>
-  <data name="Scanned" xml:space="preserve">
-    <value>スキャン済み</value>
   </data>
   <data name="SearchedApplicationNotFound" xml:space="preserve">
     <value>検索したアプリが見つかりません!</value>
@@ -1166,9 +1025,6 @@
   </data>
   <data name="SelectAScreenResolution" xml:space="preserve">
     <value>画面解像度の選択</value>
-  </data>
-  <data name="ThisWillResetAllSettings" xml:space="preserve">
-    <value>すべての設定がリセットされます!</value>
   </data>
   <data name="Serial" xml:space="preserve">
     <value>シリアル</value>
@@ -1189,14 +1045,8 @@
   <data name="ShowClosedPorts" xml:space="preserve">
     <value>閉じたポートを表示</value>
   </data>
-  <data name="ShowCurrentApplicationTitle" xml:space="preserve">
-    <value>現在のアプリのタイトルを表示</value>
-  </data>
   <data name="ShowUnreachableIPAddressesAndPorts" xml:space="preserve">
     <value>到達不能なIPアドレスとポートを表示</value>
-  </data>
-  <data name="ShowStatistics" xml:space="preserve">
-    <value>統計を表示</value>
   </data>
   <data name="SSH" xml:space="preserve">
     <value>SSH</value>
@@ -1234,14 +1084,8 @@
   <data name="TheProcessCanTakeUpSomeTimeAndResources" xml:space="preserve">
     <value>このプロセスには時間とリソースがかかる場合があります。 (CPU / RAM)</value>
   </data>
-  <data name="TheSettingsLocationIsNotAffected" xml:space="preserve">
-    <value>設定場所は影響を受けません!</value>
-  </data>
   <data name="TimeoutOnSNMPQuery" xml:space="preserve">
     <value>SNMPクエリがタイムアウトしました。ホストにアクセスできないか、コミュニティ/パスワードが間違っている可能性があります。</value>
-  </data>
-  <data name="TimeoutWhenQueryingDNSServerMessage" xml:space="preserve">
-    <value>IP アドレス "{0}" で DNS サーバーにクエリを実行中にタイムアウトが発生しました!</value>
   </data>
   <data name="Timestamp" xml:space="preserve">
     <value>タイムスタンプ</value>
@@ -1273,12 +1117,6 @@
   <data name="UseCustomDNSSuffix" xml:space="preserve">
     <value>カスタム DNS サフィックスを使用</value>
   </data>
-  <data name="UseResolverCache" xml:space="preserve">
-    <value>リゾルバーキャッシュを使用</value>
-  </data>
-  <data name="UserInterfaceLocked" xml:space="preserve">
-    <value>ユーザーインタフェースがロックされました!</value>
-  </data>
   <data name="Username" xml:space="preserve">
     <value>ユーザー名</value>
   </data>
@@ -1299,9 +1137,6 @@
   </data>
   <data name="WrongPasswordDecryptionFailedMessage" xml:space="preserve">
     <value>指定されたパスワードではプロファイル ファイルを復号化できませんでした。</value>
-  </data>
-  <data name="WrongPasswordMessage" xml:space="preserve">
-    <value>入力したパスワードが間違っています。</value>
   </data>
   <data name="AddDots" xml:space="preserve">
     <value>追加...</value>
@@ -1370,14 +1205,8 @@
   <data name="Continue" xml:space="preserve">
     <value>続行</value>
   </data>
-  <data name="CustomColon" xml:space="preserve">
-    <value>カスタム :</value>
-  </data>
   <data name="Cut" xml:space="preserve">
     <value>切り取り</value>
-  </data>
-  <data name="DecryptAndLoadDots" xml:space="preserve">
-    <value>復号化と読み込み...</value>
   </data>
   <data name="Delete" xml:space="preserve">
     <value>削除</value>
@@ -1388,29 +1217,17 @@
   <data name="EnterLocationDots" xml:space="preserve">
     <value>場所の入力...</value>
   </data>
-  <data name="Everything" xml:space="preserve">
-    <value>すべて</value>
-  </data>
-  <data name="FilterDots" xml:space="preserve">
-    <value>フィルター...</value>
-  </data>
   <data name="FlushDNSCache" xml:space="preserve">
     <value>DNS キャッシュの消去</value>
   </data>
   <data name="FlushDNSCacheSuccessfully" xml:space="preserve">
     <value>DNS キャッシュがフラッシュされました</value>
   </data>
-  <data name="HelpMessage_Credentials" xml:space="preserve">
-    <value>資格情報を復号化して読み込み、選択します。</value>
-  </data>
   <data name="HelpMessage_ParameterHelp" xml:space="preserve">
     <value>このダイアログを表示。</value>
   </data>
   <data name="HelpMessage_ParameterResetSettings" xml:space="preserve">
     <value>すべてのアプリケーション設定をリセット。</value>
-  </data>
-  <data name="HelpMessage_PasswordNotDisplayedCanBeOverwritten" xml:space="preserve">
-    <value>編集時にパスワードは表示されませんが、上書きすることは可能です。</value>
   </data>
   <data name="HelpMessage_RDPAuthenticationLevel" xml:space="preserve">
     <value>[0] サーバー認証に失敗した場合は、警告なしでコンピューターに接続する。
@@ -1424,14 +1241,8 @@
   <data name="TimeUnit_Hour" xml:space="preserve">
     <value>時間</value>
   </data>
-  <data name="LocationOfTheImport" xml:space="preserve">
-    <value>インポート ファイルの場所...</value>
-  </data>
   <data name="TimeUnit_Minute" xml:space="preserve">
     <value>分</value>
-  </data>
-  <data name="MoveAndRestart" xml:space="preserve">
-    <value>移動と再起動</value>
   </data>
   <data name="NetworkConnectionsDots" xml:space="preserve">
     <value>ネットワーク接続....</value>
@@ -1469,9 +1280,6 @@
   <data name="Refresh" xml:space="preserve">
     <value>更新</value>
   </data>
-  <data name="RestartNow" xml:space="preserve">
-    <value>今すぐ再起動</value>
-  </data>
   <data name="Save" xml:space="preserve">
     <value>保存</value>
   </data>
@@ -1483,9 +1291,6 @@
   </data>
   <data name="Send" xml:space="preserve">
     <value>送信</value>
-  </data>
-  <data name="SetMasterPasswordDots" xml:space="preserve">
-    <value>マスター パスワードの設定...</value>
   </data>
   <data name="ShowLocalLicenses" xml:space="preserve">
     <value>ローカル ライセンスの表示</value>
@@ -1529,9 +1334,6 @@
   <data name="Listeners" xml:space="preserve">
     <value>リスナー</value>
   </data>
-  <data name="Amber" xml:space="preserve">
-    <value>アンバー</value>
-  </data>
   <data name="Appearance" xml:space="preserve">
     <value>外観</value>
   </data>
@@ -1549,24 +1351,6 @@
   </data>
   <data name="Blue" xml:space="preserve">
     <value>青</value>
-  </data>
-  <data name="Brown" xml:space="preserve">
-    <value>茶</value>
-  </data>
-  <data name="Cobalt" xml:space="preserve">
-    <value>コバルト</value>
-  </data>
-  <data name="Crimson" xml:space="preserve">
-    <value>クリムゾン</value>
-  </data>
-  <data name="Cyan" xml:space="preserve">
-    <value>シアン</value>
-  </data>
-  <data name="Emerald" xml:space="preserve">
-    <value>エメラルド</value>
-  </data>
-  <data name="EnterOneOrMoreValidIPAddresses" xml:space="preserve">
-    <value>有効な IP アドレスを 1 つ以上入力してください!</value>
   </data>
   <data name="EnterValidBaud" xml:space="preserve">
     <value>有効なボーレートを入力してください!</value>
@@ -1598,9 +1382,6 @@
   <data name="Green" xml:space="preserve">
     <value>緑</value>
   </data>
-  <data name="ImportExport" xml:space="preserve">
-    <value>インポート / エクスポート</value>
-  </data>
   <data name="Indigo" xml:space="preserve">
     <value>インディゴ</value>
   </data>
@@ -1628,35 +1409,14 @@
   <data name="IPStatus_TtlExpired" xml:space="preserve">
     <value>転送中にTTLが期限切れになりました。</value>
   </data>
-  <data name="KeyMustHave8CharactersOrMore" xml:space="preserve">
-    <value>キーは 8 文字以上である必要があります!</value>
-  </data>
   <data name="Lime" xml:space="preserve">
     <value>ライム</value>
   </data>
   <data name="Live" xml:space="preserve">
     <value>ライブ</value>
   </data>
-  <data name="Magenta" xml:space="preserve">
-    <value>マゼンタ</value>
-  </data>
-  <data name="Mauve" xml:space="preserve">
-    <value>モーブ</value>
-  </data>
-  <data name="Olive" xml:space="preserve">
-    <value>オリーブ</value>
-  </data>
   <data name="OnlyNumbersCanBeEntered" xml:space="preserve">
     <value>数字のみ入力できます!</value>
-  </data>
-  <data name="Orange" xml:space="preserve">
-    <value>オレンジ</value>
-  </data>
-  <data name="Pink" xml:space="preserve">
-    <value>ピンク</value>
-  </data>
-  <data name="Purple" xml:space="preserve">
-    <value>紫</value>
   </data>
   <data name="Red" xml:space="preserve">
     <value>赤</value>
@@ -1802,17 +1562,11 @@
   <data name="RemoteDesktopDisconnectReason_WinsockSendFailed" xml:space="preserve">
     <value>Windows ソケットの送信呼び出しに失敗しました。</value>
   </data>
-  <data name="Sienna" xml:space="preserve">
-    <value>シエナ</value>
-  </data>
   <data name="SpacesAreNotAllowed" xml:space="preserve">
     <value>スペースは使用できません!</value>
   </data>
   <data name="Steel" xml:space="preserve">
     <value>スチール</value>
-  </data>
-  <data name="Taupe" xml:space="preserve">
-    <value>トープ</value>
   </data>
   <data name="TcpState_Closed" xml:space="preserve">
     <value>Closed</value>
@@ -1856,35 +1610,17 @@
   <data name="Teal" xml:space="preserve">
     <value>ティール</value>
   </data>
-  <data name="Violet" xml:space="preserve">
-    <value>バイオレット</value>
-  </data>
   <data name="White" xml:space="preserve">
     <value>白</value>
   </data>
   <data name="Yellow" xml:space="preserve">
     <value>黄</value>
   </data>
-  <data name="ProfileWithThisNameAlreadyExists" xml:space="preserve">
-    <value>この名前のプロファイルは既に存在します!</value>
-  </data>
   <data name="PortState_Closed" xml:space="preserve">
     <value>閉じる</value>
   </data>
   <data name="PortState_Open" xml:space="preserve">
     <value>開く</value>
-  </data>
-  <data name="AtLeastOneApplicationMustBeVisible" xml:space="preserve">
-    <value>少なくとも 1 つのアプリケーションが表示されている必要があります!</value>
-  </data>
-  <data name="HiddenApplications" xml:space="preserve">
-    <value>非表示のアプリ</value>
-  </data>
-  <data name="VisibleApplications" xml:space="preserve">
-    <value>表示のアプリ</value>
-  </data>
-  <data name="VisibleApplicationsInTheBar" xml:space="preserve">
-    <value>バーに表示するアプリ :</value>
   </data>
   <data name="Whois" xml:space="preserve">
     <value>Whois</value>
@@ -1901,9 +1637,6 @@
   <data name="WhoisServerNotFoundForTheDomain" xml:space="preserve">
     <value>ドメインのWhoisサーバーが見つかりません : "{0}"</value>
   </data>
-  <data name="Routing" xml:space="preserve">
-    <value>ルーティング</value>
-  </data>
   <data name="Release" xml:space="preserve">
     <value>リリース</value>
   </data>
@@ -1912,9 +1645,6 @@
   </data>
   <data name="Renew" xml:space="preserve">
     <value>更新</value>
-  </data>
-  <data name="WindowsDNSSettings" xml:space="preserve">
-    <value>Windows DNS 設定</value>
   </data>
   <data name="DeleteDNSServer" xml:space="preserve">
     <value>DNS サーバーの削除</value>
@@ -1927,9 +1657,6 @@
   </data>
   <data name="EditDNSServer" xml:space="preserve">
     <value>DNS サーバーの編集</value>
-  </data>
-  <data name="DNSServerWithThisNameAlreadyExists" xml:space="preserve">
-    <value>この名前の DNS サーバーは既に存在します!</value>
   </data>
   <data name="RestartSession" xml:space="preserve">
     <value>セッションの再起動</value>
@@ -1961,9 +1688,6 @@
   <data name="ExportSelected" xml:space="preserve">
     <value>選択項目をエクスポート</value>
   </data>
-  <data name="LocationDots" xml:space="preserve">
-    <value>場所...</value>
-  </data>
   <data name="File" xml:space="preserve">
     <value>File</value>
   </data>
@@ -1985,17 +1709,11 @@
   <data name="Design" xml:space="preserve">
     <value>デザイン</value>
   </data>
-  <data name="HighlightTimeouts" xml:space="preserve">
-    <value>タイムアウトの強調表示</value>
-  </data>
   <data name="EnterSubnetsToCreateAWideSubnet" xml:space="preserve">
     <value>サブネットを入力してワイドサブネットを作成...</value>
   </data>
   <data name="WideSubnet" xml:space="preserve">
     <value>ワイドサブネット</value>
-  </data>
-  <data name="AddTabDots" xml:space="preserve">
-    <value>タブの追加...</value>
   </data>
   <data name="AddIPv4AddressDots" xml:space="preserve">
     <value>IPv4 アドレスの追加...</value>
@@ -2033,9 +1751,6 @@
   <data name="OverrideDefaultSettings" xml:space="preserve">
     <value>既定の設定を上書き</value>
   </data>
-  <data name="ResolveIPv4AddressForThisHost" xml:space="preserve">
-    <value>このホストの IPv4 アドレスを解決</value>
-  </data>
   <data name="Hide" xml:space="preserve">
     <value>非表示</value>
   </data>
@@ -2072,9 +1787,6 @@
   </data>
   <data name="RunBackgroundJobEveryXMinute" xml:space="preserve">
     <value>x 分ごとにバックグラウンドジョブを実行する</value>
-  </data>
-  <data name="YourSystemOSIsIncompatibleWithTheLatestRelease" xml:space="preserve">
-    <value>お使いのシステム OS は最新リリースと互換性がありません!</value>
   </data>
   <data name="Dashboard" xml:space="preserve">
     <value>ダッシュボード</value>
@@ -2132,69 +1844,14 @@ If the ping and the public IP address check are disabled, only the internet conn
   <data name="Internet" xml:space="preserve">
     <value>インターネット</value>
   </data>
-  <data name="CheckNetworkAdapterConfigurationAndDNSServerConfigurationMessage" xml:space="preserve">
-    <value>ネットワーク アダプターの構成 (DNS) を確認し、DNS サーバーが正しく構成されているか確認する。</value>
-  </data>
-  <data name="CheckNetworkAdapterConfigurationAndNetworkConnectionMessage" xml:space="preserve">
-    <value>ネットワークアダプターの設定 (dhcp、static ip)と、ネットワークに接続されているかどうかを確認してください。</value>
-  </data>
-  <data name="CouldNotDetectGatewayIPAddressMessage" xml:space="preserve">
-    <value>ゲートウェイ IP アドレスを検出できませんでした!</value>
-  </data>
   <data name="CouldNotDetectLocalIPAddressMessage" xml:space="preserve">
     <value>ローカル IP アドレスを検出できませんでした!</value>
-  </data>
-  <data name="CouldNotGetPublicIPAddressFromXXXMessage" xml:space="preserve">
-    <value>"{0}" から WebRequest (http/https) 経由でパブリック IP アドレスを取得できませんでした! ネットワーク接続 (ファイアウォール、プロキシなど) を確認してください。</value>
-  </data>
-  <data name="NoADNSRecordsResolvedForXXXMessage" xml:space="preserve">
-    <value>"{0}" の DNS レコードが解決されませんでした!</value>
-  </data>
-  <data name="NoPTRDNSRecordResolvedForXXXMessage" xml:space="preserve">
-    <value>"{0}" の PTR DNS レコードが解決されません!</value>
-  </data>
-  <data name="XADNSRecordsResolvedForXXXMessage" xml:space="preserve">
-    <value>"{0}" DNS レコードが "{1}" に対して解決されました!</value>
-  </data>
-  <data name="PTRDNSRecordResolvedForXXXMessage" xml:space="preserve">
-    <value>"{0}" の PTR DNS レコードが解決されました!</value>
-  </data>
-  <data name="GotXXXAsPublicIPAddressFromXXXMessage" xml:space="preserve">
-    <value>"{1}" からパブリック IP アドレスとして "{0}" を取得しました!</value>
-  </data>
-  <data name="ResolvedXXXAsHostnameForIPAddressXXXMessage" xml:space="preserve">
-    <value>"{0}" を IP アドレス "{1}" のホスト名として解決しました!</value>
-  </data>
-  <data name="PublicIPAddressCheckIsDisabled" xml:space="preserve">
-    <value>パブリックIPアドレスのチェック
-は無効になっています!</value>
-  </data>
-  <data name="TCPIPStackIsAvailableMessage" xml:space="preserve">
-    <value>TCP/IP スタックが利用可能です。"{0}" は ICMP 経由で到達可能です!</value>
-  </data>
-  <data name="TCPIPStackIsNotAvailableMessage" xml:space="preserve">
-    <value>TCP/IP スタックが利用できません... "{0}" は ICMP 経由では到達できません!</value>
-  </data>
-  <data name="XXXDetectedAsGatewayIPAddress" xml:space="preserve">
-    <value>ゲートウェイ IP アドレスとして "{0}" が検出されました!</value>
-  </data>
-  <data name="XXXDetectedAsLocalIPAddressMessage" xml:space="preserve">
-    <value>"{0}" がローカル IP アドレスとして検出されました!</value>
-  </data>
-  <data name="XXXIsNotReachableViaICMPMessage" xml:space="preserve">
-    <value>"{0}" は ICMP 経由では到達できません!</value>
-  </data>
-  <data name="XXXIsReachableViaICMPMessage" xml:space="preserve">
-    <value>"{0}" は ICMP 経由で到達可能です!</value>
   </data>
   <data name="UseCustomIPv4AddressAPI" xml:space="preserve">
     <value>カスタム IPv4 アドレス API を使用する</value>
   </data>
   <data name="HelpMessage_CustomPublicIPv4AddressAPI" xml:space="preserve">
     <value>URL to a web service that can be reached via http or https and returns an IPv4 address e.g., "xx.xx.xx.xx" as response (plain text, or a JSON object with the address as a string value).</value>
-  </data>
-  <data name="CouldNotParsePublicIPAddressFromXXXMessage" xml:space="preserve">
-    <value>"{0}" からパブリック IP アドレスを解析できませんでした! 別のサービスを試すか、デフォルトを使用してください... </value>
   </data>
   <data name="CouldNotConnectToXXXMessage" xml:space="preserve">
     <value>「{0}」に接続できませんでした!</value>
@@ -2376,18 +2033,6 @@ If the ping and the public IP address check are disabled, only the internet conn
   <data name="CouldNotDetectSubnetmask" xml:space="preserve">
     <value>サブネットマスクを検出できませんでした!</value>
   </data>
-  <data name="DetectingNetworkDots" xml:space="preserve">
-    <value>ネットワークの検出...</value>
-  </data>
-  <data name="ClosingInXSecondsDots" xml:space="preserve">
-    <value>{0} 秒後に終了...</value>
-  </data>
-  <data name="NetworkUnavailable" xml:space="preserve">
-    <value>ネットワークが利用できません!</value>
-  </data>
-  <data name="IPAddressToDetectLocalIPAddressBasedOnRouting" xml:space="preserve">
-    <value>ルーティングに基づいてローカルIPアドレスを検出するIPアドレス</value>
-  </data>
   <data name="ShowStatusWindowOnNetworkChange" xml:space="preserve">
     <value>ネットワーク変更時にステータスウィンドウを表示する</value>
   </data>
@@ -2430,23 +2075,11 @@ If the ping and the public IP address check are disabled, only the internet conn
   <data name="SignalStrength" xml:space="preserve">
     <value>信号強度</value>
   </data>
-  <data name="CurrentDownloadSpeed" xml:space="preserve">
-    <value>現在のダウンロード速度</value>
-  </data>
-  <data name="CurrentUploadSpeed" xml:space="preserve">
-    <value>現在のアップロード速度</value>
-  </data>
   <data name="MeasuredTime" xml:space="preserve">
     <value>測定時間</value>
   </data>
   <data name="NetworkUsage" xml:space="preserve">
     <value>ネットワークの使用状況</value>
-  </data>
-  <data name="TotalDownload" xml:space="preserve">
-    <value>合計ダウンロード数</value>
-  </data>
-  <data name="TotalUpload" xml:space="preserve">
-    <value>合計アップロード</value>
   </data>
   <data name="Retries" xml:space="preserve">
     <value>再試行</value>
@@ -2483,9 +2116,6 @@ If the ping and the public IP address check are disabled, only the internet conn
   </data>
   <data name="Uptime" xml:space="preserve">
     <value>稼働時間</value>
-  </data>
-  <data name="ShowErrorMessage" xml:space="preserve">
-    <value>エラーメッセージを表示</value>
   </data>
   <data name="PingMonitor" xml:space="preserve">
     <value>Ping モニター</value>
@@ -2532,18 +2162,6 @@ If the ping and the public IP address check are disabled, only the internet conn
   <data name="NotificationDurationInSeconds" xml:space="preserve">
     <value>表示時間 (秒)</value>
   </data>
-  <data name="TheApplicationWillBeRestarted" xml:space="preserve">
-    <value>アプリケーションが再起動されます...</value>
-  </data>
-  <data name="ClouldNotExportFileSeeErrorMessageXX" xml:space="preserve">
-    <value>ファイルをエクスポートできませんでした! エラーメッセージを参照してください : "{0}"</value>
-  </data>
-  <data name="FileExportedToXX" xml:space="preserve">
-    <value>ファイルが"{0}"にエクスポートされました!</value>
-  </data>
-  <data name="ClouldNotImportFileSeeErrorMessageXX" xml:space="preserve">
-    <value>ファイルをインポートできませんでした! エラーメッセージを参照してください : "{0}"</value>
-  </data>
   <data name="LocationCannotBeChangedInThePortableVersion" xml:space="preserve">
     <value>ポータブル版では場所を変更できません!</value>
   </data>
@@ -2579,15 +2197,6 @@ If the ping and the public IP address check are disabled, only the internet conn
   </data>
   <data name="DeleteProfileFile" xml:space="preserve">
     <value>プロファイルファイルを削除</value>
-  </data>
-  <data name="ResetProfilesMessage" xml:space="preserve">
-    <value>このプロファイル ファイル内のすべてのプロファイルは完全に削除されます!</value>
-  </data>
-  <data name="Patch" xml:space="preserve">
-    <value>パッチ</value>
-  </data>
-  <data name="RestartTheApplicationToChangeTheLanguage" xml:space="preserve">
-    <value>言語を変更するには、アプリケーションを再起動してください!</value>
   </data>
   <data name="CurrentlyDownloaded" xml:space="preserve">
     <value>現在ダウンロード済み</value>
@@ -2663,9 +2272,6 @@ If the ping and the public IP address check are disabled, only the internet conn
   </data>
   <data name="Browser" xml:space="preserve">
     <value>ブラウザ</value>
-  </data>
-  <data name="WebViewControlCertificateIsInvalidMessage" xml:space="preserve">
-    <value>WebView コントロール (Microsoft Edge) は、証明書が無効な Web サイトに接続できません!</value>
   </data>
   <data name="MicrosoftWindowsSDKContractsIsNotAvailable" xml:space="preserve">
     <value>この機能には Microsoft.Windows.SDK.Contracts が必要ですが、このシステム (Windows Server など) では使用できません。</value>
@@ -2898,9 +2504,6 @@ If the ping and the public IP address check are disabled, only the internet conn
   <data name="PrivateKeyFile" xml:space="preserve">
     <value>プライベート キー ファイル</value>
   </data>
-  <data name="Preview" xml:space="preserve">
-    <value>プレビュー</value>
-  </data>
   <data name="PortProfiles" xml:space="preserve">
     <value>ポートのプロファイル</value>
   </data>
@@ -2987,9 +2590,6 @@ If the ping and the public IP address check are disabled, only the internet conn
   </data>
   <data name="Merge" xml:space="preserve">
     <value>結合</value>
-  </data>
-  <data name="UseOther" xml:space="preserve">
-    <value>その他を使用</value>
   </data>
   <data name="Move" xml:space="preserve">
     <value>移動</value>
@@ -3149,9 +2749,6 @@ If the ping and the public IP address check are disabled, only the internet conn
   <data name="Migrate" xml:space="preserve">
     <value>移行</value>
   </data>
-  <data name="ReportOnGitHub" xml:space="preserve">
-    <value>GitHubで報告</value>
-  </data>
   <data name="Groups" xml:space="preserve">
     <value>グループ</value>
   </data>
@@ -3185,12 +2782,6 @@ If the ping and the public IP address check are disabled, only the internet conn
   <data name="ResetSettingsQuestion" xml:space="preserve">
     <value>設定をリセットしますか?</value>
   </data>
-  <data name="SettingsResetExclamationMark" xml:space="preserve">
-    <value>設定をリセットしました!</value>
-  </data>
-  <data name="InstanceId" xml:space="preserve">
-    <value>インスタンスID</value>
-  </data>
   <data name="LocalConnection" xml:space="preserve">
     <value>ローカル接続</value>
   </data>
@@ -3206,23 +2797,11 @@ If the ping and the public IP address check are disabled, only the internet conn
   <data name="Region" xml:space="preserve">
     <value>地域</value>
   </data>
-  <data name="ProfilesAndRegionsToSync" xml:space="preserve">
-    <value>同期するプロファイルと地域</value>
-  </data>
-  <data name="DefaultProfile" xml:space="preserve">
-    <value>既定のプロファイル</value>
-  </data>
-  <data name="DefaultRegion" xml:space="preserve">
-    <value>既定の地域</value>
-  </data>
   <data name="GroupNameCannotStartWithX" xml:space="preserve">
     <value>グループ名は"{0}"で始めることはできません!</value>
   </data>
   <data name="CheckForPreReleases" xml:space="preserve">
     <value>プレリリース版をチェックする</value>
-  </data>
-  <data name="SyncIsDisabled" xml:space="preserve">
-    <value>同期が無効になっています!</value>
   </data>
   <data name="Command" xml:space="preserve">
     <value>コマンド</value>
@@ -3367,9 +2946,6 @@ If the ping and the public IP address check are disabled, only the internet conn
   </data>
   <data name="EditSNTPServer" xml:space="preserve">
     <value>SNTP サーバーの編集</value>
-  </data>
-  <data name="SNTPServerWithThisNameAlreadyExists" xml:space="preserve">
-    <value>この名前の SNTP サーバーは既に存在します!</value>
   </data>
   <data name="EnterValidHostnameOrIPAddress" xml:space="preserve">
     <value>有効なホスト名 (例: "server-01" または "example.com") または有効な IPアドレス (例: 192.168.178.1) を入力してください!</value>
@@ -3629,9 +3205,6 @@ If the ping and the public IP address check are disabled, only the internet conn
   <data name="EditOIDProfile" xml:space="preserve">
     <value>OID プロファイルの編集</value>
   </data>
-  <data name="EnterPasswordDots" xml:space="preserve">
-    <value>パスワードの入力...</value>
-  </data>
   <data name="AddTab" xml:space="preserve">
     <value>タブの追加</value>
   </data>
@@ -3756,9 +3329,6 @@ URL: http://ip-api.com/</value>
   <data name="HTTPStatusCode" xml:space="preserve">
     <value>HTTP 状態コード</value>
   </data>
-  <data name="Accen_Steel" xml:space="preserve">
-    <value>スチール</value>
-  </data>
   <data name="RateLimitReachedTryAgainInXSeconds" xml:space="preserve">
     <value>レート制限に達しました。{0} 秒後にもう一度お試しください...</value>
   </data>
@@ -3864,9 +3434,6 @@ URL: http://ip-api.com/</value>
   <data name="CannotSetHostWhileRunningMessage" xml:space="preserve">
     <value>他のホストを追加している間は、ホストを設定できません。処理が完了するまでお待ちいただき、もう一度お試しください。</value>
   </data>
-  <data name="NoMatchingCommands" xml:space="preserve">
-    <value>一致するコマンドがありません!</value>
-  </data>
   <data name="RemoteHostname" xml:space="preserve">
     <value>リモートホスト名</value>
   </data>
@@ -3885,32 +3452,14 @@ URL: http://ip-api.com/</value>
   <data name="ComputerName" xml:space="preserve">
     <value>コンピューター名</value>
   </data>
-  <data name="ConnectionState_Error" xml:space="preserve">
-    <value>エラー</value>
-  </data>
-  <data name="ConnectionState_OK" xml:space="preserve">
-    <value>OK</value>
-  </data>
-  <data name="ConnectionState_Warning" xml:space="preserve">
-    <value>警告</value>
-  </data>
   <data name="GroupDomain" xml:space="preserve">
     <value>グループ / ドメイン</value>
-  </data>
-  <data name="NetBIOSReachable" xml:space="preserve">
-    <value>NetBIOS 到達可能</value>
   </data>
   <data name="ScanForNetBIOS" xml:space="preserve">
     <value>NetBIOS のスキャン</value>
   </data>
   <data name="NetBIOSIsDisabled" xml:space="preserve">
     <value>NetBIOS スキャンが無効です!</value>
-  </data>
-  <data name="ResolveHostnameIsDisabled" xml:space="preserve">
-    <value>ホスト名の解決が無効です!</value>
-  </data>
-  <data name="ResolveMACAddressIsDisabled" xml:space="preserve">
-    <value>MAC アドレスの解決が無効です!</value>
   </data>
   <data name="CloseGroup" xml:space="preserve">
     <value>グループを閉じる</value>
@@ -3975,9 +3524,6 @@ Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「�
   <data name="Donate" xml:space="preserve">
     <value>寄付</value>
   </data>
-  <data name="ProfileFile" xml:space="preserve">
-    <value>プロファイル ファイル</value>
-  </data>
   <data name="ApplicationName_HostsFileEditor" xml:space="preserve">
     <value>Hosts ファイルエディタ</value>
   </data>
@@ -4007,9 +3553,6 @@ Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「�
   </data>
   <data name="DisableEntry" xml:space="preserve">
     <value>エントリの無効化</value>
-  </data>
-  <data name="RefreshingDots" xml:space="preserve">
-    <value>更新中...</value>
   </data>
   <data name="ReloadedAtX" xml:space="preserve">
     <value>再読み込み  {0}</value>
@@ -4216,16 +3759,7 @@ Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「�
   <data name="NetworkStatus" xml:space="preserve">
     <value>ネットワーク状態</value>
   </data>
-  <data name="ActiveDirectoryImportFailed" xml:space="preserve">
-    <value>Active Directoryのインポートに失敗しました。</value>
-  </data>
-  <data name="ActiveDirectoryImportOptions" xml:space="preserve">
-    <value>オプション</value>
-  </data>
 
-  <data name="ActiveDirectoryImportUsesCurrentCredentials" xml:space="preserve">
-    <value>現在使用しているWindowsの認証情報を使用してActive Directoryから読み取ります。このアカウントには、検索ベース (サブツリー) の下にあるコンピューターオブジェクトを列挙する権限が必要です。</value>
-  </data>
   <data name="ActiveDirectorySearchBase" xml:space="preserve">
     <value>検索ベース (DN)</value>
   </data>
@@ -4273,9 +3807,6 @@ Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「�
   </data>
   <data name="DeselectAll" xml:space="preserve">
     <value>すべて選択解除</value>
-  </data>
-  <data name="EnableFor" xml:space="preserve">
-    <value>有効化</value>
   </data>
   <data name="SkipAlreadyImported" xml:space="preserve">
     <value>すでにインポート済みのものはスキップ</value>
@@ -4329,9 +3860,6 @@ Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「�
   </data>
   <data name="ImportComputersFromActiveDirectory" xml:space="preserve">
     <value>Active Directory からコンピューターをインポート</value>
-  </data>
-  <data name="ImportComputersFromActiveDirectoryDots" xml:space="preserve">
-    <value>Active Directory からコンピューターをインポート......</value>
   </data>
   <data name="ImportProfiles" xml:space="preserve">
     <value>プロファイルのインポート</value>
@@ -4891,9 +4419,6 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
   </data>
   <data name="ASNumbers" xml:space="preserve">
     <value>AS 番号</value>
-  </data>
-  <data name="RDAPDots" xml:space="preserve">
-    <value>RDAP...</value>
   </data>
   <data name="RDAPXIsNotARegisteredDomainShowingY" xml:space="preserve">
     <value>"{0}" は登録済みのドメインではありません。"{1}" の登録情報が表示されています。</value>

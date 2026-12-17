@@ -123,9 +123,6 @@
   <data name="Accent" xml:space="preserve">
     <value>Akzent</value>
   </data>
-  <data name="AddCredentials" xml:space="preserve">
-    <value>Umeldungsdaten bäifügen</value>
-  </data>
   <data name="AddEntry" xml:space="preserve">
     <value>Entrée bäifügen</value>
   </data>
@@ -198,12 +195,6 @@
   <data name="Data" xml:space="preserve">
     <value>Daten</value>
   </data>
-  <data name="DefaultApplication" xml:space="preserve">
-    <value>Standardapplikatioun</value>
-  </data>
-  <data name="DeleteCredentials" xml:space="preserve">
-    <value>Umeldungsdaten läschen</value>
-  </data>
   <data name="DeleteProfile" xml:space="preserve">
     <value>Profil läschen</value>
   </data>
@@ -231,9 +222,6 @@
   <data name="Down" xml:space="preserve">
     <value>Down</value>
   </data>
-  <data name="EditCredentials" xml:space="preserve">
-    <value>Umeldungsdaten beaarbechten</value>
-  </data>
   <data name="EditGroup" xml:space="preserve">
     <value>Grupp beaarbechten</value>
   </data>
@@ -260,9 +248,6 @@
   </data>
   <data name="HotKeys" xml:space="preserve">
     <value>HotKeys</value>
-  </data>
-  <data name="HTTPHeaders" xml:space="preserve">
-    <value>HTTP-Headers</value>
   </data>
   <data name="Import" xml:space="preserve">
     <value>Importéieren</value>
@@ -330,9 +315,6 @@
   <data name="Options" xml:space="preserve">
     <value>Optiounen</value>
   </data>
-  <data name="OverwriteQuestion" xml:space="preserve">
-    <value>Iwwerschreiwen?</value>
-  </data>
   <data name="Ping" xml:space="preserve">
     <value>Ping</value>
   </data>
@@ -360,9 +342,6 @@
   <data name="Reset" xml:space="preserve">
     <value>Zerécksetzen</value>
   </data>
-  <data name="ResolvePTR" xml:space="preserve">
-    <value>PTR opléisen</value>
-  </data>
   <data name="Resources" xml:space="preserve">
     <value>Ressourcen</value>
   </data>
@@ -377,9 +356,6 @@
   </data>
   <data name="Search" xml:space="preserve">
     <value>Sich</value>
-  </data>
-  <data name="SelectAProfileDots" xml:space="preserve">
-    <value>Wielt e Profil...</value>
   </data>
   <data name="SetMasterPassword" xml:space="preserve">
     <value>Masterpasswuert setzen</value>
@@ -420,20 +396,11 @@
   <data name="Update" xml:space="preserve">
     <value>Update</value>
   </data>
-  <data name="v1v2c" xml:space="preserve">
-    <value>v1/v2c</value>
-  </data>
   <data name="v3" xml:space="preserve">
     <value>v3</value>
   </data>
-  <data name="ValidationFailed" xml:space="preserve">
-    <value>Validéierung feelgeschloen!</value>
-  </data>
   <data name="WakeOnLAN" xml:space="preserve">
     <value>Wake on LAN</value>
-  </data>
-  <data name="Website" xml:space="preserve">
-    <value>Websäit</value>
   </data>
   <data name="Window" xml:space="preserve">
     <value>Fënster</value>
@@ -474,9 +441,6 @@
   <data name="DefaultGateway" xml:space="preserve">
     <value>Default-Gateway</value>
   </data>
-  <data name="DeleteDots" xml:space="preserve">
-    <value>Läschen...</value>
-  </data>
   <data name="Description" xml:space="preserve">
     <value>Beschreiwung</value>
   </data>
@@ -509,12 +473,6 @@
   </data>
   <data name="DNSSuffix" xml:space="preserve">
     <value>DNS-Suffix</value>
-  </data>
-  <data name="DynamicIPv4Address" xml:space="preserve">
-    <value>Dynamesch IPv4-Adress</value>
-  </data>
-  <data name="DynamicIPv4DNSServer" xml:space="preserve">
-    <value>Dynameschen IPv4-DNS-Server</value>
   </data>
   <data name="Hop" xml:space="preserve">
     <value>Hop</value>
@@ -609,9 +567,6 @@
   <data name="NetworkAddress" xml:space="preserve">
     <value>Netzwierkadress</value>
   </data>
-  <data name="NewSubnetmaskOrCIDR" xml:space="preserve">
-    <value>Nei Subnetmask oder CIDR</value>
-  </data>
   <data name="No" xml:space="preserve">
     <value>Neen</value>
   </data>
@@ -624,9 +579,6 @@
   <data name="PacketLoss" xml:space="preserve">
     <value>Paketverloscht</value>
   </data>
-  <data name="PacketsTransmitted" xml:space="preserve">
-    <value>Pakete iwwermëttelt</value>
-  </data>
   <data name="PhysicalAddress" xml:space="preserve">
     <value>Physesch Adress</value>
   </data>
@@ -636,26 +588,17 @@
   <data name="PrimaryDNSServer" xml:space="preserve">
     <value>Primäre DNS-Server</value>
   </data>
-  <data name="ReceivedLost" xml:space="preserve">
-    <value>Empfaangen / Verluer</value>
-  </data>
   <data name="ResolveHostname" xml:space="preserve">
     <value>Hostname opléisen</value>
   </data>
   <data name="RestartRequired" xml:space="preserve">
     <value>Neistart erfuerderlech</value>
   </data>
-  <data name="SaveSettingsInApplicationFolder" xml:space="preserve">
-    <value>Astellungen am Applikatiounsuerdner späicheren</value>
-  </data>
   <data name="SecondaryDNSServer" xml:space="preserve">
     <value>Sekundäre DNS-Server</value>
   </data>
   <data name="Show" xml:space="preserve">
     <value>Uweisen</value>
-  </data>
-  <data name="ShowTheFollowingApplicationOnStartup" xml:space="preserve">
-    <value>Déi folgend Applikatioun beim Start uweisen:</value>
   </data>
   <data name="Slogan" xml:space="preserve">
     <value>E mächtegt Open-Source-Tool fir Netzwierker ze verwalten an Netzwierkprobleemer ze léisen!</value>
@@ -669,17 +612,8 @@
   <data name="StartWithWindows" xml:space="preserve">
     <value>Mat Windows starten (aktuelle Benotzer)</value>
   </data>
-  <data name="StaticIPv4Address" xml:space="preserve">
-    <value>Statesch IPv4-Adress</value>
-  </data>
-  <data name="StaticIPv4DNSServer" xml:space="preserve">
-    <value>Stateschen IPv4-DNS-Server</value>
-  </data>
   <data name="SubnetMask" xml:space="preserve">
     <value>Subnetmask</value>
-  </data>
-  <data name="Threads" xml:space="preserve">
-    <value>Threads</value>
   </data>
   <data name="Time" xml:space="preserve">
     <value>Zäit</value>
@@ -732,9 +666,6 @@
   <data name="AddATabToPerformAnSNMPAction" xml:space="preserve">
     <value>E Tab bäifügen fir eng SNMP-Aktioun duerchzeféieren...</value>
   </data>
-  <data name="AddATabToPerformAPing" xml:space="preserve">
-    <value>E Tab bäifügen fir e Ping duerchzeféieren...</value>
-  </data>
   <data name="AddATabToPerformAPortScan" xml:space="preserve">
     <value>E Tab bäifügen fir e Port-Scan duerchzeféieren...</value>
   </data>
@@ -747,9 +678,6 @@
   <data name="AdditionalCommandLine" xml:space="preserve">
     <value>Zousätzlech Kommandozeil</value>
   </data>
-  <data name="Additionals" xml:space="preserve">
-    <value>Additionals</value>
-  </data>
   <data name="AddProfileDots" xml:space="preserve">
     <value>Profil bäifügen...</value>
   </data>
@@ -758,9 +686,6 @@
   </data>
   <data name="Answers" xml:space="preserve">
     <value>Äntwerten</value>
-  </data>
-  <data name="ApplicationWillBeRestartedAfterwards" xml:space="preserve">
-    <value>D'Applikatioun gëtt duerno nei gestart!</value>
   </data>
   <data name="Apply" xml:space="preserve">
     <value>Uwenden</value>
@@ -773,9 +698,6 @@
   </data>
   <data name="AuthenticationLevel" xml:space="preserve">
     <value>Authentifizéierungsniveau</value>
-  </data>
-  <data name="Authorities" xml:space="preserve">
-    <value>Authorities</value>
   </data>
   <data name="AutomaticallyUpdateEvery" xml:space="preserve">
     <value>Update every</value>
@@ -822,9 +744,6 @@
   <data name="ConfirmCloseMessage" xml:space="preserve">
     <value>Sidd Dir sécher, datt Dir d'Applikatioun zoumaache wëllt?</value>
   </data>
-  <data name="ConnectAsDots" xml:space="preserve">
-    <value>Verbannen als...</value>
-  </data>
   <data name="ConnectExternal" xml:space="preserve">
     <value>Extern verbannen</value>
   </data>
@@ -840,12 +759,6 @@
   <data name="CopyDots" xml:space="preserve">
     <value>Kopéieren...</value>
   </data>
-  <data name="CouldNotResolveHostnameFor" xml:space="preserve">
-    <value>Hostname konnt net opgeléist ginn fir: "{0}"</value>
-  </data>
-  <data name="Credential" xml:space="preserve">
-    <value>Umeldungsdaten</value>
-  </data>
   <data name="ProfileEncryptionDisclaimer" xml:space="preserve">
     <value>Profildateie ginn op der Festplack mat AES mat enger Schlësselgréisst vun 256 Bit an enger Blockgréisst vun 128 Bit am CBC-Modus verschlësselt. De Verschlësselungsschlëssel gëtt aus engem Masterpasswuert mat Rfc2898DeriveBytes (PBKDF2) mat 1.000.000 Iteratiounen ofgeleet. Zur Laafzäit ginn d'Passwierder als SecureString gespäichert, soubal d'Profildatei gelueden ass. Bei e puer Funktioune muss d'Passwuert an en normale String konvertéiert ginn a bleift onverschlësselt am Speicher, bis de Garbage Collector se opraumt.
 
@@ -859,9 +772,6 @@ Maacht als éischt eng Sécherungskopie vun ären Profildateien, ier Dir d'Versc
   </data>
   <data name="DataHasBeenUpdated" xml:space="preserve">
     <value>D'Daten goufen aktualiséiert!</value>
-  </data>
-  <data name="DecryptAndLoadCredentialsMessage" xml:space="preserve">
-    <value>Umeldungsdaten musse entschlësselt a gelueden ginn fir se ze verwalten.</value>
   </data>
   <data name="Default" xml:space="preserve">
     <value>Standard</value>
@@ -881,9 +791,6 @@ Maacht als éischt eng Sécherungskopie vun ären Profildateien, ier Dir d'Versc
   <data name="TelnetPort" xml:space="preserve">
     <value>Telnet-Port</value>
   </data>
-  <data name="DeleteCredentialMessage" xml:space="preserve">
-    <value>Déi ausgewielten Umeldungsdate ginn onwidderbréiflech geläscht.</value>
-  </data>
   <data name="DeleteEntry" xml:space="preserve">
     <value>Entrée läschen</value>
   </data>
@@ -892,9 +799,6 @@ Maacht als éischt eng Sécherungskopie vun ären Profildateien, ier Dir d'Versc
   </data>
   <data name="DNSAutoconfiguration" xml:space="preserve">
     <value>DNS-Autokonfiguratioun</value>
-  </data>
-  <data name="DNSLookupDots" xml:space="preserve">
-    <value>DNS-Lookup...</value>
   </data>
   <data name="DNSServer" xml:space="preserve">
     <value>DNS-Server</value>
@@ -914,9 +818,6 @@ Maacht als éischt eng Sécherungskopie vun ären Profildateien, ier Dir d'Versc
   <data name="EnableCredentialSecuritySupportProvider" xml:space="preserve">
     <value>Credential Security Support Provider aktivéieren</value>
   </data>
-  <data name="EndTime" xml:space="preserve">
-    <value>Endzäit</value>
-  </data>
   <data name="EnterASubnetToCalculateItDots" xml:space="preserve">
     <value>Gitt e Subnet an fir et ze berechnen...</value>
   </data>
@@ -925,12 +826,6 @@ Maacht als éischt eng Sécherungskopie vun ären Profildateien, ier Dir d'Versc
   </data>
   <data name="ErrorCheckingApiGithubComVerifyYourNetworkConnection" xml:space="preserve">
     <value>Verbindung zu 'api.github.com' net méiglech, iwwerpréift är Netzwierkverbindung!</value>
-  </data>
-  <data name="ErrorInResponse" xml:space="preserve">
-    <value>Feeler an der Äntwert!</value>
-  </data>
-  <data name="ErrorInResponseCheckIfYouHaveWritePermissions" xml:space="preserve">
-    <value>Feeler an der Äntwert! Iwwerpréift, ob Dir Schreifrechter hutt.</value>
   </data>
   <data name="Expand" xml:space="preserve">
     <value>Erweideren</value>
@@ -953,9 +848,6 @@ Maacht als éischt eng Sécherungskopie vun ären Profildateien, ier Dir d'Versc
   <data name="Host" xml:space="preserve">
     <value>Host</value>
   </data>
-  <data name="HostnameOrIPAddress" xml:space="preserve">
-    <value>Hostname oder IP-Adress</value>
-  </data>
   <data name="Hosts" xml:space="preserve">
     <value>Hosts</value>
   </data>
@@ -977,9 +869,6 @@ Maacht als éischt eng Sécherungskopie vun ären Profildateien, ier Dir d'Versc
   <data name="LocalPort" xml:space="preserve">
     <value>Lokale Port</value>
   </data>
-  <data name="MACAddressOrVendor" xml:space="preserve">
-    <value>MAC-Adress oder Hiersteller</value>
-  </data>
   <data name="MagicPacketSentMessage" xml:space="preserve">
     <value>Magic Packet erfollegräich geschéckt!</value>
   </data>
@@ -997,9 +886,6 @@ Maacht als éischt eng Sécherungskopie vun ären Profildateien, ier Dir d'Versc
   </data>
   <data name="MultipleInstances" xml:space="preserve">
     <value>Méi Instanzen</value>
-  </data>
-  <data name="NetworkLocationCannotBeReachedMessage" xml:space="preserve">
-    <value>D'Netzwierkadress kann net erreecht ginn. Iwwerpréift, ob Äre Computer mam Netzwierk verbonnen ass. Informatiounen zur Netzwierk-Feelersich fannt Dir an der Windows-Hëllef.</value>
   </data>
   <data name="NewConnectionDots" xml:space="preserve">
     <value>Nei Verbindung...</value>
@@ -1020,20 +906,11 @@ Erstellt een...</value>
   <data name="NothingFound" xml:space="preserve">
     <value>Näischt fonnt!</value>
   </data>
-  <data name="NothingToDoCheckYourInput" xml:space="preserve">
-    <value>Näischt ze maachen. Iwwerpréift är Agab!</value>
-  </data>
   <data name="NoUpdateAvailable" xml:space="preserve">
     <value>Keen Update verfügbar!</value>
   </data>
-  <data name="NoValidFileFoundToImport" xml:space="preserve">
-    <value>Keng gülteg Datei fir z'importéiere fonnt.</value>
-  </data>
   <data name="NoVendorFoundCheckYourInput" xml:space="preserve">
     <value>Keen Hiersteller fonnt. Iwwerpréift är Agab!</value>
-  </data>
-  <data name="NumberOfErrorsAfterWhichIsCanceled" xml:space="preserve">
-    <value>Unzuel u Feeler no deenen ofgebrach gëtt:</value>
   </data>
   <data name="NumberOfStoredEntries" xml:space="preserve">
     <value>Unzuel gespäichert Entréen</value>
@@ -1043,9 +920,6 @@ Erstellt een...</value>
   </data>
   <data name="OnlyCsvFilesAllowed" xml:space="preserve">
     <value>Nëmmen CSV-Fichieren sinn erlaabt!</value>
-  </data>
-  <data name="OnlyWhenUsingTheFullScreen" xml:space="preserve">
-    <value>Nëmme beim Vollbild uwenden</value>
   </data>
   <data name="RemoteDesktopKeyboardHookMode_OnTheRemoteComputer" xml:space="preserve">
     <value>Um Remotecomputer</value>
@@ -1080,9 +954,6 @@ Erstellt een...</value>
   <data name="Path" xml:space="preserve">
     <value>Pad</value>
   </data>
-  <data name="PortOrService" xml:space="preserve">
-    <value>Port oder Déngscht</value>
-  </data>
   <data name="Ports" xml:space="preserve">
     <value>Ports</value>
   </data>
@@ -1092,17 +963,11 @@ Erstellt een...</value>
   <data name="Profile" xml:space="preserve">
     <value>Profil</value>
   </data>
-  <data name="ProfilesReloaded" xml:space="preserve">
-    <value>Profiler nei gelueden</value>
-  </data>
   <data name="Protocol" xml:space="preserve">
     <value>Protokoll</value>
   </data>
   <data name="PuTTYProcessHasEnded" xml:space="preserve">
     <value>De PuTTY-Prozess gouf beendegt!</value>
-  </data>
-  <data name="Questions" xml:space="preserve">
-    <value>Ufroen</value>
   </data>
   <data name="RAW" xml:space="preserve">
     <value>RAW</value>
@@ -1140,17 +1005,11 @@ Erstellt een...</value>
   <data name="Repeat" xml:space="preserve">
     <value>Widderhuelen</value>
   </data>
-  <data name="ResolveCNAMEOnANYRequests" xml:space="preserve">
-    <value>CNAME bei ANY-Ufroen opléisen</value>
-  </data>
   <data name="Responses" xml:space="preserve">
     <value>Äntwerten</value>
   </data>
   <data name="Rlogin" xml:space="preserve">
     <value>Rlogin</value>
-  </data>
-  <data name="Scanned" xml:space="preserve">
-    <value>Gescannt</value>
   </data>
   <data name="SearchedApplicationNotFound" xml:space="preserve">
     <value>Gesicht Applikatioun net fonnt!</value>
@@ -1166,9 +1025,6 @@ Erstellt een...</value>
   </data>
   <data name="SelectAScreenResolution" xml:space="preserve">
     <value>Wielt eng Bildschirmopléisung</value>
-  </data>
-  <data name="ThisWillResetAllSettings" xml:space="preserve">
-    <value>Doduerch ginn all Astellunge zerécksat!</value>
   </data>
   <data name="Serial" xml:space="preserve">
     <value>Seriell</value>
@@ -1189,14 +1045,8 @@ Profildateie sinn net betraff!</value>
   <data name="ShowClosedPorts" xml:space="preserve">
     <value>Zou Ports uweisen</value>
   </data>
-  <data name="ShowCurrentApplicationTitle" xml:space="preserve">
-    <value>Titel vun der aktueller Applikatioun uweisen</value>
-  </data>
   <data name="ShowUnreachableIPAddressesAndPorts" xml:space="preserve">
     <value>Net erreechbar IP-Adressen a Ports uweisen</value>
-  </data>
-  <data name="ShowStatistics" xml:space="preserve">
-    <value>Statistiken uweisen</value>
   </data>
   <data name="SSH" xml:space="preserve">
     <value>SSH</value>
@@ -1234,14 +1084,8 @@ Profildateie sinn net betraff!</value>
   <data name="TheProcessCanTakeUpSomeTimeAndResources" xml:space="preserve">
     <value>De Virgang ka bëssen Zäit a Ressourcen an Usproch huelen (CPU / RAM).</value>
   </data>
-  <data name="TheSettingsLocationIsNotAffected" xml:space="preserve">
-    <value>De Späicherplaz vun den Astellungen ass dovun net betraff!</value>
-  </data>
   <data name="TimeoutOnSNMPQuery" xml:space="preserve">
     <value>Zäitiwwerschreidung bei der SNMP-Ufro. De Host ass méiglecherweis net erreechbar oder d'Community / d'Passwuert ass falsch.</value>
-  </data>
-  <data name="TimeoutWhenQueryingDNSServerMessage" xml:space="preserve">
-    <value>Timeout beim Offroe vum DNS-Server mat der IP-Adress "{0}"!</value>
   </data>
   <data name="Timestamp" xml:space="preserve">
     <value>Timestamp</value>
@@ -1273,12 +1117,6 @@ Profildateie sinn net betraff!</value>
   <data name="UseCustomDNSSuffix" xml:space="preserve">
     <value>Benotzerdefinéierten DNS-Suffix benotzen</value>
   </data>
-  <data name="UseResolverCache" xml:space="preserve">
-    <value>Resolver-Cache benotzen</value>
-  </data>
-  <data name="UserInterfaceLocked" xml:space="preserve">
-    <value>Benotzeruewerfläch gespaart!</value>
-  </data>
   <data name="Username" xml:space="preserve">
     <value>Benotzernumm</value>
   </data>
@@ -1299,9 +1137,6 @@ Profildateie sinn net betraff!</value>
   </data>
   <data name="WrongPasswordDecryptionFailedMessage" xml:space="preserve">
     <value>D'Profildatei konnt mam aginnene Passwuert net entschlësselt ginn.</value>
-  </data>
-  <data name="WrongPasswordMessage" xml:space="preserve">
-    <value>Dat aginnent Passwuert ass falsch.</value>
   </data>
   <data name="AddDots" xml:space="preserve">
     <value>Bäifügen...</value>
@@ -1370,14 +1205,8 @@ Profildateie sinn net betraff!</value>
   <data name="Continue" xml:space="preserve">
     <value>Weider</value>
   </data>
-  <data name="CustomColon" xml:space="preserve">
-    <value>Benotzerdefinéiert:</value>
-  </data>
   <data name="Cut" xml:space="preserve">
     <value>Ausschneiden</value>
-  </data>
-  <data name="DecryptAndLoadDots" xml:space="preserve">
-    <value>Entschlësselen a lueden...</value>
   </data>
   <data name="Delete" xml:space="preserve">
     <value>Läschen</value>
@@ -1388,29 +1217,17 @@ Profildateie sinn net betraff!</value>
   <data name="EnterLocationDots" xml:space="preserve">
     <value>Späicherplaz aginn...</value>
   </data>
-  <data name="Everything" xml:space="preserve">
-    <value>Alles</value>
-  </data>
-  <data name="FilterDots" xml:space="preserve">
-    <value>Filter...</value>
-  </data>
   <data name="FlushDNSCache" xml:space="preserve">
     <value>DNS-Cache eidelmaachen</value>
   </data>
   <data name="FlushDNSCacheSuccessfully" xml:space="preserve">
     <value>DNS-Cache geläscht</value>
   </data>
-  <data name="HelpMessage_Credentials" xml:space="preserve">
-    <value>Entschlësselt a luet är Umeldungsdaten fir se auszewielen.</value>
-  </data>
   <data name="HelpMessage_ParameterHelp" xml:space="preserve">
     <value>Weist dëse Dialog un.</value>
   </data>
   <data name="HelpMessage_ParameterResetSettings" xml:space="preserve">
     <value>Setzt all Astellunge vun der Applikatioun zeréck.</value>
-  </data>
-  <data name="HelpMessage_PasswordNotDisplayedCanBeOverwritten" xml:space="preserve">
-    <value>D'Passwuert gëtt beim Beaarbechten net ugewisen, kann awer iwwerschriwwe ginn.</value>
   </data>
   <data name="HelpMessage_RDPAuthenticationLevel" xml:space="preserve">
     <value>[0] Wann d'Serverauthentifizéierung feelschléit, gëtt ouni Warnung eng Verbindung mam Computer hiergestallt.
@@ -1424,14 +1241,8 @@ Profildateie sinn net betraff!</value>
   <data name="TimeUnit_Hour" xml:space="preserve">
     <value>Stonn(en)</value>
   </data>
-  <data name="LocationOfTheImport" xml:space="preserve">
-    <value>Späicherplaz vun der Importdatei...</value>
-  </data>
   <data name="TimeUnit_Minute" xml:space="preserve">
     <value>Minutt(en)</value>
-  </data>
-  <data name="MoveAndRestart" xml:space="preserve">
-    <value>Verréckelen &amp; nei starten</value>
   </data>
   <data name="NetworkConnectionsDots" xml:space="preserve">
     <value>Netzwierkverbindungen...</value>
@@ -1469,9 +1280,6 @@ Profildateie sinn net betraff!</value>
   <data name="Refresh" xml:space="preserve">
     <value>Aktualiséieren</value>
   </data>
-  <data name="RestartNow" xml:space="preserve">
-    <value>Elo nei starten</value>
-  </data>
   <data name="Save" xml:space="preserve">
     <value>Späicheren</value>
   </data>
@@ -1483,9 +1291,6 @@ Profildateie sinn net betraff!</value>
   </data>
   <data name="Send" xml:space="preserve">
     <value>Schécken</value>
-  </data>
-  <data name="SetMasterPasswordDots" xml:space="preserve">
-    <value>Masterpasswuert setzen...</value>
   </data>
   <data name="ShowLocalLicenses" xml:space="preserve">
     <value>Lokal Lizenzen uweisen</value>
@@ -1529,9 +1334,6 @@ Profildateie sinn net betraff!</value>
   <data name="Listeners" xml:space="preserve">
     <value>Listeners</value>
   </data>
-  <data name="Amber" xml:space="preserve">
-    <value>Bernstein</value>
-  </data>
   <data name="Appearance" xml:space="preserve">
     <value>Aussinn</value>
   </data>
@@ -1549,24 +1351,6 @@ Profildateie sinn net betraff!</value>
   </data>
   <data name="Blue" xml:space="preserve">
     <value>Blo</value>
-  </data>
-  <data name="Brown" xml:space="preserve">
-    <value>Brong</value>
-  </data>
-  <data name="Cobalt" xml:space="preserve">
-    <value>Kobalt</value>
-  </data>
-  <data name="Crimson" xml:space="preserve">
-    <value>Purpur</value>
-  </data>
-  <data name="Cyan" xml:space="preserve">
-    <value>Türkis</value>
-  </data>
-  <data name="Emerald" xml:space="preserve">
-    <value>Smaragd</value>
-  </data>
-  <data name="EnterOneOrMoreValidIPAddresses" xml:space="preserve">
-    <value>Gitt eng oder méi gülteg IP-Adressen an!</value>
   </data>
   <data name="EnterValidBaud" xml:space="preserve">
     <value>Gitt eng gülteg Baud an!</value>
@@ -1598,9 +1382,6 @@ Profildateie sinn net betraff!</value>
   <data name="Green" xml:space="preserve">
     <value>Gréng</value>
   </data>
-  <data name="ImportExport" xml:space="preserve">
-    <value>Import / Export</value>
-  </data>
   <data name="Indigo" xml:space="preserve">
     <value>Indigo</value>
   </data>
@@ -1628,35 +1409,14 @@ Profildateie sinn net betraff!</value>
   <data name="IPStatus_TtlExpired" xml:space="preserve">
     <value>D'Gültegkeetsdauer gouf bei der Iwwerdroung iwwerschratt.</value>
   </data>
-  <data name="KeyMustHave8CharactersOrMore" xml:space="preserve">
-    <value>De Schlëssel muss op d'mannst 8 Zeechen laang sinn!</value>
-  </data>
   <data name="Lime" xml:space="preserve">
     <value>Limett</value>
   </data>
   <data name="Live" xml:space="preserve">
     <value>Live</value>
   </data>
-  <data name="Magenta" xml:space="preserve">
-    <value>Magenta</value>
-  </data>
-  <data name="Mauve" xml:space="preserve">
-    <value>Mauve</value>
-  </data>
-  <data name="Olive" xml:space="preserve">
-    <value>Oliv</value>
-  </data>
   <data name="OnlyNumbersCanBeEntered" xml:space="preserve">
     <value>Et däerfen nëmmen Zuelen aginn ginn!</value>
-  </data>
-  <data name="Orange" xml:space="preserve">
-    <value>Orange</value>
-  </data>
-  <data name="Pink" xml:space="preserve">
-    <value>Rosa</value>
-  </data>
-  <data name="Purple" xml:space="preserve">
-    <value>Lila</value>
   </data>
   <data name="Red" xml:space="preserve">
     <value>Rout</value>
@@ -1802,17 +1562,11 @@ Profildateie sinn net betraff!</value>
   <data name="RemoteDesktopDisconnectReason_WinsockSendFailed" xml:space="preserve">
     <value>De Windows-Sockets-Opruff send ass feelgeschloen.</value>
   </data>
-  <data name="Sienna" xml:space="preserve">
-    <value>Siena</value>
-  </data>
   <data name="SpacesAreNotAllowed" xml:space="preserve">
     <value>Eidelzeechen sinn net erlaabt!</value>
   </data>
   <data name="Steel" xml:space="preserve">
     <value>Stol</value>
-  </data>
-  <data name="Taupe" xml:space="preserve">
-    <value>Taupe</value>
   </data>
   <data name="TcpState_Closed" xml:space="preserve">
     <value>Closed</value>
@@ -1856,35 +1610,17 @@ Profildateie sinn net betraff!</value>
   <data name="Teal" xml:space="preserve">
     <value>Teal</value>
   </data>
-  <data name="Violet" xml:space="preserve">
-    <value>Violett</value>
-  </data>
   <data name="White" xml:space="preserve">
     <value>Wäiss</value>
   </data>
   <data name="Yellow" xml:space="preserve">
     <value>Giel</value>
   </data>
-  <data name="ProfileWithThisNameAlreadyExists" xml:space="preserve">
-    <value>E Profil mat dësem Numm existéiert schonn!</value>
-  </data>
   <data name="PortState_Closed" xml:space="preserve">
     <value>Zou</value>
   </data>
   <data name="PortState_Open" xml:space="preserve">
     <value>Op</value>
-  </data>
-  <data name="AtLeastOneApplicationMustBeVisible" xml:space="preserve">
-    <value>Op d'mannst eng Applikatioun muss sichtbar sinn!</value>
-  </data>
-  <data name="HiddenApplications" xml:space="preserve">
-    <value>Verstoppt Applikatiounen</value>
-  </data>
-  <data name="VisibleApplications" xml:space="preserve">
-    <value>Sichtbar Applikatiounen</value>
-  </data>
-  <data name="VisibleApplicationsInTheBar" xml:space="preserve">
-    <value>Sichtbar Applikatiounen an der Leescht:</value>
   </data>
   <data name="Whois" xml:space="preserve">
     <value>Whois</value>
@@ -1901,9 +1637,6 @@ Profildateie sinn net betraff!</value>
   <data name="WhoisServerNotFoundForTheDomain" xml:space="preserve">
     <value>Whois-Server net fonnt fir d'Domän: "{0}"</value>
   </data>
-  <data name="Routing" xml:space="preserve">
-    <value>Routing</value>
-  </data>
   <data name="Release" xml:space="preserve">
     <value>Release</value>
   </data>
@@ -1912,9 +1645,6 @@ Profildateie sinn net betraff!</value>
   </data>
   <data name="Renew" xml:space="preserve">
     <value>Renew</value>
-  </data>
-  <data name="WindowsDNSSettings" xml:space="preserve">
-    <value>Windows-DNS-Astellungen</value>
   </data>
   <data name="DeleteDNSServer" xml:space="preserve">
     <value>DNS-Server läschen</value>
@@ -1927,9 +1657,6 @@ Profildateie sinn net betraff!</value>
   </data>
   <data name="EditDNSServer" xml:space="preserve">
     <value>DNS-Server beaarbechten</value>
-  </data>
-  <data name="DNSServerWithThisNameAlreadyExists" xml:space="preserve">
-    <value>En DNS-Server mat dësem Numm existéiert schonn!</value>
   </data>
   <data name="RestartSession" xml:space="preserve">
     <value>Session nei starten</value>
@@ -1961,9 +1688,6 @@ Profildateie sinn net betraff!</value>
   <data name="ExportSelected" xml:space="preserve">
     <value>Ausgewielter exportéieren</value>
   </data>
-  <data name="LocationDots" xml:space="preserve">
-    <value>Späicherplaz...</value>
-  </data>
   <data name="File" xml:space="preserve">
     <value>Datei</value>
   </data>
@@ -1985,17 +1709,11 @@ Profildateie sinn net betraff!</value>
   <data name="Design" xml:space="preserve">
     <value>Design</value>
   </data>
-  <data name="HighlightTimeouts" xml:space="preserve">
-    <value>Timeouts ervirhiewen</value>
-  </data>
   <data name="EnterSubnetsToCreateAWideSubnet" xml:space="preserve">
     <value>Gitt Subnete an fir e Wide Subnet ze erstellen...</value>
   </data>
   <data name="WideSubnet" xml:space="preserve">
     <value>Wide Subnet</value>
-  </data>
-  <data name="AddTabDots" xml:space="preserve">
-    <value>Tab bäifügen...</value>
   </data>
   <data name="AddIPv4AddressDots" xml:space="preserve">
     <value>IPv4-Adress bäifügen...</value>
@@ -2033,9 +1751,6 @@ Profildateie sinn net betraff!</value>
   <data name="OverrideDefaultSettings" xml:space="preserve">
     <value>Standardastellungen iwwerschreiwen</value>
   </data>
-  <data name="ResolveIPv4AddressForThisHost" xml:space="preserve">
-    <value>IPv4-Adress fir dëse Host opléisen</value>
-  </data>
   <data name="Hide" xml:space="preserve">
     <value>Verstoppen</value>
   </data>
@@ -2072,9 +1787,6 @@ De Wäert 0 deaktivéiert dës Funktioun.
   </data>
   <data name="RunBackgroundJobEveryXMinute" xml:space="preserve">
     <value>Hannergrondjob all x-Minutt ausféieren</value>
-  </data>
-  <data name="YourSystemOSIsIncompatibleWithTheLatestRelease" xml:space="preserve">
-    <value>Äert Betribssystem ass net mat der neister Versioun kompatibel!</value>
   </data>
   <data name="Dashboard" xml:space="preserve">
     <value>Dashboard</value>
@@ -2132,69 +1844,14 @@ If the ping and the public IP address check are disabled, only the internet conn
   <data name="Internet" xml:space="preserve">
     <value>Internet</value>
   </data>
-  <data name="CheckNetworkAdapterConfigurationAndDNSServerConfigurationMessage" xml:space="preserve">
-    <value>Iwwerpréift d'Konfiguratioun vun ärem Netzwierkadapter (DNS) an ob Äre DNS-Server richteg konfiguréiert ass.</value>
-  </data>
-  <data name="CheckNetworkAdapterConfigurationAndNetworkConnectionMessage" xml:space="preserve">
-    <value>Iwwerpréift d'Konfiguratioun vun ärem Netzwierkadapter (DHCP, statesch IP) an ob Dir mam Netzwierk verbonne sidd.</value>
-  </data>
-  <data name="CouldNotDetectGatewayIPAddressMessage" xml:space="preserve">
-    <value>D'IP-Adress vum Gateway konnt net ermëttelt ginn!</value>
-  </data>
   <data name="CouldNotDetectLocalIPAddressMessage" xml:space="preserve">
     <value>D'lokal IP-Adress konnt net ermëttelt ginn!</value>
-  </data>
-  <data name="CouldNotGetPublicIPAddressFromXXXMessage" xml:space="preserve">
-    <value>Ëffentlech IP-Adress konnt net iwwer WebRequest (http/https) vu "{0}" ofgeruff ginn! Iwwerpréift är Netzwierkverbindung (Firewall, Proxy asw.).</value>
-  </data>
-  <data name="NoADNSRecordsResolvedForXXXMessage" xml:space="preserve">
-    <value>Keen A-DNS-Entrée opgeléist fir "{0}"!</value>
-  </data>
-  <data name="NoPTRDNSRecordResolvedForXXXMessage" xml:space="preserve">
-    <value>Keen PTR-DNS-Entrée opgeléist fir "{0}"!</value>
-  </data>
-  <data name="XADNSRecordsResolvedForXXXMessage" xml:space="preserve">
-    <value>"{0}" A-DNS-Entréen opgeléist fir "{1}"!</value>
-  </data>
-  <data name="PTRDNSRecordResolvedForXXXMessage" xml:space="preserve">
-    <value>PTR-DNS-Entrée opgeléist fir "{0}"!</value>
-  </data>
-  <data name="GotXXXAsPublicIPAddressFromXXXMessage" xml:space="preserve">
-    <value>"{0}" als ëffentlech IP-Adress vu "{1}" kritt!</value>
-  </data>
-  <data name="ResolvedXXXAsHostnameForIPAddressXXXMessage" xml:space="preserve">
-    <value>"{0}" als Hostname fir IP-Adress "{1}" opgeléist!</value>
-  </data>
-  <data name="PublicIPAddressCheckIsDisabled" xml:space="preserve">
-    <value>Iwwerpréiwung vun der ëffentlecher IP-Adress
-ass deaktivéiert!</value>
-  </data>
-  <data name="TCPIPStackIsAvailableMessage" xml:space="preserve">
-    <value>TCP/IP-Stack ass verfügbar. "{0}" ass iwwer ICMP erreechbar!</value>
-  </data>
-  <data name="TCPIPStackIsNotAvailableMessage" xml:space="preserve">
-    <value>TCP/IP-Stack ass net verfügbar... "{0}" ass iwwer ICMP net erreechbar!</value>
-  </data>
-  <data name="XXXDetectedAsGatewayIPAddress" xml:space="preserve">
-    <value>"{0}" als Gateway-IP-Adress erkannt!</value>
-  </data>
-  <data name="XXXDetectedAsLocalIPAddressMessage" xml:space="preserve">
-    <value>"{0}" als lokal IP-Adress erkannt!</value>
-  </data>
-  <data name="XXXIsNotReachableViaICMPMessage" xml:space="preserve">
-    <value>"{0}" ass iwwer ICMP net erreechbar!</value>
-  </data>
-  <data name="XXXIsReachableViaICMPMessage" xml:space="preserve">
-    <value>"{0}" ass iwwer ICMP erreechbar!</value>
   </data>
   <data name="UseCustomIPv4AddressAPI" xml:space="preserve">
     <value>Benotzerdefinéiert IPv4-Adressen-API benotzen</value>
   </data>
   <data name="HelpMessage_CustomPublicIPv4AddressAPI" xml:space="preserve">
     <value>URL to a web service that can be reached via http or https and returns an IPv4 address e.g., "xx.xx.xx.xx" as response (plain text, or a JSON object with the address as a string value).</value>
-  </data>
-  <data name="CouldNotParsePublicIPAddressFromXXXMessage" xml:space="preserve">
-    <value>Ëffentlech IP-Adress vu "{0}" konnt net geparst ginn! Probéiert en anere Déngscht oder benotzt d'Standardastellung...</value>
   </data>
   <data name="CouldNotConnectToXXXMessage" xml:space="preserve">
     <value>Verbindung zu "{0}" konnt net hiergestallt ginn!</value>
@@ -2376,18 +2033,6 @@ ass deaktivéiert!</value>
   <data name="CouldNotDetectSubnetmask" xml:space="preserve">
     <value>Subnetmask konnt net ermëttelt ginn!</value>
   </data>
-  <data name="DetectingNetworkDots" xml:space="preserve">
-    <value>Netzwierk gëtt erkannt...</value>
-  </data>
-  <data name="ClosingInXSecondsDots" xml:space="preserve">
-    <value>Zoumaachen an {0} Sekonnen...</value>
-  </data>
-  <data name="NetworkUnavailable" xml:space="preserve">
-    <value>Netzwierk net verfügbar!</value>
-  </data>
-  <data name="IPAddressToDetectLocalIPAddressBasedOnRouting" xml:space="preserve">
-    <value>IP-Adress fir d'lokal IP-Adress baséierend um Routing z'erkennen</value>
-  </data>
   <data name="ShowStatusWindowOnNetworkChange" xml:space="preserve">
     <value>Statusfenster bei Netzwierkwiessel uweisen</value>
   </data>
@@ -2430,23 +2075,11 @@ ass deaktivéiert!</value>
   <data name="SignalStrength" xml:space="preserve">
     <value>Signalstäerkt</value>
   </data>
-  <data name="CurrentDownloadSpeed" xml:space="preserve">
-    <value>Aktuell Download-Geschwindegkeet</value>
-  </data>
-  <data name="CurrentUploadSpeed" xml:space="preserve">
-    <value>Aktuell Upload-Geschwindegkeet</value>
-  </data>
   <data name="MeasuredTime" xml:space="preserve">
     <value>Gemoss Zäit</value>
   </data>
   <data name="NetworkUsage" xml:space="preserve">
     <value>Netzwierknotzung</value>
-  </data>
-  <data name="TotalDownload" xml:space="preserve">
-    <value>Download am Ganzen</value>
-  </data>
-  <data name="TotalUpload" xml:space="preserve">
-    <value>Upload am Ganzen</value>
   </data>
   <data name="Retries" xml:space="preserve">
     <value>Widderhuelungen</value>
@@ -2483,9 +2116,6 @@ ass deaktivéiert!</value>
   </data>
   <data name="Uptime" xml:space="preserve">
     <value>Betribszäit</value>
-  </data>
-  <data name="ShowErrorMessage" xml:space="preserve">
-    <value>Feelermeldung uweisen</value>
   </data>
   <data name="PingMonitor" xml:space="preserve">
     <value>Ping-Monitor</value>
@@ -2532,18 +2162,6 @@ ass deaktivéiert!</value>
   <data name="NotificationDurationInSeconds" xml:space="preserve">
     <value>Uweisungsdauer (Sekonnen)</value>
   </data>
-  <data name="TheApplicationWillBeRestarted" xml:space="preserve">
-    <value>D'Applikatioun gëtt nei gestart...</value>
-  </data>
-  <data name="ClouldNotExportFileSeeErrorMessageXX" xml:space="preserve">
-    <value>Datei konnt net exportéiert ginn! Kuckt d'Feelermeldung: "{0}"</value>
-  </data>
-  <data name="FileExportedToXX" xml:space="preserve">
-    <value>Datei no "{0}" exportéiert!</value>
-  </data>
-  <data name="ClouldNotImportFileSeeErrorMessageXX" xml:space="preserve">
-    <value>Datei konnt net importéiert ginn! Kuckt d'Feelermeldung: "{0}"</value>
-  </data>
   <data name="LocationCannotBeChangedInThePortableVersion" xml:space="preserve">
     <value>De Späicherplaz kann an der portabeler Versioun net geännert ginn!</value>
   </data>
@@ -2579,15 +2197,6 @@ ass deaktivéiert!</value>
   </data>
   <data name="DeleteProfileFile" xml:space="preserve">
     <value>Profildatei läschen</value>
-  </data>
-  <data name="ResetProfilesMessage" xml:space="preserve">
-    <value>All Profiler an dëser Profildatei ginn dauerhaft geläscht!</value>
-  </data>
-  <data name="Patch" xml:space="preserve">
-    <value>Patch</value>
-  </data>
-  <data name="RestartTheApplicationToChangeTheLanguage" xml:space="preserve">
-    <value>Start d'Applikatioun nei fir d'Sprooch z'änneren!</value>
   </data>
   <data name="CurrentlyDownloaded" xml:space="preserve">
     <value>Aktuell erofgelueden</value>
@@ -2663,9 +2272,6 @@ ass deaktivéiert!</value>
   </data>
   <data name="Browser" xml:space="preserve">
     <value>Browser</value>
-  </data>
-  <data name="WebViewControlCertificateIsInvalidMessage" xml:space="preserve">
-    <value>D'WebView-Steierelement (Microsoft Edge) kann keng Verbindung zu Websäite mat engem ongültege Zertifikat hierstellen!</value>
   </data>
   <data name="MicrosoftWindowsSDKContractsIsNotAvailable" xml:space="preserve">
     <value>Microsoft.Windows.SDK.Contracts ass fir dës Funktioun erfuerderlech, awer op dësem System net verfügbar (z. B. ënner Windows Server).</value>
@@ -2898,9 +2504,6 @@ ass deaktivéiert!</value>
   <data name="PrivateKeyFile" xml:space="preserve">
     <value>Privat Schlësseldatei</value>
   </data>
-  <data name="Preview" xml:space="preserve">
-    <value>Virschau</value>
-  </data>
   <data name="PortProfiles" xml:space="preserve">
     <value>Port-Profiler</value>
   </data>
@@ -2987,9 +2590,6 @@ Feelermeldung:
   </data>
   <data name="Merge" xml:space="preserve">
     <value>Zesummeféieren</value>
-  </data>
-  <data name="UseOther" xml:space="preserve">
-    <value>Aneren benotzen</value>
   </data>
   <data name="Move" xml:space="preserve">
     <value>Verréckelen</value>
@@ -3149,9 +2749,6 @@ Aktivéiert d'Verschlësselung vun der Profildatei an Astellungen&gt;Profil fir 
   <data name="Migrate" xml:space="preserve">
     <value>Migréieren</value>
   </data>
-  <data name="ReportOnGitHub" xml:space="preserve">
-    <value>Op GitHub mellen</value>
-  </data>
   <data name="Groups" xml:space="preserve">
     <value>Gruppen</value>
   </data>
@@ -3185,12 +2782,6 @@ Aktivéiert d'Verschlësselung vun der Profildatei an Astellungen&gt;Profil fir 
   <data name="ResetSettingsQuestion" xml:space="preserve">
     <value>Astellunge zerécksetzen?</value>
   </data>
-  <data name="SettingsResetExclamationMark" xml:space="preserve">
-    <value>Astellunge zerécksat!</value>
-  </data>
-  <data name="InstanceId" xml:space="preserve">
-    <value>Instanz-ID</value>
-  </data>
   <data name="LocalConnection" xml:space="preserve">
     <value>Lokal Verbindung</value>
   </data>
@@ -3206,23 +2797,11 @@ Aktivéiert d'Verschlësselung vun der Profildatei an Astellungen&gt;Profil fir 
   <data name="Region" xml:space="preserve">
     <value>Regioun</value>
   </data>
-  <data name="ProfilesAndRegionsToSync" xml:space="preserve">
-    <value>Ze synchroniséierend Profiler a Regiounen</value>
-  </data>
-  <data name="DefaultProfile" xml:space="preserve">
-    <value>Standard-Profil</value>
-  </data>
-  <data name="DefaultRegion" xml:space="preserve">
-    <value>Standard-Regioun</value>
-  </data>
   <data name="GroupNameCannotStartWithX" xml:space="preserve">
     <value>De Gruppennumm dierf net mat "{0}" ufänken!</value>
   </data>
   <data name="CheckForPreReleases" xml:space="preserve">
     <value>No Virofversioune sichen</value>
-  </data>
-  <data name="SyncIsDisabled" xml:space="preserve">
-    <value>Synchronisatioun ass deaktivéiert!</value>
   </data>
   <data name="Command" xml:space="preserve">
     <value>Befeel</value>
@@ -3367,9 +2946,6 @@ Wann d'Optioun erëm deaktivéiert gëtt, ginn d'Wäerter net méi geännert. D�
   </data>
   <data name="EditSNTPServer" xml:space="preserve">
     <value>SNTP-Server beaarbechten</value>
-  </data>
-  <data name="SNTPServerWithThisNameAlreadyExists" xml:space="preserve">
-    <value>En SNTP-Server mat dësem Numm existéiert schonn!</value>
   </data>
   <data name="EnterValidHostnameOrIPAddress" xml:space="preserve">
     <value>Gitt e gültegen Hostname (z. B. "server-01" oder "example.com") oder eng gülteg IP-Adress (z. B. 192.168.178.1) an!</value>
@@ -3629,9 +3205,6 @@ Wann d'Optioun erëm deaktivéiert gëtt, ginn d'Wäerter net méi geännert. D�
   <data name="EditOIDProfile" xml:space="preserve">
     <value>OID-Profil beaarbechten</value>
   </data>
-  <data name="EnterPasswordDots" xml:space="preserve">
-    <value>Passwuert aginn...</value>
-  </data>
   <data name="AddTab" xml:space="preserve">
     <value>Tab bäifügen</value>
   </data>
@@ -3756,9 +3329,6 @@ URL: http://ip-api.com/</value>
   <data name="HTTPStatusCode" xml:space="preserve">
     <value>HTTP-Statuscode</value>
   </data>
-  <data name="Accen_Steel" xml:space="preserve">
-    <value>Stol</value>
-  </data>
   <data name="RateLimitReachedTryAgainInXSeconds" xml:space="preserve">
     <value>Ratelimit erreecht! Probéiert et an {0} Sekonnen erëm...</value>
   </data>
@@ -3864,9 +3434,6 @@ URL: http://ip-api.com/</value>
   <data name="CannotSetHostWhileRunningMessage" xml:space="preserve">
     <value>Den Host kann net gesat ginn, wärend aner Hosts bäigefüügt ginn. Waart w.e.g. bis de Virgang ofgeschloss ass a probéiert et erëm.</value>
   </data>
-  <data name="NoMatchingCommands" xml:space="preserve">
-    <value>Keng iwwereneestëmmend Befeeler!</value>
-  </data>
   <data name="RemoteHostname" xml:space="preserve">
     <value>Remote-Hostname</value>
   </data>
@@ -3885,32 +3452,14 @@ URL: http://ip-api.com/</value>
   <data name="ComputerName" xml:space="preserve">
     <value>Computernumm</value>
   </data>
-  <data name="ConnectionState_Error" xml:space="preserve">
-    <value>Feeler</value>
-  </data>
-  <data name="ConnectionState_OK" xml:space="preserve">
-    <value>OK</value>
-  </data>
-  <data name="ConnectionState_Warning" xml:space="preserve">
-    <value>Warnung</value>
-  </data>
   <data name="GroupDomain" xml:space="preserve">
     <value>Grupp / Domän</value>
-  </data>
-  <data name="NetBIOSReachable" xml:space="preserve">
-    <value>NetBIOS erreechbar</value>
   </data>
   <data name="ScanForNetBIOS" xml:space="preserve">
     <value>Scan no NetBIOS</value>
   </data>
   <data name="NetBIOSIsDisabled" xml:space="preserve">
     <value>NetBIOS-Scan ass deaktivéiert!</value>
-  </data>
-  <data name="ResolveHostnameIsDisabled" xml:space="preserve">
-    <value>Hostname opléisen ass deaktivéiert!</value>
-  </data>
-  <data name="ResolveMACAddressIsDisabled" xml:space="preserve">
-    <value>MAC-Adress opléisen ass deaktivéiert!</value>
   </data>
   <data name="CloseGroup" xml:space="preserve">
     <value>Grupp zoumaachen</value>
@@ -3975,9 +3524,6 @@ Rietsklick fir weider Optiounen.</value>
   <data name="Donate" xml:space="preserve">
     <value>Spenden</value>
   </data>
-  <data name="ProfileFile" xml:space="preserve">
-    <value>Profildatei</value>
-  </data>
   <data name="ApplicationName_HostsFileEditor" xml:space="preserve">
     <value>Hosts File Editor</value>
   </data>
@@ -4007,9 +3553,6 @@ Rietsklick fir weider Optiounen.</value>
   </data>
   <data name="DisableEntry" xml:space="preserve">
     <value>Entrée deaktivéieren</value>
-  </data>
-  <data name="RefreshingDots" xml:space="preserve">
-    <value>Aktualiséieren...</value>
   </data>
   <data name="ReloadedAtX" xml:space="preserve">
     <value>Aktualiséiert um {0}</value>
@@ -4216,16 +3759,7 @@ Bei Bedarf kënnt Dir är Profildateie vu "{0}" no "{1}" kopéieren fir är bish
   <data name="NetworkStatus" xml:space="preserve">
     <value>Netzwierkstatus</value>
   </data>
-  <data name="ActiveDirectoryImportFailed" xml:space="preserve">
-    <value>Active-Directory-Import feelgeschloen.</value>
-  </data>
-  <data name="ActiveDirectoryImportOptions" xml:space="preserve">
-    <value>Optiounen</value>
-  </data>
 
-  <data name="ActiveDirectoryImportUsesCurrentCredentials" xml:space="preserve">
-    <value>Benotzt är aktuell Windows-Umeldungsdaten fir aus dem Active Directory ze liesen. De Kont muss berechtegt sinn, Computerobjeten ënnerhalb vun der Sichbasis (Deelbaum) opzelëschten.</value>
-  </data>
   <data name="ActiveDirectorySearchBase" xml:space="preserve">
     <value>Sichbasis (DN)</value>
   </data>
@@ -4273,9 +3807,6 @@ Bei Bedarf kënnt Dir är Profildateie vu "{0}" no "{1}" kopéieren fir är bish
   </data>
   <data name="DeselectAll" xml:space="preserve">
     <value>All ofwielen</value>
-  </data>
-  <data name="EnableFor" xml:space="preserve">
-    <value>Aktivéieren fir</value>
   </data>
   <data name="SkipAlreadyImported" xml:space="preserve">
     <value>Schonn importéiert iwwersprangen</value>
@@ -4329,9 +3860,6 @@ Bei Bedarf kënnt Dir är Profildateie vu "{0}" no "{1}" kopéieren fir är bish
   </data>
   <data name="ImportComputersFromActiveDirectory" xml:space="preserve">
     <value>Computer aus Active Directory importéieren</value>
-  </data>
-  <data name="ImportComputersFromActiveDirectoryDots" xml:space="preserve">
-    <value>Computer aus Active Directory importéieren…</value>
   </data>
   <data name="ImportProfiles" xml:space="preserve">
     <value>Profiler importéieren</value>
@@ -4891,9 +4419,6 @@ Cloudflare späichert méiglecherweis är IP-Adress an Netzwierkinformatiounen. 
   </data>
   <data name="ASNumbers" xml:space="preserve">
     <value>AS numbers</value>
-  </data>
-  <data name="RDAPDots" xml:space="preserve">
-    <value>RDAP...</value>
   </data>
   <data name="RDAPXIsNotARegisteredDomainShowingY" xml:space="preserve">
     <value>"{0}" is not a registered domain, showing the registration data of "{1}".</value>

@@ -123,9 +123,6 @@
   <data name="Accent" xml:space="preserve">
     <value>Accento</value>
   </data>
-  <data name="AddCredentials" xml:space="preserve">
-    <value>Aggiungi credenziali</value>
-  </data>
   <data name="AddEntry" xml:space="preserve">
     <value>Aggiungi voce</value>
   </data>
@@ -199,12 +196,6 @@ La modifica dell'elenco router richiede diritti elevati!</value>
   <data name="Data" xml:space="preserve">
     <value>Dati</value>
   </data>
-  <data name="DefaultApplication" xml:space="preserve">
-    <value>Applicazione predefinita</value>
-  </data>
-  <data name="DeleteCredentials" xml:space="preserve">
-    <value>Rimuovi credenziali</value>
-  </data>
   <data name="DeleteProfile" xml:space="preserve">
     <value>Rimuovi profilo</value>
   </data>
@@ -232,9 +223,6 @@ La modifica dell'elenco router richiede diritti elevati!</value>
   <data name="Down" xml:space="preserve">
     <value>Giù</value>
   </data>
-  <data name="EditCredentials" xml:space="preserve">
-    <value>Modifica credenziali</value>
-  </data>
   <data name="EditGroup" xml:space="preserve">
     <value>Modifica gruppo</value>
   </data>
@@ -261,9 +249,6 @@ La modifica dell'elenco router richiede diritti elevati!</value>
   </data>
   <data name="HotKeys" xml:space="preserve">
     <value>Tasti scelta rapida</value>
-  </data>
-  <data name="HTTPHeaders" xml:space="preserve">
-    <value>Intestazioni HTTP</value>
   </data>
   <data name="Import" xml:space="preserve">
     <value>Importa</value>
@@ -331,9 +316,6 @@ La modifica dell'elenco router richiede diritti elevati!</value>
   <data name="Options" xml:space="preserve">
     <value>Opzioni</value>
   </data>
-  <data name="OverwriteQuestion" xml:space="preserve">
-    <value>Vuoi sovrascrivere?</value>
-  </data>
   <data name="Ping" xml:space="preserve">
     <value>Ping</value>
   </data>
@@ -361,9 +343,6 @@ La modifica dell'elenco router richiede diritti elevati!</value>
   <data name="Reset" xml:space="preserve">
     <value>Ripristina</value>
   </data>
-  <data name="ResolvePTR" xml:space="preserve">
-    <value>Risolvi PTR</value>
-  </data>
   <data name="Resources" xml:space="preserve">
     <value>Risorse</value>
   </data>
@@ -378,9 +357,6 @@ La modifica dell'elenco router richiede diritti elevati!</value>
   </data>
   <data name="Search" xml:space="preserve">
     <value>Cerca</value>
-  </data>
-  <data name="SelectAProfileDots" xml:space="preserve">
-    <value>Seleziona un profilo</value>
   </data>
   <data name="SetMasterPassword" xml:space="preserve">
     <value>Imposta password globale</value>
@@ -421,20 +397,11 @@ La modifica dell'elenco router richiede diritti elevati!</value>
   <data name="Update" xml:space="preserve">
     <value>Aggiorna</value>
   </data>
-  <data name="v1v2c" xml:space="preserve">
-    <value>V1/v2c</value>
-  </data>
   <data name="v3" xml:space="preserve">
     <value>v3</value>
   </data>
-  <data name="ValidationFailed" xml:space="preserve">
-    <value>Verifica fallita!</value>
-  </data>
   <data name="WakeOnLAN" xml:space="preserve">
     <value>Wake on LAN</value>
-  </data>
-  <data name="Website" xml:space="preserve">
-    <value>Sito web</value>
   </data>
   <data name="Window" xml:space="preserve">
     <value>Finestra</value>
@@ -475,9 +442,6 @@ La modifica dell'elenco router richiede diritti elevati!</value>
   <data name="DefaultGateway" xml:space="preserve">
     <value>Gateway predefinito</value>
   </data>
-  <data name="DeleteDots" xml:space="preserve">
-    <value>Elimina...</value>
-  </data>
   <data name="Description" xml:space="preserve">
     <value>Descrizione</value>
   </data>
@@ -510,12 +474,6 @@ La modifica dell'elenco router richiede diritti elevati!</value>
   </data>
   <data name="DNSSuffix" xml:space="preserve">
     <value>Suffisso DNS</value>
-  </data>
-  <data name="DynamicIPv4Address" xml:space="preserve">
-    <value>Indirizzo IPv4 dinamico</value>
-  </data>
-  <data name="DynamicIPv4DNSServer" xml:space="preserve">
-    <value>Server DNS IPv4 dinamico</value>
   </data>
   <data name="Hop" xml:space="preserve">
     <value>Hop</value>
@@ -610,9 +568,6 @@ La modifica dell'elenco router richiede diritti elevati!</value>
   <data name="NetworkAddress" xml:space="preserve">
     <value>Indirizzo di rete</value>
   </data>
-  <data name="NewSubnetmaskOrCIDR" xml:space="preserve">
-    <value>Nuova maschera di sottorete o CIDR</value>
-  </data>
   <data name="No" xml:space="preserve">
     <value>No</value>
   </data>
@@ -625,9 +580,6 @@ La modifica dell'elenco router richiede diritti elevati!</value>
   <data name="PacketLoss" xml:space="preserve">
     <value>Pacchetti persi</value>
   </data>
-  <data name="PacketsTransmitted" xml:space="preserve">
-    <value>Pacchetti trasmessi</value>
-  </data>
   <data name="PhysicalAddress" xml:space="preserve">
     <value>Indirizzo fisico</value>
   </data>
@@ -637,26 +589,17 @@ La modifica dell'elenco router richiede diritti elevati!</value>
   <data name="PrimaryDNSServer" xml:space="preserve">
     <value>Server DNS primario</value>
   </data>
-  <data name="ReceivedLost" xml:space="preserve">
-    <value>Ricevuti / Persi</value>
-  </data>
   <data name="ResolveHostname" xml:space="preserve">
     <value>Risolvi nome host</value>
   </data>
   <data name="RestartRequired" xml:space="preserve">
     <value>Necessario riavvio</value>
   </data>
-  <data name="SaveSettingsInApplicationFolder" xml:space="preserve">
-    <value>Salva le impostazioni nella cartella dell'applicazione</value>
-  </data>
   <data name="SecondaryDNSServer" xml:space="preserve">
     <value>Server DNS secondario</value>
   </data>
   <data name="Show" xml:space="preserve">
     <value>Visualizza</value>
-  </data>
-  <data name="ShowTheFollowingApplicationOnStartup" xml:space="preserve">
-    <value>Visualizza la seguente applicazione all'avvio:</value>
   </data>
   <data name="Slogan" xml:space="preserve">
     <value>Un potente strumento open source per la gestione delle reti e la risoluzione dei problemi di rete!</value>
@@ -670,17 +613,8 @@ La modifica dell'elenco router richiede diritti elevati!</value>
   <data name="StartWithWindows" xml:space="preserve">
     <value>Avvia con Windows (utente attuale)</value>
   </data>
-  <data name="StaticIPv4Address" xml:space="preserve">
-    <value>Indirizzo statico IPv4</value>
-  </data>
-  <data name="StaticIPv4DNSServer" xml:space="preserve">
-    <value>Indirizzo statico server DNS IPv4</value>
-  </data>
   <data name="SubnetMask" xml:space="preserve">
     <value>Maschera sottorete</value>
-  </data>
-  <data name="Threads" xml:space="preserve">
-    <value>Thread</value>
   </data>
   <data name="Time" xml:space="preserve">
     <value>Tempo</value>
@@ -733,9 +667,6 @@ La modifica dell'elenco router richiede diritti elevati!</value>
   <data name="AddATabToPerformAnSNMPAction" xml:space="preserve">
     <value>Aggiungi una scheda per eseguire un'azione SNMP ...</value>
   </data>
-  <data name="AddATabToPerformAPing" xml:space="preserve">
-    <value>Aggiungi una scheda per eseguire un ping ...</value>
-  </data>
   <data name="AddATabToPerformAPortScan" xml:space="preserve">
     <value>Aggiungi una scheda per eseguire una scansione delle porte ...</value>
   </data>
@@ -748,9 +679,6 @@ La modifica dell'elenco router richiede diritti elevati!</value>
   <data name="AdditionalCommandLine" xml:space="preserve">
     <value>Riga di comando aggiuntiva</value>
   </data>
-  <data name="Additionals" xml:space="preserve">
-    <value>Aggiuntivi</value>
-  </data>
   <data name="AddProfileDots" xml:space="preserve">
     <value>Aggiungi profilo...</value>
   </data>
@@ -759,9 +687,6 @@ La modifica dell'elenco router richiede diritti elevati!</value>
   </data>
   <data name="Answers" xml:space="preserve">
     <value>Risposte</value>
-  </data>
-  <data name="ApplicationWillBeRestartedAfterwards" xml:space="preserve">
-    <value>Successivamente l'applicazione verrà riavviata!</value>
   </data>
   <data name="Apply" xml:space="preserve">
     <value>Applica</value>
@@ -774,9 +699,6 @@ La modifica dell'elenco router richiede diritti elevati!</value>
   </data>
   <data name="AuthenticationLevel" xml:space="preserve">
     <value>Livello autenticazione</value>
-  </data>
-  <data name="Authorities" xml:space="preserve">
-    <value>Autorità</value>
   </data>
   <data name="AutomaticallyUpdateEvery" xml:space="preserve">
     <value>Aggiorna ogni</value>
@@ -823,9 +745,6 @@ La modifica dell'elenco router richiede diritti elevati!</value>
   <data name="ConfirmCloseMessage" xml:space="preserve">
     <value>Sei sicuro di voler chiudere l'applicazione?</value>
   </data>
-  <data name="ConnectAsDots" xml:space="preserve">
-    <value>Connetti come ...</value>
-  </data>
   <data name="ConnectExternal" xml:space="preserve">
     <value>Connetti esterno</value>
   </data>
@@ -841,13 +760,6 @@ La modifica dell'elenco router richiede diritti elevati!</value>
   <data name="CopyDots" xml:space="preserve">
     <value>Copia...</value>
   </data>
-  <data name="CouldNotResolveHostnameFor" xml:space="preserve">
-    <value>Impossibile risolvere nome host per: "{0}"
-</value>
-  </data>
-  <data name="Credential" xml:space="preserve">
-    <value>Credenziali</value>
-  </data>
   <data name="ProfileEncryptionDisclaimer" xml:space="preserve">
     <value>I file profilo vengono crittografati su disco usando AES con una dimensione della chiave di 256 bit e una dimensione del blocco di 128 bit in modalità CBC. 
 La chiave di crittografia deriva da una password principale usando Rfc2898DeriveBytes (PBKDF2) con 1.000.000 iterazioni. 
@@ -862,9 +774,6 @@ Per alcune funzioni, la password deve essere convertita in una stringa normale e
   </data>
   <data name="DataHasBeenUpdated" xml:space="preserve">
     <value>I dati sono stati aggiornati!</value>
-  </data>
-  <data name="DecryptAndLoadCredentialsMessage" xml:space="preserve">
-    <value>Per gestire le credenziali devono essere decrittografate.</value>
   </data>
   <data name="Default" xml:space="preserve">
     <value>Predefinito</value>
@@ -884,9 +793,6 @@ Per alcune funzioni, la password deve essere convertita in una stringa normale e
   <data name="TelnetPort" xml:space="preserve">
     <value>Porta telnet</value>
   </data>
-  <data name="DeleteCredentialMessage" xml:space="preserve">
-    <value>Le credenziali selezionate verranno eliminate in modo permanente.</value>
-  </data>
   <data name="DeleteEntry" xml:space="preserve">
     <value>Elimina voce</value>
   </data>
@@ -895,9 +801,6 @@ Per alcune funzioni, la password deve essere convertita in una stringa normale e
   </data>
   <data name="DNSAutoconfiguration" xml:space="preserve">
     <value>Configurazione automatica DNS</value>
-  </data>
-  <data name="DNSLookupDots" xml:space="preserve">
-    <value>Ricerca DNS...</value>
   </data>
   <data name="DNSServer" xml:space="preserve">
     <value>Server DNS</value>
@@ -917,9 +820,6 @@ Per alcune funzioni, la password deve essere convertita in una stringa normale e
   <data name="EnableCredentialSecuritySupportProvider" xml:space="preserve">
     <value>Abilita provider di supporto per la sicurezza delle credenziali (CSP)</value>
   </data>
-  <data name="EndTime" xml:space="preserve">
-    <value>Tempo di fine</value>
-  </data>
   <data name="EnterASubnetToCalculateItDots" xml:space="preserve">
     <value>Inserisci una sottorete per calcolarlo...</value>
   </data>
@@ -929,13 +829,6 @@ Per alcune funzioni, la password deve essere convertita in una stringa normale e
   <data name="ErrorCheckingApiGithubComVerifyYourNetworkConnection" xml:space="preserve">
     <value>Impossibile connettersi a "api.github.com". 
 Controlla la connessione di rete!</value>
-  </data>
-  <data name="ErrorInResponse" xml:space="preserve">
-    <value>Errore nella risposta!</value>
-  </data>
-  <data name="ErrorInResponseCheckIfYouHaveWritePermissions" xml:space="preserve">
-    <value>Errore nella risposta!
-Verifica se disponi delle autorizzazioni di scrittura.</value>
   </data>
   <data name="Expand" xml:space="preserve">
     <value>Espandi</value>
@@ -958,9 +851,6 @@ Verifica se disponi delle autorizzazioni di scrittura.</value>
   <data name="Host" xml:space="preserve">
     <value>Host</value>
   </data>
-  <data name="HostnameOrIPAddress" xml:space="preserve">
-    <value>Nome host o indirizzo IP</value>
-  </data>
   <data name="Hosts" xml:space="preserve">
     <value>Host</value>
   </data>
@@ -982,9 +872,6 @@ Verifica se disponi delle autorizzazioni di scrittura.</value>
   <data name="LocalPort" xml:space="preserve">
     <value>Porta locale</value>
   </data>
-  <data name="MACAddressOrVendor" xml:space="preserve">
-    <value>Indirizzo MAC o fornitore</value>
-  </data>
   <data name="MagicPacketSentMessage" xml:space="preserve">
     <value>Pacchetto magico inviato con successo!</value>
   </data>
@@ -1002,11 +889,6 @@ Verifica se disponi delle autorizzazioni di scrittura.</value>
   </data>
   <data name="MultipleInstances" xml:space="preserve">
     <value>Istanze multiple</value>
-  </data>
-  <data name="NetworkLocationCannotBeReachedMessage" xml:space="preserve">
-    <value>L'indirizzo di rete non è raggiungibile. 
-Controlla se il computer è connesso alla rete. 
-Per informazioni sulla risoluzione dei problemi di rete, consulta la Guida di Windows.</value>
   </data>
   <data name="NewConnectionDots" xml:space="preserve">
     <value>Nuova connessione...</value>
@@ -1029,22 +911,12 @@ Crea nuovo profilo...</value>
   <data name="NothingFound" xml:space="preserve">
     <value>Non è stato trovato nulla!</value>
   </data>
-  <data name="NothingToDoCheckYourInput" xml:space="preserve">
-    <value>Non c'è niente da fare. 
-Controlla i parametri immessi!</value>
-  </data>
   <data name="NoUpdateAvailable" xml:space="preserve">
     <value>Nessun aggiornamento disponibile!</value>
-  </data>
-  <data name="NoValidFileFoundToImport" xml:space="preserve">
-    <value>Non è stato trovato alcune file valido per l'importazione.</value>
   </data>
   <data name="NoVendorFoundCheckYourInput" xml:space="preserve">
     <value>Nessun fornitore trovato. 
 Controlla i parametri!</value>
-  </data>
-  <data name="NumberOfErrorsAfterWhichIsCanceled" xml:space="preserve">
-    <value>Numero di errori dopo i quali viene annullato:</value>
   </data>
   <data name="NumberOfStoredEntries" xml:space="preserve">
     <value>Numero di voci memorizzate</value>
@@ -1054,9 +926,6 @@ Controlla i parametri!</value>
   </data>
   <data name="OnlyCsvFilesAllowed" xml:space="preserve">
     <value>Sono consentiti solo file CSV!</value>
-  </data>
-  <data name="OnlyWhenUsingTheFullScreen" xml:space="preserve">
-    <value>Solo quando si usa lo schermo intero</value>
   </data>
   <data name="RemoteDesktopKeyboardHookMode_OnTheRemoteComputer" xml:space="preserve">
     <value>Nel computer remoto</value>
@@ -1091,9 +960,6 @@ Controlla i parametri!</value>
   <data name="Path" xml:space="preserve">
     <value>Percorso</value>
   </data>
-  <data name="PortOrService" xml:space="preserve">
-    <value>Porta o servizio</value>
-  </data>
   <data name="Ports" xml:space="preserve">
     <value>Porte</value>
   </data>
@@ -1103,17 +969,11 @@ Controlla i parametri!</value>
   <data name="Profile" xml:space="preserve">
     <value>Profilo</value>
   </data>
-  <data name="ProfilesReloaded" xml:space="preserve">
-    <value>Profili ricaricati</value>
-  </data>
   <data name="Protocol" xml:space="preserve">
     <value>Protocollo</value>
   </data>
   <data name="PuTTYProcessHasEnded" xml:space="preserve">
     <value>Il processo PuTTY è terminato!</value>
-  </data>
-  <data name="Questions" xml:space="preserve">
-    <value>Domande</value>
   </data>
   <data name="RAW" xml:space="preserve">
     <value>RAW</value>
@@ -1151,17 +1011,11 @@ Controlla i parametri!</value>
   <data name="Repeat" xml:space="preserve">
     <value>Ripeti</value>
   </data>
-  <data name="ResolveCNAMEOnANYRequests" xml:space="preserve">
-    <value>Risolvi CNAME su richieste ANY</value>
-  </data>
   <data name="Responses" xml:space="preserve">
     <value>Risposte</value>
   </data>
   <data name="Rlogin" xml:space="preserve">
     <value>Rlogin</value>
-  </data>
-  <data name="Scanned" xml:space="preserve">
-    <value>Scansionati</value>
   </data>
   <data name="SearchedApplicationNotFound" xml:space="preserve">
     <value>Applicazione cercata non trovata!</value>
@@ -1177,9 +1031,6 @@ Controlla i parametri!</value>
   </data>
   <data name="SelectAScreenResolution" xml:space="preserve">
     <value>Seleziona una risoluzione dello schermo</value>
-  </data>
-  <data name="ThisWillResetAllSettings" xml:space="preserve">
-    <value>Selezionando questo verranno ripristinate tutte le impostazioni!</value>
   </data>
   <data name="Serial" xml:space="preserve">
     <value>Seriale</value>
@@ -1200,14 +1051,8 @@ I file del profilo non sono interessati dal problema!</value>
   <data name="ShowClosedPorts" xml:space="preserve">
     <value>Visualizza porte chiuse</value>
   </data>
-  <data name="ShowCurrentApplicationTitle" xml:space="preserve">
-    <value>Visualizza il titolo dell'applicazione corrente</value>
-  </data>
   <data name="ShowUnreachableIPAddressesAndPorts" xml:space="preserve">
     <value>Visualizza indirizzi IP e porte non raggiungibili</value>
-  </data>
-  <data name="ShowStatistics" xml:space="preserve">
-    <value>Visualizza statistiche</value>
   </data>
   <data name="SSH" xml:space="preserve">
     <value>SSH</value>
@@ -1245,15 +1090,9 @@ I file del profilo non sono interessati dal problema!</value>
   <data name="TheProcessCanTakeUpSomeTimeAndResources" xml:space="preserve">
     <value>Il processo può richiedere del tempo e delle risorse (CPU / RAM).</value>
   </data>
-  <data name="TheSettingsLocationIsNotAffected" xml:space="preserve">
-    <value>I file delle impostazioni non sono interessati dal problema!</value>
-  </data>
   <data name="TimeoutOnSNMPQuery" xml:space="preserve">
     <value>Timeout sulla query SNMP. 
 Forse l'host non è raggiungibile oppure la community/password è sbagliata.</value>
-  </data>
-  <data name="TimeoutWhenQueryingDNSServerMessage" xml:space="preserve">
-    <value>Time out durante l'interrogazione del server DNS con l'indirizzo IP "{0}"</value>
   </data>
   <data name="Timestamp" xml:space="preserve">
     <value>Data/ora</value>
@@ -1285,12 +1124,6 @@ Forse l'host non è raggiungibile oppure la community/password è sbagliata.</va
   <data name="UseCustomDNSSuffix" xml:space="preserve">
     <value>Usa suffisso DNS personalizzato</value>
   </data>
-  <data name="UseResolverCache" xml:space="preserve">
-    <value>Usa la cache del resolver</value>
-  </data>
-  <data name="UserInterfaceLocked" xml:space="preserve">
-    <value>Interfaccia utente bloccata!</value>
-  </data>
   <data name="Username" xml:space="preserve">
     <value>Utente</value>
   </data>
@@ -1311,9 +1144,6 @@ Forse l'host non è raggiungibile oppure la community/password è sbagliata.</va
   </data>
   <data name="WrongPasswordDecryptionFailedMessage" xml:space="preserve">
     <value>Impossibile decifrare il file profilo con la password specificata.</value>
-  </data>
-  <data name="WrongPasswordMessage" xml:space="preserve">
-    <value>La password inserita non è corretta.</value>
   </data>
   <data name="AddDots" xml:space="preserve">
     <value>Aggiungi...</value>
@@ -1382,14 +1212,8 @@ Forse l'host non è raggiungibile oppure la community/password è sbagliata.</va
   <data name="Continue" xml:space="preserve">
     <value>Continua</value>
   </data>
-  <data name="CustomColon" xml:space="preserve">
-    <value>Personalizzato:</value>
-  </data>
   <data name="Cut" xml:space="preserve">
     <value>Taglia</value>
-  </data>
-  <data name="DecryptAndLoadDots" xml:space="preserve">
-    <value>Decripta e carica...</value>
   </data>
   <data name="Delete" xml:space="preserve">
     <value>Elimina</value>
@@ -1400,29 +1224,17 @@ Forse l'host non è raggiungibile oppure la community/password è sbagliata.</va
   <data name="EnterLocationDots" xml:space="preserve">
     <value>Inserisci percorso...</value>
   </data>
-  <data name="Everything" xml:space="preserve">
-    <value>Tutto</value>
-  </data>
-  <data name="FilterDots" xml:space="preserve">
-    <value>Filtro...</value>
-  </data>
   <data name="FlushDNSCache" xml:space="preserve">
     <value>Svuota la cache DNS</value>
   </data>
   <data name="FlushDNSCacheSuccessfully" xml:space="preserve">
     <value>Cache DNS svuotata</value>
   </data>
-  <data name="HelpMessage_Credentials" xml:space="preserve">
-    <value>Decodifica e carica le credenziali per selezionarle.</value>
-  </data>
   <data name="HelpMessage_ParameterHelp" xml:space="preserve">
     <value>Visualizza questa finestra.</value>
   </data>
   <data name="HelpMessage_ParameterResetSettings" xml:space="preserve">
     <value>Ripristina tutte le impostazioni dell'applicazione</value>
-  </data>
-  <data name="HelpMessage_PasswordNotDisplayedCanBeOverwritten" xml:space="preserve">
-    <value>La password non viene visualizzata durante la modifica, ma può essere sovrascritta.</value>
   </data>
   <data name="HelpMessage_RDPAuthenticationLevel" xml:space="preserve">
     <value>[0] Se l'autenticazione del server fallisce, eseguire la connessione al computer senza preavviso.
@@ -1438,14 +1250,8 @@ Cerca per tag con "tag = xxx".</value>
   <data name="TimeUnit_Hour" xml:space="preserve">
     <value>Ora/e</value>
   </data>
-  <data name="LocationOfTheImport" xml:space="preserve">
-    <value>Percorso/nome file da importare file importazione...</value>
-  </data>
   <data name="TimeUnit_Minute" xml:space="preserve">
     <value>Minuto/i</value>
-  </data>
-  <data name="MoveAndRestart" xml:space="preserve">
-    <value>Sposta e riavvia</value>
   </data>
   <data name="NetworkConnectionsDots" xml:space="preserve">
     <value>Connessioni di rete...</value>
@@ -1483,9 +1289,6 @@ Cerca per tag con "tag = xxx".</value>
   <data name="Refresh" xml:space="preserve">
     <value>Aggiorna</value>
   </data>
-  <data name="RestartNow" xml:space="preserve">
-    <value>Riavvia</value>
-  </data>
   <data name="Save" xml:space="preserve">
     <value>Salva</value>
   </data>
@@ -1497,9 +1300,6 @@ Cerca per tag con "tag = xxx".</value>
   </data>
   <data name="Send" xml:space="preserve">
     <value>Invia</value>
-  </data>
-  <data name="SetMasterPasswordDots" xml:space="preserve">
-    <value>Imposta password globale...</value>
   </data>
   <data name="ShowLocalLicenses" xml:space="preserve">
     <value>Visualizza licenze locali</value>
@@ -1543,9 +1343,6 @@ Cerca per tag con "tag = xxx".</value>
   <data name="Listeners" xml:space="preserve">
     <value>Ascoltatori</value>
   </data>
-  <data name="Amber" xml:space="preserve">
-    <value>Ambra</value>
-  </data>
   <data name="Appearance" xml:space="preserve">
     <value>Aspetto</value>
   </data>
@@ -1563,24 +1360,6 @@ Cerca per tag con "tag = xxx".</value>
   </data>
   <data name="Blue" xml:space="preserve">
     <value>Blu</value>
-  </data>
-  <data name="Brown" xml:space="preserve">
-    <value>Marrone</value>
-  </data>
-  <data name="Cobalt" xml:space="preserve">
-    <value>Cobalto</value>
-  </data>
-  <data name="Crimson" xml:space="preserve">
-    <value>Rosso sangue</value>
-  </data>
-  <data name="Cyan" xml:space="preserve">
-    <value>Ciano</value>
-  </data>
-  <data name="Emerald" xml:space="preserve">
-    <value>Smeraldo</value>
-  </data>
-  <data name="EnterOneOrMoreValidIPAddresses" xml:space="preserve">
-    <value>Inserisci uno o più indirizzi IP validi!</value>
   </data>
   <data name="EnterValidBaud" xml:space="preserve">
     <value>Inserisci un valore baud valido!</value>
@@ -1612,9 +1391,6 @@ Cerca per tag con "tag = xxx".</value>
   <data name="Green" xml:space="preserve">
     <value>Verde</value>
   </data>
-  <data name="ImportExport" xml:space="preserve">
-    <value>Imposta/esporta</value>
-  </data>
   <data name="Indigo" xml:space="preserve">
     <value>Indaco</value>
   </data>
@@ -1642,35 +1418,14 @@ Cerca per tag con "tag = xxx".</value>
   <data name="IPStatus_TtlExpired" xml:space="preserve">
     <value>TTL scaduto in transito.</value>
   </data>
-  <data name="KeyMustHave8CharactersOrMore" xml:space="preserve">
-    <value>La chiave deve contenere almeno 8 caratteri!</value>
-  </data>
   <data name="Lime" xml:space="preserve">
     <value>Lime</value>
   </data>
   <data name="Live" xml:space="preserve">
     <value>Live</value>
   </data>
-  <data name="Magenta" xml:space="preserve">
-    <value>Magenta</value>
-  </data>
-  <data name="Mauve" xml:space="preserve">
-    <value>Malva</value>
-  </data>
-  <data name="Olive" xml:space="preserve">
-    <value>Oliva</value>
-  </data>
   <data name="OnlyNumbersCanBeEntered" xml:space="preserve">
     <value>Si possono inserire solo numeri!</value>
-  </data>
-  <data name="Orange" xml:space="preserve">
-    <value>Arancione</value>
-  </data>
-  <data name="Pink" xml:space="preserve">
-    <value>Rosa</value>
-  </data>
-  <data name="Purple" xml:space="preserve">
-    <value>Viola</value>
   </data>
   <data name="Red" xml:space="preserve">
     <value>Rosso</value>
@@ -1818,17 +1573,11 @@ Il nome di dominio della parte di autenticazione potrebbe essere errato, il domi
   <data name="RemoteDesktopDisconnectReason_WinsockSendFailed" xml:space="preserve">
     <value>Chiamata di invio Windows Sockets non riuscita.</value>
   </data>
-  <data name="Sienna" xml:space="preserve">
-    <value>Sienna</value>
-  </data>
   <data name="SpacesAreNotAllowed" xml:space="preserve">
     <value>Gli spazi non sono ammessi!</value>
   </data>
   <data name="Steel" xml:space="preserve">
     <value>Acciaio</value>
-  </data>
-  <data name="Taupe" xml:space="preserve">
-    <value>Tortora</value>
   </data>
   <data name="TcpState_Closed" xml:space="preserve">
     <value>Chiuso</value>
@@ -1872,35 +1621,17 @@ Il nome di dominio della parte di autenticazione potrebbe essere errato, il domi
   <data name="Teal" xml:space="preserve">
     <value>Verde acqua</value>
   </data>
-  <data name="Violet" xml:space="preserve">
-    <value>Violetto</value>
-  </data>
   <data name="White" xml:space="preserve">
     <value>Bianco</value>
   </data>
   <data name="Yellow" xml:space="preserve">
     <value>Giallo</value>
   </data>
-  <data name="ProfileWithThisNameAlreadyExists" xml:space="preserve">
-    <value>Esiste già un profilo con questo nome!</value>
-  </data>
   <data name="PortState_Closed" xml:space="preserve">
     <value>Chiuso</value>
   </data>
   <data name="PortState_Open" xml:space="preserve">
     <value>Aperto</value>
-  </data>
-  <data name="AtLeastOneApplicationMustBeVisible" xml:space="preserve">
-    <value>Deve essere visibile almeno un'applicazione!</value>
-  </data>
-  <data name="HiddenApplications" xml:space="preserve">
-    <value>Applicazioni nascoste</value>
-  </data>
-  <data name="VisibleApplications" xml:space="preserve">
-    <value>Applicazioni visibili</value>
-  </data>
-  <data name="VisibleApplicationsInTheBar" xml:space="preserve">
-    <value>Applicazioni visibili nella barra:</value>
   </data>
   <data name="Whois" xml:space="preserve">
     <value>Whois</value>
@@ -1917,9 +1648,6 @@ Il nome di dominio della parte di autenticazione potrebbe essere errato, il domi
   <data name="WhoisServerNotFoundForTheDomain" xml:space="preserve">
     <value>Server Whois non trovato per il dominio: "{0}"</value>
   </data>
-  <data name="Routing" xml:space="preserve">
-    <value>Routing</value>
-  </data>
   <data name="Release" xml:space="preserve">
     <value>Rilascia</value>
   </data>
@@ -1928,9 +1656,6 @@ Il nome di dominio della parte di autenticazione potrebbe essere errato, il domi
   </data>
   <data name="Renew" xml:space="preserve">
     <value>Rinnova</value>
-  </data>
-  <data name="WindowsDNSSettings" xml:space="preserve">
-    <value>Impostazioni DNS di Windows</value>
   </data>
   <data name="DeleteDNSServer" xml:space="preserve">
     <value>Rimuovi server DNS</value>
@@ -1943,9 +1668,6 @@ Il nome di dominio della parte di autenticazione potrebbe essere errato, il domi
   </data>
   <data name="EditDNSServer" xml:space="preserve">
     <value>Modifica server DNS</value>
-  </data>
-  <data name="DNSServerWithThisNameAlreadyExists" xml:space="preserve">
-    <value>Esiste già un server DNS con questo nome!</value>
   </data>
   <data name="RestartSession" xml:space="preserve">
     <value>Riavvia sessione</value>
@@ -1977,9 +1699,6 @@ Il nome di dominio della parte di autenticazione potrebbe essere errato, il domi
   <data name="ExportSelected" xml:space="preserve">
     <value>Esporta selezionati</value>
   </data>
-  <data name="LocationDots" xml:space="preserve">
-    <value>Percorso...</value>
-  </data>
   <data name="File" xml:space="preserve">
     <value>File</value>
   </data>
@@ -2002,17 +1721,11 @@ Per ulteriori dettagli visualizza il messaggio di errore:</value>
   <data name="Design" xml:space="preserve">
     <value>Design</value>
   </data>
-  <data name="HighlightTimeouts" xml:space="preserve">
-    <value>Evidenzia i timeout</value>
-  </data>
   <data name="EnterSubnetsToCreateAWideSubnet" xml:space="preserve">
     <value>Per creare un sottorete ampia inserisci le sottoreti...</value>
   </data>
   <data name="WideSubnet" xml:space="preserve">
     <value>Sottorete ampia</value>
-  </data>
-  <data name="AddTabDots" xml:space="preserve">
-    <value>Aggiungi scheda...</value>
   </data>
   <data name="AddIPv4AddressDots" xml:space="preserve">
     <value>Aggiungi indirizzo IPv4...</value>
@@ -2050,9 +1763,6 @@ Per ulteriori dettagli visualizza il messaggio di errore:</value>
   <data name="OverrideDefaultSettings" xml:space="preserve">
     <value>Sovrascrivi impostazioni predefinite</value>
   </data>
-  <data name="ResolveIPv4AddressForThisHost" xml:space="preserve">
-    <value>Risolvi l'indirizzo IPv4 per questo host</value>
-  </data>
   <data name="Hide" xml:space="preserve">
     <value>Nascondi</value>
   </data>
@@ -2089,9 +1799,6 @@ Le modifiche a questo valore avranno effetto dopo il riavvio dell'applicazione.<
   </data>
   <data name="RunBackgroundJobEveryXMinute" xml:space="preserve">
     <value>Esegui le attività in background ogni x minuti</value>
-  </data>
-  <data name="YourSystemOSIsIncompatibleWithTheLatestRelease" xml:space="preserve">
-    <value>Il sistema operativo non è compatibile con l'ultima versione!</value>
   </data>
   <data name="Dashboard" xml:space="preserve">
     <value>Pannello di controllo</value>
@@ -2150,72 +1857,14 @@ Se il ping e il controllo dell'indirizzo IP pubblico sono disabilitati, verrà u
   <data name="Internet" xml:space="preserve">
     <value>Internet</value>
   </data>
-  <data name="CheckNetworkAdapterConfigurationAndDNSServerConfigurationMessage" xml:space="preserve">
-    <value>Verifica la configurazione della scheda di rete (DNS) e se il server DNS è configurato correttamente.</value>
-  </data>
-  <data name="CheckNetworkAdapterConfigurationAndNetworkConnectionMessage" xml:space="preserve">
-    <value>Controlla la configurazione della scheda di rete (DHCP, IP statico) e se sei connesso ad una rete.</value>
-  </data>
-  <data name="CouldNotDetectGatewayIPAddressMessage" xml:space="preserve">
-    <value>Impossibile rilevare l'indirizzo IP del gateway!</value>
-  </data>
   <data name="CouldNotDetectLocalIPAddressMessage" xml:space="preserve">
     <value>Impossibile rilevare l'indirizzo IP locale!</value>
-  </data>
-  <data name="CouldNotGetPublicIPAddressFromXXXMessage" xml:space="preserve">
-    <value>Impossibile ottenere l'indirizzo IP pubblico tramite WebRequest (http / https) da "{0}"!
-Controlla la connessione di rete (firewall, proxy, ecc.).</value>
-  </data>
-  <data name="NoADNSRecordsResolvedForXXXMessage" xml:space="preserve">
-    <value>Nessun record DNS A risolto per "{0}"!</value>
-  </data>
-  <data name="NoPTRDNSRecordResolvedForXXXMessage" xml:space="preserve">
-    <value>Nessun record DNS PTR risolto per "{0}"!</value>
-  </data>
-  <data name="XADNSRecordsResolvedForXXXMessage" xml:space="preserve">
-    <value>"{0}" record DNS A risolti per "{1}"!</value>
-  </data>
-  <data name="PTRDNSRecordResolvedForXXXMessage" xml:space="preserve">
-    <value>Record DNS PTR risolti per "{0}"!</value>
-  </data>
-  <data name="GotXXXAsPublicIPAddressFromXXXMessage" xml:space="preserve">
-    <value>Ottenuto "{0}" come indirizzo IP pubblico da "{1}"!</value>
-  </data>
-  <data name="ResolvedXXXAsHostnameForIPAddressXXXMessage" xml:space="preserve">
-    <value>Risolto "{0}" come nome host per l'indirizzo IP "{1}"!</value>
-  </data>
-  <data name="PublicIPAddressCheckIsDisabled" xml:space="preserve">
-    <value>Il controllo dell'indirizzo IP pubblico è disabilitato!</value>
-  </data>
-  <data name="TCPIPStackIsAvailableMessage" xml:space="preserve">
-    <value>Stack TCP/IP disponibile. 
-"{0}" raggiungibile via ICMP!</value>
-  </data>
-  <data name="TCPIPStackIsNotAvailableMessage" xml:space="preserve">
-    <value>Stack TCP/IP non disponibile. 
-"{0}" non raggiungibile via ICMP!</value>
-  </data>
-  <data name="XXXDetectedAsGatewayIPAddress" xml:space="preserve">
-    <value>"{0}" rilevato come indirizzo IP gateway!</value>
-  </data>
-  <data name="XXXDetectedAsLocalIPAddressMessage" xml:space="preserve">
-    <value>"{0}" rilevato come indirizzo IP locale!</value>
-  </data>
-  <data name="XXXIsNotReachableViaICMPMessage" xml:space="preserve">
-    <value>"{0}" non è raggiungibile tramite ICMP!</value>
-  </data>
-  <data name="XXXIsReachableViaICMPMessage" xml:space="preserve">
-    <value>"{0}" è raggiungibile tramite ICMP!</value>
   </data>
   <data name="UseCustomIPv4AddressAPI" xml:space="preserve">
     <value>Usa API indirizzo IPv4 personalizzato</value>
   </data>
   <data name="HelpMessage_CustomPublicIPv4AddressAPI" xml:space="preserve">
     <value>URL di un servizio web che può essere raggiunto tramite http o https e restituisce come risposta un indirizzo IPv4, ad esempio "xx. xx. xx. xx" (testo normale o oggetto JSON con l'indirizzo come valore stringa).</value>
-  </data>
-  <data name="CouldNotParsePublicIPAddressFromXXXMessage" xml:space="preserve">
-    <value>Impossibile analizzare l'indirizzo IP pubblico da "{0}"!
-Prova un altro servizio o usa quello predefinito...</value>
   </data>
   <data name="CouldNotConnectToXXXMessage" xml:space="preserve">
     <value>Impossibile connettersi a "{0}"!</value>
@@ -2397,18 +2046,6 @@ Prova un altro servizio o usa quello predefinito...</value>
   <data name="CouldNotDetectSubnetmask" xml:space="preserve">
     <value>Impossibile rilevare la maschera di sottorete!</value>
   </data>
-  <data name="DetectingNetworkDots" xml:space="preserve">
-    <value>Rilevamento rete ...</value>
-  </data>
-  <data name="ClosingInXSecondsDots" xml:space="preserve">
-    <value>Chiusura tra {0} secondi...</value>
-  </data>
-  <data name="NetworkUnavailable" xml:space="preserve">
-    <value>Rete non disponibile</value>
-  </data>
-  <data name="IPAddressToDetectLocalIPAddressBasedOnRouting" xml:space="preserve">
-    <value>Indirizzo IP per rilevare l'indirizzo IP locale in base al routing</value>
-  </data>
   <data name="ShowStatusWindowOnNetworkChange" xml:space="preserve">
     <value>Visualizza la finestra di stato al cambio della rete</value>
   </data>
@@ -2451,23 +2088,11 @@ Prova un altro servizio o usa quello predefinito...</value>
   <data name="SignalStrength" xml:space="preserve">
     <value>Livello segnale</value>
   </data>
-  <data name="CurrentDownloadSpeed" xml:space="preserve">
-    <value>Velocità download attuale</value>
-  </data>
-  <data name="CurrentUploadSpeed" xml:space="preserve">
-    <value>Velocità upload attuale</value>
-  </data>
   <data name="MeasuredTime" xml:space="preserve">
     <value>Tempo misurato</value>
   </data>
   <data name="NetworkUsage" xml:space="preserve">
     <value>Uso rete</value>
-  </data>
-  <data name="TotalDownload" xml:space="preserve">
-    <value>Totale downlod</value>
-  </data>
-  <data name="TotalUpload" xml:space="preserve">
-    <value>Totale upload</value>
   </data>
   <data name="Retries" xml:space="preserve">
     <value>Ritentativi</value>
@@ -2504,9 +2129,6 @@ Prova un altro servizio o usa quello predefinito...</value>
   </data>
   <data name="Uptime" xml:space="preserve">
     <value>Tempo attività</value>
-  </data>
-  <data name="ShowErrorMessage" xml:space="preserve">
-    <value>Visualizza messaggio errore</value>
   </data>
   <data name="PingMonitor" xml:space="preserve">
     <value>Monitor ping</value>
@@ -2553,20 +2175,6 @@ Prova un altro servizio o usa quello predefinito...</value>
   <data name="NotificationDurationInSeconds" xml:space="preserve">
     <value>Durata visualizzazione (secondi)</value>
   </data>
-  <data name="TheApplicationWillBeRestarted" xml:space="preserve">
-    <value>L'applicazione verrà riavviata...</value>
-  </data>
-  <data name="ClouldNotExportFileSeeErrorMessageXX" xml:space="preserve">
-    <value>Impossibile esportare il file!
-Vedi messaggio errore: "{0}"</value>
-  </data>
-  <data name="FileExportedToXX" xml:space="preserve">
-    <value>File esportato in "{0}"&gt;</value>
-  </data>
-  <data name="ClouldNotImportFileSeeErrorMessageXX" xml:space="preserve">
-    <value>Impossibile importare il file!
-Vedi messaggio errore: "{0}"</value>
-  </data>
   <data name="LocationCannotBeChangedInThePortableVersion" xml:space="preserve">
     <value>Nella versione portatile il percorso non può essere modificato!</value>
   </data>
@@ -2602,15 +2210,6 @@ Vedi messaggio errore: "{0}"</value>
   </data>
   <data name="DeleteProfileFile" xml:space="preserve">
     <value>Elimina file profilo</value>
-  </data>
-  <data name="ResetProfilesMessage" xml:space="preserve">
-    <value>Tutti profili in questo file profilo verranno permanentemente eliminati!</value>
-  </data>
-  <data name="Patch" xml:space="preserve">
-    <value>Patch</value>
-  </data>
-  <data name="RestartTheApplicationToChangeTheLanguage" xml:space="preserve">
-    <value>Per applicare la modifica della lingua riavvia l'applicazione</value>
   </data>
   <data name="CurrentlyDownloaded" xml:space="preserve">
     <value>Attualmente downloadati</value>
@@ -2686,9 +2285,6 @@ Vedi messaggio errore: "{0}"</value>
   </data>
   <data name="Browser" xml:space="preserve">
     <value>Browser</value>
-  </data>
-  <data name="WebViewControlCertificateIsInvalidMessage" xml:space="preserve">
-    <value>Il controllo WebView (Microsoft Edge) non può collegarsi al sito web con un certificato non valido!</value>
   </data>
   <data name="MicrosoftWindowsSDKContractsIsNotAvailable" xml:space="preserve">
     <value>Per questa funzione è richiesto Microsoft.Windows.SDK.Contracts che non è disponibile nel sistema (es. Windows Server)</value>
@@ -2921,9 +2517,6 @@ Vedi messaggio errore: "{0}"</value>
   <data name="PrivateKeyFile" xml:space="preserve">
     <value>File chiave privata</value>
   </data>
-  <data name="Preview" xml:space="preserve">
-    <value>Anteprima</value>
-  </data>
   <data name="PortProfiles" xml:space="preserve">
     <value>Profili porte</value>
   </data>
@@ -3013,9 +2606,6 @@ Segnala questo problema su Github.</value>
   </data>
   <data name="Merge" xml:space="preserve">
     <value>Unisci</value>
-  </data>
-  <data name="UseOther" xml:space="preserve">
-    <value>Usa altri</value>
   </data>
   <data name="Move" xml:space="preserve">
     <value>Sposta</value>
@@ -3176,9 +2766,6 @@ Questo limite è impostato dall'amministratore del server o dai criteri di rete.
   <data name="Migrate" xml:space="preserve">
     <value>Migra</value>
   </data>
-  <data name="ReportOnGitHub" xml:space="preserve">
-    <value>Segnala su GitHub</value>
-  </data>
   <data name="Groups" xml:space="preserve">
     <value>Gruppi</value>
   </data>
@@ -3212,12 +2799,6 @@ Questo limite è impostato dall'amministratore del server o dai criteri di rete.
   <data name="ResetSettingsQuestion" xml:space="preserve">
     <value>Vuoi ripristinare le impostazioni?</value>
   </data>
-  <data name="SettingsResetExclamationMark" xml:space="preserve">
-    <value>Impostazioni ripristinate!</value>
-  </data>
-  <data name="InstanceId" xml:space="preserve">
-    <value>ID istanza</value>
-  </data>
   <data name="LocalConnection" xml:space="preserve">
     <value>Connessione locale</value>
   </data>
@@ -3233,23 +2814,11 @@ Questo limite è impostato dall'amministratore del server o dai criteri di rete.
   <data name="Region" xml:space="preserve">
     <value>Regione</value>
   </data>
-  <data name="ProfilesAndRegionsToSync" xml:space="preserve">
-    <value>Profili e regioni da sincronizzare</value>
-  </data>
-  <data name="DefaultProfile" xml:space="preserve">
-    <value>Profilo predefinito</value>
-  </data>
-  <data name="DefaultRegion" xml:space="preserve">
-    <value>Regione predefinita</value>
-  </data>
   <data name="GroupNameCannotStartWithX" xml:space="preserve">
     <value>Il nome gruppo non può iniziare con "{0}"!</value>
   </data>
   <data name="CheckForPreReleases" xml:space="preserve">
     <value>Controlla disponibilità pre-release</value>
-  </data>
-  <data name="SyncIsDisabled" xml:space="preserve">
-    <value>La sincronizzazione è disabilitata!</value>
   </data>
   <data name="Command" xml:space="preserve">
     <value>Comando</value>
@@ -3394,9 +2963,6 @@ Se l'opzione viene nuovamente disabilitata, i valori non verranno più modificat
   </data>
   <data name="EditSNTPServer" xml:space="preserve">
     <value>Modifica server SNTP</value>
-  </data>
-  <data name="SNTPServerWithThisNameAlreadyExists" xml:space="preserve">
-    <value>Esiste già un server SNTP con questo nome!</value>
   </data>
   <data name="EnterValidHostnameOrIPAddress" xml:space="preserve">
     <value>Inserisci un nome host valido (ad es. "server-01" o "esempio.com") o un indirizzo IP valido (ad es. 192.168.178.1)!</value>
@@ -3710,9 +3276,6 @@ Per assistenza contattare l'amministratore di rete.</value>
   <data name="EditOIDProfile" xml:space="preserve">
     <value>Modifica profilo OID</value>
   </data>
-  <data name="EnterPasswordDots" xml:space="preserve">
-    <value>Inserisci password...</value>
-  </data>
   <data name="AddTab" xml:space="preserve">
     <value>Aggiungi scheda</value>
   </data>
@@ -3840,9 +3403,6 @@ URL: http://ip-api.com/</value>
   <data name="HTTPStatusCode" xml:space="preserve">
     <value>Codice stato HTTP</value>
   </data>
-  <data name="Accen_Steel" xml:space="preserve">
-    <value>Acciaio</value>
-  </data>
   <data name="RateLimitReachedTryAgainInXSeconds" xml:space="preserve">
     <value>Raggiunto limite rapporto! 
 Riprova dentro {0} secondi...</value>
@@ -3950,9 +3510,6 @@ Riprova dentro {0} secondi...</value>
     <value>Non è possibile impostare l'host mentre vengono aggiunti altri host. 
 Attendi il completamento del processo e riprova.</value>
   </data>
-  <data name="NoMatchingCommands" xml:space="preserve">
-    <value>Nessun comando corrispondente!</value>
-  </data>
   <data name="RemoteHostname" xml:space="preserve">
     <value>Nome host remoto</value>
   </data>
@@ -3971,32 +3528,14 @@ Attendi il completamento del processo e riprova.</value>
   <data name="ComputerName" xml:space="preserve">
     <value>Nome computer</value>
   </data>
-  <data name="ConnectionState_Error" xml:space="preserve">
-    <value>Errore</value>
-  </data>
-  <data name="ConnectionState_OK" xml:space="preserve">
-    <value>OK</value>
-  </data>
-  <data name="ConnectionState_Warning" xml:space="preserve">
-    <value>Avviso</value>
-  </data>
   <data name="GroupDomain" xml:space="preserve">
     <value>Groppo/dominio</value>
-  </data>
-  <data name="NetBIOSReachable" xml:space="preserve">
-    <value>NetBIOS raggiungibile</value>
   </data>
   <data name="ScanForNetBIOS" xml:space="preserve">
     <value>Scansione per NetBIOS</value>
   </data>
   <data name="NetBIOSIsDisabled" xml:space="preserve">
     <value>La scansione NetBIOS è disabilitata!</value>
-  </data>
-  <data name="ResolveHostnameIsDisabled" xml:space="preserve">
-    <value>La risoluzione dei nomi host è disabilitata!</value>
-  </data>
-  <data name="ResolveMACAddressIsDisabled" xml:space="preserve">
-    <value>La risoluzione degli indirizzi MAC è disabilitata!</value>
   </data>
   <data name="CloseGroup" xml:space="preserve">
     <value>Chiudi gruppo</value>
@@ -4061,9 +3600,6 @@ Clic con il tasto destro per ulteriori opzioni.</value>
   <data name="Donate" xml:space="preserve">
     <value>Dona</value>
   </data>
-  <data name="ProfileFile" xml:space="preserve">
-    <value>Nome profilo</value>
-  </data>
   <data name="ApplicationName_HostsFileEditor" xml:space="preserve">
     <value>Editor file hosts</value>
   </data>
@@ -4094,9 +3630,6 @@ La modifica del file hosta richiede diritti elevati!</value>
   </data>
   <data name="DisableEntry" xml:space="preserve">
     <value>Disabilita voce</value>
-  </data>
-  <data name="RefreshingDots" xml:space="preserve">
-    <value>Aggiornamento...</value>
   </data>
   <data name="ReloadedAtX" xml:space="preserve">
     <value>Ricaricato al {0}</value>
@@ -4309,17 +3842,7 @@ er migrare le impostazioni precedenti, se necessario, è possibile copiare il fi
   <data name="NetworkStatus" xml:space="preserve">
     <value>Stato rete</value>
   </data>
-  <data name="ActiveDirectoryImportFailed" xml:space="preserve">
-    <value>L'importazione da Active Directory è fallita.</value>
-  </data>
-  <data name="ActiveDirectoryImportOptions" xml:space="preserve">
-    <value>Opzioni</value>
-  </data>
 
-  <data name="ActiveDirectoryImportUsesCurrentCredentials" xml:space="preserve">
-    <value>Per leggere l'Active Directory usa le credenziali Windows attuali. 
-All'account deve essere consentito enumerare gli oggetti del computer nella base di ricerca (sotto struttura).</value>
-  </data>
   <data name="ActiveDirectorySearchBase" xml:space="preserve">
     <value>Base ricerca (DN)</value>
   </data>
@@ -4367,9 +3890,6 @@ All'account deve essere consentito enumerare gli oggetti del computer nella base
   </data>
   <data name="DeselectAll" xml:space="preserve">
     <value>Deseleziona tutto</value>
-  </data>
-  <data name="EnableFor" xml:space="preserve">
-    <value>Abilita per</value>
   </data>
   <data name="SkipAlreadyImported" xml:space="preserve">
     <value>Salta già importati</value>
@@ -4423,9 +3943,6 @@ All'account deve essere consentito enumerare gli oggetti del computer nella base
   </data>
   <data name="ImportComputersFromActiveDirectory" xml:space="preserve">
     <value>Importa computer da Active Directory</value>
-  </data>
-  <data name="ImportComputersFromActiveDirectoryDots" xml:space="preserve">
-    <value>Importa computer da Active Directory...</value>
   </data>
   <data name="ImportProfiles" xml:space="preserve">
     <value>Importa profili</value>
@@ -4987,9 +4504,6 @@ Per i dettagli consulta l'informativa sulla privacy di Cloudflare.</value>
   </data>
   <data name="ASNumbers" xml:space="preserve">
     <value>COME numeri</value>
-  </data>
-  <data name="RDAPDots" xml:space="preserve">
-    <value>RDAP...</value>
   </data>
   <data name="RDAPXIsNotARegisteredDomainShowingY" xml:space="preserve">
     <value>'{0}' non è un dominio registrato, visualizzando i dati di registrazione di '{1}'.</value>

@@ -66,8 +66,8 @@ Reference: `HostsFileEditorViewModel`, `FirewallViewModel`.
   (the reload overwrites the status message). Reference: `FirewallViewModel.ModifyRulesAsync`.
 - Batch actions check that all selected items still exist before changing anything; items that are already
   in the target state are not rewritten when that would change formatting (hosts file).
-- Refresh shows `RefreshingDots` → `ReloadedAtX`, with `GlobalStaticConfiguration.ApplicationUIRefreshInterval`
-  delay for manual refreshes.
+- Refresh status in the header: `RefreshStatusControl` (the refresh icon spins while refreshing, then `ReloadedAtX`),
+  with `GlobalStaticConfiguration.ApplicationUIRefreshInterval` delay for manual refreshes.
 - Initial load: the grid is replaced by a centered `ProgressRing` (`ProgressRingLarge`) with a `*Dots`
   text below it (`IsLoading`, only for the first load). Later refreshes (after an action, F5, a changed setting)
   keep the list visible and only show the status bar indicator. Reference: `WiFiView.xaml`, `FirewallView.xaml`.
