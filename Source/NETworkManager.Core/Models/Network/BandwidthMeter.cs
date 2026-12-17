@@ -4,11 +4,14 @@ using System.Linq;
 using System.Net.NetworkInformation;
 using System.Threading;
 using System.Threading.Tasks;
+using log4net;
 
 namespace NETworkManager.Models.Network;
 
 public class BandwidthMeter
 {
+    private static readonly ILog Log = LogManager.GetLogger(typeof(BandwidthMeter));
+
     #region Constructor
 
     public BandwidthMeter(string id)
@@ -50,6 +53,7 @@ public class BandwidthMeter
     private long _previousBytesSent;
     private long _previousBytesReceived;
     private bool _canUpdate; // Collect initial data for correct calculation
+    private bool _errorLogged;
 
     #endregion
 
@@ -82,7 +86,27 @@ public class BandwidthMeter
     {
         // Ends when the timer is disposed (Stop); a tick that was already queued is skipped
         while (await timer.WaitForNextTickAsync() && timer == _timer)
-            Update();
+        {
+            // An error must not end the loop: the meter would stay running (IsRunning) and never update or
+            // restart again. Skip the tick, seed the baseline again and log the error once until it works again.
+            try
+            {
+                Update();
+
+                _errorLogged = false;
+            }
+            catch (Exception ex)
+            {
+                _networkInterface = null;
+                _canUpdate = false;
+
+                if (_errorLogged)
+                    continue;
+
+                Log.Error("Error while updating the bandwidth meter.", ex);
+                _errorLogged = true;
+            }
+        }
     }
 
     public void Stop()
