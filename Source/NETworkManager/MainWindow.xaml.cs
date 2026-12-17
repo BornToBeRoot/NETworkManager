@@ -1359,8 +1359,6 @@ public sealed partial class MainWindow : INotifyPropertyChanged
             // Enable profile management after successfully loading the profiles
             ConfigurationManager.Current.ProfileManagerShowUnlock = false;
             ConfigurationManager.Current.ProfileManagerIsEnabled = true;
-
-            OnProfilesLoaded(SelectedApplication.Name);
         }
         catch (CryptographicException)
         {
@@ -1379,22 +1377,6 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
             ConfigurationManager.OnDialogClose();
         }
-    }
-
-    /// <summary>
-    ///   Called after profiles are loaded (e.g. to load dynamic profiles once the profile file is decrypted).
-    /// </summary>
-    /// <param name="name">Name of the currently selected application, used to perform application-specific actions after loading.</param>
-    private void OnProfilesLoaded(ApplicationName name)
-    {
-        /*
-        switch (name)
-        {
-            case ApplicationName.XXX:
-                // Do stuff...
-                break;
-        }
-        */
     }
 
     /// <summary>

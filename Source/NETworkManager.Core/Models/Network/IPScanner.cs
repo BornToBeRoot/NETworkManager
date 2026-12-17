@@ -282,7 +282,7 @@ public sealed class IPScanner(IPScannerOptions options)
             : null;
 
         var portScanTask = options.PortScanEnabled
-            ? PortScanAsync(ipAddress, portScanParallelOptions, () => portAnswered.TrySetResult(), cancellationToken)
+            ? PortScanAsync(ipAddress, portScanParallelOptions, () => portAnswered.TrySetResult())
             : Task.FromResult(new List<PortInfo>());
 
         // NetBIOS only exists over IPv4 - an IPv6 host would never answer and wait for the timeout
@@ -1111,9 +1111,8 @@ public sealed class IPScanner(IPScannerOptions options)
     /// <param name="ipAddress">IP address of the host.</param>
     /// <param name="parallelOptions">Options for the concurrent port probes.</param>
     /// <param name="onAnswer">Called when a port answered (open or refused), may be called multiple times.</param>
-    /// <param name="cancellationToken">Token to monitor for cancellation requests.</param>
     private async Task<List<PortInfo>> PortScanAsync(IPAddress ipAddress, ParallelOptions parallelOptions,
-        Action onAnswer, CancellationToken cancellationToken)
+        Action onAnswer)
     {
         ConcurrentBag<PortInfo> results = [];
 

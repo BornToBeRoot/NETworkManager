@@ -849,7 +849,7 @@ public static class ProfileDialogManager
             CloseChild();
 
             ProfileManager.ReplaceGroup(group, ParseGroupInfo(instance));
-        }, _ => CloseChild(), ProfileManager.GetGroupNames(), GroupEditMode.Edit, group);
+        }, _ => CloseChild(), ProfileManager.GetGroupNames(), group);
 
         childWindow.Title = Strings.EditGroup;
 

@@ -1752,7 +1752,7 @@ public class GroupViewModel : ViewModelBase
     #region Constructor
 
     public GroupViewModel(Action<GroupViewModel> saveCommand, Action<GroupViewModel> cancelHandler,
-        IReadOnlyCollection<string> groups, GroupEditMode editMode = GroupEditMode.Add, GroupInfo group = null)
+        IReadOnlyCollection<string> groups, GroupInfo group = null)
     {
         // Load the view
         GroupViews = new CollectionViewSource { Source = GroupViewManager.List }.View;
