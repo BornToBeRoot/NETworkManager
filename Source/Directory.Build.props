@@ -7,4 +7,23 @@
              Monitor hosts) -->
         <WarningsAsErrors>$(WarningsAsErrors);CS0108;CS0114</WarningsAsErrors>
     </PropertyGroup>
+
+    <!-- Projects of NETworkManager (not Dragablz or the WiX setup) -->
+    <PropertyGroup Condition="'$(MSBuildProjectExtension)' == '.csproj' And $(MSBuildProjectName.StartsWith('NETworkManager'))">
+        <!-- Windows SDK version as TargetPlatformVersion instead of in the TFM (net10.0-windows10.0.22621.0), otherwise
+             Dependabot can't update the NuGet packages (https://github.com/dependabot/dependabot-core/issues/13278) -->
+        <TargetFramework>net10.0-windows</TargetFramework>
+        <TargetPlatformIdentifier>Windows</TargetPlatformIdentifier>
+        <TargetPlatformVersion>10.0.22621.0</TargetPlatformVersion>
+    </PropertyGroup>
+
+    <!-- Application and libraries (not the tests): version from GlobalAssemblyInfo.cs -->
+    <PropertyGroup Condition="'$(MSBuildProjectExtension)' == '.csproj' And $(MSBuildProjectName.StartsWith('NETworkManager')) And '$(MSBuildProjectName)' != 'NETworkManager.Tests'">
+        <SelfContained>false</SelfContained>
+        <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+        <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(MSBuildProjectExtension)' == '.csproj' And $(MSBuildProjectName.StartsWith('NETworkManager')) And '$(MSBuildProjectName)' != 'NETworkManager.Tests'">
+        <Compile Include="$(MSBuildThisFileDirectory)GlobalAssemblyInfo.cs" Link="Properties\GlobalAssemblyInfo.cs" />
+    </ItemGroup>
 </Project>

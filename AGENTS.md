@@ -54,8 +54,9 @@ WinGet, Evergreen.
   couldn't be compiled, and list what must be tested on Windows.
 - Prerequisites: .NET 10 SDK (version pinned in `Source/global.json`, updated by Dependabot), Visual Studio 2026 with
   `.NET desktop development` and `Universal Windows Platform development` (or Rider + the UWP workload).
-- Target `net10.0-windows`, `TargetPlatformVersion` `10.0.22621.0` (not in the TFM - otherwise Dependabot can't update
-  the NuGet packages), runtime identifiers `win-x64` / `win-arm64`. `Source/Directory.Build.props`: CS0108 / CS0114 (a
+- `Source/Directory.Build.props`: target `net10.0-windows`, `TargetPlatformVersion` `10.0.22621.0` (not in the TFM -
+  otherwise Dependabot can't update the NuGet packages), the version from `GlobalAssemblyInfo.cs`; runtime identifiers
+  `win-x64` / `win-arm64` (application). Also in `Directory.Build.props`: CS0108 / CS0114 (a
   member hiding an inherited one) are errors - WPF binds by name, a hiding property silently replaces e.g.
   `ProfileSearch` of `ProfileHostViewModelBase`.
 - Line endings: `.gitattributes` normalizes to LF in the repository (`* text=auto`).
