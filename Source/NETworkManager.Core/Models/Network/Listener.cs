@@ -23,11 +23,6 @@ public class Listener
         return list;
     }
 
-    public static Task<List<ListenerInfo>> GetActiveTcpListenersAsync()
-    {
-        return Task.Run(() => GetActiveTcpListeners());
-    }
-
     public static List<ListenerInfo> GetActiveTcpListeners()
     {
         var list = new List<ListenerInfo>();
@@ -36,11 +31,6 @@ public class Listener
             list.Add(new ListenerInfo(TransportProtocol.Tcp, ipEndPoint.Address, ipEndPoint.Port));
 
         return list;
-    }
-
-    public static Task<List<ListenerInfo>> GetActiveUdpListenersAsync()
-    {
-        return Task.Run(() => GetActiveUdpListeners());
     }
 
     public static List<ListenerInfo> GetActiveUdpListeners()

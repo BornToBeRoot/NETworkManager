@@ -63,15 +63,4 @@ public static class FileSizeConverter
         // Return formatted number with suffix
         return readable.ToString("0.## ") + suffix;
     }
-
-    /// <summary>
-    ///     Method to convert speed as bytes to human readable string.
-    /// </summary>
-    /// <param name="i">Bytes as <see cref="long" />.</param>
-    /// <param name="suffix">Suffix which is appended to the converted bytes.</param>
-    /// <returns>Speed as human readable <see cref="string" />.</returns>
-    public static string GetBytesSpeedReadable(long i, string suffix)
-    {
-        return GetBytesReadable(i) + suffix;
-    }
 }

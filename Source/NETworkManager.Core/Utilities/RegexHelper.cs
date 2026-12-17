@@ -44,13 +44,6 @@ public static partial class RegexHelper
     public static partial Regex IPv4AddressRegex();
 
     /// <summary>
-    /// Provides a compiled regular expression that matches valid IPv4 addresses within input text like "192.168.178.0".
-    /// </summary>    
-    /// <returns>A <see cref="Regex"/> instance that can be used to extract IPv4 addresses from strings.</returns>
-    [GeneratedRegex(IPv4AddressValues)]
-    public static partial Regex IPv4AddressExtractRegex();
-
-    /// <summary>
     /// Represents a regular expression pattern that matches valid shorthand IPv4 address ranges like
     /// "192.168.178.1-100" (base IP + last octet range).
     /// </summary>

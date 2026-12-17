@@ -235,49 +235,6 @@ public class DNSClient : SingletonBase<DNSClient>
     }
 
     /// <summary>
-    ///     Resolve a CNAME from a hostname or FQDN.
-    /// </summary>
-    /// <param name="query">Hostname or FQDN as string like "example.com".</param>
-    /// <returns>CNAME of the host.</returns>
-    public async Task<DNSClientResultString> ResolveCnameAsync(string query)
-    {
-        if (!_isConfigured)
-            throw new DNSClientNotConfiguredException(NotConfiguredMessage);
-
-        try
-        {
-            var result = await _state.Client.QueryAsync(query, QueryType.CNAME);
-
-            // Pass the error we got from the lookup client (dns server).
-            // NXDOMAIN is not a real failure like a timeout - flag it via IsNotFound so callers can
-            // treat it as "no record". SERVFAIL/REFUSED are not included here: for a forward lookup
-            // they mean the resolver actually failed or refused the query, not "record does not exist".
-            if (result.HasError)
-                return new DNSClientResultString(result.HasError, result.ErrorMessage, $"{result.NameServer}")
-                { IsNotFound = IsNotFoundResponseCode(result.Header.ResponseCode) };
-
-            // Validate result because of https://github.com/BornToBeRoot/NETworkManager/issues/1934
-            var record = result.Answers.CnameRecords().FirstOrDefault();
-
-            return record != null
-                ? new DNSClientResultString(record.CanonicalName, $"{result.NameServer}")
-                : new DNSClientResultString(true,
-                    $"CNAME for \"{query}\" could not be resolved and the DNS server did not return an error. Try to check your DNS server with: dig @{result.NameServer.Address} {query}",
-                    $"{result.NameServer}")
-                { IsNotFound = true };
-        }
-        catch (DnsResponseException ex)
-        {
-            return new DNSClientResultString(true, ex.Message);
-        }
-        catch (Exception ex)
-        {
-            Log.Error($"Error while resolving CNAME record (Query string is \"{query}\".", ex);
-            return new DNSClientResultString(true, ex.Message);
-        }
-    }
-
-    /// <summary>
     ///     Resolve a PTR for an IP address.
     /// </summary>
     /// <param name="ipAddress">IP address of the host.</param>

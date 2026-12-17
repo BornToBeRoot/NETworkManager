@@ -1117,33 +1117,6 @@ public static class ProfileManager
     #region Add, remove, replace group(s) and more.
 
     /// <summary>
-    ///     Method to add a list of <see cref="GroupInfo" /> to the loaded profile data.
-    /// </summary>
-    /// <param name="groups">List of groups as <see cref="GroupInfo" /> to add.</param>
-    /// <exception cref="ArgumentNullException">Thrown when groups collection is null.</exception>
-    private static void AddGroups(List<GroupInfo> groups, bool profilesChanged = true)
-    {
-        ArgumentNullException.ThrowIfNull(groups);
-
-        var skippedCount = 0;
-        foreach (var group in groups)
-        {
-            if (group is null)
-            {
-                skippedCount++;
-                continue;
-            }
-
-            LoadedProfileFileData.Groups.Add(group);
-        }
-
-        if (skippedCount > 0)
-            Log.Warn($"AddGroups skipped {skippedCount} null group(s) in collection.");
-
-        ProfilesUpdated(profilesChanged);
-    }
-
-    /// <summary>
     ///     Method to add a <see cref="GroupInfo" /> to the loaded profile data.
     /// </summary>
     /// <param name="group">Group as <see cref="GroupInfo" /> to add.</param>
@@ -1229,25 +1202,6 @@ public static class ProfileManager
     public static bool GroupExists(string name)
     {
         return LoadedProfileFileData.Groups.Any(group => group.Name == name);
-    }
-
-    /// <summary>
-    ///     Method checks if a group has profiles.
-    /// </summary>
-    /// <param name="name">Name of the group</param>
-    /// <returns>True if the group has no profiles.</returns>
-    /// <exception cref="ArgumentException">Thrown when name is null or empty.</exception>
-    /// <exception cref="InvalidOperationException">Thrown when group with specified name is not found.</exception>
-    public static bool IsGroupEmpty(string name)
-    {
-        ArgumentException.ThrowIfNullOrWhiteSpace(name);
-
-        var group = LoadedProfileFileData.Groups.FirstOrDefault(x => x.Name == name);
-
-        if (group == null)
-            throw new InvalidOperationException($"Group '{name}' not found.");
-
-        return group.Profiles.Count == 0;
     }
 
     #endregion
@@ -1364,28 +1318,6 @@ public static class ProfileManager
 
         // Before the lists are updated (they select the edited profile again, see GetCurrentProfile)
         ReplacedProfiles.AddOrUpdate(oldProfile, newProfile);
-
-        ProfilesUpdated();
-    }
-
-    /// <summary>
-    ///     Method to remove a profile from a group.
-    /// </summary>
-    /// <param name="profile">Profile as <see cref="ProfileInfo" /> to remove.</param>
-    /// <exception cref="ArgumentNullException">Thrown when profile is null.</exception>
-    /// <exception cref="ArgumentException">Thrown when profile.Group is null or empty.</exception>
-    /// <exception cref="InvalidOperationException">Thrown when profile's group is not found.</exception>
-    public static void RemoveProfile(ProfileInfo profile)
-    {
-        ArgumentNullException.ThrowIfNull(profile);
-        ArgumentException.ThrowIfNullOrWhiteSpace(profile.Group, nameof(profile));
-
-        var group = LoadedProfileFileData.Groups.FirstOrDefault(x => x.Name.Equals(profile.Group));
-
-        if (group == null)
-            throw new InvalidOperationException($"Group '{profile.Group}' not found.");
-
-        group.Profiles.Remove(profile);
 
         ProfilesUpdated();
     }

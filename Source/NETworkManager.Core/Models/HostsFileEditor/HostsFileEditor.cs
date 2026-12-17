@@ -175,16 +175,6 @@ public static class HostsFileEditor
     }
 
     /// <summary>
-    /// Enable a hosts file entry asynchronously.
-    /// </summary>
-    /// <param name="entry">Entry to enable.</param>
-    /// <returns><see cref="HostsFileEntryModifyResult.Success"/> if the entry was enabled successfully, otherwise an error result.</returns>
-    public static Task<HostsFileEntryModifyResult> EnableEntryAsync(HostsFileEntry entry)
-    {
-        return EnableEntriesAsync([entry]);
-    }
-
-    /// <summary>
     /// Disable multiple hosts file entries asynchronously.
     /// </summary>
     /// <param name="entries">Entries to disable.</param>
@@ -192,16 +182,6 @@ public static class HostsFileEditor
     public static Task<HostsFileEntryModifyResult> DisableEntriesAsync(IEnumerable<HostsFileEntry> entries)
     {
         return Task.Run(() => ModifyEntries(entries, e => new HostsFileEntry(false, e.IPAddress, e.Hostname, e.Comment)));
-    }
-
-    /// <summary>
-    /// Disable a hosts file entry asynchronously.
-    /// </summary>
-    /// <param name="entry">Entry to disable.</param>
-    /// <returns><see cref="HostsFileEntryModifyResult.Success"/> if the entry was disabled successfully, otherwise an error result.</returns>
-    public static Task<HostsFileEntryModifyResult> DisableEntryAsync(HostsFileEntry entry)
-    {
-        return DisableEntriesAsync([entry]);
     }
 
     /// <summary>

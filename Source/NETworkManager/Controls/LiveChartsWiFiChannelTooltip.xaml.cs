@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.ComponentModel;
 using System.Windows.Media;
 using LiveChartsCore;
 using LiveChartsCore.Kernel;
@@ -15,7 +14,7 @@ using SkiaSharp;
 
 namespace NETworkManager.Controls;
 
-public partial class LiveChartsWiFiChannelTooltip : IChartTooltip, INotifyPropertyChanged
+public partial class LiveChartsWiFiChannelTooltip : IChartTooltip
 {
     private readonly ChartTooltipPopup _popup;
 
@@ -25,8 +24,6 @@ public partial class LiveChartsWiFiChannelTooltip : IChartTooltip, INotifyProper
         DataContext = this;
         _popup = new ChartTooltipPopup(this);
     }
-
-    public event PropertyChangedEventHandler PropertyChanged;
 
     public ObservableCollection<TooltipEntry> TooltipEntries { get; } = [];
 

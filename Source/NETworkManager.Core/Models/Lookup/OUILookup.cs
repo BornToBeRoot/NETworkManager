@@ -82,16 +82,6 @@ public static class OUILookup
     }
 
     /// <summary>
-    ///     Search <see cref="OUIInfo" /> by the given vendor async.
-    /// </summary>
-    /// <param name="vendor">Vendor to look up.</param>
-    /// <returns><see cref="OUIInfo" /> or null if not found.</returns>
-    public static Task<List<OUIInfo>> SearchByVendorAsync(string vendor)
-    {
-        return Task.Run(() => SearchByVendor(vendor));
-    }
-
-    /// <summary>
     ///     Search <see cref="OUIInfo" /> by the given vendor.
     /// </summary>
     /// <param name="vendor">Vendor to look up.</param>

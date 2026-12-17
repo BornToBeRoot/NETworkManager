@@ -247,13 +247,6 @@ public class HostsFileEditorViewModel : ViewModelBase
         _isLoading = false;
     }
 
-    /// <summary>
-    /// Loads the settings.
-    /// </summary>
-    private void LoadSettings()
-    {
-    }
-
     #endregion
 
     #region ICommands & Actions
