@@ -9,7 +9,7 @@ namespace NETworkManager.Utilities;
 /// <summary>
 /// <see cref="ObservableCollection{T}"/> that can replace all items at once with a single
 /// <see cref="NotifyCollectionChangedAction.Reset"/> notification (instead of one notification per item).
-/// Bound views (e.g. a filtered / sorted <see cref="System.ComponentModel.ICollectionView"/>) are refreshed only once,
+/// Bound views (e.g. a filtered / sorted <c>ICollectionView</c>) are refreshed only once,
 /// which is much faster for large lists.
 /// </summary>
 /// <typeparam name="T">The type of the items.</typeparam>

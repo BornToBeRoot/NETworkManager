@@ -1,8 +1,9 @@
 using System;
 using System.Windows;
+using NETworkManager.Settings;
 using NETworkManager.Utilities;
 
-namespace NETworkManager.Settings;
+namespace NETworkManager.Profiles;
 
 /// <summary>
 /// Shared expanded/width state of the profile panel, used by every tool that hosts a profile list. Because all

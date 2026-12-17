@@ -1,10 +1,11 @@
-﻿using System.Windows.Forms;
-using System.Windows.Input;
+﻿using System.Windows.Input;
 
-namespace NETworkManager.Utilities;
+namespace NETworkManager.Utilities.WPF;
 
 /// <summary>
-///     Class provides static methods for hotkeys.
+///     Class provides static methods for hotkeys. The settings store the key as virtual-key code (the value of
+///     <c>System.Windows.Forms.Keys</c>) and the modifier keys as sum (see <see cref="GetModifierKeysSum" />), like
+///     <c>RegisterHotKey</c> of the Windows API expects them.
 /// </summary>
 public static class HotKeys
 {
@@ -33,33 +34,23 @@ public static class HotKeys
     }
 
     /// <summary>
-    ///     Method to convert WPF key to WinForms key.
+    ///     Method to convert a WPF key to a virtual-key code.
     /// </summary>
     /// <param name="key">WPF key.</param>
-    /// <returns>WinForms key.</returns>
-    public static Keys WpfKeyToFormsKeys(Key key)
+    /// <returns>Virtual-key code.</returns>
+    public static int GetVirtualKey(Key key)
     {
-        return (Keys)KeyInterop.VirtualKeyFromKey(key);
+        return KeyInterop.VirtualKeyFromKey(key);
     }
 
     /// <summary>
-    ///     Method to convert WinForms key to WPF key.
+    ///     Method to convert a virtual-key code to a WPF key.
     /// </summary>
-    /// <param name="keys">WinForms key.</param>
+    /// <param name="virtualKey">Virtual-key code.</param>
     /// <returns>WPF key.</returns>
-    public static Key FormsKeysToWpfKey(Keys keys)
+    public static Key GetKey(int virtualKey)
     {
-        return FormsKeysToWpfKey((int)keys);
-    }
-
-    /// <summary>
-    ///     Method to convert WinForms key to WPF key.
-    /// </summary>
-    /// <param name="keys">WinForms key as  <see cref="int" />.</param>
-    /// <returns>WPF key.</returns>
-    public static Key FormsKeysToWpfKey(int keys)
-    {
-        return KeyInterop.KeyFromVirtualKey(keys);
+        return KeyInterop.KeyFromVirtualKey(virtualKey);
     }
 
     /// <summary>

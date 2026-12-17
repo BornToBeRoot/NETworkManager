@@ -1,6 +1,7 @@
 using MahApps.Metro.Controls;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 
 namespace NETworkManager.ViewModels;
 
@@ -40,7 +41,7 @@ public class SettingsHotKeysViewModel : ViewModelBase
 
             if (!_isLoading && value != null)
             {
-                SettingsManager.Current.HotKey_ShowWindowKey = (int)HotKeys.WpfKeyToFormsKeys(value.Key);
+                SettingsManager.Current.HotKey_ShowWindowKey = HotKeys.GetVirtualKey(value.Key);
                 SettingsManager.Current.HotKey_ShowWindowModifier = HotKeys.GetModifierKeysSum(value.ModifierKeys);
 
                 SettingsManager.HotKeysChanged = true;
@@ -81,7 +82,7 @@ public class SettingsHotKeysViewModel : ViewModelBase
 
             if (!_isLoading && value != null)
             {
-                SettingsManager.Current.HotKey_RunCommandKey = (int)HotKeys.WpfKeyToFormsKeys(value.Key);
+                SettingsManager.Current.HotKey_RunCommandKey = HotKeys.GetVirtualKey(value.Key);
                 SettingsManager.Current.HotKey_RunCommandModifier = HotKeys.GetModifierKeysSum(value.ModifierKeys);
 
                 SettingsManager.HotKeysChanged = true;
@@ -108,10 +109,10 @@ public class SettingsHotKeysViewModel : ViewModelBase
     private void LoadSettings()
     {
         HotKeyShowWindowEnabled = SettingsManager.Current.HotKey_ShowWindowEnabled;
-        HotKeyShowWindow = new HotKey(HotKeys.FormsKeysToWpfKey(SettingsManager.Current.HotKey_ShowWindowKey),
+        HotKeyShowWindow = new HotKey(HotKeys.GetKey(SettingsManager.Current.HotKey_ShowWindowKey),
             HotKeys.GetModifierKeysFromInt(SettingsManager.Current.HotKey_ShowWindowModifier));
         HotKeyRunCommandEnabled = SettingsManager.Current.HotKey_RunCommandEnabled;
-        HotKeyRunCommand = new HotKey(HotKeys.FormsKeysToWpfKey(SettingsManager.Current.HotKey_RunCommandKey),
+        HotKeyRunCommand = new HotKey(HotKeys.GetKey(SettingsManager.Current.HotKey_RunCommandKey),
             HotKeys.GetModifierKeysFromInt(SettingsManager.Current.HotKey_RunCommandModifier));
     }
 

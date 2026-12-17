@@ -12,10 +12,11 @@
              xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
              xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Core"
+             xmlns:profileViews="clr-namespace:NETworkManager.Profiles"
              xmlns:profiles="clr-namespace:NETworkManager.Profiles;assembly=NETworkManager.Core"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
              xmlns:networkManager="clr-namespace:NETworkManager"
-             mc:Ignorable="d" d:DataContext="{d:DesignInstance profiles:IProfileHostViewModel}">
+             mc:Ignorable="d" d:DataContext="{d:DesignInstance profileViews:IProfileHostViewModel}">
     <UserControl.Resources>
         <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
@@ -32,7 +33,7 @@
             <Expander x:Name="ExpanderProfiles"
                       Header="{x:Static Member=localization:Strings.Profiles}"
                       Style="{StaticResource ResourceKey=ProfileExpander}"
-                      IsExpanded="{Binding Source={x:Static Member=settings:ProfileViewState.Current}, Path=ExpandProfileView}">
+                      IsExpanded="{Binding Source={x:Static Member=profileViews:ProfileViewState.Current}, Path=ExpandProfileView}">
                 <Grid>
                     <Grid
                         Visibility="{Binding Source={x:Static Member=settings:ConfigurationManager.Current}, Path=ProfileManagerIsEnabled, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}">
@@ -53,7 +54,7 @@
                             </Grid.ColumnDefinitions>
                             <ToggleButton Grid.Column="0" Grid.Row="0"
                                           Focusable="False"
-                                          IsChecked="{Binding Source={x:Static Member=settings:ProfileViewState.Current}, Path=ExpandProfileView}">
+                                          IsChecked="{Binding Source={x:Static Member=profileViews:ProfileViewState.Current}, Path=ExpandProfileView}">
                                 <ToggleButton.Style>
                                     <Style TargetType="{x:Type TypeName=ToggleButton}"
                                            BasedOn="{StaticResource ResourceKey=MahApps.Styles.Button.Circle}">
@@ -297,7 +298,7 @@
                                                                             Style="{StaticResource DefaultContextMenu}">
                                                                             <MenuItem
                                                                                 Header="{x:Static Member=localization:Strings.ExpandAll}"
-                                                                                Command="{Binding Path=Data.(profiles:IProfileHostViewModel.ExpandAllProfileGroupsCommand), Source={StaticResource BindingProxy}}">
+                                                                                Command="{Binding Path=Data.(profileViews:IProfileHostViewModel.ExpandAllProfileGroupsCommand), Source={StaticResource BindingProxy}}">
                                                                                 <MenuItem.Icon>
                                                                                     <Rectangle Width="16" Height="16"
                                                                                         Fill="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}">
@@ -310,7 +311,7 @@
                                                                             </MenuItem>
                                                                             <MenuItem
                                                                                 Header="{x:Static Member=localization:Strings.CollapseAll}"
-                                                                                Command="{Binding Path=Data.(profiles:IProfileHostViewModel.CollapseAllProfileGroupsCommand), Source={StaticResource BindingProxy}}">
+                                                                                Command="{Binding Path=Data.(profileViews:IProfileHostViewModel.CollapseAllProfileGroupsCommand), Source={StaticResource BindingProxy}}">
                                                                                 <MenuItem.Icon>
                                                                                     <Rectangle Width="16" Height="16"
                                                                                         Fill="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}">
@@ -549,7 +550,7 @@
                             <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
                         <ToggleButton Grid.Row="0" Grid.Column="0"
-                                      IsChecked="{Binding Source={x:Static Member=settings:ProfileViewState.Current}, Path=ExpandProfileView}"
+                                      IsChecked="{Binding Source={x:Static Member=profileViews:ProfileViewState.Current}, Path=ExpandProfileView}"
                                       HorizontalAlignment="Left"
                                       Focusable="False">
                             <ToggleButton.Style>

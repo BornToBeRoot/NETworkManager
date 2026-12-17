@@ -118,7 +118,7 @@ public static class GlobalStaticConfiguration
     public static bool Status_ShowWindowOnNetworkChange => true;
     public static int Status_WindowCloseTime => 10; // s
 
-    // Hotkeys (key = System.Windows.Forms.Keys, modifier = sum of Alt 1, Ctrl 2, Shift 4, Win 8)
+    // Hotkeys (key = virtual-key code, modifier = sum of Alt 1, Ctrl 2, Shift 4, Win 8)
     public static int HotKey_ShowWindowKey => 79; // O
     public static int HotKey_ShowWindowModifier => 3; // Ctrl + Alt
     public static int HotKey_RunCommandKey => 80; // P

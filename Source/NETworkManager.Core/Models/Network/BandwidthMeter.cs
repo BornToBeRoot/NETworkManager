@@ -2,7 +2,8 @@ using System;
 using System.Diagnostics;
 using System.Linq;
 using System.Net.NetworkInformation;
-using System.Windows.Threading;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace NETworkManager.Models.Network;
 
@@ -12,20 +13,8 @@ public class BandwidthMeter
 
     public BandwidthMeter(string id)
     {
-        _timer.Interval = TimeSpan.FromMilliseconds(UpdateInterval);
-        _timer.Tick += Timer_Tick;
-
         _id = id;
         _networkInterface = FindNetworkInterface(id);
-    }
-
-    #endregion
-
-    #region Events
-
-    private void Timer_Tick(object sender, EventArgs e)
-    {
-        Update();
     }
 
     #endregion
@@ -46,15 +35,15 @@ public class BandwidthMeter
             if (value == field)
                 return;
 
-            _timer.Interval = TimeSpan.FromMilliseconds(value);
+            _timer?.Period = TimeSpan.FromMilliseconds(value);
 
             field = value;
         }
     } = DefaultUpdateInterval;
 
-    public bool IsRunning => _timer.IsEnabled;
+    public bool IsRunning => _timer != null;
 
-    private readonly DispatcherTimer _timer = new();
+    private PeriodicTimer _timer;
     private readonly string _id;
     private System.Net.NetworkInformation.NetworkInterface _networkInterface;
     private readonly Stopwatch _stopwatch = new();
@@ -79,12 +68,27 @@ public class BandwidthMeter
 
     public void Start()
     {
-        _timer.Start();
+        if (_timer != null)
+            return;
+
+        // Ticks on the thread that started the meter, like a DispatcherTimer: on the UI thread the view model can
+        // update its bindings in the UpdateSpeed event
+        _timer = new PeriodicTimer(TimeSpan.FromMilliseconds(UpdateInterval));
+
+        _ = RunAsync(_timer);
+    }
+
+    private async Task RunAsync(PeriodicTimer timer)
+    {
+        // Ends when the timer is disposed (Stop); a tick that was already queued is skipped
+        while (await timer.WaitForNextTickAsync() && timer == _timer)
+            Update();
     }
 
     public void Stop()
     {
-        _timer.Stop();
+        _timer?.Dispose();
+        _timer = null;
 
         // Reset, so the next sample re-seeds the baseline (avoids a speed spike after a pause).
         _canUpdate = false;

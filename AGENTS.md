@@ -15,7 +15,7 @@ Scanner, WiFi), diagnostics (Ping Monitor, Traceroute, DNS Lookup, ...) and syst
 Source/                           # Solution NETworkManager.sln (6 projects; references: application -> UI -> Core)
 ├── NETworkManager/               # WPF application (Views, ViewModels, Controls, Resources/Styles; helpers by area:
 │                                 # Animations, Charts, Dialogs, Navigation, Notifications, RunCommand)
-├── NETworkManager.Core/          # Logic and data without views / controls; a folder per area, namespace = folder:
+├── NETworkManager.Core/          # Logic and data without WPF / WinForms; a folder per area, namespace = folder:
 │   ├── Models/                   #   business logic and data models (network tools, export, run command parser)
 │   ├── Utilities/                #   helpers (ObservableRangeCollection, StatusLevel, native methods, ...)
 │   ├── Settings/                 #   settings (SettingsInfo, GlobalStaticConfiguration, SettingsManager)

@@ -12,6 +12,7 @@
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
              xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Core"
+             xmlns:profileViews="clr-namespace:NETworkManager.Profiles"
              xmlns:profiles="clr-namespace:NETworkManager.Profiles;assembly=NETworkManager.Core"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
              xmlns:utilities="clr-namespace:NETworkManager.Utilities;assembly=NETworkManager.Core"
@@ -152,7 +153,7 @@
             <ColumnDefinition Width="*" />
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition MinWidth="{x:Static Member=settings:GlobalStaticConfiguration.Profile_WidthCollapsed}"
-                              Width="{Binding Source={x:Static Member=settings:ProfileViewState.Current}, Path=ProfileWidth, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
+                              Width="{Binding Source={x:Static Member=profileViews:ProfileViewState.Current}, Path=ProfileWidth, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
                               MaxWidth="{x:Static Member=settings:GlobalStaticConfiguration.Profile_MaxWidthExpanded}" />
         </Grid.ColumnDefinitions>
         <!-- Tool area: box on the frame of the main window (the profile panel is the second box) -->
