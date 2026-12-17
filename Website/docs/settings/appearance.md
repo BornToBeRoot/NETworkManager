@@ -8,7 +8,7 @@ keywords: [NETworkManager, appearance settings, dark theme, light theme, accent 
 
 ### Theme
 
-Theme of the application which is based on [`MahApps.Metro themes`](https://mahapps.com/docs/themes/usage)
+Theme of the application which is based on [`MahApps.Metro themes`](https://mahapps.github.io/mahapps.com/docs/themes/usage)
 
 **Type:** `String`
 
@@ -30,7 +30,7 @@ Theme of the application which is based on [`MahApps.Metro themes`](https://maha
 
 ### Accent
 
-Accent of the application which is based on [`MahApps.Metro themes`](https://mahapps.com/docs/themes/usage)
+Accent of the application which is based on [`MahApps.Metro themes`](https://mahapps.github.io/mahapps.com/docs/themes/usage)
 
 **Type:** `String`
 
@@ -119,7 +119,7 @@ Enables or disables the custom themes.
 
 **Default:** `Disabled`
 
-Custom themes can be placed in the `Themes` folder in the application folder (e.g. `C:\Program Files\NETworkManager\Themes`). The file name has the format `<THEME>.<ACCENT>.xaml`. For instructions on how to create custom themes, see the [MahApps.Metro documentation](https://mahapps.com/docs/themes/thememanager#creating-custom-themes).
+Custom themes can be placed in the `Themes` folder in the application folder (e.g. `C:\Program Files\NETworkManager\Themes`). The file name has the format `<THEME>.<ACCENT>.xaml`. For instructions on how to create custom themes, see the [MahApps.Metro documentation](https://mahapps.github.io/mahapps.com/docs/themes/thememanager#a-theme-written-by-hand).
 
 :::note
 
