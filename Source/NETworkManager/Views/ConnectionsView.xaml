@@ -8,7 +8,6 @@
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:network="clr-namespace:NETworkManager.Models.Network;assembly=NETworkManager.Core"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
-             xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:internalControls="clr-namespace:NETworkManager.Controls"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:ConnectionsViewModel}">
@@ -85,7 +84,7 @@
                                  Style="{StaticResource ResourceKey=SearchTextBox}" />
                     </StackPanel>
                 </Grid>
-                <controls:MultiSelectDataGrid x:Name="DataGridResults"
+                <icons:MultiSelectDataGrid x:Name="DataGridResults"
                                               Grid.Column="0" Grid.Row="2"
                                               ItemsSource="{Binding ResultsView}"
                                               SelectedItem="{Binding SelectedResult}"
@@ -216,7 +215,7 @@
                                             Binding="{Binding Path=(network:ConnectionInfo.ProcessPath)}"
                                             SortMemberPath="ProcessPath" MinWidth="150" />
                     </DataGrid.Columns>
-                </controls:MultiSelectDataGrid>
+                </icons:MultiSelectDataGrid>
             </Grid>
         </TabItem>
     </TabControl>

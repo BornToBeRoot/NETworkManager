@@ -1,6 +1,5 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:mahControls="http://metro.mahapps.com/winfx/xaml/controls"
                     xmlns:mahConverters="http://metro.mahapps.com/winfx/xaml/shared"
                     xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
                     xmlns:animations="clr-namespace:NETworkManager.Animations">
@@ -117,7 +116,7 @@
                                                         Focusable="False" />
 
                                         <!--  title  -->
-                                        <mahControls:MetroThumbContentControl x:Name="PART_TitleBarThumb"
+                                        <mah:MetroThumbContentControl x:Name="PART_TitleBarThumb"
                                                                               Grid.Column="1"
                                                                               Height="{Binding TitleBarHeight, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"
                                                                               HorizontalAlignment="Stretch"
@@ -140,7 +139,7 @@
                                                              RelativeSource="{RelativeSource TemplatedParent}" />
                                                 </MultiBinding>
                                             </ContentControl.Foreground>
-                                        </mahControls:MetroThumbContentControl>
+                                        </mah:MetroThumbContentControl>
 
                                         <!--  close button  -->
                                         <Button x:Name="PART_TitleBarCloseButton"

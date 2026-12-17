@@ -9,7 +9,6 @@
                  xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
                  xmlns:shell="urn:controlzex"
                  xmlns:interactivity="http://schemas.microsoft.com/xaml/behaviors"
-                 xmlns:networkManagerControls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
                  xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
                  xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
                  xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Core"                 
@@ -264,7 +263,7 @@
     <!-- Title on the left and the run command in the center of the window (like the command center of VS Code) -->
     <mah:MetroWindow.TitleTemplate>
         <DataTemplate>
-            <networkManagerControls:TitleBarPanel>
+            <icons:TitleBarPanel>
                 <!-- Like the default title of MahApps -->
                 <TextBlock Text="{Binding}"
                            Margin="8,-1,1,0"
@@ -337,7 +336,7 @@
                         </ControlTemplate>
                     </Button.Template>
                 </Button>
-            </networkManagerControls:TitleBarPanel>
+            </icons:TitleBarPanel>
         </DataTemplate>
     </mah:MetroWindow.TitleTemplate>
     <Grid>
@@ -1065,10 +1064,10 @@
                     </Style>
                 </Border.Style>
                 <Grid Style="{StaticResource ClippedContent}">
-                    <networkManagerControls:AirspacePanel
+                    <icons:AirspacePanel
                         FixAirspace="{Binding Source={x:Static settings:ConfigurationManager.Current}, Path=FixAirspace}">
                         <ContentControl x:Name="ContentControlApplication" />
-                    </networkManagerControls:AirspacePanel>
+                    </icons:AirspacePanel>
                 </Grid>
             </Border>
         </Grid>

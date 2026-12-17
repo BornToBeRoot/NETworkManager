@@ -8,7 +8,6 @@
     xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
     xmlns:network="clr-namespace:NETworkManager.Models.Network;assembly=NETworkManager.Core"
     xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
-    xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
     xmlns:internalControls="clr-namespace:NETworkManager.Controls"
     xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
     xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Core"
@@ -96,14 +95,14 @@
                                  Style="{StaticResource ResourceKey=SearchTextBox}" />
                     </StackPanel>
                 </Grid>
-                <controls:MultiSelectDataGrid x:Name="DataGridNeighborTable"
+                <icons:MultiSelectDataGrid x:Name="DataGridNeighborTable"
                                               Grid.Column="0" Grid.Row="2"
                                               ItemsSource="{Binding ResultsView}"
                                               SelectedItem="{Binding SelectedResult}"
                                               SelectedItemsList="{Binding SelectedResults, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                               Sorting="DataGrid_OnSorting"
                                               wpfHelpers:DataGridHelper.FillRemainingWidth="True">
-                    <controls:MultiSelectDataGrid.Resources>
+                    <icons:MultiSelectDataGrid.Resources>
                         <ContextMenu x:Key="RowContextMenu" DataContext="{Binding Data, Source={StaticResource BindingProxy}}" MinWidth="150">
                             <MenuItem Header="{x:Static localization:Strings.DeleteEntry}"
                                       Command="{Binding DeleteEntryCommand}"
@@ -165,8 +164,8 @@
                                 </MenuItem.Icon>
                             </MenuItem>
                         </ContextMenu>
-                    </controls:MultiSelectDataGrid.Resources>
-                    <controls:MultiSelectDataGrid.RowStyle>
+                    </icons:MultiSelectDataGrid.Resources>
+                    <icons:MultiSelectDataGrid.RowStyle>
                         <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource MahApps.Styles.DataGridRow}">
                             <Setter Property="ContextMenu" Value="{StaticResource MultiRowContextMenu}" />
                             <Style.Triggers>
@@ -177,8 +176,8 @@
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
-                    </controls:MultiSelectDataGrid.RowStyle>
-                    <controls:MultiSelectDataGrid.Columns>
+                    </icons:MultiSelectDataGrid.RowStyle>
+                    <icons:MultiSelectDataGrid.Columns>
                         <DataGridTextColumn Header="{x:Static localization:Strings.IPAddress}" FontFamily="{StaticResource Fonts.Family.Mono}"
                                             Binding="{Binding (network:NeighborInfo.IPAddress)}"
                                             SortMemberPath="IPAddress"
@@ -210,8 +209,8 @@
                                             Binding="{Binding (network:NeighborInfo.IsMulticast), Converter={StaticResource BooleanToStringConverter}}"
                                             SortMemberPath="IsMulticast"
                                             MinWidth="100" />
-                    </controls:MultiSelectDataGrid.Columns>
-                </controls:MultiSelectDataGrid>
+                    </icons:MultiSelectDataGrid.Columns>
+                </icons:MultiSelectDataGrid>
                 <Grid Grid.Column="0" Grid.Row="4" VerticalAlignment="Center">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />

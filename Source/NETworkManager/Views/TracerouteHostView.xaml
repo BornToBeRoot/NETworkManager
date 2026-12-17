@@ -16,7 +16,7 @@
              xmlns:profiles="clr-namespace:NETworkManager.Profiles;assembly=NETworkManager.Core"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
              xmlns:networkManager="clr-namespace:NETworkManager"
-             xmlns:appControls="clr-namespace:NETworkManager.Controls"
+             xmlns:internalControls="clr-namespace:NETworkManager.Controls"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:TracerouteHostViewModel}">
     <UserControl.Resources>
         <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
@@ -170,7 +170,7 @@
         <GridSplitter Grid.Column="1" Grid.Row="0"
                       Focusable="False"
                       Style="{StaticResource VerticalGapGridSplitter}" />
-        <appControls:ProfileExpanderPanel Grid.Column="2" Grid.Row="0"
+        <internalControls:ProfileExpanderPanel Grid.Column="2" Grid.Row="0"
                                             ProfileItemTemplate="{StaticResource ResourceKey=TracerouteProfileItemTemplate}"
                                             ProfileContextMenuExtraItems="{StaticResource ResourceKey=TracerouteProfileContextMenuExtraItems}"
                                             RunProfileCommand="{Binding Path=TraceProfileCommand}" />

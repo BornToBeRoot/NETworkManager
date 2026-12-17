@@ -8,7 +8,6 @@
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:utilities="clr-namespace:NETworkManager.Utilities;assembly=NETworkManager.Core"
-             xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:IPScannerSettingsViewModel}">
@@ -314,7 +313,7 @@
         <mah:NumericUpDown Value="{Binding NotificationCloseTime}" Minimum="3" Maximum="60" Interval="1"
                            IsEnabled="{Binding ShowNotificationPopup}" Margin="0,0,0,20" />
         <TextBlock Text="{x:Static localization:Strings.CustomCommands}" Style="{StaticResource HeaderTextBlock}" />
-        <controls:MultiSelectDataGrid x:Name="DataGridCustomCommands" ItemsSource="{Binding CustomCommands}"
+        <icons:MultiSelectDataGrid x:Name="DataGridCustomCommands" ItemsSource="{Binding CustomCommands}"
                                       SelectedItem="{Binding SelectedCustomCommand}"
                                       SelectedItemsList="{Binding SelectedCustomCommands, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                       Height="200" Margin="0,0,0,10"
@@ -381,7 +380,7 @@
                     </Style.Triggers>
                 </Style>
             </DataGrid.RowStyle>
-        </controls:MultiSelectDataGrid>
+        </icons:MultiSelectDataGrid>
         <Button Command="{Binding AddCustomCommandCommand}"
                 Style="{StaticResource ImageWithTextButton}"
                 HorizontalAlignment="Left"

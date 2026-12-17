@@ -6,7 +6,7 @@
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
-             xmlns:controls="clr-namespace:NETworkManager.Controls"
+             xmlns:internalControls="clr-namespace:NETworkManager.Controls"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
@@ -52,7 +52,7 @@
                                    Margin="10,0,0,0" />
                     </StackPanel>
                     <!-- Time of the last test (not while running) -->
-                    <controls:RefreshStatusControl Grid.Column="1"
+                    <internalControls:RefreshStatusControl Grid.Column="1"
                                                    LastRefreshTime="{Binding LastTestTime}"
                                                    LastRefreshFormat="{x:Static localization:Strings.LastTestAtX}"
                                                    IsRefreshing="{Binding IsRunning}"
@@ -241,7 +241,7 @@
                                                 DrawMarginFrame="{x:Null}"
                                                 RenderOptions.BitmapScalingMode="NearestNeighbor">
                                 <lvc:CartesianChart.Tooltip>
-                                    <controls:LiveChartsSpeedTestTooltip />
+                                    <internalControls:LiveChartsSpeedTestTooltip />
                                 </lvc:CartesianChart.Tooltip>
                             </lvc:CartesianChart>
                             </Grid>
@@ -272,7 +272,7 @@
                                                  DrawMarginFrame="{x:Null}"
                                                  RenderOptions.BitmapScalingMode="NearestNeighbor">
                                 <lvc:CartesianChart.Tooltip>
-                                    <controls:LiveChartsSpeedTestTooltip />
+                                    <internalControls:LiveChartsSpeedTestTooltip />
                                 </lvc:CartesianChart.Tooltip>
                             </lvc:CartesianChart>
                         </Grid>

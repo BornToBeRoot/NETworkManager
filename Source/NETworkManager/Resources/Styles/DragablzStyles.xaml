@@ -3,7 +3,7 @@
                     xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
                     xmlns:dragablz="clr-namespace:Dragablz;assembly=Dragablz"
                     xmlns:dockablz="clr-namespace:Dragablz.Dockablz;assembly=Dragablz"
-                    xmlns:networkManagerControls="clr-namespace:NETworkManager.Controls"
+                    xmlns:internalControls="clr-namespace:NETworkManager.Controls"
                     xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
                     xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Core">
     <!--
@@ -177,7 +177,7 @@
         <Setter Property="ContentTemplateSelector" Value="{x:Null}" />
         <Setter Property="HeaderItemTemplate">
             <Setter.Value>
-                <DataTemplate DataType="networkManagerControls:DragablzTabItem">
+                <DataTemplate DataType="internalControls:DragablzTabItem">
                     <Border Style="{StaticResource DragablzTabHeaderBorder}">
                         <Grid Height="36">
                             <Grid.InputBindings>
@@ -208,7 +208,7 @@
         </Setter>
         <Setter Property="ContentTemplate">
             <Setter.Value>
-                <DataTemplate DataType="networkManagerControls:DragablzTabItem">
+                <DataTemplate DataType="internalControls:DragablzTabItem">
                     <ContentControl Content="{Binding View}" />
                 </DataTemplate>
             </Setter.Value>

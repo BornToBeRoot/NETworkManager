@@ -13,8 +13,6 @@
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
              xmlns:networkManager="clr-namespace:NETworkManager"
-             xmlns:controls="clr-namespace:NETworkManager.Controls"
-             xmlns:controls2="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance viewModels:WiFiViewModel}">
@@ -311,7 +309,7 @@
 
 
                                     </icons:ResultHeaderPanel>
-                                    <controls2:MultiSelectDataGrid x:Name="DataGridNetworks"
+                                    <icons:MultiSelectDataGrid x:Name="DataGridNetworks"
                                                                    Grid.Row="2"
                                                                    Visibility="{Binding Path=IsNetworksLoading, Converter={StaticResource ResourceKey=BooleanReverseToVisibilityCollapsedConverter}}"
                                                                    ItemsSource="{Binding Path=NetworksView}"
@@ -320,7 +318,7 @@
                                                                    Style="{StaticResource ListDataGrid}"
                                                                    wpfHelpers:DataGridHelper.FillRemainingWidth="True"
                                                                    VirtualizingPanel.ScrollUnit="Pixel">
-                                        <controls2:MultiSelectDataGrid.Resources>
+                                        <icons:MultiSelectDataGrid.Resources>
                                             <ContextMenu x:Key="RowContextMenu" DataContext="{Binding Data, Source={StaticResource BindingProxy}}"
                                                          MinWidth="150">
                                                 <MenuItem Header="{x:Static Member=localization:Strings.ConnectDots}"
@@ -463,8 +461,8 @@
                                                     </MenuItem.Icon>
                                                 </MenuItem>
                                             </ContextMenu>
-                                        </controls2:MultiSelectDataGrid.Resources>
-                                        <controls2:MultiSelectDataGrid.RowStyle>
+                                        </icons:MultiSelectDataGrid.Resources>
+                                        <icons:MultiSelectDataGrid.RowStyle>
                                             <Style TargetType="{x:Type TypeName=DataGridRow}"
                                                    BasedOn="{StaticResource ResourceKey=ListDataGridRow}">
                                                 <Setter Property="ContextMenu"
@@ -484,8 +482,8 @@
                                                     </DataTrigger>
                                                 </Style.Triggers>
                                             </Style>
-                                        </controls2:MultiSelectDataGrid.RowStyle>
-                                        <controls2:MultiSelectDataGrid.Columns>
+                                        </icons:MultiSelectDataGrid.RowStyle>
+                                        <icons:MultiSelectDataGrid.Columns>
                                             <DataGridTemplateColumn MinWidth="44" SortMemberPath="AvailableNetwork.SignalBars">
                                                 <DataGridTemplateColumn.CellTemplate>
                                                     <DataTemplate>
@@ -825,8 +823,8 @@
                                                                 Binding="{Binding Path=(network:WiFiNetworkInfo.AvailableNetwork).Uptime, Converter={StaticResource ResourceKey=TimeSpanToStringConverter}}"
                                                                 SortMemberPath="AvailableNetwork.Uptime"
                                                                 MinWidth="100" />
-                                        </controls2:MultiSelectDataGrid.Columns>
-                                    </controls2:MultiSelectDataGrid>
+                                        </icons:MultiSelectDataGrid.Columns>
+                                    </icons:MultiSelectDataGrid>
                                     <icons:EmptyStateMessage Icon="WifiOff" Grid.Row="2"
                                                Text="{x:Static Member=localization:Strings.NoWiFiNetworksFound}">
                                         <icons:EmptyStateMessage.Style>
@@ -934,7 +932,7 @@
                                                                 YAxes="{Binding Path=Chart2Dot4GHz.YAxes}"
                                                                 Sections="{Binding Path=Chart2Dot4GHz.Sections}">
                                                 <lvc:CartesianChart.Tooltip>
-                                                    <controls:LiveChartsWiFiChannelTooltip />
+                                                    <internalControls:LiveChartsWiFiChannelTooltip />
                                                 </lvc:CartesianChart.Tooltip>
                                             </lvc:CartesianChart>
                                             <ScrollViewer HorizontalScrollBarVisibility="Auto"
@@ -956,7 +954,7 @@
                                                                 YAxes="{Binding Path=Chart5GHz.YAxes}"
                                                                 Sections="{Binding Path=Chart5GHz.Sections}">
                                                 <lvc:CartesianChart.Tooltip>
-                                                    <controls:LiveChartsWiFiChannelTooltip />
+                                                    <internalControls:LiveChartsWiFiChannelTooltip />
                                                 </lvc:CartesianChart.Tooltip>
                                             </lvc:CartesianChart>
                                             <ScrollViewer HorizontalScrollBarVisibility="Auto"
@@ -978,7 +976,7 @@
                                                                 YAxes="{Binding Path=Chart6GHzLower.YAxes}"
                                                                 Sections="{Binding Path=Chart6GHzLower.Sections}">
                                                 <lvc:CartesianChart.Tooltip>
-                                                    <controls:LiveChartsWiFiChannelTooltip />
+                                                    <internalControls:LiveChartsWiFiChannelTooltip />
                                                 </lvc:CartesianChart.Tooltip>
                                             </lvc:CartesianChart>
                                             <ScrollViewer HorizontalScrollBarVisibility="Auto"
@@ -1000,7 +998,7 @@
                                                                 YAxes="{Binding Path=Chart6GHzUpper.YAxes}"
                                                                 Sections="{Binding Path=Chart6GHzUpper.Sections}">
                                                 <lvc:CartesianChart.Tooltip>
-                                                    <controls:LiveChartsWiFiChannelTooltip />
+                                                    <internalControls:LiveChartsWiFiChannelTooltip />
                                                 </lvc:CartesianChart.Tooltip>
                                             </lvc:CartesianChart>
                                             <ScrollViewer HorizontalScrollBarVisibility="Auto"

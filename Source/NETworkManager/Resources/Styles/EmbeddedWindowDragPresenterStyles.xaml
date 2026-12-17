@@ -2,15 +2,15 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:dragablz="clr-namespace:Dragablz;assembly=Dragablz"
                     xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
-                    xmlns:controls="clr-namespace:NETworkManager.Controls">
+                    xmlns:internalControls="clr-namespace:NETworkManager.Controls">
     <converters:ApplicationNameToIconBrushConverter x:Key="EmbeddedWindowDragPresenterIconConverter" />
 
     <!-- See EmbeddedWindowDragPresenter: placeholder of an embedded window while a tab is dragged -->
-    <Style TargetType="{x:Type controls:EmbeddedWindowDragPresenter}">
+    <Style TargetType="{x:Type internalControls:EmbeddedWindowDragPresenter}">
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type controls:EmbeddedWindowDragPresenter}">
+                <ControlTemplate TargetType="{x:Type internalControls:EmbeddedWindowDragPresenter}">
                     <Grid>
                         <StackPanel x:Name="PART_Placeholder"
                                     HorizontalAlignment="Center" VerticalAlignment="Center"

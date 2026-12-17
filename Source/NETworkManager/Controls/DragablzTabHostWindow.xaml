@@ -7,9 +7,9 @@
                  xmlns:dragablz="clr-namespace:Dragablz;assembly=Dragablz"
                  xmlns:dockablz="clr-namespace:Dragablz.Dockablz;assembly=Dragablz"
                  xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
-                 xmlns:controls="clr-namespace:NETworkManager.Controls"
+                 xmlns:internalControls="clr-namespace:NETworkManager.Controls"
                  xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
-                 xmlns:application="clr-namespace:NETworkManager.Models;assembly=NETworkManager.Core"
+                 xmlns:models="clr-namespace:NETworkManager.Models;assembly=NETworkManager.Core"
                  xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
                  xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"                 
                  mc:Ignorable="d"
@@ -17,7 +17,7 @@
                  MinWidth="800" Width="1024" Height="768" MinHeight="600"
                  TitleAlignment="Left" Activated="MetroWindow_Activated"                 
                  Closing="DragablzTabHostWindow_OnClosing"
-                 d:DataContext="{d:DesignInstance controls:DragablzTabHostWindow}">
+                 d:DataContext="{d:DesignInstance internalControls:DragablzTabHostWindow}">
     <mah:MetroWindow.Resources>
         <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
@@ -39,18 +39,18 @@
                             <Setter.Value>
                                 <DataTemplate>
                                     <ContentPresenter Content="{Binding View}"
-                                                      d:DataContext="{d:DesignInstance controls:DragablzTabItem}" />
+                                                      d:DataContext="{d:DesignInstance internalControls:DragablzTabItem}" />
                                 </DataTemplate>
                             </Setter.Value>
                         </Setter>
                         <Style.Triggers>
                             <!-- Add ContextMenu for RemoteDesktop -->
                             <DataTrigger Binding="{Binding ApplicationName}"
-                                         Value="{x:Static application:ApplicationName.RemoteDesktop}">
+                                         Value="{x:Static models:ApplicationName.RemoteDesktop}">
                                 <DataTrigger.Setters>
                                     <Setter Property="HeaderItemTemplate">
                                         <Setter.Value>
-                                            <DataTemplate DataType="controls:DragablzTabItem">
+                                            <DataTemplate DataType="internalControls:DragablzTabItem">
                                                 <Border Style="{StaticResource DragablzTabHeaderBorder}">
                                                     <Grid Height="36">
                                                         <Grid.ContextMenu>
@@ -229,11 +229,11 @@
                             </DataTrigger>
                             <!-- Add ContextMenu for PowerShell -->
                             <DataTrigger Binding="{Binding ApplicationName}"
-                                         Value="{x:Static application:ApplicationName.PowerShell}">
+                                         Value="{x:Static models:ApplicationName.PowerShell}">
                                 <DataTrigger.Setters>
                                     <Setter Property="HeaderItemTemplate">
                                         <Setter.Value>
-                                            <DataTemplate DataType="controls:DragablzTabItem">
+                                            <DataTemplate DataType="internalControls:DragablzTabItem">
                                                 <Border Style="{StaticResource DragablzTabHeaderBorder}">
                                                     <Grid Height="36">
                                                         <Grid.ContextMenu>
@@ -304,11 +304,11 @@
                             </DataTrigger>
                             <!-- Add ContextMenu for PuTTY -->
                             <DataTrigger Binding="{Binding ApplicationName}"
-                                         Value="{x:Static application:ApplicationName.PuTTY}">
+                                         Value="{x:Static models:ApplicationName.PuTTY}">
                                 <DataTrigger.Setters>
                                     <Setter Property="HeaderItemTemplate">
                                         <Setter.Value>
-                                            <DataTemplate DataType="controls:DragablzTabItem">
+                                            <DataTemplate DataType="internalControls:DragablzTabItem">
                                                 <Border Style="{StaticResource DragablzTabHeaderBorder}">
                                                     <Grid Height="36">
                                                         <Grid.ContextMenu>
@@ -393,11 +393,11 @@
                             </DataTrigger>                        
                             <!-- Add ContextMenu for TigerVNC -->
                             <DataTrigger Binding="{Binding ApplicationName}"
-                                         Value="{x:Static application:ApplicationName.TigerVNC}">
+                                         Value="{x:Static models:ApplicationName.TigerVNC}">
                                 <DataTrigger.Setters>
                                     <Setter Property="HeaderItemTemplate">
                                         <Setter.Value>
-                                            <DataTemplate DataType="controls:DragablzTabItem">
+                                            <DataTemplate DataType="internalControls:DragablzTabItem">
                                                 <Border Style="{StaticResource DragablzTabHeaderBorder}">
                                                     <Grid Height="36">
                                                         <Grid.ContextMenu>
@@ -452,11 +452,11 @@
                             </DataTrigger>
                             <!-- Add ContextMenu for WebConsole -->
                             <DataTrigger Binding="{Binding ApplicationName}"
-                                         Value="{x:Static application:ApplicationName.WebConsole}">
+                                         Value="{x:Static models:ApplicationName.WebConsole}">
                                 <DataTrigger.Setters>
                                     <Setter Property="HeaderItemTemplate">
                                         <Setter.Value>
-                                            <DataTemplate DataType="controls:DragablzTabItem">
+                                            <DataTemplate DataType="internalControls:DragablzTabItem">
                                                 <Border Style="{StaticResource DragablzTabHeaderBorder}">
                                                     <Grid Height="36">
                                                         <Grid.ContextMenu>

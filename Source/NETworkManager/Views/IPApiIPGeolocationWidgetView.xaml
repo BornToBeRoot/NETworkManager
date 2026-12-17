@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:networkManager="clr-namespace:NETworkManager"
-             xmlns:controls="clr-namespace:NETworkManager.Controls"
+             xmlns:internalControls="clr-namespace:NETworkManager.Controls"
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
@@ -57,7 +57,7 @@
                                    Style="{StaticResource MessageTextBlock}" Margin="10,0,0,0" />
                     </StackPanel>
                     <!-- Time of the last check (not while checking) -->
-                    <controls:RefreshStatusControl Grid.Column="1"
+                    <internalControls:RefreshStatusControl Grid.Column="1"
                                                    LastRefreshTime="{Binding LastCheckTime}"
                                                    IsRefreshing="{Binding IsRunning}"
                                                    HorizontalAlignment="Right"

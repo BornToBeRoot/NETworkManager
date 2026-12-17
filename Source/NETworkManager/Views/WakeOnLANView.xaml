@@ -6,7 +6,6 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
-             xmlns:mahAppsControls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
              xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.UI"
              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
@@ -16,7 +15,7 @@
              xmlns:profiles="clr-namespace:NETworkManager.Profiles;assembly=NETworkManager.Core"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
              xmlns:networkManager="clr-namespace:NETworkManager"
-             xmlns:appControls="clr-namespace:NETworkManager.Controls"
+             xmlns:internalControls="clr-namespace:NETworkManager.Controls"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:WakeOnLANViewModel}">
     <UserControl.Resources>
         <converters:BooleanReverseConverter x:Key="BooleanReverseConverter" />
@@ -172,7 +171,7 @@
                                     </Button.Style>
                                 </Button>
                             </Grid>
-                            <mahAppsControls:MetroProgressBar Grid.Row="2" Margin="0,10,0,0"
+                            <mah:MetroProgressBar Grid.Row="2" Margin="0,10,0,0"
                                                               Visibility="{Binding IsRunning, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
                                                               IsIndeterminate="True" />
                             <icons:StatusMessageText Level="{Binding StatusMessageLevel}" Grid.Row="3"
@@ -186,7 +185,7 @@
         <GridSplitter Grid.Column="1" Grid.Row="0"
                       Focusable="False"
                       Style="{StaticResource VerticalGapGridSplitter}" />
-        <appControls:ProfileExpanderPanel Grid.Column="2" Grid.Row="0"
+        <internalControls:ProfileExpanderPanel Grid.Column="2" Grid.Row="0"
                                             ProfileItemTemplate="{StaticResource ResourceKey=WakeOnLANProfileItemTemplate}"
                                             ProfileContextMenuExtraItems="{StaticResource ResourceKey=WakeOnLANProfileContextMenuExtraItems}"
                                             RunProfileCommand="{Binding Path=WakeUpProfileCommand}" />

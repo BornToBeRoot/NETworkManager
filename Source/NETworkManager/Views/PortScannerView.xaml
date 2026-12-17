@@ -9,10 +9,8 @@
              xmlns:utilities="clr-namespace:NETworkManager.Utilities;assembly=NETworkManager.Core"
              xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.UI"
              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
-             xmlns:mahappsControls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
-             xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
              xmlns:models="clr-namespace:NETworkManager.Models;assembly=NETworkManager.Core"
              xmlns:network="clr-namespace:NETworkManager.Models.Network;assembly=NETworkManager.Core"
@@ -179,10 +177,10 @@
                         </Style.Triggers>
                     </Style>
                 </StackPanel.Style>
-                <mahappsControls:MetroProgressBar Maximum="{Binding PortsToScan}"
+                <mah:MetroProgressBar Maximum="{Binding PortsToScan}"
                                                   animations:SmoothProgress.Value="{Binding PortsScanned}">
-                    <mahappsControls:MetroProgressBar.Style>
-                        <Style TargetType="{x:Type mahappsControls:MetroProgressBar}" BasedOn="{StaticResource DefaultMetroProgressBar}">
+                    <mah:MetroProgressBar.Style>
+                        <Style TargetType="{x:Type mah:MetroProgressBar}" BasedOn="{StaticResource DefaultMetroProgressBar}">
                             <Setter Property="IsIndeterminate" Value="False" />
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding PreparingScan}" Value="True">
@@ -193,8 +191,8 @@
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
-                    </mahappsControls:MetroProgressBar.Style>
-                </mahappsControls:MetroProgressBar>
+                    </mah:MetroProgressBar.Style>
+                </mah:MetroProgressBar>
                 <TextBlock HorizontalAlignment="Center">
                     <TextBlock.Style>
                         <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource DefaultTextBlock}">
@@ -342,7 +340,7 @@
                 </Button>
             </StackPanel>
         </icons:ResultHeaderPanel>
-        <controls:MultiSelectDataGrid x:Name="DataGridResults"
+        <icons:MultiSelectDataGrid x:Name="DataGridResults"
                                       Grid.Row="4" ItemsSource="{Binding Path=ResultsView}"
                                       Style="{StaticResource ListDataGrid}"
                                       SelectedItem="{Binding Path=SelectedResult}"
@@ -356,7 +354,7 @@
                                       VirtualizingPanel.VirtualizationMode="Recycling"
                                       VirtualizingPanel.ScrollUnit="Pixel"
                                       wpfHelpers:DataGridHelper.FillRemainingWidth="True">
-            <controls:MultiSelectDataGrid.Resources>
+            <icons:MultiSelectDataGrid.Resources>
                 <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />
                 <ContextMenu x:Key="RowContextMenu" DataContext="{Binding Data, Source={StaticResource BindingProxy}}" MinWidth="150">
                     <MenuItem Header="{x:Static Member=localization:Strings.Rescan}"
@@ -486,8 +484,8 @@
                         </MenuItem.Icon>
                     </MenuItem>
                 </ContextMenu>
-            </controls:MultiSelectDataGrid.Resources>
-            <controls:MultiSelectDataGrid.RowStyle>
+            </icons:MultiSelectDataGrid.Resources>
+            <icons:MultiSelectDataGrid.RowStyle>
                 <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource ListDataGridRow}">
                     <Setter Property="ContextMenu" Value="{StaticResource MultiRowContextMenu}" />
                     <Style.Triggers>
@@ -498,8 +496,8 @@
                         </DataTrigger>
                     </Style.Triggers>
                 </Style>
-            </controls:MultiSelectDataGrid.RowStyle>
-            <controls:MultiSelectDataGrid.GroupStyle>
+            </icons:MultiSelectDataGrid.RowStyle>
+            <icons:MultiSelectDataGrid.GroupStyle>
                 <GroupStyle>
                     <GroupStyle.ContainerStyle>
                         <Style TargetType="{x:Type TypeName=GroupItem}">
@@ -508,7 +506,7 @@
                                     <ControlTemplate TargetType="{x:Type TypeName=GroupItem}">
                                         <!-- Host: header like a row of the list, its ports below (shared list design) -->
                                         <!-- The state of a host is kept (a sort or new results rebuild the groups) -->
-                                        <controls:GroupExpander Style="{StaticResource ResourceKey=ListDataGridGroupExpander}"
+                                        <icons:GroupExpander Style="{StaticResource ResourceKey=ListDataGridGroupExpander}"
                                                                 StateStore="{Binding Path=Data.GroupExpanderStateStore, Source={StaticResource BindingProxy}}"
                                                                 GroupName="{Binding Path=(CollectionViewGroup.Name)}">
                                             <!-- Header only - the rows have their own context menus -->
@@ -589,15 +587,15 @@
                                                 </TextBlock>
                                             </Expander.Header>
                                             <ItemsPresenter />
-                                        </controls:GroupExpander>
+                                        </icons:GroupExpander>
                                     </ControlTemplate>
                                 </Setter.Value>
                             </Setter>
                         </Style>
                     </GroupStyle.ContainerStyle>
                 </GroupStyle>
-            </controls:MultiSelectDataGrid.GroupStyle>
-            <controls:MultiSelectDataGrid.Columns>
+            </icons:MultiSelectDataGrid.GroupStyle>
+            <icons:MultiSelectDataGrid.Columns>
                 <!-- Below the chevron of the host: the ports start under the host (IP address and hostname are in the
                      header of the host, copy and export still have them) -->
                 <DataGridTemplateColumn Width="32" CanUserResize="False" CanUserSort="False" />
@@ -669,7 +667,7 @@
                                     Binding="{Binding LookupInfo.Description}"
                                     SortMemberPath="LookupInfo.Description"
                                     MinWidth="200" />
-            </controls:MultiSelectDataGrid.Columns>
-        </controls:MultiSelectDataGrid>
+            </icons:MultiSelectDataGrid.Columns>
+        </icons:MultiSelectDataGrid>
     </Grid>
 </UserControl>

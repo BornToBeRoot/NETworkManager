@@ -11,7 +11,6 @@
     xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
     xmlns:internalControls="clr-namespace:NETworkManager.Controls"
     xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Core"
-    xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
     xmlns:firewall="clr-namespace:NETworkManager.Models.Firewall;assembly=NETworkManager.Core"
     xmlns:dialogs="clr-namespace:MahApps.Metro.Controls.Dialogs;assembly=MahApps.Metro"
     xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
@@ -98,7 +97,7 @@
                     </Grid>
 
                     <!-- Row 2: DataGrid -->
-                    <controls:MultiSelectDataGrid
+                    <icons:MultiSelectDataGrid
                         x:Name="DataGridFirewallRules"
                         Grid.Row="2"
                         Visibility="{Binding IsLoading, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}"
@@ -107,11 +106,11 @@
                         SelectedItemsList="{Binding SelectedResults, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                         RowDetailsVisibilityMode="Collapsed"
                         wpfHelpers:DataGridHelper.FillRemainingWidth="True">
-                        <controls:MultiSelectDataGrid.InputBindings>
+                        <icons:MultiSelectDataGrid.InputBindings>
                             <KeyBinding Command="{Binding EditRuleCommand}" Key="F2" />
                             <KeyBinding Command="{Binding DeleteRuleCommand}" Key="Delete" />
-                        </controls:MultiSelectDataGrid.InputBindings>
-                        <controls:MultiSelectDataGrid.Resources>
+                        </icons:MultiSelectDataGrid.InputBindings>
+                        <icons:MultiSelectDataGrid.Resources>
                             <!-- Enable, disable and delete are blocked if a selected rule is managed by a policy (see FirewallViewModel.IsAnySelectedRuleManagedByPolicy) -->
                             <Style x:Key="ManagedByPolicyMenuItem" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource DefaultMenuItem}">
                                 <Style.Resources>
@@ -357,8 +356,8 @@
                                     </MenuItem.Icon>
                                 </MenuItem>
                             </ContextMenu>
-                        </controls:MultiSelectDataGrid.Resources>
-                        <controls:MultiSelectDataGrid.RowStyle>
+                        </icons:MultiSelectDataGrid.Resources>
+                        <icons:MultiSelectDataGrid.RowStyle>
                             <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource MahApps.Styles.DataGridRow}">
                                 <EventSetter Event="MouseDoubleClick" Handler="DataGridRow_MouseDoubleClick" />
                                 <Setter Property="ContextMenu" Value="{StaticResource MultiRowContextMenu}" />
@@ -368,8 +367,8 @@
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
-                        </controls:MultiSelectDataGrid.RowStyle>
-                        <controls:MultiSelectDataGrid.Columns>
+                        </icons:MultiSelectDataGrid.RowStyle>
+                        <icons:MultiSelectDataGrid.Columns>
 
                             <!-- Expand / collapse row details -->
                             <DataGridTemplateColumn Header="" Width="24" CanUserResize="False" CanUserSort="False">
@@ -617,10 +616,10 @@
                                 </DataGridTextColumn.Binding>
                             </DataGridTextColumn>
 
-                        </controls:MultiSelectDataGrid.Columns>
+                        </icons:MultiSelectDataGrid.Columns>
 
                         <!-- Expanded row details -->
-                        <controls:MultiSelectDataGrid.RowDetailsTemplate>
+                        <icons:MultiSelectDataGrid.RowDetailsTemplate>
                             <DataTemplate DataType="{x:Type firewall:FirewallRule}">
                                 <Border BorderThickness="1,0,1,1" Background="{DynamicResource MahApps.Brushes.Window.Background}">
                                     <Border.Style>
@@ -718,8 +717,8 @@
                                     </Grid>
                                 </Border>
                             </DataTemplate>
-                        </controls:MultiSelectDataGrid.RowDetailsTemplate>
-                    </controls:MultiSelectDataGrid>
+                        </icons:MultiSelectDataGrid.RowDetailsTemplate>
+                    </icons:MultiSelectDataGrid>
 
                     <!-- Row 2: No rules found (not shown while loading) -->
                     <icons:EmptyStateMessage Icon="BrickWallFire" Grid.Row="2"

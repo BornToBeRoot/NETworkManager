@@ -8,11 +8,9 @@
              xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.UI"
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:utilities="clr-namespace:NETworkManager.Utilities;assembly=NETworkManager.Core"
-             xmlns:mahAppsControls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:network="clr-namespace:NETworkManager.Models.Network;assembly=NETworkManager.Core"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
-             xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Core"
              xmlns:models="clr-namespace:NETworkManager.Models;assembly=NETworkManager.Core"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
@@ -192,9 +190,9 @@
                 </Button>
             </Grid>
             <!-- While a trace runs or the continuous mode discovers the route: the monitored hops show it is running -->
-            <mahAppsControls:MetroProgressBar Grid.Row="1" Margin="0,10,0,0" IsIndeterminate="True">
-                <mahAppsControls:MetroProgressBar.Style>
-                    <Style TargetType="{x:Type mahAppsControls:MetroProgressBar}" BasedOn="{StaticResource DefaultMetroProgressBar}">
+            <mah:MetroProgressBar Grid.Row="1" Margin="0,10,0,0" IsIndeterminate="True">
+                <mah:MetroProgressBar.Style>
+                    <Style TargetType="{x:Type mah:MetroProgressBar}" BasedOn="{StaticResource DefaultMetroProgressBar}">
                         <Setter Property="Visibility" Value="Collapsed" />
                         <Style.Triggers>
                             <MultiDataTrigger>
@@ -206,8 +204,8 @@
                             </MultiDataTrigger>
                         </Style.Triggers>
                     </Style>
-                </mahAppsControls:MetroProgressBar.Style>
-            </mahAppsControls:MetroProgressBar>
+                </mah:MetroProgressBar.Style>
+            </mah:MetroProgressBar>
             <icons:StatusMessageText Level="{Binding StatusMessageLevel}" Grid.Row="2"
                        Text="{Binding Path=StatusMessage}"
                        Visibility="{Binding IsStatusMessageDisplayed, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
@@ -291,7 +289,7 @@
                 <RowDefinition x:Name="MapRow" Height="300" MinHeight="120" />
             </Grid.RowDefinitions>
             <!-- Hops (shared list design of the data grids, see ListDataGridStyles.xaml): the details below the row -->
-            <controls:MultiSelectDataGrid x:Name="DataGridResults" Grid.Row="0" Margin="10,0,10,10"
+            <icons:MultiSelectDataGrid x:Name="DataGridResults" Grid.Row="0" Margin="10,0,10,10"
                                           Style="{StaticResource ListDataGrid}"
                                           ItemsSource="{Binding Path=ResultsView}"
                                           SelectedItem="{Binding Path=SelectedResult}"
@@ -299,11 +297,11 @@
                                           Sorting="DataGridResults_Sorting"
                                           wpfHelpers:DataGridHelper.FillRemainingWidth="True"
                                           VirtualizingPanel.ScrollUnit="Pixel">
-            <controls:MultiSelectDataGrid.InputBindings>
+            <icons:MultiSelectDataGrid.InputBindings>
                 <!-- The selected hops in the order shown, the values of the mode (not the columns of the grid) -->
                 <KeyBinding Key="C" Modifiers="Control" Command="{Binding Path=CopySelectedCommand}" />
-            </controls:MultiSelectDataGrid.InputBindings>
-            <controls:MultiSelectDataGrid.Resources>
+            </icons:MultiSelectDataGrid.InputBindings>
+            <icons:MultiSelectDataGrid.Resources>
                 <!-- Copy items of the IP geolocation: only shown if it is checked, disabled for hops without one -->
                 <!-- x:Shared="False" like CopyMenuItem: every item needs its own icon (a visual has only one parent) -->
                 <Style x:Key="GeolocationCopyMenuItem" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource CopyMenuItem}"
@@ -435,8 +433,8 @@
                         </MenuItem.Icon>
                     </MenuItem>
                 </ContextMenu>
-            </controls:MultiSelectDataGrid.Resources>
-            <controls:MultiSelectDataGrid.RowStyle>
+            </icons:MultiSelectDataGrid.Resources>
+            <icons:MultiSelectDataGrid.RowStyle>
                 <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource ListDataGridRow}">
                     <Setter Property="ContextMenu" Value="{StaticResource ResourceKey=MultiRowContextMenu}" />
                     <Style.Triggers>
@@ -446,8 +444,8 @@
                         </DataTrigger>
                     </Style.Triggers>
                 </Style>
-            </controls:MultiSelectDataGrid.RowStyle>
-            <controls:MultiSelectDataGrid.Columns>
+            </icons:MultiSelectDataGrid.RowStyle>
+            <icons:MultiSelectDataGrid.Columns>
                 <!-- Details (a click on the row only selects it) -->
                 <DataGridTemplateColumn Width="32" CanUserResize="False" CanUserSort="False">
                     <DataGridTemplateColumn.CellTemplate>
@@ -603,8 +601,8 @@
                                     Binding="{Binding ASN}"
                                     SortMemberPath="ASN" MinWidth="80"
                                     Visibility="{Binding Source={x:Static Member=settings:SettingsManager.Current}, Path=Traceroute_CheckIPApiIPGeolocation, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}" />
-            </controls:MultiSelectDataGrid.Columns>
-            <controls:MultiSelectDataGrid.RowDetailsTemplate>
+            </icons:MultiSelectDataGrid.Columns>
+            <icons:MultiSelectDataGrid.RowDetailsTemplate>
                 <DataTemplate>
                     <!-- Like the details of the IP Scanner, as part of the row: location, network, addresses (continuous mode) -->
                     <Border Style="{StaticResource ListDataGridDetailsBorder}"
@@ -718,8 +716,8 @@
                     </Grid>
                     </Border>
                 </DataTemplate>
-            </controls:MultiSelectDataGrid.RowDetailsTemplate>
-            </controls:MultiSelectDataGrid>
+            </icons:MultiSelectDataGrid.RowDetailsTemplate>
+            </icons:MultiSelectDataGrid>
             <!-- MouseLeftButtonUp is wired up in code-behind (constructor) via AddHandler with
                  handledEventsToo:true - a plain XAML handler would never run since GridSplitter's
                  own class handler already marks the event Handled. Hidden not just while

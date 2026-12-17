@@ -99,6 +99,9 @@ website changes also need `Build Website`), Transifex (`transifex.yml`: syncs th
   usually as `Visual` of a `VisualBrush` (opacity mask of a 16 × 16 `Rectangle`, fill `MahApps.Brushes.Gray3`), in C#
   `new LucideIcon { Kind = LucideIconKind.Router }`. A new icon: add it to `$Icons` in `Scripts/Create-LucideIcons.ps1` and
   run the script (don't edit `LucideIcons.cs`).
+- **XAML prefixes**: one prefix per namespace - `icons` (`NETworkManager.Controls` of `NETworkManager.UI`: Lucide and
+  the shared controls), `internalControls` (controls of the application), `profileViews` (`NETworkManager.Profiles` of
+  the application), `mah` (`http://metro.mahapps.com/winfx/xaml/controls`), `models`, `system`.
 - **Third-party code**: license in `Source/NETworkManager.Core/Documentation/Licenses/` (+ `Content` entry in the csproj), an
   entry in `LibraryManager` and in the README; embedded single files keep their license header (e.g. `AirspacePanel.cs`).
   `Source/3rdparty/Dragablz`: change only when needed, keep changes small, don't reformat, add an entry to its `CHANGELOG.md`.

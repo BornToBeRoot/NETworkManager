@@ -9,7 +9,6 @@
              xmlns:utilities="clr-namespace:NETworkManager.Utilities;assembly=NETworkManager.Core"
              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
              xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.UI"
-             xmlns:mahAppsControls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
@@ -374,9 +373,9 @@
                                     </StackPanel>
                                 </ScrollViewer>
                                 <!-- A configuration is applied (e.g. a profile from the profile panel) -->
-                                <mahAppsControls:MetroProgressBar Grid.Row="3" IsIndeterminate="True" Margin="0,10,0,0">
-                                    <mahAppsControls:MetroProgressBar.Style>
-                                        <Style TargetType="{x:Type mahAppsControls:MetroProgressBar}" BasedOn="{StaticResource DefaultMetroProgressBar}">
+                                <mah:MetroProgressBar Grid.Row="3" IsIndeterminate="True" Margin="0,10,0,0">
+                                    <mah:MetroProgressBar.Style>
+                                        <Style TargetType="{x:Type mah:MetroProgressBar}" BasedOn="{StaticResource DefaultMetroProgressBar}">
                                             <Setter Property="Visibility" Value="Collapsed" />
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding IsConfigurationRunning}" Value="True">
@@ -384,8 +383,8 @@
                                                 </DataTrigger>
                                             </Style.Triggers>
                                         </Style>
-                                    </mahAppsControls:MetroProgressBar.Style>
-                                </mahAppsControls:MetroProgressBar>
+                                    </mah:MetroProgressBar.Style>
+                                </mah:MetroProgressBar>
                                 <!-- Bottom row: secondary actions left (like the Hosts File Editor) -->
                                 <WrapPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,10,0,-10">
                                     <Button Command="{Binding OpenNetworkConnectionsCommand}" Margin="0,0,10,10" Style="{StaticResource ImageWithTextButton}">
@@ -901,10 +900,10 @@
                                         </StackPanel>
                                     </ScrollViewer>
                                 </Grid>
-                                <mahAppsControls:MetroProgressBar Grid.Row="2"
+                                <mah:MetroProgressBar Grid.Row="2"
                                                                   IsIndeterminate="True" Margin="0,0,0,10">
-                                    <mahAppsControls:MetroProgressBar.Style>
-                                        <Style TargetType="{x:Type mahAppsControls:MetroProgressBar}" BasedOn="{StaticResource DefaultMetroProgressBar}">
+                                    <mah:MetroProgressBar.Style>
+                                        <Style TargetType="{x:Type mah:MetroProgressBar}" BasedOn="{StaticResource DefaultMetroProgressBar}">
                                             <Setter Property="Visibility" Value="Collapsed" />
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding IsConfigurationRunning}" Value="True">
@@ -912,8 +911,8 @@
                                                 </DataTrigger>
                                             </Style.Triggers>
                                         </Style>
-                                    </mahAppsControls:MetroProgressBar.Style>
-                                </mahAppsControls:MetroProgressBar>
+                                    </mah:MetroProgressBar.Style>
+                                </mah:MetroProgressBar>
                                 <icons:StatusMessageText Level="{Binding StatusMessageLevel}" Grid.Row="3"
                                            Text="{Binding StatusMessage}"
                                            Visibility="{Binding IsStatusMessageDisplayed, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" Margin="0,0,0,10" />

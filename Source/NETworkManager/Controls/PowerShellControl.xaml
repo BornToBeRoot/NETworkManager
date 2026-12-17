@@ -1,29 +1,28 @@
-﻿<networkManagerControls:UserControlBase x:Class="NETworkManager.Controls.PowerShellControl"
+﻿<icons:UserControlBase x:Class="NETworkManager.Controls.PowerShellControl"
                        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                        xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
-                       xmlns:networkManagerControls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
                        xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
                        xmlns:windowsForms="clr-namespace:System.Windows.Forms;assembly=System.Windows.Forms"
                        xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
-                       xmlns:local="clr-namespace:NETworkManager.Controls"
+                       xmlns:internalControls="clr-namespace:NETworkManager.Controls"
                        xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
                        xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Core"                       
                        mc:Ignorable="d" Loaded="UserControl_Loaded"
-                       d:DataContext="{d:DesignInstance local:PowerShellControl}">
-    <networkManagerControls:UserControlBase.Resources>
+                       d:DataContext="{d:DesignInstance internalControls:PowerShellControl}">
+    <icons:UserControlBase.Resources>
         <converters:BooleanReverseConverter x:Key="BooleanReverseConverter" />
         <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
         <converters:BooleanReverseToVisibilityHiddenConverter x:Key="BooleanReverseToVisibilityHiddenConverter" />
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
-    </networkManagerControls:UserControlBase.Resources>
+    </icons:UserControlBase.Resources>
     <Grid SizeChanged="WindowGrid_SizeChanged">
         <!-- Background color will prevent flickering when app inside the panel is closed -->
         <!-- Placeholder instead of the embedded window while a tab is dragged (drop zones of Dragablz
              visible above it) -->
-        <local:EmbeddedWindowDragPresenter ApplicationName="PowerShell"
+        <internalControls:EmbeddedWindowDragPresenter ApplicationName="PowerShell"
                                            IsDragging="{Binding Source={x:Static settings:ConfigurationManager.Current}, Path=IsPowerShellWindowDragging}">
             <WindowsFormsHost Background="{DynamicResource MahApps.Brushes.Window.Background}" Margin="10"
                               DpiChanged="WindowsFormsHost_DpiChanged">
@@ -38,7 +37,7 @@
                 </WindowsFormsHost.Style>
                 <windowsForms:Panel x:Name="WindowHost" />
             </WindowsFormsHost>
-        </local:EmbeddedWindowDragPresenter>
+        </internalControls:EmbeddedWindowDragPresenter>
         <Grid VerticalAlignment="Center" HorizontalAlignment="Center" TextBlock.TextAlignment="Center"
               Visibility="{Binding IsConnected, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}">
             <Grid.RowDefinitions>
@@ -66,4 +65,4 @@
                        Visibility="{Binding IsConnecting, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
         </Grid>
     </Grid>
-</networkManagerControls:UserControlBase>
+</icons:UserControlBase>

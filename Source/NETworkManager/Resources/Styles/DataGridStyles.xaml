@@ -1,7 +1,7 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
-                    xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI">
+                    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+                    xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI">
     <Style x:Key="DefaultDataGridTextBoxEditing" TargetType="{x:Type TextBox}"
            BasedOn="{StaticResource MahApps.Styles.TextBox.DataGrid.Editing}">
         <Setter Property="FontSize" Value="14" />
@@ -141,7 +141,7 @@
     </Style>
 
     <Style TargetType="{x:Type DataGrid}" BasedOn="{StaticResource DefaultDataGrid}" />
-    <Style TargetType="{x:Type controls:MultiSelectDataGrid}" BasedOn="{StaticResource DefaultDataGrid}" />
-    <Style TargetType="{x:Type controls:MultiSelectScrollingDataGrid}" BasedOn="{StaticResource DefaultDataGrid}" />
+    <Style TargetType="{x:Type icons:MultiSelectDataGrid}" BasedOn="{StaticResource DefaultDataGrid}" />
+    <Style TargetType="{x:Type icons:MultiSelectScrollingDataGrid}" BasedOn="{StaticResource DefaultDataGrid}" />
     <Style TargetType="{x:Type DataGridColumnHeader}" BasedOn="{StaticResource DefaultDataGridColumnHeader}" />
 </ResourceDictionary>

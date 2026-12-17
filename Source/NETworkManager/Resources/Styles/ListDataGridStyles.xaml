@@ -1,6 +1,6 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+                    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
                     xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI">
     <!--
         List design of a data grid (first used by the Traceroute): no grid lines, a line below each row (with its

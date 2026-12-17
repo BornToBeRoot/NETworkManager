@@ -4,7 +4,6 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
-             xmlns:controls="clr-namespace:NETworkManager.Controls"
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:internalControls="clr-namespace:NETworkManager.Controls"
@@ -377,7 +376,7 @@
                                 ContextMenuOpening="Chart_ContextMenuOpening"
                                 RenderOptions.BitmapScalingMode="NearestNeighbor">
                 <lvc:CartesianChart.Tooltip>
-                    <controls:LiveChartsPingTimeTooltip />
+                    <internalControls:LiveChartsPingTimeTooltip />
                 </lvc:CartesianChart.Tooltip>
             </lvc:CartesianChart>
             <Button HorizontalAlignment="Right"

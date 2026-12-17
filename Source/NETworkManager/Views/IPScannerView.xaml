@@ -7,7 +7,6 @@
              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
-             xmlns:mahAppsControls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
              xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.UI"
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:utilities="clr-namespace:NETworkManager.Utilities;assembly=NETworkManager.Core"
@@ -15,7 +14,6 @@
              xmlns:network="clr-namespace:NETworkManager.Models.Network;assembly=NETworkManager.Core"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
              xmlns:internalControls="clr-namespace:NETworkManager.Controls"
-             xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:models="clr-namespace:NETworkManager.Models;assembly=NETworkManager.Core"
              xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Core"
              Loaded="UserControl_Loaded"
@@ -319,10 +317,10 @@
                         </Style.Triggers>
                     </Style>
                 </StackPanel.Style>
-                <mahAppsControls:MetroProgressBar Maximum="{Binding HostsToScan}"
+                <mah:MetroProgressBar Maximum="{Binding HostsToScan}"
                                                   animations:SmoothProgress.Value="{Binding HostsScanned}">
-                    <mahAppsControls:MetroProgressBar.Style>
-                        <Style TargetType="{x:Type mahAppsControls:MetroProgressBar}" BasedOn="{StaticResource DefaultMetroProgressBar}">
+                    <mah:MetroProgressBar.Style>
+                        <Style TargetType="{x:Type mah:MetroProgressBar}" BasedOn="{StaticResource DefaultMetroProgressBar}">
                             <Setter Property="IsIndeterminate" Value="False" />
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding PreparingScan}" Value="True">
@@ -333,8 +331,8 @@
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
-                    </mahAppsControls:MetroProgressBar.Style>
-                </mahAppsControls:MetroProgressBar>
+                    </mah:MetroProgressBar.Style>
+                </mah:MetroProgressBar>
                 <TextBlock HorizontalAlignment="Center">
                     <TextBlock.Style>
                         <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource DefaultTextBlock}">
@@ -501,7 +499,7 @@
                 </Button>
             </StackPanel>
         </icons:ResultHeaderPanel>
-        <controls:MultiSelectDataGrid x:Name="DataGridResults"
+        <icons:MultiSelectDataGrid x:Name="DataGridResults"
                                       Grid.Column="0" Grid.Row="4"
                                       ItemsSource="{Binding Path=ResultsView}"
                                       SelectedItem="{Binding Path=SelectedResult}"
@@ -516,7 +514,7 @@
                                       VirtualizingPanel.IsContainerVirtualizable="True"
                                       VirtualizingPanel.VirtualizationMode="Recycling"
                                       VirtualizingPanel.ScrollUnit="Pixel">
-            <controls:MultiSelectDataGrid.Resources>
+            <icons:MultiSelectDataGrid.Resources>
                 <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />
                 <ContextMenu x:Key="RowContextMenu" DataContext="{Binding Data, Source={StaticResource BindingProxy}}" Opened="ContextMenu_Opened" MinWidth="150">
                     <MenuItem Header="{x:Static localization:Strings.Rescan}"
@@ -862,8 +860,8 @@
                         </MenuItem.Icon>
                     </MenuItem>
                 </ContextMenu>
-            </controls:MultiSelectDataGrid.Resources>
-            <controls:MultiSelectDataGrid.RowStyle>
+            </icons:MultiSelectDataGrid.Resources>
+            <icons:MultiSelectDataGrid.RowStyle>
                 <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource ListDataGridRow}">
                     <Setter Property="ContextMenu" Value="{StaticResource MultiRowContextMenu}" />
                     <Style.Triggers>
@@ -874,8 +872,8 @@
                         </DataTrigger>
                     </Style.Triggers>
                 </Style>
-            </controls:MultiSelectDataGrid.RowStyle>
-            <controls:MultiSelectDataGrid.Columns>
+            </icons:MultiSelectDataGrid.RowStyle>
+            <icons:MultiSelectDataGrid.Columns>
                 <!-- Details (a click on the row only selects it) -->
                 <DataGridTemplateColumn Width="32" CanUserResize="False" CanUserSort="False">
                     <DataGridTemplateColumn.CellTemplate>
@@ -1294,8 +1292,8 @@
                         </MultiBinding>
                     </DataGridTextColumn.Visibility>
                 </DataGridTextColumn>
-            </controls:MultiSelectDataGrid.Columns>
-            <controls:MultiSelectDataGrid.RowDetailsTemplate>
+            </icons:MultiSelectDataGrid.Columns>
+            <icons:MultiSelectDataGrid.RowDetailsTemplate>
                 <DataTemplate>
                     <!-- Shared list design (see ListDataGridStyles.xaml): a rounded panel below the row, shown when the
                          host is expanded -->
@@ -2083,7 +2081,7 @@
                         </Grid>
                     </Border>
                 </DataTemplate>
-            </controls:MultiSelectDataGrid.RowDetailsTemplate>
-        </controls:MultiSelectDataGrid>
+            </icons:MultiSelectDataGrid.RowDetailsTemplate>
+        </icons:MultiSelectDataGrid>
     </Grid>
 </UserControl>

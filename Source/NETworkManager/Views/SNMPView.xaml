@@ -4,7 +4,6 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
-             xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.UI"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
@@ -595,7 +594,7 @@
             <mah:MetroProgressBar
                                   IsIndeterminate="True"
                                   Visibility="{Binding IsRunning, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
-            <controls:StatusMessageText Level="{Binding StatusMessageLevel}"
+            <icons:StatusMessageText Level="{Binding StatusMessageLevel}"
                        Text="{Binding StatusMessage}"
                        Visibility="{Binding IsStatusMessageDisplayed, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
         </Grid>
@@ -616,14 +615,14 @@
                 </Style>
             </TextBlock.Style>
         </TextBlock>
-        <controls:MultiSelectDataGrid x:Name="DataGridResults"
+        <icons:MultiSelectDataGrid x:Name="DataGridResults"
                                       Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="3"
                                       ItemsSource="{Binding ResultsView}"
                                       SelectedItem="{Binding SelectedResult}"
                                       Sorting="DataGrid_OnSorting"
                                       SelectedItemsList="{Binding SelectedResults, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                       wpfHelpers:DataGridHelper.FillRemainingWidth="True">
-            <controls:MultiSelectDataGrid.Resources>
+            <icons:MultiSelectDataGrid.Resources>
                 <ContextMenu x:Key="RowContextMenu" DataContext="{Binding Data, Source={StaticResource BindingProxy}}" MinWidth="150">
                     <MenuItem Header="{x:Static Member=localization:Strings.CopyDots}"
                               Style="{StaticResource ResourceKey=CopyMenuItem}">
@@ -657,8 +656,8 @@
                         </MenuItem.Icon>
                     </MenuItem>
                 </ContextMenu>
-            </controls:MultiSelectDataGrid.Resources>
-            <controls:MultiSelectDataGrid.Style>
+            </icons:MultiSelectDataGrid.Resources>
+            <icons:MultiSelectDataGrid.Style>
                 <Style TargetType="{x:Type DataGrid}" BasedOn="{StaticResource DefaultDataGrid}">
                     <Setter Property="Visibility" Value="Collapsed" />
                     <Style.Triggers>
@@ -670,8 +669,8 @@
                         </DataTrigger>
                     </Style.Triggers>
                 </Style>
-            </controls:MultiSelectDataGrid.Style>
-            <controls:MultiSelectDataGrid.RowStyle>
+            </icons:MultiSelectDataGrid.Style>
+            <icons:MultiSelectDataGrid.RowStyle>
                 <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource MahApps.Styles.DataGridRow}">
                     <Setter Property="ContextMenu" Value="{StaticResource MultiRowContextMenu}" />
                     <Style.Triggers>
@@ -682,7 +681,7 @@
                         </DataTrigger>
                     </Style.Triggers>
                 </Style>
-            </controls:MultiSelectDataGrid.RowStyle>
+            </icons:MultiSelectDataGrid.RowStyle>
             <DataGrid.Columns>
                 <DataGridTextColumn Header="{x:Static localization:Strings.OID}" FontFamily="{StaticResource Fonts.Family.Mono}"
                                     Binding="{Binding (network:SNMPInfo.OID)}"
@@ -699,7 +698,7 @@
                     </DataGridTextColumn.ElementStyle>
                 </DataGridTextColumn>
             </DataGrid.Columns>
-        </controls:MultiSelectDataGrid>
+        </icons:MultiSelectDataGrid>
         <TextBox Grid.Row="5" Grid.Column="0" 
                  MinHeight="{Binding ElementName=ComboBoxOid, Path=ActualHeight}"
                  VerticalAlignment="Top"

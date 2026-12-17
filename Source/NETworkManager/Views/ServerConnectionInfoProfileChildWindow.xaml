@@ -5,7 +5,6 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.UI"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
-             xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:network="clr-namespace:NETworkManager.Models.Network;assembly=NETworkManager.Core"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
@@ -65,11 +64,11 @@
                 </TextBox.Text>
             </TextBox>
         </Grid>
-        <controls:MultiSelectDataGrid x:Name="DataGridServers" Grid.Column="0" Grid.Row="2"                                    
+        <icons:MultiSelectDataGrid x:Name="DataGridServers" Grid.Column="0" Grid.Row="2"                                    
                                     ItemsSource="{Binding Servers}"
                                     SelectedItemsList="{Binding SelectedServers, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                     wpfHelpers:DataGridHelper.FillRemainingWidth="True">
-            <controls:MultiSelectDataGrid.Resources>
+            <icons:MultiSelectDataGrid.Resources>
                 <ContextMenu x:Key="ContextMenu" DataContext="{Binding Data, Source={StaticResource BindingProxy}}" MinWidth="150">
                     <MenuItem Header="{x:Static localization:Strings.Delete}" Command="{Binding DeleteServerCommand}">
                         <MenuItem.Icon>
@@ -81,8 +80,8 @@
                         </MenuItem.Icon>
                     </MenuItem>
                 </ContextMenu>
-            </controls:MultiSelectDataGrid.Resources>
-            <controls:MultiSelectDataGrid.Columns>
+            </icons:MultiSelectDataGrid.Resources>
+            <icons:MultiSelectDataGrid.Columns>
                 <DataGridTextColumn Header="{x:Static localization:Strings.Server}" FontFamily="{StaticResource Fonts.Family.Mono}"
                                   Binding="{Binding (network:ServerConnectionInfo.Server)}"
                                   SortMemberPath="Server"
@@ -91,16 +90,16 @@
                                   SortMemberPath="Port"
                                   Binding="{Binding (network:ServerConnectionInfo.Port)}"
                                   MinWidth="150" />
-            </controls:MultiSelectDataGrid.Columns>
-            <controls:MultiSelectDataGrid.InputBindings>
+            </icons:MultiSelectDataGrid.Columns>
+            <icons:MultiSelectDataGrid.InputBindings>
                 <KeyBinding Command="{Binding DeleteServerCommand}" Key="Delete" />
-            </controls:MultiSelectDataGrid.InputBindings>
-            <controls:MultiSelectDataGrid.RowStyle>
+            </icons:MultiSelectDataGrid.InputBindings>
+            <icons:MultiSelectDataGrid.RowStyle>
                 <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource MahApps.Styles.DataGridRow}">
                     <Setter Property="ContextMenu" Value="{StaticResource ContextMenu}" />
                 </Style>
-            </controls:MultiSelectDataGrid.RowStyle>
-        </controls:MultiSelectDataGrid>        
+            </icons:MultiSelectDataGrid.RowStyle>
+        </icons:MultiSelectDataGrid>        
         <Grid Grid.Column="0" Grid.Row="4">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="240" />

@@ -6,7 +6,6 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
-             xmlns:mahAppsControls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
              xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.UI"
              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
@@ -17,7 +16,7 @@
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
              xmlns:utilities="clr-namespace:NETworkManager.Utilities;assembly=NETworkManager.Core"
              xmlns:networkManager="clr-namespace:NETworkManager"
-             xmlns:appControls="clr-namespace:NETworkManager.Controls"
+             xmlns:internalControls="clr-namespace:NETworkManager.Controls"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:PingMonitorHostViewModel}">
     <UserControl.Resources>
         <converters:BooleanReverseConverter x:Key="BooleanReverseConverter" />
@@ -356,18 +355,18 @@
                                         </Button.Content>
                                     </Button>
                                 </Grid>
-                                <mahAppsControls:MetroProgressBar Grid.Row="1" Margin="0,10,0,0"
+                                <mah:MetroProgressBar Grid.Row="1" Margin="0,10,0,0"
                                                                   IsIndeterminate="True">
-                                    <mahAppsControls:MetroProgressBar.Style>
-                                        <Style TargetType="{x:Type mahAppsControls:MetroProgressBar}" BasedOn="{StaticResource DefaultMetroProgressBar}">
+                                    <mah:MetroProgressBar.Style>
+                                        <Style TargetType="{x:Type mah:MetroProgressBar}" BasedOn="{StaticResource DefaultMetroProgressBar}">
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding Path=IsRunning}" Value="False">
                                                     <Setter Property="Visibility" Value="Collapsed" />
                                                 </DataTrigger>
                                             </Style.Triggers>
                                         </Style>
-                                    </mahAppsControls:MetroProgressBar.Style>
-                                </mahAppsControls:MetroProgressBar>
+                                    </mah:MetroProgressBar.Style>
+                                </mah:MetroProgressBar>
                                 <icons:StatusMessageText Level="{Binding StatusMessageLevel}" Grid.Row="2"
                                            Text="{Binding Path=StatusMessage}"
                                            Visibility="{Binding Path=IsStatusMessageDisplayed, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
@@ -745,7 +744,7 @@
         <GridSplitter Grid.Column="1" Grid.Row="0"
                       Focusable="False"
                       Style="{StaticResource VerticalGapGridSplitter}" />
-        <appControls:ProfileExpanderPanel Grid.Column="2" Grid.Row="0"
+        <internalControls:ProfileExpanderPanel Grid.Column="2" Grid.Row="0"
                                            ProfileItemTemplate="{StaticResource ResourceKey=PingMonitorProfileItemTemplate}"
                                            ProfileContextMenuExtraItems="{StaticResource ResourceKey=PingMonitorProfileContextMenuExtraItems}"
                                            RunProfileCommand="{Binding Path=PingProfileCommand}" />

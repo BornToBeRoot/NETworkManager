@@ -7,7 +7,6 @@
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:network="clr-namespace:NETworkManager.Models.Network;assembly=NETworkManager.Core"
-             xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:MDNSDiscoverySettingsViewModel}">
@@ -18,7 +17,7 @@
         <TextBlock Text="{x:Static localization:Strings.ApplicationName_MDNSDiscovery}" Style="{StaticResource HeaderTextBlock}" />
         <TextBlock Text="{x:Static localization:Strings.MDNSDiscovery_ServiceTypeProfiles}" Style="{DynamicResource DefaultTextBlock}"
                    Margin="0,0,0,10" />
-        <controls:MultiSelectDataGrid x:Name="DataGridServiceTypeProfiles" ItemsSource="{Binding ServiceTypeProfiles}"
+        <icons:MultiSelectDataGrid x:Name="DataGridServiceTypeProfiles" ItemsSource="{Binding ServiceTypeProfiles}"
                                       SelectedItem="{Binding SelectedServiceTypeProfile}"
                                       SelectedItemsList="{Binding SelectedServiceTypeProfiles, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                       Height="200" Margin="0,0,0,10"
@@ -87,7 +86,7 @@
                     </Style.Triggers>
                 </Style>
             </DataGrid.RowStyle>
-        </controls:MultiSelectDataGrid>
+        </icons:MultiSelectDataGrid>
         <Button Command="{Binding AddServiceTypeProfileCommand}"
                 Style="{StaticResource ImageWithTextButton}"
                 HorizontalAlignment="Left"

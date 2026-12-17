@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:mahAppsControls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+             xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
@@ -16,14 +16,14 @@
     <StackPanel>
         <TextBlock Style="{StaticResource HeaderTextBlock}" Text="{x:Static localization:Strings.Autostart}" />
         <StackPanel>
-            <mahAppsControls:ToggleSwitch Header="{x:Static localization:Strings.StartWithWindows}"
+            <mah:ToggleSwitch Header="{x:Static localization:Strings.StartWithWindows}"
                                           IsOn="{Binding StartWithWindows}"
                                           IsEnabled="{Binding ConfiguringAutostart, Converter={StaticResource BooleanReverseConverter}}"
                                           Margin="0,0,0,10" />
-            <mahAppsControls:MetroProgressBar IsIndeterminate="True"
+            <mah:MetroProgressBar IsIndeterminate="True"
                                               Visibility="{Binding ConfiguringAutostart, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
                                               Margin="0,0,0,10" />
-            <mahAppsControls:ToggleSwitch Header="{x:Static localization:Strings.StartMinimizedInTray}"
+            <mah:ToggleSwitch Header="{x:Static localization:Strings.StartMinimizedInTray}"
                                           IsOn="{Binding StartMinimizedInTray}" IsEnabled="{Binding StartWithWindows}" />
         </StackPanel>
     </StackPanel>

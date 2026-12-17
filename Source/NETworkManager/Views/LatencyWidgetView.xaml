@@ -2,7 +2,7 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
-             xmlns:controls="clr-namespace:NETworkManager.Controls"
+             xmlns:internalControls="clr-namespace:NETworkManager.Controls"
              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
              xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
@@ -243,7 +243,7 @@
                                                         AnimationsSpeed="00:00:00"
                                                         RenderOptions.BitmapScalingMode="NearestNeighbor">
                                         <lvc:CartesianChart.Tooltip>
-                                            <controls:LiveChartsLatencyTooltip />
+                                            <internalControls:LiveChartsLatencyTooltip />
                                         </lvc:CartesianChart.Tooltip>
                                     </lvc:CartesianChart>
                                 </Grid>

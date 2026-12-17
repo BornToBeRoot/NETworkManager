@@ -7,7 +7,6 @@
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
-             xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:network="clr-namespace:NETworkManager.Models.Network;assembly=NETworkManager.Core"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
@@ -79,7 +78,7 @@
         <mah:NumericUpDown Value="{Binding TCPWaitTime}" Minimum="100" Maximum="15000" Interval="100" Margin="0,0,0,10" />
         <TextBlock Text="{x:Static localization:Strings.PortProfiles}" Style="{StaticResource CenterTextBlock}"
                    Margin="0,0,0,10" />
-        <controls:MultiSelectDataGrid x:Name="DataGridPortProfiles" ItemsSource="{Binding PortProfiles}"
+        <icons:MultiSelectDataGrid x:Name="DataGridPortProfiles" ItemsSource="{Binding PortProfiles}"
                                       SelectedItem="{Binding SelectedPortProfile}"
                                       SelectedItemsList="{Binding SelectedPortProfiles, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                       Height="200" Margin="0,0,0,10"
@@ -148,7 +147,7 @@
                     </Style.Triggers>
                 </Style>
             </DataGrid.RowStyle>
-        </controls:MultiSelectDataGrid>
+        </icons:MultiSelectDataGrid>
         <Button Command="{Binding AddPortProfileCommand}"
                 Style="{StaticResource ImageWithTextButton}"
                 HorizontalAlignment="Left"

@@ -1,9 +1,9 @@
-﻿<mahAppsControls:MetroWindow x:Class="NETworkManager.CommandLineWindow"
+﻿<mah:MetroWindow x:Class="NETworkManager.CommandLineWindow"
                              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-                             xmlns:mahAppsControls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+                             xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
                              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
                              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
                              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
@@ -15,12 +15,12 @@
                              Width="650" WindowStartupLocation="CenterOwner" IsMinButtonEnabled="False"
                              IsMaxRestoreButtonEnabled="False" ShowInTaskbar="False"
                              d:DataContext="{d:DesignInstance viewModels:CommandLineViewModel}">
-    <mahAppsControls:MetroWindow.WindowButtonCommands>
-        <mahAppsControls:WindowButtonCommands
+    <mah:MetroWindow.WindowButtonCommands>
+        <mah:WindowButtonCommands
             Template="{DynamicResource MahApps.Metro.Templates.WindowButtonCommands.Win10}" />
-    </mahAppsControls:MetroWindow.WindowButtonCommands>
-    <mahAppsControls:MetroWindow.RightWindowCommands>
-        <mahAppsControls:WindowCommands>
+    </mah:MetroWindow.WindowButtonCommands>
+    <mah:MetroWindow.RightWindowCommands>
+        <mah:WindowCommands>
             <StackPanel Orientation="Horizontal">
                 <Button Command="{Binding OpenDocumentationCommand}"
                         ToolTip="{x:Static localization:Strings.OpenTheDocumentation}" Cursor="Hand">
@@ -34,11 +34,11 @@
                     </StackPanel>
                 </Button>
             </StackPanel>
-        </mahAppsControls:WindowCommands>
-    </mahAppsControls:MetroWindow.RightWindowCommands>
-    <mahAppsControls:MetroWindow.Resources>
+        </mah:WindowCommands>
+    </mah:MetroWindow.RightWindowCommands>
+    <mah:MetroWindow.Resources>
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
-    </mahAppsControls:MetroWindow.Resources>
+    </mah:MetroWindow.Resources>
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -125,4 +125,4 @@
         <Button Grid.Row="5" Content="{x:Static localization:Strings.OK}" Click="Click" HorizontalAlignment="Right"
                 Style="{StaticResource DefaultButton}" />
     </Grid>
-</mahAppsControls:MetroWindow>
+</mah:MetroWindow>

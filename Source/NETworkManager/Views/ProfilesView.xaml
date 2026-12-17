@@ -5,7 +5,6 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
-             xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:profiles="clr-namespace:NETworkManager.Profiles;assembly=NETworkManager.Core"
@@ -335,7 +334,7 @@
                         </Rectangle>
                     </Button>
                 </Grid>
-                <controls:MultiSelectDataGrid x:Name="DataGridProfiles" Grid.Column="0" Grid.Row="1"
+                <icons:MultiSelectDataGrid x:Name="DataGridProfiles" Grid.Column="0" Grid.Row="1"
                                               ItemsSource="{Binding Profiles}" SelectedItem="{Binding SelectedProfile}"
                                               SelectedItemsList="{Binding SelectedProfiles, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                               AutoGenerateColumns="false"
@@ -480,7 +479,7 @@
                                                 Binding="{Binding (profiles:ProfileInfo.Whois_Enabled)}"
                                                 SortMemberPath="Whois_Enabled" MinWidth="80" Width="Auto" />
                     </DataGrid.Columns>
-                </controls:MultiSelectDataGrid>
+                </icons:MultiSelectDataGrid>
                 <mah:ProgressRing Style="{StaticResource ProgressRingLarge}" Grid.Column="0" Grid.Row="1"
                                   IsActive="{Binding Path=IsSearching}" />
                 <Grid Grid.Row="1" VerticalAlignment="Center">

@@ -9,7 +9,6 @@
              xmlns:interactivity="http://schemas.microsoft.com/xaml/behaviors"
              xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.UI"
              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
-             xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
              xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Core"
              xmlns:profileViews="clr-namespace:NETworkManager.Profiles"
@@ -283,7 +282,7 @@
                                             <Setter Property="Template">
                                                 <Setter.Value>
                                                     <ControlTemplate>
-                                                        <controls:GroupExpander Style="{StaticResource DefaultExpander}"
+                                                        <icons:GroupExpander Style="{StaticResource DefaultExpander}"
                                                                                 StateStore="{Binding Path=DataContext.GroupExpanderStateStore, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                                                                 GroupName="{Binding Path=(CollectionViewGroup.Name)}">
                                                             <Expander.Header>
@@ -360,7 +359,7 @@
                                                                 </Grid>
                                                             </Expander.Header>
                                                             <ItemsPresenter />
-                                                        </controls:GroupExpander>
+                                                        </icons:GroupExpander>
                                                     </ControlTemplate>
                                                 </Setter.Value>
                                             </Setter>
