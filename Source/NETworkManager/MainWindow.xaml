@@ -623,7 +623,10 @@
                     </Border>
                     <ScrollViewer Grid.Row="1" ManipulationBoundaryFeedback="ScrollViewer_ManipulationBoundaryFeedback"
                                   Style="{StaticResource FadeOutScrollViewer}">
+                        <!-- Margin: 6 between the separator lines and the pills (inset 2) like the gap of the boxes; part of
+                             the scrolled content -->
                         <ListView x:Name="ListViewApplication" ItemsSource="{Binding Applications}"
+                                  Margin="0,4"
                                   SelectedItem="{Binding SelectedApplication, Mode=TwoWay}"
                                   SelectionChanged="ListViewApplication_OnSelectionChanged"
                                   SelectionMode="Single"
@@ -926,8 +929,9 @@
                         <TextBlock Grid.Row="1" Style="{StaticResource MessageTextBlock}"
                                    Text="{x:Static localization:Strings.SearchedApplicationNotFound}" />
                     </Grid>
+                    <!-- Padding: 6 between the separator line and the pill (inset 2), like the applications -->
                     <Border Grid.Row="2" BorderBrush="{DynamicResource Brushes.Surface.Border}"
-                            BorderThickness="0,1,0,0" Background="Transparent">
+                            BorderThickness="0,1,0,0" Padding="0,4,0,0" Background="Transparent">
                         <Button Height="48" HorizontalContentAlignment="Stretch"
                                 Command="{Binding OpenSettingsCommand}">
                             <Button.Style>
