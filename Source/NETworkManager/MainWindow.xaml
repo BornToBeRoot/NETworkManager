@@ -637,7 +637,9 @@
                                   dd:DragDrop.IsDropTarget="True">
                             <ListView.ItemTemplate>
                                 <DataTemplate DataType="{x:Type models:ApplicationInfo}">
-                                    <Grid Height="48" Background="Transparent"
+                                    <!-- 44 high, 48 wide: with the inset of the pill (4,2) a square pill of 40 x 40, the
+                                         icon (24) 8 from its edges -->
+                                    <Grid Height="44" Background="Transparent"
                                           ToolTipService.InitialShowDelay="500"
                                           ToolTipService.IsEnabled="True">
                                         <Grid.ColumnDefinitions>
@@ -932,7 +934,8 @@
                     <!-- Padding: 6 between the separator line and the pill (inset 2), like the applications -->
                     <Border Grid.Row="2" BorderBrush="{DynamicResource Brushes.Surface.Border}"
                             BorderThickness="0,1,0,0" Padding="0,4,0,0" Background="Transparent">
-                        <Button Height="48" HorizontalContentAlignment="Stretch"
+                        <!-- 44 high like the applications (square pill) -->
+                        <Button Height="44" HorizontalContentAlignment="Stretch"
                                 Command="{Binding OpenSettingsCommand}">
                             <Button.Style>
                                 <Style TargetType="{x:Type Button}" BasedOn="{StaticResource SettingsButton}">
