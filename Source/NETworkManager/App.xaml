@@ -37,7 +37,7 @@
                 <ResourceDictionary Source="/Resources/Styles/TabControlStyles.xaml" />
                 <ResourceDictionary Source="/Resources/Styles/TextBlockStyles.xaml" />
                 <ResourceDictionary Source="/Resources/Styles/TextBoxStyles.xaml" />
-                <ResourceDictionary Source="/Resources/Styles/ToogleSwitchStyles.xaml" />
+                <ResourceDictionary Source="/Resources/Styles/ToggleSwitchStyles.xaml" />
                 <ResourceDictionary Source="/Resources/Styles/ToggleButtonStyles.xaml" />
                 <ResourceDictionary Source="/Resources/Styles/ToolTipStyles.xaml" />
                 <ResourceDictionary Source="/Resources/Styles/WindowStyles.xaml" />
@@ -53,7 +53,7 @@
                 <!-- Requires tooltip styles -->
                 <ResourceDictionary Source="/Resources/Styles/PasswordBoxStyles.xaml" />
                 <!-- Requires tooltip styles -->
-                <ResourceDictionary Source="/Resources/Styles/ListBoxStyle.xaml" />
+                <ResourceDictionary Source="/Resources/Styles/ListBoxStyles.xaml" />
                 <!-- Requires ScrollViewer/ScrollBar styles -->
                 <ResourceDictionary Source="/Resources/Styles/ListDataGridStyles.xaml" />
                 <!-- Requires DataGrid, TextBlock, TextBox styles and the context menus -->

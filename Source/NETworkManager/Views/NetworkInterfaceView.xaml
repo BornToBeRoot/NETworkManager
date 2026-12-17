@@ -948,7 +948,7 @@
                                                 </Grid>
                                             </Button.Content>
                                         </Button>
-                                        <mah:DropDownButton Style="{StaticResource ImageDropDrownButton}" Margin="0,0,10,10">
+                                        <mah:DropDownButton Style="{StaticResource ImageDropDownButton}" Margin="0,0,10,10">
                                             <mah:DropDownButton.Content>
                                                 <Grid>
                                                     <Grid.ColumnDefinitions>
@@ -1003,7 +1003,7 @@
                                                 </MenuItem>
                                             </mah:DropDownButton.Items>
                                         </mah:DropDownButton>
-                                        <mah:DropDownButton Style="{StaticResource ImageDropDrownButton}" Margin="0,0,0,10">
+                                        <mah:DropDownButton Style="{StaticResource ImageDropDownButton}" Margin="0,0,0,10">
                                             <mah:DropDownButton.Content>
                                                 <Grid>
                                                     <Grid.ColumnDefinitions>

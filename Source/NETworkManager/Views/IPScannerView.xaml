@@ -109,7 +109,7 @@
                         <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />
                     </mah:DropDownButton.Resources>
                     <mah:DropDownButton.Style>
-                        <Style TargetType="{x:Type mah:DropDownButton}" BasedOn="{StaticResource ImageDropDrownButton}">
+                        <Style TargetType="{x:Type mah:DropDownButton}" BasedOn="{StaticResource ImageDropDownButton}">
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding Path=IsRunning}" Value="True">
                                     <Setter Property="IsEnabled" Value="False" />
@@ -154,7 +154,7 @@
                 <mah:DropDownButton Grid.Column="6"
                                     ToolTip="{x:Static Member=localization:Strings.Options}">
                     <mah:DropDownButton.Style>
-                        <Style TargetType="{x:Type mah:DropDownButton}" BasedOn="{StaticResource ImageDropDrownButton}">
+                        <Style TargetType="{x:Type mah:DropDownButton}" BasedOn="{StaticResource ImageDropDownButton}">
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding Path=IsRunning}" Value="True">
                                     <Setter Property="IsEnabled" Value="False" />
