@@ -49,4 +49,18 @@ public class BackupHelperTests
 
         Assert.Empty(BackupHelper.GetBackupsToDelete(fileNames, "Settings.json", 1));
     }
+
+    [Fact]
+    public void GetBackupsToDeleteIgnoresBackupsOfFilesWithASimilarName()
+    {
+        // Backups of the profile files "My_Default" and "Work.Default" are not backups of "Default"
+        string[] fileNames =
+        [
+            "20261218100000_Default.json",
+            "20261217100000_My_Default.json",
+            "20261216100000_Work.Default.json"
+        ];
+
+        Assert.Empty(BackupHelper.GetBackupsToDelete(fileNames, "Default.json", 1));
+    }
 }

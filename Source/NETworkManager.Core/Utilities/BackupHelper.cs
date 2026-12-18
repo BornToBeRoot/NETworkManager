@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -75,8 +76,9 @@ public static class BackupHelper
         return
         [
             .. fileNames
-                .Where(name => TimestampHelper.IsTimestampedFilename(name) &&
-                               name.Contains($"_{nameWithoutExtension}."))
+                .Where(name => TimestampHelper.IsTimestampedFilename(name) && name[14] == '_' &&
+                               string.Equals(Path.GetFileNameWithoutExtension(name[15..]), nameWithoutExtension,
+                                   StringComparison.OrdinalIgnoreCase))
                 .OrderByDescending(TimestampHelper.ExtractTimestampFromFilename)
                 .Skip(maxBackupFiles)
         ];

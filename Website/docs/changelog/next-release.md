@@ -57,6 +57,7 @@ Release date: **xx.xx.2026**
 **Profiles**
 
 - Profile files are saved safely: a save that is interrupted (e.g. by a power failure) no longer leaves a damaged profile file.
+- The rotation of the profile backups no longer deletes backups of another profile file whose name ends with the same name (e.g. `My_Default` and `Default`).
 - Changing the location of the profiles (or restoring the default location) copies the profile files to the new location, unless it already contains profile files. Before, the application restarted without profiles.
 
 **Welcome dialog**
