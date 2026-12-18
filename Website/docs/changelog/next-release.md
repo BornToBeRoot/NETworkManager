@@ -25,12 +25,18 @@ Release date: **xx.xx.2026**
 
 ## Improvements
 
+- The position and size of the main window are saved in the settings file, so they are kept with the portable version and a custom settings location (after the update the window opens centered once). If its title bar isn't on a screen any more (e.g. a monitor was removed), the window opens centered with the default size. [#1623](https://github.com/BornToBeRoot/NETworkManager/issues/1623)
+- Slightly thinner scroll bars. On Windows 11, hovering the maximize button shows the snap layouts.
 
 ## Bug Fixes
 
+- Confirmation dialogs show the question or warning icon instead of always the info icon.
+- The profile panel expands to the width it was last resized to, also after it was collapsed by dragging the splitter.
 
 ## Dependencies, Refactoring & Documentation
 
+- MahApps.Metro 3.0 (UI library). MahApps.Metro.SimpleChildWindow is no longer needed, the dialogs are part of MahApps.Metro now. Custom themes in the format of MahApps.Metro 2 still work.
+- The libraries of the application are merged into `NETworkManager.Core` (logic) and `NETworkManager.UI` (controls, converters, validators, themes): fewer files in the `lib` folder.
 - Code cleanup & refactoring
 - Language files updated via [#transifex](https://github.com/BornToBeRoot/NETworkManager/pulls?q=author%3Aapp%2Ftransifex-integration)
 - Dependencies updated via [#dependabot](https://github.com/BornToBeRoot/NETworkManager/pulls?q=author%3Aapp%2Fdependabot)
