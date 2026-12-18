@@ -51,6 +51,7 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         {
             // Show restart required note for some settings
             case nameof(SettingsInfo.Localization_CultureCode):
+            case nameof(SettingsInfo.General_BackgroundJobInterval):
                 IsRestartRequired = true;
 
                 break;
