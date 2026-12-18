@@ -17,7 +17,7 @@ public partial class SettingsSettingsView
     private void UserControl_Loaded(object sender, RoutedEventArgs e)
     {
         // The view is created once, but loaded every time the page is shown
-        _viewModel.LoadBackups();
+        _ = _viewModel.LoadBackupsAsync();
 
         if (_viewModel.CloseAction != null)
             return;

@@ -8,6 +8,7 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Threading;
 
 namespace NETworkManager.Settings;
 
@@ -534,9 +535,20 @@ public static class SettingsManager
     {
         Save();
 
+        // The first save of a day creates the daily backup (of the file before the save), maybe in the same second:
+        // don't overwrite it
+        var backupFileName = TimestampHelper.GetTimestampFilename(GetSettingsFileName());
+
+        if (File.Exists(Path.Combine(GetSettingsBackupFolderLocation(), backupFileName)))
+        {
+            Thread.Sleep(1000 - DateTime.Now.Millisecond);
+
+            backupFileName = TimestampHelper.GetTimestampFilename(GetSettingsFileName());
+        }
+
         BackupHelper.Backup(GetSettingsFilePath(),
             GetSettingsBackupFolderLocation(),
-            TimestampHelper.GetTimestampFilename(GetSettingsFileName()));
+            backupFileName);
 
         BackupHelper.CleanupBackups(GetSettingsBackupFolderLocation(),
             GetSettingsFileName(),

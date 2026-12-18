@@ -3248,20 +3248,20 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Delete backups.
-        /// </summary>
-        public static string DeleteBackups {
-            get {
-                return ResourceManager.GetString("DeleteBackups", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to The selected backups will be deleted permanently..
         /// </summary>
         public static string DeleteBackupsMessage {
             get {
                 return ResourceManager.GetString("DeleteBackupsMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete backups ({0}).
+        /// </summary>
+        public static string DeleteBackupsX {
+            get {
+                return ResourceManager.GetString("DeleteBackupsX", resourceCulture);
             }
         }
         

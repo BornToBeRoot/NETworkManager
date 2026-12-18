@@ -5762,9 +5762,6 @@ Reset the settings? A backup is kept. Otherwise the application is closed.</valu
   <data name="DeleteBackup" xml:space="preserve">
     <value>Delete backup</value>
   </data>
-  <data name="DeleteBackups" xml:space="preserve">
-    <value>Delete backups</value>
-  </data>
   <data name="DeleteBackupMessage" xml:space="preserve">
     <value>The selected backup will be deleted permanently.</value>
   </data>
@@ -5789,5 +5786,8 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
   </data>
   <data name="LocalSettingsCouldNotBeReadMessage" xml:space="preserve">
     <value>The local settings, which store a custom location of the settings, could not be read. The settings are loaded from the default location. If you use a custom location, set it again in Settings &gt; Settings.</value>
+  </data>
+  <data name="DeleteBackupsX" xml:space="preserve">
+    <value>Delete backups ({0})</value>
   </data>
 </root>

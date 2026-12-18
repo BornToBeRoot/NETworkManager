@@ -195,11 +195,12 @@ public class SettingsSettingsViewModel : ViewModelBase
     ///     Loads the backups (when the page is shown and after creating, deleting or restoring one; there is no folder
     ///     watcher, backups are only changed by the application or by hand).
     /// </summary>
-    public void LoadBackups()
+    public async Task LoadBackupsAsync()
     {
         try
         {
-            Backups.ReplaceAll(SettingsManager.GetBackups());
+            // Reads the version of every backup file
+            Backups.ReplaceAll(await Task.Run(SettingsManager.GetBackups));
         }
         catch (Exception)
         {
@@ -372,7 +373,7 @@ public class SettingsSettingsViewModel : ViewModelBase
                 ChildWindowIcon.Error);
         }
 
-        LoadBackups();
+        await LoadBackupsAsync();
     }
 
     /// <summary>
@@ -424,7 +425,7 @@ public class SettingsSettingsViewModel : ViewModelBase
             await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, ex.Message,
                 ChildWindowIcon.Error);
 
-            LoadBackups();
+            await LoadBackupsAsync();
 
             return;
         }
@@ -447,7 +448,7 @@ public class SettingsSettingsViewModel : ViewModelBase
         var backups = SelectedBackups.Cast<SettingsBackupInfo>().ToList();
 
         var result = await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow,
-            backups.Count == 1 ? Strings.DeleteBackup : Strings.DeleteBackups,
+            backups.Count == 1 ? Strings.DeleteBackup : string.Format(Strings.DeleteBackupsX, backups.Count),
             (backups.Count == 1 ? Strings.DeleteBackupMessage : Strings.DeleteBackupsMessage) +
             Environment.NewLine + Environment.NewLine +
             DialogHelper.FormatItemList([.. backups.Select(x => DateTimeHelper.DateTimeToFullDateTimeString(x.Timestamp))]),
@@ -468,7 +469,7 @@ public class SettingsSettingsViewModel : ViewModelBase
                 ChildWindowIcon.Error);
         }
 
-        LoadBackups();
+        await LoadBackupsAsync();
     }
 
     #endregion
