@@ -5,7 +5,6 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using System.Xml.Serialization;
 
 namespace NETworkManager.Settings;
 
@@ -37,12 +36,6 @@ public static class SettingsManager
     ///     Settings file extension.
     /// </summary>
     private static string SettingsFileExtension => ".json";
-
-    /// <summary>
-    ///     Legacy XML settings file extension.
-    /// </summary>
-    [Obsolete("Legacy XML settings are no longer used, but the extension is kept for migration purposes.")]
-    private static string LegacySettingsFileExtension => ".xml";
 
     /// <summary>
     ///     Settings that are currently loaded.
@@ -151,32 +144,12 @@ public static class SettingsManager
     }
 
     /// <summary>
-    ///     Method to get the legacy settings file name.
-    /// </summary>
-    /// <returns>Legacy settings file name.</returns>
-    [Obsolete("Legacy XML settings are no longer used, but the method is kept for migration purposes.")]
-    public static string GetLegacySettingsFileName()
-    {
-        return $"{SettingsFileName}{LegacySettingsFileExtension}";
-    }
-
-    /// <summary>
     ///     Method to get the settings file path.
     /// </summary>
     /// <returns>Settings file path.</returns>
     public static string GetSettingsFilePath()
     {
         return Path.Combine(GetSettingsFolderLocation(), GetSettingsFileName());
-    }
-
-    /// <summary>
-    ///     Method to get the legacy XML settings file path.
-    /// </summary>
-    /// <returns>Legacy XML settings file path.</returns>
-    [Obsolete("Legacy XML settings are no longer used, but the method is kept for migration purposes.")]
-    private static string GetLegacySettingsFilePath()
-    {
-        return Path.Combine(GetSettingsFolderLocation(), GetLegacySettingsFileName());
     }
     #endregion
 
@@ -203,9 +176,8 @@ public static class SettingsManager
     public static void Load()
     {
         var filePath = GetSettingsFilePath();
-        var legacyFilePath = GetLegacySettingsFilePath();
 
-        // Check if JSON file exists
+        // Check if the settings file exists
         if (File.Exists(filePath))
         {
             try
@@ -232,42 +204,6 @@ public static class SettingsManager
                 ConfigurationManager.Current.ShowSettingsResetNoteOnStartup = true;
             }
         }
-        // Check if legacy XML file exists and migrate it
-        else if (File.Exists(legacyFilePath))
-        {
-            try
-            {
-                Log.Info("Legacy XML settings file found. Migrating to JSON format...");
-
-                Current = DeserializeFromXmlFile(legacyFilePath);
-
-                Current.SettingsChanged = false;
-
-                // Save in new JSON format
-                Save();
-
-                // Create a backup of the legacy XML file and delete the original
-                Backup(legacyFilePath,
-                    GetSettingsBackupFolderLocation(),
-                    TimestampHelper.GetTimestampFilename(GetLegacySettingsFileName()));
-
-                File.Delete(legacyFilePath);
-
-                Log.Info("Settings migration from XML to JSON completed successfully.");
-
-                return;
-            }
-            catch (Exception ex)
-            {
-                Log.Error($"Failed to load legacy settings from: {legacyFilePath}", ex);
-
-                Backup(legacyFilePath,
-                    GetSettingsFolderLocation(),
-                    $"{TimestampHelper.GetTimestamp()}_corrupted_{Path.GetFileName(legacyFilePath)}");
-
-                ConfigurationManager.Current.ShowSettingsResetNoteOnStartup = true;
-            }
-        }
 
         // Initialize new settings if file does not exist or loading failed
         Initialize();
@@ -283,23 +219,6 @@ public static class SettingsManager
         var jsonString = File.ReadAllText(filePath);
 
         var settingsInfo = JsonSerializer.Deserialize<SettingsInfo>(jsonString, JsonOptions);
-
-        return settingsInfo;
-    }
-
-    /// <summary>
-    ///     Method to deserialize the settings from a legacy XML file.
-    /// </summary>
-    /// <param name="filePath">Path to the XML settings file.</param>
-    /// <returns>Settings as <see cref="SettingsInfo" />.</returns>
-    [Obsolete("Legacy XML settings are no longer used, but the method is kept for migration purposes.")]
-    private static SettingsInfo DeserializeFromXmlFile(string filePath)
-    {
-        var xmlSerializer = new XmlSerializer(typeof(SettingsInfo));
-
-        using var fileStream = new FileStream(filePath, FileMode.Open);
-
-        var settingsInfo = xmlSerializer.Deserialize(fileStream) as SettingsInfo;
 
         return settingsInfo;
     }
