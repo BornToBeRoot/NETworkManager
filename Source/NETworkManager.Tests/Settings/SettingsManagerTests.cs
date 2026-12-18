@@ -1,10 +1,32 @@
+using System;
+using System.IO;
+using System.Linq;
 using NETworkManager.Settings;
 using Xunit;
 
 namespace NETworkManager.Tests.Settings;
 
-public class SettingsManagerTests
+public class SettingsManagerTests : IDisposable
 {
+    private static readonly Version ApplicationVersion = new(2026, 12, 19, 0);
+
+    private readonly string _folder = Path.Combine(Path.GetTempPath(), $"NETworkManager.Tests.{Guid.NewGuid()}");
+
+    public SettingsManagerTests()
+    {
+        Directory.CreateDirectory(_folder);
+    }
+
+    public void Dispose()
+    {
+        Directory.Delete(_folder, true);
+    }
+
+    private void WriteFile(string fileName, string content)
+    {
+        File.WriteAllText(Path.Combine(_folder, fileName), content);
+    }
+
     [Theory]
     [InlineData("2026.12.18.0", true)]
     [InlineData("2026.12.19.0", true)]
@@ -18,5 +40,50 @@ public class SettingsManagerTests
     public void IsUpgradeable(string version, bool expected)
     {
         Assert.Equal(expected, SettingsManager.IsUpgradeable(version));
+    }
+
+    [Theory]
+    [InlineData("2026.12.18.0", true)]
+    [InlineData("2026.12.19.0", true)]
+    [InlineData("2026.12.20.0", false)]
+    [InlineData("2027.1.10.0", false)]
+    [InlineData("2026.12.17.0", false)]
+    [InlineData(null, false)]
+    [InlineData("not a version", false)]
+    public void IsRestorable(string version, bool expected)
+    {
+        Assert.Equal(expected, SettingsManager.IsRestorable(version, ApplicationVersion));
+    }
+
+    [Fact]
+    public void GetBackupsReturnsTheRestorableBackupsNewestFirst()
+    {
+        WriteFile("20261218100000_Settings.json", """{ "Version": "2026.12.18.0" }""");
+        WriteFile("20261219100000_Settings.json", """{ "Version": "2026.12.19.0", "WelcomeDialog_Show": false }""");
+
+        // Newer than the application, older than the required release, damaged, no settings
+        WriteFile("20261220100000_Settings.json", """{ "Version": "2027.1.1.0" }""");
+        WriteFile("20261101100000_Settings.json", """{ "Version": "2026.11.1.0" }""");
+        WriteFile("20261217100000_Settings.json", """{ "Version": "2026.12.18.0", """);
+        WriteFile("20261216100000_Settings.json", "null");
+        WriteFile("20261215100000_Settings.json", """{ "Version": 2026 }""");
+
+        // Not a backup of the settings
+        WriteFile("Settings.json", """{ "Version": "2026.12.19.0" }""");
+        WriteFile("20261214100000_corrupted_Settings.json", """{ "Version": "2026.12.19.0" }""");
+        WriteFile("20261213100000_Settings.json.tmp", """{ "Version": "2026.12.19.0" }""");
+
+        var backups = SettingsManager.GetBackups(_folder, ApplicationVersion);
+
+        Assert.Equal(["20261219100000_Settings.json", "20261218100000_Settings.json"],
+            backups.Select(backup => Path.GetFileName(backup.FilePath)));
+        Assert.Equal(new DateTime(2026, 12, 19, 10, 0, 0), backups[0].Timestamp);
+        Assert.Equal("2026.12.19.0", backups[0].Version);
+    }
+
+    [Fact]
+    public void GetBackupsReturnsNothingWithoutFolder()
+    {
+        Assert.Empty(SettingsManager.GetBackups(Path.Combine(_folder, "Backups"), ApplicationVersion));
     }
 }

@@ -13962,6 +13962,24 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Settings restored.
+        /// </summary>
+        public static string SettingsRestored {
+            get {
+                return ResourceManager.GetString("SettingsRestored", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The settings file could not be read. The settings were restored from the backup of {0}..
+        /// </summary>
+        public static string SettingsRestoredFromBackupMessage {
+            get {
+                return ResourceManager.GetString("SettingsRestoredFromBackupMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Set Windows credentials....
         /// </summary>
         public static string SetWindowsCredentialsDots {

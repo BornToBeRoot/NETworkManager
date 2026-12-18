@@ -5745,4 +5745,10 @@ Reset the settings? A backup is kept. Otherwise the application is closed.</valu
 
 Check that the file and its folder are accessible (e.g. not opened by another program) and start the application again. The application is closed.</value>
   </data>
+  <data name="SettingsRestored" xml:space="preserve">
+    <value>Settings restored</value>
+  </data>
+  <data name="SettingsRestoredFromBackupMessage" xml:space="preserve">
+    <value>The settings file could not be read. The settings were restored from the backup of {0}.</value>
+  </data>
 </root>

@@ -1,6 +1,7 @@
 ﻿using log4net;
 using NETworkManager.Utilities;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
@@ -211,12 +212,45 @@ public static class SettingsManager
 
                 Log.Info($"Settings file moved to: {corruptedFilePath}");
 
+                if (RestoreNewestBackup())
+                    return;
+
                 ConfigurationManager.Current.ShowSettingsResetNoteOnStartup = true;
             }
         }
 
         // Initialize new settings if file does not exist or loading failed
         Initialize();
+    }
+
+    /// <summary>
+    ///     Restores the newest backup that can be read (and used by this version) as current settings and saves them.
+    /// </summary>
+    /// <returns><c>true</c> if a backup was restored.</returns>
+    private static bool RestoreNewestBackup()
+    {
+        foreach (var backup in GetBackups())
+        {
+            try
+            {
+                Current = Deserialize(File.ReadAllText(backup.FilePath));
+            }
+            catch (Exception ex)
+            {
+                Log.Warn($"Could not restore the settings from the backup: {backup.FilePath}", ex);
+                continue;
+            }
+
+            Log.Info($"Settings restored from the backup: {backup.FilePath}");
+
+            ConfigurationManager.Current.SettingsRestoredFromBackup = backup.Timestamp;
+
+            Save();
+
+            return true;
+        }
+
+        return false;
     }
 
     /// <summary>
@@ -378,6 +412,78 @@ public static class SettingsManager
         File.Copy(filePath, backupFilePath, true);
 
         Log.Info($"Backup created: {backupFilePath}");
+    }
+
+    /// <summary>
+    ///     Gets the backups of the settings that can be restored with this version, newest first.
+    /// </summary>
+    /// <returns>Backups that can be restored.</returns>
+    public static List<SettingsBackupInfo> GetBackups()
+    {
+        return GetBackups(GetSettingsBackupFolderLocation(), AssemblyManager.Current.Version);
+    }
+
+    /// <summary>
+    ///     Gets the backups (<c>&lt;timestamp&gt;_Settings.json</c>) in the folder that can be restored with the version
+    ///     of the application (see <see cref="IsRestorable" />), newest first.
+    /// </summary>
+    /// <param name="backupFolderPath">Folder with the backups.</param>
+    /// <param name="applicationVersion">Version of the application.</param>
+    /// <returns>Backups that can be restored.</returns>
+    public static List<SettingsBackupInfo> GetBackups(string backupFolderPath, Version applicationVersion)
+    {
+        if (!Directory.Exists(backupFolderPath))
+            return [];
+
+        return
+        [
+            .. Directory.GetFiles(backupFolderPath)
+                .Select(filePath => (FilePath: filePath, FileName: Path.GetFileName(filePath)))
+                .Where(file => TimestampHelper.IsTimestampedFilename(file.FileName) &&
+                               file.FileName[14..] == $"_{GetSettingsFileName()}")
+                .Select(file => new SettingsBackupInfo(file.FilePath,
+                    TimestampHelper.ExtractTimestampFromFilename(file.FileName), ReadVersion(file.FilePath)))
+                .Where(backup => IsRestorable(backup.Version, applicationVersion))
+                .OrderByDescending(backup => backup.Timestamp)
+        ];
+    }
+
+    /// <summary>
+    ///     Checks whether settings of the given version can be restored: they can be upgraded (see
+    ///     <see cref="IsUpgradeable" />) and are not newer than the application (they could contain values this version
+    ///     can't read).
+    /// </summary>
+    /// <param name="version">Version of the settings.</param>
+    /// <param name="applicationVersion">Version of the application.</param>
+    /// <returns><c>true</c> if the settings can be restored.</returns>
+    public static bool IsRestorable(string version, Version applicationVersion)
+    {
+        return IsUpgradeable(version) && Version.Parse(version) <= applicationVersion;
+    }
+
+    /// <summary>
+    ///     Reads only the version of a settings file.
+    /// </summary>
+    /// <param name="filePath">Path of the settings file.</param>
+    /// <returns>Version of the settings, <c>null</c> if the file can't be read.</returns>
+    private static string ReadVersion(string filePath)
+    {
+        try
+        {
+            using var document = JsonDocument.Parse(File.ReadAllText(filePath));
+
+            return document.RootElement.ValueKind == JsonValueKind.Object &&
+                   document.RootElement.TryGetProperty(nameof(SettingsInfo.Version), out var version) &&
+                   version.ValueKind == JsonValueKind.String
+                ? version.GetString()
+                : null;
+        }
+        catch (Exception ex)
+        {
+            Log.Warn($"Could not read the version of the settings file: {filePath}", ex);
+
+            return null;
+        }
     }
 
     #endregion

@@ -519,8 +519,13 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
     private async void WelcomeThenLoadAsync()
     {
-        // Show a note if settings have been reset
-        if (ConfigurationManager.Current.ShowSettingsResetNoteOnStartup)
+        // Show a note if settings have been restored from a backup or reset
+        if (ConfigurationManager.Current.SettingsRestoredFromBackup is { } backupTimestamp)
+        {
+            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.SettingsRestored,
+                string.Format(Strings.SettingsRestoredFromBackupMessage, backupTimestamp), ChildWindowIcon.Warn);
+        }
+        else if (ConfigurationManager.Current.ShowSettingsResetNoteOnStartup)
         {
             await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.SettingsHaveBeenReset,
                    Strings.SettingsFileFoundWasCorruptOrNotCompatibleMessage, ChildWindowIcon.Error);
