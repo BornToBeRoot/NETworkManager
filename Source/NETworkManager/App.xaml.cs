@@ -92,10 +92,14 @@ public partial class App
         // Load (or initialize) local settings
         LocalSettingsManager.Load();
 
-        // Load (or initialize) settings
+        // Load (or initialize) settings. With --reset-settings they are reset after the single instance check: only the
+        // location of the profiles is read, the file may be damaged, unreadable or from an old version.
         try
         {
-            SettingsManager.Load();
+            if (CommandLineManager.Current.ResetSettings)
+                SettingsManager.LoadForReset();
+            else
+                SettingsManager.Load();
         }
         catch (Exception ex)
         {

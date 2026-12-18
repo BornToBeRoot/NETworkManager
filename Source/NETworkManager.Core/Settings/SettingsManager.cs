@@ -306,7 +306,11 @@ public static class SettingsManager
                 // tools): they are not damaged, the version check asks to reset them (or to close the application)
                 Log.Warn($"Settings from a version older than {MinimumVersion} can't be loaded: {filePath}", ex);
 
-                Current = new SettingsInfo { Version = GetVersion(jsonString) };
+                Current = new SettingsInfo
+                {
+                    Version = GetVersion(jsonString),
+                    Profiles_FolderLocation = GetStringValue(jsonString, nameof(SettingsInfo.Profiles_FolderLocation))
+                };
 
                 return;
             }
@@ -372,6 +376,35 @@ public static class SettingsManager
     public static string Serialize(SettingsInfo settings)
     {
         return JsonSerializer.Serialize(settings, JsonOptions);
+    }
+
+    /// <summary>
+    ///     Loads the settings before they are reset with <c>--reset-settings</c> (after the single instance check): only
+    ///     the location of the profiles is kept, a settings file that can't be read is ignored.
+    /// </summary>
+    public static void LoadForReset()
+    {
+        _settingsFolderLocation = null;
+        _settingsFolderLocation = ResolveSettingsFolderLocation();
+
+        string profilesFolderLocation = null;
+
+        try
+        {
+            if (File.Exists(GetSettingsFilePath()))
+                profilesFolderLocation = GetStringValue(File.ReadAllText(GetSettingsFilePath()),
+                    nameof(SettingsInfo.Profiles_FolderLocation));
+        }
+        catch (Exception ex)
+        {
+            Log.Warn("Could not read the location of the profiles from the settings before the reset.", ex);
+        }
+
+        Current = new SettingsInfo
+        {
+            Version = AssemblyManager.Current.Version.ToString(),
+            Profiles_FolderLocation = profilesFolderLocation
+        };
     }
 
     /// <summary>
@@ -618,14 +651,25 @@ public static class SettingsManager
     /// <returns>Version of the settings, <c>null</c> if it can't be read.</returns>
     private static string GetVersion(string jsonString)
     {
+        return GetStringValue(jsonString, nameof(SettingsInfo.Version));
+    }
+
+    /// <summary>
+    ///     Gets only one text value from the content of a settings file (without deserializing all settings).
+    /// </summary>
+    /// <param name="jsonString">Content of the settings file.</param>
+    /// <param name="propertyName">Name of the setting.</param>
+    /// <returns>Value of the setting, <c>null</c> if it can't be read.</returns>
+    private static string GetStringValue(string jsonString, string propertyName)
+    {
         try
         {
             using var document = JsonDocument.Parse(jsonString);
 
             return document.RootElement.ValueKind == JsonValueKind.Object &&
-                   document.RootElement.TryGetProperty(nameof(SettingsInfo.Version), out var version) &&
-                   version.ValueKind == JsonValueKind.String
-                ? version.GetString()
+                   document.RootElement.TryGetProperty(propertyName, out var value) &&
+                   value.ValueKind == JsonValueKind.String
+                ? value.GetString()
                 : null;
         }
         catch (JsonException)
