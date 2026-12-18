@@ -54,13 +54,22 @@ public class SettingsAutostartViewModel : ViewModelBase
             await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error,
                 ex.Message, ChildWindowIcon.Error);
         }
+        finally
+        {
+            // Show the actual state (e.g. if it couldn't be enabled)
+            _isLoading = true;
 
-        // Show the actual state (e.g. if it couldn't be enabled)
-        _isLoading = true;
-        StartWithWindows = AutostartManager.IsEnabled;
-        _isLoading = false;
+            try
+            {
+                StartWithWindows = AutostartManager.IsEnabled;
+            }
+            finally
+            {
+                _isLoading = false;
 
-        ConfiguringAutostart = false;
+                ConfiguringAutostart = false;
+            }
+        }
     }
 
     #endregion
