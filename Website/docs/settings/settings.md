@@ -12,6 +12,12 @@ Folder where the application settings are stored.
 
 If the drive or network share of a custom location (or the policy) is not available at startup, the default location is used until the next start.
 
+- **Change**: Changes the location (shown after a new folder is entered) and restarts the application. The settings are copied to the new location, unless it already contains settings, which are used then.
+- **Restore default location**: Changes back to the default location, the same way.
+- **Open location**: Opens the folder in Windows Explorer.
+
+The location can't be changed in the portable version.
+
 **Type**: `String`
 
 **Default**:
@@ -53,10 +59,12 @@ It is strongly recommended to regularly back up your settings files.
 **Automatic backups**  
 NETworkManager automatically creates a backup of the settings files before applying any changes. See [Create daily backup](#create-daily-backup) and [Maximum number of backups](#maximum-number-of-backups) for configuration options.
 
-- Location: `Settings\Backups` subfolder
+- Location: `Backups` subfolder of the [Location](#location)
 - Naming: timestamped (e.g. `yyyyMMddHHmmss_Settings.json`)
-- Frequency: **once per day** at most (even if multiple changes occur)
+- Frequency: **once per day** at most (even if multiple changes occur), and before an update
 - Retention: keeps the **10 most recent backups** (default)
+
+A settings file that can't be read is kept as `yyyyMMddHHmmss_corrupted_Settings.json` in the [Location](#location).
 
 **Restoring settings**
 
