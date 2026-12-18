@@ -1,6 +1,6 @@
 using System.Threading.Tasks;
 using System.Windows;
-using MahApps.Metro.SimpleChildWindow;
+using MahApps.Metro.Controls;
 using NETworkManager.Models.Network;
 using NETworkManager.Settings;
 using NETworkManager.ViewModels;

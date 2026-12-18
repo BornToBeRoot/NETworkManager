@@ -3,10 +3,11 @@
                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-                 xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
-                 xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
-                 xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
+                 xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+                 xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
+                 xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
                  xmlns:networkManager="clr-namespace:NETworkManager"
+                 xmlns:animations="clr-namespace:NETworkManager.Animations"
                  mc:Ignorable="d"
                  d:DataContext="{d:DesignInstance networkManager:NotificationWindow}"
                  Style="{DynamicResource DefaultWindow}"
@@ -135,7 +136,7 @@
         <mah:MetroProgressBar Grid.Row="1"
                               Minimum="0"
                               Maximum="{Binding TimeMax, Mode=OneWay}"
-                              networkManager:SmoothProgress.Value="{Binding TimeRemaining, Mode=OneWay}"
+                              animations:SmoothProgress.Value="{Binding TimeRemaining, Mode=OneWay}"
                               BorderThickness="0"
                               Padding="0" />
     </Grid>

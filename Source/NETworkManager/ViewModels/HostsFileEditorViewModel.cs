@@ -1,5 +1,6 @@
 ﻿using log4net;
-using MahApps.Metro.SimpleChildWindow;
+using MahApps.Metro.Controls;
+using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.Export;
@@ -244,13 +245,6 @@ public class HostsFileEditorViewModel : ViewModelBase
         };
 
         _isLoading = false;
-    }
-
-    /// <summary>
-    /// Loads the settings.
-    /// </summary>
-    private void LoadSettings()
-    {
     }
 
     #endregion

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.NetworkInformation;
+using NETworkManager.Charts;
 using NETworkManager.Models.Cloudflare;
 using NETworkManager.Models.IPApi;
 using NETworkManager.Models.Network;

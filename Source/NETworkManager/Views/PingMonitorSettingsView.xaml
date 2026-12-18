@@ -5,13 +5,12 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
-             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
-             xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
-             xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
-             xmlns:network="clr-namespace:NETworkManager.Models.Network;assembly=NETworkManager.Models"
-             xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.Utilities.WPF"
-             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.Converters"
-             xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.Validators"
+             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
+             xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
+             xmlns:network="clr-namespace:NETworkManager.Models.Network;assembly=NETworkManager.Core"
+             xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
+             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
+             xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.UI"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:PingMonitorSettingsViewModel}">
     <UserControl.Resources>
         <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />
@@ -79,7 +78,7 @@
         <mah:NumericUpDown Value="{Binding TCPWaitTime}" Minimum="100" Maximum="15000" Interval="100" Margin="0,0,0,10" />
         <TextBlock Text="{x:Static localization:Strings.PortProfiles}" Style="{StaticResource CenterTextBlock}"
                    Margin="0,0,0,10" />
-        <controls:MultiSelectDataGrid x:Name="DataGridPortProfiles" ItemsSource="{Binding PortProfiles}"
+        <icons:MultiSelectDataGrid x:Name="DataGridPortProfiles" ItemsSource="{Binding PortProfiles}"
                                       SelectedItem="{Binding SelectedPortProfile}"
                                       SelectedItemsList="{Binding SelectedPortProfiles, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                       Height="200" Margin="0,0,0,10"
@@ -148,7 +147,7 @@
                     </Style.Triggers>
                 </Style>
             </DataGrid.RowStyle>
-        </controls:MultiSelectDataGrid>
+        </icons:MultiSelectDataGrid>
         <Button Command="{Binding AddPortProfileCommand}"
                 Style="{StaticResource ImageWithTextButton}"
                 HorizontalAlignment="Left"

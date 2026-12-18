@@ -1,6 +1,8 @@
-﻿using NETworkManager.Localization.Resources;
+﻿using NETworkManager.Dialogs;
+using NETworkManager.Localization.Resources;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 using System;
 using System.Diagnostics;
 using System.IO;

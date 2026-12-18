@@ -3,20 +3,20 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:controls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
-             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
+             xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:SettingsWindowViewModel  }">
     <StackPanel>
         <TextBlock Style="{StaticResource HeaderTextBlock}" Text="{x:Static localization:Strings.Window}" />
-        <controls:ToggleSwitch Header="{x:Static localization:Strings.MinimizeInsteadOfTerminating}"
+        <mah:ToggleSwitch Header="{x:Static localization:Strings.MinimizeInsteadOfTerminating}"
                                IsOn="{Binding MinimizeInsteadOfTerminating}" Margin="0,0,0,10" />
-        <controls:ToggleSwitch Header="{x:Static localization:Strings.MinimizeToTrayInsteadOfTaskbar}"
+        <mah:ToggleSwitch Header="{x:Static localization:Strings.MinimizeToTrayInsteadOfTaskbar}"
                                IsOn="{Binding MinimizeToTrayInsteadOfTaskbar}" Margin="0,0,0,10" />
-        <controls:ToggleSwitch Header="{x:Static localization:Strings.ConfirmClose}" IsOn="{Binding ConfirmClose}"
+        <mah:ToggleSwitch Header="{x:Static localization:Strings.ConfirmClose}" IsOn="{Binding ConfirmClose}"
                                Margin="0,0,0,10" />
         <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
-            <controls:ToggleSwitch Header="{x:Static localization:Strings.MultipleInstances}"
+            <mah:ToggleSwitch Header="{x:Static localization:Strings.MultipleInstances}"
                                    IsOn="{Binding MultipleInstances}" />
             <Rectangle Width="24" Height="24" ToolTip="{x:Static localization:Strings.WarnMessage_MultipleInstances}"
                        Style="{StaticResource WarnImageRectangle}" VerticalAlignment="Top" Margin="10,0,0,0">
@@ -27,7 +27,7 @@
         </StackPanel>
         <TextBlock Style="{StaticResource HeaderTextBlock}" Text="{x:Static localization:Strings.Tabs}" />
         <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-            <controls:ToggleSwitch Header="{x:Static localization:Strings.DynamicTabWidth}"
+            <mah:ToggleSwitch Header="{x:Static localization:Strings.DynamicTabWidth}"
                                    IsOn="{Binding DynamicTabWidth}" />
             <Rectangle Width="24" Height="24" ToolTip="{x:Static localization:Strings.HelpMessage_DynamicTabWidth}"
                        Style="{StaticResource HelpImageRectangle}" VerticalAlignment="Top" Margin="10,0,0,0">
@@ -39,13 +39,13 @@
         <TextBlock Text="{x:Static localization:Strings.MaximumTabWidth}"
                    Style="{StaticResource DisabledTextBlock}" Margin="0,0,0,10"
                    IsEnabled="{Binding DynamicTabWidth}" />
-        <controls:NumericUpDown Value="{Binding MaxTabWidth}" Minimum="150" Maximum="1000" Interval="10"
+        <mah:NumericUpDown Value="{Binding MaxTabWidth}" Minimum="150" Maximum="1000" Interval="10"
                                 IsEnabled="{Binding DynamicTabWidth}" Margin="0,0,0,20" />
         <TextBlock Style="{StaticResource HeaderTextBlock}" Text="{x:Static localization:Strings.Tray}" />
-        <controls:ToggleSwitch Header="{x:Static localization:Strings.AlwaysShowIconInTray}"
+        <mah:ToggleSwitch Header="{x:Static localization:Strings.AlwaysShowIconInTray}"
                                IsOn="{Binding AlwaysShowIconInTray}" Margin="0,0,0,20" />
         <TextBlock Style="{StaticResource HeaderTextBlock}" Text="{x:Static localization:Strings.SplashScreen}" />
-        <controls:ToggleSwitch Header="{x:Static localization:Strings.ShowSplashScreenOnStart}"
+        <mah:ToggleSwitch Header="{x:Static localization:Strings.ShowSplashScreenOnStart}"
                                IsOn="{Binding SplashScreenEnabled}" />
     </StackPanel>
 </UserControl>

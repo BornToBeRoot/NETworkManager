@@ -1,12 +1,14 @@
 using Dragablz;
-using MahApps.Metro.SimpleChildWindow;
+using MahApps.Metro.Controls;
 using NETworkManager.Controls;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.TigerVNC;
+using NETworkManager.Navigation;
 using NETworkManager.Profiles;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 using NETworkManager.Views;
 using System;
 using System.Collections.ObjectModel;

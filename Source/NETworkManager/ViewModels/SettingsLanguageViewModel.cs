@@ -5,7 +5,7 @@ using System.Windows.Data;
 using System.Windows.Input;
 using NETworkManager.Localization;
 using NETworkManager.Settings;
-using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 
 namespace NETworkManager.ViewModels;
 

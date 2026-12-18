@@ -1,4 +1,5 @@
-﻿using NETworkManager.ViewModels;
+﻿using NETworkManager.Navigation;
+using NETworkManager.ViewModels;
 
 namespace NETworkManager.Views;
 

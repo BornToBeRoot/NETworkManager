@@ -1,24 +1,23 @@
-<simpleChildWindow:ChildWindow x:Class="NETworkManager.Views.ImportAdComputersChildWindow"
+<mah:ChildWindow x:Class="NETworkManager.Views.ImportAdComputersChildWindow"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.Validators"
+             xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.UI"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
-             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.Converters"
-             xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.Utilities.WPF"
+             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
+             xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
              xmlns:interactivity="http://schemas.microsoft.com/xaml/behaviors"
              xmlns:networkManager="clr-namespace:NETworkManager"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
-             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
-             xmlns:simpleChildWindow="clr-namespace:MahApps.Metro.SimpleChildWindow;assembly=MahApps.Metro.SimpleChildWindow"
-             CloseButtonCommand="{Binding CancelCommand}"
+             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
+             TitleBarCloseButtonCommand="{Binding CancelCommand}"
              Style="{StaticResource DefaultChildWindow}"
              Loaded="ChildWindow_OnLoaded"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:ImportAdComputersViewModel}">
-    <simpleChildWindow:ChildWindow.Resources>
+    <mah:ChildWindow.Resources>
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
-    </simpleChildWindow:ChildWindow.Resources>
+    </mah:ChildWindow.Resources>
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -259,4 +258,4 @@
             </StackPanel>
         </Grid>
     </Grid>
-</simpleChildWindow:ChildWindow>
+</mah:ChildWindow>

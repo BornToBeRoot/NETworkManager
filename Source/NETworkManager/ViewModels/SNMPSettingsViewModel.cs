@@ -1,9 +1,11 @@
 ﻿using Lextm.SharpSnmpLib.Messaging;
-using MahApps.Metro.SimpleChildWindow;
+using MahApps.Metro.Controls;
+using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models.Network;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 using NETworkManager.Views;
 using System;
 using System.Collections.Generic;

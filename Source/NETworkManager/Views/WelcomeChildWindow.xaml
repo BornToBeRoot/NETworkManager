@@ -1,14 +1,13 @@
-﻿<simpleChildWindow:ChildWindow x:Class="NETworkManager.Views.WelcomeChildWindow"
+﻿<mah:ChildWindow x:Class="NETworkManager.Views.WelcomeChildWindow"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
-             xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
+             xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:resources="clr-namespace:NETworkManager.Properties"
-             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
-             xmlns:simpleChildWindow="clr-namespace:MahApps.Metro.SimpleChildWindow;assembly=MahApps.Metro.SimpleChildWindow"
+             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
              Style="{StaticResource DefaultChildWindow}"
              ShowTitleBar="False"
              ChildWindowMaxWidth="750"
@@ -155,4 +154,4 @@
                 Command="{Binding ContinueCommand}" IsDefault="True"
                 Style="{StaticResource ResourceKey=HighlightedButton}" />   
           </Grid>
-</simpleChildWindow:ChildWindow>
+</mah:ChildWindow>

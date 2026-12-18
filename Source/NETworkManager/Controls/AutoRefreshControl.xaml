@@ -3,8 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.Converters"
-             xmlns:utilities="clr-namespace:NETworkManager.Utilities;assembly=NETworkManager.Utilities"
+             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
+             xmlns:utilities="clr-namespace:NETworkManager.Utilities;assembly=NETworkManager.Core"
              x:Name="Root"
              mc:Ignorable="d">
     <!-- "Automatically update every" + interval, used by every tool with an auto refresh (see AutoRefreshTimer) -->

@@ -3,14 +3,9 @@
         <OutputType>Exe</OutputType>
         <RootNamespace>NETworkManager.Tests</RootNamespace>
         <AssemblyName>NETworkManager.Tests</AssemblyName>
-        <!-- Windows SDK version as TargetPlatformVersion instead of in the TFM (net10.0-windows10.0.22621.0), otherwise
-             Dependabot can't update the NuGet packages (https://github.com/dependabot/dependabot-core/issues/13278) -->
-        <TargetFramework>net10.0-windows</TargetFramework>
-        <TargetPlatformIdentifier>Windows</TargetPlatformIdentifier>
-        <TargetPlatformVersion>10.0.22621.0</TargetPlatformVersion>
         <IsPackable>false</IsPackable>
         <IsTestProject>true</IsTestProject>
-        <!-- WPF for the tests of NETworkManager.Utilities.WPF (e.g. CollectionViewExtensions) -->
+        <!-- WPF for the tests of the WPF helpers of NETworkManager.UI (e.g. CollectionViewExtensions) -->
         <UseWPF>true</UseWPF>
     </PropertyGroup>
     <ItemGroup>
@@ -22,9 +17,7 @@
         <PackageReference Include="xunit.v3" Version="4.0.4" />
     </ItemGroup>
     <ItemGroup>
-        <ProjectReference Include="..\NETworkManager.Converters\NETworkManager.Converters.csproj" />
-        <ProjectReference Include="..\NETworkManager.Models\NETworkManager.Models.csproj" />
-        <ProjectReference Include="..\NETworkManager.Profiles\NETworkManager.Profiles.csproj" />
-        <ProjectReference Include="..\NETworkManager.Utilities.WPF\NETworkManager.Utilities.WPF.csproj" />
+        <ProjectReference Include="..\NETworkManager.Core\NETworkManager.Core.csproj" />
+        <ProjectReference Include="..\NETworkManager.UI\NETworkManager.UI.csproj" />
     </ItemGroup>
 </Project>

@@ -4,24 +4,16 @@
         <OutputType>WinExe</OutputType>
 		<RootNamespace>NETworkManager</RootNamespace>
 		<AssemblyName>NETworkManager</AssemblyName>
-		<!-- Windows SDK version as TargetPlatformVersion instead of in the TFM (net10.0-windows10.0.22621.0), otherwise
-		     Dependabot can't update the NuGet packages (https://github.com/dependabot/dependabot-core/issues/13278) -->
-		<TargetFramework>net10.0-windows</TargetFramework>
-		<TargetPlatformIdentifier>Windows</TargetPlatformIdentifier>
-		<TargetPlatformVersion>10.0.22621.0</TargetPlatformVersion>
         <!-- Restore resolves NuGet assets for both RIDs; the active one for a given build is picked below and can be overridden via -p:RuntimeIdentifier / -p:PlatformTarget -->
         <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
         <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
         <PlatformTarget Condition="'$(PlatformTarget)' == ''">x64</PlatformTarget>
-        <SelfContained>false</SelfContained>
         <CsWinRTWindowsMetadata>sdk</CsWinRTWindowsMetadata>        
         <UseWPF>true</UseWPF>
         <UseWindowsForms>true</UseWindowsForms>		
         <StartupObject>NETworkManager.App</StartupObject>
 		<ApplicationManifest>app.manifest</ApplicationManifest>
 		<ApplicationIcon>NETworkManager.ico</ApplicationIcon>		
-		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-        <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
         <Authors>BornToBeRoot</Authors>
         <PackageProjectUrl>https://github.com/BornToBeRoot/NETworkManager</PackageProjectUrl>
         <RepositoryUrl>https://github.com/BornToBeRoot/NETworkManager</RepositoryUrl>
@@ -67,13 +59,10 @@
         <PackageReference Include="Lextm.SharpSnmpLib" Version="12.5.9" />
         <PackageReference Include="LiveChartsCore.SkiaSharpView.WPF" Version="2.2.0" />
         <PackageReference Include="log4net" Version="3.6.0" />
-        <PackageReference Include="MahApps.Metro" Version="2.4.11" />
-        <PackageReference Include="MahApps.Metro.SimpleChildWindow" Version="2.2.1" />
+        <PackageReference Include="MahApps.Metro" Version="3.0.0" />
         <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
         <PackageReference Include="Microsoft.Windows.CsWinRT" Version="2.3.1" />        
         <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.161" />
-        <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-        <PackageReference Include="Microsoft.PowerShell.SDK" Version="7.6.11" />
         <PackageReference Include="nulastudio.NetBeauty" Version="2.1.5.1" />
         <Reference Include="AxMSTSCLib">
             <HintPath>$(TargetDir)\lib\AxMSTSCLib.dll</HintPath>
@@ -81,7 +70,6 @@
         <Reference Include="MSTSCLib">
             <HintPath>$(TargetDir)\lib\MSTSCLib.dll</HintPath>
         </Reference>
-        <Compile Include="..\GlobalAssemblyInfo.cs" Link="Properties\GlobalAssemblyInfo.cs" />
     </ItemGroup>
 
     <!-- Referenced projects don't declare RuntimeIdentifiers themselves (they're plain libraries with
@@ -94,21 +82,16 @@
     </ItemDefinitionGroup>
     <ItemGroup>
         <ProjectReference Include="..\3rdparty\Dragablz\Dragablz.csproj" />
-        <ProjectReference Include="..\NETworkManager.Controls\NETworkManager.Controls.csproj" />
-        <ProjectReference Include="..\NETworkManager.Converters\NETworkManager.Converters.csproj" />
-        <ProjectReference Include="..\NETworkManager.Documentation\NETworkManager.Documentation.csproj" />
-        <ProjectReference Include="..\NETworkManager.Localization\NETworkManager.Localization.csproj" />
-        <ProjectReference Include="..\NETworkManager.Models\NETworkManager.Models.csproj" />
-        <ProjectReference Include="..\NETworkManager.Profiles\NETworkManager.Profiles.csproj" />
-        <ProjectReference Include="..\NETworkManager.Settings\NETworkManager.Settings.csproj" />
-        <ProjectReference Include="..\NETworkManager.Update\NETworkManager.Update.csproj" />
-        <ProjectReference Include="..\NETworkManager.Utilities.WPF\NETworkManager.Utilities.WPF.csproj" />
-        <ProjectReference Include="..\NETworkManager.Utilities\NETworkManager.Utilities.csproj" />
-        <ProjectReference Include="..\NETworkManager.Validators\NETworkManager.Validators.csproj" />
+        <ProjectReference Include="..\NETworkManager.Core\NETworkManager.Core.csproj" />
+        <ProjectReference Include="..\NETworkManager.UI\NETworkManager.UI.csproj" />
     </ItemGroup>
     <ItemGroup>
         <Resource Include="NETworkManager.ico" />
         <Resource Include="SplashScreen.png" />
+        <!-- Flags of the languages (LocalizationManager): in the application, a Resource is only compiled into an
+             assembly with UseWPF (not in NETworkManager.Core) -->
+        <None Remove="Resources\Flags\*.png" />
+        <Resource Include="Resources\Flags\*.png" />
     </ItemGroup>
     <ItemGroup>
         <EmbeddedResource Include="Resources\Maps\world-map.json" />

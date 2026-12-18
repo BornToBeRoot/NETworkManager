@@ -1,11 +1,14 @@
 ﻿using log4net;
-using MahApps.Metro.SimpleChildWindow;
+using MahApps.Metro.Controls;
+using NETworkManager.Appearance;
 using NETworkManager.Controls;
+using NETworkManager.Dialogs;
 using NETworkManager.Documentation;
 using NETworkManager.Localization;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.Network;
+using NETworkManager.Navigation;
 using NETworkManager.Profiles;
 using NETworkManager.Settings;
 using NETworkManager.Update;
@@ -352,6 +355,22 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         }
     }
 
+    /// <summary>
+    ///     Version of the available update (or pre-release) and what a click does.
+    /// </summary>
+    public string UpdateAvailableToolTip
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
     public string UpdateReleaseUrl
     {
         get;
@@ -427,6 +446,16 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
         InitializeComponent();
         DataContext = this;
+
+        // Position, size and state of the window from the settings file. Without one (e.g. first start or the saved
+        // position is not on the screens any more), the window opens centered with the default size.
+        var windowPlacementSettings = new MainWindowPlacementSettings(this);
+        windowPlacementSettings.Reload();
+
+        if (windowPlacementSettings.Placement == null)
+            WindowStartupLocation = WindowStartupLocation.CenterScreen;
+
+        WindowPlacementSettings = windowPlacementSettings;
 
         if (CommandLineManager.Current.Screenshot)
             ConfigureScreenshotMode();
@@ -1346,8 +1375,6 @@ public sealed partial class MainWindow : INotifyPropertyChanged
             // Enable profile management after successfully loading the profiles
             ConfigurationManager.Current.ProfileManagerShowUnlock = false;
             ConfigurationManager.Current.ProfileManagerIsEnabled = true;
-
-            OnProfilesLoaded(SelectedApplication.Name);
         }
         catch (CryptographicException)
         {
@@ -1366,22 +1393,6 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
             ConfigurationManager.OnDialogClose();
         }
-    }
-
-    /// <summary>
-    ///   Called after profiles are loaded (e.g. to load dynamic profiles once the profile file is decrypted).
-    /// </summary>
-    /// <param name="name">Name of the currently selected application, used to perform application-specific actions after loading.</param>
-    private void OnProfilesLoaded(ApplicationName name)
-    {
-        /*
-        switch (name)
-        {
-            case ApplicationName.XXX:
-                // Do stuff...
-                break;
-        }
-        */
     }
 
     /// <summary>
@@ -1429,6 +1440,9 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         UpdateReleaseUrl = e.Release.Prerelease
             ? e.Release.HtmlUrl
             : Properties.Resources.NETworkManager_LatestReleaseUrl;
+        UpdateAvailableToolTip = string.Format(
+            e.Release.Prerelease ? Strings.PreReleaseAvailableVersionX : Strings.UpdateAvailableVersionX,
+            e.Release.TagName);
         IsUpdateAvailable = true;
     }
 

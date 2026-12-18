@@ -1,7 +1,7 @@
 using log4net;
-using MahApps.Metro.SimpleChildWindow;
-using NETworkManager.Controls;
+using MahApps.Metro.Controls;
 using NETworkManager.Converters;
+using NETworkManager.Dialogs;
 using NETworkManager.Localization;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;

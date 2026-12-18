@@ -3,15 +3,14 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.Validators"
-             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.Converters"
-             xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
+             xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.UI"
+             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
+             xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
-             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
-             xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
-             xmlns:network="clr-namespace:NETworkManager.Models.Network;assembly=NETworkManager.Models"
-             xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.Utilities.WPF"
+             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
+             xmlns:network="clr-namespace:NETworkManager.Models.Network;assembly=NETworkManager.Core"
+             xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:SubnetCalculatorSubnettingViewModel}">
     <UserControl.Resources>
         <converters:BigIntegerToStringConverter x:Key="BigIntegerToStringConverter" />
@@ -141,13 +140,13 @@
         <TextBlock Grid.Row="2"
                    Visibility="{Binding IsResultVisible, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
                    Text="{x:Static localization:Strings.Result}" Style="{StaticResource HeaderTextBlock}" />
-        <controls:MultiSelectDataGrid x:Name="DataGridResults"
+        <icons:MultiSelectDataGrid x:Name="DataGridResults"
                                       Grid.Row="3" ItemsSource="{Binding ResultsView}"
                                       Visibility="{Binding IsResultVisible, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
                                       SelectedItem="{Binding SelectedResult}"
                                       SelectedItemsList="{Binding SelectedResults, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                       wpfHelpers:DataGridHelper.FillRemainingWidth="True">
-            <controls:MultiSelectDataGrid.Resources>
+            <icons:MultiSelectDataGrid.Resources>
                 <ContextMenu x:Key="RowContextMenu" DataContext="{Binding Data, Source={StaticResource BindingProxy}}" MinWidth="150">
                     <MenuItem Header="{x:Static Member=localization:Strings.CopyDots}"
                               Style="{StaticResource ResourceKey=CopyMenuItem}">
@@ -205,8 +204,8 @@
                         </MenuItem.Icon>
                     </MenuItem>
                 </ContextMenu>
-            </controls:MultiSelectDataGrid.Resources>
-            <controls:MultiSelectDataGrid.RowStyle>
+            </icons:MultiSelectDataGrid.Resources>
+            <icons:MultiSelectDataGrid.RowStyle>
                 <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource MahApps.Styles.DataGridRow}">
                     <Setter Property="ContextMenu" Value="{StaticResource MultiRowContextMenu}" />
                     <Style.Triggers>
@@ -217,8 +216,8 @@
                         </DataTrigger>
                     </Style.Triggers>
                 </Style>
-            </controls:MultiSelectDataGrid.RowStyle>
-            <controls:MultiSelectDataGrid.Columns>
+            </icons:MultiSelectDataGrid.RowStyle>
+            <icons:MultiSelectDataGrid.Columns>
                 <DataGridTextColumn Header="{x:Static localization:Strings.NetworkAddress}" FontFamily="{StaticResource Fonts.Family.Mono}"
                                     Binding="{Binding (network:IPNetworkInfo.Network), Converter={StaticResource IPAddressToStringConverter}}"
                                     SortMemberPath="NetworkInt32"
@@ -249,8 +248,8 @@
                                     Binding="{Binding (network:IPNetworkInfo.Usable), Converter={StaticResource BigIntegerToStringConverter}}"
                                     SortMemberPath="Usable"
                                     MinWidth="80" />
-            </controls:MultiSelectDataGrid.Columns>
-        </controls:MultiSelectDataGrid>
+            </icons:MultiSelectDataGrid.Columns>
+        </icons:MultiSelectDataGrid>
         <TextBlock Grid.Column="0" Grid.Row="3"
                    Foreground="{DynamicResource MahApps.Brushes.Gray3}"
                    Text="{x:Static localization:Strings.EnterSubnetAndANewSubnetmaskToCreateSubnets}"

@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <ProjectGuid>{95EA884C-E498-4A47-A316-DC890BF7F0D2}</ProjectGuid>
+        <OutputType>Library</OutputType>
+        <!-- Folders by area (e.g. Controls/, Converters/), the namespace follows the folder (e.g. NETworkManager.Controls) -->
+        <RootNamespace>NETworkManager</RootNamespace>
+        <AssemblyName>NETworkManager.UI</AssemblyName>
+        <UseWPF>true</UseWPF>
+    </PropertyGroup>
+    <!-- Appearance: own themes, loaded from the Themes folder of the application -->
+    <ItemGroup>
+        <Page Remove="Appearance\Themes\Dark.Accent1.xaml" />
+        <Page Remove="Appearance\Themes\Dark.Accent2.xaml" />
+        <Page Remove="Appearance\Themes\Light.Accent1.xaml" />
+        <Page Remove="Appearance\Themes\Light.Accent2.xaml" />
+    </ItemGroup>
+    <ItemGroup>
+        <Content Include="Appearance\Themes\Dark.Accent1.xaml" TargetPath="Themes\Dark.Accent1.xaml">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <SubType>Designer</SubType>
+            <Generator></Generator>
+        </Content>
+        <Content Include="Appearance\Themes\Dark.Accent2.xaml" TargetPath="Themes\Dark.Accent2.xaml">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <SubType>Designer</SubType>
+            <Generator></Generator>
+        </Content>
+        <Content Include="Appearance\Themes\Light.Accent1.xaml" TargetPath="Themes\Light.Accent1.xaml">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <SubType>Designer</SubType>
+            <Generator></Generator>
+        </Content>
+        <Content Include="Appearance\Themes\Light.Accent2.xaml" TargetPath="Themes\Light.Accent2.xaml">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <SubType>Designer</SubType>
+            <Generator></Generator>
+        </Content>
+    </ItemGroup>
+    <ItemGroup>
+        <PackageReference Include="MahApps.Metro" Version="3.0.0" />
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\NETworkManager.Core\NETworkManager.Core.csproj" />
+    </ItemGroup>
+</Project>

@@ -1,10 +1,10 @@
 ﻿using Dragablz;
+using NETworkManager.Appearance;
 using NETworkManager.Localization;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.RemoteDesktop;
 using NETworkManager.Settings;
-using NETworkManager.Utilities;
 using NETworkManager.Utilities.WPF;
 using System;
 using System.Collections.Generic;

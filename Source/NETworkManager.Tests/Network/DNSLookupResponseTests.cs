@@ -3,6 +3,7 @@ using DnsClient;
 using DnsClient.Protocol;
 using NETworkManager.Controls;
 using NETworkManager.Models.Network;
+using NETworkManager.Utilities;
 using Xunit;
 
 namespace NETworkManager.Tests.Network;

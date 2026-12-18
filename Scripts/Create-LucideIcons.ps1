@@ -1,6 +1,6 @@
-# Creates the Lucide icons of the application (Source/NETworkManager.Controls/LucideIcons.cs) from the SVG files of the
+# Creates the Lucide icons of the application (Source/NETworkManager.UI/Controls/LucideIcons.cs) from the SVG files of the
 # npm package lucide-static and copies its license (ISC, incl. the MIT license of the icons derived from Feather) to
-# Source/NETworkManager.Documentation/Licenses/Lucide.txt.
+# Source/NETworkManager.Core/Documentation/Licenses/Lucide.txt.
 #
 # Only the icons in $Icons (and the custom icons) are included. To add an icon: add its name (https://lucide.dev/icons)
 # to $Icons, run the script and use it as {controls:Lucide Kind=<Name>} or LucideIconKind.<Name>.
@@ -17,8 +17,8 @@ param(
 $ErrorActionPreference = "Stop"
 
 $RepositoryRoot = Split-Path $PSScriptRoot -Parent
-$OutFilePath = Join-Path -Path $RepositoryRoot -ChildPath "Source/NETworkManager.Controls/LucideIcons.cs"
-$LicenseFilePath = Join-Path -Path $RepositoryRoot -ChildPath "Source/NETworkManager.Documentation/Licenses/Lucide.txt"
+$OutFilePath = Join-Path -Path $RepositoryRoot -ChildPath "Source/NETworkManager.UI/Controls/LucideIcons.cs"
+$LicenseFilePath = Join-Path -Path $RepositoryRoot -ChildPath "Source/NETworkManager.Core/Documentation/Licenses/Lucide.txt"
 
 # Icons of Lucide used in the application
 $Icons = @(

@@ -1,10 +1,10 @@
 ﻿using log4net;
-using MahApps.Metro.SimpleChildWindow;
 using Microsoft.Web.WebView2.Core;
-using NETworkManager.Controls;
+using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 using NETworkManager.Views;
 using System;
 using System.Threading.Tasks;

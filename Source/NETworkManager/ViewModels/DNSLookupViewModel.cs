@@ -1,12 +1,15 @@
 ﻿using DnsClient;
 using log4net;
-using MahApps.Metro.SimpleChildWindow;
+using MahApps.Metro.Controls;
 using NETworkManager.Controls;
 using NETworkManager.Converters;
+using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.Export;
 using NETworkManager.Models.Network;
+using NETworkManager.Navigation;
+using NETworkManager.Notifications;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
 using NETworkManager.Utilities.WPF;

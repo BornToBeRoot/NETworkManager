@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using NETworkManager.Navigation;
 using NETworkManager.ViewModels;
 
 namespace NETworkManager.Views;

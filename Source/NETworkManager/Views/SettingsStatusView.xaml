@@ -5,8 +5,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
-             xmlns:mahAppsControls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
-             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
+             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:SettingsStatusViewModel}">
     <StackPanel>
         <TextBlock Style="{StaticResource HeaderTextBlock}" Text="{x:Static localization:Strings.StatusWindow}" />
@@ -22,7 +21,7 @@
                        Text="{x:Static localization:Strings.StatusWindowUsesDashboardSettingsMessage}"
                        TextWrapping="Wrap" Style="{StaticResource InfoTextBlock}" />
         </Grid>
-        <mahAppsControls:ToggleSwitch Header="{x:Static localization:Strings.ShowStatusWindowOnNetworkChange}"
+        <mah:ToggleSwitch Header="{x:Static localization:Strings.ShowStatusWindowOnNetworkChange}"
                                       IsOn="{Binding ShowWindowOnNetworkChange}" Margin="0,0,0,10" />
         <TextBlock Text="{x:Static localization:Strings.TimeInSecondsHowLongTheStatusWindowIsShown}"
                    Style="{DynamicResource DefaultTextBlock}" Margin="0,0,0,10" />

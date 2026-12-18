@@ -4,6 +4,7 @@ using NETworkManager.Properties;
 using NETworkManager.Settings;
 using NETworkManager.Update;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 using System;
 using System.ComponentModel;
 using System.Diagnostics;

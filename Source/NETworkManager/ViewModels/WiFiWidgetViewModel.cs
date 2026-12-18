@@ -6,13 +6,16 @@ using System.Windows.Input;
 using LiveChartsCore;
 using LiveChartsCore.Kernel.Sketches;
 using log4net;
-using NETworkManager.Controls;
+using NETworkManager.Appearance;
+using NETworkManager.Charts;
 using NETworkManager.Converters;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.Network;
+using NETworkManager.Navigation;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 using Windows.System;
 
 namespace NETworkManager.ViewModels;

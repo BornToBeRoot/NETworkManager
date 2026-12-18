@@ -6,7 +6,7 @@
         <Setter Property="mah:ControlsHelper.CornerRadius" Value="{StaticResource CornerRadius.Control}" />
     </Style>
 
-    <Style x:Key="ImageDropDrownButton" TargetType="{x:Type mah:DropDownButton}">
+    <Style x:Key="ImageDropDownButton" TargetType="{x:Type mah:DropDownButton}">
         <Setter Property="Height" Value="35" />
         <!-- Icon-only like ImageButton: transparent, the inner button shows the mouse over / pressed background -->
         <Setter Property="Background" Value="Transparent" />

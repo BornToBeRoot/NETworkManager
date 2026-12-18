@@ -9,11 +9,13 @@ using LiveChartsCore.Drawing;
 using LiveChartsCore.Kernel.Sketches;
 using LiveChartsCore.SkiaSharpView;
 using log4net;
-using NETworkManager.Controls;
+using NETworkManager.Appearance;
+using NETworkManager.Charts;
+using NETworkManager.Localization;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models.Cloudflare;
-using NETworkManager.Settings;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 
 namespace NETworkManager.ViewModels;
 

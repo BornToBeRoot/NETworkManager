@@ -3,20 +3,19 @@
                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-                 xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.Converters"
+                 xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
                  xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
                  xmlns:dd="clr-namespace:GongSolutions.Wpf.DragDrop;assembly=GongSolutions.Wpf.DragDrop"
-                 xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
-                 xmlns:shell="clr-namespace:ControlzEx.Windows.Shell;assembly=ControlzEx"
-                 xmlns:controls="clr-namespace:NETworkManager.Controls"
+                 xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
+                 xmlns:shell="urn:controlzex"
                  xmlns:interactivity="http://schemas.microsoft.com/xaml/behaviors"
-                 xmlns:networkManagerControls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
-                 xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.Utilities.WPF"
-                 xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
-                 xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Settings"                 
+                 xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
+                 xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
+                 xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Core"                 
                  xmlns:resources="clr-namespace:NETworkManager.Properties"
                  xmlns:networkManager="clr-namespace:NETworkManager"
-                 xmlns:models="clr-namespace:NETworkManager.Models;assembly=NETworkManager.Models"
+                 xmlns:animations="clr-namespace:NETworkManager.Animations"
+                 xmlns:models="clr-namespace:NETworkManager.Models;assembly=NETworkManager.Core"
                  mc:Ignorable="d"
                  Style="{DynamicResource ResourceKey=FrameWindow}"
                  MinWidth="800" MinHeight="600"
@@ -29,6 +28,7 @@
     <mah:MetroWindow.Resources>
         <converters:ApplicationNameToIconBrushConverter x:Key="ApplicationNameToIconBrushConverter" />
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
+        <converters:WidthToVisibilityCollapsedConverter x:Key="WidthToVisibilityCollapsedConverter" />
         <converters:BooleanReverseConverter x:Key="BooleanReverseConverter"></converters:BooleanReverseConverter>
         <converters:ApplicationNameToTranslatedStringConverter x:Key="ApplicationNameToTranslatedStringConverter" />
         <converters:IntZeroToVisibilityCollapsedConverter x:Key="IntZeroToVisibilityCollapsedConverter" />
@@ -92,36 +92,42 @@
     </mah:MetroWindow.LeftWindowCommands>
     <mah:MetroWindow.RightWindowCommands>
         <mah:WindowCommands ShowSeparators="False" IsEnabled="{Binding Source={x:Static Member=settings:ConfigurationManager.Current}, Path=IsChildWindowOpen, Converter={StaticResource ResourceKey=BooleanReverseConverter}}">
-            <Button Command="{Binding Path=RestartApplicationCommand}"
-                    Opacity="1"
+            <!-- Status labels (TitleBarBadgeButton): the text only if the window is wide enough, so the run command keeps
+                 its full width (narrower: only the icon, the tooltip has the details) -->
+            <Button Style="{StaticResource ResourceKey=TitleBarBadgeButton}"
+                    Command="{Binding Path=RestartApplicationCommand}"
                     Visibility="{Binding Path=IsRestartRequired, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
-                    ToolTip="{x:Static Member=localization:Strings.RestartRequiredMessage}"
-                    Cursor="Hand">
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Rectangle Width="20" Height="20"
-                           Fill="{DynamicResource ResourceKey=MahApps.Brushes.Accent}">
+                    ToolTip="{x:Static Member=localization:Strings.RestartRequiredMessage}">
+                <StackPanel Orientation="Horizontal">
+                    <Rectangle Width="16" Height="16"
+                               Fill="{DynamicResource ResourceKey=MahApps.Brushes.Accent}">
                         <Rectangle.OpacityMask>
-                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=CircleCheck}" />
+                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=RotateCcw}" />
                         </Rectangle.OpacityMask>
                     </Rectangle>
                     <TextBlock Text="{x:Static Member=localization:Strings.RestartRequired}"
+                               Margin="6,0,0,0"
                                VerticalAlignment="Center"
-                               Style="{StaticResource LinkTextBlock}" Margin="5,0,0,0"/>
+                               Visibility="{Binding Path=ActualWidth, ElementName=MetroMainWindow, Converter={StaticResource ResourceKey=WidthToVisibilityCollapsedConverter}, ConverterParameter=1000}" />
                 </StackPanel>
             </Button>
-            <Button Command="{Binding Path=OpenWebsiteCommand}"
-                    Opacity="1"
+            <Button Style="{StaticResource ResourceKey=TitleBarBadgeButton}"
+                    Command="{Binding Path=OpenWebsiteCommand}"
+                    CommandParameter="{Binding Path=UpdateReleaseUrl, Mode=OneWay}"
                     Visibility="{Binding Path=IsUpdateAvailable, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
-                    CommandParameter="{Binding Path=UpdateReleaseUrl, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"
-                    Cursor="Hand"
-                    ToolTip="{x:Static Member=localization:Strings.UpdateAvailable}"
-                    Focusable="False">
-                <Rectangle Width="20" Height="20"
-                           Fill="{DynamicResource ResourceKey=MahApps.Brushes.Accent}">
-                    <Rectangle.OpacityMask>
-                        <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Rocket}" />
-                    </Rectangle.OpacityMask>
-                </Rectangle>
+                    ToolTip="{Binding Path=UpdateAvailableToolTip, Mode=OneWay}">
+                <StackPanel Orientation="Horizontal">
+                    <Rectangle Width="16" Height="16"
+                               Fill="{DynamicResource ResourceKey=MahApps.Brushes.Accent}">
+                        <Rectangle.OpacityMask>
+                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Rocket}" />
+                        </Rectangle.OpacityMask>
+                    </Rectangle>
+                    <TextBlock Text="{x:Static Member=localization:Strings.UpdateAvailable}"
+                               Margin="6,0,0,0"
+                               VerticalAlignment="Center"
+                               Visibility="{Binding Path=ActualWidth, ElementName=MetroMainWindow, Converter={StaticResource ResourceKey=WidthToVisibilityCollapsedConverter}, ConverterParameter=1000}" />
+                </StackPanel>
             </Button>
             <Button Command="{Binding Path=UnlockProfileCommand}"
                     Opacity="1"
@@ -264,7 +270,7 @@
     <!-- Title on the left and the run command in the center of the window (like the command center of VS Code) -->
     <mah:MetroWindow.TitleTemplate>
         <DataTemplate>
-            <controls:TitleBarPanel>
+            <icons:TitleBarPanel>
                 <!-- Like the default title of MahApps -->
                 <TextBlock Text="{Binding}"
                            Margin="8,-1,1,0"
@@ -275,9 +281,12 @@
                 <!-- Opens the run command; like the profile file selector (height, background, icon and font size),
                      shrinks with the window (text first, then the shortcut). 26 high: part of the title bar, not an
                      input of the page -->
+                <!-- FontWeight: the template replaces the look of the implicit MahApps button style, but its texts inherit
+                     its bold font -->
                 <Button MaxWidth="300"
                         Height="26"
                         VerticalAlignment="Center"
+                        FontWeight="Normal"
                         Command="{Binding DataContext.OpenRunCommand, RelativeSource={RelativeSource AncestorType={x:Type mah:MetroWindow}}}"
                         IsEnabled="{Binding Source={x:Static Member=settings:ConfigurationManager.Current}, Path=IsChildWindowOpen, Converter={StaticResource ResourceKey=BooleanReverseConverter}}"
                         ToolTip="{x:Static Member=localization:Strings.RunCommandDotsWithHotKey}"
@@ -337,7 +346,7 @@
                         </ControlTemplate>
                     </Button.Template>
                 </Button>
-            </controls:TitleBarPanel>
+            </icons:TitleBarPanel>
         </DataTemplate>
     </mah:MetroWindow.TitleTemplate>
     <Grid>
@@ -361,9 +370,9 @@
                  shows through - the glow brush is mapped to the window, not repainted here; no border, like the side
                  bar of VS Code), the main view and the profiles are the boxes. Same margins as the boxes
                  (aligned header / tab lines). -->
-            <mah:ClipBorder Grid.Column="0" Grid.Row="0" Margin="6,6,0,6" Style="{StaticResource ViewBox}"
-                            Background="Transparent"
-                            BorderThickness="0">
+            <Border Grid.Column="0" Grid.Row="0" Margin="6,6,0,6" Style="{StaticResource ViewBox}"
+                    Background="Transparent"
+                    BorderThickness="0">
                 <Grid x:Name="ApplicationViewGrid">
                     <Grid.RowDefinitions>
                         <!-- 1 = Search, 2 = ApplicationList, 3 = Settings-->
@@ -372,7 +381,7 @@
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
                     <Grid.Style>
-                        <Style TargetType="{x:Type Grid}">
+                        <Style TargetType="{x:Type Grid}" BasedOn="{StaticResource ClippedContent}">
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding ApplicationViewIsExpanded}" Value="True">
                                     <Setter Property="MinWidth" Value="250" />
@@ -474,6 +483,10 @@
                                      mah:TextBoxHelper.ClearTextButton="True"
                                      CommandManager.PreviewExecuted="TextBoxApplicationSearch_OnPreviewExecuted"
                                      Margin="10,0,0,0">
+                                <TextBox.Resources>
+                                    <!-- MahApps.Metro 3 sets this border thickness while the input has the focus -->
+                                    <Thickness x:Key="TextControlBorderThemeThicknessFocused">0</Thickness>
+                                </TextBox.Resources>
                                 <TextBox.ContextMenu>
                                     <!-- Disable context menu -->
                                     <ContextMenu Visibility="Collapsed" />
@@ -617,7 +630,10 @@
                     </Border>
                     <ScrollViewer Grid.Row="1" ManipulationBoundaryFeedback="ScrollViewer_ManipulationBoundaryFeedback"
                                   Style="{StaticResource FadeOutScrollViewer}">
+                        <!-- Margin: 6 between the separator lines and the pills (inset 2) like the gap of the boxes; part of
+                             the scrolled content -->
                         <ListView x:Name="ListViewApplication" ItemsSource="{Binding Applications}"
+                                  Margin="0,4"
                                   SelectedItem="{Binding SelectedApplication, Mode=TwoWay}"
                                   SelectionChanged="ListViewApplication_OnSelectionChanged"
                                   SelectionMode="Single"
@@ -628,7 +644,9 @@
                                   dd:DragDrop.IsDropTarget="True">
                             <ListView.ItemTemplate>
                                 <DataTemplate DataType="{x:Type models:ApplicationInfo}">
-                                    <Grid Height="48" Background="Transparent"
+                                    <!-- 44 high, 48 wide: with the inset of the pill (4,2) a square pill of 40 x 40, the
+                                         icon (24) 8 from its edges -->
+                                    <Grid Height="44" Background="Transparent"
                                           ToolTipService.InitialShowDelay="500"
                                           ToolTipService.IsEnabled="True">
                                         <Grid.ColumnDefinitions>
@@ -752,7 +770,7 @@
                                         <Rectangle Grid.Column="0" Width="3" Height="18" Margin="4,0,0,0"
                                                    RadiusX="1.5" RadiusY="1.5"
                                                    HorizontalAlignment="Left" VerticalAlignment="Center"
-                                                   networkManager:SelectionIndicatorAnimation.IsSelected="{Binding Path=IsSelected, RelativeSource={RelativeSource AncestorType={x:Type ListViewItem}}}">
+                                                   animations:SelectionIndicatorAnimation.IsSelected="{Binding Path=IsSelected, RelativeSource={RelativeSource AncestorType={x:Type ListViewItem}}}">
                                             <Rectangle.Style>
                                                 <Style TargetType="{x:Type Rectangle}">
                                                     <Style.Triggers>
@@ -920,9 +938,11 @@
                         <TextBlock Grid.Row="1" Style="{StaticResource MessageTextBlock}"
                                    Text="{x:Static localization:Strings.SearchedApplicationNotFound}" />
                     </Grid>
+                    <!-- Padding: 6 between the separator line and the pill (inset 2), like the applications -->
                     <Border Grid.Row="2" BorderBrush="{DynamicResource Brushes.Surface.Border}"
-                            BorderThickness="0,1,0,0" Background="Transparent">
-                        <Button Height="48" HorizontalContentAlignment="Stretch"
+                            BorderThickness="0,1,0,0" Padding="0,4,0,0" Background="Transparent">
+                        <!-- 44 high like the applications (square pill) -->
+                        <Button Height="44" HorizontalContentAlignment="Stretch"
                                 Command="{Binding OpenSettingsCommand}">
                             <Button.Style>
                                 <Style TargetType="{x:Type Button}" BasedOn="{StaticResource SettingsButton}">
@@ -1045,26 +1065,28 @@
                         </interactivity:EventTrigger>
                     </interactivity:Interaction.Triggers>
                 </Grid>
-            </mah:ClipBorder>
+            </Border>
             <!-- Main view: box on the frame, unless the view has its own boxes (tool area + profile panel) -->
-            <mah:ClipBorder Grid.Column="1" Grid.Row="0" Margin="6,6,6,6">
-                <mah:ClipBorder.Style>
-                    <Style TargetType="{x:Type mah:ClipBorder}" BasedOn="{StaticResource ViewBox}">
+            <Border Grid.Column="1" Grid.Row="0" Margin="6,6,6,6">
+                <Border.Style>
+                    <Style TargetType="{x:Type Border}" BasedOn="{StaticResource ViewBox}">
                         <Style.Triggers>
                             <DataTrigger
-                                Binding="{Binding ElementName=ContentControlApplication, Path=Content.(networkManagerControls:ViewLayoutHelper.HasOwnBoxes)}"
+                                Binding="{Binding ElementName=ContentControlApplication, Path=Content.(wpfHelpers:ViewLayoutHelper.HasOwnBoxes)}"
                                 Value="True">
                                 <Setter Property="Background" Value="Transparent" />
                                 <Setter Property="BorderThickness" Value="0" />
                             </DataTrigger>
                         </Style.Triggers>
                     </Style>
-                </mah:ClipBorder.Style>
-                <networkManagerControls:AirspacePanel
-                    FixAirspace="{Binding Source={x:Static settings:ConfigurationManager.Current}, Path=FixAirspace}">
-                    <ContentControl x:Name="ContentControlApplication" />
-                </networkManagerControls:AirspacePanel>
-            </mah:ClipBorder>
+                </Border.Style>
+                <Grid Style="{StaticResource ClippedContent}">
+                    <icons:AirspacePanel
+                        FixAirspace="{Binding Source={x:Static settings:ConfigurationManager.Current}, Path=FixAirspace}">
+                        <ContentControl x:Name="ContentControlApplication" />
+                    </icons:AirspacePanel>
+                </Grid>
+            </Border>
         </Grid>
         <Grid>
             <Grid.Style>
@@ -1078,8 +1100,8 @@
                 </Style>
             </Grid.Style>
             <!-- Settings: box on the frame of the window -->
-            <mah:ClipBorder Margin="6,6,6,6" Style="{StaticResource ViewBox}">
-                <Grid>
+            <Border Margin="6,6,6,6" Style="{StaticResource ViewBox}">
+                <Grid Style="{StaticResource ClippedContent}">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="49" />
                         <RowDefinition Height="*" />
@@ -1146,7 +1168,7 @@
                     </Border>
                     <ContentControl Grid.Row="1" x:Name="ContentControlSettings" />
                 </Grid>
-            </mah:ClipBorder>
+            </Border>
         </Grid>
     </Grid>
 </mah:MetroWindow>

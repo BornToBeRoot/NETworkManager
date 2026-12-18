@@ -1,11 +1,11 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
+                    xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
                     xmlns:dragablz="clr-namespace:Dragablz;assembly=Dragablz"
                     xmlns:dockablz="clr-namespace:Dragablz.Dockablz;assembly=Dragablz"
-                    xmlns:networkManagerControls="clr-namespace:NETworkManager.Controls"
-                    xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
-                    xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Settings">
+                    xmlns:internalControls="clr-namespace:NETworkManager.Controls"
+                    xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
+                    xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Core">
     <!--
         Title of a tab (tools with tabs, also the own tab headers of Remote Desktop, PuTTY, ...): 150 wide, or as wide as
         the title up to the maximum tab width (Settings > Window > Dynamic tab width). Longer titles are shortened, the
@@ -177,7 +177,7 @@
         <Setter Property="ContentTemplateSelector" Value="{x:Null}" />
         <Setter Property="HeaderItemTemplate">
             <Setter.Value>
-                <DataTemplate DataType="networkManagerControls:DragablzTabItem">
+                <DataTemplate DataType="internalControls:DragablzTabItem">
                     <Border Style="{StaticResource DragablzTabHeaderBorder}">
                         <Grid Height="36">
                             <Grid.InputBindings>
@@ -208,7 +208,7 @@
         </Setter>
         <Setter Property="ContentTemplate">
             <Setter.Value>
-                <DataTemplate DataType="networkManagerControls:DragablzTabItem">
+                <DataTemplate DataType="internalControls:DragablzTabItem">
                     <ContentControl Content="{Binding View}" />
                 </DataTemplate>
             </Setter.Value>

@@ -1,0 +1,67 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:animations="clr-namespace:NETworkManager.Animations">
+    <Style x:Key="DefaultListBox" TargetType="{x:Type ListBox}" BasedOn="{StaticResource MahApps.Styles.ListBox}">
+        <Setter Property="FontSize" Value="14" />
+    </Style>
+
+    <Style TargetType="{x:Type ListBox}" BasedOn="{StaticResource DefaultListBox}" />
+
+    <Style x:Key="ProfileListBox" TargetType="{x:Type ListBox}" BasedOn="{StaticResource DefaultListBox}">
+        <!-- On the profile panel (box, see ProfileExpander) -->
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+    </Style>
+
+    <!-- Item of a navigation list (settings, pages of the profile / group dialog) like the navigation of the main window:
+         rounded pill (inset 4,2) on mouse over and when selected, accent indicator of the selected item. The item
+         template colors the icon and the text (icon 8 from the pill: margin 12 left, content 8 from the pill on the right) -->
+    <Style x:Key="NavigationListBoxItem" TargetType="{x:Type ListBoxItem}">
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                    <Grid MinHeight="36" Background="Transparent">
+                        <!-- Mouse over: layer below the selected pill that fades in -->
+                        <Border x:Name="HoverPill" Margin="4,2" Opacity="0" IsHitTestVisible="False"
+                                Background="{DynamicResource Brushes.Control.MouseOver}"
+                                CornerRadius="{StaticResource CornerRadius.Control}" />
+                        <Border x:Name="SelectedPill" Margin="4,2" IsHitTestVisible="False"
+                                Background="Transparent"
+                                CornerRadius="{StaticResource CornerRadius.Control}" />
+                        <!-- Accent indicator of the selected item, inside the pill (grows in when selected) -->
+                        <Rectangle x:Name="Indicator" Width="3" Height="18" Margin="4,0,0,0"
+                                   RadiusX="1.5" RadiusY="1.5"
+                                   HorizontalAlignment="Left" VerticalAlignment="Center"
+                                   animations:SelectionIndicatorAnimation.IsSelected="{Binding IsSelected, RelativeSource={RelativeSource TemplatedParent}}" />
+                        <ContentPresenter Margin="0,0,12,0" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverPill" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.1" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverPill" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.15" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="SelectedPill" Property="Background" Value="{DynamicResource Brushes.Navigation.Selected}" />
+                            <Setter TargetName="Indicator" Property="Fill" Value="{DynamicResource MahApps.Brushes.Accent}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

@@ -3,16 +3,15 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
-             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.Converters"
+             xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
+             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
-             xmlns:hostsFileEditor="clr-namespace:NETworkManager.Models.HostsFileEditor;assembly=NETworkManager.Models"
-             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
+             xmlns:hostsFileEditor="clr-namespace:NETworkManager.Models.HostsFileEditor;assembly=NETworkManager.Core"
+             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
              xmlns:internalControls="clr-namespace:NETworkManager.Controls"
-             xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Settings"
-             xmlns:mahAppsControls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
-             xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.Utilities.WPF"
-             xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
+             xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Core"
+             xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+             xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:HostsFileEditorViewModel}">
     <UserControl.Resources>
         <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
@@ -88,13 +87,13 @@
                     </StackPanel>
                 </Grid>
                 <!-- Row 2: DataGrid -->
-                <controls:MultiSelectDataGrid x:Name="DataGridHostsFileTable"
+                <icons:MultiSelectDataGrid x:Name="DataGridHostsFileTable"
                                               Grid.Column="0" Grid.Row="2"
                                               ItemsSource="{Binding ResultsView}"
                                               SelectedItem="{Binding SelectedResult}"
                                               SelectedItemsList="{Binding SelectedResults, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                               wpfHelpers:DataGridHelper.FillRemainingWidth="True">
-                    <controls:MultiSelectDataGrid.Resources>
+                    <icons:MultiSelectDataGrid.Resources>
                         <ContextMenu x:Key="RowContextMenu" DataContext="{Binding Data, Source={StaticResource BindingProxy}}" Opened="ContextMenu_Opened" MinWidth="150">
                             <MenuItem Header="{x:Static Member=localization:Strings.EnableEntry}"
                                       Command="{Binding Path=EnableEntryCommand}"
@@ -266,8 +265,8 @@
                                 </MenuItem.Icon>
                             </MenuItem>
                         </ContextMenu>
-                    </controls:MultiSelectDataGrid.Resources>
-                    <controls:MultiSelectDataGrid.RowStyle>
+                    </icons:MultiSelectDataGrid.Resources>
+                    <icons:MultiSelectDataGrid.RowStyle>
                         <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource MahApps.Styles.DataGridRow}">
                             <EventSetter Event="MouseDoubleClick" Handler="DataGridRow_MouseDoubleClick" />
                             <Setter Property="ContextMenu" Value="{StaticResource MultiRowContextMenu}" />
@@ -279,8 +278,8 @@
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
-                    </controls:MultiSelectDataGrid.RowStyle>
-                    <controls:MultiSelectDataGrid.Columns>
+                    </icons:MultiSelectDataGrid.RowStyle>
+                    <icons:MultiSelectDataGrid.Columns>
                         <DataGridCheckBoxColumn Header="{x:Static Member=localization:Strings.Enabled}"
                                                 Binding="{Binding Path=(hostsFileEditor:HostsFileEntry.IsEnabled)}"
                                                 SortMemberPath="IsEnabled"
@@ -297,12 +296,12 @@
                                             Binding="{Binding Path=(hostsFileEditor:HostsFileEntry.Comment)}"
                                             SortMemberPath="Hostname"
                                             MinWidth="200" />
-                    </controls:MultiSelectDataGrid.Columns>
-                    <controls:MultiSelectDataGrid.InputBindings>
+                    </icons:MultiSelectDataGrid.Columns>
+                    <icons:MultiSelectDataGrid.InputBindings>
                         <KeyBinding Command="{Binding EditEntryCommand}" Key="F2" />
                         <KeyBinding Command="{Binding DeleteEntryCommand}" Key="Delete" />
-                    </controls:MultiSelectDataGrid.InputBindings>
-                </controls:MultiSelectDataGrid>
+                    </icons:MultiSelectDataGrid.InputBindings>
+                </icons:MultiSelectDataGrid>
                 <!-- Row 4: Status message -->
                 <Grid Grid.Row="4" VerticalAlignment="Center">
                     <Grid.ColumnDefinitions>

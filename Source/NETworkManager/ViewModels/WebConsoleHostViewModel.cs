@@ -1,14 +1,16 @@
 using Dragablz;
-using MahApps.Metro.SimpleChildWindow;
+using MahApps.Metro.Controls;
 using Microsoft.Web.WebView2.Core;
 using NETworkManager.Controls;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.WebConsole;
+using NETworkManager.Navigation;
 using NETworkManager.Profiles;
 using NETworkManager.Profiles.Application;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 using NETworkManager.Views;
 using System;
 using System.Collections.ObjectModel;

@@ -2,6 +2,7 @@ using System.Globalization;
 using NETworkManager.Controls;
 using NETworkManager.Converters;
 using NETworkManager.Models.Network;
+using NETworkManager.Utilities;
 using Xunit;
 
 namespace NETworkManager.Tests.Converters;

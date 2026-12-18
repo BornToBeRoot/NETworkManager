@@ -1,3 +1,4 @@
+using NETworkManager.Navigation;
 using NETworkManager.Utilities.WPF;
 using NETworkManager.ViewModels;
 

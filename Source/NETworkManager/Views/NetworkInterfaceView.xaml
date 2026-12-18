@@ -1,25 +1,24 @@
 ﻿<UserControl x:Class="NETworkManager.Views.NetworkInterfaceView"
-             controls:ViewLayoutHelper.HasOwnBoxes="True"
+             wpfHelpers:ViewLayoutHelper.HasOwnBoxes="True"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:network="clr-namespace:NETworkManager.Models.Network;assembly=NETworkManager.Models"
-             xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
-             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.Converters"
-             xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
-             xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.Validators"
-             xmlns:mahAppsControls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+             xmlns:network="clr-namespace:NETworkManager.Models.Network;assembly=NETworkManager.Core"
+             xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
+             xmlns:utilities="clr-namespace:NETworkManager.Utilities;assembly=NETworkManager.Core"
+             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
+             xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.UI"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
-             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
-             xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Settings"
+             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
+             xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Core"
+             xmlns:profileViews="clr-namespace:NETworkManager.Profiles"
              xmlns:internalControls="clr-namespace:NETworkManager.Controls"
              xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
-             xmlns:profiles="clr-namespace:NETworkManager.Profiles;assembly=NETworkManager.Profiles"
-             xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.Utilities.WPF"
+             xmlns:profiles="clr-namespace:NETworkManager.Profiles;assembly=NETworkManager.Core"
+             xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
              xmlns:networkManager="clr-namespace:NETworkManager"
-             xmlns:hostControls="clr-namespace:NETworkManager.Views.Controls"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:NetworkInterfaceViewModel}">
     <UserControl.InputBindings>
         <KeyBinding Key="F5" Command="{Binding ReloadNetworkInterfacesCommand}" />
@@ -157,12 +156,12 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition MinWidth="{x:Static settings:GlobalStaticConfiguration.Profile_WidthCollapsed}"
-                                  Width="{Binding Source={x:Static settings:ProfileViewState.Current}, Path=ProfileWidth, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
+                                  Width="{Binding Source={x:Static profileViews:ProfileViewState.Current}, Path=ProfileWidth, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
                                   MaxWidth="{x:Static settings:GlobalStaticConfiguration.Profile_MaxWidthExpanded}" />
             </Grid.ColumnDefinitions>
             <!-- Tool area: box on the frame of the main window (the profile panel is the second box) -->
-            <mah:ClipBorder Grid.Column="0" Grid.Row="0" Style="{StaticResource ViewBox}">
-                <Grid>
+            <Border Grid.Column="0" Grid.Row="0" Style="{StaticResource ViewBox}">
+                <Grid Style="{StaticResource ClippedContent}">
                     <TabControl Style="{StaticResource DefaultTabControl}">
                         <TabItem Header="{x:Static localization:Strings.Information}">
                             <Grid Margin="10">
@@ -271,7 +270,7 @@
                                                         <Style TargetType="{x:Type Ellipse}" BasedOn="{StaticResource StatusDot}">
                                                             <Style.Triggers>
                                                                 <DataTrigger Binding="{Binding SelectedNetworkInterface.IsOperational}" Value="True">
-                                                                    <Setter Property="Tag" Value="{x:Static icons:StatusLevel.Success}" />
+                                                                    <Setter Property="Tag" Value="{x:Static utilities:StatusLevel.Success}" />
                                                                 </DataTrigger>
                                                             </Style.Triggers>
                                                         </Style>
@@ -374,9 +373,9 @@
                                     </StackPanel>
                                 </ScrollViewer>
                                 <!-- A configuration is applied (e.g. a profile from the profile panel) -->
-                                <mahAppsControls:MetroProgressBar Grid.Row="3" IsIndeterminate="True" Margin="0,10,0,0">
-                                    <mahAppsControls:MetroProgressBar.Style>
-                                        <Style TargetType="{x:Type mahAppsControls:MetroProgressBar}" BasedOn="{StaticResource DefaultMetroProgressBar}">
+                                <mah:MetroProgressBar Grid.Row="3" IsIndeterminate="True" Margin="0,10,0,0">
+                                    <mah:MetroProgressBar.Style>
+                                        <Style TargetType="{x:Type mah:MetroProgressBar}" BasedOn="{StaticResource DefaultMetroProgressBar}">
                                             <Setter Property="Visibility" Value="Collapsed" />
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding IsConfigurationRunning}" Value="True">
@@ -384,8 +383,8 @@
                                                 </DataTrigger>
                                             </Style.Triggers>
                                         </Style>
-                                    </mahAppsControls:MetroProgressBar.Style>
-                                </mahAppsControls:MetroProgressBar>
+                                    </mah:MetroProgressBar.Style>
+                                </mah:MetroProgressBar>
                                 <!-- Bottom row: secondary actions left (like the Hosts File Editor) -->
                                 <WrapPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,10,0,-10">
                                     <Button Command="{Binding OpenNetworkConnectionsCommand}" Margin="0,0,10,10" Style="{StaticResource ImageWithTextButton}">
@@ -901,10 +900,10 @@
                                         </StackPanel>
                                     </ScrollViewer>
                                 </Grid>
-                                <mahAppsControls:MetroProgressBar Grid.Row="2"
+                                <mah:MetroProgressBar Grid.Row="2"
                                                                   IsIndeterminate="True" Margin="0,0,0,10">
-                                    <mahAppsControls:MetroProgressBar.Style>
-                                        <Style TargetType="{x:Type mahAppsControls:MetroProgressBar}" BasedOn="{StaticResource DefaultMetroProgressBar}">
+                                    <mah:MetroProgressBar.Style>
+                                        <Style TargetType="{x:Type mah:MetroProgressBar}" BasedOn="{StaticResource DefaultMetroProgressBar}">
                                             <Setter Property="Visibility" Value="Collapsed" />
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding IsConfigurationRunning}" Value="True">
@@ -912,8 +911,8 @@
                                                 </DataTrigger>
                                             </Style.Triggers>
                                         </Style>
-                                    </mahAppsControls:MetroProgressBar.Style>
-                                </mahAppsControls:MetroProgressBar>
+                                    </mah:MetroProgressBar.Style>
+                                </mah:MetroProgressBar>
                                 <icons:StatusMessageText Level="{Binding StatusMessageLevel}" Grid.Row="3"
                                            Text="{Binding StatusMessage}"
                                            Visibility="{Binding IsStatusMessageDisplayed, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" Margin="0,0,0,10" />
@@ -948,7 +947,7 @@
                                                 </Grid>
                                             </Button.Content>
                                         </Button>
-                                        <mah:DropDownButton Style="{StaticResource ImageDropDrownButton}" Margin="0,0,10,10">
+                                        <mah:DropDownButton Style="{StaticResource ImageDropDownButton}" Margin="0,0,10,10">
                                             <mah:DropDownButton.Content>
                                                 <Grid>
                                                     <Grid.ColumnDefinitions>
@@ -1003,7 +1002,7 @@
                                                 </MenuItem>
                                             </mah:DropDownButton.Items>
                                         </mah:DropDownButton>
-                                        <mah:DropDownButton Style="{StaticResource ImageDropDrownButton}" Margin="0,0,0,10">
+                                        <mah:DropDownButton Style="{StaticResource ImageDropDownButton}" Margin="0,0,0,10">
                                             <mah:DropDownButton.Content>
                                                 <Grid>
                                                     <Grid.ColumnDefinitions>
@@ -1141,11 +1140,11 @@
                         </TabItem>
                     </TabControl>
                 </Grid>
-            </mah:ClipBorder>
+            </Border>
             <GridSplitter Grid.Column="1" Grid.Row="0"
                           Focusable="False"
                           Style="{StaticResource VerticalGapGridSplitter}" />
-            <hostControls:ProfileExpanderPanel Grid.Column="2" Grid.Row="0"
+            <internalControls:ProfileExpanderPanel Grid.Column="2" Grid.Row="0"
                                                 ProfileItemTemplate="{StaticResource ResourceKey=NetworkInterfaceProfileItemTemplate}"
                                                 RunProfileCommand="{Binding Path=LoadProfileCommand}"
                                                 ProfileContextMenuExtraItems="{StaticResource ResourceKey=NetworkInterfaceProfileContextMenuExtraItems}" />

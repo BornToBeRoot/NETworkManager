@@ -4,12 +4,13 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:views="clr-namespace:NETworkManager.Views"
-             xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
-             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.Converters"
+             xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
+             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
-             xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Settings"
-             xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.Utilities.WPF"
-             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
+             xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Core"
+             xmlns:settingsViews="clr-namespace:NETworkManager.Settings"
+             xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
+             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:SettingsViewModel}">
     <UserControl.Resources>
         <converters:VisualToVisualBrushConverter x:Key="VisualToVisualBrushConverter" />
@@ -74,7 +75,7 @@
                                                     <ColumnDefinition Width="Auto" />
                                                     <ColumnDefinition Width="*" />
                                                 </Grid.ColumnDefinitions>
-                                                <Rectangle Grid.Column="0" Width="20" Height="20" Margin="10,0"
+                                                <Rectangle Grid.Column="0" Width="20" Height="20" Margin="12,0,10,0"
                                                            OpacityMask="{Binding Icon, Converter={StaticResource VisualToVisualBrushConverter}}">
                                                     <Rectangle.Style>
                                                         <Style TargetType="{x:Type Rectangle}">
@@ -98,12 +99,12 @@
                                                     </Rectangle.Style>
                                                 </Rectangle>
                                                 <TextBlock Grid.Column="1"
-                                                           Text="{Binding (settings:SettingsViewInfo.Name), Converter={StaticResource SettingsNameToTranslatedStringConverter}}">
+                                                           Text="{Binding (settingsViews:SettingsViewInfo.Name), Converter={StaticResource SettingsNameToTranslatedStringConverter}}">
                                                     <TextBlock.Style>
                                                         <Style TargetType="{x:Type TextBlock}">
                                                             <Setter Property="Foreground"
                                                                     Value="{DynamicResource MahApps.Brushes.Gray3}" />
-                                                            <Setter Property="Margin" Value="0,0,10,0" />
+                                                            <Setter Property="Margin" Value="0" />
                                                             <Setter Property="VerticalAlignment" Value="Center" />
                                                             <Setter Property="FontSize" Value="14" />
                                                             <Style.Triggers>
@@ -126,21 +127,9 @@
                                             </Grid>
                                         </DataTemplate>
                                     </ListBox.ItemTemplate>
+                                    <!-- Pill and accent indicator like the navigation of the main window -->
                                     <ListBox.ItemContainerStyle>
-                                        <Style TargetType="{x:Type ListBoxItem}">
-                                            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-                                            <Setter Property="Template">
-                                                <Setter.Value>
-                                                    <ControlTemplate TargetType="{x:Type ListBoxItem}">
-                                                        <Border Background="Transparent" BorderThickness="0">
-                                                            <Grid MinHeight="30">
-                                                                <ContentPresenter />
-                                                            </Grid>
-                                                        </Border>
-                                                    </ControlTemplate>
-                                                </Setter.Value>
-                                            </Setter>
-                                        </Style>
+                                        <Style TargetType="{x:Type ListBoxItem}" BasedOn="{StaticResource NavigationListBoxItem}" />
                                     </ListBox.ItemContainerStyle>
                                     <!-- BUGFIX This has to be set, to enable mouse wheel scrolling -->
                                     <ListBox.Template>

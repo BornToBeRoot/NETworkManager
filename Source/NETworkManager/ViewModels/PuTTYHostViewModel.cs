@@ -1,13 +1,16 @@
 using Dragablz;
 using log4net;
-using MahApps.Metro.SimpleChildWindow;
+using MahApps.Metro.Controls;
+using NETworkManager.Appearance;
 using NETworkManager.Controls;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.PuTTY;
+using NETworkManager.Navigation;
 using NETworkManager.Profiles;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
+using NETworkManager.Utilities.WPF;
 using NETworkManager.Views;
 using System;
 using System.Collections.ObjectModel;
@@ -88,7 +91,7 @@ public class PuTTYHostViewModel : ProfileHostViewModelBase
 
     /// <summary>
     /// Gets or sets a value indicating whether the profile context menu is open. Bound to
-    /// <see cref="Views.Controls.ProfileExpanderPanel.ProfileContextMenuIsOpen"/> so <see cref="FocusEmbeddedWindow"/>
+    /// <see cref="Controls.ProfileExpanderPanel.ProfileContextMenuIsOpen"/> so <see cref="FocusEmbeddedWindow"/>
     /// can avoid stealing focus while it is open.
     /// </summary>
     public bool ProfileContextMenuIsOpen

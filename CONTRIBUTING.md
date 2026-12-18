@@ -30,7 +30,7 @@ Everyone who contributes code, documentation or translations can add their name 
    ```
 
    For UI changes, check the light and the dark theme.
-4. Add new texts only to `Source/NETworkManager.Localization/Resources/Strings.resx` (and, in alphabetical order, to `Strings.Designer.cs`). Don't edit the translated `Strings.*.resx` files, they are synchronized from Transifex.
+4. Add new texts only to `Source/NETworkManager.Core/Localization/Resources/Strings.resx` (and, in alphabetical order, to `Strings.Designer.cs`). Don't edit the translated `Strings.*.resx` files, they are synchronized from Transifex.
 5. Update the [documentation](Website/docs) if needed and add an entry to the [changelog](Website/docs/changelog/next-release.md).
 6. Send a [pull request](https://github.com/BornToBeRoot/NETworkManager/pulls) and fill out the template.
 

@@ -24,7 +24,7 @@ NETworkManager (`Resources/Styles/DragablzStyles.xaml`).
   analyzers - "Format Document" / `dotnet format` would still reformat it, so don't run them on this folder.
 - The file version in `Properties/AssemblyInfo.cs` is set to the NETworkManager version by AppVeyor (`appveyor.yml`),
   otherwise the MSI doesn't replace `Dragablz.dll` on an upgrade - keep the `AssemblyFileVersion` attribute.
-- The license is also shipped with the application (`Source/NETworkManager.Documentation/Licenses/Dragablz.txt`, shown
+- The license is also shipped with the application (`Source/NETworkManager.Core/Documentation/Licenses/Dragablz.txt`, shown
   in the about / license view via `LibraryManager`).
 
 ## Existing clones (with the old submodule)

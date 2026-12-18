@@ -1,6 +1,6 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls">
+                    xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI">
     <!--
     MahApps binds HorizontalContentAlignment / VerticalContentAlignment of a MenuItem to its parent ItemsControl
     (RelativeSource FindAncestor). A MenuItem created outside of a menu (e.g. in a CompositeCollection or an x:Array

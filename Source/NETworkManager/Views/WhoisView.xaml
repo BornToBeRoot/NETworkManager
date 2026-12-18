@@ -1,17 +1,16 @@
 ﻿<UserControl x:Class="NETworkManager.Views.WhoisView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
+             xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.Converters"
-             xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.Validators"
-             xmlns:mahAppsControls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
+             xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.UI"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
-             xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
+             xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
-             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
-             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
+             xmlns:system="clr-namespace:System;assembly=mscorlib"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:WhoisViewModel}"
              Loaded="UserControl_OnLoaded">
     <UserControl.Resources>
@@ -47,7 +46,7 @@
                                Style="{DynamicResource DefaultTextBlock}"
                                VerticalAlignment="Center" />
                     <ComboBox Grid.Column="2"
-                              controls:PasteBehavior.ConvertUrlsToHosts="True"
+                              wpfHelpers:PasteBehavior.ConvertUrlsToHosts="True"
                               x:Name="ComboBoxDomain" ItemsSource="{Binding WebsiteUriHistoryView}"
                               mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleDomain}" FontFamily="{StaticResource Fonts.Family.Mono}"
                               IsReadOnly="{Binding IsRunning}"
@@ -102,18 +101,18 @@
                         </Button.Content>
                     </Button>
                 </Grid>
-                <mahAppsControls:MetroProgressBar Grid.Row="1" Margin="0,10,0,0"
+                <mah:MetroProgressBar Grid.Row="1" Margin="0,10,0,0"
                                                   IsIndeterminate="True">
-                    <mahAppsControls:MetroProgressBar.Style>
-                        <Style TargetType="{x:Type mahAppsControls:MetroProgressBar}" BasedOn="{StaticResource DefaultMetroProgressBar}">
+                    <mah:MetroProgressBar.Style>
+                        <Style TargetType="{x:Type mah:MetroProgressBar}" BasedOn="{StaticResource DefaultMetroProgressBar}">
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding IsRunning}" Value="False">
                                     <Setter Property="Visibility" Value="Collapsed" />
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
-                    </mahAppsControls:MetroProgressBar.Style>
-                </mahAppsControls:MetroProgressBar>
+                    </mah:MetroProgressBar.Style>
+                </mah:MetroProgressBar>
                 <icons:StatusMessageText Level="{Binding StatusMessageLevel}" Grid.Row="2"
                            Text="{Binding StatusMessage}"
                            Visibility="{Binding IsStatusMessageDisplayed, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" Margin="0,10,0,0" />
@@ -139,7 +138,7 @@
                         <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource ConsoleTextBox}">
                             <Setter Property="ContextMenu" Value="{StaticResource CopyExportContextMenu}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding Result}" Value="{x:Static sys:String.Empty}">
+                                <DataTrigger Binding="{Binding Result}" Value="{x:Static system:String.Empty}">
                                     <Setter Property="ContextMenu" Value="{x:Null}" />
                                 </DataTrigger>
                                 <DataTrigger Binding="{Binding Result}" Value="{x:Null}">

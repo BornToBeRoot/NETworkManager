@@ -1,8 +1,9 @@
+using NETworkManager.Appearance;
 using NETworkManager.Controls;
 using NETworkManager.Localization;
 using NETworkManager.Models;
-using NETworkManager.Settings;
-using NETworkManager.Utilities;
+using NETworkManager.Navigation;
+using NETworkManager.Notifications;
 using NETworkManager.Utilities.WPF;
 using System;
 using System.Collections.Generic;
@@ -90,7 +91,7 @@ public partial class NotificationWindow : INotifyPropertyChanged
 
         _request = notification.Request ?? new ApplicationRequest(notification.Application);
 
-        ApplicationIconBrush = new VisualBrush(ApplicationManager.GetIcon(notification.Application))
+        ApplicationIconBrush = new VisualBrush(ApplicationIconManager.GetIcon(notification.Application))
         {
             Stretch = Stretch.Uniform
         };

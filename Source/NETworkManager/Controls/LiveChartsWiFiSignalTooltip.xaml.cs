@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using LiveChartsCore;
 using LiveChartsCore.Kernel;
 using LiveChartsCore.Kernel.Sketches;
+using NETworkManager.Charts;
 using NETworkManager.Converters;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models.Network;

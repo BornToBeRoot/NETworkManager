@@ -1,23 +1,23 @@
-﻿<local:UserControlBase x:Class="NETworkManager.Controls.WebConsoleControl"
+﻿<icons:UserControlBase x:Class="NETworkManager.Controls.WebConsoleControl"
                        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-                       xmlns:local="clr-namespace:NETworkManager.Controls"
+                       xmlns:internalControls="clr-namespace:NETworkManager.Controls"
                        xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
-                       xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.Validators"
-                       xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.Converters"
-                       xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
-                       xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Settings"
+                       xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.UI"
+                       xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
+                       xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
+                       xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Core"
                        xmlns:webview="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
                        mc:Ignorable="d" Loaded="UserControl_Loaded"
-                       d:DataContext="{d:DesignInstance local:WebConsoleControl}">
-    <local:UserControlBase.Resources>
+                       d:DataContext="{d:DesignInstance internalControls:WebConsoleControl}">
+    <icons:UserControlBase.Resources>
         <converters:BooleanReverseConverter x:Key="BooleanReverseConverter" />
         <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
         <converters:BooleanToVisibilityHiddenConverter x:Key="BooleanToVisibilityHiddenConverter" />
-    </local:UserControlBase.Resources>
+    </icons:UserControlBase.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -168,7 +168,7 @@
         </Grid>
         <!-- Placeholder instead of the embedded window while a tab is dragged (drop zones of Dragablz
              visible above it) -->
-        <local:EmbeddedWindowDragPresenter Grid.Row="2" ApplicationName="WebConsole"
+        <internalControls:EmbeddedWindowDragPresenter Grid.Row="2" ApplicationName="WebConsole"
                                            IsDragging="{Binding Source={x:Static settings:ConfigurationManager.Current}, Path=IsWebConsoleWindowDragging}">
             <webview:WebView2 x:Name="Browser">
                 <webview:WebView2.Style>
@@ -181,6 +181,6 @@
                     </Style>
                 </webview:WebView2.Style>
             </webview:WebView2>
-        </local:EmbeddedWindowDragPresenter>
+        </internalControls:EmbeddedWindowDragPresenter>
     </Grid>
-</local:UserControlBase>
+</icons:UserControlBase>

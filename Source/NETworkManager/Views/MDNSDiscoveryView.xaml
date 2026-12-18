@@ -3,16 +3,15 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:networkManager="clr-namespace:NETworkManager"
-             xmlns:mahappsControls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
-             xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
-             xmlns:controls="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.Controls"
+             xmlns:animations="clr-namespace:NETworkManager.Animations"
+             xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+             xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:internalControls="clr-namespace:NETworkManager.Controls"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
-             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Localization"
-             xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.Validators"
-             xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.Utilities.WPF"
-             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.Converters"
+             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
+             xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.UI"
+             xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
+             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:MDNSDiscoveryViewModel}">
     <UserControl.Resources>
         <converters:BooleanReverseConverter x:Key="BooleanReverseConverter" />
@@ -146,7 +145,7 @@
                                   SelectedItem="{Binding SelectedInterface}"
                                   DisplayMemberPath="Name"
                                   IsReadOnly="{Binding IsRunning}"
-                                  controls:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
+                                  wpfHelpers:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
                                   Style="{StaticResource DefaultComboBox}" />
                         <Button Grid.Column="3"
                                 Width="{Binding RelativeSource={RelativeSource Mode=Self}, Path=ActualHeight}"
@@ -183,12 +182,12 @@
                                   ItemsSource="{Binding ServiceTypeSuggestions}"
                                   TextSearch.TextPath="Text"
                                   ItemTemplate="{StaticResource InputSuggestionTemplate}"
-                                  controls:ComboBoxListCompletionBehavior.Items="{Binding ServiceTypeProfileNames}"
-                                  controls:PasteBehavior.ConvertMultilineToSemicolon="True"
-                                  mahappsControls:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleMDNSServiceTypeInput}"
+                                  wpfHelpers:ComboBoxListCompletionBehavior.Items="{Binding ServiceTypeProfileNames}"
+                                  wpfHelpers:PasteBehavior.ConvertMultilineToSemicolon="True"
+                                  mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleMDNSServiceTypeInput}"
                                   FontFamily="{StaticResource Fonts.Family.Mono}"
                                   IsReadOnly="{Binding IsRunning}"
-                                  controls:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
+                                  wpfHelpers:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
                                   Style="{StaticResource HistoryComboBox}"
                                   ToolTipService.ShowDuration="30000">
                             <ComboBox.GroupStyle>
@@ -215,7 +214,7 @@
                                   ItemsSource="{Binding Durations}"
                                   SelectedItem="{Binding SelectedDuration}"
                                   IsReadOnly="{Binding IsRunning}"
-                                  controls:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
+                                  wpfHelpers:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
                                   Style="{StaticResource DefaultComboBox}">
                             <ComboBox.ItemTemplate>
                                 <DataTemplate>
@@ -295,12 +294,12 @@
                         </Button>
                     </Grid>
                     <!-- Progress of the duration (until stopped / stopping: indeterminate) -->
-                    <mahappsControls:MetroProgressBar Grid.Row="1" Margin="0,10,0,0"
+                    <mah:MetroProgressBar Grid.Row="1" Margin="0,10,0,0"
                                                       Maximum="{Binding BrowseDuration}"
-                                                      networkManager:SmoothProgress.Value="{Binding SecondsElapsed}"
+                                                      animations:SmoothProgress.Value="{Binding SecondsElapsed}"
                                                       Visibility="{Binding IsRunning, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
-                        <mahappsControls:MetroProgressBar.Style>
-                            <Style TargetType="{x:Type mahappsControls:MetroProgressBar}"
+                        <mah:MetroProgressBar.Style>
+                            <Style TargetType="{x:Type mah:MetroProgressBar}"
                                    BasedOn="{StaticResource DefaultMetroProgressBar}">
                                 <Setter Property="IsIndeterminate" Value="False" />
                                 <Style.Triggers>
@@ -312,8 +311,8 @@
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
-                        </mahappsControls:MetroProgressBar.Style>
-                    </mahappsControls:MetroProgressBar>
+                        </mah:MetroProgressBar.Style>
+                    </mah:MetroProgressBar>
                     <icons:StatusMessageText Grid.Row="2" Margin="0,10,0,0"
                                              Level="{Binding StatusMessageLevel}"
                                              Text="{Binding StatusMessage}"
@@ -374,7 +373,7 @@
                 <!-- Services -->
                 <Grid Grid.Row="4"
                       Visibility="{Binding ShowRecords, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}">
-                    <controls:MultiSelectDataGrid ItemsSource="{Binding ResultsView}"
+                    <icons:MultiSelectDataGrid ItemsSource="{Binding ResultsView}"
                                                   SelectedItem="{Binding SelectedResult}"
                                                   SelectedItemsList="{Binding SelectedResults, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                                   RowDetailsVisibilityMode="Collapsed"
@@ -385,11 +384,11 @@
                                                   VirtualizingPanel.VirtualizationMode="Recycling"
                                                   VirtualizingPanel.ScrollUnit="Pixel"
                                                   wpfHelpers:DataGridHelper.FillRemainingWidth="True">
-                        <controls:MultiSelectDataGrid.RowStyle>
+                        <icons:MultiSelectDataGrid.RowStyle>
                             <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource MahApps.Styles.DataGridRow}">
                                 <Setter Property="ContextMenu" Value="{StaticResource ServiceContextMenu}" />
                             </Style>
-                        </controls:MultiSelectDataGrid.RowStyle>
+                        </icons:MultiSelectDataGrid.RowStyle>
                         <DataGrid.Columns>
                             <!-- Expands the details of the row (like the IP Scanner) -->
                             <DataGridTemplateColumn Header="" Width="24" CanUserResize="False">
@@ -543,7 +542,7 @@
                                 </Border>
                             </DataTemplate>
                         </DataGrid.RowDetailsTemplate>
-                    </controls:MultiSelectDataGrid>
+                    </icons:MultiSelectDataGrid>
                     <!-- After a browse without services -->
                     <icons:EmptyStateMessage Icon="SatelliteDish" Text="{x:Static localization:Strings.MDNSDiscovery_Empty}">
                         <icons:EmptyStateMessage.Style>
@@ -566,7 +565,7 @@
                 <!-- Raw DNS records (also of other owners and unknown types) -->
                 <Grid Grid.Row="4"
                       Visibility="{Binding ShowRecords, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
-                    <controls:MultiSelectDataGrid ItemsSource="{Binding RecordsView}"
+                    <icons:MultiSelectDataGrid ItemsSource="{Binding RecordsView}"
                                                   SelectedItem="{Binding SelectedRecord}"
                                                   SelectedItemsList="{Binding SelectedRecords, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                                   EnableRowVirtualization="True"
@@ -576,11 +575,11 @@
                                                   VirtualizingPanel.VirtualizationMode="Recycling"
                                                   VirtualizingPanel.ScrollUnit="Pixel"
                                                   wpfHelpers:DataGridHelper.FillRemainingWidth="True">
-                        <controls:MultiSelectDataGrid.RowStyle>
+                        <icons:MultiSelectDataGrid.RowStyle>
                             <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource MahApps.Styles.DataGridRow}">
                                 <Setter Property="ContextMenu" Value="{StaticResource RecordContextMenu}" />
                             </Style>
-                        </controls:MultiSelectDataGrid.RowStyle>
+                        </icons:MultiSelectDataGrid.RowStyle>
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="{x:Static localization:Strings.Name}"
                                                 Binding="{Binding Name}"
@@ -604,7 +603,7 @@
                                                 ElementStyle="{StaticResource RecordValue}"
                                                 MinWidth="200" />
                         </DataGrid.Columns>
-                    </controls:MultiSelectDataGrid>
+                    </icons:MultiSelectDataGrid>
                     <!-- After a browse without records -->
                     <icons:EmptyStateMessage Icon="SatelliteDish" Text="{x:Static localization:Strings.MDNSDiscovery_NoRecords}">
                         <icons:EmptyStateMessage.Style>

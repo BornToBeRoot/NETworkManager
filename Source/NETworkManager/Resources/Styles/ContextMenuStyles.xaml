@@ -6,7 +6,8 @@
         <Setter Property="BorderBrush" Value="{DynamicResource Brushes.Surface.Border}" />
         <!-- Template of MahApps (MahApps.Styles.ContextMenu, 2.4.11) with rounded corners (also the shadow). Radius of
              the controls: the items fill the menu, the square highlight of the first / last item would stick out of a
-             larger radius. -->
+             larger radius. MahApps 3 rounds the menu itself (ControlsHelper.CornerRadius), but sets the shadow effect on
+             the border with the items, which renders their text without ClearType (same for the submenus). -->
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ContextMenu}">

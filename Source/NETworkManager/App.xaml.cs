@@ -6,6 +6,7 @@ using System.Windows;
 using System.Windows.Threading;
 using Dragablz;
 using log4net;
+using NETworkManager.Appearance;
 using NETworkManager.Localization;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Profiles;
