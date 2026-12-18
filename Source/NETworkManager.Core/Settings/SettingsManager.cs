@@ -1,4 +1,6 @@
 ﻿using log4net;
+using NETworkManager.Models;
+using NETworkManager.Models.Network;
 using NETworkManager.Utilities;
 using System;
 using System.Collections.Generic;
@@ -226,7 +228,26 @@ public static class SettingsManager
             Profiles_FolderLocation = Current?.Profiles_FolderLocation
         };
 
+        SetDefaultLists(Current);
+
         Save();
+    }
+
+    /// <summary>
+    ///     Sets the default lists of new settings (applications, port profiles, DNS servers, ...). Entries with an ID are
+    ///     created once here, not in the property initializers (new IDs on every start would break references).
+    /// </summary>
+    /// <param name="settings">New settings.</param>
+    public static void SetDefaultLists(SettingsInfo settings)
+    {
+        settings.General_ApplicationList = [.. ApplicationManager.GetDefaultList()];
+        settings.IPScanner_CustomCommands = [.. IPScannerCustomCommand.GetDefaultList()];
+        settings.PortScanner_PortProfiles = [.. PortProfile.GetDefaultList()];
+        settings.PingMonitor_PortProfiles = [.. PingMonitorPortProfile.GetDefaultList()];
+        settings.MDNSDiscovery_ServiceTypeProfiles = [.. MDNSServiceTypeProfile.GetDefaultList()];
+        settings.DNSLookup_DNSServers = [.. DNSServer.GetDefaultList()];
+        settings.SNMP_OidProfiles = [.. SNMPOIDProfile.GetDefaultList()];
+        settings.SNTPLookup_SNTPServers = [.. SNTPServer.GetDefaultList()];
     }
 
     /// <summary>
@@ -615,6 +636,15 @@ public static class SettingsManager
     private static void UpgradeToLatest(Version version)
     {
         Log.Info($"Apply upgrade to {version}...");
+
+        // The default lists were created by the welcome dialog: settings of a first start where it wasn't confirmed have
+        // none (now created with new settings)
+        if (Current.WelcomeDialog_Show)
+        {
+            Log.Info("Welcome dialog not yet confirmed, set the default lists...");
+
+            SetDefaultLists(Current);
+        }
     }
     #endregion
 }

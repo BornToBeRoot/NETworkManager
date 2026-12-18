@@ -571,15 +571,6 @@ public sealed partial class MainWindow : INotifyPropertyChanged
                 SettingsManager.Current.Appearance_PowerShellModifyGlobalProfile =
                     instance.PowerShellModifyGlobalProfile;
 
-                // Generate lists at runtime
-                SettingsManager.Current.General_ApplicationList = [.. ApplicationManager.GetDefaultList()];
-                SettingsManager.Current.IPScanner_CustomCommands = [.. IPScannerCustomCommand.GetDefaultList()];
-                SettingsManager.Current.PortScanner_PortProfiles = [.. PortProfile.GetDefaultList()];
-                SettingsManager.Current.PingMonitor_PortProfiles = [.. PingMonitorPortProfile.GetDefaultList()];
-                SettingsManager.Current.MDNSDiscovery_ServiceTypeProfiles = [.. MDNSServiceTypeProfile.GetDefaultList()];
-                SettingsManager.Current.DNSLookup_DNSServers = [.. DNSServer.GetDefaultList()];
-                SettingsManager.Current.SNMP_OidProfiles = [.. SNMPOIDProfile.GetDefaultList()];
-                SettingsManager.Current.SNTPLookup_SNTPServers = [.. SNTPServer.GetDefaultList()];
                 SettingsManager.Current.WelcomeDialog_Show = false;
 
                 // New settings: no "what's new" dialog after the welcome dialog (e.g. the first start was closed before

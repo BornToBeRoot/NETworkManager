@@ -99,4 +99,27 @@ public class SettingsManagerTests : IDisposable
         Assert.False(SettingsManager.IsLocalSettingsFolder(_folder));
         Assert.False(SettingsManager.IsLocalSettingsFolder(""));
     }
+
+    [Fact]
+    public void SetDefaultListsSetsTheListsWithIds()
+    {
+        var settings = new SettingsInfo();
+
+        SettingsManager.SetDefaultLists(settings);
+
+        Assert.NotEmpty(settings.General_ApplicationList);
+        Assert.NotEmpty(settings.IPScanner_CustomCommands);
+        Assert.NotEmpty(settings.PortScanner_PortProfiles);
+        Assert.NotEmpty(settings.PingMonitor_PortProfiles);
+        Assert.NotEmpty(settings.MDNSDiscovery_ServiceTypeProfiles);
+        Assert.NotEmpty(settings.DNSLookup_DNSServers);
+        Assert.NotEmpty(settings.SNMP_OidProfiles);
+        Assert.NotEmpty(settings.SNTPLookup_SNTPServers);
+
+        // Changes of the lists mark the settings as changed (the collections are hooked)
+        settings.SettingsChanged = false;
+        settings.PortScanner_PortProfiles.RemoveAt(0);
+
+        Assert.True(settings.SettingsChanged);
+    }
 }
