@@ -5807,4 +5807,10 @@ Vuoi chiudere tutti gli host?</value>
   <data name="OpenIn" xml:space="preserve">
     <value>Apri in</value>
   </data>
+  <data name="UpdateAvailableVersionX" xml:space="preserve">
+    <value>Version {0} is available. Click to open the download page.</value>
+  </data>
+  <data name="PreReleaseAvailableVersionX" xml:space="preserve">
+    <value>Pre-release {0} is available. Click to open the download page.</value>
+  </data>
 </root>
