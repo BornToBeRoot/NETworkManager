@@ -280,6 +280,36 @@ public static class ProfileManager
     #region Get and load profile files
 
     /// <summary>
+    ///     Copies the profile files into a new location of the profiles, unless it already contains profile files (which
+    ///     are used after the restart).
+    /// </summary>
+    /// <param name="folderLocation">New location of the profiles (environment variables are expanded).</param>
+    public static void CopyProfileFilesTo(string folderLocation)
+    {
+        var folder = Path.GetFullPath(Environment.ExpandEnvironmentVariables(folderLocation));
+
+        if (Directory.Exists(folder) && GetProfileFiles(folder).Any())
+        {
+            Log.Info($"The new location already contains profile files, they are used: {folder}");
+            return;
+        }
+
+        var currentFolder = GetProfilesFolderLocation();
+
+        if (!Directory.Exists(currentFolder))
+            return;
+
+        Directory.CreateDirectory(folder);
+
+        foreach (var file in GetProfileFiles(currentFolder))
+        {
+            File.Copy(file, Path.Combine(folder, Path.GetFileName(file)));
+
+            Log.Info($"Profile file copied to: {folder}");
+        }
+    }
+
+    /// <summary>
     ///     Get all files in the folder with the extension <see cref="ProfileFileExtension" /> or
     ///     <see cref="ProfileFileExtensionEncrypted" />.
     /// </summary>

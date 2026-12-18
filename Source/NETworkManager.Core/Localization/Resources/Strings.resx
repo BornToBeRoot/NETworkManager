@@ -3730,7 +3730,7 @@ If you click Cancel, the profile file will remain unencrypted.</value>
   <data name="RestoreDefaultSettingsLocationMessage" xml:space="preserve">
     <value>The default settings location is restored and the application is restarted afterwards.
 
-You can copy the “settings.json” file from "{0}" to "{1}" to migrate your previous settings, if necessary. The application must be closed for this to prevent the settings from being overwritten.</value>
+The settings are copied from "{0}" to "{1}". If the default location already contains settings, they are used instead.</value>
   </data>
   <data name="ChangeLocationQuestion" xml:space="preserve">
     <value>Change location?</value>
@@ -3738,7 +3738,7 @@ You can copy the “settings.json” file from "{0}" to "{1}" to migrate your pr
   <data name="ChangeSettingsLocationMessage" xml:space="preserve">
     <value>The settings location is changed and the application is restarted afterwards.
 
-You can copy the “settings.json” file from "{0}" to "{1}" to migrate your previous settings, if necessary. The application must be closed for this to prevent the settings from being overwritten.</value>
+The settings are copied from "{0}" to "{1}". If the new location already contains settings, they are used instead.</value>
   </data>
   <data name="EnterValidFolderPath" xml:space="preserve">
     <value>Enter a valid folder path!</value>
@@ -3746,12 +3746,12 @@ You can copy the “settings.json” file from "{0}" to "{1}" to migrate your pr
   <data name="ChangeProfilesLocationMessage" xml:space="preserve">
     <value>The profiles location is changed and the application is restarted afterwards.
 
-You can copy your profile files from “{0}” to “{1}” to migrate your existing profiles, if necessary. The application must be closed for this to prevent the profiles from being overwritten.</value>
+The profile files are copied from "{0}" to "{1}". If the new location already contains profile files, they are used instead.</value>
   </data>
   <data name="RestoreDefaultProfilesLocationMessage" xml:space="preserve">
     <value>The default profiles location is restored and the application is restarted afterwards.
 
-You can copy your profile files from “{0}” to “{1}” to migrate your existing profiles, if necessary. The application must be closed for this to prevent the profiles from being overwritten.</value>
+The profile files are copied from "{0}" to "{1}". If the default location already contains profile files, they are used instead.</value>
   </data>
   <data name="NetworkConnection" xml:space="preserve">
     <value>Network connection</value>

@@ -476,6 +476,29 @@ public static class SettingsManager
     }
 
     /// <summary>
+    ///     Copies the settings file into a new location of the settings, unless it already contains a settings file (which
+    ///     is used after the restart).
+    /// </summary>
+    /// <param name="folderLocation">New location of the settings (environment variables are expanded).</param>
+    public static void CopySettingsFileTo(string folderLocation)
+    {
+        var folder = Path.GetFullPath(Environment.ExpandEnvironmentVariables(folderLocation));
+        var filePath = Path.Combine(folder, GetSettingsFileName());
+
+        if (File.Exists(filePath))
+        {
+            Log.Info($"The new location already contains settings, they are used: {filePath}");
+            return;
+        }
+
+        Directory.CreateDirectory(folder);
+
+        File.Copy(GetSettingsFilePath(), filePath);
+
+        Log.Info($"Settings copied to: {filePath}");
+    }
+
+    /// <summary>
     ///     Creates a backup of the current settings (saved first, the file can be some minutes old). It counts towards the
     ///     maximum number of backups like the daily backups.
     /// </summary>

@@ -266,9 +266,9 @@ public class SettingsSettingsViewModel : ViewModelBase
         if (!result)
             return;
 
-        // Save settings at the current location before changing it to prevent
-        // unintended saves to the new location (e.g., triggered by background timer or the app close & restart).
-        SettingsManager.Save();
+        // Save settings at the current location and copy them to the new location (unless it already contains settings)
+        if (!await SaveAndCopySettingsFileTo(Location))
+            return;
 
         // Set new location
         LocalSettingsManager.Current.Settings_FolderLocation = Location;
@@ -302,9 +302,10 @@ public class SettingsSettingsViewModel : ViewModelBase
         if (!result)
             return;
 
-        // Save settings at the current location before changing it to prevent
-        // unintended saves to the new location (e.g., triggered by background timer or the app close & restart).
-        SettingsManager.Save();
+        // Save settings at the current location and copy them to the default location (unless it already contains
+        // settings)
+        if (!await SaveAndCopySettingsFileTo(SettingsManager.GetDefaultSettingsFolderLocation()))
+            return;
 
         // Clear custom location to revert to default
         LocalSettingsManager.Current.Settings_FolderLocation = null;
@@ -463,6 +464,29 @@ public class SettingsSettingsViewModel : ViewModelBase
     #endregion
 
     #region Methods
+    /// <summary>
+    ///     Saves the settings and copies them to the new location (unless it already contains settings).
+    /// </summary>
+    /// <param name="folderLocation">New location of the settings.</param>
+    /// <returns><c>false</c> if it failed (an error is shown), the location is not changed.</returns>
+    private static async Task<bool> SaveAndCopySettingsFileTo(string folderLocation)
+    {
+        try
+        {
+            SettingsManager.Save();
+            SettingsManager.CopySettingsFileTo(folderLocation);
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, ex.Message,
+                ChildWindowIcon.Error);
+
+            return false;
+        }
+    }
+
     /// <summary>
     /// Sets the location path based on the provided drag-and-drop input.
     /// </summary>

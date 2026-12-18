@@ -1953,7 +1953,7 @@ namespace NETworkManager.Localization.Resources {
         /// <summary>
         ///   Looks up a localized string similar to The profiles location is changed and the application is restarted afterwards.
         ///
-        ///You can copy your profile files from “{0}” to “{1}” to migrate your existing profiles, if necessary. The application must be closed for this to prevent the profiles from being overwritten..
+        ///The profile files are copied from &quot;{0}&quot; to &quot;{1}&quot;. If the new location already contains profile files, they are used instead..
         /// </summary>
         public static string ChangeProfilesLocationMessage {
             get {
@@ -1964,7 +1964,7 @@ namespace NETworkManager.Localization.Resources {
         /// <summary>
         ///   Looks up a localized string similar to The settings location is changed and the application is restarted afterwards.
         ///
-        ///You can copy the “settings.json” file from &quot;{0}&quot; to &quot;{1}&quot; to migrate your previous settings, if necessary. The application must be closed for this to prevent the settings from being overwritten..
+        ///The settings are copied from &quot;{0}&quot; to &quot;{1}&quot;. If the new location already contains settings, they are used instead..
         /// </summary>
         public static string ChangeSettingsLocationMessage {
             get {
@@ -12963,7 +12963,7 @@ namespace NETworkManager.Localization.Resources {
         /// <summary>
         ///   Looks up a localized string similar to The default profiles location is restored and the application is restarted afterwards.
         ///
-        ///You can copy your profile files from “{0}” to “{1}” to migrate your existing profiles, if necessary. The application must be closed for this to prevent the profiles from being overwritten..
+        ///The profile files are copied from &quot;{0}&quot; to &quot;{1}&quot;. If the default location already contains profile files, they are used instead..
         /// </summary>
         public static string RestoreDefaultProfilesLocationMessage {
             get {
@@ -12983,7 +12983,7 @@ namespace NETworkManager.Localization.Resources {
         /// <summary>
         ///   Looks up a localized string similar to The default settings location is restored and the application is restarted afterwards.
         ///
-        ///You can copy the “settings.json” file from &quot;{0}&quot; to &quot;{1}&quot; to migrate your previous settings, if necessary. The application must be closed for this to prevent the settings from being overwritten..
+        ///The settings are copied from &quot;{0}&quot; to &quot;{1}&quot;. If the default location already contains settings, they are used instead..
         /// </summary>
         public static string RestoreDefaultSettingsLocationMessage {
             get {
