@@ -135,8 +135,7 @@ public partial class App
                 return;
             }
 
-            // New settings, the daily backup of the new settings keeps a copy of the old file
-            SettingsManager.Initialize();
+            SettingsManager.Reset();
         }
 
         // Upgrade settings if necessary
@@ -191,7 +190,7 @@ public partial class App
         // Reset settings (only in the instance that keeps running, otherwise the running instance writes its settings
         // back; the location of the profiles is kept)
         if (CommandLineManager.Current.ResetSettings)
-            SettingsManager.Initialize();
+            SettingsManager.Reset();
 
 
         // Setup background job

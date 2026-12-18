@@ -335,8 +335,18 @@ public class SettingsSettingsViewModel : ViewModelBase
         if (!result)
             return;
 
-        // Init default settings
-        SettingsManager.Initialize();
+        // Init default settings (a backup of the current settings is created)
+        try
+        {
+            SettingsManager.Reset();
+        }
+        catch (Exception ex)
+        {
+            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, ex.Message,
+                ChildWindowIcon.Error);
+
+            return;
+        }
 
         // Restart the application
         (Application.Current.MainWindow as MainWindow)?.RestartApplication();

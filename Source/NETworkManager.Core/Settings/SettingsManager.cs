@@ -234,6 +234,25 @@ public static class SettingsManager
     }
 
     /// <summary>
+    ///     Resets the settings: creates a backup of the settings file and initializes new settings (the location of the
+    ///     profiles is kept).
+    /// </summary>
+    public static void Reset()
+    {
+        var filePath = GetSettingsFilePath();
+
+        if (File.Exists(filePath))
+            BackupHelper.Backup(filePath, GetSettingsBackupFolderLocation(),
+                TimestampHelper.GetTimestampFilename(GetSettingsFileName()));
+
+        // The notes of the start (restored from a backup / reset) don't apply any more
+        ConfigurationManager.Current.SettingsRestoredFromBackup = null;
+        ConfigurationManager.Current.ShowSettingsResetNoteOnStartup = false;
+
+        Initialize();
+    }
+
+    /// <summary>
     ///     Sets the default lists of new settings (applications, port profiles, DNS servers, ...). Entries with an ID are
     ///     created once here, not in the property initializers (new IDs on every start would break references).
     /// </summary>
