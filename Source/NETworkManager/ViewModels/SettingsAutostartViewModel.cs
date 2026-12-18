@@ -55,13 +55,18 @@ public class SettingsAutostartViewModel : ViewModelBase
                 ex.Message, ChildWindowIcon.Error);
         }
 
+        // Show the actual state (e.g. if it couldn't be enabled)
+        _isLoading = true;
+        StartWithWindows = AutostartManager.IsEnabled;
+        _isLoading = false;
+
         ConfiguringAutostart = false;
     }
 
     #endregion
 
     #region Variables
-    private readonly bool _isLoading;
+    private bool _isLoading;
 
     public bool StartWithWindows
     {

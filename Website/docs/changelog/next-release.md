@@ -61,6 +61,10 @@ Release date: **xx.xx.2026**
 
 - The "What's new" dialog is no longer shown right after the welcome dialog when the first start wasn't completed before an update.
 
+**Autostart**
+
+- The path of the autostart entry is quoted (it contains spaces with the setup). Turn the autostart off and on again to update an existing entry. If the autostart can't be changed, the switch shows the actual state.
+
 **Command line**
 
 - `--application` or `--restart-pid` without a value no longer crashes the application at startup, the help with the wrong parameter is shown instead. `--application` with a hidden tool opens the default tool instead of none.
