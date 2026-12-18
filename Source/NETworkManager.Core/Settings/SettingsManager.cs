@@ -233,8 +233,15 @@ public static class SettingsManager
         // Create the directory if it does not exist
         Directory.CreateDirectory(GetSettingsFolderLocation());
 
-        // Create backup before modifying
-        CreateDailyBackupIfNeeded();
+        // Create backup before modifying (a failing backup doesn't prevent saving the settings)
+        try
+        {
+            CreateDailyBackupIfNeeded();
+        }
+        catch (Exception ex)
+        {
+            Log.Error("Could not create the daily backup of the settings.", ex);
+        }
 
         // Options of the host histories only for hosts that are still in the history (an entry can be removed from the
         // history list, or the number of stored entries reduced, without a new start)
@@ -398,10 +405,17 @@ public static class SettingsManager
     {
         Log.Info($"Start settings upgrade from {fromVersion} to {toVersion}...");
 
-        // Create backup
-        Backup(GetSettingsFilePath(),
-            GetSettingsBackupFolderLocation(),
-            TimestampHelper.GetTimestampFilename(GetSettingsFileName()));
+        // Create backup (a failing backup doesn't prevent the upgrade)
+        try
+        {
+            Backup(GetSettingsFilePath(),
+                GetSettingsBackupFolderLocation(),
+                TimestampHelper.GetTimestampFilename(GetSettingsFileName()));
+        }
+        catch (Exception ex)
+        {
+            Log.Error("Could not create a backup of the settings before the upgrade.", ex);
+        }
 
         // Latest
         if (fromVersion < toVersion)

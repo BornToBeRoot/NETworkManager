@@ -268,35 +268,46 @@ public partial class App
     /// </summary>
     /// <remarks>This method saves settings only if they have been modified. Profile data is saved if a
     /// profile file is loaded, its data is available, and changes have been made. If no profile file is loaded or the
-    /// file is encrypted and not unlocked, profile data will not be saved and a warning is logged.</remarks>
+    /// file is encrypted and not unlocked, profile data will not be saved and a warning is logged. A file that can't be
+    /// saved (e.g. the folder on a network share is not available) is logged and doesn't prevent saving the others.</remarks>
     private void Save()
     {
         // Save local settings if they have changed
         if (LocalSettingsManager.Current.SettingsChanged)
-        {
-            Log.Info("Save local settings...");
-            LocalSettingsManager.Save();
-        }
+            TrySave("local settings", LocalSettingsManager.Save);
 
         // Save settings if they have changed
         if (SettingsManager.Current.SettingsChanged)
-        {
-            Log.Info("Save application settings...");
-            SettingsManager.Save();
-        }
+            TrySave("application settings", SettingsManager.Save);
 
         // Save profiles if they have changed
         if (ProfileManager.LoadedProfileFile != null && ProfileManager.LoadedProfileFileData != null)
         {
             if (ProfileManager.LoadedProfileFileData.ProfilesChanged)
-            {
-                Log.Info($"Save current profile file \"{ProfileManager.LoadedProfileFile.Name}\"...");
-                ProfileManager.Save();
-            }
+                TrySave($"current profile file \"{ProfileManager.LoadedProfileFile.Name}\"", ProfileManager.Save);
         }
         else
         {
             Log.Warn("Cannot save profiles because no profile file is loaded or the profile file is encrypted and not yet unlocked.");
+        }
+    }
+
+    /// <summary>
+    ///     Saves a file and logs an error instead of throwing (e.g. in the background job, where an exception would end
+    ///     the application).
+    /// </summary>
+    /// <param name="name">Name of the file for the log.</param>
+    /// <param name="save">Method that saves the file.</param>
+    private static void TrySave(string name, Action save)
+    {
+        try
+        {
+            Log.Info($"Save {name}...");
+            save();
+        }
+        catch (Exception ex)
+        {
+            Log.Error($"Could not save {name}.", ex);
         }
     }
 }
