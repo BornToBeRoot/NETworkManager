@@ -39,6 +39,10 @@ Release date: **xx.xx.2026**
 
 - Resetting the settings (button or `--reset-settings`) keeps a custom location of the profiles.
 
+**System-wide policies**
+
+- A trailing comma (as in the example of the documentation) or comments in `config.json` no longer cause all policies to be ignored.
+
 ## Dependencies, Refactoring & Documentation
 
 - MahApps.Metro 3.0 (UI library). MahApps.Metro.SimpleChildWindow is no longer needed, the dialogs are part of MahApps.Metro now. Custom themes in the format of MahApps.Metro 2 still work.
