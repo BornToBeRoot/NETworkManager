@@ -87,18 +87,33 @@ public static class LocalSettingsManager
 
         if (File.Exists(filePath))
         {
+            Log.Info($"Loading local settings from: {filePath}");
+
+            string jsonString;
+
             try
             {
-                Log.Info($"Loading local settings from: {filePath}");
+                jsonString = File.ReadAllText(filePath);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                // Don't overwrite the file (e.g. locked by another program), a custom settings location in it would be
+                // lost: use the default values for this session
+                Log.Error($"Could not read local settings from: {filePath}. Using the default values for this session.", ex);
 
-                var jsonString = File.ReadAllText(filePath);
+                Current = new LocalSettingsInfo();
 
-                // Treat empty or JSON "null" as "no settings" instead of crashing
-                if (string.IsNullOrWhiteSpace(jsonString))
-                {
-                    Log.Info("Local settings file is empty, initializing new local settings.");
-                }
-                else
+                return;
+            }
+
+            // Treat empty or JSON "null" as "no settings" instead of crashing
+            if (string.IsNullOrWhiteSpace(jsonString))
+            {
+                Log.Info("Local settings file is empty, initializing new local settings.");
+            }
+            else
+            {
+                try
                 {
                     Current = JsonSerializer.Deserialize<LocalSettingsInfo>(jsonString, JsonOptions) ?? new LocalSettingsInfo();
 
@@ -109,10 +124,20 @@ public static class LocalSettingsManager
 
                     return;
                 }
-            }
-            catch (Exception ex)
-            {
-                Log.Error($"Failed to load local settings from: {filePath}", ex);
+                catch (Exception ex)
+                {
+                    Log.Error($"Failed to load local settings from: {filePath}", ex);
+
+                    // Keep the damaged file and show a note (a custom settings location stored in it is lost)
+                    var corruptedFilePath = Path.Combine(GetSettingsFolderLocation(),
+                        $"{TimestampHelper.GetTimestamp()}_corrupted_{SettingsFileName}");
+
+                    File.Move(filePath, corruptedFilePath, true);
+
+                    Log.Info($"Local settings file moved to: {corruptedFilePath}");
+
+                    ConfigurationManager.Current.ShowSettingsResetNoteOnStartup = true;
+                }
             }
         }
 

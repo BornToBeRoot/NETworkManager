@@ -41,6 +41,7 @@ Release date: **xx.xx.2026**
 - The settings file is saved safely: a save that is interrupted (e.g. by a power failure) no longer resets all settings at the next start.
 - A settings or profile file that can't be saved (e.g. on a network share that isn't available) no longer closes the application during the automatic save, and no longer prevents saving the other files. A backup that can't be created no longer prevents saving the settings.
 - A settings file that can't be read (e.g. locked by another program or on a folder without access) no longer crashes the application at startup: a message is shown and the settings are kept. A damaged settings file is no longer copied into the backups, where it replaced the oldest good backup.
+- A local settings file (with a custom location of the settings) that can't be read no longer crashes the application at startup and is no longer overwritten when it is locked; a damaged one is kept and a note is shown.
 - If the settings file is damaged, the settings are restored from the newest backup (with a note) instead of being reset.
 - The backup created before an update also counts towards the maximum number of backups, so backups no longer pile up when daily backups are disabled.
 
