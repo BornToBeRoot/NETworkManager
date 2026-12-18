@@ -355,6 +355,22 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         }
     }
 
+    /// <summary>
+    ///     Version of the available update (or pre-release) and what a click does.
+    /// </summary>
+    public string UpdateAvailableToolTip
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
     public string UpdateReleaseUrl
     {
         get;
@@ -1424,6 +1440,9 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         UpdateReleaseUrl = e.Release.Prerelease
             ? e.Release.HtmlUrl
             : Properties.Resources.NETworkManager_LatestReleaseUrl;
+        UpdateAvailableToolTip = string.Format(
+            e.Release.Prerelease ? Strings.PreReleaseAvailableVersionX : Strings.UpdateAvailableVersionX,
+            e.Release.TagName);
         IsUpdateAvailable = true;
     }
 

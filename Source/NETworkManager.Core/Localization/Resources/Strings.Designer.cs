@@ -10665,6 +10665,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Pre-release {0} is available. Click to open the download page..
+        /// </summary>
+        public static string PreReleaseAvailableVersionX {
+            get {
+                return ResourceManager.GetString("PreReleaseAvailableVersionX", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Pre-shared key.
         /// </summary>
         public static string PreSharedKey {
@@ -15655,6 +15664,15 @@ namespace NETworkManager.Localization.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Version {0} is available. Click to open the download page..
+        /// </summary>
+        public static string UpdateAvailableVersionX {
+            get {
+                return ResourceManager.GetString("UpdateAvailableVersionX", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Update now.
         /// </summary>

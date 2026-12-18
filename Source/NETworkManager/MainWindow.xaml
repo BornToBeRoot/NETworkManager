@@ -28,6 +28,7 @@
     <mah:MetroWindow.Resources>
         <converters:ApplicationNameToIconBrushConverter x:Key="ApplicationNameToIconBrushConverter" />
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
+        <converters:WidthToVisibilityCollapsedConverter x:Key="WidthToVisibilityCollapsedConverter" />
         <converters:BooleanReverseConverter x:Key="BooleanReverseConverter"></converters:BooleanReverseConverter>
         <converters:ApplicationNameToTranslatedStringConverter x:Key="ApplicationNameToTranslatedStringConverter" />
         <converters:IntZeroToVisibilityCollapsedConverter x:Key="IntZeroToVisibilityCollapsedConverter" />
@@ -91,36 +92,42 @@
     </mah:MetroWindow.LeftWindowCommands>
     <mah:MetroWindow.RightWindowCommands>
         <mah:WindowCommands ShowSeparators="False" IsEnabled="{Binding Source={x:Static Member=settings:ConfigurationManager.Current}, Path=IsChildWindowOpen, Converter={StaticResource ResourceKey=BooleanReverseConverter}}">
-            <Button Command="{Binding Path=RestartApplicationCommand}"
-                    Opacity="1"
+            <!-- Status labels (TitleBarBadgeButton): the text only if the window is wide enough, so the run command keeps
+                 its full width (narrower: only the icon, the tooltip has the details) -->
+            <Button Style="{StaticResource ResourceKey=TitleBarBadgeButton}"
+                    Command="{Binding Path=RestartApplicationCommand}"
                     Visibility="{Binding Path=IsRestartRequired, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
-                    ToolTip="{x:Static Member=localization:Strings.RestartRequiredMessage}"
-                    Cursor="Hand">
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Rectangle Width="20" Height="20"
-                           Fill="{DynamicResource ResourceKey=MahApps.Brushes.Accent}">
+                    ToolTip="{x:Static Member=localization:Strings.RestartRequiredMessage}">
+                <StackPanel Orientation="Horizontal">
+                    <Rectangle Width="16" Height="16"
+                               Fill="{DynamicResource ResourceKey=MahApps.Brushes.Accent}">
                         <Rectangle.OpacityMask>
-                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=CircleCheck}" />
+                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=RotateCcw}" />
                         </Rectangle.OpacityMask>
                     </Rectangle>
                     <TextBlock Text="{x:Static Member=localization:Strings.RestartRequired}"
+                               Margin="6,0,0,0"
                                VerticalAlignment="Center"
-                               Style="{StaticResource LinkTextBlock}" Margin="5,0,0,0"/>
+                               Visibility="{Binding Path=ActualWidth, ElementName=MetroMainWindow, Converter={StaticResource ResourceKey=WidthToVisibilityCollapsedConverter}, ConverterParameter=1000}" />
                 </StackPanel>
             </Button>
-            <Button Command="{Binding Path=OpenWebsiteCommand}"
-                    Opacity="1"
+            <Button Style="{StaticResource ResourceKey=TitleBarBadgeButton}"
+                    Command="{Binding Path=OpenWebsiteCommand}"
+                    CommandParameter="{Binding Path=UpdateReleaseUrl, Mode=OneWay}"
                     Visibility="{Binding Path=IsUpdateAvailable, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
-                    CommandParameter="{Binding Path=UpdateReleaseUrl, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"
-                    Cursor="Hand"
-                    ToolTip="{x:Static Member=localization:Strings.UpdateAvailable}"
-                    Focusable="False">
-                <Rectangle Width="20" Height="20"
-                           Fill="{DynamicResource ResourceKey=MahApps.Brushes.Accent}">
-                    <Rectangle.OpacityMask>
-                        <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Rocket}" />
-                    </Rectangle.OpacityMask>
-                </Rectangle>
+                    ToolTip="{Binding Path=UpdateAvailableToolTip, Mode=OneWay}">
+                <StackPanel Orientation="Horizontal">
+                    <Rectangle Width="16" Height="16"
+                               Fill="{DynamicResource ResourceKey=MahApps.Brushes.Accent}">
+                        <Rectangle.OpacityMask>
+                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Rocket}" />
+                        </Rectangle.OpacityMask>
+                    </Rectangle>
+                    <TextBlock Text="{x:Static Member=localization:Strings.UpdateAvailable}"
+                               Margin="6,0,0,0"
+                               VerticalAlignment="Center"
+                               Visibility="{Binding Path=ActualWidth, ElementName=MetroMainWindow, Converter={StaticResource ResourceKey=WidthToVisibilityCollapsedConverter}, ConverterParameter=1000}" />
+                </StackPanel>
             </Button>
             <Button Command="{Binding Path=UnlockProfileCommand}"
                     Opacity="1"

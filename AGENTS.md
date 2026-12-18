@@ -162,7 +162,8 @@ Windows have rounded corners on Windows 11 (`WindowCornerHelper.RoundCorners`).
 
 **Controls**:
 - Buttons: `HighlightedButton` (accent, the main action, e.g. **Scan**), `DefaultButton` / `ImageWithTextButton`
-  (min. width 100), `ImageButton` / `ImageDropDownButton` (transparent icon buttons).
+  (min. width 100), `ImageButton` / `ImageDropDownButton` (transparent icon buttons). Status labels in the title bar
+  (update available, restart required): `TitleBarBadgeButton` (accent tint, icon + text, text only in a wide window).
 - Disabled = `Opacity 0.55`, no veil. Read-only inputs while a task runs: `IsReadOnly` + `ComboBoxReadOnlyBehavior`.
 - Drop-downs: `ComboBoxPopupBehavior`. Dialogs: `DefaultChildWindow` for all dialogs.
 - Progress: `DefaultMetroProgressBar`, `ProgressRingSmall` / `Medium` / `Large` (16 inline / 24 dialogs / 48 centered);
