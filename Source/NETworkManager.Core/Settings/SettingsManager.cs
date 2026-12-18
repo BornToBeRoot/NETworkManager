@@ -49,11 +49,6 @@ public static class SettingsManager
     public static SettingsInfo Current { get; private set; }
 
     /// <summary>
-    ///     Indicates if the HotKeys have changed. May need to be reworked if we add more HotKeys.
-    /// </summary>
-    public static bool HotKeysChanged { get; set; }
-
-    /// <summary>
     ///     JSON serializer options for consistent serialization/deserialization.
     /// </summary>
     private static readonly JsonSerializerOptions JsonOptions = new()

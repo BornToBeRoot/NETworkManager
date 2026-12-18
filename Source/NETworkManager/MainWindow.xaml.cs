@@ -45,10 +45,26 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 {
     #region Events
 
+    /// <summary>
+    ///     Indicates that a hotkey was changed in the settings (registered again when the settings are closed).
+    /// </summary>
+    private bool _hotKeysChanged;
+
     private void SettingsManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
     {
         switch (e.PropertyName)
         {
+            // Register the hotkeys again when the settings are closed
+            case nameof(SettingsInfo.HotKey_ShowWindowEnabled):
+            case nameof(SettingsInfo.HotKey_ShowWindowKey):
+            case nameof(SettingsInfo.HotKey_ShowWindowModifier):
+            case nameof(SettingsInfo.HotKey_RunCommandEnabled):
+            case nameof(SettingsInfo.HotKey_RunCommandKey):
+            case nameof(SettingsInfo.HotKey_RunCommandModifier):
+                _hotKeysChanged = true;
+
+                break;
+
             // Show restart required note for some settings
             case nameof(SettingsInfo.Localization_CultureCode):
             case nameof(SettingsInfo.General_BackgroundJobInterval):
@@ -1294,12 +1310,12 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         _settingsView.OnViewHide();
 
         // Change HotKeys
-        if (SettingsManager.HotKeysChanged)
+        if (_hotKeysChanged)
         {
             UnregisterHotKeys();
             RegisterHotKeys();
 
-            SettingsManager.HotKeysChanged = false;
+            _hotKeysChanged = false;
         }
 
         // Refresh the application view
