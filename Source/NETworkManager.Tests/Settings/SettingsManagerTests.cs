@@ -122,4 +122,27 @@ public class SettingsManagerTests : IDisposable
 
         Assert.True(settings.SettingsChanged);
     }
+
+    [Fact]
+    public void SerializeAndDeserializeKeepAllSettings()
+    {
+        // Every setting must survive a save and load (e.g. a new type without a parameterless constructor or setter)
+        var settings = new SettingsInfo { Version = "2026.12.19.0", Profiles_FolderLocation = @"D:\Profiles" };
+        SettingsManager.SetDefaultLists(settings);
+
+        var json = SettingsManager.Serialize(settings);
+        var deserialized = SettingsManager.Deserialize(json);
+
+        Assert.Equal(json, SettingsManager.Serialize(deserialized));
+        Assert.Equal(@"D:\Profiles", deserialized.Profiles_FolderLocation);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("null")]
+    [InlineData("{ \"Version\": ")]
+    public void DeserializeThrowsForAFileWithoutSettings(string json)
+    {
+        Assert.ThrowsAny<System.Text.Json.JsonException>(() => SettingsManager.Deserialize(json));
+    }
 }

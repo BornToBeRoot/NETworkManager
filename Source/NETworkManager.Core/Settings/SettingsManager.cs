@@ -336,11 +336,21 @@ public static class SettingsManager
     }
 
     /// <summary>
+    ///     Method to serialize the settings to the content of a JSON file.
+    /// </summary>
+    /// <param name="settings">Settings to serialize.</param>
+    /// <returns>Content of the settings file.</returns>
+    public static string Serialize(SettingsInfo settings)
+    {
+        return JsonSerializer.Serialize(settings, JsonOptions);
+    }
+
+    /// <summary>
     ///     Method to deserialize the settings from the content of a JSON file.
     /// </summary>
     /// <param name="jsonString">Content of the settings file.</param>
     /// <returns>Settings as <see cref="SettingsInfo" />.</returns>
-    private static SettingsInfo Deserialize(string jsonString)
+    public static SettingsInfo Deserialize(string jsonString)
     {
         return JsonSerializer.Deserialize<SettingsInfo>(jsonString, JsonOptions) ??
                throw new JsonException("The settings file contains no settings (null).");
@@ -374,7 +384,7 @@ public static class SettingsManager
         // Serialize to file
         var filePath = GetSettingsFilePath();
 
-        var jsonString = JsonSerializer.Serialize(Current, JsonOptions);
+        var jsonString = Serialize(Current);
 
         FileHelper.WriteAllTextAtomic(filePath, jsonString);
 
