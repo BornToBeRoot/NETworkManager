@@ -13909,15 +13909,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The settings could not be loaded from &quot;{0}&quot;:
+        ///   Looks up a localized string similar to The settings file &quot;{0}&quot; could not be loaded or saved:
         ///
         ///{1}
         ///
-        ///Check that the file and its folder are accessible (e.g. not opened by another program) and start the application again. The application is closed..
+        ///Check that the file and its folder are accessible (e.g. not opened by another program, not read-only) and start the application again. The application is closed..
         /// </summary>
-        public static string SettingsCouldNotBeLoadedMessage {
+        public static string SettingsCouldNotBeLoadedOrSavedMessage {
             get {
-                return ResourceManager.GetString("SettingsCouldNotBeLoadedMessage", resourceCulture);
+                return ResourceManager.GetString("SettingsCouldNotBeLoadedOrSavedMessage", resourceCulture);
             }
         }
         

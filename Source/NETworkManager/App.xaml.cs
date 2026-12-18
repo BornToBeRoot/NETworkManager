@@ -94,26 +94,10 @@ public partial class App
 
         // Load (or initialize) settings. With --reset-settings they are reset after the single instance check: only the
         // location of the profiles is read, the file may be damaged, unreadable or from an old version.
-        try
-        {
-            if (CommandLineManager.Current.ResetSettings)
-                SettingsManager.LoadForReset();
-            else
-                SettingsManager.Load();
-        }
-        catch (Exception ex)
-        {
-            // E.g. the file is locked by another program or the folder is not accessible: don't reset the settings
-            Log.Fatal("Could not load the settings.", ex);
-
-            MessageBox.Show(string.Format(Strings.SettingsCouldNotBeLoadedMessage, SettingsManager.GetSettingsFilePath(), ex.Message),
-                Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
-
-            _closeWithoutSaving = true;
-            Shutdown();
-
+        if (!TryAccessSettings(CommandLineManager.Current.ResetSettings
+                ? SettingsManager.LoadForReset
+                : SettingsManager.Load))
             return;
-        }
 
         // Initialize localization (before the version check, its dialog is shown in the language of the settings)
         var localizationManager = LocalizationManager.GetInstance(SettingsManager.Current.Localization_CultureCode);
@@ -139,16 +123,22 @@ public partial class App
                 return;
             }
 
-            SettingsManager.Reset();
+            if (!TryAccessSettings(SettingsManager.Reset))
+                return;
         }
 
         // Upgrade settings if necessary
         var settingsVersion = Version.Parse(SettingsManager.Current.Version);
 
         if (settingsVersion < AssemblyManager.Current.Version)
-            SettingsManager.Upgrade(settingsVersion, AssemblyManager.Current.Version);
+        {
+            if (!TryAccessSettings(() => SettingsManager.Upgrade(settingsVersion, AssemblyManager.Current.Version)))
+                return;
+        }
         else
+        {
             Log.Info($"Application settings are already on version {AssemblyManager.Current.Version}.");
+        }
 
         // Show help window
         if (CommandLineManager.Current.Help)
@@ -193,8 +183,8 @@ public partial class App
 
         // Reset settings (only in the instance that keeps running, otherwise the running instance writes its settings
         // back; the location of the profiles is kept)
-        if (CommandLineManager.Current.ResetSettings)
-            SettingsManager.Reset();
+        if (CommandLineManager.Current.ResetSettings && !TryAccessSettings(SettingsManager.Reset))
+            return;
 
 
         // Setup background job
@@ -309,6 +299,36 @@ public partial class App
         else
         {
             Log.Warn("Cannot save profiles because no profile file is loaded or the profile file is encrypted and not yet unlocked.");
+        }
+    }
+
+    /// <summary>
+    ///     Loads, resets or upgrades the settings at startup. If the file can't be read or written (e.g. locked by
+    ///     another program, no access to the folder), a message is shown and the application is closed without changing
+    ///     the settings.
+    /// </summary>
+    /// <param name="action">Method that loads, resets or upgrades the settings.</param>
+    /// <returns><c>false</c> if it failed and the application is closed.</returns>
+    private bool TryAccessSettings(Action action)
+    {
+        try
+        {
+            action();
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Log.Fatal("Could not load or save the settings.", ex);
+
+            MessageBox.Show(
+                string.Format(Strings.SettingsCouldNotBeLoadedOrSavedMessage, SettingsManager.GetSettingsFilePath(),
+                    ex.Message), Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
+
+            _closeWithoutSaving = true;
+            Shutdown();
+
+            return false;
         }
     }
 

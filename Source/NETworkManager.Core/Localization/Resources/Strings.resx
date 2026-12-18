@@ -5738,13 +5738,6 @@ To keep them, select No, start NETworkManager {1} once and then this version aga
 
 Reset the settings? A backup is kept. Otherwise the application is closed.</value>
   </data>
-  <data name="SettingsCouldNotBeLoadedMessage" xml:space="preserve">
-    <value>The settings could not be loaded from "{0}":
-
-{1}
-
-Check that the file and its folder are accessible (e.g. not opened by another program) and start the application again. The application is closed.</value>
-  </data>
   <data name="SettingsRestored" xml:space="preserve">
     <value>Settings restored</value>
   </data>
@@ -5783,5 +5776,12 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
   </data>
   <data name="RestoreBackupMessage" xml:space="preserve">
     <value>The settings are replaced by the backup of {0} (version {1}) and the application is restarted. A backup of the current settings is created first.</value>
+  </data>
+  <data name="SettingsCouldNotBeLoadedOrSavedMessage" xml:space="preserve">
+    <value>The settings file "{0}" could not be loaded or saved:
+
+{1}
+
+Check that the file and its folder are accessible (e.g. not opened by another program, not read-only) and start the application again. The application is closed.</value>
   </data>
 </root>
