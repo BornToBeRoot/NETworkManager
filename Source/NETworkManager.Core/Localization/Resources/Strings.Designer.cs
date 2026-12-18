@@ -10672,7 +10672,7 @@ namespace NETworkManager.Localization.Resources {
                 return ResourceManager.GetString("PreReleaseAvailableVersionX", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Pre-shared key.
         /// </summary>
@@ -15672,7 +15672,7 @@ namespace NETworkManager.Localization.Resources {
                 return ResourceManager.GetString("UpdateAvailableVersionX", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Update now.
         /// </summary>
