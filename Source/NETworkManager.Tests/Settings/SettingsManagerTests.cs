@@ -145,4 +145,30 @@ public class SettingsManagerTests : IDisposable
     {
         Assert.ThrowsAny<System.Text.Json.JsonException>(() => SettingsManager.Deserialize(json));
     }
+
+    [Fact]
+    public void SettingsBeforeTheMinimumVersionWithRemovedValuesAreDetected()
+    {
+        // 2026.11.15.0 and older still have "DiscoveryProtocol" (removed) in the application list: they can't be
+        // deserialized, but must be recognized as old settings (asked to reset), not as a damaged file
+        const string json = """
+            {
+              "Version": "2026.11.15.0",
+              "General_ApplicationList": [ { "Name": "DiscoveryProtocol", "IsVisible": true, "IsDefault": false } ]
+            }
+            """;
+
+        Assert.ThrowsAny<System.Text.Json.JsonException>(() => SettingsManager.Deserialize(json));
+        Assert.True(SettingsManager.IsFromVersionBeforeMinimum(json));
+    }
+
+    [Theory]
+    [InlineData("""{ "Version": "2026.12.18.0" }""")]
+    [InlineData("""{ "Version": "not a version" }""")]
+    [InlineData("""{ "Version": "2026.11.15.0", """)]
+    [InlineData("")]
+    public void IsFromVersionBeforeMinimumIsFalseForCurrentOrDamagedSettings(string json)
+    {
+        Assert.False(SettingsManager.IsFromVersionBeforeMinimum(json));
+    }
 }

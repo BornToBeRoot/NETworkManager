@@ -300,6 +300,16 @@ public static class SettingsManager
 
                 return;
             }
+            catch (Exception ex) when (IsFromVersionBeforeMinimum(jsonString))
+            {
+                // Settings older than the required release can contain values that were removed since (e.g. names of
+                // tools): they are not damaged, the version check asks to reset them (or to close the application)
+                Log.Warn($"Settings from a version older than {MinimumVersion} can't be loaded: {filePath}", ex);
+
+                Current = new SettingsInfo { Version = GetVersion(jsonString) };
+
+                return;
+            }
             catch (Exception ex)
             {
                 Log.Error($"Failed to load settings from: {filePath}", ex);
@@ -572,6 +582,17 @@ public static class SettingsManager
     }
 
     /// <summary>
+    ///     Checks whether the content of a settings file is from a version older than <see cref="MinimumVersion" />
+    ///     (only the version is read, the settings may not be readable by this version).
+    /// </summary>
+    /// <param name="jsonString">Content of the settings file.</param>
+    /// <returns><c>true</c> if the settings have a valid version older than the minimum version.</returns>
+    public static bool IsFromVersionBeforeMinimum(string jsonString)
+    {
+        return Version.TryParse(GetVersion(jsonString), out var version) && version < MinimumVersion;
+    }
+
+    /// <summary>
     ///     Reads only the version of a settings file.
     /// </summary>
     /// <param name="filePath">Path of the settings file.</param>
@@ -580,7 +601,26 @@ public static class SettingsManager
     {
         try
         {
-            using var document = JsonDocument.Parse(File.ReadAllText(filePath));
+            return GetVersion(File.ReadAllText(filePath));
+        }
+        catch (Exception ex)
+        {
+            Log.Warn($"Could not read the version of the settings file: {filePath}", ex);
+
+            return null;
+        }
+    }
+
+    /// <summary>
+    ///     Gets only the version from the content of a settings file.
+    /// </summary>
+    /// <param name="jsonString">Content of the settings file.</param>
+    /// <returns>Version of the settings, <c>null</c> if it can't be read.</returns>
+    private static string GetVersion(string jsonString)
+    {
+        try
+        {
+            using var document = JsonDocument.Parse(jsonString);
 
             return document.RootElement.ValueKind == JsonValueKind.Object &&
                    document.RootElement.TryGetProperty(nameof(SettingsInfo.Version), out var version) &&
@@ -588,10 +628,8 @@ public static class SettingsManager
                 ? version.GetString()
                 : null;
         }
-        catch (Exception ex)
+        catch (JsonException)
         {
-            Log.Warn($"Could not read the version of the settings file: {filePath}", ex);
-
             return null;
         }
     }
