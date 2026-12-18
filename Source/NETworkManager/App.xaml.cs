@@ -93,10 +93,11 @@ public partial class App
         LocalSettingsManager.Load();
 
         // Load (or initialize) settings
+        SettingsManager.Load();
+
+        // Reset settings (after loading them, the location of the profiles is kept)
         if (CommandLineManager.Current.ResetSettings)
             SettingsManager.Initialize();
-        else
-            SettingsManager.Load();
 
         // Upgrade settings if necessary
         var settingsVersion = Version.Parse(SettingsManager.Current.Version);

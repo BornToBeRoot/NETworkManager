@@ -34,6 +34,10 @@ Release date: **xx.xx.2026**
 - Confirmation dialogs show the question or warning icon instead of always the info icon.
 - The profile panel expands to the width it was last resized to, also after it was collapsed by dragging the splitter.
 
+**Settings**
+
+- Resetting the settings (button or `--reset-settings`) keeps a custom location of the profiles.
+
 ## Dependencies, Refactoring & Documentation
 
 - MahApps.Metro 3.0 (UI library). MahApps.Metro.SimpleChildWindow is no longer needed, the dialogs are part of MahApps.Metro now. Custom themes in the format of MahApps.Metro 2 still work.

@@ -156,7 +156,8 @@ public static class SettingsManager
     #region Initialize, load and save
 
     /// <summary>
-    ///     Initialize new settings (<see cref="SettingsInfo" />) and save them (to a file).
+    ///     Initialize new settings (<see cref="SettingsInfo" />) and save them (to a file). The location of the profiles
+    ///     is kept from the current settings: profiles are not reset.
     /// </summary>
     public static void Initialize()
     {
@@ -164,7 +165,8 @@ public static class SettingsManager
 
         Current = new SettingsInfo
         {
-            Version = AssemblyManager.Current.Version.ToString()
+            Version = AssemblyManager.Current.Version.ToString(),
+            Profiles_FolderLocation = Current?.Profiles_FolderLocation
         };
 
         Save();
