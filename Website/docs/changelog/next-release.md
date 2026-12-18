@@ -41,18 +41,15 @@ Release date: **xx.xx.2026**
 
 **Settings**
 
-- Resetting the settings (button or `--reset-settings`) creates a backup and keeps a custom location of the profiles. `--reset-settings` also works when the settings file can't be read. `--reset-settings` no longer resets the settings when NETworkManager is already running (the running instance wrote its settings back).
-- The settings file is saved safely: a save that is interrupted (e.g. by a power failure) no longer resets all settings at the next start.
-- A settings or profile file that can't be saved (e.g. on a network share that isn't available) no longer closes the application during the automatic save, and no longer prevents saving the other files. A backup that can't be created no longer prevents saving the settings.
-- A settings file that can't be read or written at startup (e.g. locked by another program, read-only or in a folder without access) no longer crashes the application: a message is shown and the settings are kept. A damaged settings file is no longer copied into the backups, where it replaced the oldest good backup.
-- A local settings file (with a custom location of the settings) that can't be read no longer crashes the application at startup and is no longer overwritten when it is locked: a note is shown that the default location is used.
-- The folder of the local settings (`%LocalAppData%\NETworkManager`) can no longer be selected as location of the settings, which crashed the application at every start.
-- A settings location on a network share or drive that isn't available at startup no longer crashes the application: the default location is used until the next start.
-- If the settings file is damaged, the settings are restored from the newest backup (with a note) instead of being reset.
+- Resetting the settings (button or `--reset-settings`) creates a backup and keeps a custom location of the profiles. `--reset-settings` also works when the settings file can't be read, and no longer resets the settings when NETworkManager is already running (the running instance wrote its settings back).
+- The settings are saved safely: a save that is interrupted (e.g. by a power failure) no longer resets them. A damaged settings file is restored from the newest backup (with a note) instead of being reset, and no longer replaces the oldest good backup.
+- A settings or profile file that can't be read or written (e.g. locked by another program, read-only or on a network share that isn't available) no longer crashes the application: at startup a message is shown and the settings are kept, the automatic save logs the error and still saves the other files.
 - Changing the location of the settings (or restoring the default location) copies the settings to the new location, unless it already contains settings. Before, the application restarted with default settings.
-- Changing the interval of the background job shows "Restart required", since it only applies after a restart.
-- An invalid settings or profiles location in the system-wide policies (which is ignored) no longer shows the location as managed by the administrator.
+- A location of the settings on a drive or network share that isn't available at startup no longer crashes the application: the next location is used until the next start. The folder of the local settings (`%LocalAppData%\NETworkManager`) can no longer be selected as location, which crashed the application at every start.
+- A local settings file (with a custom location of the settings) that can't be read no longer crashes the application and is no longer overwritten when it is locked: a note is shown that the default location is used.
+- An invalid location in the system-wide policies (which is ignored) no longer shows the location as managed by the administrator.
 - The backup created before an update also counts towards the maximum number of backups, so backups no longer pile up when daily backups are disabled.
+- Changing the interval of the background job shows "Restart required", since it only applies after a restart.
 
 **Profiles**
 
