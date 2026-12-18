@@ -481,6 +481,47 @@ public static class SettingsManager
     }
 
     /// <summary>
+    ///     Creates a backup of the current settings (saved first, the file can be some minutes old). It counts towards the
+    ///     maximum number of backups like the daily backups.
+    /// </summary>
+    public static void CreateBackup()
+    {
+        Save();
+
+        Backup(GetSettingsFilePath(),
+            GetSettingsBackupFolderLocation(),
+            TimestampHelper.GetTimestampFilename(GetSettingsFileName()));
+
+        CleanupBackups(GetSettingsBackupFolderLocation(),
+            GetSettingsFileName(),
+            Current.Settings_MaximumNumberOfBackups);
+    }
+
+    /// <summary>
+    ///     Replaces the current settings with a backup and saves them. A backup of the current settings is created first,
+    ///     the location of the profiles is kept. The application must be restarted afterwards.
+    /// </summary>
+    /// <param name="backupFilePath">Path of the backup file.</param>
+    public static void Restore(string backupFilePath)
+    {
+        // Read the backup first: nothing is changed if it can't be read (and the rotation can't delete it)
+        var settings = Deserialize(File.ReadAllText(backupFilePath));
+
+        CreateBackup();
+
+        settings.Profiles_FolderLocation = Current.Profiles_FolderLocation;
+
+        // Otherwise the next save creates another daily backup of the same settings
+        settings.LastBackup = Current.LastBackup;
+
+        Current = settings;
+
+        Save();
+
+        Log.Info($"Settings restored from the backup: {backupFilePath}");
+    }
+
+    /// <summary>
     ///     Gets the backups of the settings that can be restored with this version, newest first.
     /// </summary>
     /// <returns>Backups that can be restored.</returns>

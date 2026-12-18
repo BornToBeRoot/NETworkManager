@@ -4,8 +4,10 @@ using NETworkManager.Settings;
 using NETworkManager.Utilities;
 using NETworkManager.Utilities.WPF;
 using System;
+using System.Collections;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
@@ -120,6 +122,43 @@ public class SettingsSettingsViewModel : ViewModelBase
         }
     }
 
+    /// <summary>
+    ///     Backups of the settings that can be restored, newest first.
+    /// </summary>
+    public ObservableRangeCollection<SettingsBackupInfo> Backups { get; } = [];
+
+    /// <summary>
+    ///     Gets or sets the selected backup.
+    /// </summary>
+    public SettingsBackupInfo SelectedBackup
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    ///     Gets or sets the selected backups (several can be deleted at once).
+    /// </summary>
+    public IList SelectedBackups
+    {
+        get;
+        set
+        {
+            if (Equals(value, field))
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = new ArrayList();
+
     #endregion
 
     #region Constructor, LoadSettings
@@ -145,6 +184,23 @@ public class SettingsSettingsViewModel : ViewModelBase
         IsDefaultLocation = string.Equals(Location, SettingsManager.GetDefaultSettingsFolderLocation(), StringComparison.OrdinalIgnoreCase);
         IsDailyBackupEnabled = SettingsManager.Current.Settings_IsDailyBackupEnabled;
         MaximumNumberOfBackups = SettingsManager.Current.Settings_MaximumNumberOfBackups;
+    }
+
+    /// <summary>
+    ///     Loads the backups (when the page is shown and after creating, deleting or restoring one; there is no folder
+    ///     watcher, backups are only changed by the application or by hand).
+    /// </summary>
+    public void LoadBackups()
+    {
+        try
+        {
+            Backups.ReplaceAll(SettingsManager.GetBackups());
+        }
+        catch (Exception)
+        {
+            // E.g. the folder is not accessible
+            Backups.Clear();
+        }
     }
 
     #endregion
@@ -278,6 +334,125 @@ public class SettingsSettingsViewModel : ViewModelBase
 
         // Restart the application
         (Application.Current.MainWindow as MainWindow)?.RestartApplication();
+    }
+
+    /// <summary>
+    ///     Gets the command that creates a backup of the current settings.
+    /// </summary>
+    public ICommand CreateBackupCommand => new RelayCommand(_ => { _ = CreateBackupAction(); });
+
+    /// <summary>
+    ///     Creates a backup of the current settings.
+    /// </summary>
+    private async Task CreateBackupAction()
+    {
+        try
+        {
+            SettingsManager.CreateBackup();
+        }
+        catch (Exception ex)
+        {
+            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, ex.Message,
+                ChildWindowIcon.Error);
+        }
+
+        LoadBackups();
+    }
+
+    /// <summary>
+    ///     Gets the command that opens the backup folder.
+    /// </summary>
+    public ICommand OpenBackupFolderCommand => new RelayCommand(_ => OpenBackupFolderAction());
+
+    /// <summary>
+    ///     Opens the backup folder (created if it doesn't exist yet) in Windows Explorer.
+    /// </summary>
+    private static void OpenBackupFolderAction()
+    {
+        var folder = SettingsManager.GetSettingsBackupFolderLocation();
+
+        Directory.CreateDirectory(folder);
+
+        Process.Start("explorer.exe", folder);
+    }
+
+    /// <summary>
+    ///     Gets the command that restores the selected backup.
+    /// </summary>
+    public ICommand RestoreBackupCommand => new RelayCommand(_ => { _ = RestoreBackupAction(); },
+        _ => SelectedBackup != null && SelectedBackups.Count == 1);
+
+    /// <summary>
+    ///     Restores the selected backup (after a confirmation) and restarts the application.
+    /// </summary>
+    private async Task RestoreBackupAction()
+    {
+        var backup = SelectedBackup;
+
+        var result = await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow,
+            Strings.RestoreBackupQuestion,
+            string.Format(Strings.RestoreBackupMessage, DateTimeHelper.DateTimeToFullDateTimeString(backup.Timestamp),
+                backup.Version),
+            ChildWindowIcon.Question,
+            Strings.Restore);
+
+        if (!result)
+            return;
+
+        try
+        {
+            SettingsManager.Restore(backup.FilePath);
+        }
+        catch (Exception ex)
+        {
+            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, ex.Message,
+                ChildWindowIcon.Error);
+
+            LoadBackups();
+
+            return;
+        }
+
+        // Restart the application
+        (Application.Current.MainWindow as MainWindow)?.RestartApplication();
+    }
+
+    /// <summary>
+    ///     Gets the command that deletes the selected backups.
+    /// </summary>
+    public ICommand DeleteBackupCommand => new RelayCommand(_ => { _ = DeleteBackupAction(); },
+        _ => SelectedBackups.Count > 0);
+
+    /// <summary>
+    ///     Deletes the selected backups (after a confirmation that lists them).
+    /// </summary>
+    private async Task DeleteBackupAction()
+    {
+        var backups = SelectedBackups.Cast<SettingsBackupInfo>().ToList();
+
+        var result = await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow,
+            backups.Count == 1 ? Strings.DeleteBackup : Strings.DeleteBackups,
+            (backups.Count == 1 ? Strings.DeleteBackupMessage : Strings.DeleteBackupsMessage) +
+            Environment.NewLine + Environment.NewLine +
+            DialogHelper.FormatItemList([.. backups.Select(x => DateTimeHelper.DateTimeToFullDateTimeString(x.Timestamp))]),
+            ChildWindowIcon.Info,
+            Strings.Delete);
+
+        if (!result)
+            return;
+
+        try
+        {
+            foreach (var backup in backups)
+                File.Delete(backup.FilePath);
+        }
+        catch (Exception ex)
+        {
+            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, ex.Message,
+                ChildWindowIcon.Error);
+        }
+
+        LoadBackups();
     }
 
     #endregion

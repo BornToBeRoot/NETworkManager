@@ -60,10 +60,7 @@ NETworkManager automatically creates a backup of the settings files before apply
 
 **Restoring settings**
 
-1. Completely close NETworkManager
-2. Locate the desired backup in `Settings\Backups`
-3. Copy the file(s) back to the original folder (overwriting existing files)
-4. Restart the application
+Restore a backup from the list of [Backups](#backups). If the settings file is damaged, the newest usable backup is restored automatically at startup.
 
 :::
 
@@ -85,11 +82,23 @@ Backups are created at most once per day, even if multiple changes occur.
 
 ### Maximum number of backups
 
-Maximum number of backups to keep. Older backups will be deleted automatically once a new backup is created.
+Maximum number of backups to keep (daily backups, backups before an update and backups created manually). Older backups will be deleted automatically once a new backup is created.
 
 **Type:** `Integer` [Min `1`, Max `365`]
 
 **Default:** `10`
+
+### Backups
+
+List of the backups of the settings, newest first. Only backups that can be used by this version are listed (not older than the last required release and not newer than the application).
+
+- **Create backup**: Saves the settings and creates a backup. It counts towards the [Maximum number of backups](#maximum-number-of-backups).
+- **Open folder**: Opens the `Settings\Backups` folder.
+
+Right-click on a backup:
+
+- **Restore...** (or double-click): Replaces the settings with the backup and restarts the application. A backup of the current settings is created first. The location of the profiles is kept.
+- **Delete** (`Del`): Deletes the selected backups.
 
 ### Reset
 

@@ -3713,7 +3713,7 @@ If you click Cancel, the profile file will remain unencrypted.</value>
     <value>Create daily backup</value>
   </data>
   <data name="HelpMessage_MaximumNumberOfBackups" xml:space="preserve">
-    <value>Number of backups that are retained before the oldest one is deleted.</value>
+    <value>Number of backups (daily, before an update and created manually) that are retained before the oldest one is deleted.</value>
   </data>
   <data name="SettingManagedByAdministrator" xml:space="preserve">
     <value>This setting is managed by your administrator.</value>
@@ -5753,5 +5753,35 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
   </data>
   <data name="FolderIsUsedForTheLocalSettingsMessage" xml:space="preserve">
     <value>This folder is used for the local settings of the application. Select another folder.</value>
+  </data>
+  <data name="Backups" xml:space="preserve">
+    <value>Backups</value>
+  </data>
+  <data name="CreateBackup" xml:space="preserve">
+    <value>Create backup</value>
+  </data>
+  <data name="OpenFolder" xml:space="preserve">
+    <value>Open folder</value>
+  </data>
+  <data name="RestoreDots" xml:space="preserve">
+    <value>Restore...</value>
+  </data>
+  <data name="DeleteBackup" xml:space="preserve">
+    <value>Delete backup</value>
+  </data>
+  <data name="DeleteBackups" xml:space="preserve">
+    <value>Delete backups</value>
+  </data>
+  <data name="DeleteBackupMessage" xml:space="preserve">
+    <value>The selected backup will be deleted permanently.</value>
+  </data>
+  <data name="DeleteBackupsMessage" xml:space="preserve">
+    <value>The selected backups will be deleted permanently.</value>
+  </data>
+  <data name="RestoreBackupQuestion" xml:space="preserve">
+    <value>Restore backup?</value>
+  </data>
+  <data name="RestoreBackupMessage" xml:space="preserve">
+    <value>The settings are replaced by the backup of {0} (version {1}) and the application is restarted. A backup of the current settings is created first.</value>
   </data>
 </root>

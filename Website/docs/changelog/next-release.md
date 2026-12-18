@@ -23,6 +23,10 @@ Release date: **xx.xx.2026**
 
 ## What's new?
 
+**Settings**
+
+- The backups of the settings are listed in the settings, where you can create a backup, restore one or delete them. See [Backups](../settings/settings.md#backups)
+
 
 ## Improvements
 

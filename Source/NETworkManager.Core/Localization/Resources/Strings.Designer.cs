@@ -1591,6 +1591,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Backups.
+        /// </summary>
+        public static string Backups {
+            get {
+                return ResourceManager.GetString("Backups", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Bandwidth.
         /// </summary>
         public static string Bandwidth {
@@ -2942,6 +2951,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Create backup.
+        /// </summary>
+        public static string CreateBackup {
+            get {
+                return ResourceManager.GetString("CreateBackup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Create daily backup.
         /// </summary>
         public static string CreateDailyBackup {
@@ -3208,6 +3226,42 @@ namespace NETworkManager.Localization.Resources {
         public static string Delete {
             get {
                 return ResourceManager.GetString("Delete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete backup.
+        /// </summary>
+        public static string DeleteBackup {
+            get {
+                return ResourceManager.GetString("DeleteBackup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The selected backup will be deleted permanently..
+        /// </summary>
+        public static string DeleteBackupMessage {
+            get {
+                return ResourceManager.GetString("DeleteBackupMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete backups.
+        /// </summary>
+        public static string DeleteBackups {
+            get {
+                return ResourceManager.GetString("DeleteBackups", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The selected backups will be deleted permanently..
+        /// </summary>
+        public static string DeleteBackupsMessage {
+            get {
+                return ResourceManager.GetString("DeleteBackupsMessage", resourceCulture);
             }
         }
         
@@ -6210,7 +6264,7 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Number of backups that are retained before the oldest one is deleted..
+        ///   Looks up a localized string similar to Number of backups (daily, before an update and created manually) that are retained before the oldest one is deleted..
         /// </summary>
         public static string HelpMessage_MaximumNumberOfBackups {
             get {
@@ -9925,6 +9979,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Open folder.
+        /// </summary>
+        public static string OpenFolder {
+            get {
+                return ResourceManager.GetString("OpenFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Open hosts file.
         /// </summary>
         public static string OpenHostsFile {
@@ -12862,6 +12925,24 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The settings are replaced by the backup of {0} (version {1}) and the application is restarted. A backup of the current settings is created first..
+        /// </summary>
+        public static string RestoreBackupMessage {
+            get {
+                return ResourceManager.GetString("RestoreBackupMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restore backup?.
+        /// </summary>
+        public static string RestoreBackupQuestion {
+            get {
+                return ResourceManager.GetString("RestoreBackupQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Restore default location.
         /// </summary>
         public static string RestoreDefaultLocation {
@@ -12907,6 +12988,15 @@ namespace NETworkManager.Localization.Resources {
         public static string RestoreDefaultSettingsLocationMessage {
             get {
                 return ResourceManager.GetString("RestoreDefaultSettingsLocationMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restore....
+        /// </summary>
+        public static string RestoreDots {
+            get {
+                return ResourceManager.GetString("RestoreDots", resourceCulture);
             }
         }
         
