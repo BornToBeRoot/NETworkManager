@@ -565,6 +565,10 @@ public sealed partial class MainWindow : INotifyPropertyChanged
                 SettingsManager.Current.SNTPLookup_SNTPServers = [.. SNTPServer.GetDefaultList()];
                 SettingsManager.Current.WelcomeDialog_Show = false;
 
+                // New settings: no "what's new" dialog after the welcome dialog (e.g. the first start was closed before
+                // the welcome dialog was confirmed and the application was updated afterwards)
+                SettingsManager.Current.UpgradeDialog_Show = false;
+
                 // Save it to create a settings file
                 SettingsManager.Save();
 

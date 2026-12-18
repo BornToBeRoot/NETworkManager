@@ -56,6 +56,10 @@ Release date: **xx.xx.2026**
 
 - Profile files are saved safely: a save that is interrupted (e.g. by a power failure) no longer leaves a damaged profile file.
 
+**Welcome dialog**
+
+- The "What's new" dialog is no longer shown right after the welcome dialog when the first start wasn't completed before an update.
+
 **Command line**
 
 - `--application` or `--restart-pid` without a value no longer crashes the application at startup, the help with the wrong parameter is shown instead. `--application` with a hidden tool opens the default tool instead of none.
