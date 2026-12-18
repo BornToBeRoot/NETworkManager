@@ -173,7 +173,8 @@ public static class SettingsManager
     }
 
     /// <summary>
-    ///     Method to load the settings (from a file).
+    ///     Method to load the settings (from a file). A file that can't be read (e.g. locked by another program) throws:
+    ///     the settings are not reset.
     /// </summary>
     public static void Load()
     {
@@ -182,11 +183,13 @@ public static class SettingsManager
         // Check if the settings file exists
         if (File.Exists(filePath))
         {
+            Log.Info($"Loading settings from: {filePath}");
+
+            var jsonString = File.ReadAllText(filePath);
+
             try
             {
-                Log.Info($"Loading settings from: {filePath}");
-
-                Current = DeserializeFromFile(filePath);
+                Current = Deserialize(jsonString);
 
                 Log.Info("Settings loaded successfully.");
 
@@ -199,9 +202,14 @@ public static class SettingsManager
             {
                 Log.Error($"Failed to load settings from: {filePath}", ex);
 
-                Backup(filePath,
-                    GetSettingsFolderLocation(),
-                    $"{TimestampHelper.GetTimestamp()}_corrupted_{Path.GetFileName(filePath)}");
+                // Move the file instead of copying it, otherwise the next daily backup copies it into the backups (as the
+                // newest backup) and the rotation deletes the oldest good one
+                var corruptedFilePath = Path.Combine(GetSettingsFolderLocation(),
+                    $"{TimestampHelper.GetTimestamp()}_corrupted_{GetSettingsFileName()}");
+
+                File.Move(filePath, corruptedFilePath, true);
+
+                Log.Info($"Settings file moved to: {corruptedFilePath}");
 
                 ConfigurationManager.Current.ShowSettingsResetNoteOnStartup = true;
             }
@@ -212,17 +220,14 @@ public static class SettingsManager
     }
 
     /// <summary>
-    ///     Method to deserialize the settings from a JSON file.
+    ///     Method to deserialize the settings from the content of a JSON file.
     /// </summary>
-    /// <param name="filePath">Path to the settings file.</param>
+    /// <param name="jsonString">Content of the settings file.</param>
     /// <returns>Settings as <see cref="SettingsInfo" />.</returns>
-    private static SettingsInfo DeserializeFromFile(string filePath)
+    private static SettingsInfo Deserialize(string jsonString)
     {
-        var jsonString = File.ReadAllText(filePath);
-
-        var settingsInfo = JsonSerializer.Deserialize<SettingsInfo>(jsonString, JsonOptions);
-
-        return settingsInfo;
+        return JsonSerializer.Deserialize<SettingsInfo>(jsonString, JsonOptions) ??
+               throw new JsonException("The settings file contains no settings (null).");
     }
 
     /// <summary>

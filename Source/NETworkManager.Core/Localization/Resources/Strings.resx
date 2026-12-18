@@ -5738,4 +5738,11 @@ To keep them, select No, start NETworkManager {1} once and then this version aga
 
 Reset the settings? A backup is kept. Otherwise the application is closed.</value>
   </data>
+  <data name="SettingsCouldNotBeLoadedMessage" xml:space="preserve">
+    <value>The settings could not be loaded from "{0}":
+
+{1}
+
+Check that the file and its folder are accessible (e.g. not opened by another program) and start the application again. The application is closed.</value>
+  </data>
 </root>

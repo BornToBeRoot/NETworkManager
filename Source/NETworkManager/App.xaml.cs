@@ -93,7 +93,23 @@ public partial class App
         LocalSettingsManager.Load();
 
         // Load (or initialize) settings
-        SettingsManager.Load();
+        try
+        {
+            SettingsManager.Load();
+        }
+        catch (Exception ex)
+        {
+            // E.g. the file is locked by another program or the folder is not accessible: don't reset the settings
+            Log.Fatal("Could not load the settings.", ex);
+
+            MessageBox.Show(string.Format(Strings.SettingsCouldNotBeLoadedMessage, SettingsManager.GetSettingsFilePath(), ex.Message),
+                Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
+
+            _closeWithoutSaving = true;
+            Shutdown();
+
+            return;
+        }
 
         // Reset settings (after loading them, the location of the profiles is kept)
         if (CommandLineManager.Current.ResetSettings)
@@ -250,7 +266,7 @@ public partial class App
         Log.Info("Exiting NETworkManager...");
 
         // Save settings, when the application is normally closed (not as second instance, after the help or when the
-        // settings can't be upgraded)
+        // settings can't be loaded / upgraded)
         if (_closeWithoutSaving || CommandLineManager.Current.Help)
             return;
 

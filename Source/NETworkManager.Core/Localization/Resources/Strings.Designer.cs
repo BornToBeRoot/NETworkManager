@@ -13810,6 +13810,19 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The settings could not be loaded from &quot;{0}&quot;:
+        ///
+        ///{1}
+        ///
+        ///Check that the file and its folder are accessible (e.g. not opened by another program) and start the application again. The application is closed..
+        /// </summary>
+        public static string SettingsCouldNotBeLoadedMessage {
+            get {
+                return ResourceManager.GetString("SettingsCouldNotBeLoadedMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The found settings file was corrupted or is not compatible with this version! You may report this issue on GitHub.
         ///
         ///A backup of the settings file was created in the settings folder and the settings were reset.
