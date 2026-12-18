@@ -1,4 +1,5 @@
 using log4net;
+using NETworkManager.Utilities;
 using System;
 using System.IO;
 using System.Text.Json;
@@ -131,7 +132,7 @@ public static class LocalSettingsManager
         var filePath = GetSettingsFilePath();
 
         var jsonString = JsonSerializer.Serialize(Current, JsonOptions);
-        File.WriteAllText(filePath, jsonString);
+        FileHelper.WriteAllTextAtomic(filePath, jsonString);
 
         Log.Info($"Local settings saved to {filePath}");
 

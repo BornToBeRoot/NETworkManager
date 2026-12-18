@@ -821,7 +821,7 @@ public static class ProfileManager
                     GlobalStaticConfiguration.Profile_EncryptionKeySize,
                     GlobalStaticConfiguration.Profile_EncryptionIterations);
 
-                File.WriteAllBytes(LoadedProfileFile.Path, encryptedBytes);
+                FileHelper.WriteAllBytesAtomic(LoadedProfileFile.Path, encryptedBytes);
             }
         }
         else
@@ -939,7 +939,7 @@ public static class ProfileManager
 
         var jsonString = JsonSerializer.Serialize(LoadedProfileFileData, JsonOptions);
 
-        File.WriteAllText(filePath, jsonString);
+        FileHelper.WriteAllTextAtomic(filePath, jsonString);
     }
 
     /// <summary>

@@ -38,6 +38,11 @@ Release date: **xx.xx.2026**
 **Settings**
 
 - Resetting the settings (button or `--reset-settings`) keeps a custom location of the profiles.
+- The settings file is saved safely: a save that is interrupted (e.g. by a power failure) no longer resets all settings at the next start.
+
+**Profiles**
+
+- Profile files are saved safely: a save that is interrupted (e.g. by a power failure) no longer leaves a damaged profile file.
 
 **System-wide policies**
 

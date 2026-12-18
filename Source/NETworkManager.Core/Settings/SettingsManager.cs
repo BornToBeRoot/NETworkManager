@@ -248,7 +248,7 @@ public static class SettingsManager
 
         var jsonString = JsonSerializer.Serialize(Current, JsonOptions);
 
-        File.WriteAllText(filePath, jsonString);
+        FileHelper.WriteAllTextAtomic(filePath, jsonString);
 
         Log.Info($"Settings saved to {filePath}");
 
