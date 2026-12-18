@@ -730,11 +730,10 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         // Set application via command line, or select the default one, fallback to the first visible one
         var applicationList = Applications.Cast<ApplicationInfo>().ToArray();
 
-        if (CommandLineManager.Current.Application != ApplicationName.None)
-            SelectedApplication = applicationList.FirstOrDefault(x => x.Name == CommandLineManager.Current.Application);
-        else
-            SelectedApplication = applicationList.FirstOrDefault(x => x.IsDefault) ??
-                                  applicationList.FirstOrDefault(x => x.IsVisible);
+        // (a hidden application from the command line isn't in the list)
+        SelectedApplication = applicationList.FirstOrDefault(x => x.Name == CommandLineManager.Current.Application) ??
+                              applicationList.FirstOrDefault(x => x.IsDefault) ??
+                              applicationList.FirstOrDefault(x => x.IsVisible);
 
         // Expand application view
         ApplicationViewIsExpanded = SettingsManager.Current.ExpandApplicationView;

@@ -55,6 +55,10 @@ Release date: **xx.xx.2026**
 
 - Profile files are saved safely: a save that is interrupted (e.g. by a power failure) no longer leaves a damaged profile file.
 
+**Command line**
+
+- `--application` or `--restart-pid` without a value no longer crashes the application at startup, the help with the wrong parameter is shown instead. `--application` with a hidden tool opens the default tool instead of none.
+
 **System-wide policies**
 
 - A trailing comma (as in the example of the documentation) or comments in `config.json` no longer cause all policies to be ignored.
