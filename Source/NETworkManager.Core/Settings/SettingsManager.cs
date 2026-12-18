@@ -411,6 +411,11 @@ public static class SettingsManager
             Backup(GetSettingsFilePath(),
                 GetSettingsBackupFolderLocation(),
                 TimestampHelper.GetTimestampFilename(GetSettingsFileName()));
+
+            // Cleanup old backups (also if daily backups are disabled, otherwise every update adds one)
+            CleanupBackups(GetSettingsBackupFolderLocation(),
+                GetSettingsFileName(),
+                Current.Settings_MaximumNumberOfBackups);
         }
         catch (Exception ex)
         {
