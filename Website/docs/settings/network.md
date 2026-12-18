@@ -50,7 +50,7 @@ The custom DNS suffix to append to a hostname when [Use custom DNS suffix](#use-
 
 **Example:** `example.com`
 
-### Preffered protocol when resolving hostnames:
+### Preferred protocol when resolving hostnames
 
 Set the preferred protocol when resolving hostnames.
 

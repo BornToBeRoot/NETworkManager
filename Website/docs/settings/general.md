@@ -46,7 +46,7 @@ Maximum number of entries stored in the history for several application inputs. 
 
 Type: `Integer`
 
-Default: `5` [Min `0`, Max `25`]
+Default: `10` [Min `0`, Max `25`]
 
 ### Number of stored entries (Run command)
 

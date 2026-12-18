@@ -493,7 +493,7 @@ Time in seconds the notification popup is shown before it closes automatically.
 
 - A host that blocks ICMP (e.g. Windows with the firewall enabled, many cloud servers) is shown as down although it is reachable. Check it with [TCP](#protocol-and-port) on a port it answers (e.g. `RDP` (3389) or `HTTPS` (443)), or find its open ports with the [Port Scanner](./port-scanner).
 - A TCP check of a port that a firewall drops (no answer) is down after the [TCP timeout](#settings-tcp-timeout); a closed port (the host answers with a reset) is down at once and shown as **Port closed**.
-- A hostname is resolved once when it is added (see [preferred protocol](../settings/network.md#preffered-protocol-when-resolving-hostnames)); a later DNS change is not noticed - add the host again. The hostname is shown as entered; the DNS name (PTR) is only looked up for an IP address.
+- A hostname is resolved once when it is added (see [preferred protocol](../settings/network.md#preferred-protocol-when-resolving-hostnames)); a later DNS change is not noticed - add the host again. The hostname is shown as entered; the DNS name (PTR) is only looked up for an IP address.
 - A ping that fails with an error (e.g. the network adapter is disabled) counts as lost; the host keeps being pinged.
 - An HTTP(S) check uses the system proxy (which then resolves the name). A URL with credentials (`https://user:password@host`) is not accepted.
 - An HTTP(S) check that is down because of the certificate (self-signed device) can be up with [Ignore certificate errors](#settings-http-ignore-certificate-errors) in the settings or the [profile](#http-options).

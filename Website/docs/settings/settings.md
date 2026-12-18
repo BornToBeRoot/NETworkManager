@@ -16,7 +16,7 @@ Folder where the application settings are stored.
 
 | Version        | Path                                              |
 | -------------- | ------------------------------------------------- |
-| Setup / Archiv | `%UserProfile%\Documents\NETworkManager\Settings` |
+| Setup / Archive | `%UserProfile%\Documents\NETworkManager\Settings` |
 | Portable       | `<APP_FOLDER>\Settings`                           |
 
 <details className="alert alert--info">
