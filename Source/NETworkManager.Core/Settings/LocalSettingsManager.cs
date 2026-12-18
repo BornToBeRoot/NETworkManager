@@ -75,7 +75,15 @@ public static class LocalSettingsManager
 
         Current = new LocalSettingsInfo();
 
-        Save();
+        // Only the location of the settings: the defaults also work without a file
+        try
+        {
+            Save();
+        }
+        catch (Exception ex)
+        {
+            Log.Error("Could not save the new local settings.", ex);
+        }
     }
 
     /// <summary>
@@ -103,6 +111,8 @@ public static class LocalSettingsManager
 
                 Current = new LocalSettingsInfo();
 
+                ConfigurationManager.Current.ShowLocalSettingsNoteOnStartup = true;
+
                 return;
             }
 
@@ -128,15 +138,28 @@ public static class LocalSettingsManager
                 {
                     Log.Error($"Failed to load local settings from: {filePath}", ex);
 
-                    // Keep the damaged file and show a note (a custom settings location stored in it is lost)
-                    var corruptedFilePath = Path.Combine(GetSettingsFolderLocation(),
-                        $"{TimestampHelper.GetTimestamp()}_corrupted_{SettingsFileName}");
+                    // Show a note, a custom settings location stored in the file is lost
+                    ConfigurationManager.Current.ShowLocalSettingsNoteOnStartup = true;
 
-                    File.Move(filePath, corruptedFilePath, true);
+                    // Keep the damaged file
+                    try
+                    {
+                        var corruptedFilePath = Path.Combine(GetSettingsFolderLocation(),
+                            $"{TimestampHelper.GetTimestamp()}_corrupted_{SettingsFileName}");
 
-                    Log.Info($"Local settings file moved to: {corruptedFilePath}");
+                        File.Move(filePath, corruptedFilePath, true);
 
-                    ConfigurationManager.Current.ShowSettingsResetNoteOnStartup = true;
+                        Log.Info($"Local settings file moved to: {corruptedFilePath}");
+                    }
+                    catch (Exception moveException)
+                    {
+                        // E.g. opened by another program: don't overwrite it, use the default values for this session
+                        Log.Error($"Could not move the local settings file: {filePath}", moveException);
+
+                        Current = new LocalSettingsInfo();
+
+                        return;
+                    }
                 }
             }
         }

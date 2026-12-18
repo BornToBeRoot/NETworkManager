@@ -8367,6 +8367,24 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Local settings could not be read.
+        /// </summary>
+        public static string LocalSettingsCouldNotBeRead {
+            get {
+                return ResourceManager.GetString("LocalSettingsCouldNotBeRead", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The local settings, which store a custom location of the settings, could not be read. The settings are loaded from the default location. If you use a custom location, set it again in Settings &gt; Settings..
+        /// </summary>
+        public static string LocalSettingsCouldNotBeReadMessage {
+            get {
+                return ResourceManager.GetString("LocalSettingsCouldNotBeReadMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Local start time.
         /// </summary>
         public static string LocalStartTime {

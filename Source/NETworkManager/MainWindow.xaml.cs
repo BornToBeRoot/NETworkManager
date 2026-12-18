@@ -548,6 +548,13 @@ public sealed partial class MainWindow : INotifyPropertyChanged
                    Strings.SettingsFileFoundWasCorruptOrNotCompatibleMessage, ChildWindowIcon.Error);
         }
 
+        // Show a note if the local settings (with a custom location of the settings) couldn't be read
+        if (ConfigurationManager.Current.ShowLocalSettingsNoteOnStartup)
+        {
+            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.LocalSettingsCouldNotBeRead,
+                Strings.LocalSettingsCouldNotBeReadMessage, ChildWindowIcon.Warn);
+        }
+
         // Show welcome dialog
         if (SettingsManager.Current.WelcomeDialog_Show)
         {

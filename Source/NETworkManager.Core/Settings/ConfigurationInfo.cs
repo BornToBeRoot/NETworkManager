@@ -69,6 +69,11 @@ public class ConfigurationInfo : PropertyChangedBase
     public DateTime? SettingsRestoredFromBackup { get; set; }
 
     /// <summary>
+    ///     Shows a note if the local settings (with a custom location of the settings) couldn't be read.
+    /// </summary>
+    public bool ShowLocalSettingsNoteOnStartup { get; set; }
+
+    /// <summary>
     ///     Currently selected application.
     /// </summary>
     public ApplicationName CurrentApplication { get; set; } = Models.ApplicationName.None;

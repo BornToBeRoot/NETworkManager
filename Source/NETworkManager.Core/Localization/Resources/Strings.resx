@@ -5784,4 +5784,10 @@ Reset the settings? A backup is kept. Otherwise the application is closed.</valu
 
 Check that the file and its folder are accessible (e.g. not opened by another program, not read-only) and start the application again. The application is closed.</value>
   </data>
+  <data name="LocalSettingsCouldNotBeRead" xml:space="preserve">
+    <value>Local settings could not be read</value>
+  </data>
+  <data name="LocalSettingsCouldNotBeReadMessage" xml:space="preserve">
+    <value>The local settings, which store a custom location of the settings, could not be read. The settings are loaded from the default location. If you use a custom location, set it again in Settings &gt; Settings.</value>
+  </data>
 </root>
