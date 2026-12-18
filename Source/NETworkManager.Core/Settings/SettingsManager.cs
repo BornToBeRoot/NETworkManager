@@ -39,6 +39,11 @@ public static class SettingsManager
     private static string SettingsFileExtension => ".json";
 
     /// <summary>
+    ///     Settings folder resolved when the settings were loaded (used for the whole session).
+    /// </summary>
+    private static string _settingsFolderLocation;
+
+    /// <summary>
     ///     Settings that are currently loaded.
     /// </summary>
     public static SettingsInfo Current { get; private set; }
@@ -73,6 +78,15 @@ public static class SettingsManager
     /// <returns>Path to the settings folder.</returns>
     public static string GetSettingsFolderLocation()
     {
+        return _settingsFolderLocation ?? ResolveSettingsFolderLocation();
+    }
+
+    /// <summary>
+    ///     Resolves the path of the settings folder, see <see cref="GetSettingsFolderLocation" />.
+    /// </summary>
+    /// <returns>Path to the settings folder.</returns>
+    private static string ResolveSettingsFolderLocation()
+    {
         // 1. Policy override takes precedence (for IT administrators)
         if (!string.IsNullOrWhiteSpace(PolicyManager.Current?.Settings_FolderLocation))
         {
@@ -82,7 +96,7 @@ public static class SettingsManager
                 nameof(PolicyInfo.Settings_FolderLocation),
                 "next priority");
 
-            if (validatedPath != null && !IsLocalSettingsFolder(validatedPath))
+            if (IsUsableSettingsFolder(validatedPath))
                 return validatedPath;
         }
 
@@ -96,7 +110,7 @@ public static class SettingsManager
                 nameof(LocalSettingsInfo.Settings_FolderLocation),
                 "default location");
 
-            if (validatedPath != null && !IsLocalSettingsFolder(validatedPath))
+            if (IsUsableSettingsFolder(validatedPath))
                 return validatedPath;
         }
 
@@ -105,6 +119,25 @@ public static class SettingsManager
             return GetPortableSettingsFolderLocation();
         else
             return GetDefaultSettingsFolderLocation();
+    }
+
+    /// <summary>
+    ///     Checks whether a validated policy / custom path can be used for the settings: it's not the folder of the local
+    ///     settings and its drive or network share is available (otherwise creating the folder fails at every start).
+    /// </summary>
+    /// <param name="path">Validated full path of the folder or <c>null</c>.</param>
+    /// <returns><c>true</c> if the folder can be used.</returns>
+    private static bool IsUsableSettingsFolder(string path)
+    {
+        if (path == null || IsLocalSettingsFolder(path))
+            return false;
+
+        if (Directory.Exists(Path.GetPathRoot(path)))
+            return true;
+
+        Log.Error($"The drive or network share of the settings folder is not available: {path}. Falling back to the next location.");
+
+        return false;
     }
 
     /// <summary>
@@ -207,6 +240,11 @@ public static class SettingsManager
     /// </summary>
     public static void Load()
     {
+        // Resolve the folder once for the session: if a network share becomes available (or unavailable) later, the
+        // settings are still saved where they were loaded from
+        _settingsFolderLocation = null;
+        _settingsFolderLocation = ResolveSettingsFolderLocation();
+
         var filePath = GetSettingsFilePath();
 
         // Check if the settings file exists

@@ -10,6 +10,8 @@ keywords: [NETworkManager, settings location, settings file, configuration stora
 
 Folder where the application settings are stored.
 
+If the drive or network share of a custom location (or the policy) is not available at startup, the default location is used until the next start.
+
 **Type**: `String`
 
 **Default**:
