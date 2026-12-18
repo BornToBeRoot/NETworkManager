@@ -48,9 +48,14 @@ public class SettingsSettingsViewModel : ViewModelBase
     }
 
     /// <summary>
-    ///     Indicates whether the settings location is managed by a system-wide policy.
+    ///     Indicates whether the settings location is managed by a system-wide policy (not if the policy path is invalid
+    ///     or not available and the next location is used).
     /// </summary>
-    public bool IsLocationManagedByPolicy => !string.IsNullOrWhiteSpace(PolicyManager.Current?.Settings_FolderLocation);
+    public bool IsLocationManagedByPolicy { get; } =
+        !string.IsNullOrWhiteSpace(PolicyManager.Current?.Settings_FolderLocation) &&
+        string.Equals(DirectoryHelper.ValidateFolderPath(PolicyManager.Current.Settings_FolderLocation, "Policy-provided",
+                nameof(PolicyInfo.Settings_FolderLocation), "next priority"), SettingsManager.GetSettingsFolderLocation(),
+            StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
     /// Gets or sets a value indicating whether the location has changed.

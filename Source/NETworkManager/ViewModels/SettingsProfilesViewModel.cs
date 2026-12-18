@@ -45,9 +45,13 @@ public class SettingsProfilesViewModel : ViewModelBase
     }
 
     /// <summary>
-    ///     Indicates whether the profiles location is managed by a system-wide policy.
+    ///     Indicates whether the profiles location is managed by a system-wide policy (not if the policy path is invalid
+    ///     and the next location is used).
     /// </summary>
-    public bool IsLocationManagedByPolicy => !string.IsNullOrWhiteSpace(PolicyManager.Current?.Profiles_FolderLocation);
+    public bool IsLocationManagedByPolicy { get; } =
+        !string.IsNullOrWhiteSpace(PolicyManager.Current?.Profiles_FolderLocation) &&
+        DirectoryHelper.ValidateFolderPath(PolicyManager.Current.Profiles_FolderLocation, "Policy-provided",
+            nameof(PolicyInfo.Profiles_FolderLocation), "next priority") != null;
 
     /// <summary>
     /// Gets or sets a value indicating whether the location has changed.

@@ -49,6 +49,7 @@ Release date: **xx.xx.2026**
 - The folder of the local settings (`%LocalAppData%\NETworkManager`) can no longer be selected as location of the settings, which crashed the application at every start.
 - A settings location on a network share or drive that isn't available at startup no longer crashes the application: the default location is used until the next start.
 - If the settings file is damaged, the settings are restored from the newest backup (with a note) instead of being reset.
+- An invalid settings or profiles location in the system-wide policies (which is ignored) no longer shows the location as managed by the administrator.
 - The backup created before an update also counts towards the maximum number of backups, so backups no longer pile up when daily backups are disabled.
 
 **Profiles**
