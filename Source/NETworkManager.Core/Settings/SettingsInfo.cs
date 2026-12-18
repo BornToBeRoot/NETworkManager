@@ -471,21 +471,6 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     }
 
-    [Obsolete("Use Network_CustomDNSServers instead.")]
-    [field: Obsolete("Use Network_CustomDNSServers instead.")]
-    public string Network_CustomDNSServer
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-            field = value;
-            OnPropertyChanged();
-        }
-    }
-
     public ObservableCollection<ServerConnectionInfo> Network_CustomDNSServers
     {
         get;
@@ -3048,21 +3033,6 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = [];
 
-    [Obsolete("Use DNSLookup_SelectedDNSServer_v2 instead.")]
-    [field: Obsolete("Use DNSLookup_SelectedDNSServer_v2 instead.")]
-    public DNSServerConnectionInfoProfile DNSLookup_SelectedDNSServer
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-            field = value;
-            OnPropertyChanged();
-        }
-    } = null;
-
     public string DNSLookup_SelectedDNSServer_v2
     {
         get;
@@ -4310,21 +4280,6 @@ public class SettingsInfo : INotifyPropertyChanged
             OnPropertyChanged();
         }
     } = [];
-
-    [Obsolete("Use SNMP_Timeout_v2 instead (seconds). Only read to migrate the value (milliseconds), 0 = migrated.")]
-    [field: Obsolete("Use SNMP_Timeout_v2 instead (seconds). Only read to migrate the value (milliseconds), 0 = migrated.")]
-    public int SNMP_Timeout
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-            field = value;
-            OnPropertyChanged();
-        }
-    }
 
     public int SNMP_Timeout_v2
     {
