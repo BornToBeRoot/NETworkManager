@@ -111,10 +111,6 @@ public partial class App
             return;
         }
 
-        // Reset settings (after loading them, the location of the profiles is kept)
-        if (CommandLineManager.Current.ResetSettings)
-            SettingsManager.Initialize();
-
         // Initialize localization (before the version check, its dialog is shown in the language of the settings)
         var localizationManager = LocalizationManager.GetInstance(SettingsManager.Current.Localization_CultureCode);
 
@@ -191,6 +187,11 @@ public partial class App
 
             return;
         }
+
+        // Reset settings (only in the instance that keeps running, otherwise the running instance writes its settings
+        // back; the location of the profiles is kept)
+        if (CommandLineManager.Current.ResetSettings)
+            SettingsManager.Initialize();
 
 
         // Setup background job
