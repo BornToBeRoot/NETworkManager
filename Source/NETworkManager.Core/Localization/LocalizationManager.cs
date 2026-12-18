@@ -19,7 +19,7 @@ public class LocalizationManager
     ///     Constant with the path to the flag images.
     /// </summary>
     private const string BaseFlagImageUri =
-        @"pack://application:,,,/NETworkManager.Core;component/Localization/Resources/Flags/";
+        @"pack://application:,,,/NETworkManager;component/Resources/Flags/";
 
     /// <summary>
     ///     Variable for the instance of the class.

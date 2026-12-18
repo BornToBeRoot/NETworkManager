@@ -88,6 +88,10 @@
     <ItemGroup>
         <Resource Include="NETworkManager.ico" />
         <Resource Include="SplashScreen.png" />
+        <!-- Flags of the languages (LocalizationManager): in the application, a Resource is only compiled into an
+             assembly with UseWPF (not in NETworkManager.Core) -->
+        <None Remove="Resources\Flags\*.png" />
+        <Resource Include="Resources\Flags\*.png" />
     </ItemGroup>
     <ItemGroup>
         <EmbeddedResource Include="Resources\Maps\world-map.json" />

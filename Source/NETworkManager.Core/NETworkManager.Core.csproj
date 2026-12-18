@@ -116,46 +116,6 @@
 
     <!-- Localization -->
     <ItemGroup>
-        <None Remove="Localization\Resources\Flags\cs-CZ.png" />
-        <None Remove="Localization\Resources\Flags\de-DE.png" />
-        <None Remove="Localization\Resources\Flags\en-US.png" />
-        <None Remove="Localization\Resources\Flags\es-ES.png" />
-        <None Remove="Localization\Resources\Flags\fr-FR.png" />
-        <None Remove="Localization\Resources\Flags\hu-HU.png" />
-        <None Remove="Localization\Resources\Flags\it-IT.png" />
-        <None Remove="Localization\Resources\Flags\ja-JP.png" />
-        <None Remove="Localization\Resources\Flags\ko-KR.png" />
-        <None Remove="Localization\Resources\Flags\lb-LU.png" />
-        <None Remove="Localization\Resources\Flags\nl-NL.png" />
-        <None Remove="Localization\Resources\Flags\pl-PL.png" />
-        <None Remove="Localization\Resources\Flags\pt-BR.png" />
-        <None Remove="Localization\Resources\Flags\ru-RU.png" />
-        <None Remove="Localization\Resources\Flags\sl-SI.png" />
-        <None Remove="Localization\Resources\Flags\uk-UA.png" />
-        <None Remove="Localization\Resources\Flags\zh-CN.png" />
-        <None Remove="Localization\Resources\Flags\zh-TW.png" />
-    </ItemGroup>
-    <ItemGroup>
-        <Resource Include="Localization\Resources\Flags\cs-CZ.png" />
-        <Resource Include="Localization\Resources\Flags\de-DE.png" />
-        <Resource Include="Localization\Resources\Flags\en-US.png" />
-        <Resource Include="Localization\Resources\Flags\es-ES.png" />
-        <Resource Include="Localization\Resources\Flags\fr-FR.png" />
-        <Resource Include="Localization\Resources\Flags\hu-HU.png" />
-        <Resource Include="Localization\Resources\Flags\it-IT.png" />
-        <Resource Include="Localization\Resources\Flags\ja-JP.png" />
-        <Resource Include="Localization\Resources\Flags\ko-KR.png" />
-        <Resource Include="Localization\Resources\Flags\lb-LU.png" />
-        <Resource Include="Localization\Resources\Flags\nl-NL.png" />
-        <Resource Include="Localization\Resources\Flags\pl-PL.png" />
-        <Resource Include="Localization\Resources\Flags\pt-BR.png" />
-        <Resource Include="Localization\Resources\Flags\ru-RU.png" />
-        <Resource Include="Localization\Resources\Flags\sl-SI.png" />
-        <Resource Include="Localization\Resources\Flags\uk-UA.png" />
-        <Resource Include="Localization\Resources\Flags\zh-CN.png" />
-        <Resource Include="Localization\Resources\Flags\zh-TW.png" />
-    </ItemGroup>
-    <ItemGroup>
         <Compile Update="Localization\Resources\StaticStrings.Designer.cs">
             <DesignTime>True</DesignTime>
             <AutoGen>True</AutoGen>
