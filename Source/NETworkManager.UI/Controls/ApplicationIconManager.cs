@@ -103,16 +103,12 @@ public static class ApplicationIconManager
                 canvas.Children.Add(new LucideIcon { Kind = LucideIconKind.RadioTower });
                 break;
             case ApplicationName.NeighborTable:
-#pragma warning disable CS0618
-            case ApplicationName.ARPTable:
-#pragma warning restore CS0618
                 canvas.Children.Add(new LucideIcon { Kind = LucideIconKind.Table });
                 break;
             case ApplicationName.Firewall:
                 canvas.Children.Add(new LucideIcon { Kind = LucideIconKind.BrickWallFire });
                 break;
             case ApplicationName.None:
-            case ApplicationName.AWSSessionManager:
             default:
                 canvas.Children.Add(new LucideIcon { Kind = LucideIconKind.Frown });
                 break;

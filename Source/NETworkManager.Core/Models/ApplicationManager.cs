@@ -26,9 +26,7 @@ public static class ApplicationManager
     /// <returns>IEnumerable with <see cref="ApplicationInfo" />.</returns>
     public static IEnumerable<ApplicationInfo> GetDefaultList()
     {
-#pragma warning disable CS0618
-        return [.. GetNames().Where(x => x != ApplicationName.None && x != ApplicationName.AWSSessionManager && x != ApplicationName.ARPTable && x != ApplicationName.DiscoveryProtocol).Select(name => new ApplicationInfo(name, true, name == ApplicationName.Dashboard))];
-#pragma warning restore CS0618
+        return [.. GetNames().Where(x => x != ApplicationName.None).Select(name => new ApplicationInfo(name, true, name == ApplicationName.Dashboard))];
     }
 
     /// <summary>
