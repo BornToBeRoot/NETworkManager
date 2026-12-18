@@ -5751,4 +5751,7 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
   <data name="SettingsRestoredFromBackupMessage" xml:space="preserve">
     <value>The settings file could not be read. The settings were restored from the backup of {0}.</value>
   </data>
+  <data name="FolderIsUsedForTheLocalSettingsMessage" xml:space="preserve">
+    <value>This folder is used for the local settings of the application. Select another folder.</value>
+  </data>
 </root>

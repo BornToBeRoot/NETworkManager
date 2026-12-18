@@ -82,7 +82,7 @@ public static class SettingsManager
                 nameof(PolicyInfo.Settings_FolderLocation),
                 "next priority");
 
-            if (validatedPath != null)
+            if (validatedPath != null && !IsLocalSettingsFolder(validatedPath))
                 return validatedPath;
         }
 
@@ -96,7 +96,7 @@ public static class SettingsManager
                 nameof(LocalSettingsInfo.Settings_FolderLocation),
                 "default location");
 
-            if (validatedPath != null)
+            if (validatedPath != null && !IsLocalSettingsFolder(validatedPath))
                 return validatedPath;
         }
 
@@ -105,6 +105,34 @@ public static class SettingsManager
             return GetPortableSettingsFolderLocation();
         else
             return GetDefaultSettingsFolderLocation();
+    }
+
+    /// <summary>
+    ///     Checks whether the path is the folder of the local settings (<see cref="LocalSettingsManager" />), which can't
+    ///     be used for the settings: both files are named Settings.json.
+    /// </summary>
+    /// <param name="path">Path of a folder (environment variables are expanded).</param>
+    /// <returns><c>true</c> if the path is the folder of the local settings.</returns>
+    public static bool IsLocalSettingsFolder(string path)
+    {
+        try
+        {
+            var fullPath = Path.TrimEndingDirectorySeparator(Path.GetFullPath(Environment.ExpandEnvironmentVariables(path)));
+
+            var localSettingsFolder = Path.TrimEndingDirectorySeparator(Path.GetFullPath(LocalSettingsManager.GetSettingsFolderLocation()));
+
+            if (!string.Equals(fullPath, localSettingsFolder, StringComparison.OrdinalIgnoreCase))
+                return false;
+
+            Log.Warn($"The folder of the local settings can't be used for the settings: {path}");
+
+            return true;
+        }
+        catch (Exception)
+        {
+            // Not a valid path, checked by the validation of the path
+            return false;
+        }
     }
 
     /// <summary>

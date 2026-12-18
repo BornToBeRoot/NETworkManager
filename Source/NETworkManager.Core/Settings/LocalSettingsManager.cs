@@ -48,7 +48,7 @@ public static class LocalSettingsManager
     ///     Method to get the path of the settings folder.
     /// </summary>
     /// <returns>Path to the settings folder.</returns>
-    private static string GetSettingsFolderLocation()
+    public static string GetSettingsFolderLocation()
     {
         return Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),

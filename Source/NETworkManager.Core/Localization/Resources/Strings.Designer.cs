@@ -5686,6 +5686,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to This folder is used for the local settings of the application. Select another folder..
+        /// </summary>
+        public static string FolderIsUsedForTheLocalSettingsMessage {
+            get {
+                return ResourceManager.GetString("FolderIsUsedForTheLocalSettingsMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Follow redirects.
         /// </summary>
         public static string FollowRedirects {
