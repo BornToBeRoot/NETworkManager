@@ -373,6 +373,23 @@ public static class SettingsManager
     #region Upgrade
 
     /// <summary>
+    ///     Last required release: the upgrade steps up to this version are removed, settings of older versions can't be
+    ///     upgraded (they have to be started with this version once).
+    /// </summary>
+    public static Version MinimumVersion { get; } = new(2026, 12, 18, 0);
+
+    /// <summary>
+    ///     Checks whether settings of the given version can be upgraded (or are up to date): the version is valid and not
+    ///     older than <see cref="MinimumVersion" />.
+    /// </summary>
+    /// <param name="version">Version of the settings (<see cref="SettingsInfo.Version" />).</param>
+    /// <returns><c>true</c> if the settings can be used.</returns>
+    public static bool IsUpgradeable(string version)
+    {
+        return Version.TryParse(version, out var parsedVersion) && parsedVersion >= MinimumVersion;
+    }
+
+    /// <summary>
     ///     Method to upgrade the settings.
     /// </summary>
     /// <param name="fromVersion">Previous used version.</param>
@@ -402,7 +419,7 @@ public static class SettingsManager
     /// <summary>
     ///     Method to apply changes for the latest version. Runs with every update until the next release: move its blocks
     ///     into a dated method UpgradeTo_<version> at the release (otherwise e.g. deleted default entries come back with
-    ///     every update).
+    ///     every update). Settings older than <see cref="MinimumVersion" /> are not upgraded.
     /// </summary>
     /// <param name="version">Latest version.</param>
     private static void UpgradeToLatest(Version version)

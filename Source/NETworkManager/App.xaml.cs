@@ -38,7 +38,7 @@ public partial class App
     private DispatcherTimer _dispatcherTimer;
     private Mutex _mutex;
 
-    private bool _singleInstanceClose;
+    private bool _closeWithoutSaving;
 
     public App()
     {
@@ -99,6 +99,34 @@ public partial class App
         if (CommandLineManager.Current.ResetSettings)
             SettingsManager.Initialize();
 
+        // Initialize localization (before the version check, its dialog is shown in the language of the settings)
+        var localizationManager = LocalizationManager.GetInstance(SettingsManager.Current.Localization_CultureCode);
+
+        Strings.Culture = localizationManager.Culture;
+
+        Log.Info(
+            $"Application localization culture has been set to {localizationManager.Current.Code} (Settings value is \"{SettingsManager.Current.Localization_CultureCode}\").");
+
+        // Settings older than the last required release can't be upgraded: reset them or close the application
+        if (!SettingsManager.IsUpgradeable(SettingsManager.Current.Version))
+        {
+            Log.Warn($"Settings version \"{SettingsManager.Current.Version}\" is older than {SettingsManager.MinimumVersion} and can't be upgraded.");
+
+            if (MessageBox.Show(
+                    string.Format(Strings.SettingsCannotBeUpgradedMessage, SettingsManager.Current.Version,
+                        SettingsManager.MinimumVersion), Strings.SettingsCannotBeUpgraded, MessageBoxButton.YesNo,
+                    MessageBoxImage.Warning) != MessageBoxResult.Yes)
+            {
+                _closeWithoutSaving = true;
+                Shutdown();
+
+                return;
+            }
+
+            // New settings, the daily backup of the new settings keeps a copy of the old file
+            SettingsManager.Initialize();
+        }
+
         // Upgrade settings if necessary
         var settingsVersion = Version.Parse(SettingsManager.Current.Version);
 
@@ -106,14 +134,6 @@ public partial class App
             SettingsManager.Upgrade(settingsVersion, AssemblyManager.Current.Version);
         else
             Log.Info($"Application settings are already on version {AssemblyManager.Current.Version}.");
-
-        // Initialize localization
-        var localizationManager = LocalizationManager.GetInstance(SettingsManager.Current.Localization_CultureCode);
-
-        Strings.Culture = localizationManager.Culture;
-
-        Log.Info(
-            $"Application localization culture has been set to {localizationManager.Current.Code} (Settings value is \"{SettingsManager.Current.Localization_CultureCode}\").");
 
         // Show help window
         if (CommandLineManager.Current.Help)
@@ -150,7 +170,7 @@ public partial class App
                 IntPtr.Zero);
 
             // Close the application                
-            _singleInstanceClose = true;
+            _closeWithoutSaving = true;
             Shutdown();
 
             return;
@@ -229,8 +249,9 @@ public partial class App
     {
         Log.Info("Exiting NETworkManager...");
 
-        // Save settings, when the application is normally closed
-        if (_singleInstanceClose || CommandLineManager.Current.Help)
+        // Save settings, when the application is normally closed (not as second instance, after the help or when the
+        // settings can't be upgraded)
+        if (_closeWithoutSaving || CommandLineManager.Current.Help)
             return;
 
         Log.Info("Stop background job, if it exists...");

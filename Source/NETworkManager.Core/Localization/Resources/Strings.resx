@@ -5728,4 +5728,14 @@ Do you want to close all hosts?</value>
   <data name="PreReleaseAvailableVersionX" xml:space="preserve">
     <value>Pre-release {0} is available. Click to open the download page.</value>
   </data>
+  <data name="SettingsCannotBeUpgraded" xml:space="preserve">
+    <value>Settings can't be upgraded</value>
+  </data>
+  <data name="SettingsCannotBeUpgradedMessage" xml:space="preserve">
+    <value>The settings are from version {0}. Settings of versions older than {1} can't be upgraded.
+
+To keep them, select No, start NETworkManager {1} once and then this version again.
+
+Reset the settings? A backup is kept. Otherwise the application is closed.</value>
+  </data>
 </root>

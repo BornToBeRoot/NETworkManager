@@ -19,6 +19,7 @@ Release date: **xx.xx.2026**
 
 ## Breaking Changes
 
+- Settings of versions older than `2026.12.18.0` can't be upgraded any more (they are reset, a backup is kept): update to `2026.12.18.0` first and start it once. If the setup of a newer version is already installed (the setup can't downgrade), start the [archive version of 2026.12.18.0](https://github.com/BornToBeRoot/NETworkManager/releases/tag/2026.12.18.0) once instead, it uses the same settings. Settings in the old `XML` format (before `2026.2.22.0`) are no longer converted.
 
 ## What's new?
 
