@@ -397,82 +397,17 @@ public static class SettingsManager
             Log.Info("Creating daily backup of settings...");
 
             // Create backup
-            Backup(GetSettingsFilePath(),
+            BackupHelper.Backup(GetSettingsFilePath(),
                 GetSettingsBackupFolderLocation(),
                 TimestampHelper.GetTimestampFilename(GetSettingsFileName()));
 
             // Cleanup old backups
-            CleanupBackups(GetSettingsBackupFolderLocation(),
+            BackupHelper.CleanupBackups(GetSettingsBackupFolderLocation(),
                 GetSettingsFileName(),
                 Current.Settings_MaximumNumberOfBackups);
 
             Current.LastBackup = currentDate;
         }
-    }
-
-    /// <summary>
-    /// Deletes older backup files in the specified folder to ensure that only the most recent backups, up to the
-    /// specified maximum, are retained.
-    /// </summary>
-    /// <remarks>This method removes the oldest backup files first, keeping only the most recent backups as
-    /// determined by the timestamp in the filename. It is intended to prevent excessive accumulation of backup files and manage
-    /// disk space usage.</remarks>
-    /// <param name="backupFolderPath">The full path to the directory containing the backup files to be managed. Cannot be null or empty.</param>
-    /// <param name="settingsFileName">The file name pattern used to identify backup files for cleanup.</param>
-    /// <param name="maxBackupFiles">The maximum number of backup files to retain. Must be greater than zero.</param>
-    private static void CleanupBackups(string backupFolderPath, string settingsFileName, int maxBackupFiles)
-    {
-        // Extract settings name without extension to match all backup files regardless of extension
-        // (e.g., "Settings" matches "2025-01-19_Settings.json", "2025-01-19_Settings.xml")
-        var settingsNameWithoutExtension = Path.GetFileNameWithoutExtension(settingsFileName);
-
-        // Get all backup files for settings (any extension) sorted by timestamp (newest first)
-        var backupFiles = Directory.GetFiles(backupFolderPath)
-            .Where(f =>
-            {
-                var fileName = Path.GetFileName(f);
-
-                // Check if it's a timestamped backup and contains the settings name
-                return TimestampHelper.IsTimestampedFilename(fileName) &&
-                       fileName.Contains($"_{settingsNameWithoutExtension}.");
-            })
-            .OrderByDescending(f => TimestampHelper.ExtractTimestampFromFilename(Path.GetFileName(f)))
-            .ToList();
-
-        if (backupFiles.Count > maxBackupFiles)
-            Log.Info($"Cleaning up old backup files for {settingsNameWithoutExtension}... Found {backupFiles.Count} backups, keeping the most recent {maxBackupFiles}.");
-
-        // Delete oldest backups until the maximum number is reached
-        while (backupFiles.Count > maxBackupFiles)
-        {
-            var fileToDelete = backupFiles.Last();
-
-            File.Delete(fileToDelete);
-
-            backupFiles.RemoveAt(backupFiles.Count - 1);
-
-            Log.Info($"Backup deleted: {fileToDelete}");
-        }
-    }
-
-    /// <summary>
-    /// Creates a backup of the specified settings file in the given backup folder with the provided backup file name.
-    /// </summary>
-    /// <param name="filePath">The full path to the settings file to back up. Cannot be null or empty.</param>
-    /// <param name="backupFolderPath">The directory path where the backup file will be stored. If the directory does not exist, it will be created.</param>
-    /// <param name="backupFileName">The name to use for the backup file within the backup folder. Cannot be null or empty.</param>
-    private static void Backup(string filePath, string backupFolderPath, string backupFileName)
-    {
-        // Create the backup directory if it does not exist
-        Directory.CreateDirectory(backupFolderPath);
-
-        // Create the backup file path
-        var backupFilePath = Path.Combine(backupFolderPath, backupFileName);
-
-        // Copy the current settings file to the backup location
-        File.Copy(filePath, backupFilePath, true);
-
-        Log.Info($"Backup created: {backupFilePath}");
     }
 
     /// <summary>
@@ -506,11 +441,11 @@ public static class SettingsManager
     {
         Save();
 
-        Backup(GetSettingsFilePath(),
+        BackupHelper.Backup(GetSettingsFilePath(),
             GetSettingsBackupFolderLocation(),
             TimestampHelper.GetTimestampFilename(GetSettingsFileName()));
 
-        CleanupBackups(GetSettingsBackupFolderLocation(),
+        BackupHelper.CleanupBackups(GetSettingsBackupFolderLocation(),
             GetSettingsFileName(),
             Current.Settings_MaximumNumberOfBackups);
     }
@@ -644,12 +579,12 @@ public static class SettingsManager
         // Create backup (a failing backup doesn't prevent the upgrade)
         try
         {
-            Backup(GetSettingsFilePath(),
+            BackupHelper.Backup(GetSettingsFilePath(),
                 GetSettingsBackupFolderLocation(),
                 TimestampHelper.GetTimestampFilename(GetSettingsFileName()));
 
             // Cleanup old backups (also if daily backups are disabled, otherwise every update adds one)
-            CleanupBackups(GetSettingsBackupFolderLocation(),
+            BackupHelper.CleanupBackups(GetSettingsBackupFolderLocation(),
                 GetSettingsFileName(),
                 Current.Settings_MaximumNumberOfBackups);
         }
