@@ -135,8 +135,32 @@
   <data name="ARP" xml:space="preserve">
     <value>ARP</value>
   </data>
-  <data name="ARPTable" xml:space="preserve">
-    <value>جدول ARP</value>
+  <data name="NeighborTable" xml:space="preserve">
+    <value>Neighbor Table</value>
+  </data>
+  <data name="NeighborTableAdminMessage" xml:space="preserve">
+    <value>Read-only mode. Modifying the neighbor table requires elevated rights!</value>
+  </data>
+  <data name="NeighborState_Unreachable" xml:space="preserve">
+    <value>Unreachable</value>
+  </data>
+  <data name="NeighborState_Incomplete" xml:space="preserve">
+    <value>Incomplete</value>
+  </data>
+  <data name="NeighborState_Probe" xml:space="preserve">
+    <value>Probe</value>
+  </data>
+  <data name="NeighborState_Delay" xml:space="preserve">
+    <value>Delay</value>
+  </data>
+  <data name="NeighborState_Stale" xml:space="preserve">
+    <value>Stale</value>
+  </data>
+  <data name="NeighborState_Reachable" xml:space="preserve">
+    <value>Reachable</value>
+  </data>
+  <data name="NeighborState_Permanent" xml:space="preserve">
+    <value>Permanent</value>
   </data>
   <data name="Authentication" xml:space="preserve">
     <value>احراز هویت</value>
@@ -194,6 +218,9 @@
   </data>
   <data name="DontFragment" xml:space="preserve">
     <value>تکه تکه نکنید</value>
+  </data>
+  <data name="Down" xml:space="preserve">
+    <value>Down</value>
   </data>
   <data name="EditGroup" xml:space="preserve">
     <value>ویرایش گروه</value>
@@ -270,11 +297,23 @@
   <data name="NetworkInterface" xml:space="preserve">
     <value>رابط شبکه</value>
   </data>
+  <data name="NetworkInterfaceConfigurationAppliedSuccessfully" xml:space="preserve">
+    <value>Configuration applied</value>
+  </data>
+  <data name="NetworkInterfaceConfigureAdminMessage" xml:space="preserve">
+    <value>Configuring the network interface requires elevated rights (administrator or member of the "Network Configuration Operators" group)!</value>
+  </data>
   <data name="NewTab" xml:space="preserve">
     <value>سربرگ جدید</value>
   </data>
+  <data name="Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
   <data name="OUI" xml:space="preserve">
     <value>OUI</value>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>Options</value>
   </data>
   <data name="Ping" xml:space="preserve">
     <value>پینگ</value>
@@ -405,6 +444,18 @@
   <data name="Description" xml:space="preserve">
     <value>توضیحات</value>
   </data>
+  <data name="Placeholder" xml:space="preserve">
+    <value>Placeholder</value>
+  </data>
+  <data name="HelpMessage_CustomCommandFilePath" xml:space="preserve">
+    <value>Path to the file or executable to run. The following placeholders can be used:</value>
+  </data>
+  <data name="HelpMessage_CustomCommandArguments" xml:space="preserve">
+    <value>Arguments passed to the file or executable. The following placeholders can be used:</value>
+  </data>
+  <data name="HelpMessage_ProfileHostPlaceholder" xml:space="preserve">
+    <value>The following placeholder can be used:</value>
+  </data>
   <data name="DHCPEnabled" xml:space="preserve">
     <value>DHCP فعال</value>
   </data>
@@ -444,6 +495,30 @@
   <data name="IPv4Address" xml:space="preserve">
     <value>نشانی IPv4</value>
   </data>
+  <data name="IPv4AddressAddedSuccessfully" xml:space="preserve">
+    <value>IPv4 address added</value>
+  </data>
+  <data name="IPv4AddressRemovedSuccessfully" xml:space="preserve">
+    <value>IPv4 address removed</value>
+  </data>
+  <data name="IPv4AddressReleasedAndRenewedSuccessfully" xml:space="preserve">
+    <value>IPv4 address released and renewed</value>
+  </data>
+  <data name="IPv4AddressReleasedSuccessfully" xml:space="preserve">
+    <value>IPv4 address released</value>
+  </data>
+  <data name="IPv4AddressRenewedSuccessfully" xml:space="preserve">
+    <value>IPv4 address renewed</value>
+  </data>
+  <data name="IPv6AddressReleasedAndRenewedSuccessfully" xml:space="preserve">
+    <value>IPv6 address released and renewed</value>
+  </data>
+  <data name="IPv6AddressReleasedSuccessfully" xml:space="preserve">
+    <value>IPv6 address released</value>
+  </data>
+  <data name="IPv6AddressRenewedSuccessfully" xml:space="preserve">
+    <value>IPv6 address renewed</value>
+  </data>
   <data name="IPv4DefaultGateway" xml:space="preserve">
     <value>دروازه-پیش فرض-IPv4</value>
   </data>
@@ -458,6 +533,18 @@
   </data>
   <data name="IPv6DefaultGateway" xml:space="preserve">
     <value>دروازه-پیش فرض-IPv6</value>
+  </data>
+  <data name="Map" xml:space="preserve">
+    <value>Map</value>
+  </data>
+  <data name="PlusXMore" xml:space="preserve">
+    <value>(+{0} more)</value>
+  </data>
+  <data name="ScrollToZoomDragToPan" xml:space="preserve">
+    <value>Scroll = Zoom, Drag = Pan</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Unknown</value>
   </data>
   <data name="Maximum" xml:space="preserve">
     <value>بیشینه</value>
@@ -629,6 +716,9 @@
   </data>
   <data name="CapsLockIsEnabled" xml:space="preserve">
     <value>Caps lock is enabled!</value>
+  </data>
+  <data name="ChartTimeInSeconds" xml:space="preserve">
+    <value>Chart time (seconds)</value>
   </data>
   <data name="CheckForUpdatesAtStartup" xml:space="preserve">
     <value>Check for updates at startup</value>
@@ -826,6 +916,9 @@ Create one...</value>
   <data name="OID" xml:space="preserve">
     <value>OID</value>
   </data>
+  <data name="OnlyCsvFilesAllowed" xml:space="preserve">
+    <value>Only CSV files are allowed!</value>
+  </data>
   <data name="RemoteDesktopKeyboardHookMode_OnTheRemoteComputer" xml:space="preserve">
     <value>On the remote computer</value>
   </data>
@@ -834,6 +927,9 @@ Create one...</value>
   </data>
   <data name="Open" xml:space="preserve">
     <value>Open</value>
+  </data>
+  <data name="OpenPorts" xml:space="preserve">
+    <value>Open ports</value>
   </data>
   <data name="OpenLicense" xml:space="preserve">
     <value>Open license</value>
@@ -947,9 +1043,6 @@ Profile files are not affected!</value>
   <data name="ShowClosedPorts" xml:space="preserve">
     <value>Show closed ports</value>
   </data>
-  <data name="ShowOnlyMostCommonQueryTypes" xml:space="preserve">
-    <value>Show only most common query types</value>
-  </data>
   <data name="ShowUnreachableIPAddressesAndPorts" xml:space="preserve">
     <value>Show unreachable IP addresses and ports</value>
   </data>
@@ -1004,6 +1097,9 @@ Profile files are not affected!</value>
   <data name="UntrayBringWindowToForeground" xml:space="preserve">
     <value>Untray / Bring window to foreground</value>
   </data>
+  <data name="Up" xml:space="preserve">
+    <value>Up</value>
+  </data>
   <data name="URL" xml:space="preserve">
     <value>URL</value>
   </data>
@@ -1055,6 +1151,43 @@ Profile files are not affected!</value>
   <data name="Change" xml:space="preserve">
     <value>Change</value>
   </data>
+  <data name="SinceLastScan" xml:space="preserve">
+    <value>Since last scan</value>
+    <comment>Column header (IP Scanner, Port Scanner): what changed since the last scan, e.g. "New", "Gone".</comment>
+  </data>
+  <data name="HostChange_New" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="HostChange_Gone" xml:space="preserve">
+    <value>Gone</value>
+  </data>
+  <data name="HostChange_MACChanged" xml:space="preserve">
+    <value>MAC changed</value>
+  </data>
+  <data name="XNew" xml:space="preserve">
+    <value>{0} New</value>
+  </data>
+  <data name="XGone" xml:space="preserve">
+    <value>{0} Gone</value>
+  </data>
+  <data name="XMACChanged" xml:space="preserve">
+    <value>{0} MAC changed</value>
+  </data>
+  <data name="PreviousMACAddressX" xml:space="preserve">
+    <value>Previous MAC address: {0}</value>
+  </data>
+  <data name="PortChange_Opened" xml:space="preserve">
+    <value>Now open</value>
+  </data>
+  <data name="PortChange_Closed" xml:space="preserve">
+    <value>No longer open</value>
+  </data>
+  <data name="XNowOpen" xml:space="preserve">
+    <value>{0} Now open</value>
+  </data>
+  <data name="XNoLongerOpen" xml:space="preserve">
+    <value>{0} No longer open</value>
+  </data>
   <data name="ChangeMasterPasswordDots" xml:space="preserve">
     <value>Change Master Password...</value>
   </data>
@@ -1084,6 +1217,9 @@ Profile files are not affected!</value>
   </data>
   <data name="FlushDNSCache" xml:space="preserve">
     <value>Flush DNS cache</value>
+  </data>
+  <data name="FlushDNSCacheSuccessfully" xml:space="preserve">
+    <value>DNS cache flushed</value>
   </data>
   <data name="HelpMessage_ParameterHelp" xml:space="preserve">
     <value>Displays this dialog.</value>
@@ -1129,6 +1265,9 @@ Profile files are not affected!</value>
   </data>
   <data name="Overwrite" xml:space="preserve">
     <value>Overwrite</value>
+  </data>
+  <data name="Parse" xml:space="preserve">
+    <value>Parse</value>
   </data>
   <data name="Paste" xml:space="preserve">
     <value>Paste</value>
@@ -1226,6 +1365,9 @@ Profile files are not affected!</value>
   <data name="EnterValidOID" xml:space="preserve">
     <value>Enter a valid OID!</value>
   </data>
+  <data name="EnterValidPortOrPortProfile" xml:space="preserve">
+    <value>Enter a valid port (1 - 65535) or port profile!</value>
+  </data>
   <data name="EnterValidPortOrPortRange" xml:space="preserve">
     <value>Enter a valid port and/or port range (1 - 65535)!</value>
   </data>
@@ -1250,6 +1392,12 @@ Profile files are not affected!</value>
   <data name="IPStatus_DestinationPortUnreachable" xml:space="preserve">
     <value>Destination port unreachable.</value>
   </data>
+  <data name="IPStatus_DestinationProtocolUnreachable" xml:space="preserve">
+    <value>Destination protocol unreachable.</value>
+  </data>
+  <data name="IPStatus_DestinationUnreachable" xml:space="preserve">
+    <value>Destination unreachable.</value>
+  </data>
   <data name="IPStatus_Success" xml:space="preserve">
     <value>Success</value>
   </data>
@@ -1261,6 +1409,9 @@ Profile files are not affected!</value>
   </data>
   <data name="Lime" xml:space="preserve">
     <value>Lime</value>
+  </data>
+  <data name="Live" xml:space="preserve">
+    <value>Live</value>
   </data>
   <data name="OnlyNumbersCanBeEntered" xml:space="preserve">
     <value>Only numbers can be entered!</value>
@@ -1478,6 +1629,9 @@ Profile files are not affected!</value>
   <data name="EnterValidDomain" xml:space="preserve">
     <value>Enter a valid domain (e.g., "example.com")!</value>
   </data>
+  <data name="EnterValidUsername" xml:space="preserve">
+    <value>Enter a valid Windows username (e.g., "user", "DOMAIN\user" or "user@domain.com")!</value>
+  </data>
   <data name="WhoisServerNotFoundForTheDomain" xml:space="preserve">
     <value>Whois server not found for the domain: "{0}"</value>
   </data>
@@ -1571,6 +1725,9 @@ Profile files are not affected!</value>
   <data name="MaxPortThreads" xml:space="preserve">
     <value>Max. concurrent port threads</value>
   </data>
+  <data name="MaxWindowsThreads" xml:space="preserve">
+    <value>Max. concurrent Windows host information threads</value>
+  </data>
   <data name="PowerShell" xml:space="preserve">
     <value>PowerShell</value>
   </data>
@@ -1662,13 +1819,13 @@ URL: https://api.ipify.org and https://api6.ipify.org</value>
   <data name="ExternalServices" xml:space="preserve">
     <value>External services</value>
   </data>
-  <data name="ToolTip_StarForkProjectOnGitHub" xml:space="preserve">
+  <data name="StarForkProjectOnGitHub" xml:space="preserve">
     <value>Star/Fork the Project on GitHub.</value>
   </data>
-  <data name="ToolTip_HelpTranslateOnTransifex" xml:space="preserve">
+  <data name="HelpTranslateOnTransifex" xml:space="preserve">
     <value>Help translate the project on Transifex.</value>
   </data>
-  <data name="ToolTip_ContactOrContactMeViaX" xml:space="preserve">
+  <data name="ContactOrContactMeViaX" xml:space="preserve">
     <value>Follow or contact me via X.</value>
   </data>
   <data name="Connection" xml:space="preserve">
@@ -1761,6 +1918,12 @@ URL: https://api.ipify.org and https://api6.ipify.org</value>
   <data name="VisualStyles" xml:space="preserve">
     <value>Visual styles</value>
   </data>
+  <data name="ViewOnly" xml:space="preserve">
+    <value>View only</value>
+  </data>
+  <data name="ViewOnlyDescription" xml:space="preserve">
+    <value>Block keyboard and mouse input to the remote session</value>
+  </data>
   <data name="RemoteAudio" xml:space="preserve">
     <value>Remote audio</value>
   </data>
@@ -1806,14 +1969,20 @@ URL: https://api.ipify.org and https://api6.ipify.org</value>
   <data name="Program" xml:space="preserve">
     <value>Program</value>
   </data>
+  <data name="Private" xml:space="preserve">
+    <value>Private</value>
+  </data>
+  <data name="Public" xml:space="preserve">
+    <value>Public</value>
+  </data>
   <data name="DeleteCustomCommandMessage" xml:space="preserve">
     <value>The selected custom command will be deleted permanently.</value>
   </data>
-  <data name="HelpMessage_CustomCommandVariables" xml:space="preserve">
-    <value>The following variables are available:
-
-$$ipaddress$$	--&gt;	IP adresse
-$$hostname$$	--&gt;	Hostname</value>
+  <data name="DeleteCustomCommands" xml:space="preserve">
+    <value>Delete custom commands</value>
+  </data>
+  <data name="DeleteCustomCommandsMessage" xml:space="preserve">
+    <value>The selected custom commands will be deleted permanently.</value>
   </data>
   <data name="Restart" xml:space="preserve">
     <value>Restart</value>
@@ -1823,6 +1992,21 @@ $$hostname$$	--&gt;	Hostname</value>
   </data>
   <data name="CtrlAltDel" xml:space="preserve">
     <value>Ctrl+Alt+Del</value>
+  </data>
+  <data name="TaskManager" xml:space="preserve">
+    <value>Task Manager (Ctrl+Shift+Esc)</value>
+  </data>
+  <data name="Lock" xml:space="preserve">
+    <value>Lock (Win+L)</value>
+  </data>
+  <data name="ShowDesktop" xml:space="preserve">
+    <value>Show Desktop (Win+D)</value>
+  </data>
+  <data name="Explorer" xml:space="preserve">
+    <value>Explorer (Win+E)</value>
+  </data>
+  <data name="RunDialog" xml:space="preserve">
+    <value>Run dialog (Win+R)</value>
   </data>
   <data name="KeyboardShortcuts" xml:space="preserve">
     <value>Keyboard shortcuts</value>
@@ -1875,6 +2059,9 @@ $$hostname$$	--&gt;	Hostname</value>
   <data name="Channel" xml:space="preserve">
     <value>Channel</value>
   </data>
+  <data name="ChannelWidth" xml:space="preserve">
+    <value>Channel width</value>
+  </data>
   <data name="GHz2dot4" xml:space="preserve">
     <value>2.4 GHz</value>
   </data>
@@ -1893,9 +2080,6 @@ $$hostname$$	--&gt;	Hostname</value>
   <data name="Retries" xml:space="preserve">
     <value>تلاش ها</value>
   </data>
-  <data name="UseCache" xml:space="preserve">
-    <value>از میانگیر استفاده کن</value>
-  </data>
   <data name="UseOnlyTCP" xml:space="preserve">
     <value>فقط از TCP استفاده کن</value>
   </data>
@@ -1908,7 +2092,7 @@ $$hostname$$	--&gt;	Hostname</value>
   <data name="TimeoutS" xml:space="preserve">
     <value>مهلت زمانی (ث)</value>
   </data>
-  <data name="ToolTip_ReportIssueOrCreateFeatureRequest" xml:space="preserve">
+  <data name="ReportIssueOrCreateFeatureRequest" xml:space="preserve">
     <value>Report an issue or create a feature request.</value>
   </data>
   <data name="BeaconInterval" xml:space="preserve">
@@ -1941,11 +2125,38 @@ $$hostname$$	--&gt;	Hostname</value>
   <data name="Pause" xml:space="preserve">
     <value>مکث</value>
   </data>
+  <data name="Paused" xml:space="preserve">
+    <value>Paused</value>
+  </data>
   <data name="Resume" xml:space="preserve">
     <value>ادامه</value>
   </data>
   <data name="CouldNotResolveIPAddressFor" xml:space="preserve">
     <value>عدم امکان بازیابی نشانی IP برای:"{0}"</value>
+  </data>
+  <data name="PingMonitorNotification" xml:space="preserve">
+    <value>Notification</value>
+  </data>
+  <data name="ShowNotificationPopupOnStatusChange" xml:space="preserve">
+    <value>Show notification popup on status change</value>
+  </data>
+  <data name="PlaySoundOnStatusChange" xml:space="preserve">
+    <value>Play sound on status change</value>
+  </data>
+  <data name="NotificationSuccessThreshold" xml:space="preserve">
+    <value>Success threshold</value>
+  </data>
+  <data name="HelpMessage_NotificationSuccessThreshold" xml:space="preserve">
+    <value>Number of consecutive successful pings required before a host is shown as up (status icon, group counters) and a "Host is up" notification is shown. Higher values reduce noise from flapping hosts.</value>
+  </data>
+  <data name="NotificationFailureThreshold" xml:space="preserve">
+    <value>Failure threshold</value>
+  </data>
+  <data name="HelpMessage_NotificationFailureThreshold" xml:space="preserve">
+    <value>Number of consecutive failed pings (timeouts) required before a host is shown as down (status icon, group counters) and a "Host is down" notification is shown. Higher values reduce noise from flapping hosts.</value>
+  </data>
+  <data name="NotificationDurationInSeconds" xml:space="preserve">
+    <value>Display duration (seconds)</value>
   </data>
   <data name="LocationCannotBeChangedInThePortableVersion" xml:space="preserve">
     <value>موقعیت در نسخه قابل جابجایی نمی تواند تغییر کند!</value>
@@ -1953,7 +2164,7 @@ $$hostname$$	--&gt;	Hostname</value>
   <data name="IsEncrypted" xml:space="preserve">
     <value>آیا رمزنگاری شده</value>
   </data>
-  <data name="ToolTip_OpenTheDocumentation" xml:space="preserve">
+  <data name="OpenTheDocumentation" xml:space="preserve">
     <value>Open the documentation.</value>
   </data>
   <data name="ExampleProfileFileName" xml:space="preserve">
@@ -2016,22 +2227,22 @@ $$hostname$$	--&gt;	Hostname</value>
   <data name="CaptureNetworkPacketsToViewLLDPorCDPInformation" xml:space="preserve">
     <value>Capture network packets to view LLDP or CDP information!</value>
   </data>
-  <data name="NoDiscoveryProtocolPackagesReceived" xml:space="preserve">
-    <value>No discovery protocol packages received!</value>
+  <data name="NoLLDPOrCDPPacketsReceived" xml:space="preserve">
+    <value>No LLDP or CDP packets received!</value>
   </data>
   <data name="CapturingNetworkPackagesDots" xml:space="preserve">
     <value>Capturing network packages...</value>
   </data>
-  <data name="DiscoveryProtocol" xml:space="preserve">
-    <value>Discovery Protocol</value>
+  <data name="LLDPCDPCapture" xml:space="preserve">
+    <value>LLDP / CDP Capture</value>
   </data>
-  <data name="DiscoveryProtocol_Cdp" xml:space="preserve">
+  <data name="LLDPCDPProtocol_Cdp" xml:space="preserve">
     <value>CDP</value>
   </data>
-  <data name="DiscoveryProtocol_Lldp" xml:space="preserve">
+  <data name="LLDPCDPProtocol_Lldp" xml:space="preserve">
     <value>LLDP</value>
   </data>
-  <data name="DiscoveryProtocol_LldpCdp" xml:space="preserve">
+  <data name="LLDPCDPProtocol_LldpCdp" xml:space="preserve">
     <value>LLDP / CDP</value>
   </data>
   <data name="XXSecondsRemainingDots" xml:space="preserve">
@@ -2061,8 +2272,8 @@ $$hostname$$	--&gt;	Hostname</value>
   <data name="MicrosoftWindowsSDKContractsIsNotAvailable" xml:space="preserve">
     <value>Microsoft.Windows.SDK.Contracts is required for this feature but not available on this system (e.g. on Windows Server).</value>
   </data>
-  <data name="ApplicationName_ARPTable" xml:space="preserve">
-    <value>ARP Table</value>
+  <data name="ApplicationName_NeighborTable" xml:space="preserve">
+    <value>Neighbor Table</value>
   </data>
   <data name="ApplicationName_Connections" xml:space="preserve">
     <value>Connections</value>
@@ -2070,8 +2281,8 @@ $$hostname$$	--&gt;	Hostname</value>
   <data name="ApplicationName_Dashboard" xml:space="preserve">
     <value>Dashboard</value>
   </data>
-  <data name="ApplicationName_DiscoveryProtocol" xml:space="preserve">
-    <value>Discovery Protocol</value>
+  <data name="ApplicationName_LLDPCDPCapture" xml:space="preserve">
+    <value>LLDP / CDP Capture</value>
   </data>
   <data name="ApplicationName_DNSLookup" xml:space="preserve">
     <value>DNS Lookup</value>
@@ -2304,11 +2515,11 @@ $$hostname$$	--&gt;	Hostname</value>
   <data name="DeletePortProfileMessage" xml:space="preserve">
     <value>The selected port profile will be deleted permanently.</value>
   </data>
-  <data name="SelectPortProfile" xml:space="preserve">
-    <value>Select port profile</value>
+  <data name="DeletePortProfiles" xml:space="preserve">
+    <value>Delete port profiles</value>
   </data>
-  <data name="OpenPortProfilesDots" xml:space="preserve">
-    <value>Open port profiles...</value>
+  <data name="DeletePortProfilesMessage" xml:space="preserve">
+    <value>The selected port profiles will be deleted permanently.</value>
   </data>
   <data name="ShowSplashScreenOnStart" xml:space="preserve">
     <value>Show SplashScreen on start</value>
@@ -2409,12 +2620,6 @@ Error message:
   <data name="Library_LiveCharts_Description" xml:space="preserve">
     <value>Simple, flexible, interactive &amp; powerful charts, maps and gauges for .Net</value>
   </data>
-  <data name="Library_LoadingIndicatorsWPF_Description" xml:space="preserve">
-    <value>A collection of loading indicators for WPF</value>
-  </data>
-  <data name="Library_MahAppsMetroIconPacks_Description" xml:space="preserve">
-    <value>Some awesome icons for WPF and UWP all together...</value>
-  </data>
   <data name="Library_MahAppsMetro_Description" xml:space="preserve">
     <value>A toolkit for creating Metro / Modern UI styled WPF apps.</value>
   </data>
@@ -2436,6 +2641,9 @@ Error message:
   <data name="Resource_ListTLD_Description" xml:space="preserve">
     <value>List of Top-Level-Domains from iana.org, which is used to query whois servers of the TLD from whois.iana.org via port 43</value>
   </data>
+  <data name="Resource_NaturalEarth_Description" xml:space="preserve">
+    <value>GeoJSON conversion of Natural Earth vector map data (CC0-1.0).</value>
+  </data>
   <data name="Resource_OUI_Description" xml:space="preserve">
     <value>OUI data from ieee.org.</value>
   </data>
@@ -2450,9 +2658,6 @@ Error message:
   </data>
   <data name="License_MITLicense" xml:space="preserve">
     <value>MIT License</value>
-  </data>
-  <data name="License_Unlicense" xml:space="preserve">
-    <value>Unlicense</value>
   </data>
   <data name="Library_CsWinRT_Description" xml:space="preserve">
     <value>C#/WinRT provides packaged WinRT projection support for the C# language.</value>
@@ -2479,9 +2684,6 @@ Enable profile file encryption in Settings&gt;Profile to store credentials secur
   </data>
   <data name="ICMPv6" xml:space="preserve">
     <value>ICMPv6</value>
-  </data>
-  <data name="CheckIsDisabled" xml:space="preserve">
-    <value>Check is disabled!</value>
   </data>
   <data name="EnterValidIPv6Address" xml:space="preserve">
     <value>Enter a valid IPv6 address!</value>
@@ -2512,6 +2714,9 @@ Enable profile file encryption in Settings&gt;Profile to store credentials secur
   </data>
   <data name="DeviceDescription" xml:space="preserve">
     <value>Device description</value>
+  </data>
+  <data name="PortClosed" xml:space="preserve">
+    <value>Port closed</value>
   </data>
   <data name="PortDescription" xml:space="preserve">
     <value>Port description</value>
@@ -2764,22 +2969,6 @@ If the option is disabled again, the values are no longer modified. However, the
   </data>
   <data name="PingStatus" xml:space="preserve">
     <value>وضعیت پینگ</value>
-  </data>
-  <data name="ThreadPoolAdditionalMinThreads" xml:space="preserve">
-    <value>ThreadPool additional min. threads</value>
-  </data>
-  <data name="HelpMessage_ThreadPoolAdditionalMinThreads" xml:space="preserve">
-    <value>این پیکربندی کمینه تعداد نخ هایی که در استخر نخ برنامه بر حسب تقاضا ایجاد می شوند را مشخص می کند. این می تواند باعث بهبود راندمان گردد به عنوان مثال پویشگر IP یا پویشگر درگاه.
-
-این مقدار به مقدار پیش فرض کمینه نخ ها (تعداد نخ های پردازشگر مرکزی) اضافه می گردد. مقدار 0 پیکربندی پیش فرض را تغییری نمی دهد. اگر مقدار بیشتر از بیشنه پیش فرض نخ های استخر نخ ها باشد ، این مقدار امورد استفاده قرار میگیرد.
-
-اگر مقدار بسیار بالا باشد، مشکلات راندمان پیش می آید.
-
-تغییرات در این مقدار بعد از راه اندازی مجدد برنامه اثر خواهند گذاشت. اینکه آیا مقدار با موفقیت تنظیم شده است را می توان در فایل گزارش زیر مشاهده کرد.
- %LocalAppData%\NETworkManager\NETworkManager.log</value>
-  </data>
-  <data name="MaxThreadsOnlyGoToSettingsGeneralGeneral" xml:space="preserve">
-    <value>These settings only change the maximum number of concurrently executed threads per host/port scan. Go to Settings &gt; General &gt; General to adjust the (min) threads of the application.</value>
   </data>
   <data name="PortStatus" xml:space="preserve">
     <value>Port status</value>
@@ -3108,6 +3297,9 @@ If the option is disabled again, the values are no longer modified. However, the
   <data name="CheckIPGeolocation" xml:space="preserve">
     <value>Check IP geolocation</value>
   </data>
+  <data name="ShowMap" xml:space="preserve">
+    <value>Show map</value>
+  </data>
   <data name="HelpMessage_CheckDNSResolver" xml:space="preserve">
     <value>The DNS resolver is determined via ip-api.com.
 
@@ -3130,10 +3322,6 @@ URL: http://ip-api.com/</value>
   <data name="CheckNetworkConnectionTryAgainMessage" xml:space="preserve">
     <value>Check your network connection and try again in a few seconds.</value>
   </data>
-  <data name="IPApiRateLimitMessage" xml:space="preserve">
-    <value>ip-api.com rate limit reached (too many requests from your network)!
-Try again in a few seconds.</value>
-  </data>
   <data name="HTTPStatusCode" xml:space="preserve">
     <value>HTTP status code</value>
   </data>
@@ -3152,16 +3340,7 @@ Try again in a few seconds.</value>
   <data name="ProfileGroup_Application" xml:space="preserve">
     <value>Application</value>
   </data>
-  <data name="HelpMessage_ExperimentalFeatures" xml:space="preserve">
-    <value>Enable experimental features to test new functions. These are not yet complete, contain bugs, can crash the application and may change again until release.</value>
-  </data>
-  <data name="ExperimentalFeatures" xml:space="preserve">
-    <value>Experimental features</value>
-  </data>
-  <data name="Experimental" xml:space="preserve">
-    <value>Experimental</value>
-  </data>
-  <data name="Watermark_RunCommand" xml:space="preserve">
+  <data name="RunCommandDots" xml:space="preserve">
     <value>Run command...</value>
   </data>
   <data name="ApplicationName_IPGeolocation" xml:space="preserve">
@@ -3245,11 +3424,11 @@ Try again in a few seconds.</value>
   <data name="ExpandHostView" xml:space="preserve">
     <value>Expand host view</value>
   </data>
+  <data name="ExpandMapView" xml:space="preserve">
+    <value>Expand map view</value>
+  </data>
   <data name="CannotSetHostWhileRunningMessage" xml:space="preserve">
     <value>Host cannot be set while other hosts are being added. Please wait until the process is complete and try again.</value>
-  </data>
-  <data name="Watermark_RunCommandWithHotKey" xml:space="preserve">
-    <value>Run command... (Ctrl+Shift+P)</value>
   </data>
   <data name="RemoteHostname" xml:space="preserve">
     <value>Remote hostname</value>
@@ -3269,8 +3448,8 @@ Try again in a few seconds.</value>
   <data name="ComputerName" xml:space="preserve">
     <value>Computer name</value>
   </data>
-  <data name="GroupDomainName" xml:space="preserve">
-    <value>Group / domain name</value>
+  <data name="GroupDomain" xml:space="preserve">
+    <value>Group / domain</value>
   </data>
   <data name="ScanForNetBIOS" xml:space="preserve">
     <value>Scan for NetBIOS</value>
@@ -3281,7 +3460,16 @@ Try again in a few seconds.</value>
   <data name="CloseGroup" xml:space="preserve">
     <value>Close group</value>
   </data>
-  <data name="ToolTip_RunCommandWithHotKey" xml:space="preserve">
+  <data name="StartGroup" xml:space="preserve">
+    <value>Start group</value>
+  </data>
+  <data name="GroupActions" xml:space="preserve">
+    <value>Group actions</value>
+  </data>
+  <data name="PauseGroup" xml:space="preserve">
+    <value>Pause group</value>
+  </data>
+  <data name="RunCommandDotsWithHotKey" xml:space="preserve">
     <value>Run command... (Ctrl+Shift+P)</value>
   </data>
   <data name="ProfileFiles" xml:space="preserve">
@@ -3323,7 +3511,7 @@ Right-click for more options.</value>
   <data name="GHz6" xml:space="preserve">
     <value>6 GHz</value>
   </data>
-  <data name="ToolTip_SupportThisProjectWithADonation" xml:space="preserve">
+  <data name="SupportThisProjectWithADonation" xml:space="preserve">
     <value>Support this project with a donation.</value>
   </data>
   <data name="OpenDocumentation" xml:space="preserve">
@@ -3340,6 +3528,9 @@ Right-click for more options.</value>
   </data>
   <data name="HostsFileEditorAdminMessage" xml:space="preserve">
     <value>Read-only mode. Modifying the hosts file requires elevated rights!</value>
+  </data>
+  <data name="OpenHostsFile" xml:space="preserve">
+    <value>Open hosts file</value>
   </data>
   <data name="Comment" xml:space="preserve">
     <value>Comment</value>
@@ -3361,6 +3552,24 @@ Right-click for more options.</value>
   </data>
   <data name="ReloadedAtX" xml:space="preserve">
     <value>Reloaded at {0}</value>
+  </data>
+  <data name="NextRefreshInX" xml:space="preserve">
+    <value>Next refresh in {0}</value>
+  </data>
+  <data name="NextScanInX" xml:space="preserve">
+    <value>Next scan in {0}</value>
+  </data>
+  <data name="AutomaticallyScanEvery" xml:space="preserve">
+    <value>Scan every</value>
+  </data>
+  <data name="ShowNotificationPopupOnChanges" xml:space="preserve">
+    <value>Show notification popup on changes</value>
+  </data>
+  <data name="PlaySoundOnChanges" xml:space="preserve">
+    <value>Play sound on changes</value>
+  </data>
+  <data name="HelpMessage_ScanChangesNotification" xml:space="preserve">
+    <value>Only when the scan is repeated automatically ("Scan every"): one notification per scan with the changes since the previous scan.</value>
   </data>
   <data name="FailedToLoadHostsFileMessage" xml:space="preserve">
     <value>Failed to load hosts file: {0}</value>
@@ -3484,7 +3693,7 @@ Right-click for more options.</value>
 You can enable or disable encryption later at any time by right-clicking the profile file to manage encryption settings.
 If you click Cancel, the profile file will remain unencrypted.</value>
   </data>
-  <data name="ToolTip_RestartRequired" xml:space="preserve">
+  <data name="RestartRequiredMessage" xml:space="preserve">
     <value>A restart is required to apply changes such as language settings.</value>
   </data>
   <data name="CouldNotParseOrResolveDNSServers" xml:space="preserve">
@@ -3539,5 +3748,1980 @@ You can copy your profile files from “{0}” to “{1}” to migrate your exis
     <value>The default profiles location is restored and the application is restarted afterwards.
 
 You can copy your profile files from “{0}” to “{1}” to migrate your existing profiles, if necessary. The application must be closed for this to prevent the profiles from being overwritten.</value>
+  </data>
+  <data name="NetworkConnection" xml:space="preserve">
+    <value>Network connection</value>
+  </data>
+  <data name="NetworkStatus" xml:space="preserve">
+    <value>Network Status</value>
+  </data>
+
+  <data name="ActiveDirectorySearchBase" xml:space="preserve">
+    <value>Search base (DN)</value>
+  </data>
+  <data name="ActiveDirectoryAdditionalLdapFilter" xml:space="preserve">
+    <value>Additional LDAP filter</value>
+  </data>
+  <data name="ActiveDirectoryAdditionalLdapFilterInvalid" xml:space="preserve">
+    <value>Filter must be a valid LDAP expression starting with '(' and ending with ')'.</value>
+  </data>
+  <data name="ActiveDirectorySearchBaseInvalid" xml:space="preserve">
+    <value>Search base must be a valid LDAP distinguished name (e.g. DC=example,DC=com).</value>
+  </data>
+  <data name="ActiveDirectory_ImportDescription" xml:space="preserve">
+    <value>Imported from Active Directory on {0}</value>
+  </data>
+  <data name="ActiveDirectoryNoComputersFound" xml:space="preserve">
+    <value>No computers found for the given search base and filter.</value>
+  </data>
+  <data name="SearchingActiveDirectoryDots" xml:space="preserve">
+    <value>Searching Active Directory...</value>
+  </data>
+  <data name="ActiveDirectoryNonDomainHint" xml:space="preserve">
+    <value>If your computer is not joined to the domain, specify the domain controller (hostname or IP) and use custom credentials.</value>
+  </data>
+  <data name="LdapServer" xml:space="preserve">
+    <value>Server (optional)</value>
+  </data>
+  <data name="LdapPort" xml:space="preserve">
+    <value>Port (optional)</value>
+  </data>
+  <data name="UseSsl" xml:space="preserve">
+    <value>Use SSL (LDAPS)</value>
+  </data>
+  <data name="UseCurrentWindowsCredentials" xml:space="preserve">
+    <value>Use current Windows credentials</value>
+  </data>
+  <data name="UseTheseCredentials" xml:space="preserve">
+    <value>Use these credentials</value>
+  </data>
+  <data name="Advanced" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="SelectAll" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+  <data name="DeselectAll" xml:space="preserve">
+    <value>Deselect all</value>
+  </data>
+  <data name="SkipAlreadyImported" xml:space="preserve">
+    <value>Skip already imported</value>
+  </data>
+  <data name="ImportResultsHeader" xml:space="preserve">
+    <value>{0} · {1} result(s)</value>
+  </data>
+  <data name="ProfileImportSummary" xml:space="preserve">
+    <value>{0} profile(s) imported.
+{1} duplicate entries skipped.
+{2} without a host skipped.</value>
+  </data>
+  <data name="ImportProfiles_Source_ActiveDirectory" xml:space="preserve">
+    <value>Active Directory</value>
+  </data>
+  <data name="ImportProfiles_Source_Csv" xml:space="preserve">
+    <value>CSV file</value>
+  </data>
+  <data name="ImportProfiles_Method_Csv" xml:space="preserve">
+    <value>CSV file</value>
+  </data>
+  <data name="ImportProfilesFromCsvFile" xml:space="preserve">
+    <value>Import profiles from CSV file</value>
+  </data>
+  <data name="Csv_ImportDescription" xml:space="preserve">
+    <value>Imported from CSV file on {0}</value>
+  </data>
+  <data name="CsvNoEntriesFound" xml:space="preserve">
+    <value>No entries were found in the CSV file.</value>
+  </data>
+  <data name="CsvImportFormatHint" xml:space="preserve">
+    <value>Expected CSV format — one profile per line:</value>
+  </data>
+  <data name="CsvImportFormatNote" xml:space="preserve">
+    <value>A header row and the delimiter (semicolon, comma or tab) are detected automatically. The description column is optional. Entries without a host cannot be imported.</value>
+  </data>
+  <data name="ImportResults" xml:space="preserve">
+    <value>Import results</value>
+  </data>
+  <data name="ImportProfiles_StatusNew" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="ImportProfiles_StatusImported" xml:space="preserve">
+    <value>Imported</value>
+  </data>
+  <data name="ImportProfiles_StatusNoHost" xml:space="preserve">
+    <value>No host</value>
+  </data>
+  <data name="ExcludeDisabledAccounts" xml:space="preserve">
+    <value>Exclude disabled accounts</value>
+  </data>
+  <data name="ImportComputersFromActiveDirectory" xml:space="preserve">
+    <value>Import computers from Active Directory</value>
+  </data>
+  <data name="ImportProfiles" xml:space="preserve">
+    <value>Import profiles</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="ImportProfiles_Method_ActiveDirectory" xml:space="preserve">
+    <value>Active Directory</value>
+  </data>
+  <data name="ProfileGroup" xml:space="preserve">
+    <value>Profile group</value>
+  </data>
+  <data name="ExistingOrNewGroupDots" xml:space="preserve">
+    <value>Existing or new group name</value>
+  </data>
+  <data name="Firewall" xml:space="preserve">
+    <value>Firewall</value>
+  </data>
+  <data name="FirewallRules" xml:space="preserve">
+    <value>Firewall rules</value>
+  </data>
+  <data name="HelpMessage_FirewallShowAllRules" xml:space="preserve">
+    <value>Show all active Windows Firewall rules (e.g. Windows built-in rules, rules created by other applications or from Group Policy) instead of only the rules managed by NETworkManager. Rules not managed by NETworkManager can be enabled, disabled, deleted or copied, but not edited. Rules from a policy (e.g. Group Policy or MDM) can only be copied.</value>
+  </data>
+  <data name="FirewallRuleUnsupportedValuesMessage" xml:space="preserve">
+    <value>This rule uses values that are not supported by NETworkManager (e.g. port keywords like RPC, a combination of interface types, a protocol like IGMP or the program System). Editing or copying the rule is not supported (yet), because these values would be lost and the new rule could apply to more traffic (e.g. to all ports).</value>
+  </data>
+  <data name="FirewallRuleManagedByGroupPolicyMessage" xml:space="preserve">
+    <value>Managed by Group Policy. The rule can't be changed locally, but it can be copied.</value>
+  </data>
+  <data name="FirewallRuleManagedByMDMMessage" xml:space="preserve">
+    <value>Managed by Mobile Device Management (MDM), e.g. Microsoft Intune. The rule can't be changed locally, but it can be copied.</value>
+  </data>
+  <data name="FirewallRuleManagedByOtherMessage" xml:space="preserve">
+    <value>Created by Windows at runtime (e.g. dynamic or hardcoded rule). The rule can't be changed locally, but it can be copied.</value>
+  </data>
+  <data name="FirewallRulesManagedByPolicyMessage" xml:space="preserve">
+    <value>At least one of the selected rules is managed by a policy (e.g. Group Policy or MDM) or created by Windows at runtime and can't be changed locally.</value>
+  </data>
+  <data name="FirewallRulesNoLongerExistMessage" xml:space="preserve">
+    <value>One or more of the selected firewall rules no longer exist (e.g. deleted in the Windows Firewall management console). Nothing was changed.</value>
+  </data>
+  <data name="LoadingFirewallRulesDots" xml:space="preserve">
+    <value>Loading firewall rules...</value>
+  </data>
+  <data name="NoFirewallRulesFoundMessage" xml:space="preserve">
+    <value>No firewall rules found. Use "Add rule..." to create a rule or enable "Show all rules" in the settings to show all Windows Firewall rules.</value>
+  </data>
+  <data name="IcmpTypes" xml:space="preserve">
+    <value>ICMP types</value>
+  </data>
+  <data name="NetworkAdapter" xml:space="preserve">
+    <value>Network adapter</value>
+  </data>
+  <data name="NetworkAdapters" xml:space="preserve">
+    <value>Network adapters</value>
+  </data>
+  <data name="UsersAndAuthentication" xml:space="preserve">
+    <value>Users and authentication</value>
+  </data>
+  <data name="AppPackage" xml:space="preserve">
+    <value>App package</value>
+  </data>
+  <data name="CopyFirewallRuleHiddenPropertiesMessage" xml:space="preserve">
+    <value>The rule "{0}" uses the following properties, which are not supported by NETworkManager and are not copied:
+
+{1}
+
+The new rule may apply to more traffic than the original rule (e.g. to all services of a program instead of a single one). Please review the new rule carefully before saving it.</value>
+  </data>
+  <data name="ShowAllRules" xml:space="preserve">
+    <value>Show all rules</value>
+  </data>
+  <data name="FirewallRuleManagedMessage" xml:space="preserve">
+    <value>Managed by NETworkManager.</value>
+  </data>
+  <data name="FirewallRuleNotManagedMessage" xml:space="preserve">
+    <value>Not managed by NETworkManager (e.g. a Windows built-in rule or a rule created by another application). The rule can be enabled, disabled, deleted or copied, but editing is not supported (yet).</value>
+  </data>
+  <data name="EnableRulesX" xml:space="preserve">
+    <value>Enable rules ({0})</value>
+  </data>
+  <data name="DisableRulesX" xml:space="preserve">
+    <value>Disable rules ({0})</value>
+  </data>
+  <data name="FirewallRulesNotManagedWarningMessage" xml:space="preserve">
+    <value>The following rules are not managed by NETworkManager (e.g. Windows built-in rules or rules created by other applications). Changing them may affect the network functionality of Windows or other applications:
+
+{0}</value>
+  </data>
+  <data name="EditFirewallRuleNotManagedMessage" xml:space="preserve">
+    <value>Editing rules that are not managed by NETworkManager is not supported (yet), because they may use properties that can't be shown in the dialog (e.g. rule group, service or ICMP types). Use "Copy as..." to create a managed copy of the rule.</value>
+  </data>
+  <data name="WindowsFirewallSettings" xml:space="preserve">
+    <value>Windows Firewall settings</value>
+  </data>
+  <data name="Direction" xml:space="preserve">
+    <value>Direction</value>
+  </data>
+  <data name="Inbound" xml:space="preserve">
+    <value>Inbound</value>
+  </data>
+  <data name="Outbound" xml:space="preserve">
+    <value>Outbound</value>
+  </data>
+  <data name="Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Allow" xml:space="preserve">
+    <value>Allow</value>
+  </data>
+  <data name="Block" xml:space="preserve">
+    <value>Block</value>
+  </data>
+  <data name="NetworkProfile" xml:space="preserve">
+    <value>Network profile</value>
+  </data>
+  <data name="NetworkProfiles" xml:space="preserve">
+    <value>Network profiles</value>
+  </data>
+  <data name="InterfaceType" xml:space="preserve">
+    <value>Interface type</value>
+  </data>
+  <data name="FailedToLoadFirewallRulesMessage" xml:space="preserve">
+    <value>Failed to load firewall rules. {0}</value>
+  </data>
+  <data name="FirewallRulesLoadedWithErrorsMessage" xml:space="preserve">
+    <value>Reloaded at {0}, but not all firewall rules or their properties could be loaded, so the list may be incomplete (see log file for details). {1}</value>
+  </data>
+  <data name="DeleteFirewallRuleMessage" xml:space="preserve">
+    <value>The selected firewall rule is permanently deleted:
+
+{0}</value>
+  </data>
+  <data name="FirewallProtocol_Any" xml:space="preserve">
+    <value>Any</value>
+  </data>
+  <data name="FirewallProtocol_TCP" xml:space="preserve">
+    <value>TCP</value>
+  </data>
+  <data name="FirewallProtocol_UDP" xml:space="preserve">
+    <value>UDP</value>
+  </data>
+  <data name="FirewallProtocol_ICMPv4" xml:space="preserve">
+    <value>ICMPv4</value>
+  </data>
+  <data name="FirewallProtocol_ICMPv6" xml:space="preserve">
+    <value>ICMPv6</value>
+  </data>
+  <data name="FirewallProtocol_HOPOPT" xml:space="preserve">
+    <value>HOPOPT</value>
+  </data>
+  <data name="FirewallProtocol_GRE" xml:space="preserve">
+    <value>GRE</value>
+  </data>
+  <data name="FirewallProtocol_IPv6" xml:space="preserve">
+    <value>IPv6</value>
+  </data>
+  <data name="FirewallProtocol_IPv6_Route" xml:space="preserve">
+    <value>IPv6-Route</value>
+  </data>
+  <data name="FirewallProtocol_IPv6_Frag" xml:space="preserve">
+    <value>IPv6-Frag</value>
+  </data>
+  <data name="FirewallProtocol_IPv6_NoNxt" xml:space="preserve">
+    <value>IPv6-NoNxt</value>
+  </data>
+  <data name="FirewallProtocol_IPv6_Opts" xml:space="preserve">
+    <value>IPv6-Opts</value>
+  </data>
+  <data name="FirewallProtocol_VRRP" xml:space="preserve">
+    <value>VRRP</value>
+  </data>
+  <data name="FirewallProtocol_PGM" xml:space="preserve">
+    <value>PGM</value>
+  </data>
+  <data name="FirewallProtocol_L2TP" xml:space="preserve">
+    <value>L2TP</value>
+  </data>
+  <data name="FirewallInterfaceType_Any" xml:space="preserve">
+    <value>Any</value>
+  </data>
+  <data name="FirewallInterfaceType_Wired" xml:space="preserve">
+    <value>Wired</value>
+  </data>
+  <data name="FirewallInterfaceType_Wireless" xml:space="preserve">
+    <value>Wireless</value>
+  </data>
+  <data name="FirewallInterfaceType_RemoteAccess" xml:space="preserve">
+    <value>Remote access</value>
+  </data>
+  <data name="FirewallAdminMessage" xml:space="preserve">
+    <value>Read-only mode. Modifying firewall rules requires elevated rights!</value>
+  </data>
+  <data name="FirewallRuleDirection_Inbound" xml:space="preserve">
+    <value>Inbound</value>
+  </data>
+  <data name="FirewallRuleDirection_Outbound" xml:space="preserve">
+    <value>Outbound</value>
+  </data>
+  <data name="FirewallRuleAction_Block" xml:space="preserve">
+    <value>Block</value>
+  </data>
+  <data name="FirewallRuleAction_Allow" xml:space="preserve">
+    <value>Allow</value>
+  </data>
+  <data name="FirewallRuleSource_Local" xml:space="preserve">
+    <value>Local</value>
+  </data>
+  <data name="FirewallRuleSource_GroupPolicy" xml:space="preserve">
+    <value>Group Policy</value>
+  </data>
+  <data name="FirewallRuleSource_MDM" xml:space="preserve">
+    <value>Mobile Device Management (MDM)</value>
+  </data>
+  <data name="FirewallRuleSource_Other" xml:space="preserve">
+    <value>Windows (runtime)</value>
+  </data>
+  <data name="UnsupportedProperties" xml:space="preserve">
+    <value>Unsupported properties</value>
+  </data>
+  <data name="LocalPorts" xml:space="preserve">
+    <value>Local ports</value>
+  </data>
+  <data name="RemotePorts" xml:space="preserve">
+    <value>Remote ports</value>
+  </data>
+  <data name="LocalAddresses" xml:space="preserve">
+    <value>Local addresses</value>
+  </data>
+  <data name="RemoteAddresses" xml:space="preserve">
+    <value>Remote addresses</value>
+  </data>
+  <data name="EnterValidFirewallLocalAddress" xml:space="preserve">
+    <value>Enter a valid IP address, subnet (e.g. 10.0.0.0/8), range (e.g. 10.0.0.1-10.0.0.10), or the keyword Any. Other keywords (e.g. LocalSubnet) are only valid for remote addresses.</value>
+  </data>
+  <data name="EnterValidFirewallAddress" xml:space="preserve">
+    <value>Enter a valid IP address, subnet (e.g. 10.0.0.0/8), range (e.g. 10.0.0.1-10.0.0.10), or keyword (Any, LocalSubnet, DNS, DHCP, WINS, DefaultGateway, Internet, Intranet, IntranetRemoteAccess, PlayToDevice, CaptivePortal)</value>
+  </data>
+  <data name="AddRule" xml:space="preserve">
+    <value>Add rule</value>
+  </data>
+  <data name="AddRuleDots" xml:space="preserve">
+    <value>Add rule...</value>
+  </data>
+  <data name="EditRule" xml:space="preserve">
+    <value>Edit rule</value>
+  </data>
+  <data name="EditRuleDots" xml:space="preserve">
+    <value>Edit rule...</value>
+  </data>
+  <data name="DeleteRule" xml:space="preserve">
+    <value>Delete rule</value>
+  </data>
+  <data name="EnableRule" xml:space="preserve">
+    <value>Enable rule</value>
+  </data>
+  <data name="DisableRule" xml:space="preserve">
+    <value>Disable rule</value>
+  </data>
+  <data name="ImportProfilesDots" xml:space="preserve">
+    <value>Import profiles...</value>
+  </data>
+  <data name="SpeedTest" xml:space="preserve">
+    <value>Speed Test</value>
+  </data>
+  <data name="RunSpeedTest" xml:space="preserve">
+    <value>Run speed test</value>
+  </data>
+  <data name="FetchingMetadataDots" xml:space="preserve">
+    <value>Fetching metadata...</value>
+  </data>
+  <data name="MeasuringLatencyDots" xml:space="preserve">
+    <value>Measuring latency...</value>
+  </data>
+  <data name="MeasuringDownloadSpeedDots" xml:space="preserve">
+    <value>Measuring download speed...</value>
+  </data>
+  <data name="MeasuringUploadSpeedDots" xml:space="preserve">
+    <value>Measuring upload speed...</value>
+  </data>
+  <data name="SpeedTestDisclaimerMessage" xml:space="preserve">
+    <value>Measure download and upload speeds, latency, and jitter with speed.cloudflare.com.
+Cloudflare may log your IP address and network information. See Cloudflare's privacy policy for details.</value>
+  </data>
+  <data name="Latency" xml:space="preserve">
+    <value>Latency</value>
+  </data>
+  <data name="Jitter" xml:space="preserve">
+    <value>Jitter</value>
+  </data>
+  <data name="ExternalService_speed_cloudflare_Description" xml:space="preserve">
+    <value>Speed test service used to measure download speed, upload speed, latency, and jitter.</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="NotSet" xml:space="preserve">
+    <value>Not set</value>
+  </data>
+  <data name="RDAP" xml:space="preserve">
+    <value>RDAP</value>
+  </data>
+  <data name="ApplicationName_RDAP" xml:space="preserve">
+    <value>RDAP</value>
+  </data>
+  <data name="RDAPQueryType_Domain" xml:space="preserve">
+    <value>Domain</value>
+  </data>
+  <data name="RDAPQueryType_TLD" xml:space="preserve">
+    <value>TLD</value>
+  </data>
+  <data name="RDAPQueryType_IPAddress" xml:space="preserve">
+    <value>IP address</value>
+  </data>
+  <data name="RDAPQueryType_ASN" xml:space="preserve">
+    <value>ASN</value>
+  </data>
+  <data name="RDAPQueryType_Entity" xml:space="preserve">
+    <value>Entity</value>
+  </data>
+  <data name="AddATabToQueryRDAP" xml:space="preserve">
+    <value>Add a tab to query RDAP...</value>
+  </data>
+  <data name="EnterAQueryToQueryRDAPDots" xml:space="preserve">
+    <value>Enter a domain, IP address, AS number or entity handle to query RDAP...</value>
+  </data>
+  <data name="Actor" xml:space="preserve">
+    <value>Actor</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="Algorithm" xml:space="preserve">
+    <value>Algorithm</value>
+  </data>
+  <data name="BootstrapFiles" xml:space="preserve">
+    <value>Bootstrap files</value>
+  </data>
+  <data name="BootstrapFilesAreUpToDate" xml:space="preserve">
+    <value>The bootstrap files are up to date.</value>
+  </data>
+  <data name="Conformance" xml:space="preserve">
+    <value>Conformance</value>
+  </data>
+  <data name="Contacts" xml:space="preserve">
+    <value>Contacts</value>
+  </data>
+  <data name="DNSSEC" xml:space="preserve">
+    <value>DNSSEC</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="DelegationSigned" xml:space="preserve">
+    <value>Delegation signed</value>
+  </data>
+  <data name="Digest" xml:space="preserve">
+    <value>Digest</value>
+  </data>
+  <data name="DigestType" xml:space="preserve">
+    <value>Digest type</value>
+  </data>
+  <data name="Downloaded" xml:space="preserve">
+    <value>Downloaded</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="EnterValidASN" xml:space="preserve">
+    <value>Enter a valid AS number (e.g., "AS15169")!</value>
+  </data>
+  <data name="EnterValidEntityHandle" xml:space="preserve">
+    <value>Enter a valid entity handle (e.g., "ORG-RIEN1-RIPE")!</value>
+  </data>
+  <data name="EnterValidIPAddressOrCIDR" xml:space="preserve">
+    <value>Enter a valid IP address or CIDR (e.g., "192.0.2.0/24")!</value>
+  </data>
+  <data name="EnterValidTLD" xml:space="preserve">
+    <value>Enter a valid top-level domain (e.g., "de")!</value>
+  </data>
+  <data name="Events" xml:space="preserve">
+    <value>Events</value>
+  </data>
+  <data name="Fax" xml:space="preserve">
+    <value>Fax</value>
+  </data>
+  <data name="FollowReferralToRegistrar" xml:space="preserve">
+    <value>Follow referral to registrar</value>
+  </data>
+  <data name="Handle" xml:space="preserve">
+    <value>Handle</value>
+  </data>
+  <data name="HelpMessage_RDAPBootstrapFiles" xml:space="preserve">
+    <value>The IANA bootstrap files are used to find the RDAP server for a domain, IP address, AS number or entity. They are downloaded with the first query and refreshed automatically once a week.</value>
+  </data>
+  <data name="HelpMessage_RDAPFollowReferral" xml:space="preserve">
+    <value>For many domains (e.g., .com and .net), the registry only returns basic data and refers to the RDAP server of the registrar for details. If enabled, the RDAP server of the registrar is queried as well.</value>
+  </data>
+  <data name="KeyTag" xml:space="preserve">
+    <value>Key tag</value>
+  </data>
+  <data name="LastChecked" xml:space="preserve">
+    <value>Last checked</value>
+  </data>
+  <data name="Nameservers" xml:space="preserve">
+    <value>Nameservers</value>
+  </data>
+  <data name="Notices" xml:space="preserve">
+    <value>Notices</value>
+  </data>
+  <data name="ObjectClass" xml:space="preserve">
+    <value>Object class</value>
+  </data>
+  <data name="OpenInWhois" xml:space="preserve">
+    <value>Open in Whois</value>
+  </data>
+  <data name="ParentHandle" xml:space="preserve">
+    <value>Parent handle</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="Port43" xml:space="preserve">
+    <value>Port 43 (Whois)</value>
+  </data>
+  <data name="PublicIDs" xml:space="preserve">
+    <value>Public IDs</value>
+  </data>
+  <data name="Publication" xml:space="preserve">
+    <value>Publication</value>
+  </data>
+  <data name="RDAPBadRequestX" xml:space="preserve">
+    <value>The server could not process the query: {0}</value>
+  </data>
+  <data name="RDAPBootstrapUnavailableX" xml:space="preserve">
+    <value>The IANA bootstrap files could not be downloaded: {0}</value>
+  </data>
+  <data name="RDAPHttpErrorX" xml:space="preserve">
+    <value>The server returned an error: {0}</value>
+  </data>
+  <data name="RDAPInsecureRedirectX" xml:space="preserve">
+    <value>The server redirected to an insecure URL, which was not followed: {0}</value>
+  </data>
+  <data name="RDAPInvalidResponseX" xml:space="preserve">
+    <value>The server returned an invalid response: {0}</value>
+  </data>
+  <data name="RDAPNetworkErrorX" xml:space="preserve">
+    <value>Could not connect to the RDAP server: {0}</value>
+  </data>
+  <data name="RDAPNoServerForX" xml:space="preserve">
+    <value>No RDAP server is known for "{0}". The registry may only provide Whois.</value>
+  </data>
+  <data name="RDAPNoServerForEntityX" xml:space="preserve">
+    <value>No RDAP server is known for "{0}". Entity handles can only be resolved if they end with a known service provider tag (e.g., "-RIPE" or "-ARIN").</value>
+  </data>
+  <data name="RDAPNotFoundX" xml:space="preserve">
+    <value>No data found for "{0}".</value>
+  </data>
+  <data name="RDAPNotImplemented" xml:space="preserve">
+    <value>The server does not support this query.</value>
+  </data>
+  <data name="RDAPRateLimited" xml:space="preserve">
+    <value>The server limits the number of queries. Try again later.</value>
+  </data>
+  <data name="RDAPRateLimitedTryAgainInXSeconds" xml:space="preserve">
+    <value>The server limits the number of queries. Try again in {0} seconds.</value>
+  </data>
+  <data name="RDAPReferralFailedX" xml:space="preserve">
+    <value>The RDAP server of the registrar could not be queried: {0}</value>
+  </data>
+  <data name="RDAPTooManyRedirects" xml:space="preserve">
+    <value>Too many redirects.</value>
+  </data>
+  <data name="Range" xml:space="preserve">
+    <value>Range</value>
+  </data>
+  <data name="RawJSON" xml:space="preserve">
+    <value>Raw JSON</value>
+  </data>
+  <data name="Registrar" xml:space="preserve">
+    <value>Registrar</value>
+  </data>
+  <data name="Registry" xml:space="preserve">
+    <value>Registry</value>
+  </data>
+  <data name="Roles" xml:space="preserve">
+    <value>Roles</value>
+  </data>
+  <data name="Size" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="UpdateNow" xml:space="preserve">
+    <value>Update now</value>
+  </data>
+  <data name="RDAPReferralInsecureX" xml:space="preserve">
+    <value>The referral to the RDAP server of the registrar was not followed, because it does not use a secure connection (HTTPS): {0}</value>
+  </data>
+  <data name="RDAPReferralPrivateAddressX" xml:space="preserve">
+    <value>The referral to the RDAP server of the registrar was not followed, because it points to a local or private address: {0}</value>
+  </data>
+  <data name="DomainCannotBeQueriedViaRDAPTryWhois" xml:space="preserve">
+    <value>This domain cannot be queried via RDAP. Try Whois instead.</value>
+  </data>
+  <data name="DeleteEntries" xml:space="preserve">
+    <value>Delete entries</value>
+  </data>
+  <data name="DeleteHostsFileEntriesMessage" xml:space="preserve">
+    <value>The selected entries are permanently deleted:
+
+{0}</value>
+  </data>
+  <data name="EditEntriesX" xml:space="preserve">
+    <value>Edit entries ({0})</value>
+  </data>
+  <data name="EditEntriesDots" xml:space="preserve">
+    <value>Edit entries...</value>
+  </data>
+  <data name="MultipleValues" xml:space="preserve">
+    <value>Multiple values</value>
+  </data>
+  <data name="DeleteEntriesX" xml:space="preserve">
+    <value>Delete entries ({0})</value>
+  </data>
+  <data name="CopyEntry" xml:space="preserve">
+    <value>Copy entry</value>
+  </data>
+  <data name="CopyRule" xml:space="preserve">
+    <value>Copy rule</value>
+  </data>
+  <data name="DeleteFirewallRulesMessage" xml:space="preserve">
+    <value>The selected firewall rules are permanently deleted:
+
+{0}</value>
+  </data>
+  <data name="DeleteRules" xml:space="preserve">
+    <value>Delete rules</value>
+  </data>
+  <data name="DeleteRulesX" xml:space="preserve">
+    <value>Delete rules ({0})</value>
+  </data>
+  <data name="RDAPQueryType_Auto" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="EnterValidRDAPQuery" xml:space="preserve">
+    <value>Enter a valid domain, IP address, AS number or entity handle!</value>
+  </data>
+  <data name="RDAPTimeoutAfterXSeconds" xml:space="preserve">
+    <value>The RDAP server did not respond within {0} seconds.</value>
+  </data>
+  <data name="RDAPQueryType_Nameserver" xml:space="preserve">
+    <value>Nameserver</value>
+  </data>
+  <data name="EnterValidNameserver" xml:space="preserve">
+    <value>Enter a valid nameserver (e.g., "ns1.example.com")!</value>
+  </data>
+  <data name="ASNumbers" xml:space="preserve">
+    <value>AS numbers</value>
+  </data>
+  <data name="RDAPXIsNotARegisteredDomainShowingY" xml:space="preserve">
+    <value>"{0}" is not a registered domain, showing the registration data of "{1}".</value>
+  </data>
+  <data name="Resource_PublicSuffixList_Description" xml:space="preserve">
+    <value>List of public suffixes (e.g. "co.uk") from publicsuffix.org (MPL-2.0), which is used to get the registered domain of a hostname for RDAP queries.</value>
+  </data>
+  <data name="ProfileXNotFound" xml:space="preserve">
+    <value>Profile "{0}" not found!</value>
+  </data>
+  <data name="SeveralProfilesAreNamedXSelectOne" xml:space="preserve">
+    <value>Several profiles are named "{0}", select one!</value>
+  </data>
+  <data name="EnterACommand" xml:space="preserve">
+    <value>Enter a command!</value>
+  </data>
+  <data name="UnknownCommandX" xml:space="preserve">
+    <value>Unknown command "{0}"!</value>
+  </data>
+  <data name="CommandXDoesNotAcceptArguments" xml:space="preserve">
+    <value>The command "{0}" does not accept arguments!</value>
+  </data>
+  <data name="CommandXDoesNotSupportProfiles" xml:space="preserve">
+    <value>The command "{0}" does not support profiles!</value>
+  </data>
+  <data name="EnterTheNameOfAProfileAfterAt" xml:space="preserve">
+    <value>Enter the name of a profile after "@"!</value>
+  </data>
+  <data name="UnknownArgumentX" xml:space="preserve">
+    <value>Unknown argument "{0}"!</value>
+  </data>
+  <data name="RunCommand" xml:space="preserve">
+    <value>Run command</value>
+  </data>
+  <data name="Recent" xml:space="preserve">
+    <value>Recent</value>
+  </data>
+  <data name="EnterSubnetmaskOrCIDRBetweenXAndY" xml:space="preserve">
+    <value>Enter a subnet mask or CIDR between /{0} and /{1}!</value>
+  </data>
+  <data name="BringWindowToForegroundAndOpenRunCommand" xml:space="preserve">
+    <value>Bring window to foreground and open the run command</value>
+  </data>
+  <data name="Commands" xml:space="preserve">
+    <value>Commands</value>
+  </data>
+  <data name="Clipboard" xml:space="preserve">
+    <value>Clipboard</value>
+  </data>
+  <data name="Examples" xml:space="preserve">
+    <value>Examples</value>
+  </data>
+  <data name="Select" xml:space="preserve">
+    <value>Select</value>
+  </data>
+  <data name="Complete" xml:space="preserve">
+    <value>Complete</value>
+  </data>
+  <data name="Run" xml:space="preserve">
+    <value>Run</value>
+  </data>
+  <data name="RunAndKeepOpen" xml:space="preserve">
+    <value>Run and keep open</value>
+  </data>
+  <data name="FillInWithoutStarting" xml:space="preserve">
+    <value>Fill in without starting</value>
+  </data>
+  <data name="RemoveFromHistory" xml:space="preserve">
+    <value>Remove from history</value>
+  </data>
+  <data name="SuggestTheClipboardAsTarget" xml:space="preserve">
+    <value>Suggest the clipboard content (e.g. an IP address) as target</value>
+  </data>
+  <data name="ShowKeyHints" xml:space="preserve">
+    <value>Show key hints</value>
+  </data>
+  <data name="CtrlShiftP" xml:space="preserve">
+    <value>Ctrl+Shift+P</value>
+  </data>
+  <data name="CtrlEnter" xml:space="preserve">
+    <value>Ctrl+Enter</value>
+  </data>
+  <data name="ShiftEnter" xml:space="preserve">
+    <value>Shift+Enter</value>
+  </data>
+  <data name="ShiftDel" xml:space="preserve">
+    <value>Shift+Del</value>
+  </data>
+  <data name="KeyEnter" xml:space="preserve">
+    <value>Enter</value>
+  </data>
+  <data name="KeyTab" xml:space="preserve">
+    <value>Tab</value>
+  </data>
+  <data name="KeyEsc" xml:space="preserve">
+    <value>Esc</value>
+  </data>
+  <data name="RunCommandWatermark1" xml:space="preserve">
+    <value>It's always DNS. Until it's not.</value>
+  </data>
+  <data name="RunCommandWatermark2" xml:space="preserve">
+    <value>Got an IP address? Drop it here...</value>
+  </data>
+  <data name="RunCommandWatermark3" xml:space="preserve">
+    <value>Your whole network, one command away...</value>
+  </data>
+  <data name="RunCommandWatermark4" xml:space="preserve">
+    <value>Every tool, one line away...</value>
+  </data>
+  <data name="RunCommandWatermark5" xml:space="preserve">
+    <value>Something down? Let's investigate...</value>
+  </data>
+  <data name="RunCommandWatermark6" xml:space="preserve">
+    <value>Is it DNS? It's always DNS...</value>
+  </data>
+  <data name="RunCommandWatermark7" xml:space="preserve">
+    <value>Have you tried pinging it?</value>
+  </data>
+  <data name="RunCommandWatermark8" xml:space="preserve">
+    <value>Packets in, answers out...</value>
+  </data>
+  <data name="RunCommandWatermark9" xml:space="preserve">
+    <value>Ready when your network isn't...</value>
+  </data>
+  <data name="RunCommandWatermark10" xml:space="preserve">
+    <value>Before you reboot it, ping it...</value>
+  </data>
+  <data name="RunCommandWatermark11" xml:space="preserve">
+    <value>Ping it, trace it, fix it...</value>
+  </data>
+  <data name="RunCommandWatermark12" xml:space="preserve">
+    <value>Is it up? Let's find out...</value>
+  </data>
+  <data name="RunCommandWatermark13" xml:space="preserve">
+    <value>Need to connect? Just type the host...</value>
+  </data>
+  <data name="RunCommandWatermark14" xml:space="preserve">
+    <value>It's not the network. Probably...</value>
+  </data>
+  <data name="RunCommandWatermark15" xml:space="preserve">
+    <value>Blame the firewall later, ping first...</value>
+  </data>
+  <data name="RunCommandWatermark16" xml:space="preserve">
+    <value>Works on my machine? Let's check yours...</value>
+  </data>
+  <data name="RunCommandWatermark17" xml:space="preserve">
+    <value>Somewhere between here and there, a packet got lost...</value>
+  </data>
+  <data name="RunCommandWatermark18" xml:space="preserve">
+    <value>Ping first, panic later...</value>
+  </data>
+  <data name="PortProfile" xml:space="preserve">
+    <value>Port profile</value>
+  </data>
+  <data name="ScanManyIPAddressesMessage" xml:space="preserve">
+    <value>{0} IP addresses will be scanned. This can take a long time and needs a lot of memory.
+
+Do you want to start the scan?</value>
+  </data>
+  <data name="ScanTooManyIPAddressesMessage" xml:space="preserve">
+    <value>{0} IP addresses cannot be scanned at once (maximum {1}). Split the input into smaller ranges.</value>
+  </data>
+  <data name="ScanManyPortsMessage" xml:space="preserve">
+    <value>{0} ports will be scanned ({1} hosts × {2} ports). This can take a long time and needs a lot of memory.
+
+Do you want to start the scan?</value>
+  </data>
+  <data name="ScanTooManyPortsMessage" xml:space="preserve">
+    <value>{0} ports cannot be scanned at once ({1} hosts × {2} ports, maximum {3}). Split the input into fewer hosts or ports.</value>
+  </data>
+  <data name="RunCommandWatermark19" xml:space="preserve">
+    <value>Can you reach it, or just ping it?</value>
+  </data>
+  <data name="RunCommandWatermark20" xml:space="preserve">
+    <value>The network is down. Your coffee isn't.</value>
+  </data>
+  <data name="RunCommandWatermark21" xml:space="preserve">
+    <value>Every timeout has a story.</value>
+  </data>
+  <data name="RunCommandWatermark22" xml:space="preserve">
+    <value>Your network tools, at your fingertips.</value>
+  </data>
+  <data name="RunCommandWatermark23" xml:space="preserve">
+    <value>No route to sanity.</value>
+  </data>
+  <data name="RunCommandWatermark24" xml:space="preserve">
+    <value>The firewall says no.</value>
+  </data>
+  <data name="RunCommandWatermark25" xml:space="preserve">
+    <value>One command closer to "it's working".</value>
+  </data>
+  <data name="RunCommandWatermark26" xml:space="preserve">
+    <value>Commands are faster than mouse adventures.</value>
+  </data>
+  <data name="RunCommandWatermark27" xml:space="preserve">
+    <value>Packets don't lie. Monitoring sometimes does.</value>
+  </data>
+  <data name="RunCommandWatermark28" xml:space="preserve">
+    <value>First, establish whether it's actually broken.</value>
+  </data>
+  <data name="RunCommandWatermark29" xml:space="preserve">
+    <value>It's not a bug. It's packet loss.</value>
+  </data>
+  <data name="RunCommandWatermark30" xml:space="preserve">
+    <value>There is no cloud. Just someone else's network.</value>
+  </data>
+  <data name="RunCommandWatermark31" xml:space="preserve">
+    <value>It's a feature. Probably.</value>
+  </data>
+  <data name="RunCommandWatermark32" xml:space="preserve">
+    <value>Trust, but verify with ping.</value>
+  </data>
+  <data name="RunCommandWatermark33" xml:space="preserve">
+    <value>The packets know what they did.</value>
+  </data>
+  <data name="RunCommandWatermark34" xml:space="preserve">
+    <value>Have you checked the obvious?</value>
+  </data>
+  <data name="RunCommandWatermark35" xml:space="preserve">
+    <value>If it resolves, it exists. If it doesn't, clear the cache.</value>
+  </data>
+  <data name="Rescan" xml:space="preserve">
+    <value>Rescan</value>
+  </data>
+  <data name="RescanHost" xml:space="preserve">
+    <value>Rescan host</value>
+  </data>
+  <data name="XClosed" xml:space="preserve">
+    <value>{0} Closed</value>
+  </data>
+  <data name="XDown" xml:space="preserve">
+    <value>{0} Down</value>
+  </data>
+  <data name="XOpen" xml:space="preserve">
+    <value>{0} Open</value>
+  </data>
+  <data name="XPaused" xml:space="preserve">
+    <value>{0} Paused</value>
+  </data>
+  <data name="XUp" xml:space="preserve">
+    <value>{0} Up</value>
+  </data>
+  <data name="XTimedOut" xml:space="preserve">
+    <value>{0} Timed out</value>
+  </data>
+  <data name="HelpMessage_ScanForNetBIOS" xml:space="preserve">
+    <value>Only IPv4 addresses are scanned for NetBIOS, NetBIOS doesn't exist over IPv6.</value>
+  </data>
+  <data name="AdjustThreadsAutomatically" xml:space="preserve">
+    <value>Adjust threads automatically</value>
+  </data>
+  <data name="HelpMessage_AdjustThreadsAutomatically" xml:space="preserve">
+    <value>Adjusts the number of hosts and ports scanned at the same time to the scan: up to 512 connections at the same time, at most 128 hosts and 128 ports per host (e.g. 4 hosts with 1-1024, 128 hosts with one port). Disable it to set the threads yourself, e.g. to slow down a scan.</value>
+  </data>
+  <data name="HelpMessage_PortScannerMaxThreads" xml:space="preserve">
+    <value>Host threads × port threads can be at most 8,192 connections at the same time (every connection uses a local port, this is half of them). Many connections at the same time may be blocked by a firewall or overload small routers.</value>
+  </data>
+  <data name="EnterValidPortsOrPortProfiles" xml:space="preserve">
+    <value>Enter valid ports, port ranges (1 - 65535) and/or port profiles!</value>
+  </data>
+  <data name="ErrorMessage_PingMonitorPortProfileNameInvalid" xml:space="preserve">
+    <value>The name must not be a port (e.g. 443 or 443/tcp).</value>
+  </data>
+  <data name="ErrorMessage_PortProfileNameInvalid" xml:space="preserve">
+    <value>The name must not contain ";" and must not be a port or port range.</value>
+  </data>
+  <data name="PortProfileOfProfileNotFoundMessage" xml:space="preserve">
+    <value>A port profile of this profile or its group was not found, the ports saved with the profile or group are used. Port profiles are saved in the settings and the profile or group refers to them by an internal ID - if the profile file was shared from another computer, create the port profile and then select it in the profile or group again (edit it).</value>
+  </data>
+  <data name="PingHostsBeforeScan" xml:space="preserve">
+    <value>Ping hosts before the scan</value>
+  </data>
+  <data name="HelpMessage_PingHostsBeforeScan" xml:space="preserve">
+    <value>Only hosts that answer a ping (ICMP echo, with the attempts, timeout and buffer below) are scanned. Faster for ranges with many unused IP addresses. Hosts that block ICMP (e.g. Windows with the firewall enabled) are not scanned.</value>
+  </data>
+  <data name="XHostsDidNotAnswerThePingAndWereNotScanned" xml:space="preserve">
+    <value>{0} host(s) did not answer the ping and were not scanned.</value>
+  </data>
+  <data name="EnterValidDNSServersOrDNSServerProfiles" xml:space="preserve">
+    <value>Enter valid DNS servers (IP address or hostname, optional port) and/or names of DNS servers!</value>
+  </data>
+  <data name="ErrorMessage_NameMustNotContainSemicolon" xml:space="preserve">
+    <value>The name must not contain ";".</value>
+  </data>
+  <data name="DNSServerOfProfileNotFoundMessage" xml:space="preserve">
+    <value>A DNS server of this profile or its group was not found, the DNS servers saved with the profile or group are used. DNS servers are saved in the settings and the profile or group refers to them by an internal ID - if the profile file was shared from another computer, create the DNS server and then select it in the profile or group again (edit it).</value>
+  </data>
+  <data name="ApplicationName_Firewall" xml:space="preserve">
+    <value>Firewall</value>
+  </data>
+  <data name="PTRRequiresIPAddressX" xml:space="preserve">
+    <value>PTR records can only be looked up for IP addresses, "{0}" is skipped.</value>
+  </data>
+  <data name="ErrorMessage_PTRRequiresIPAddresses" xml:space="preserve">
+    <value>PTR records can only be looked up for IP addresses.</value>
+  </data>
+  <data name="UpDetectedByX" xml:space="preserve">
+    <value>Up (detected by {0})</value>
+  </data>
+  <data name="TCP" xml:space="preserve">
+    <value>TCP</value>
+  </data>
+  <data name="PingHosts" xml:space="preserve">
+    <value>Ping hosts</value>
+  </data>
+  <data name="HelpMessage_PingHosts" xml:space="preserve">
+    <value>Send a ping (ICMP echo request) to every host. Disable it if ICMP is blocked or rate limited in the network, the scan is faster then. Hosts that only answer the ping are not found without it.</value>
+  </data>
+  <data name="PingIsDisabled" xml:space="preserve">
+    <value>Ping is disabled!</value>
+  </data>
+  <data name="EnableAtLeastOneProbeToFindHostsMessage" xml:space="preserve">
+    <value>Enable at least one of ping, port scan, NetBIOS or SNMP in the settings. A host is only found if it answers one of them.</value>
+  </data>
+  <data name="ARPNDP" xml:space="preserve">
+    <value>ARP / NDP</value>
+  </data>
+  <data name="FindHostsInTheLocalSubnet" xml:space="preserve">
+    <value>Find hosts in the local subnet</value>
+  </data>
+  <data name="HelpMessage_FindHostsInTheLocalSubnet" xml:space="preserve">
+    <value>Find hosts in a local subnet that don't answer the ping, a port or NetBIOS (e.g. a firewall drops everything) by their entry in the neighbor table (ARP / NDP). To reach a host in a local subnet, Windows has to resolve its MAC address first, and a host answers this request even if its firewall drops everything else. No additional packets are sent, except to check an entry from earlier traffic again. Hosts behind a router can't be found this way. Only decides if a host is up - the MAC address and vendor are shown with "Resolve MAC address and vendor".</value>
+  </data>
+  <data name="DetectLocalSubnet" xml:space="preserve">
+    <value>Detect local subnet</value>
+  </data>
+  <data name="SubnetOfNetworkInterface" xml:space="preserve">
+    <value>Subnet of network interface</value>
+  </data>
+  <data name="AllLocalSubnets" xml:space="preserve">
+    <value>All local subnets</value>
+  </data>
+  <data name="GuessTheOperatingSystemFromTheTTL" xml:space="preserve">
+    <value>Guess the operating system from the TTL</value>
+  </data>
+  <data name="HelpMessage_GuessTheOperatingSystemFromTheTTL" xml:space="preserve">
+    <value>Guess the operating system from the TTL of the ping reply: every operating system starts with a typical TTL, 64 (Linux, Unix, macOS, Android, iOS), 128 (Windows) or 255 (network devices like routers, switches and printers), and every router on the way reduces it by one. No additional packets are sent. It's a hint, not a detection: the TTL can be changed on the host, NAT and VPN can change it. Not available for IPv6 (the ping reply has no TTL).</value>
+  </data>
+  <data name="OSGuess" xml:space="preserve">
+    <value>OS (guess)</value>
+  </data>
+  <data name="LinuxUnix" xml:space="preserve">
+    <value>Linux / Unix</value>
+  </data>
+  <data name="NetworkDevice" xml:space="preserve">
+    <value>Network device</value>
+  </data>
+  <data name="Windows" xml:space="preserve">
+    <value>Windows</value>
+  </data>
+  <data name="OSGuessBasedOnTheTTLXHops" xml:space="preserve">
+    <value>Based on the TTL of the ping reply ({0} hops)</value>
+  </data>
+  <data name="ThisComputer" xml:space="preserve">
+    <value>This computer</value>
+  </data>
+  <data name="MDNS" xml:space="preserve">
+    <value>mDNS</value>
+  </data>
+  <data name="ResolveMDNSHostname" xml:space="preserve">
+    <value>Resolve mDNS hostname</value>
+  </data>
+  <data name="HelpMessage_ResolveMDNSHostname" xml:space="preserve">
+    <value>Resolve the mDNS hostname (e.g. macbook.local) of every reachable host with a reverse lookup sent to UDP port 5353 of the host. Answered by Apple devices, Linux (Avahi), Android, printers and many IoT devices, usually only in the local subnet. Used as hostname if there is no DNS hostname.</value>
+  </data>
+  <data name="SNMPName" xml:space="preserve">
+    <value>SNMP name</value>
+  </data>
+  <data name="ReadTheSNMPSystemInformation" xml:space="preserve">
+    <value>Read the SNMP system information</value>
+  </data>
+  <data name="HelpMessage_ReadTheSNMPSystemInformation" xml:space="preserve">
+    <value>Read the name, description and location (sysName, sysDescr, sysLocation) of every IP address with an SNMP v1 / v2c request to UDP port 161, sent with the other probes. A host that answers is shown as up (detected by SNMP), also if it doesn't answer the ping, a port or NetBIOS. A host with another community usually doesn't answer (timeout). Many intrusion detection systems report requests with common communities.</value>
+  </data>
+  <data name="WarnMessage_SNMPCommunity" xml:space="preserve">
+    <value>The community is saved as plain text in the settings file (not encrypted). Use a read-only community (e.g. public), not one with write access.</value>
+  </data>
+  <data name="HelpMessage_ResolveMACAddressAndVendor" xml:space="preserve">
+    <value>Show the MAC address and vendor of every found host: read from the neighbor table (ARP / NDP) for hosts in a local subnet, otherwise from the NetBIOS answer (if NetBIOS is enabled). Doesn't find hosts - a host that doesn't answer the ping, a port or NetBIOS is only found with "Find hosts in the local subnet".</value>
+  </data>
+  <data name="StatusCode" xml:space="preserve">
+    <value>Status code</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Web" xml:space="preserve">
+    <value>Web</value>
+  </data>
+  <data name="Hostnames" xml:space="preserve">
+    <value>Hostnames</value>
+  </data>
+  <data name="XPoweredBy" xml:space="preserve">
+    <value>X-Powered-By</value>
+  </data>
+  <data name="SNMPLocation" xml:space="preserve">
+    <value>Location</value>
+    <comment>Physical location of a device (SNMP sysLocation, e.g. "Server room"), not the location of a file or folder.</comment>
+  </data>
+  <data name="HostnameResolutionIsDisabled" xml:space="preserve">
+    <value>Hostname resolution is disabled!</value>
+  </data>
+  <data name="ReadingWebPagesIsDisabled" xml:space="preserve">
+    <value>Reading web pages is disabled!</value>
+  </data>
+  <data name="SNMPIsDisabled" xml:space="preserve">
+    <value>SNMP is disabled!</value>
+  </data>
+  <data name="Answered" xml:space="preserve">
+    <value>Answered</value>
+  </data>
+  <data name="NoAnswer" xml:space="preserve">
+    <value>No answer</value>
+  </data>
+  <data name="ReadWebPages" xml:space="preserve">
+    <value>Read web pages</value>
+  </data>
+  <data name="HelpMessage_ReadWebPages" xml:space="preserve">
+    <value>Read the web page (GET /) of every reachable host with an open port of the list below, in this order (the port scan must be enabled and the ports must also be in its list): status code, title and the Server and X-Powered-By headers. The first port that answers is used (http on 80 and 8080, https and then http on other ports), redirects on the same host are followed. No cookies or credentials are sent, certificate errors are accepted. The request appears in the log of the web server.</value>
+  </data>
+  <data name="Realm" xml:space="preserve">
+    <value>Realm</value>
+    <comment>Realm of an HTTP login prompt (WWW-Authenticate header), e.g. the name of a router.</comment>
+  </data>
+  <data name="RedirectTo" xml:space="preserve">
+    <value>Redirect to</value>
+  </data>
+  <data name="Certificate" xml:space="preserve">
+    <value>Certificate</value>
+  </data>
+  <data name="Issuer" xml:space="preserve">
+    <value>Issuer</value>
+  </data>
+  <data name="ValidUntil" xml:space="preserve">
+    <value>Valid until</value>
+  </data>
+  <data name="SelfSigned" xml:space="preserve">
+    <value>Self-signed</value>
+  </data>
+  <data name="XExpired" xml:space="preserve">
+    <value>{0} (expired)</value>
+  </data>
+  <data name="AllIPAddressesAreExcludedMessage" xml:space="preserve">
+    <value>All IP addresses are excluded (inputs starting with !), there is nothing to scan.</value>
+  </data>
+  <data name="MDNSHostname" xml:space="preserve">
+    <value>mDNS hostname</value>
+  </data>
+  <data name="SNMPVersionAndCredentialsOfX" xml:space="preserve">
+    <value>SNMP version and credentials of "{0}"</value>
+    <comment>IP Scanner: the tab uses the SNMP version and credentials of a profile or group, {0} is its name.</comment>
+  </data>
+  <data name="ReadWindowsHostInformation" xml:space="preserve">
+    <value>Read Windows host information</value>
+  </data>
+  <data name="HelpMessage_ReadWindowsHostInformation" xml:space="preserve">
+    <value>Read the Windows host information of every reachable host over SMB (TCP port 445): with the port scan and port 445 in its list only for hosts with port 445 open, otherwise for every found host. Without credentials (SMB / NTLM negotiation, no logon): operating system and build, computer name, domain and the time offset. With credentials (NetApi): role (workstation, server, domain controller), description and workgroup; logged-on users and the patch level (remote registry) need admin rights on the host. The user running NETworkManager is used, or the Windows credentials of the profile / group the tab was opened with. Every host that answers on port 445 receives a logon with these credentials (NTLM if it is asked by its IP address) - only scan networks you trust.</value>
+  </data>
+  <data name="WindowsCredentialsOfX" xml:space="preserve">
+    <value>Windows credentials of "{0}" ({1})</value>
+    <comment>IP Scanner: the tab uses the Windows credentials of a profile or group, {0} is its name, {1} the user (e.g. CORP\admin).</comment>
+  </data>
+  <data name="OperatingSystem" xml:space="preserve">
+    <value>Operating system</value>
+  </data>
+  <data name="Edition" xml:space="preserve">
+    <value>Edition</value>
+    <comment>Edition of Windows, e.g. Pro or Enterprise</comment>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>Role</value>
+    <comment>Role of a Windows host: workstation, server or domain controller</comment>
+  </data>
+  <data name="Workstation" xml:space="preserve">
+    <value>Workstation</value>
+    <comment>Role of a Windows host (client)</comment>
+  </data>
+  <data name="DomainController" xml:space="preserve">
+    <value>Domain controller</value>
+  </data>
+  <data name="TimeOffset" xml:space="preserve">
+    <value>Time offset</value>
+    <comment>Time of the host minus the local time</comment>
+  </data>
+  <data name="LoggedOnUsers" xml:space="preserve">
+    <value>Logged-on users</value>
+  </data>
+  <data name="SMB" xml:space="preserve">
+    <value>SMB</value>
+  </data>
+  <data name="ReadingWindowsHostInformationIsDisabled" xml:space="preserve">
+    <value>Reading Windows host information is disabled!</value>
+  </data>
+  <data name="WindowsLogonFailedMessage" xml:space="preserve">
+    <value>The logon with the Windows credentials "{0}" failed (wrong username or password?). To protect the account from being locked out, they are not used for the other hosts and the next scans of this tab. Set them again with Set Windows credentials... in the options, or open a new tab after correcting the profile / group.</value>
+    <comment>{0} is the user (e.g. CORP\admin)</comment>
+  </data>
+  <data name="WindowsLogonSkippedMessage" xml:space="preserve">
+    <value>Not tried: the Windows credentials were rejected on another host, or by this host in an earlier scan (protection against an account lockout).</value>
+  </data>
+  <data name="WindowsLogonNotCheckedMessage" xml:space="preserve">
+    <value>Not tried: the Windows credentials were still being checked on another host (protection against an account lockout).</value>
+  </data>
+  <data name="WindowsCredentials" xml:space="preserve">
+    <value>Windows credentials</value>
+  </data>
+  <data name="ScanAsDots" xml:space="preserve">
+    <value>Scan as...</value>
+    <comment>IP Scanner: scan a profile with other Windows credentials</comment>
+  </data>
+  <data name="WindowsCredentialsOfThisTabX" xml:space="preserve">
+    <value>Windows credentials of this tab ({0})</value>
+    <comment>IP Scanner: the tab uses Windows credentials entered for it (not saved), {0} is the user (e.g. CORP\admin).</comment>
+  </data>
+  <data name="HelpMessage_WindowsCredentialsOfTheTab" xml:space="preserve">
+    <value>Windows credentials for the Windows host information of this tab (also for repeated scans and Rescan), replacing the ones of the profile / group. They are not saved and are discarded when the tab is closed. Without credentials, the user running NETworkManager is used.</value>
+  </data>
+  <data name="ScanAs" xml:space="preserve">
+    <value>Scan as</value>
+    <comment>IP Scanner: title of the dialog to scan a profile with other Windows credentials</comment>
+  </data>
+  <data name="SMBSigning" xml:space="preserve">
+    <value>SMB signing</value>
+    <comment>Whether the SMB server of a host requires signed messages</comment>
+  </data>
+  <data name="Required" xml:space="preserve">
+    <value>Required</value>
+  </data>
+  <data name="NotRequired" xml:space="preserve">
+    <value>Not required</value>
+  </data>
+  <data name="OS" xml:space="preserve">
+    <value>OS</value>
+    <comment>Column of the IP Scanner: operating system (Windows version or guess from the TTL)</comment>
+  </data>
+  <data name="SetWindowsCredentialsDots" xml:space="preserve">
+    <value>Set Windows credentials...</value>
+    <comment>IP Scanner: options menu, Windows credentials of the tab (not saved)</comment>
+  </data>
+  <data name="MaxLogonFailures" xml:space="preserve">
+    <value>Max. logon failures</value>
+  </data>
+  <data name="HelpMessage_MaxLogonFailures" xml:space="preserve">
+    <value>Logon failures with the Windows credentials of a profile / group / tab on hosts outside the domain of the credentials (e.g. in a trusted domain) before they are rejected and not used for the other hosts. A logon failure on a host in the domain of the credentials, or with credentials without domain, rejects them right away. The failures are counted per account for all tabs until NETworkManager is closed. A domain controller may count one failed logon twice (Kerberos, then NTLM): keep this value below half of the account lockout threshold of your domain.</value>
+  </data>
+  <data name="Beta" xml:space="preserve">
+    <value>Beta</value>
+  </data>
+  <data name="BetaFeatureMessage" xml:space="preserve">
+    <value>Beta: this feature is tested publicly and may change. Please report problems on GitHub.</value>
+  </data>
+  <data name="CouldNotDisconnectFromXXXReasonXXX" xml:space="preserve">
+    <value>Could not disconnect from {0} ({1})!</value>
+  </data>
+  <data name="ChannelWidthEstimatedToolTip" xml:space="preserve">
+    <value>Estimated from the band and the WiFi standard: the channel width could not be read from the beacon of the access point.</value>
+  </data>
+  <data name="WiFiNetworkChange_Changed" xml:space="preserve">
+    <value>Changed</value>
+  </data>
+  <data name="XChanged" xml:space="preserve">
+    <value>{0} Changed</value>
+  </data>
+  <data name="PreviouslyX" xml:space="preserve">
+    <value>Previously: {0}</value>
+  </data>
+  <data name="HelpMessage_WiFiChangesNotification" xml:space="preserve">
+    <value>Only when the networks are scanned automatically ("Update every") and WiFi is shown: one notification per scan with the changes since the previous scan of the adapter.</value>
+  </data>
+  <data name="Tabs" xml:space="preserve">
+    <value>Tabs</value>
+  </data>
+  <data name="DynamicTabWidth" xml:space="preserve">
+    <value>Dynamic tab width</value>
+  </data>
+  <data name="MaximumTabWidth" xml:space="preserve">
+    <value>Maximum tab width</value>
+  </data>
+  <data name="HelpMessage_DynamicTabWidth" xml:space="preserve">
+    <value>The tabs of the tools (e.g. IP Scanner, Remote Desktop, PuTTY) are as wide as their title, up to the maximum tab width. Longer titles are shortened, the tooltip of the tab shows the full title. When disabled, all tabs have the same width.</value>
+  </data>
+  <data name="Animations" xml:space="preserve">
+    <value>Animations</value>
+  </data>
+  <data name="AnimationMode_System" xml:space="preserve">
+    <value>System (Windows setting)</value>
+  </data>
+  <data name="AnimationMode_On" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="AnimationMode_Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="HelpMessage_Animations" xml:space="preserve">
+    <value>Animations of the application, e.g. when a dialog is opened or closed. "System" follows the Windows setting "Animation effects" (Settings &gt; Accessibility &gt; Visual effects), which is often turned off on terminal servers and in remote sessions.</value>
+  </data>
+  <data name="ActiveConnections" xml:space="preserve">
+    <value>Active connections</value>
+  </data>
+  <data name="HostsFileEntries" xml:space="preserve">
+    <value>Hosts file entries</value>
+  </data>
+  <data name="ListeningPorts" xml:space="preserve">
+    <value>Listening ports</value>
+  </data>
+  <data name="NeighborEntries" xml:space="preserve">
+    <value>Neighbor entries</value>
+  </data>
+  <data name="AccentGlow" xml:space="preserve">
+    <value>Accent glow</value>
+  </data>
+  <data name="HelpMessage_AccentGlow" xml:space="preserve">
+    <value>Glow of the accent color in the top left corner of the windows (window background, title bar and navigation), weaker while the window is inactive.</value>
+  </data>
+  <data name="Theme_Black" xml:space="preserve">
+    <value>Black</value>
+  </data>
+  <data name="Theme_Midnight" xml:space="preserve">
+    <value>Midnight</value>
+  </data>
+  <data name="Theme_Steel" xml:space="preserve">
+    <value>Steel</value>
+  </data>
+  <data name="Theme_Indigo" xml:space="preserve">
+    <value>Indigo</value>
+  </data>
+  <data name="Accent_Sky" xml:space="preserve">
+    <value>Sky</value>
+  </data>
+  <data name="Accent_Ocean" xml:space="preserve">
+    <value>Ocean</value>
+  </data>
+  <data name="Accent_Mint" xml:space="preserve">
+    <value>Mint</value>
+  </data>
+  <data name="Accent_Rose" xml:space="preserve">
+    <value>Rose</value>
+  </data>
+  <data name="Accent_Coral" xml:space="preserve">
+    <value>Coral</value>
+  </data>
+  <data name="Accent_Gold" xml:space="preserve">
+    <value>Gold</value>
+  </data>
+  <data name="Accent_Lavender" xml:space="preserve">
+    <value>Lavender</value>
+  </data>
+  <data name="Accent_Slate" xml:space="preserve">
+    <value>Slate</value>
+  </data>
+  <data name="Theme_Mist" xml:space="preserve">
+    <value>Mist</value>
+  </data>
+  <data name="Theme_Soft" xml:space="preserve">
+    <value>Soft</value>
+  </data>
+  <data name="Theme_Paper" xml:space="preserve">
+    <value>Paper</value>
+  </data>
+  <data name="Accent_Graphite" xml:space="preserve">
+    <value>Graphite</value>
+  </data>
+  <data name="AccentGlowIntensity_Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="AccentGlowIntensity_Subtle" xml:space="preserve">
+    <value>Subtle</value>
+  </data>
+  <data name="AccentGlowIntensity_Medium" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="AccentGlowIntensity_Strong" xml:space="preserve">
+    <value>Strong</value>
+  </data>
+  <data name="Library_Lucide_Description" xml:space="preserve">
+    <value>Beautiful &amp; consistent icons</value>
+  </data>
+  <data name="License_ISCLicense" xml:space="preserve">
+    <value>ISC License</value>
+  </data>
+  <data name="ApplicationName_MDNSDiscovery" xml:space="preserve">
+    <value>mDNS Discovery</value>
+  </data>
+  <data name="MDNSDiscovery_Browse" xml:space="preserve">
+    <value>Browse</value>
+  </data>
+  <data name="MDNSDiscovery_Empty" xml:space="preserve">
+    <value>No services found. Devices must advertise their services on the network of the selected interface; firewalls, VPNs and Wi-Fi client isolation can block discovery.</value>
+  </data>
+  <data name="MDNSDiscovery_Failed" xml:space="preserve">
+    <value>Service discovery failed. Check the network interface and whether UDP port 5353 is available and allowed by the firewall.</value>
+  </data>
+  <data name="MDNSDiscovery_InvalidServiceType" xml:space="preserve">
+    <value>Enter *, service types such as _ipp._tcp and/or service type profiles, separated by ";".</value>
+  </data>
+  <data name="MDNSDiscovery_NoInterface" xml:space="preserve">
+    <value>No active network interface with multicast support was found.</value>
+  </data>
+  <data name="MDNSDiscovery_Priority" xml:space="preserve">
+    <value>SRV priority</value>
+  </data>
+  <data name="MDNSDiscovery_ServiceType" xml:space="preserve">
+    <value>Service type</value>
+  </data>
+  <data name="MDNSDiscovery_ServiceTypeHelp" xml:space="preserve">
+    <value>Enter * to discover all advertised service types (also probes common printer, scanner, web and media service types), or service types such as _ipp._tcp and/or service type profiles (e.g. Printers), separated by ";". The profiles can be changed in the settings. Discovery is limited to the local. domain.</value>
+  </data>
+  <data name="MDNSDiscovery_TXTRecords" xml:space="preserve">
+    <value>TXT records</value>
+  </data>
+  <data name="MDNSDiscovery_Weight" xml:space="preserve">
+    <value>SRV weight</value>
+  </data>
+  <data name="MDNSDiscovery_NoRecords" xml:space="preserve">
+    <value>No DNS records received.</value>
+  </data>
+  <data name="MDNSDiscovery_UntilStopped" xml:space="preserve">
+    <value>Until stopped</value>
+  </data>
+  <data name="MDNSDiscovery_XServices" xml:space="preserve">
+    <value>{0} services</value>
+  </data>
+  <data name="MDNSDiscovery_XRecords" xml:space="preserve">
+    <value>{0} records</value>
+  </data>
+  <data name="MDNSDiscovery_RawRecords" xml:space="preserve">
+    <value>Raw DNS records</value>
+  </data>
+  <data name="MDNSDiscovery_ServiceTypeProfiles" xml:space="preserve">
+    <value>Service type profiles</value>
+  </data>
+  <data name="MDNSDiscovery_AddServiceTypeProfile" xml:space="preserve">
+    <value>Add service type profile</value>
+  </data>
+  <data name="MDNSDiscovery_EditServiceTypeProfile" xml:space="preserve">
+    <value>Edit service type profile</value>
+  </data>
+  <data name="MDNSDiscovery_DeleteServiceTypeProfile" xml:space="preserve">
+    <value>Delete service type profile</value>
+  </data>
+  <data name="MDNSDiscovery_DeleteServiceTypeProfiles" xml:space="preserve">
+    <value>Delete service type profiles</value>
+  </data>
+  <data name="MDNSDiscovery_DeleteServiceTypeProfileMessage" xml:space="preserve">
+    <value>The selected service type profile will be deleted permanently.</value>
+  </data>
+  <data name="MDNSDiscovery_DeleteServiceTypeProfilesMessage" xml:space="preserve">
+    <value>The selected service type profiles will be deleted permanently.</value>
+  </data>
+  <data name="MDNSDiscovery_ServiceTypes" xml:space="preserve">
+    <value>Service types</value>
+  </data>
+  <data name="MDNSDiscovery_ServiceTypeProfileNameInvalid" xml:space="preserve">
+    <value>The name must not contain ";" and must not be "*" or a service type.</value>
+  </data>
+  <data name="MDNSDiscovery_EnterValidServiceTypes" xml:space="preserve">
+    <value>Enter service types such as _ipp._tcp, separated by ";".</value>
+  </data>
+  <data name="MDNSDiscovery_AllServiceTypes" xml:space="preserve">
+    <value>All advertised service types</value>
+  </data>
+  <data name="MDNSDiscovery_EnterValidDuration" xml:space="preserve">
+    <value>Enter a duration in seconds: {0} (0 = until stopped).</value>
+  </data>
+  <data name="MDNSDiscovery_InterfaceNotAvailable" xml:space="preserve">
+    <value>The last used network interface is not available, "{0}" is used instead.</value>
+  </data>
+  <data name="NetworkInterfaceConfigInvalidValueX" xml:space="preserve">
+    <value>"{0}" is not a valid IPv4 address or subnet mask. Check the configuration (or the profile) and try again.</value>
+  </data>
+  <data name="BindToNetworkInterface" xml:space="preserve">
+    <value>Bind to network interface</value>
+  </data>
+  <data name="HelpMessage_BindToNetworkInterface" xml:space="preserve">
+    <value>The profile is always applied to this network interface (not to the one selected in Network Interface), selecting the profile also selects the network interface. The network interface is identified by its ID, which is unique per computer: on another computer, select the network interface again or disable this option.</value>
+  </data>
+  <data name="NotFoundOnThisComputer" xml:space="preserve">
+    <value>Not found on this computer</value>
+  </data>
+  <data name="NetworkInterfaceNotFound" xml:space="preserve">
+    <value>Network interface not found</value>
+  </data>
+  <data name="NetworkInterfaceOfProfileXNotFoundOnThisComputer" xml:space="preserve">
+    <value>The network interface of the profile "{0}" was not found on this computer:</value>
+  </data>
+  <data name="ApplyProfileToSelectedNetworkInterfaceXInstead" xml:space="preserve">
+    <value>Apply the profile to the selected network interface "{0}" instead?</value>
+  </data>
+  <data name="FixNetworkInterfaceOfProfileHint" xml:space="preserve">
+    <value>To fix this, edit the profile and select another network interface or disable "Bind to network interface".</value>
+  </data>
+  <data name="NetworkInterfaceXNotFoundNothingChanged" xml:space="preserve">
+    <value>The network interface "{0}" was not found (e.g. it was removed). Nothing was changed.</value>
+  </data>
+  <data name="NetworkInterfaceXOfProfileNotFoundCheckSelected" xml:space="preserve">
+    <value>The network interface "{0}" of the profile was not found on this computer. The values are filled in for the selected network interface, check it before you apply them.</value>
+  </data>
+  <data name="NetworkInterfaceConfigIPAddressAndSubnetmaskRequired" xml:space="preserve">
+    <value>A static IP address needs an IPv4 address and a subnet mask. Check the configuration (or the profile) and try again.</value>
+  </data>
+  <data name="FailedToLoadNetworkInterfacesTryAgain" xml:space="preserve">
+    <value>Failed to load the network interfaces. Disable "Bind to network interface" and enable it again to try again.</value>
+  </data>
+  <data name="CommandXOnlyAcceptsAProfile" xml:space="preserve">
+    <value>The command "{0}" only accepts a profile: enter "@" and the name of the profile!</value>
+  </data>
+  <data name="ProfileXNotLoadedConfigurationRunning" xml:space="preserve">
+    <value>The profile "{0}" was not loaded, because a configuration is being applied. Run the command again when it has finished.</value>
+  </data>
+  <data name="SearchingNetworkAdaptersDots" xml:space="preserve">
+    <value>Searching for network adapters...</value>
+  </data>
+  <data name="ConnectionCheckReason_NoIPv4Address" xml:space="preserve">
+    <value>No IPv4 address.</value>
+  </data>
+  <data name="ConnectionCheckReason_IPv4LinkLocal" xml:space="preserve">
+    <value>Link-local address (169.254.x.x): the network adapter did not get an IPv4 address from a DHCP server.</value>
+  </data>
+  <data name="ConnectionCheckReason_NoRoute" xml:space="preserve">
+    <value>No route to the internet (no default gateway). The address of the first active network adapter is shown.</value>
+  </data>
+  <data name="ConnectionCheckReason_IPv6NotAvailable" xml:space="preserve">
+    <value>No IPv6 connection. The network or the internet provider may not support IPv6.</value>
+  </data>
+  <data name="ConnectionCheckReason_NoIPAddressToResolve" xml:space="preserve">
+    <value>No IP address to resolve.</value>
+  </data>
+  <data name="ConnectionCheckReason_PTRNotFound" xml:space="preserve">
+    <value>No DNS record (PTR) found for the IP address. Many networks don't have one, this is not an error.</value>
+  </data>
+  <data name="ConnectionCheckReason_DNSError" xml:space="preserve">
+    <value>The DNS server did not answer or returned an error.</value>
+  </data>
+  <data name="ConnectionCheckReason_NoGateway" xml:space="preserve">
+    <value>No default gateway found on the network adapter (e.g. a VPN connection without a gateway).</value>
+  </data>
+  <data name="ConnectionCheckReason_GatewayNoReply" xml:space="preserve">
+    <value>The gateway did not reply to the ping. It may be offline or block ICMP.</value>
+  </data>
+  <data name="ConnectionCheckReason_PublicIPAddressPrivate" xml:space="preserve">
+    <value>The API returned a private IP address instead of the public one (e.g. the page of a hotspot / captive portal or a proxy).</value>
+  </data>
+  <data name="ConnectionCheckReason_PublicIPAddressRequestFailed" xml:space="preserve">
+    <value>The public IP address could not be requested from the API (no answer, an error or no IP address in the answer).</value>
+  </data>
+  <data name="ConnectionCheckReason_NameResolutionFailed" xml:space="preserve">
+    <value>The name of the public IP address API could not be resolved. Check the DNS server.</value>
+  </data>
+  <data name="ConnectionCheckReason_CaptivePortal" xml:space="preserve">
+    <value>Windows reports limited internet access (e.g. a hotspot / captive portal that requires a sign-in).</value>
+  </data>
+  <data name="ConnectionCheckReason_InternetAccessReportedByWindows" xml:space="preserve">
+    <value>The ping or the public IP address check failed, but Windows reports internet access. ICMP or the API may be blocked by a firewall or only reachable via a proxy.</value>
+  </data>
+  <data name="ConnectionCheckReason_InternetNotReachable" xml:space="preserve">
+    <value>The internet is not reachable (no reply to the ping of the public IP address, no answer from the public IP address API if enabled).</value>
+  </data>
+  <data name="ConnectionCheckReason_PublicIPAddressCheckDisabled" xml:space="preserve">
+    <value>The public IP address is not requested (disabled in the settings).</value>
+  </data>
+  <data name="CopyAll" xml:space="preserve">
+    <value>Copy all</value>
+  </data>
+  <data name="AllWidgetsAreHiddenMessage" xml:space="preserve">
+    <value>All widgets are hidden. You can show them in the settings of the dashboard.</value>
+  </data>
+  <data name="XXXDidNotRespondWithinXXXSecondsMessage" xml:space="preserve">
+    <value>{0} did not respond within {1} seconds.</value>
+  </data>
+  <data name="XRequestsFailedAndWereSkippedMessage" xml:space="preserve">
+    <value>{0} requests failed and were skipped. The result may be less accurate.</value>
+  </data>
+  <data name="LastTestAtX" xml:space="preserve">
+    <value>Last test at {0}</value>
+  </data>
+  <data name="IPGeolocationWidgetDisabledMessage" xml:space="preserve">
+    <value>Show the location and the internet provider of your public IP address with ip-api.com.
+ip-api.com receives your IP address (http, not encrypted).</value>
+  </data>
+  <data name="DNSResolverWidgetDisabledMessage" xml:space="preserve">
+    <value>Show the DNS server that resolves your requests with edns.ip-api.com.
+ip-api.com receives your IP address and the IP address of your DNS server.</value>
+  </data>
+  <data name="XXXHasNoIPGeolocationForXXXReasonXXX" xml:space="preserve">
+    <value>{0} has no IP geolocation for "{1}" ({2}).</value>
+  </data>
+  <data name="ShowWidget" xml:space="preserve">
+    <value>Show widget</value>
+  </data>
+  <data name="HelpMessage_ShowNetworkConnectionWidget" xml:space="preserve">
+    <value>Shows the widget on the dashboard. A hidden widget doesn't check anything, but the status window still checks the network connection (e.g. on a network change, see Settings &gt; Status).</value>
+  </data>
+  <data name="HelpMessage_ShowIPApiWidget" xml:space="preserve">
+    <value>Shows the widget on the dashboard. It only sends a request to ip-api.com if the check is enabled (below, in the welcome dialog or with the "Enable" button of the widget), otherwise it shows what it would request. A hidden widget sends no request.</value>
+  </data>
+  <data name="NetworkConnectionWidgetAndStatusWindowUseTheseSettingsMessage" xml:space="preserve">
+    <value>The network connection widget and the status window use these settings to check the internet, also while the widget is hidden.</value>
+  </data>
+  <data name="IntervalInSeconds" xml:space="preserve">
+    <value>Interval (seconds)</value>
+  </data>
+  <data name="Position" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="CheckLatency" xml:space="preserve">
+    <value>Check latency</value>
+  </data>
+  <data name="HelpMessage_CheckLatency" xml:space="preserve">
+    <value>Pings the default gateway and the targets every few seconds, only while the dashboard is shown (not in the background, not while the window is minimized or in the tray). The targets receive a ping (ICMP echo request).</value>
+  </data>
+  <data name="HelpMessage_ShowLatencyWidget" xml:space="preserve">
+    <value>Shows the widget on the dashboard. It only pings the default gateway and the targets if the check is enabled (below, in the welcome dialog or with the "Enable" button of the widget), otherwise it shows what it would ping. A hidden widget sends nothing.</value>
+  </data>
+  <data name="LatencyWidgetDisabledMessage" xml:space="preserve">
+    <value>Show the latency to your router and to targets on the internet or in your network (e.g. Cloudflare and Google), updated live while the dashboard is shown.
+The targets receive a ping (ICMP echo request) every few seconds.</value>
+  </data>
+  <data name="HelpMessage_LatencyInterval" xml:space="preserve">
+    <value>Time between the reply (or timeout) of a ping and the next ping of the target.</value>
+  </data>
+  <data name="NoLatencyTargetsConfiguredMessage" xml:space="preserve">
+    <value>No targets configured.</value>
+  </data>
+  <data name="Targets" xml:space="preserve">
+    <value>Targets</value>
+  </data>
+  <data name="AddTarget" xml:space="preserve">
+    <value>Add target</value>
+  </data>
+  <data name="EditTarget" xml:space="preserve">
+    <value>Edit target</value>
+  </data>
+  <data name="DeleteTarget" xml:space="preserve">
+    <value>Delete target</value>
+  </data>
+  <data name="DeleteTargetMessage" xml:space="preserve">
+    <value>The selected target is permanently deleted:
+
+{0}</value>
+  </data>
+  <data name="HelpMessage_WelcomeCheckLatency" xml:space="preserve">
+    <value>Pings the default gateway and the targets of the latency widget every few seconds while the dashboard is shown. The targets receive a ping (ICMP echo request).
+
+Default targets: Cloudflare (1.1.1.1) and Google (8.8.8.8), can be changed in the settings.</value>
+  </data>
+  <data name="LatencyTargetLimitReachedMessage" xml:space="preserve">
+    <value>The maximum of {0} targets is reached. Delete a target to add another one.</value>
+  </data>
+  <data name="PingDefaultGateway" xml:space="preserve">
+    <value>Ping default gateway</value>
+  </data>
+  <data name="HelpMessage_LatencyGateway" xml:space="preserve">
+    <value>Pings the default gateway (router) of the network adapter that is used for the internet, in the first line in front of the targets. If only the targets fail, the problem is the internet connection, not your network. It is detected again when the pings start, e.g. after a network change (VPN, another Wi-Fi).</value>
+  </data>
+  <data name="HelpMessage_LatencyTargets" xml:space="preserve">
+    <value>Up to 5 targets: IP addresses or host names on the internet or in your network (e.g. a server). In an internal or air-gapped network, replace the default targets on the internet with your own hosts.</value>
+  </data>
+  <data name="PingPublicIPAddress" xml:space="preserve">
+    <value>Ping public IP address</value>
+  </data>
+  <data name="HelpMessage_PingPublicIPAddress" xml:space="preserve">
+    <value>Pings a public IP address with every check of the network connection (dashboard and status window) to see if the internet is reachable. The target receives a ping (ICMP echo request).
+
+Default: Cloudflare (1.1.1.1 and 2606:4700:4700::1111), can be changed in the settings.
+
+If the ping and the public IP address check are disabled, only the internet connectivity reported by Windows is used.</value>
+  </data>
+  <data name="ConnectionCheckReason_InternetAccessReportedByWindowsOnly" xml:space="preserve">
+    <value>Windows reports internet access. The ping and the public IP address check are disabled in the settings.</value>
+  </data>
+  <data name="ConnectionCheckReason_NoInternetAccessReportedByWindows" xml:space="preserve">
+    <value>Windows reports no internet access. The ping and the public IP address check are disabled in the settings.</value>
+  </data>
+  <data name="ConnectionCheckReason_InternetCheckDisabled" xml:space="preserve">
+    <value>Not checked: the ping and the public IP address check are disabled in the settings.</value>
+  </data>
+  <data name="HelpMessage_WelcomeCheckIPGeolocation" xml:space="preserve">
+    <value>Requests the location and the internet provider of your public IP address (dashboard) and of the hops of a trace (traceroute) from ip-api.com. ip-api.com receives these IP addresses (http, not encrypted).
+
+URL: http://ip-api.com/</value>
+  </data>
+  <data name="StatusWindowUsesDashboardSettingsMessage" xml:space="preserve">
+    <value>The status window checks the network connection with the settings of Dashboard &gt; Network connection (ping and public IP address).</value>
+  </data>
+  <data name="LinkSpeed" xml:space="preserve">
+    <value>Link speed</value>
+  </data>
+  <data name="NotConnectedToAWiFiNetwork" xml:space="preserve">
+    <value>Not connected to a WiFi network</value>
+  </data>
+  <data name="HelpMessage_ShowWiFiWidget" xml:space="preserve">
+    <value>Shows the widget on the dashboard. It reads the current WiFi connection of this computer every 2 seconds while the dashboard is shown (no scan, nothing is sent). A hidden widget reads nothing.</value>
+  </data>
+  <data name="LinkSpeedToolTip" xml:space="preserve">
+    <value>Receive / transmit rate of the connection to the access point (negotiated by the WiFi adapter, not the measured throughput).</value>
+  </data>
+  <data name="WiFiConnectionCouldNotBeReadMessage" xml:space="preserve">
+    <value>The WiFi connection could not be read. See log file for more details.</value>
+  </data>
+  <data name="SignalQuality" xml:space="preserve">
+    <value>Signal quality</value>
+  </data>
+  <data name="WiFiSignalStrength_Good" xml:space="preserve">
+    <value>Good</value>
+  </data>
+  <data name="WiFiSignalStrength_Fair" xml:space="preserve">
+    <value>Fair</value>
+  </data>
+  <data name="WiFiSignalStrength_Weak" xml:space="preserve">
+    <value>Weak</value>
+  </data>
+  <data name="NextToTheNetworkConnection" xml:space="preserve">
+    <value>Next to the network connection</value>
+  </data>
+  <data name="NextToTheSpeedTest" xml:space="preserve">
+    <value>Next to the speed test</value>
+  </data>
+  <data name="OwnRow" xml:space="preserve">
+    <value>Own row</value>
+  </data>
+  <data name="HelpMessage_LatencyPosition" xml:space="preserve">
+    <value>Next to the network connection: on the right of the network connection (1/3 of the width), the targets one below the other. In a narrow window, the widget gets its own row below the network connection; without the network connection, it spans the row.
+
+Own row: below the network connection, the targets side by side.</value>
+  </data>
+  <data name="HelpMessage_WiFiPosition" xml:space="preserve">
+    <value>Next to the speed test: on the right of the speed test (1/3 of the width). In a narrow window, the widget gets its own row above the speed test; without the speed test, it spans the row.
+
+Own row: above the speed test.</value>
+  </data>
+  <data name="WiFiWidgetAccessNotAvailableMessage" xml:space="preserve">
+    <value>Starting with Windows 11 24H2, you’ll need to allow access to the Wi-Fi adapter.
+
+Open Windows Settings &gt; Privacy &amp; security &gt; Location and enable access for Desktop Apps / NETworkManager. The widget shows the connection a few seconds later, a restart is not needed.</value>
+  </data>
+  <data name="PingMonitorManyHostsMessage" xml:space="preserve">
+    <value>{0} hosts will be added. Each host is pinged continuously and has its own chart, this needs a lot of resources.
+
+Do you want to add the hosts?</value>
+  </data>
+  <data name="PingMonitorPortProfileOfProfileNotFoundMessage" xml:space="preserve">
+    <value>The port profile of this profile or its group was not found, the port saved with the profile or group is used. Port profiles are saved in the settings and the profile or group refers to them by an internal ID - if the profile file was shared from another computer, create the port profile and then select it in the profile or group again (edit it).</value>
+  </data>
+  <data name="PingMonitorTooManyHostsMessage" xml:space="preserve">
+    <value>{0} hosts cannot be monitored at once (maximum {1}). Split the input into smaller ranges.</value>
+  </data>
+  <data name="HistoryInHours" xml:space="preserve">
+    <value>History (hours)</value>
+  </data>
+  <data name="HelpMessage_PingMonitorHistoryHours" xml:space="preserve">
+    <value>Pings older than this are removed from the history of a host (export, chart when returning to live mode). The counters (received, lost, packet loss) include all pings since the host was started.</value>
+  </data>
+  <data name="TheFollowingHostsAreAlreadyMonitoredInThisGroup" xml:space="preserve">
+    <value>The following hosts are already monitored in this group:</value>
+  </data>
+  <data name="PauseAll" xml:space="preserve">
+    <value>Pause all</value>
+  </data>
+  <data name="ResumeAll" xml:space="preserve">
+    <value>Resume all</value>
+  </data>
+  <data name="XHosts" xml:space="preserve">
+    <value>{0} Hosts</value>
+  </data>
+  <data name="CloseAllHostsMessage" xml:space="preserve">
+    <value>{0} hosts will be stopped and removed.
+
+Do you want to close all hosts?</value>
+  </data>
+  <data name="MonitoredHosts" xml:space="preserve">
+    <value>Monitored hosts</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Transparency" xml:space="preserve">
+    <value>Transparency</value>
+  </data>
+  <data name="EnableTransparency" xml:space="preserve">
+    <value>Enable transparency</value>
+  </data>
+  <data name="HelpMessage_Transparency" xml:space="preserve">
+    <value>Makes the main window, the windows of dragged-out tabs, the status window and the notifications transparent, so you can see what is behind them.</value>
+  </data>
+  <data name="RequestMethod" xml:space="preserve">
+    <value>Request method</value>
+  </data>
+  <data name="SuccessStatusCodes" xml:space="preserve">
+    <value>Success status codes</value>
+  </data>
+  <data name="FollowRedirects" xml:space="preserve">
+    <value>Follow redirects</value>
+  </data>
+  <data name="IgnoreCertificateErrors" xml:space="preserve">
+    <value>Ignore certificate errors</value>
+  </data>
+  <data name="ContentCheck" xml:space="preserve">
+    <value>Content check</value>
+  </data>
+  <data name="HttpContentMode_Contains" xml:space="preserve">
+    <value>Must contain</value>
+  </data>
+  <data name="HttpContentMode_NotContains" xml:space="preserve">
+    <value>Must not contain</value>
+  </data>
+  <data name="HttpContentTarget_Body" xml:space="preserve">
+    <value>Body</value>
+  </data>
+  <data name="HttpContentTarget_Headers" xml:space="preserve">
+    <value>Headers</value>
+  </data>
+  <data name="EnterValidHttpStatusCodes" xml:space="preserve">
+    <value>Enter valid status codes between 100 and 599 (e.g. 200-299; 301)!</value>
+  </data>
+  <data name="HelpMessage_PingMonitorHTTPStatusCodes" xml:space="preserve">
+    <value>Status codes of the response that count as up, separated by ";" (e.g. 200-299; 301; 401). With "Follow redirects", the status code of the final response is checked.</value>
+  </data>
+  <data name="HelpMessage_PingMonitorContentCheck" xml:space="preserve">
+    <value>Optional. Searches the body or the headers ("Name: Value") of the response for a text, case-insensitive. Example: "Maintenance" must not be in the page that a proxy returns with status 200 during maintenance. A HEAD request has no body, only the headers can be searched. Leave the text empty to not check the content.</value>
+  </data>
+  <data name="HttpOptions" xml:space="preserve">
+    <value>HTTP options</value>
+  </data>
+  <data name="HttpBodyContainsX" xml:space="preserve">
+    <value>Body contains "{0}"</value>
+  </data>
+  <data name="HttpBodyDoesNotContainX" xml:space="preserve">
+    <value>Body doesn't contain "{0}"</value>
+  </data>
+  <data name="HttpHeadersContainX" xml:space="preserve">
+    <value>Headers contain "{0}"</value>
+  </data>
+  <data name="HttpHeadersDoNotContainX" xml:space="preserve">
+    <value>Headers don't contain "{0}"</value>
+  </data>
+  <data name="SecureConnectionCouldNotBeEstablishedX" xml:space="preserve">
+    <value>The secure connection (TLS) could not be established: {0}</value>
+  </data>
+  <data name="ConnectionViaProxyFailedX" xml:space="preserve">
+    <value>The connection via the proxy server failed: {0}</value>
+  </data>
+  <data name="EnterValidUrls" xml:space="preserve">
+    <value>Enter valid http or https URLs (e.g. https://borntoberoot.net/health)!</value>
+  </data>
+  <data name="PortIsPartOfTheUrlMessage" xml:space="preserve">
+    <value>The port is part of the URL (e.g. https://borntoberoot.net:8443/health)!</value>
+  </data>
+  <data name="HelpMessage_PingMonitorICMPTimeout" xml:space="preserve">
+    <value>Time to wait for a reply before the ping counts as lost (100 - 15,000 ms). Increase it for hosts on a slow link, e.g. via VPN or mobile network.</value>
+  </data>
+  <data name="HelpMessage_PingMonitorICMPWaitTime" xml:space="preserve">
+    <value>Time between two pings of a host (100 - 15,000 ms). With many hosts, a short time sends many packets (e.g. 256 hosts every 100 ms = 2,560 pings per second): use 1,000 ms or more.</value>
+  </data>
+  <data name="HelpMessage_PingMonitorTCPTimeout" xml:space="preserve">
+    <value>Time to wait for the connection before the check counts as lost (100 - 15,000 ms), e.g. if a firewall drops the connection request. A closed port answers at once.</value>
+  </data>
+  <data name="HelpMessage_PingMonitorTCPWaitTime" xml:space="preserve">
+    <value>Time between two TCP checks of a host (100 - 15,000 ms). Every check opens a connection: frequent connections can be logged or blocked as a port scan by security systems. For servers of others, use 5,000 ms or more.</value>
+  </data>
+  <data name="HelpMessage_PingMonitorHTTPTimeout" xml:space="preserve">
+    <value>Time to wait for the response, and the body of a content check, before the check counts as lost (1 - 60 s). Increase it for slow pages.</value>
+  </data>
+  <data name="HelpMessage_PingMonitorHTTPWaitTime" xml:space="preserve">
+    <value>Time between two requests to a URL (1 - 3,600 s = 1 hour). Web servers, CDNs and firewalls can limit or block frequent requests (rate limit, e.g. HTTP 429 Too Many Requests). For servers of others, use 30 s or more.</value>
+  </data>
+  <data name="TimeSToWaitBetweenEachCheck" xml:space="preserve">
+    <value>Time (s) to wait between each check</value>
+  </data>
+  <data name="HeadRequestHasNoBodyMessage" xml:space="preserve">
+    <value>A HEAD request has no body: search the headers or use GET!</value>
+  </data>
+  <data name="HostsAndUrlsCannotBeMixedMessage" xml:space="preserve">
+    <value>Hosts and URLs can't be mixed: enter hosts (ICMP / TCP) or http(s) URLs (HTTP(S))!</value>
+  </data>
+  <data name="IcmpHasNoPortMessage" xml:space="preserve">
+    <value>ICMP has no port: remove the port or use tcp!</value>
+  </data>
+  <data name="HostCantBeUrlMessage" xml:space="preserve">
+    <value>A range, subnet or exclusion can't be a URL: enter hosts or URLs!</value>
+  </data>
+  <data name="RedirectNotFollowed" xml:space="preserve">
+    <value>Redirect not followed</value>
+  </data>
+  <data name="TcpOptions" xml:space="preserve">
+    <value>TCP options</value>
+  </data>
+  <data name="HelpMessage_PingMonitorProfileUrl" xml:space="preserve">
+    <value>Used for HTTP(S) checks: if the protocol of the profile or its group is HTTP(S), or if no protocol is set and the input of the Ping Monitor is HTTP(S).</value>
+  </data>
+  <data name="HelpMessage_TracerouteCheckIPGeolocation" xml:space="preserve">
+    <value>Requests the location and the internet provider of every public hop from ip-api.com. ip-api.com receives the IP addresses of the hops (http, not encrypted).</value>
+  </data>
+  <data name="IPStatus_PacketTooBig" xml:space="preserve">
+    <value>Packet too big.</value>
+  </data>
+  <data name="IPStatus_ParameterProblem" xml:space="preserve">
+    <value>Parameter problem.</value>
+  </data>
+  <data name="IPStatus_DestinationScopeMismatch" xml:space="preserve">
+    <value>Destination scope mismatch.</value>
+  </data>
+  <data name="Continuous" xml:space="preserve">
+    <value>Continuous</value>
+  </data>
+  <data name="ExpandHopView" xml:space="preserve">
+    <value>Expand hop view</value>
+  </data>
+  <data name="HelpMessage_TracerouteWaitTime" xml:space="preserve">
+    <value>Time between two pings of a hop in the continuous mode (500 - 15,000 ms). Routers limit their ICMP replies: a shorter time can show packet loss on a hop that is not a problem of the path.</value>
+  </data>
+  <data name="TracerouteDestinationDidNotReplyMessage" xml:space="preserve">
+    <value>The destination did not reply. The hops up to the last hop that replied are monitored.</value>
+  </data>
+  <data name="TracerouteHopStateOkMessage" xml:space="preserve">
+    <value>No packet loss.</value>
+  </data>
+  <data name="TracerouteHopStateLossMessage" xml:space="preserve">
+    <value>Packet loss that continues to the following hops.</value>
+  </data>
+  <data name="TracerouteHopStateRateLimitedMessage" xml:space="preserve">
+    <value>Packet loss only on this hop: the router limits its replies (ICMP rate limiting), but forwards the traffic.</value>
+  </data>
+  <data name="TracerouteHopStateNoReplyMessage" xml:space="preserve">
+    <value>No replies: the router does not reply to pings, but forwards the traffic.</value>
+  </data>
+  <data name="TracerouteHopStateDownMessage" xml:space="preserve">
+    <value>No replies, also not from the following hops.</value>
+  </data>
+  <data name="TracerouteHopStateUnreachableMessage" xml:space="preserve">
+    <value>Replies only with an error (e.g. destination unreachable): the path ends at this hop.</value>
+  </data>
+  <data name="TracerouteNoHopRepliedMessage" xml:space="preserve">
+    <value>No hop replied up to the maximum number of hops ({0}).</value>
+  </data>
+  <data name="Sent" xml:space="preserve">
+    <value>Sent</value>
+  </data>
+  <data name="Last" xml:space="preserve">
+    <value>Last</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Addresses" xml:space="preserve">
+    <value>Addresses</value>
+  </data>
+  <data name="Local" xml:space="preserve">
+    <value>Local</value>
+  </data>
+  <data name="RunningSinceX" xml:space="preserve">
+    <value>Running since {0}</value>
+  </data>
+  <data name="LastTraceAtX" xml:space="preserve">
+    <value>Last trace at {0}</value>
+  </data>
+  <data name="StoppedAtX" xml:space="preserve">
+    <value>Stopped at {0}</value>
+  </data>
+  <data name="ShowOrHideHostsWithThisStatus" xml:space="preserve">
+    <value>Show or hide the hosts with this status</value>
+  </data>
+  <data name="ShowXMore" xml:space="preserve">
+    <value>Show {0} more</value>
+  </data>
+  <data name="ShowLess" xml:space="preserve">
+    <value>Show less</value>
+  </data>
+  <data name="XRecords" xml:space="preserve">
+    <value>{0} records</value>
+  </data>
+  <data name="XErrors" xml:space="preserve">
+    <value>{0} errors</value>
+  </data>
+  <data name="HelpMessage_DNSLookupGroupQueryType" xml:space="preserve">
+    <value>Type for the profiles of the group with hostnames. Profiles with IP addresses are looked up with PTR, a profile with its own type keeps it.</value>
+  </data>
+  <data name="XOfXAnswered" xml:space="preserve">
+    <value>{0}/{1} answered</value>
+  </data>
+  <data name="AverageXMsMaximumXMs" xml:space="preserve">
+    <value>avg {0} ms · max {1} ms</value>
+  </data>
+  <data name="HelpMessage_DNSLookupChangesNotification" xml:space="preserve">
+    <value>Only when the lookup is repeated automatically ("Query every"): one notification per lookup with the changes since the previous lookup (new or gone records, e.g. a changed DNS record that was propagated).</value>
+  </data>
+  <data name="AutomaticallyQueryEvery" xml:space="preserve">
+    <value>Query every</value>
+  </data>
+  <data name="LastQueryAtX" xml:space="preserve">
+    <value>Last query at {0}</value>
+  </data>
+  <data name="NextQueryInX" xml:space="preserve">
+    <value>Next query in {0}</value>
+  </data>
+  <data name="SinceLastQuery" xml:space="preserve">
+    <value>Since last query</value>
+  </data>
+  <data name="RecordChange_Changed" xml:space="preserve">
+    <value>Changed</value>
+  </data>
+  <data name="OpenIn" xml:space="preserve">
+    <value>Open in</value>
+  </data>
+  <data name="UpdateAvailableVersionX" xml:space="preserve">
+    <value>Version {0} is available. Click to open the download page.</value>
+  </data>
+  <data name="PreReleaseAvailableVersionX" xml:space="preserve">
+    <value>Pre-release {0} is available. Click to open the download page.</value>
   </data>
 </root>
