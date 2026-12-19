@@ -1,10 +1,29 @@
+using System;
+using System.IO;
+using System.Linq;
 using NETworkManager.Utilities;
 using Xunit;
 
 namespace NETworkManager.Tests.Utilities;
 
-public class BackupHelperTests
+public class BackupHelperTests : IDisposable
 {
+    private readonly string _folder = Path.Combine(Path.GetTempPath(), $"NETworkManager.Tests.{Guid.NewGuid()}");
+
+    private string Source => Path.Combine(_folder, "Source");
+
+    private string Destination => Path.Combine(_folder, "Destination", "Backups");
+
+    public BackupHelperTests()
+    {
+        Directory.CreateDirectory(Source);
+    }
+
+    public void Dispose()
+    {
+        Directory.Delete(_folder, true);
+    }
+
     [Fact]
     public void GetBackupsToDeleteReturnsTheOldestBackupsOverTheMaximum()
     {
@@ -62,5 +81,43 @@ public class BackupHelperTests
         ];
 
         Assert.Empty(BackupHelper.GetBackupsToDelete(fileNames, "Default.json", 1));
+    }
+
+    [Fact]
+    public void CopyBackupsCopiesOnlyTheBackupsOfTheFile()
+    {
+        File.WriteAllText(Path.Combine(Source, "20261218100000_Settings.json"), "a");
+        File.WriteAllText(Path.Combine(Source, "20261217100000_Settings.xml"), "b");
+
+        // Not a backup of the settings (another file, the settings file itself, a temporary file)
+        File.WriteAllText(Path.Combine(Source, "20261218100000_Default.json"), "c");
+        File.WriteAllText(Path.Combine(Source, "Settings.json"), "d");
+        File.WriteAllText(Path.Combine(Source, "20261216100000_Settings.json.tmp"), "e");
+
+        Assert.Equal(2, BackupHelper.CopyBackups(Source, Destination, "Settings.json"));
+        Assert.Equal(["20261217100000_Settings.xml", "20261218100000_Settings.json"],
+            Directory.GetFiles(Destination).Select(Path.GetFileName).Order());
+        Assert.Equal("a", File.ReadAllText(Path.Combine(Destination, "20261218100000_Settings.json")));
+    }
+
+    [Fact]
+    public void CopyBackupsKeepsAnExistingBackup()
+    {
+        File.WriteAllText(Path.Combine(Source, "20261218100000_Settings.json"), "new");
+        File.WriteAllText(Path.Combine(Source, "20261217100000_Settings.json"), "a");
+        Directory.CreateDirectory(Destination);
+        File.WriteAllText(Path.Combine(Destination, "20261218100000_Settings.json"), "existing");
+
+        Assert.Equal(1, BackupHelper.CopyBackups(Source, Destination, "Settings.json"));
+        Assert.Equal("existing", File.ReadAllText(Path.Combine(Destination, "20261218100000_Settings.json")));
+        Assert.True(File.Exists(Path.Combine(Destination, "20261217100000_Settings.json")));
+    }
+
+    [Fact]
+    public void CopyBackupsWithoutBackupsCreatesNoFolder()
+    {
+        Assert.Equal(0, BackupHelper.CopyBackups(Path.Combine(_folder, "Missing"), Destination, "Settings.json"));
+        Assert.Equal(0, BackupHelper.CopyBackups(Source, Destination, "Settings.json"));
+        Assert.False(Directory.Exists(Destination));
     }
 }

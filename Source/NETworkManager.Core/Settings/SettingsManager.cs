@@ -633,8 +633,8 @@ public static class SettingsManager
     }
 
     /// <summary>
-    ///     Copies the settings file into a new location of the settings, unless it already contains a settings file (which
-    ///     is used after the restart).
+    ///     Copies the settings file and its backups into a new location of the settings, unless it already contains a
+    ///     settings file (which is used after the restart, with its own backups).
     /// </summary>
     /// <param name="folderLocation">New location of the settings (environment variables are expanded).</param>
     public static void CopySettingsFileTo(string folderLocation)
@@ -654,6 +654,10 @@ public static class SettingsManager
         FileHelper.CopyFileAtomic(GetSettingsFilePath(), filePath);
 
         Log.Info($"Settings copied to: {filePath}");
+
+        // Best effort: a backup that can't be copied is only missing in the list of backups
+        BackupHelper.CopyBackups(GetSettingsBackupFolderLocation(), Path.Combine(folder, BackupFolderName),
+            GetSettingsFileName());
     }
 
     /// <summary>

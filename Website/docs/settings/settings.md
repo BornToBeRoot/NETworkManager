@@ -12,7 +12,7 @@ Folder where the application settings are stored.
 
 If the drive or network share of the location is not available at startup (e.g. a mapped drive when running as administrator), the next location (policy, custom, default) is used until the next start and a note is shown. The folder of the profiles can't be used.
 
-- **Change**: Changes the location (shown after a new folder is entered) and restarts the application. The settings are copied to the new location, unless it already contains settings, which are used then. The confirmation shows which of the two happens.
+- **Change**: Changes the location (shown after a new folder is entered) and restarts the application. The settings and their backups are copied to the new location, unless it already contains settings, which are used then (with their own backups). The confirmation shows which of the two happens.
 - **Restore default location**: Changes back to the default location, the same way.
 - **Open location**: Opens the folder in Windows Explorer.
 

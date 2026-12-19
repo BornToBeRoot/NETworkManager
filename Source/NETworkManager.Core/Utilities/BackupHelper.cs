@@ -71,16 +71,84 @@ public static class BackupHelper
     /// <returns>File names of the backups to delete, oldest last.</returns>
     public static List<string> GetBackupsToDelete(IEnumerable<string> fileNames, string fileName, int maxBackupFiles)
     {
-        var nameWithoutExtension = Path.GetFileNameWithoutExtension(fileName);
-
         return
         [
             .. fileNames
-                .Where(name => TimestampHelper.IsTimestampedFilename(name) && name[14] == '_' &&
-                               string.Equals(Path.GetFileNameWithoutExtension(name[15..]), nameWithoutExtension,
-                                   StringComparison.OrdinalIgnoreCase))
+                .Where(name => IsBackupOf(name, fileName))
                 .OrderByDescending(TimestampHelper.ExtractTimestampFromFilename)
                 .Skip(maxBackupFiles)
         ];
+    }
+
+    /// <summary>
+    ///     Copies the backups of a file into another backup folder (created if needed), e.g. into a new location of the
+    ///     settings. Best effort: a backup that can't be copied is skipped (logged), an existing backup with the same name
+    ///     is not overwritten.
+    /// </summary>
+    /// <param name="backupFolderPath">Folder of the backups.</param>
+    /// <param name="destinationFolderPath">Folder the backups are copied to.</param>
+    /// <param name="fileName">Name of the file the backups were created of (backups with any extension are copied).</param>
+    /// <returns>Number of copied backups.</returns>
+    public static int CopyBackups(string backupFolderPath, string destinationFolderPath, string fileName)
+    {
+        string[] backupFilePaths;
+
+        try
+        {
+            if (!Directory.Exists(backupFolderPath))
+                return 0;
+
+            backupFilePaths =
+                [.. Directory.GetFiles(backupFolderPath).Where(path => IsBackupOf(Path.GetFileName(path), fileName))];
+
+            if (backupFilePaths.Length == 0)
+                return 0;
+
+            Directory.CreateDirectory(destinationFolderPath);
+        }
+        catch (Exception ex)
+        {
+            Log.Error($"Could not copy the backups of {fileName} to: {destinationFolderPath}", ex);
+            return 0;
+        }
+
+        var copied = 0;
+
+        foreach (var backupFilePath in backupFilePaths)
+        {
+            var destinationPath = Path.Combine(destinationFolderPath, Path.GetFileName(backupFilePath));
+
+            try
+            {
+                if (File.Exists(destinationPath))
+                    continue;
+
+                // A partial copy would be listed as a backup
+                FileHelper.CopyFileAtomic(backupFilePath, destinationPath);
+                copied++;
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"Could not copy the backup: {backupFilePath}", ex);
+            }
+        }
+
+        Log.Info($"{copied} backups of {fileName} copied to: {destinationFolderPath}");
+
+        return copied;
+    }
+
+    /// <summary>
+    ///     Checks whether a file name is a backup of the file (<c>yyyyMMddHHmmss_&lt;file name&gt;</c>, any extension, e.g.
+    ///     <c>Default.json</c> and <c>Default.encrypted</c>).
+    /// </summary>
+    /// <param name="name">File name in the backup folder.</param>
+    /// <param name="fileName">Name of the file the backups were created of.</param>
+    /// <returns><c>true</c> if it is a backup of the file.</returns>
+    private static bool IsBackupOf(string name, string fileName)
+    {
+        return TimestampHelper.IsTimestampedFilename(name) && name[14] == '_' &&
+               string.Equals(Path.GetFileNameWithoutExtension(name[15..]), Path.GetFileNameWithoutExtension(fileName),
+                   StringComparison.OrdinalIgnoreCase);
     }
 }
