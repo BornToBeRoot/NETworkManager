@@ -41,7 +41,7 @@ Release date: **xx.xx.2026**
 
 **Settings**
 
-- Resetting the settings (button or `--reset-settings`) creates a backup and keeps a custom location of the profiles and the maximum number of backups. `--reset-settings` also works when the settings file is damaged or from an old version, and no longer resets the settings when NETworkManager is already running (the running instance wrote its settings back).
+- Resetting the settings (button or `--reset-settings`) creates a backup and keeps a custom location of the profiles and the maximum numbers of backups (settings and profiles). `--reset-settings` also works when the settings file is damaged or from an old version, and no longer resets the settings when NETworkManager is already running (the running instance wrote its settings back).
 - The settings are saved safely: a save that is interrupted (e.g. by a power failure) no longer resets them. A damaged settings file is restored from the newest backup (with a note) instead of being reset, and no longer replaces the oldest good backup.
 - A settings or profile file that can't be read or written (e.g. locked by another program, read-only or on a network share that isn't available) no longer crashes the application: at startup a message is shown and the settings are kept, the automatic save logs the error and still saves the other files.
 - Changing the location of the settings (or restoring the default location) copies the settings to the new location, unless it already contains settings. Before, the application restarted with default settings.

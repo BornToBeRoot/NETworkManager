@@ -206,27 +206,41 @@ public static class SettingsManager
 
     /// <summary>
     ///     Initialize new settings (<see cref="SettingsInfo" />) and save them (to a file). The location of the profiles
-    ///     and the maximum number of backups are kept from the current settings: profiles and backups are not deleted.
+    ///     and the maximum numbers of backups are kept from the current settings: profiles and backups are not deleted.
     /// </summary>
     public static void Initialize()
     {
         Log.Info("Initializing new settings.");
 
-        Current = new SettingsInfo
+        var settings = new SettingsInfo
         {
             Version = AssemblyManager.Current.Version.ToString(),
-            Profiles_FolderLocation = Current?.Profiles_FolderLocation,
-            // Otherwise the next cleanup deletes the backups over the default number (e.g. the ones before a reset)
-            Settings_MaximumNumberOfBackups = Current?.Settings_MaximumNumberOfBackups ??
-                                              GlobalStaticConfiguration.Settings_MaximumNumberOfBackups,
             // No daily backup of the file on the first save: there is none (first start, damaged file moved) or the
             // reset has just created one
             LastBackup = DateTime.Now.Date
         };
 
+        if (Current != null)
+            CopySettingsKeptByReset(Current, settings);
+
+        Current = settings;
+
         SetDefaultLists(Current);
 
         Save();
+    }
+
+    /// <summary>
+    ///     Copies the settings that a reset or restore keeps: the location of the profiles and the maximum numbers of
+    ///     backups (otherwise the next cleanup deletes the settings / profile backups over the default or older number).
+    /// </summary>
+    /// <param name="source">Current settings.</param>
+    /// <param name="target">New or restored settings.</param>
+    private static void CopySettingsKeptByReset(SettingsInfo source, SettingsInfo target)
+    {
+        target.Profiles_FolderLocation = source.Profiles_FolderLocation;
+        target.Settings_MaximumNumberOfBackups = source.Settings_MaximumNumberOfBackups;
+        target.Profiles_MaximumNumberOfBackups = source.Profiles_MaximumNumberOfBackups;
     }
 
     /// <summary>
@@ -384,7 +398,7 @@ public static class SettingsManager
     }
 
     /// <summary>
-    ///     Reads only the version and the settings that are kept by a reset (location of the profiles, maximum number of
+    ///     Reads only the version and the settings that are kept by a reset (location of the profiles, maximum numbers of
     ///     backups) of a settings file of a version before 2026.2.22.0 (XML), which can't be upgraded any more.
     /// </summary>
     /// <param name="filePath">Path of the XML settings file.</param>
@@ -406,8 +420,12 @@ public static class SettingsManager
             };
 
             if (int.TryParse(root.Element(nameof(SettingsInfo.Settings_MaximumNumberOfBackups))?.Value,
-                    out var maximumNumberOfBackups))
-                settings.Settings_MaximumNumberOfBackups = maximumNumberOfBackups;
+                    out var settingsBackups))
+                settings.Settings_MaximumNumberOfBackups = settingsBackups;
+
+            if (int.TryParse(root.Element(nameof(SettingsInfo.Profiles_MaximumNumberOfBackups))?.Value,
+                    out var profilesBackups))
+                settings.Profiles_MaximumNumberOfBackups = profilesBackups;
 
             return settings;
         }
@@ -489,7 +507,7 @@ public static class SettingsManager
     }
 
     /// <summary>
-    ///     Reads only the version and the settings that are kept by a reset (location of the profiles, maximum number of
+    ///     Reads only the version and the settings that are kept by a reset (location of the profiles, maximum numbers of
     ///     backups) from the content of a settings file, e.g. of an old version that can't be deserialized.
     /// </summary>
     /// <param name="jsonString">Content of the settings file.</param>
@@ -502,9 +520,11 @@ public static class SettingsManager
             Profiles_FolderLocation = GetStringValue(jsonString, nameof(SettingsInfo.Profiles_FolderLocation))
         };
 
-        if (GetValue(jsonString, nameof(SettingsInfo.Settings_MaximumNumberOfBackups), JsonValueKind.Number) is { } value &&
-            value.TryGetInt32(out var maximumNumberOfBackups))
-            settings.Settings_MaximumNumberOfBackups = maximumNumberOfBackups;
+        if (GetIntValue(jsonString, nameof(SettingsInfo.Settings_MaximumNumberOfBackups)) is { } settingsBackups)
+            settings.Settings_MaximumNumberOfBackups = settingsBackups;
+
+        if (GetIntValue(jsonString, nameof(SettingsInfo.Profiles_MaximumNumberOfBackups)) is { } profilesBackups)
+            settings.Profiles_MaximumNumberOfBackups = profilesBackups;
 
         return settings;
     }
@@ -680,7 +700,7 @@ public static class SettingsManager
 
     /// <summary>
     ///     Replaces the current settings with a backup and saves them. A backup of the current settings is created first,
-    ///     the location of the profiles and the maximum number of backups are kept. The application must be restarted afterwards.
+    ///     the location of the profiles and the maximum numbers of backups are kept. The application must be restarted afterwards.
     /// </summary>
     /// <param name="backupFilePath">Path of the backup file.</param>
     public static void Restore(string backupFilePath)
@@ -691,10 +711,7 @@ public static class SettingsManager
         // Old backups are deleted only after the restore was saved: the selected backup can be the oldest one
         SaveAndBackup();
 
-        settings.Profiles_FolderLocation = Current.Profiles_FolderLocation;
-
-        // Otherwise a smaller number of an older backup deletes the backups over it (like a reset)
-        settings.Settings_MaximumNumberOfBackups = Current.Settings_MaximumNumberOfBackups;
+        CopySettingsKeptByReset(Current, settings);
 
         // Otherwise the next save creates another daily backup of the same settings
         settings.LastBackup = Current.LastBackup;
@@ -826,6 +843,19 @@ public static class SettingsManager
     private static string GetStringValue(string jsonString, string propertyName)
     {
         return GetValue(jsonString, propertyName, JsonValueKind.String)?.GetString();
+    }
+
+    /// <summary>
+    ///     Gets only one whole number from the content of a settings file.
+    /// </summary>
+    /// <param name="jsonString">Content of the settings file.</param>
+    /// <param name="propertyName">Name of the setting.</param>
+    /// <returns>Value of the setting, <c>null</c> if it can't be read.</returns>
+    private static int? GetIntValue(string jsonString, string propertyName)
+    {
+        return GetValue(jsonString, propertyName, JsonValueKind.Number) is { } value && value.TryGetInt32(out var number)
+            ? number
+            : null;
     }
 
     /// <summary>
