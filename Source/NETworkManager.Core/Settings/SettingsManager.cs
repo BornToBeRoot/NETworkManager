@@ -672,10 +672,11 @@ public static class SettingsManager
     /// <param name="backupFilePath">Path of the backup file.</param>
     public static void Restore(string backupFilePath)
     {
-        // Read the backup first: nothing is changed if it can't be read (and the rotation can't delete it)
+        // Read the backup first: nothing is changed if it can't be read
         var settings = Deserialize(File.ReadAllText(backupFilePath));
 
-        CreateBackup();
+        // Old backups are deleted only after the restore was saved: the selected backup can be the oldest one
+        SaveAndBackup();
 
         settings.Profiles_FolderLocation = Current.Profiles_FolderLocation;
 
@@ -699,6 +700,10 @@ public static class SettingsManager
         }
 
         Log.Info($"Settings restored from the backup: {backupFilePath}");
+
+        BackupHelper.CleanupBackups(GetSettingsBackupFolderLocation(),
+            GetSettingsFileName(),
+            Current.Settings_MaximumNumberOfBackups);
     }
 
     /// <summary>
