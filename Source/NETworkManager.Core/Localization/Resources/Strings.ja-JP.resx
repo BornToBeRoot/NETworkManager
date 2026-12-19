@@ -5723,9 +5723,9 @@ Windows の設定 &gt; プライバシーとセキュリティ &gt; 位置情報
     <value>開く</value>
   </data>
   <data name="UpdateAvailableVersionX" xml:space="preserve">
-    <value>Version {0} is available. Click to open the download page.</value>
+    <value>バージョン {0} が利用可能です。クリックでダウンロードページを開きます。</value>
   </data>
   <data name="PreReleaseAvailableVersionX" xml:space="preserve">
-    <value>Pre-release {0} is available. Click to open the download page.</value>
+    <value>プレリリース版 {0} が利用可能です。クリックでダウンロードページを開きます。</value>
   </data>
 </root>
