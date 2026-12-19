@@ -166,6 +166,37 @@ public class SettingsManagerTests : IDisposable
         Assert.True(SettingsManager.IsFromVersionBeforeMinimum(json));
     }
 
+    [Fact]
+    public void ReadLegacySettingsReadsTheVersionAndTheProfilesLocation()
+    {
+        WriteFile("Settings.xml", """
+            <?xml version="1.0" encoding="utf-8"?>
+            <SettingsInfo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+              <Version>2025.10.18.0</Version>
+              <Profiles_FolderLocation>D:\Profiles</Profiles_FolderLocation>
+              <WelcomeDialog_Show>false</WelcomeDialog_Show>
+            </SettingsInfo>
+            """);
+
+        var settings = SettingsManager.ReadLegacySettings(Path.Combine(_folder, "Settings.xml"));
+
+        Assert.Equal("2025.10.18.0", settings.Version);
+        Assert.Equal(@"D:\Profiles", settings.Profiles_FolderLocation);
+        Assert.False(SettingsManager.IsUpgradeable(settings.Version));
+    }
+
+    [Theory]
+    [InlineData("<SettingsInfo><Version>2025.10.18.0</Version>")]
+    [InlineData("<SettingsInfo><WelcomeDialog_Show>false</WelcomeDialog_Show></SettingsInfo>")]
+    [InlineData("<SettingsInfo><Version>not a version</Version></SettingsInfo>")]
+    [InlineData("")]
+    public void ReadLegacySettingsReturnsNullForDamagedFiles(string xml)
+    {
+        WriteFile("Settings.xml", xml);
+
+        Assert.Null(SettingsManager.ReadLegacySettings(Path.Combine(_folder, "Settings.xml")));
+    }
+
     [Theory]
     [InlineData("""{ "Version": "2026.12.18.0" }""")]
     [InlineData("""{ "Version": "not a version" }""")]

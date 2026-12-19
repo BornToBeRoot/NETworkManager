@@ -9,6 +9,7 @@ using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading;
+using System.Xml.Linq;
 
 namespace NETworkManager.Settings;
 
@@ -334,9 +335,59 @@ public static class SettingsManager
                 ConfigurationManager.Current.ShowSettingsResetNoteOnStartup = true;
             }
         }
+        // Settings of a version before 2026.2.22.0 (XML) are not converted any more: the version check asks to reset them
+        // (or to close the application) like other settings older than the required release
+        else if (File.Exists(GetLegacySettingsFilePath()) &&
+                 ReadLegacySettings(GetLegacySettingsFilePath()) is { } legacySettings)
+        {
+            Log.Warn($"Settings of an old version (XML) can't be loaded: {GetLegacySettingsFilePath()}");
+
+            Current = legacySettings;
+
+            return;
+        }
 
         // Initialize new settings if file does not exist or loading failed
         Initialize();
+    }
+
+    /// <summary>
+    ///     Gets the path of the settings file of versions before 2026.2.22.0 (XML).
+    /// </summary>
+    /// <returns>Path of the legacy settings file.</returns>
+    private static string GetLegacySettingsFilePath()
+    {
+        return Path.Combine(GetSettingsFolderLocation(), $"{SettingsFileName}.xml");
+    }
+
+    /// <summary>
+    ///     Reads only the version and the location of the profiles of a settings file of a version before 2026.2.22.0
+    ///     (XML), which can't be upgraded any more.
+    /// </summary>
+    /// <param name="filePath">Path of the XML settings file.</param>
+    /// <returns>Settings with the version and the location of the profiles, <c>null</c> if the file can't be read.</returns>
+    public static SettingsInfo ReadLegacySettings(string filePath)
+    {
+        try
+        {
+            var root = XDocument.Load(filePath).Root;
+            var version = root?.Element(nameof(SettingsInfo.Version))?.Value;
+
+            if (!Version.TryParse(version, out _))
+                return null;
+
+            return new SettingsInfo
+            {
+                Version = version,
+                Profiles_FolderLocation = root.Element(nameof(SettingsInfo.Profiles_FolderLocation))?.Value
+            };
+        }
+        catch (Exception ex)
+        {
+            Log.Warn($"Could not read the legacy settings file: {filePath}", ex);
+
+            return null;
+        }
     }
 
     /// <summary>
