@@ -486,6 +486,8 @@ public static class SettingsManager
         {
             if (File.Exists(GetSettingsFilePath()))
                 settings = ReadSettingsKeptByReset(File.ReadAllText(GetSettingsFilePath()));
+            else if (File.Exists(GetLegacySettingsFilePath()))
+                settings = ReadLegacySettings(GetLegacySettingsFilePath());
         }
         catch (Exception ex)
         {
