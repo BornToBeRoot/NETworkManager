@@ -257,7 +257,19 @@ public static class SettingsManager
         ConfigurationManager.Current.SettingsRestoredFromBackup = null;
         ConfigurationManager.Current.ShowSettingsResetNoteOnStartup = false;
 
-        Initialize();
+        var previousSettings = Current;
+
+        try
+        {
+            Initialize();
+        }
+        catch
+        {
+            // Not saved (e.g. the file is locked): keep the current settings, otherwise they are replaced when the
+            // application is closed
+            Current = previousSettings;
+            throw;
+        }
     }
 
     /// <summary>
@@ -636,9 +648,21 @@ public static class SettingsManager
         // Otherwise the next save creates another daily backup of the same settings
         settings.LastBackup = Current.LastBackup;
 
+        var previousSettings = Current;
+
         Current = settings;
 
-        Save();
+        try
+        {
+            Save();
+        }
+        catch
+        {
+            // Not saved (e.g. the file is locked): keep the current settings, otherwise the backup replaces them when
+            // the application is closed
+            Current = previousSettings;
+            throw;
+        }
 
         Log.Info($"Settings restored from the backup: {backupFilePath}");
     }
