@@ -5796,4 +5796,10 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
   <data name="FolderIsUsedForTheSettingsMessage" xml:space="preserve">
     <value>This folder is used for the settings. Select another folder.</value>
   </data>
+  <data name="SettingsLocationNotAvailable" xml:space="preserve">
+    <value>Settings location not available</value>
+  </data>
+  <data name="SettingsLocationNotAvailableMessage" xml:space="preserve">
+    <value>The location of the settings "{0}" is not available (e.g. a network drive that is not connected, or a mapped drive when running as administrator). The settings in "{1}" are used until the next start.</value>
+  </data>
 </root>

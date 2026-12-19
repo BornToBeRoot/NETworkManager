@@ -136,6 +136,9 @@ public static class SettingsManager
 
         Log.Error($"The drive or network share of the settings folder is not available: {path}. Falling back to the next location.");
 
+        // Otherwise the settings of the next location (maybe new ones) are used without a message
+        ConfigurationManager.Current.UnavailableSettingsFolderLocation ??= path;
+
         return false;
     }
 

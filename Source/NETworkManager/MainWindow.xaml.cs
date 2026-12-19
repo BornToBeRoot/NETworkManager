@@ -555,6 +555,14 @@ public sealed partial class MainWindow : INotifyPropertyChanged
                 Strings.LocalSettingsCouldNotBeReadMessage, ChildWindowIcon.Warn);
         }
 
+        // Show a note if the location of the settings (e.g. a network drive) wasn't available and the next one is used
+        if (ConfigurationManager.Current.UnavailableSettingsFolderLocation is { } unavailableLocation)
+        {
+            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.SettingsLocationNotAvailable,
+                string.Format(Strings.SettingsLocationNotAvailableMessage, unavailableLocation,
+                    SettingsManager.GetSettingsFolderLocation()), ChildWindowIcon.Warn);
+        }
+
         // Show welcome dialog
         if (SettingsManager.Current.WelcomeDialog_Show)
         {

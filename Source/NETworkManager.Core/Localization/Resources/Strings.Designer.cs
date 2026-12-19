@@ -13998,6 +13998,24 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Settings location not available.
+        /// </summary>
+        public static string SettingsLocationNotAvailable {
+            get {
+                return ResourceManager.GetString("SettingsLocationNotAvailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The location of the settings &quot;{0}&quot; is not available (e.g. a network drive that is not connected, or a mapped drive when running as administrator). The settings in &quot;{1}&quot; are used until the next start..
+        /// </summary>
+        public static string SettingsLocationNotAvailableMessage {
+            get {
+                return ResourceManager.GetString("SettingsLocationNotAvailableMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Appearance.
         /// </summary>
         public static string SettingsName_Appearance {

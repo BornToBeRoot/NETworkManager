@@ -10,7 +10,7 @@ keywords: [NETworkManager, settings location, settings file, configuration stora
 
 Folder where the application settings are stored.
 
-If the drive or network share of the location is not available at startup, the next location (policy, custom, default) is used until the next start. The folder of the profiles can't be used.
+If the drive or network share of the location is not available at startup (e.g. a mapped drive when running as administrator), the next location (policy, custom, default) is used until the next start and a note is shown. The folder of the profiles can't be used.
 
 - **Change**: Changes the location (shown after a new folder is entered) and restarts the application. The settings are copied to the new location, unless it already contains settings, which are used then.
 - **Restore default location**: Changes back to the default location, the same way.

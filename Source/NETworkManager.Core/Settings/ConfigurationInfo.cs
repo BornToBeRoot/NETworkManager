@@ -56,6 +56,12 @@ public class ConfigurationInfo : PropertyChangedBase
     public bool ShowLocalSettingsNoteOnStartup { get; set; }
 
     /// <summary>
+    ///     Location of the settings (policy or custom) that was not available at startup, the next location is used (shows
+    ///     a note).
+    /// </summary>
+    public string UnavailableSettingsFolderLocation { get; set; }
+
+    /// <summary>
     ///     Currently selected application.
     /// </summary>
     public ApplicationName CurrentApplication { get; set; } = Models.ApplicationName.None;
