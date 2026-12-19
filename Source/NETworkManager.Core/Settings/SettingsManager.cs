@@ -121,14 +121,14 @@ public static class SettingsManager
     }
 
     /// <summary>
-    ///     Checks whether a validated policy / custom path can be used for the settings: it's not the folder of the local
-    ///     settings and its drive or network share is available (otherwise creating the folder fails at every start).
+    ///     Checks whether a validated policy / custom path can be used for the settings: its drive or network share is
+    ///     available (otherwise creating the folder fails at every start).
     /// </summary>
     /// <param name="path">Validated full path of the folder or <c>null</c>.</param>
     /// <returns><c>true</c> if the folder can be used.</returns>
     private static bool IsUsableSettingsFolder(string path)
     {
-        if (path == null || IsLocalSettingsFolder(path))
+        if (path == null)
             return false;
 
         if (Directory.Exists(Path.GetPathRoot(path)))
@@ -137,22 +137,6 @@ public static class SettingsManager
         Log.Error($"The drive or network share of the settings folder is not available: {path}. Falling back to the next location.");
 
         return false;
-    }
-
-    /// <summary>
-    ///     Checks whether the path is the folder of the local settings (<see cref="LocalSettingsManager" />), which can't
-    ///     be used for the settings: both files are named Settings.json.
-    /// </summary>
-    /// <param name="path">Path of a folder (environment variables are expanded).</param>
-    /// <returns><c>true</c> if the path is the folder of the local settings.</returns>
-    public static bool IsLocalSettingsFolder(string path)
-    {
-        if (!DirectoryHelper.IsSameFolder(path, LocalSettingsManager.GetSettingsFolderLocation()))
-            return false;
-
-        Log.Warn($"The folder of the local settings can't be used for the settings: {path}");
-
-        return true;
     }
 
     /// <summary>

@@ -21,9 +21,15 @@ public static class LocalSettingsManager
     private static readonly ILog Log = LogManager.GetLogger(typeof(LocalSettingsManager));
 
     /// <summary>
-    ///     Settings file name.
+    ///     Settings file name (not "Settings.json" like the settings: the folder can be used as location of the settings).
     /// </summary>
-    private static string SettingsFileName => "Settings.json";
+    private static string SettingsFileName => "LocalSettings.json";
+
+    /// <summary>
+    ///     File name of the local settings before 2026.12.19.0 (renamed when they are loaded). Remove with the next required
+    ///     release.
+    /// </summary>
+    private static string LegacySettingsFileName => "Settings.json";
 
     /// <summary>
     ///     Settings that are currently loaded.
@@ -92,6 +98,27 @@ public static class LocalSettingsManager
     public static void Load()
     {
         var filePath = GetSettingsFilePath();
+
+        // Rename the file of a version before 2026.12.19.0 (it would be used as settings file if the folder is selected as
+        // location of the settings)
+        var legacyFilePath = Path.Combine(GetSettingsFolderLocation(), LegacySettingsFileName);
+
+        if (!File.Exists(filePath) && File.Exists(legacyFilePath))
+        {
+            try
+            {
+                File.Move(legacyFilePath, filePath);
+
+                Log.Info($"Local settings file renamed to: {filePath}");
+            }
+            catch (Exception ex)
+            {
+                // E.g. locked by another program: read the old file for this session
+                Log.Error($"Could not rename the local settings file: {legacyFilePath}", ex);
+
+                filePath = legacyFilePath;
+            }
+        }
 
         if (File.Exists(filePath))
         {

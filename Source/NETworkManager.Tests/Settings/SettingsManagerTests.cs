@@ -88,19 +88,6 @@ public class SettingsManagerTests : IDisposable
     }
 
     [Fact]
-    public void IsLocalSettingsFolder()
-    {
-        var localSettingsFolder = LocalSettingsManager.GetSettingsFolderLocation();
-
-        Assert.True(SettingsManager.IsLocalSettingsFolder(localSettingsFolder));
-        Assert.True(SettingsManager.IsLocalSettingsFolder(localSettingsFolder + Path.DirectorySeparatorChar));
-        Assert.True(SettingsManager.IsLocalSettingsFolder(localSettingsFolder.ToUpperInvariant()));
-        Assert.False(SettingsManager.IsLocalSettingsFolder(Path.Combine(localSettingsFolder, "Settings")));
-        Assert.False(SettingsManager.IsLocalSettingsFolder(_folder));
-        Assert.False(SettingsManager.IsLocalSettingsFolder(""));
-    }
-
-    [Fact]
     public void SetDefaultListsSetsTheListsWithIds()
     {
         var settings = new SettingsInfo();
