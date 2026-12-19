@@ -20,7 +20,7 @@ Show the status window when the network changes (e.g. Ethernet cable is plugged 
 
 Time in seconds how long the status window is shown after the network has changed. The status window will be closed automatically after the specified time.
 
-**Type:** `Integer`
+**Type:** `Integer` [Min `3`, Max `120`]
 
 **Default:** `10`
 

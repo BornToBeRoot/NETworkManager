@@ -280,6 +280,36 @@ public static class ProfileManager
     #region Get and load profile files
 
     /// <summary>
+    ///     Copies the profile files into a new location of the profiles, unless it already contains profile files (which
+    ///     are used after the restart).
+    /// </summary>
+    /// <param name="folderLocation">New location of the profiles (environment variables are expanded).</param>
+    public static void CopyProfileFilesTo(string folderLocation)
+    {
+        var folder = Path.GetFullPath(Environment.ExpandEnvironmentVariables(folderLocation));
+
+        if (Directory.Exists(folder) && GetProfileFiles(folder).Any())
+        {
+            Log.Info($"The new location already contains profile files, they are used: {folder}");
+            return;
+        }
+
+        var currentFolder = GetProfilesFolderLocation();
+
+        if (!Directory.Exists(currentFolder))
+            return;
+
+        Directory.CreateDirectory(folder);
+
+        foreach (var file in GetProfileFiles(currentFolder))
+        {
+            File.Copy(file, Path.Combine(folder, Path.GetFileName(file)));
+
+            Log.Info($"Profile file copied to: {folder}");
+        }
+    }
+
+    /// <summary>
     ///     Get all files in the folder with the extension <see cref="ProfileFileExtension" /> or
     ///     <see cref="ProfileFileExtensionEncrypted" />.
     /// </summary>
@@ -365,7 +395,7 @@ public static class ProfileManager
         }
 
         // Create backup
-        Backup(profileFileInfo.Path,
+        BackupHelper.Backup(profileFileInfo.Path,
                GetProfilesBackupFolderLocation(),
                TimestampHelper.GetTimestampFilename(Path.GetFileName(profileFileInfo.Path)));
 
@@ -441,7 +471,7 @@ public static class ProfileManager
         }
 
         // Create backup
-        Backup(profileFileInfo.Path,
+        BackupHelper.Backup(profileFileInfo.Path,
                GetProfilesBackupFolderLocation(),
                TimestampHelper.GetTimestampFilename(Path.GetFileName(profileFileInfo.Path)));
 
@@ -523,7 +553,7 @@ public static class ProfileManager
         }
 
         // Create backup
-        Backup(profileFileInfo.Path,
+        BackupHelper.Backup(profileFileInfo.Path,
                GetProfilesBackupFolderLocation(),
                TimestampHelper.GetTimestampFilename(Path.GetFileName(profileFileInfo.Path)));
 
@@ -604,7 +634,7 @@ public static class ProfileManager
         }
 
         // Create backup
-        Backup(profileFileInfo.Path,
+        BackupHelper.Backup(profileFileInfo.Path,
             GetProfilesBackupFolderLocation(),
             TimestampHelper.GetTimestampFilename(Path.GetFileName(profileFileInfo.Path)));
 
@@ -692,7 +722,7 @@ public static class ProfileManager
                     DeserializeFromXmlByteArray(decryptedBytes);
 
                     // Create a backup of the legacy XML file
-                    Backup(profileFileInfo.Path,
+                    BackupHelper.Backup(profileFileInfo.Path,
                         GetProfilesBackupFolderLocation(),
                         TimestampHelper.GetTimestampFilename(Path.GetFileName(profileFileInfo.Path)));
 
@@ -733,7 +763,7 @@ public static class ProfileManager
                     LoadedProfileFile = profileFileInfo;
 
                     // Create a backup of the legacy XML file and delete the original
-                    Backup(profileFileInfo.Path,
+                    BackupHelper.Backup(profileFileInfo.Path,
                         GetProfilesBackupFolderLocation(),
                         TimestampHelper.GetTimestampFilename(Path.GetFileName(profileFileInfo.Path)));
 
@@ -821,7 +851,7 @@ public static class ProfileManager
                     GlobalStaticConfiguration.Profile_EncryptionKeySize,
                     GlobalStaticConfiguration.Profile_EncryptionIterations);
 
-                File.WriteAllBytes(LoadedProfileFile.Path, encryptedBytes);
+                FileHelper.WriteAllBytesAtomic(LoadedProfileFile.Path, encryptedBytes);
             }
         }
         else
@@ -939,7 +969,7 @@ public static class ProfileManager
 
         var jsonString = JsonSerializer.Serialize(LoadedProfileFileData, JsonOptions);
 
-        File.WriteAllText(filePath, jsonString);
+        FileHelper.WriteAllTextAtomic(filePath, jsonString);
     }
 
     /// <summary>
@@ -1398,86 +1428,17 @@ public static class ProfileManager
             Log.Info($"Creating daily backup for profile: {profileFileName}");
 
             // Create backup
-            Backup(LoadedProfileFile.Path,
+            BackupHelper.Backup(LoadedProfileFile.Path,
                 GetProfilesBackupFolderLocation(),
                 TimestampHelper.GetTimestampFilename(profileFileName));
 
             // Cleanup old backups
-            CleanupBackups(GetProfilesBackupFolderLocation(),
+            BackupHelper.CleanupBackups(GetProfilesBackupFolderLocation(),
                 profileFileName,
                 SettingsManager.Current.Profiles_MaximumNumberOfBackups);
 
             LoadedProfileFileData.LastBackup = currentDate;
         }
-    }
-
-    /// <summary>
-    ///     Deletes older backup files in the specified folder to ensure that only the most recent backups, up to the
-    ///     specified maximum, are retained.
-    /// </summary>
-    /// <param name="backupFolderPath">The full path to the directory containing the backup files to be managed.</param>
-    /// <param name="profileFileName">The profile file name pattern used to identify backup files for cleanup.</param>
-    /// <param name="maxBackupFiles">The maximum number of backup files to retain. Must be greater than zero.</param>
-    private static void CleanupBackups(string backupFolderPath, string profileFileName, int maxBackupFiles)
-    {
-        // Skip if backup directory doesn't exist
-        if (!Directory.Exists(backupFolderPath))
-        {
-            Log.Error($"Backup directory does not exist: {backupFolderPath}. Cannot cleanup old backups.");
-            return;
-        }
-
-        // Extract profile name without extension to match all backup files regardless of extension
-        // (e.g., "Default" matches "2025-01-19_Default.json", "2025-01-19_Default.encrypted", etc.)
-        var profileNameWithoutExtension = Path.GetFileNameWithoutExtension(profileFileName);
-
-        // Get all backup files for this specific profile (any extension) sorted by timestamp (newest first)
-        var backupFiles = Directory.GetFiles(backupFolderPath)
-            .Where(f =>
-            {
-                var fileName = Path.GetFileName(f);
-
-                // Check if it's a timestamped backup and contains the profile name
-                return TimestampHelper.IsTimestampedFilename(fileName) &&
-                       fileName.Contains($"_{profileNameWithoutExtension}.");
-            })
-            .OrderByDescending(f => TimestampHelper.ExtractTimestampFromFilename(Path.GetFileName(f)))
-            .ToList();
-
-        if (backupFiles.Count > maxBackupFiles)
-            Log.Info($"Cleaning up old backup files for {profileNameWithoutExtension}... Found {backupFiles.Count} backups, keeping the most recent {maxBackupFiles}.");
-
-        // Delete oldest backups until the maximum number is reached
-        while (backupFiles.Count > maxBackupFiles)
-        {
-            var fileToDelete = backupFiles.Last();
-
-            File.Delete(fileToDelete);
-
-            backupFiles.RemoveAt(backupFiles.Count - 1);
-
-            Log.Info($"Backup deleted: {fileToDelete}");
-        }
-    }
-
-    /// <summary>
-    /// Creates a backup of the specified profile file in the given backup folder with the provided backup file name.
-    /// </summary>
-    /// <param name="filePath">The full path to the profile file to back up. Cannot be null or empty.</param>
-    /// <param name="backupFolderPath">The directory path where the backup file will be stored. If the directory does not exist, it will be created.</param>
-    /// <param name="backupFileName">The name to use for the backup file within the backup folder. Cannot be null or empty.</param>
-    private static void Backup(string filePath, string backupFolderPath, string backupFileName)
-    {
-        // Create the backup directory if it does not exist
-        Directory.CreateDirectory(backupFolderPath);
-
-        // Create the backup file path
-        var backupFilePath = Path.Combine(backupFolderPath, backupFileName);
-
-        // Copy the current profile file to the backup location
-        File.Copy(filePath, backupFilePath, true);
-
-        Log.Info($"Backup created: {backupFilePath}");
     }
 
     #endregion

@@ -1,4 +1,5 @@
-﻿using NETworkManager.Models;
+﻿using System;
+using NETworkManager.Models;
 using NETworkManager.Utilities;
 
 namespace NETworkManager.Settings;
@@ -61,6 +62,16 @@ public class ConfigurationInfo : PropertyChangedBase
     ///     Shows a reset notice if the settings were corrupted and reset.
     /// </summary>
     public bool ShowSettingsResetNoteOnStartup { get; set; }
+
+    /// <summary>
+    ///     Time of the backup the settings were restored from because the settings file couldn't be read (shows a note).
+    /// </summary>
+    public DateTime? SettingsRestoredFromBackup { get; set; }
+
+    /// <summary>
+    ///     Shows a note if the local settings (with a custom location of the settings) couldn't be read.
+    /// </summary>
+    public bool ShowLocalSettingsNoteOnStartup { get; set; }
 
     /// <summary>
     ///     Currently selected application.

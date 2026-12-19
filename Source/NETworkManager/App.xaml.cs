@@ -38,7 +38,7 @@ public partial class App
     private DispatcherTimer _dispatcherTimer;
     private Mutex _mutex;
 
-    private bool _singleInstanceClose;
+    private bool _closeWithoutSaving;
 
     public App()
     {
@@ -92,27 +92,53 @@ public partial class App
         // Load (or initialize) local settings
         LocalSettingsManager.Load();
 
-        // Load (or initialize) settings
-        if (CommandLineManager.Current.ResetSettings)
-            SettingsManager.Initialize();
-        else
-            SettingsManager.Load();
+        // Load (or initialize) settings. With --reset-settings they are reset after the single instance check: only the
+        // location of the profiles is read, the file may be damaged, unreadable or from an old version.
+        if (!TryAccessSettings(CommandLineManager.Current.ResetSettings
+                ? SettingsManager.LoadForReset
+                : SettingsManager.Load))
+            return;
 
-        // Upgrade settings if necessary
-        var settingsVersion = Version.Parse(SettingsManager.Current.Version);
-
-        if (settingsVersion < AssemblyManager.Current.Version)
-            SettingsManager.Upgrade(settingsVersion, AssemblyManager.Current.Version);
-        else
-            Log.Info($"Application settings are already on version {AssemblyManager.Current.Version}.");
-
-        // Initialize localization
+        // Initialize localization (before the version check, its dialog is shown in the language of the settings)
         var localizationManager = LocalizationManager.GetInstance(SettingsManager.Current.Localization_CultureCode);
 
         Strings.Culture = localizationManager.Culture;
 
         Log.Info(
             $"Application localization culture has been set to {localizationManager.Current.Code} (Settings value is \"{SettingsManager.Current.Localization_CultureCode}\").");
+
+        // Settings older than the last required release can't be upgraded: reset them or close the application
+        if (!SettingsManager.IsUpgradeable(SettingsManager.Current.Version))
+        {
+            Log.Warn($"Settings version \"{SettingsManager.Current.Version}\" is older than {SettingsManager.MinimumVersion} and can't be upgraded.");
+
+            if (MessageBox.Show(
+                    string.Format(Strings.SettingsCannotBeUpgradedMessage, SettingsManager.Current.Version,
+                        SettingsManager.MinimumVersion), Strings.SettingsCannotBeUpgraded, MessageBoxButton.YesNo,
+                    MessageBoxImage.Warning) != MessageBoxResult.Yes)
+            {
+                _closeWithoutSaving = true;
+                Shutdown();
+
+                return;
+            }
+
+            if (!TryAccessSettings(SettingsManager.Reset))
+                return;
+        }
+
+        // Upgrade settings if necessary
+        var settingsVersion = Version.Parse(SettingsManager.Current.Version);
+
+        if (settingsVersion < AssemblyManager.Current.Version)
+        {
+            if (!TryAccessSettings(() => SettingsManager.Upgrade(settingsVersion, AssemblyManager.Current.Version)))
+                return;
+        }
+        else
+        {
+            Log.Info($"Application settings are already on version {AssemblyManager.Current.Version}.");
+        }
 
         // Show help window
         if (CommandLineManager.Current.Help)
@@ -149,11 +175,16 @@ public partial class App
                 IntPtr.Zero);
 
             // Close the application                
-            _singleInstanceClose = true;
+            _closeWithoutSaving = true;
             Shutdown();
 
             return;
         }
+
+        // Reset settings (only in the instance that keeps running, otherwise the running instance writes its settings
+        // back; the location of the profiles is kept)
+        if (CommandLineManager.Current.ResetSettings && !TryAccessSettings(SettingsManager.Reset))
+            return;
 
 
         // Setup background job
@@ -228,8 +259,9 @@ public partial class App
     {
         Log.Info("Exiting NETworkManager...");
 
-        // Save settings, when the application is normally closed
-        if (_singleInstanceClose || CommandLineManager.Current.Help)
+        // Save settings, when the application is normally closed (not as second instance, after the help or when the
+        // settings can't be loaded / upgraded)
+        if (_closeWithoutSaving || CommandLineManager.Current.Help)
             return;
 
         Log.Info("Stop background job, if it exists...");
@@ -246,35 +278,76 @@ public partial class App
     /// </summary>
     /// <remarks>This method saves settings only if they have been modified. Profile data is saved if a
     /// profile file is loaded, its data is available, and changes have been made. If no profile file is loaded or the
-    /// file is encrypted and not unlocked, profile data will not be saved and a warning is logged.</remarks>
+    /// file is encrypted and not unlocked, profile data will not be saved and a warning is logged. A file that can't be
+    /// saved (e.g. the folder on a network share is not available) is logged and doesn't prevent saving the others.</remarks>
     private void Save()
     {
         // Save local settings if they have changed
         if (LocalSettingsManager.Current.SettingsChanged)
-        {
-            Log.Info("Save local settings...");
-            LocalSettingsManager.Save();
-        }
+            TrySave("local settings", LocalSettingsManager.Save);
 
         // Save settings if they have changed
         if (SettingsManager.Current.SettingsChanged)
-        {
-            Log.Info("Save application settings...");
-            SettingsManager.Save();
-        }
+            TrySave("application settings", SettingsManager.Save);
 
         // Save profiles if they have changed
         if (ProfileManager.LoadedProfileFile != null && ProfileManager.LoadedProfileFileData != null)
         {
             if (ProfileManager.LoadedProfileFileData.ProfilesChanged)
-            {
-                Log.Info($"Save current profile file \"{ProfileManager.LoadedProfileFile.Name}\"...");
-                ProfileManager.Save();
-            }
+                TrySave($"current profile file \"{ProfileManager.LoadedProfileFile.Name}\"", ProfileManager.Save);
         }
         else
         {
             Log.Warn("Cannot save profiles because no profile file is loaded or the profile file is encrypted and not yet unlocked.");
+        }
+    }
+
+    /// <summary>
+    ///     Loads, resets or upgrades the settings at startup. If the file can't be read or written (e.g. locked by
+    ///     another program, no access to the folder), a message is shown and the application is closed without changing
+    ///     the settings.
+    /// </summary>
+    /// <param name="action">Method that loads, resets or upgrades the settings.</param>
+    /// <returns><c>false</c> if it failed and the application is closed.</returns>
+    private bool TryAccessSettings(Action action)
+    {
+        try
+        {
+            action();
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Log.Fatal("Could not load or save the settings.", ex);
+
+            MessageBox.Show(
+                string.Format(Strings.SettingsCouldNotBeLoadedOrSavedMessage, SettingsManager.GetSettingsFilePath(),
+                    ex.Message), Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
+
+            _closeWithoutSaving = true;
+            Shutdown();
+
+            return false;
+        }
+    }
+
+    /// <summary>
+    ///     Saves a file and logs an error instead of throwing (e.g. in the background job, where an exception would end
+    ///     the application).
+    /// </summary>
+    /// <param name="name">Name of the file for the log.</param>
+    /// <param name="save">Method that saves the file.</param>
+    private static void TrySave(string name, Action save)
+    {
+        try
+        {
+            Log.Info($"Save {name}...");
+            save();
+        }
+        catch (Exception ex)
+        {
+            Log.Error($"Could not save {name}.", ex);
         }
     }
 }

@@ -68,11 +68,6 @@ public enum ApplicationName
     PuTTY,
 
     /// <summary>
-    ///     AWS Session Manager application.
-    /// </summary>    
-    AWSSessionManager,
-
-    /// <summary>
     ///     TigerVNC application.
     /// </summary>
     TigerVNC,
@@ -160,19 +155,5 @@ public enum ApplicationName
     /// <summary>
     ///     Neighbor table application (IPv4 ARP + IPv6 NDP).
     /// </summary>
-    NeighborTable,
-
-    /// <summary>
-    ///     Obsolete: renamed to <see cref="NeighborTable"/>. Kept so that old settings files
-    ///     with <c>"ARPTable"</c> can still be deserialized; migrated in <c>SettingsManager.Upgrade()</c>.
-    /// </summary>
-    [System.Obsolete("Use NeighborTable instead.")]
-    ARPTable,
-
-    /// <summary>
-    ///     Obsolete: renamed to <see cref="LLDPCDPCapture"/>. Kept so that old settings files
-    ///     with <c>"DiscoveryProtocol"</c> can still be deserialized; migrated in <c>SettingsManager.Upgrade()</c>.
-    /// </summary>
-    [System.Obsolete("Use LLDPCDPCapture instead.")]
-    DiscoveryProtocol
+    NeighborTable
 }

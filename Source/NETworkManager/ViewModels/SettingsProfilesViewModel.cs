@@ -45,9 +45,13 @@ public class SettingsProfilesViewModel : ViewModelBase
     }
 
     /// <summary>
-    ///     Indicates whether the profiles location is managed by a system-wide policy.
+    ///     Indicates whether the profiles location is managed by a system-wide policy (not if the policy path is invalid
+    ///     and the next location is used).
     /// </summary>
-    public bool IsLocationManagedByPolicy => !string.IsNullOrWhiteSpace(PolicyManager.Current?.Profiles_FolderLocation);
+    public bool IsLocationManagedByPolicy { get; } =
+        !string.IsNullOrWhiteSpace(PolicyManager.Current?.Profiles_FolderLocation) &&
+        DirectoryHelper.ValidateFolderPath(PolicyManager.Current.Profiles_FolderLocation, "Policy-provided",
+            nameof(PolicyInfo.Profiles_FolderLocation), "next priority") != null;
 
     /// <summary>
     /// Gets or sets a value indicating whether the location has changed.
@@ -241,9 +245,9 @@ public class SettingsProfilesViewModel : ViewModelBase
         if (!result)
             return;
 
-        // Save profiles at the current location before changing it to prevent
-        // unintended saves to the new location (e.g., triggered by background timer or the app close & restart).
-        ProfileManager.Save();
+        // Save profiles at the current location and copy them to the new location (unless it already contains profiles)
+        if (!await SaveAndCopyProfileFilesTo(Location))
+            return;
 
         // Set new location in SettingsInfo
         SettingsManager.Current.Profiles_FolderLocation = Location;
@@ -272,15 +276,39 @@ public class SettingsProfilesViewModel : ViewModelBase
         if (!result)
             return;
 
-        // Save profiles at the current location before changing it to prevent
-        // unintended saves to the new location (e.g., triggered by background timer or the app close & restart).
-        ProfileManager.Save();
+        // Save profiles at the current location and copy them to the default location (unless it already contains
+        // profiles)
+        if (!await SaveAndCopyProfileFilesTo(ProfileManager.GetDefaultProfilesFolderLocation()))
+            return;
 
         // Clear custom location to revert to default
         SettingsManager.Current.Profiles_FolderLocation = null;
 
         // Restart the application
         (Application.Current.MainWindow as MainWindow)?.RestartApplication();
+    }
+
+    /// <summary>
+    ///     Saves the profiles and copies the profile files to the new location (unless it already contains profiles).
+    /// </summary>
+    /// <param name="folderLocation">New location of the profiles.</param>
+    /// <returns><c>false</c> if it failed (an error is shown), the location is not changed.</returns>
+    private static async Task<bool> SaveAndCopyProfileFilesTo(string folderLocation)
+    {
+        try
+        {
+            ProfileManager.Save();
+            ProfileManager.CopyProfileFilesTo(folderLocation);
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, ex.Message,
+                ChildWindowIcon.Error);
+
+            return false;
+        }
     }
 
     public ICommand AddProfileFileCommand => new RelayCommand(async _ => await AddProfileFileAction().ConfigureAwait(false));

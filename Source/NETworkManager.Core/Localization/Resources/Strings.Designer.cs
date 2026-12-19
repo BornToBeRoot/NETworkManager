@@ -1591,6 +1591,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Backups.
+        /// </summary>
+        public static string Backups {
+            get {
+                return ResourceManager.GetString("Backups", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Bandwidth.
         /// </summary>
         public static string Bandwidth {
@@ -1944,7 +1953,7 @@ namespace NETworkManager.Localization.Resources {
         /// <summary>
         ///   Looks up a localized string similar to The profiles location is changed and the application is restarted afterwards.
         ///
-        ///You can copy your profile files from “{0}” to “{1}” to migrate your existing profiles, if necessary. The application must be closed for this to prevent the profiles from being overwritten..
+        ///The profile files are copied from &quot;{0}&quot; to &quot;{1}&quot;. If the new location already contains profile files, they are used instead..
         /// </summary>
         public static string ChangeProfilesLocationMessage {
             get {
@@ -1955,7 +1964,7 @@ namespace NETworkManager.Localization.Resources {
         /// <summary>
         ///   Looks up a localized string similar to The settings location is changed and the application is restarted afterwards.
         ///
-        ///You can copy the “settings.json” file from &quot;{0}&quot; to &quot;{1}&quot; to migrate your previous settings, if necessary. The application must be closed for this to prevent the settings from being overwritten..
+        ///The settings are copied from &quot;{0}&quot; to &quot;{1}&quot;. If the new location already contains settings, they are used instead..
         /// </summary>
         public static string ChangeSettingsLocationMessage {
             get {
@@ -2942,6 +2951,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Create backup.
+        /// </summary>
+        public static string CreateBackup {
+            get {
+                return ResourceManager.GetString("CreateBackup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Create daily backup.
         /// </summary>
         public static string CreateDailyBackup {
@@ -3208,6 +3226,42 @@ namespace NETworkManager.Localization.Resources {
         public static string Delete {
             get {
                 return ResourceManager.GetString("Delete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete backup.
+        /// </summary>
+        public static string DeleteBackup {
+            get {
+                return ResourceManager.GetString("DeleteBackup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The selected backup will be deleted permanently..
+        /// </summary>
+        public static string DeleteBackupMessage {
+            get {
+                return ResourceManager.GetString("DeleteBackupMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The selected backups will be deleted permanently..
+        /// </summary>
+        public static string DeleteBackupsMessage {
+            get {
+                return ResourceManager.GetString("DeleteBackupsMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete backups ({0}).
+        /// </summary>
+        public static string DeleteBackupsX {
+            get {
+                return ResourceManager.GetString("DeleteBackupsX", resourceCulture);
             }
         }
         
@@ -5686,6 +5740,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to This folder is used for the local settings of the application. Select another folder..
+        /// </summary>
+        public static string FolderIsUsedForTheLocalSettingsMessage {
+            get {
+                return ResourceManager.GetString("FolderIsUsedForTheLocalSettingsMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Follow redirects.
         /// </summary>
         public static string FollowRedirects {
@@ -5987,7 +6050,7 @@ namespace NETworkManager.Localization.Resources {
         ///
         ///Only the PowerShell consoles configured in the PowerShell settings are modified. Both Windows PowerShell and PWSH (PowerShell 7 and higher) are supported.
         ///
-        ///Click in the upper right corner on the help / documentation button ( [rest of string was truncated]&quot;;.
+        ///Click in the upper right corner on the help / documentation button (left [rest of string was truncated]&quot;;.
         /// </summary>
         public static string HelpMessage_ApplyThemeToPowerShellConsole {
             get {
@@ -6201,7 +6264,7 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Number of backups that are retained before the oldest one is deleted..
+        ///   Looks up a localized string similar to Number of backups (daily, before an update and created manually) that are retained before the oldest one is deleted..
         /// </summary>
         public static string HelpMessage_MaximumNumberOfBackups {
             get {
@@ -8304,6 +8367,24 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Local settings could not be read.
+        /// </summary>
+        public static string LocalSettingsCouldNotBeRead {
+            get {
+                return ResourceManager.GetString("LocalSettingsCouldNotBeRead", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The local settings, which store a custom location of the settings, could not be read. The settings are loaded from the default location. If you use a custom location, set it again in Settings &gt; Settings..
+        /// </summary>
+        public static string LocalSettingsCouldNotBeReadMessage {
+            get {
+                return ResourceManager.GetString("LocalSettingsCouldNotBeReadMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Local start time.
         /// </summary>
         public static string LocalStartTime {
@@ -9916,6 +9997,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Open folder.
+        /// </summary>
+        public static string OpenFolder {
+            get {
+                return ResourceManager.GetString("OpenFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Open hosts file.
         /// </summary>
         public static string OpenHostsFile {
@@ -10784,7 +10874,7 @@ namespace NETworkManager.Localization.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Profile files are encrypted on disk using AES with a key size of 256 bits and a block size of 128 bits in CBC mode. The encryption key is derived from a master password using Rfc2898DeriveBytes (PBKDF2) with 1,000,000 iterations. At runtime, passwords are stored as SecureString once the profile file is loaded. For some functions, the password must be converted to a normal string and remains unencrypted in memory until the garbage collector cleans them up.
         ///
-        ///First make a backup copy of your profile files be [rest of string was truncated]&quot;;.
+        ///First make a backup copy of your profile files befo [rest of string was truncated]&quot;;.
         /// </summary>
         public static string ProfileEncryptionDisclaimer {
             get {
@@ -12853,6 +12943,24 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The settings are replaced by the backup of {0} (version {1}) and the application is restarted. A backup of the current settings is created first..
+        /// </summary>
+        public static string RestoreBackupMessage {
+            get {
+                return ResourceManager.GetString("RestoreBackupMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restore backup?.
+        /// </summary>
+        public static string RestoreBackupQuestion {
+            get {
+                return ResourceManager.GetString("RestoreBackupQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Restore default location.
         /// </summary>
         public static string RestoreDefaultLocation {
@@ -12873,7 +12981,7 @@ namespace NETworkManager.Localization.Resources {
         /// <summary>
         ///   Looks up a localized string similar to The default profiles location is restored and the application is restarted afterwards.
         ///
-        ///You can copy your profile files from “{0}” to “{1}” to migrate your existing profiles, if necessary. The application must be closed for this to prevent the profiles from being overwritten..
+        ///The profile files are copied from &quot;{0}&quot; to &quot;{1}&quot;. If the default location already contains profile files, they are used instead..
         /// </summary>
         public static string RestoreDefaultProfilesLocationMessage {
             get {
@@ -12893,11 +13001,20 @@ namespace NETworkManager.Localization.Resources {
         /// <summary>
         ///   Looks up a localized string similar to The default settings location is restored and the application is restarted afterwards.
         ///
-        ///You can copy the “settings.json” file from &quot;{0}&quot; to &quot;{1}&quot; to migrate your previous settings, if necessary. The application must be closed for this to prevent the settings from being overwritten..
+        ///The settings are copied from &quot;{0}&quot; to &quot;{1}&quot;. If the default location already contains settings, they are used instead..
         /// </summary>
         public static string RestoreDefaultSettingsLocationMessage {
             get {
                 return ResourceManager.GetString("RestoreDefaultSettingsLocationMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restore....
+        /// </summary>
+        public static string RestoreDots {
+            get {
+                return ResourceManager.GetString("RestoreDots", resourceCulture);
             }
         }
         
@@ -13788,6 +13905,41 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Settings can&apos;t be upgraded.
+        /// </summary>
+        public static string SettingsCannotBeUpgraded {
+            get {
+                return ResourceManager.GetString("SettingsCannotBeUpgraded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The settings are from version {0}. Settings of versions older than {1} can&apos;t be upgraded.
+        ///
+        ///To keep them, select No, start NETworkManager {1} once and then this version again.
+        ///
+        ///Reset the settings? A backup is kept. Otherwise the application is closed..
+        /// </summary>
+        public static string SettingsCannotBeUpgradedMessage {
+            get {
+                return ResourceManager.GetString("SettingsCannotBeUpgradedMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The settings file &quot;{0}&quot; could not be loaded or saved:
+        ///
+        ///{1}
+        ///
+        ///Check that the file and its folder are accessible (e.g. not opened by another program, not read-only) and start the application again. The application is closed..
+        /// </summary>
+        public static string SettingsCouldNotBeLoadedOrSavedMessage {
+            get {
+                return ResourceManager.GetString("SettingsCouldNotBeLoadedOrSavedMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The found settings file was corrupted or is not compatible with this version! You may report this issue on GitHub.
         ///
         ///A backup of the settings file was created in the settings folder and the settings were reset.
@@ -13923,6 +14075,24 @@ namespace NETworkManager.Localization.Resources {
         public static string SettingsName_Window {
             get {
                 return ResourceManager.GetString("SettingsName_Window", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Settings restored.
+        /// </summary>
+        public static string SettingsRestored {
+            get {
+                return ResourceManager.GetString("SettingsRestored", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The settings file could not be read. The settings were restored from the backup of {0}..
+        /// </summary>
+        public static string SettingsRestoredFromBackupMessage {
+            get {
+                return ResourceManager.GetString("SettingsRestoredFromBackupMessage", resourceCulture);
             }
         }
         

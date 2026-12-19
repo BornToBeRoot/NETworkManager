@@ -19,11 +19,7 @@ public class SettingsHotKeysViewModel : ViewModelBase
                 return;
 
             if (!_isLoading)
-            {
                 SettingsManager.Current.HotKey_ShowWindowEnabled = value;
-
-                SettingsManager.HotKeysChanged = true;
-            }
 
             field = value;
             OnPropertyChanged();
@@ -42,8 +38,6 @@ public class SettingsHotKeysViewModel : ViewModelBase
             {
                 SettingsManager.Current.HotKey_ShowWindowKey = HotKeys.GetVirtualKey(value.Key);
                 SettingsManager.Current.HotKey_ShowWindowModifier = HotKeys.GetModifierKeysSum(value.ModifierKeys);
-
-                SettingsManager.HotKeysChanged = true;
             }
 
             field = value;
@@ -60,11 +54,7 @@ public class SettingsHotKeysViewModel : ViewModelBase
                 return;
 
             if (!_isLoading)
-            {
                 SettingsManager.Current.HotKey_RunCommandEnabled = value;
-
-                SettingsManager.HotKeysChanged = true;
-            }
 
             field = value;
             OnPropertyChanged();
@@ -83,8 +73,6 @@ public class SettingsHotKeysViewModel : ViewModelBase
             {
                 SettingsManager.Current.HotKey_RunCommandKey = HotKeys.GetVirtualKey(value.Key);
                 SettingsManager.Current.HotKey_RunCommandModifier = HotKeys.GetModifierKeysSum(value.ModifierKeys);
-
-                SettingsManager.HotKeysChanged = true;
             }
 
             field = value;

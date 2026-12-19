@@ -24,7 +24,7 @@ NETworkManager.exe --help
 
 ### `--reset-settings`
 
-Resets all application settings.
+Resets all application settings to their default values. A backup of the settings is created. Profiles are not reset (a custom location of the profiles is kept).
 
 **Example:**
 
@@ -56,6 +56,7 @@ Start a specific application on startup.
 - `HostsFileEditor`
 - `Firewall`
 - `LLDPCDPCapture`
+- `MDNSDiscovery`
 - `WakeOnLAN`
 - `RDAP`
 - `Whois`

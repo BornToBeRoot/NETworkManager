@@ -40,7 +40,7 @@ The `config.json` file uses a simple JSON structure to define policy values. An 
   "Appearance_Animations": false,
   "Profiles_FolderLocation": "\\\\Server\\Shared\\NETworkManager\\Profiles",
   "Settings_FolderLocation": "%UserProfile%\\NETworkManager\\Settings",
-  "Update_CheckForUpdatesAtStartup": false,
+  "Update_CheckForUpdatesAtStartup": false
 }
 ```
 
@@ -49,7 +49,7 @@ Property names follow the pattern `Section_SettingName` (see each setting's docu
 :::note
 
 - The file must be named exactly `config.json`
-- The file must contain valid JSON syntax
+- The file must contain valid JSON syntax (comments and a trailing comma are allowed)
 - Changes to the file require restarting the application to take effect
 - If the file does not exist or contains invalid JSON, it is ignored and user settings apply
 

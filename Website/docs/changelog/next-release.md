@@ -19,8 +19,13 @@ Release date: **xx.xx.2026**
 
 ## Breaking Changes
 
+- Settings of versions older than `2026.12.18.0` can't be upgraded any more: at the start you can reset them (a backup is kept) or close the application without changing them. To keep them, update to `2026.12.18.0` first and start it once. If the setup of a newer version is already installed (the setup can't downgrade), start the [archive version of 2026.12.18.0](https://github.com/BornToBeRoot/NETworkManager/releases/tag/2026.12.18.0) once instead, it uses the same settings. Settings in the old `XML` format (before `2026.2.22.0`) are no longer converted.
 
 ## What's new?
+
+**Settings**
+
+- The backups of the settings are listed in the settings, where you can create a backup, restore one or delete them. See [Backups](../settings/settings.md#backups)
 
 
 ## Improvements
@@ -33,6 +38,40 @@ Release date: **xx.xx.2026**
 
 - Confirmation dialogs show the question or warning icon instead of always the info icon.
 - The profile panel expands to the width it was last resized to, also after it was collapsed by dragging the splitter.
+
+**Settings**
+
+- Resetting the settings (button or `--reset-settings`) creates a backup and keeps a custom location of the profiles. `--reset-settings` also works when the settings file can't be read, and no longer resets the settings when NETworkManager is already running (the running instance wrote its settings back).
+- The settings are saved safely: a save that is interrupted (e.g. by a power failure) no longer resets them. A damaged settings file is restored from the newest backup (with a note) instead of being reset, and no longer replaces the oldest good backup.
+- A settings or profile file that can't be read or written (e.g. locked by another program, read-only or on a network share that isn't available) no longer crashes the application: at startup a message is shown and the settings are kept, the automatic save logs the error and still saves the other files.
+- Changing the location of the settings (or restoring the default location) copies the settings to the new location, unless it already contains settings. Before, the application restarted with default settings.
+- A location of the settings on a drive or network share that isn't available at startup no longer crashes the application: the next location is used until the next start. The folder of the local settings (`%LocalAppData%\NETworkManager`) can no longer be selected as location, which crashed the application at every start.
+- A local settings file (with a custom location of the settings) that can't be read no longer crashes the application and is no longer overwritten when it is locked: a note is shown that the default location is used.
+- An invalid location in the system-wide policies (which is ignored) no longer shows the location as managed by the administrator.
+- The backup created before an update also counts towards the maximum number of backups, so backups no longer pile up when daily backups are disabled.
+- Changing the interval of the background job shows "Restart required", since it only applies after a restart.
+
+**Profiles**
+
+- Profile files are saved safely: a save that is interrupted (e.g. by a power failure) no longer leaves a damaged profile file.
+- The rotation of the profile backups no longer deletes backups of another profile file whose name ends with the same name (e.g. `My_Default` and `Default`).
+- Changing the location of the profiles (or restoring the default location) copies the profile files to the new location, unless it already contains profile files. Before, the application restarted without profiles.
+
+**Welcome dialog**
+
+- The "What's new" dialog is no longer shown right after the welcome dialog when the first start wasn't completed before an update.
+
+**Autostart**
+
+- The path of the autostart entry is quoted (it contains spaces with the setup). Turn the autostart off and on again to update an existing entry. If the autostart can't be changed, the switch shows the actual state.
+
+**Command line**
+
+- `--application` or `--restart-pid` without a value no longer crashes the application at startup, the help with the wrong parameter is shown instead. `--application` with a hidden tool opens the default tool instead of none.
+
+**System-wide policies**
+
+- A trailing comma (as in the example of the documentation) or comments in `config.json` no longer cause all policies to be ignored.
 
 ## Dependencies, Refactoring & Documentation
 

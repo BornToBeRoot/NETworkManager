@@ -1,0 +1,67 @@
+using System;
+using System.IO;
+using NETworkManager.Utilities;
+using Xunit;
+
+namespace NETworkManager.Tests.Utilities;
+
+public class FileHelperTests : IDisposable
+{
+    private readonly string _folder = Path.Combine(Path.GetTempPath(), $"NETworkManager.Tests.{Guid.NewGuid()}");
+
+    public FileHelperTests()
+    {
+        Directory.CreateDirectory(_folder);
+    }
+
+    public void Dispose()
+    {
+        Directory.Delete(_folder, true);
+    }
+
+    [Fact]
+    public void WritesANewFile()
+    {
+        var path = Path.Combine(_folder, "Settings.json");
+
+        FileHelper.WriteAllTextAtomic(path, "{ \"Version\": \"2026.12.19.0\" }");
+
+        Assert.Equal("{ \"Version\": \"2026.12.19.0\" }", File.ReadAllText(path));
+        Assert.False(File.Exists(path + ".tmp"));
+    }
+
+    [Fact]
+    public void ReplacesAnExistingFile()
+    {
+        var path = Path.Combine(_folder, "Settings.json");
+        File.WriteAllText(path, "old content that is longer than the new one");
+
+        FileHelper.WriteAllTextAtomic(path, "new");
+
+        Assert.Equal("new", File.ReadAllText(path));
+        Assert.Single(Directory.GetFiles(_folder));
+    }
+
+    [Fact]
+    public void WritesUtf8WithoutBom()
+    {
+        var path = Path.Combine(_folder, "Settings.json");
+
+        FileHelper.WriteAllTextAtomic(path, "ä");
+
+        Assert.Equal([0xC3, 0xA4], File.ReadAllBytes(path));
+    }
+
+    [Fact]
+    public void KeepsTheFileAndRemovesTheTemporaryFileOnError()
+    {
+        // The target is a folder: the temporary file is written, replacing the target fails
+        var path = Path.Combine(_folder, "Folder");
+        Directory.CreateDirectory(path);
+
+        Assert.ThrowsAny<Exception>(() => FileHelper.WriteAllBytesAtomic(path, [1, 2, 3]));
+
+        Assert.True(Directory.Exists(path));
+        Assert.False(File.Exists(path + ".tmp"));
+    }
+}

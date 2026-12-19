@@ -37,6 +37,9 @@ public static class PolicyManager
         WriteIndented = true,
         PropertyNameCaseInsensitive = true,
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+        // Written by hand by administrators: allow comments and a trailing comma
+        AllowTrailingCommas = true,
+        ReadCommentHandling = JsonCommentHandling.Skip,
         Converters = { new JsonStringEnumConverter() }
     };
 
@@ -78,7 +81,7 @@ public static class PolicyManager
                 }
                 else
                 {
-                    Current = JsonSerializer.Deserialize<PolicyInfo>(jsonString, JsonOptions) ?? new PolicyInfo();
+                    Current = Deserialize(jsonString);
 
                     Log.Info("System-wide policies loaded successfully.");
 
@@ -100,6 +103,16 @@ public static class PolicyManager
             Log.Debug($"No system-wide policy file found at: {filePath}");
             Current = new PolicyInfo();
         }
+    }
+
+    /// <summary>
+    ///     Method to deserialize the system-wide policies from the content of a config.json file.
+    /// </summary>
+    /// <param name="jsonString">Content of the config file.</param>
+    /// <returns>Policies, empty for JSON <c>null</c>.</returns>
+    public static PolicyInfo Deserialize(string jsonString)
+    {
+        return JsonSerializer.Deserialize<PolicyInfo>(jsonString, JsonOptions) ?? new PolicyInfo();
     }
 
     #endregion
