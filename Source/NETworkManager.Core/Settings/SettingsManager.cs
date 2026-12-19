@@ -250,8 +250,7 @@ public static class SettingsManager
         var filePath = GetSettingsFilePath();
 
         if (File.Exists(filePath))
-            BackupHelper.Backup(filePath, GetSettingsBackupFolderLocation(),
-                TimestampHelper.GetTimestampFilename(GetSettingsFileName()));
+            BackupHelper.Backup(filePath, GetSettingsBackupFolderLocation(), GetNewBackupFileName());
 
         // The notes of the start (restored from a backup / reset) don't apply any more
         ConfigurationManager.Current.SettingsRestoredFromBackup = null;
@@ -630,26 +629,40 @@ public static class SettingsManager
     /// </summary>
     public static void CreateBackup()
     {
-        Save();
-
-        // The first save of a day creates the daily backup (of the file before the save), maybe in the same second:
-        // don't overwrite it
-        var backupFileName = TimestampHelper.GetTimestampFilename(GetSettingsFileName());
-
-        if (File.Exists(Path.Combine(GetSettingsBackupFolderLocation(), backupFileName)))
-        {
-            Thread.Sleep(1000 - DateTime.Now.Millisecond);
-
-            backupFileName = TimestampHelper.GetTimestampFilename(GetSettingsFileName());
-        }
-
-        BackupHelper.Backup(GetSettingsFilePath(),
-            GetSettingsBackupFolderLocation(),
-            backupFileName);
+        SaveAndBackup();
 
         BackupHelper.CleanupBackups(GetSettingsBackupFolderLocation(),
             GetSettingsFileName(),
             Current.Settings_MaximumNumberOfBackups);
+    }
+
+    /// <summary>
+    ///     Saves the current settings and creates a backup of them (without deleting old backups).
+    /// </summary>
+    private static void SaveAndBackup()
+    {
+        Save();
+
+        BackupHelper.Backup(GetSettingsFilePath(),
+            GetSettingsBackupFolderLocation(),
+            GetNewBackupFileName());
+    }
+
+    /// <summary>
+    ///     Gets the file name of a new backup of the settings. If a backup was already created in this second (e.g. the
+    ///     daily backup of the file before the save that came first), it waits for the next second: it isn't overwritten.
+    /// </summary>
+    /// <returns>File name of the new backup.</returns>
+    private static string GetNewBackupFileName()
+    {
+        var backupFileName = TimestampHelper.GetTimestampFilename(GetSettingsFileName());
+
+        if (!File.Exists(Path.Combine(GetSettingsBackupFolderLocation(), backupFileName)))
+            return backupFileName;
+
+        Thread.Sleep(1000 - DateTime.Now.Millisecond);
+
+        return TimestampHelper.GetTimestampFilename(GetSettingsFileName());
     }
 
     /// <summary>
