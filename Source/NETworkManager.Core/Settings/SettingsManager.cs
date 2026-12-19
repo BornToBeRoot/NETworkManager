@@ -361,6 +361,7 @@ public static class SettingsManager
         }
         // Settings of a version before 2026.2.22.0 (XML) are not converted any more: the version check asks to reset them
         // (or to close the application) like other settings older than the required release
+        // TODO (2028): Remove with ReadLegacySettings (XML settings of a version before 2026.2.22.0)
         else if (File.Exists(GetLegacySettingsFilePath()) &&
                  ReadLegacySettings(GetLegacySettingsFilePath()) is { } legacySettings)
         {
@@ -379,6 +380,7 @@ public static class SettingsManager
     ///     Gets the path of the settings file of versions before 2026.2.22.0 (XML).
     /// </summary>
     /// <returns>Path of the legacy settings file.</returns>
+    // TODO (2028): Remove with ReadLegacySettings (XML settings of a version before 2026.2.22.0)
     private static string GetLegacySettingsFilePath()
     {
         return Path.Combine(GetSettingsFolderLocation(), $"{SettingsFileName}.xml");
@@ -390,6 +392,10 @@ public static class SettingsManager
     /// </summary>
     /// <param name="filePath">Path of the XML settings file.</param>
     /// <returns>Settings with the version and the location of the profiles, <c>null</c> if the file can't be read.</returns>
+    // TODO (2028): Remove the reading of XML settings (a version before 2026.2.22.0): this method,
+    // GetLegacySettingsFilePath, their use in Load and LoadForReset, "using System.Xml.Linq" and the ReadLegacySettings
+    // tests. Settings that old are then initialized as new settings (no question to reset them, a custom location of
+    // the profiles is not kept).
     public static SettingsInfo ReadLegacySettings(string filePath)
     {
         try
@@ -479,6 +485,7 @@ public static class SettingsManager
         {
             if (File.Exists(GetSettingsFilePath()))
                 settings = ReadSettingsKeptByReset(File.ReadAllText(GetSettingsFilePath()));
+            // TODO (2028): Remove with ReadLegacySettings (XML settings of a version before 2026.2.22.0)
             else if (File.Exists(GetLegacySettingsFilePath()))
                 settings = ReadLegacySettings(GetLegacySettingsFilePath());
         }

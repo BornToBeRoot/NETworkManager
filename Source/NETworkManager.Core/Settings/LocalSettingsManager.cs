@@ -110,6 +110,7 @@ public static class LocalSettingsManager
 
         // Rename the file of a version before 2026.12.19.0 (it would be used as settings file if the folder is selected as
         // location of the settings)
+        // TODO (2028): Remove the rename of the old local settings file (see LegacySettingsFileName)
         var legacyFilePath = Path.Combine(GetSettingsFolderLocation(), LegacySettingsFileName);
 
         if (!File.Exists(filePath) && File.Exists(legacyFilePath))

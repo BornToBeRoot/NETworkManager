@@ -153,6 +153,7 @@ public class SettingsManagerTests : IDisposable
         Assert.True(SettingsManager.IsFromVersionBeforeMinimum(json));
     }
 
+    // TODO (2028): Remove with SettingsManager.ReadLegacySettings (XML settings of a version before 2026.2.22.0)
     [Fact]
     public void ReadLegacySettingsReadsTheVersionAndTheProfilesLocation()
     {
@@ -211,6 +212,7 @@ public class SettingsManagerTests : IDisposable
         Assert.Null(settings.Profiles_FolderLocation);
     }
 
+    // TODO (2028): Remove with SettingsManager.ReadLegacySettings (XML settings of a version before 2026.2.22.0)
     [Theory]
     [InlineData("<SettingsInfo><Version>2025.10.18.0</Version>")]
     [InlineData("<SettingsInfo><WelcomeDialog_Show>false</WelcomeDialog_Show></SettingsInfo>")]
