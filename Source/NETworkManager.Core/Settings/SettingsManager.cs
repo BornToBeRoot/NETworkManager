@@ -326,11 +326,7 @@ public static class SettingsManager
                 // tools): they are not damaged, the version check asks to reset them (or to close the application)
                 Log.Warn($"Settings from a version older than {MinimumVersion} can't be loaded: {filePath}", ex);
 
-                Current = new SettingsInfo
-                {
-                    Version = GetVersion(jsonString),
-                    Profiles_FolderLocation = GetStringValue(jsonString, nameof(SettingsInfo.Profiles_FolderLocation))
-                };
+                Current = ReadSettingsKeptByReset(jsonString);
 
                 return;
             }
@@ -379,8 +375,8 @@ public static class SettingsManager
     }
 
     /// <summary>
-    ///     Reads only the version and the location of the profiles of a settings file of a version before 2026.2.22.0
-    ///     (XML), which can't be upgraded any more.
+    ///     Reads only the version and the settings that are kept by a reset (location of the profiles, maximum number of
+    ///     backups) of a settings file of a version before 2026.2.22.0 (XML), which can't be upgraded any more.
     /// </summary>
     /// <param name="filePath">Path of the XML settings file.</param>
     /// <returns>Settings with the version and the location of the profiles, <c>null</c> if the file can't be read.</returns>
@@ -394,11 +390,17 @@ public static class SettingsManager
             if (!Version.TryParse(version, out _))
                 return null;
 
-            return new SettingsInfo
+            var settings = new SettingsInfo
             {
                 Version = version,
                 Profiles_FolderLocation = root.Element(nameof(SettingsInfo.Profiles_FolderLocation))?.Value
             };
+
+            if (int.TryParse(root.Element(nameof(SettingsInfo.Settings_MaximumNumberOfBackups))?.Value,
+                    out var maximumNumberOfBackups))
+                settings.Settings_MaximumNumberOfBackups = maximumNumberOfBackups;
+
+            return settings;
         }
         catch (Exception ex)
         {
@@ -457,24 +459,43 @@ public static class SettingsManager
         _settingsFolderLocation = null;
         _settingsFolderLocation = ResolveSettingsFolderLocation();
 
-        string profilesFolderLocation = null;
+        SettingsInfo settings = null;
 
         try
         {
             if (File.Exists(GetSettingsFilePath()))
-                profilesFolderLocation = GetStringValue(File.ReadAllText(GetSettingsFilePath()),
-                    nameof(SettingsInfo.Profiles_FolderLocation));
+                settings = ReadSettingsKeptByReset(File.ReadAllText(GetSettingsFilePath()));
         }
         catch (Exception ex)
         {
-            Log.Warn("Could not read the location of the profiles from the settings before the reset.", ex);
+            Log.Warn("Could not read the settings that are kept before the reset.", ex);
         }
 
-        Current = new SettingsInfo
+        Current = settings ?? new SettingsInfo();
+
+        // Not checked / upgraded, they are reset after the single instance check
+        Current.Version = AssemblyManager.Current.Version.ToString();
+    }
+
+    /// <summary>
+    ///     Reads only the version and the settings that are kept by a reset (location of the profiles, maximum number of
+    ///     backups) from the content of a settings file, e.g. of an old version that can't be deserialized.
+    /// </summary>
+    /// <param name="jsonString">Content of the settings file.</param>
+    /// <returns>Settings with the values that could be read, the others are the defaults.</returns>
+    public static SettingsInfo ReadSettingsKeptByReset(string jsonString)
+    {
+        var settings = new SettingsInfo
         {
-            Version = AssemblyManager.Current.Version.ToString(),
-            Profiles_FolderLocation = profilesFolderLocation
+            Version = GetVersion(jsonString),
+            Profiles_FolderLocation = GetStringValue(jsonString, nameof(SettingsInfo.Profiles_FolderLocation))
         };
+
+        if (GetValue(jsonString, nameof(SettingsInfo.Settings_MaximumNumberOfBackups), JsonValueKind.Number) is { } value &&
+            value.TryGetInt32(out var maximumNumberOfBackups))
+            settings.Settings_MaximumNumberOfBackups = maximumNumberOfBackups;
+
+        return settings;
     }
 
     /// <summary>
@@ -755,12 +776,24 @@ public static class SettingsManager
     }
 
     /// <summary>
-    ///     Gets only one text value from the content of a settings file (without deserializing all settings).
+    ///     Gets only one text value from the content of a settings file.
     /// </summary>
     /// <param name="jsonString">Content of the settings file.</param>
     /// <param name="propertyName">Name of the setting.</param>
     /// <returns>Value of the setting, <c>null</c> if it can't be read.</returns>
     private static string GetStringValue(string jsonString, string propertyName)
+    {
+        return GetValue(jsonString, propertyName, JsonValueKind.String)?.GetString();
+    }
+
+    /// <summary>
+    ///     Gets only one value from the content of a settings file (without deserializing all settings).
+    /// </summary>
+    /// <param name="jsonString">Content of the settings file.</param>
+    /// <param name="propertyName">Name of the setting.</param>
+    /// <param name="valueKind">Expected kind of the value.</param>
+    /// <returns>Value of the setting, <c>null</c> if it can't be read or is of another kind.</returns>
+    private static JsonElement? GetValue(string jsonString, string propertyName, JsonValueKind valueKind)
     {
         try
         {
@@ -768,8 +801,8 @@ public static class SettingsManager
 
             return document.RootElement.ValueKind == JsonValueKind.Object &&
                    document.RootElement.TryGetProperty(propertyName, out var value) &&
-                   value.ValueKind == JsonValueKind.String
-                ? value.GetString()
+                   value.ValueKind == valueKind
+                ? value.Clone()
                 : null;
         }
         catch (JsonException)

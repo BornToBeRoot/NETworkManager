@@ -174,6 +174,7 @@ public class SettingsManagerTests : IDisposable
             <SettingsInfo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
               <Version>2025.10.18.0</Version>
               <Profiles_FolderLocation>D:\Profiles</Profiles_FolderLocation>
+              <Settings_MaximumNumberOfBackups>30</Settings_MaximumNumberOfBackups>
               <WelcomeDialog_Show>false</WelcomeDialog_Show>
             </SettingsInfo>
             """);
@@ -182,7 +183,40 @@ public class SettingsManagerTests : IDisposable
 
         Assert.Equal("2025.10.18.0", settings.Version);
         Assert.Equal(@"D:\Profiles", settings.Profiles_FolderLocation);
+        Assert.Equal(30, settings.Settings_MaximumNumberOfBackups);
         Assert.False(SettingsManager.IsUpgradeable(settings.Version));
+    }
+
+    [Fact]
+    public void ReadSettingsKeptByResetReadsThemFromSettingsThatCantBeDeserialized()
+    {
+        const string json = """
+            {
+              "Version": "2026.11.15.0",
+              "Profiles_FolderLocation": "D:\\Profiles",
+              "Settings_MaximumNumberOfBackups": 30,
+              "General_ApplicationList": [ { "Name": "DiscoveryProtocol", "IsVisible": true, "IsDefault": false } ]
+            }
+            """;
+
+        var settings = SettingsManager.ReadSettingsKeptByReset(json);
+
+        Assert.Equal("2026.11.15.0", settings.Version);
+        Assert.Equal(@"D:\Profiles", settings.Profiles_FolderLocation);
+        Assert.Equal(30, settings.Settings_MaximumNumberOfBackups);
+    }
+
+    [Theory]
+    [InlineData("""{ "Version": "2026.11.15.0", "Settings_MaximumNumberOfBackups": "30" }""")]
+    [InlineData("""{ "Version": "2026.11.15.0" }""")]
+    [InlineData("""{ "Version": "2026.11.15.0", """)]
+    [InlineData("")]
+    public void ReadSettingsKeptByResetUsesTheDefaultsForMissingValues(string json)
+    {
+        var settings = SettingsManager.ReadSettingsKeptByReset(json);
+
+        Assert.Equal(GlobalStaticConfiguration.Settings_MaximumNumberOfBackups, settings.Settings_MaximumNumberOfBackups);
+        Assert.Null(settings.Profiles_FolderLocation);
     }
 
     [Theory]
