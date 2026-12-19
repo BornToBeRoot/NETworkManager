@@ -342,10 +342,32 @@ public static class SettingsManager
 
                 Log.Info($"Settings file moved to: {corruptedFilePath}");
 
-                if (RestoreNewestBackup())
-                    return;
+                try
+                {
+                    if (RestoreNewestBackup())
+                        return;
 
-                ConfigurationManager.Current.ShowSettingsResetNoteOnStartup = true;
+                    ConfigurationManager.Current.ShowSettingsResetNoteOnStartup = true;
+
+                    Initialize();
+
+                    return;
+                }
+                catch
+                {
+                    // Not saved (e.g. disk full): put the damaged file back, the next start tries again. Otherwise it
+                    // finds no settings file and initializes new settings without a note (the backups aren't used).
+                    try
+                    {
+                        File.Move(corruptedFilePath, filePath);
+                    }
+                    catch (Exception moveException)
+                    {
+                        Log.Error($"Could not move the damaged settings file back: {corruptedFilePath}", moveException);
+                    }
+
+                    throw;
+                }
             }
         }
         // Settings of a version before 2026.2.22.0 (XML) are not converted any more: the version check asks to reset them
@@ -360,7 +382,7 @@ public static class SettingsManager
             return;
         }
 
-        // Initialize new settings if file does not exist or loading failed
+        // Initialize new settings if the file does not exist
         Initialize();
     }
 
