@@ -640,7 +640,8 @@ public static class SettingsManager
 
         Directory.CreateDirectory(folder);
 
-        File.Copy(GetSettingsFilePath(), filePath);
+        // A partial copy would be used by the next attempt (the folder already contains settings)
+        FileHelper.CopyFileAtomic(GetSettingsFilePath(), filePath);
 
         Log.Info($"Settings copied to: {filePath}");
     }

@@ -21,6 +21,36 @@ public static class FileHelper
     }
 
     /// <summary>
+    ///     Copies a file to a temporary file next to the destination first and then renames it: a copy that fails half way
+    ///     (e.g. disk full, network share lost) leaves no incomplete file behind.
+    /// </summary>
+    /// <param name="sourcePath">Path of the file to copy.</param>
+    /// <param name="destinationPath">Path of the copy (must not exist).</param>
+    public static void CopyFileAtomic(string sourcePath, string destinationPath)
+    {
+        var tempPath = destinationPath + ".tmp";
+
+        try
+        {
+            File.Copy(sourcePath, tempPath, true);
+            File.Move(tempPath, destinationPath);
+        }
+        catch
+        {
+            try
+            {
+                File.Delete(tempPath);
+            }
+            catch (Exception)
+            {
+                // Ignore, the original exception is more relevant
+            }
+
+            throw;
+        }
+    }
+
+    /// <summary>
     ///     Writes the content to a temporary file next to the file first and then replaces the file with it. The file is
     ///     never left half written, e.g. when the application is terminated or the power fails while writing.
     /// </summary>

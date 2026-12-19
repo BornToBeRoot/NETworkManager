@@ -64,4 +64,34 @@ public class FileHelperTests : IDisposable
         Assert.True(Directory.Exists(path));
         Assert.False(File.Exists(path + ".tmp"));
     }
+
+    [Fact]
+    public void CopiesAFile()
+    {
+        var source = Path.Combine(_folder, "Settings.json");
+        var destination = Path.Combine(_folder, "Copy", "Settings.json");
+        File.WriteAllText(source, "settings");
+        Directory.CreateDirectory(Path.Combine(_folder, "Copy"));
+
+        FileHelper.CopyFileAtomic(source, destination);
+
+        Assert.Equal("settings", File.ReadAllText(destination));
+        Assert.Single(Directory.GetFiles(Path.Combine(_folder, "Copy")));
+    }
+
+    [Fact]
+    public void CopyLeavesNoFileOnError()
+    {
+        var source = Path.Combine(_folder, "Settings.json");
+        File.WriteAllText(source, "settings");
+
+        // The destination exists as a folder: the temporary copy is written, renaming it fails
+        var destination = Path.Combine(_folder, "Folder");
+        Directory.CreateDirectory(destination);
+
+        Assert.ThrowsAny<Exception>(() => FileHelper.CopyFileAtomic(source, destination));
+
+        Assert.False(File.Exists(destination + ".tmp"));
+        Assert.Single(Directory.GetFiles(_folder));
+    }
 }

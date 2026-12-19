@@ -301,11 +301,37 @@ public static class ProfileManager
 
         Directory.CreateDirectory(folder);
 
-        foreach (var file in GetProfileFiles(currentFolder))
-        {
-            File.Copy(file, Path.Combine(folder, Path.GetFileName(file)));
+        // All or nothing: the next attempt would use the incomplete set of files (the folder already contains profile
+        // files)
+        var copiedFiles = new List<string>();
 
-            Log.Info($"Profile file copied to: {folder}");
+        try
+        {
+            foreach (var file in GetProfileFiles(currentFolder))
+            {
+                var destinationPath = Path.Combine(folder, Path.GetFileName(file));
+
+                FileHelper.CopyFileAtomic(file, destinationPath);
+                copiedFiles.Add(destinationPath);
+
+                Log.Info($"Profile file copied to: {destinationPath}");
+            }
+        }
+        catch
+        {
+            foreach (var copiedFile in copiedFiles)
+            {
+                try
+                {
+                    File.Delete(copiedFile);
+                }
+                catch (Exception ex)
+                {
+                    Log.Error($"Could not delete the copied profile file: {copiedFile}", ex);
+                }
+            }
+
+            throw;
         }
     }
 
