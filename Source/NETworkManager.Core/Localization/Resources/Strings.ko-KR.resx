@@ -5720,9 +5720,9 @@ Do you want to close all hosts?</value>
     <value>Open in</value>
   </data>
   <data name="UpdateAvailableVersionX" xml:space="preserve">
-    <value>Version {0} is available. Click to open the download page.</value>
+    <value>버전 {0}을(를) 사용할 수 있습니다. 다운로드 페이지를 열려면 클릭하세요.</value>
   </data>
   <data name="PreReleaseAvailableVersionX" xml:space="preserve">
-    <value>Pre-release {0} is available. Click to open the download page.</value>
+    <value>사전 출시 {0}을(를) 이용할 수 있습니다. 다운로드 페이지를 열려면 클릭하세요.</value>
   </data>
 </root>
