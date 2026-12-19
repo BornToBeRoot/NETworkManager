@@ -413,10 +413,17 @@ public static class SettingsManager
     /// </summary>
     /// <param name="jsonString">Content of the settings file.</param>
     /// <returns>Settings as <see cref="SettingsInfo" />.</returns>
+    /// <exception cref="JsonException">The content is not valid or has no valid version (treated as damaged).</exception>
     public static SettingsInfo Deserialize(string jsonString)
     {
-        return JsonSerializer.Deserialize<SettingsInfo>(jsonString, JsonOptions) ??
-               throw new JsonException("The settings file contains no settings (null).");
+        var settings = JsonSerializer.Deserialize<SettingsInfo>(jsonString, JsonOptions) ??
+                       throw new JsonException("The settings file contains no settings (null).");
+
+        // Otherwise asked to reset as settings of an old version ("from version .")
+        if (!Version.TryParse(settings.Version, out _))
+            throw new JsonException($"The settings file has no valid version: \"{settings.Version}\".");
+
+        return settings;
     }
 
     /// <summary>

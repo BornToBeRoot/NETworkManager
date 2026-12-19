@@ -141,6 +141,10 @@ public class SettingsManagerTests : IDisposable
     [InlineData("")]
     [InlineData("null")]
     [InlineData("{ \"Version\": ")]
+    [InlineData("{}")]
+    [InlineData("{ \"WelcomeDialog_Show\": false }")]
+    [InlineData("{ \"Version\": \"\" }")]
+    [InlineData("{ \"Version\": \"not a version\" }")]
     public void DeserializeThrowsForAFileWithoutSettings(string json)
     {
         Assert.ThrowsAny<System.Text.Json.JsonException>(() => SettingsManager.Deserialize(json));
