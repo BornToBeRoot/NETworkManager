@@ -218,7 +218,7 @@ public static class SettingsManager
 
     /// <summary>
     ///     Initialize new settings (<see cref="SettingsInfo" />) and save them (to a file). The location of the profiles
-    ///     is kept from the current settings: profiles are not reset.
+    ///     and the maximum number of backups are kept from the current settings: profiles and backups are not deleted.
     /// </summary>
     public static void Initialize()
     {
@@ -227,7 +227,13 @@ public static class SettingsManager
         Current = new SettingsInfo
         {
             Version = AssemblyManager.Current.Version.ToString(),
-            Profiles_FolderLocation = Current?.Profiles_FolderLocation
+            Profiles_FolderLocation = Current?.Profiles_FolderLocation,
+            // Otherwise the next cleanup deletes the backups over the default number (e.g. the ones before a reset)
+            Settings_MaximumNumberOfBackups = Current?.Settings_MaximumNumberOfBackups ??
+                                              GlobalStaticConfiguration.Settings_MaximumNumberOfBackups,
+            // No daily backup of the file on the first save: there is none (first start, damaged file moved) or the
+            // reset has just created one
+            LastBackup = DateTime.Now.Date
         };
 
         SetDefaultLists(Current);
