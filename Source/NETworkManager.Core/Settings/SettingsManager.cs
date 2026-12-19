@@ -620,6 +620,19 @@ public static class SettingsManager
     }
 
     /// <summary>
+    ///     Checks if a (new) location of the settings already contains a settings file (it is used instead of copying the
+    ///     current one).
+    /// </summary>
+    /// <param name="folderLocation">Location of the settings (environment variables are expanded).</param>
+    /// <returns><c>true</c> if the folder contains a settings file.</returns>
+    public static bool ContainsSettingsFile(string folderLocation)
+    {
+        var folder = Path.GetFullPath(Environment.ExpandEnvironmentVariables(folderLocation));
+
+        return File.Exists(Path.Combine(folder, GetSettingsFileName()));
+    }
+
+    /// <summary>
     ///     Copies the settings file into a new location of the settings, unless it already contains a settings file (which
     ///     is used after the restart).
     /// </summary>
@@ -629,7 +642,7 @@ public static class SettingsManager
         var folder = Path.GetFullPath(Environment.ExpandEnvironmentVariables(folderLocation));
         var filePath = Path.Combine(folder, GetSettingsFileName());
 
-        if (File.Exists(filePath))
+        if (ContainsSettingsFile(folder))
         {
             Log.Info($"The new location already contains settings, they are used: {filePath}");
             return;

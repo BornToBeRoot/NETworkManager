@@ -232,4 +232,21 @@ public class SettingsManagerTests : IDisposable
     {
         Assert.False(SettingsManager.IsFromVersionBeforeMinimum(json));
     }
+
+    [Fact]
+    public void ContainsSettingsFile()
+    {
+        Assert.False(SettingsManager.ContainsSettingsFile(_folder));
+        Assert.False(SettingsManager.ContainsSettingsFile(Path.Combine(_folder, "Missing")));
+
+        // Only the settings file counts (not a backup or the local settings)
+        WriteFile("20261219100000_Settings.json", "{}");
+        WriteFile("LocalSettings.json", "{}");
+
+        Assert.False(SettingsManager.ContainsSettingsFile(_folder));
+
+        WriteFile(SettingsManager.GetSettingsFileName(), "{}");
+
+        Assert.True(SettingsManager.ContainsSettingsFile(_folder));
+    }
 }

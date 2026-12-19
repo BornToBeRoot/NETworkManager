@@ -1953,7 +1953,7 @@ namespace NETworkManager.Localization.Resources {
         /// <summary>
         ///   Looks up a localized string similar to The profiles location is changed and the application is restarted afterwards.
         ///
-        ///The profile files are copied from &quot;{0}&quot; to &quot;{1}&quot;. If the new location already contains profile files, they are used instead..
+        ///The profile files are copied from &quot;{0}&quot; to &quot;{1}&quot;..
         /// </summary>
         public static string ChangeProfilesLocationMessage {
             get {
@@ -1962,13 +1962,35 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The profiles location is changed and the application is restarted afterwards.
+        ///
+        ///The new location &quot;{1}&quot; already contains profile files, they are used. The profile files from &quot;{0}&quot; are not copied..
+        /// </summary>
+        public static string ChangeProfilesLocationUseExistingMessage {
+            get {
+                return ResourceManager.GetString("ChangeProfilesLocationUseExistingMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The settings location is changed and the application is restarted afterwards.
         ///
-        ///The settings are copied from &quot;{0}&quot; to &quot;{1}&quot;. If the new location already contains settings, they are used instead..
+        ///The settings are copied from &quot;{0}&quot; to &quot;{1}&quot;..
         /// </summary>
         public static string ChangeSettingsLocationMessage {
             get {
                 return ResourceManager.GetString("ChangeSettingsLocationMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The settings location is changed and the application is restarted afterwards.
+        ///
+        ///The new location &quot;{1}&quot; already contains settings, they are used. The settings from &quot;{0}&quot; are not copied..
+        /// </summary>
+        public static string ChangeSettingsLocationUseExistingMessage {
+            get {
+                return ResourceManager.GetString("ChangeSettingsLocationUseExistingMessage", resourceCulture);
             }
         }
         
@@ -12999,11 +13021,22 @@ namespace NETworkManager.Localization.Resources {
         /// <summary>
         ///   Looks up a localized string similar to The default profiles location is restored and the application is restarted afterwards.
         ///
-        ///The profile files are copied from &quot;{0}&quot; to &quot;{1}&quot;. If the default location already contains profile files, they are used instead..
+        ///The profile files are copied from &quot;{0}&quot; to &quot;{1}&quot;..
         /// </summary>
         public static string RestoreDefaultProfilesLocationMessage {
             get {
                 return ResourceManager.GetString("RestoreDefaultProfilesLocationMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The default profiles location is restored and the application is restarted afterwards.
+        ///
+        ///The default location &quot;{1}&quot; already contains profile files, they are used. The profile files from &quot;{0}&quot; are not copied..
+        /// </summary>
+        public static string RestoreDefaultProfilesLocationUseExistingMessage {
+            get {
+                return ResourceManager.GetString("RestoreDefaultProfilesLocationUseExistingMessage", resourceCulture);
             }
         }
         
@@ -13019,11 +13052,22 @@ namespace NETworkManager.Localization.Resources {
         /// <summary>
         ///   Looks up a localized string similar to The default settings location is restored and the application is restarted afterwards.
         ///
-        ///The settings are copied from &quot;{0}&quot; to &quot;{1}&quot;. If the default location already contains settings, they are used instead..
+        ///The settings are copied from &quot;{0}&quot; to &quot;{1}&quot;..
         /// </summary>
         public static string RestoreDefaultSettingsLocationMessage {
             get {
                 return ResourceManager.GetString("RestoreDefaultSettingsLocationMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The default settings location is restored and the application is restarted afterwards.
+        ///
+        ///The default location &quot;{1}&quot; already contains settings, they are used. The settings from &quot;{0}&quot; are not copied..
+        /// </summary>
+        public static string RestoreDefaultSettingsLocationUseExistingMessage {
+            get {
+                return ResourceManager.GetString("RestoreDefaultSettingsLocationUseExistingMessage", resourceCulture);
             }
         }
         

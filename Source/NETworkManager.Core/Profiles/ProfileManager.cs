@@ -280,6 +280,19 @@ public static class ProfileManager
     #region Get and load profile files
 
     /// <summary>
+    ///     Checks if a (new) location of the profiles already contains profile files (they are used instead of copying the
+    ///     current ones).
+    /// </summary>
+    /// <param name="folderLocation">Location of the profiles (environment variables are expanded).</param>
+    /// <returns><c>true</c> if the folder contains profile files.</returns>
+    public static bool ContainsProfileFiles(string folderLocation)
+    {
+        var folder = Path.GetFullPath(Environment.ExpandEnvironmentVariables(folderLocation));
+
+        return Directory.Exists(folder) && GetProfileFiles(folder).Any();
+    }
+
+    /// <summary>
     ///     Copies the profile files into a new location of the profiles, unless it already contains profile files (which
     ///     are used after the restart).
     /// </summary>
@@ -288,7 +301,7 @@ public static class ProfileManager
     {
         var folder = Path.GetFullPath(Environment.ExpandEnvironmentVariables(folderLocation));
 
-        if (Directory.Exists(folder) && GetProfileFiles(folder).Any())
+        if (ContainsProfileFiles(folder))
         {
             Log.Info($"The new location already contains profile files, they are used: {folder}");
             return;

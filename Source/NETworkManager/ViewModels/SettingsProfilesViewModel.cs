@@ -236,9 +236,15 @@ public class SettingsProfilesViewModel : ViewModelBase
     /// <returns>A task that represents the asynchronous operation.</returns>
     private async Task ChangeLocationAction()
     {
+        var message = await GetLocationMessageAsync(Strings.ChangeProfilesLocationMessage,
+            Strings.ChangeProfilesLocationUseExistingMessage, Location);
+
+        if (message == null)
+            return;
+
         var result = await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow,
              Strings.ChangeLocationQuestion,
-             string.Format(Strings.ChangeProfilesLocationMessage, ProfileManager.GetProfilesFolderLocation(), Location),
+             message,
              ChildWindowIcon.Question,
              Strings.Change);
 
@@ -268,9 +274,15 @@ public class SettingsProfilesViewModel : ViewModelBase
     /// <returns>A task that represents the asynchronous operation.</returns>
     private async Task RestoreDefaultLocationActionAsync()
     {
+        var message = await GetLocationMessageAsync(Strings.RestoreDefaultProfilesLocationMessage,
+            Strings.RestoreDefaultProfilesLocationUseExistingMessage, ProfileManager.GetDefaultProfilesFolderLocation());
+
+        if (message == null)
+            return;
+
         var result = await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow,
             Strings.RestoreDefaultLocationQuestion,
-            string.Format(Strings.RestoreDefaultProfilesLocationMessage, ProfileManager.GetProfilesFolderLocation(), ProfileManager.GetDefaultProfilesFolderLocation()),
+            message,
             ChildWindowIcon.Question,
             Strings.Restore);
 
@@ -288,6 +300,32 @@ public class SettingsProfilesViewModel : ViewModelBase
 
         // Restart the application
         (Application.Current.MainWindow as MainWindow)?.RestartApplication();
+    }
+
+    /// <summary>
+    ///     Gets the message of the confirmation dialog when the location is changed: the profile files are copied to the
+    ///     new location, or the profile files it already contains are used.
+    /// </summary>
+    /// <param name="copyMessage">Message if the profile files are copied ({0} current, {1} new location).</param>
+    /// <param name="useExistingMessage">Message if the new location already contains profile files.</param>
+    /// <param name="folderLocation">New location of the profiles.</param>
+    /// <returns>The message, <c>null</c> if the new location can't be read (an error is shown).</returns>
+    private static async Task<string> GetLocationMessageAsync(string copyMessage, string useExistingMessage,
+        string folderLocation)
+    {
+        try
+        {
+            var message = ProfileManager.ContainsProfileFiles(folderLocation) ? useExistingMessage : copyMessage;
+
+            return string.Format(message, ProfileManager.GetProfilesFolderLocation(), folderLocation);
+        }
+        catch (Exception ex)
+        {
+            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, ex.Message,
+                ChildWindowIcon.Error);
+
+            return null;
+        }
     }
 
     /// <summary>

@@ -3730,7 +3730,12 @@ If you click Cancel, the profile file will remain unencrypted.</value>
   <data name="RestoreDefaultSettingsLocationMessage" xml:space="preserve">
     <value>The default settings location is restored and the application is restarted afterwards.
 
-The settings are copied from "{0}" to "{1}". If the default location already contains settings, they are used instead.</value>
+The settings are copied from "{0}" to "{1}".</value>
+  </data>
+  <data name="RestoreDefaultSettingsLocationUseExistingMessage" xml:space="preserve">
+    <value>The default settings location is restored and the application is restarted afterwards.
+
+The default location "{1}" already contains settings, they are used. The settings from "{0}" are not copied.</value>
   </data>
   <data name="ChangeLocationQuestion" xml:space="preserve">
     <value>Change location?</value>
@@ -3738,7 +3743,12 @@ The settings are copied from "{0}" to "{1}". If the default location already con
   <data name="ChangeSettingsLocationMessage" xml:space="preserve">
     <value>The settings location is changed and the application is restarted afterwards.
 
-The settings are copied from "{0}" to "{1}". If the new location already contains settings, they are used instead.</value>
+The settings are copied from "{0}" to "{1}".</value>
+  </data>
+  <data name="ChangeSettingsLocationUseExistingMessage" xml:space="preserve">
+    <value>The settings location is changed and the application is restarted afterwards.
+
+The new location "{1}" already contains settings, they are used. The settings from "{0}" are not copied.</value>
   </data>
   <data name="EnterValidFolderPath" xml:space="preserve">
     <value>Enter a valid folder path!</value>
@@ -3746,12 +3756,22 @@ The settings are copied from "{0}" to "{1}". If the new location already contain
   <data name="ChangeProfilesLocationMessage" xml:space="preserve">
     <value>The profiles location is changed and the application is restarted afterwards.
 
-The profile files are copied from "{0}" to "{1}". If the new location already contains profile files, they are used instead.</value>
+The profile files are copied from "{0}" to "{1}".</value>
+  </data>
+  <data name="ChangeProfilesLocationUseExistingMessage" xml:space="preserve">
+    <value>The profiles location is changed and the application is restarted afterwards.
+
+The new location "{1}" already contains profile files, they are used. The profile files from "{0}" are not copied.</value>
   </data>
   <data name="RestoreDefaultProfilesLocationMessage" xml:space="preserve">
     <value>The default profiles location is restored and the application is restarted afterwards.
 
-The profile files are copied from "{0}" to "{1}". If the default location already contains profile files, they are used instead.</value>
+The profile files are copied from "{0}" to "{1}".</value>
+  </data>
+  <data name="RestoreDefaultProfilesLocationUseExistingMessage" xml:space="preserve">
+    <value>The default profiles location is restored and the application is restarted afterwards.
+
+The default location "{1}" already contains profile files, they are used. The profile files from "{0}" are not copied.</value>
   </data>
   <data name="NetworkConnection" xml:space="preserve">
     <value>Network connection</value>
