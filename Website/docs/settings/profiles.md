@@ -8,7 +8,7 @@ keywords: [NETworkManager, profile settings, profile file location, profile stor
 
 ### Location
 
-Folder where the application profiles are stored.
+Folder where the application profiles are stored. The folder of the settings and `%LocalAppData%\NETworkManager` (local settings) can't be used: all JSON files in the folder are listed as profile files.
 
 **Type**: `String`
 

@@ -45,7 +45,7 @@ Release date: **xx.xx.2026**
 - The settings are saved safely: a save that is interrupted (e.g. by a power failure) no longer resets them. A damaged settings file is restored from the newest backup (with a note) instead of being reset, and no longer replaces the oldest good backup.
 - A settings or profile file that can't be read or written (e.g. locked by another program, read-only or on a network share that isn't available) no longer crashes the application: at startup a message is shown and the settings are kept, the automatic save logs the error and still saves the other files.
 - Changing the location of the settings (or restoring the default location) copies the settings to the new location, unless it already contains settings. Before, the application restarted with default settings.
-- A location of the settings on a drive or network share that isn't available at startup no longer crashes the application: the next location is used until the next start. The folder of the local settings (`%LocalAppData%\NETworkManager`) can no longer be selected as location, which crashed the application at every start.
+- A location of the settings on a drive or network share that isn't available at startup no longer crashes the application: the next location is used until the next start. The folder of the local settings (`%LocalAppData%\NETworkManager`) can no longer be selected as location, which crashed the application at every start, and neither can the folder of the profiles.
 - A local settings file (with a custom location of the settings) that can't be read no longer crashes the application and is no longer overwritten when it is locked: a note is shown that the default location is used.
 - An invalid location in the system-wide policies (which is ignored) no longer shows the location as managed by the administrator.
 - The backup created before an update also counts towards the maximum number of backups, so backups no longer pile up when daily backups are disabled.
@@ -55,7 +55,7 @@ Release date: **xx.xx.2026**
 
 - Profile files are saved safely: a save that is interrupted (e.g. by a power failure) no longer leaves a damaged profile file.
 - The rotation of the profile backups no longer deletes backups of another profile file whose name ends with the same name (e.g. `My_Default` and `Default`).
-- Changing the location of the profiles (or restoring the default location) copies the profile files to the new location, unless it already contains profile files. Before, the application restarted without profiles.
+- Changing the location of the profiles (or restoring the default location) copies the profile files to the new location, unless it already contains profile files. Before, the application restarted without profiles. The folder of the settings can no longer be selected as location (the settings file was listed as a profile file).
 
 **Welcome dialog**
 
