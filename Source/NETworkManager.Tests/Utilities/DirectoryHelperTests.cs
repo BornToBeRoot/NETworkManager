@@ -51,4 +51,34 @@ public class DirectoryHelperTests
             File.Delete(filePath);
         }
     }
+
+    [Fact]
+    public void IsSameFolderIgnoresCaseAndTrailingSeparator()
+    {
+        var folder = Path.Combine(Path.GetTempPath(), "NETworkManager", "Settings");
+
+        Assert.True(DirectoryHelper.IsSameFolder(folder, folder + Path.DirectorySeparatorChar));
+        Assert.True(DirectoryHelper.IsSameFolder(folder.ToUpperInvariant(), folder));
+        Assert.True(DirectoryHelper.IsSameFolder(Path.Combine(folder, "..", "Settings"), folder));
+    }
+
+    [Fact]
+    public void IsSameFolderExpandsEnvironmentVariables()
+    {
+        Environment.SetEnvironmentVariable("NETWORKMANAGER_TEST_FOLDER", Path.GetTempPath());
+
+        Assert.True(DirectoryHelper.IsSameFolder(Path.Combine("%NETWORKMANAGER_TEST_FOLDER%", "Profiles"),
+            Path.Combine(Path.GetTempPath(), "Profiles")));
+    }
+
+    [Theory]
+    [InlineData("Profiles")]
+    [InlineData("")]
+    [InlineData(null)]
+    public void IsSameFolderIsFalseForOtherOrInvalidFolders(string otherPath)
+    {
+        var folder = Path.Combine(Path.GetTempPath(), "NETworkManager", "Settings");
+
+        Assert.False(DirectoryHelper.IsSameFolder(folder, otherPath is null ? null : Path.Combine(folder, "..", otherPath)));
+    }
 }

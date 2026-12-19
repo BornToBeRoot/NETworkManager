@@ -147,24 +147,12 @@ public static class SettingsManager
     /// <returns><c>true</c> if the path is the folder of the local settings.</returns>
     public static bool IsLocalSettingsFolder(string path)
     {
-        try
-        {
-            var fullPath = Path.TrimEndingDirectorySeparator(Path.GetFullPath(Environment.ExpandEnvironmentVariables(path)));
-
-            var localSettingsFolder = Path.TrimEndingDirectorySeparator(Path.GetFullPath(LocalSettingsManager.GetSettingsFolderLocation()));
-
-            if (!string.Equals(fullPath, localSettingsFolder, StringComparison.OrdinalIgnoreCase))
-                return false;
-
-            Log.Warn($"The folder of the local settings can't be used for the settings: {path}");
-
-            return true;
-        }
-        catch (Exception)
-        {
-            // Not a valid path, checked by the validation of the path
+        if (!DirectoryHelper.IsSameFolder(path, LocalSettingsManager.GetSettingsFolderLocation()))
             return false;
-        }
+
+        Log.Warn($"The folder of the local settings can't be used for the settings: {path}");
+
+        return true;
     }
 
     /// <summary>

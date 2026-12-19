@@ -25,6 +25,29 @@ public static class DirectoryHelper
     }
 
     /// <summary>
+    ///     Checks whether two paths are the same folder (environment variables are expanded, case and a trailing
+    ///     separator are ignored).
+    /// </summary>
+    /// <param name="path">Path of a folder.</param>
+    /// <param name="otherPath">Path of the other folder.</param>
+    /// <returns><c>true</c> if both are the same folder, <c>false</c> if not or a path is not valid.</returns>
+    public static bool IsSameFolder(string path, string otherPath)
+    {
+        try
+        {
+            return string.Equals(
+                Path.TrimEndingDirectorySeparator(Path.GetFullPath(Environment.ExpandEnvironmentVariables(path))),
+                Path.TrimEndingDirectorySeparator(Path.GetFullPath(Environment.ExpandEnvironmentVariables(otherPath))),
+                StringComparison.OrdinalIgnoreCase);
+        }
+        catch (Exception)
+        {
+            // Not a valid path, checked by the validation of the path
+            return false;
+        }
+    }
+
+    /// <summary>
     ///     Validates a folder path for correctness and accessibility.
     ///     Expands environment variables, checks that the path is absolute,
     ///     validates characters, and ensures it does not point to a file.

@@ -5749,6 +5749,24 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to This folder is used for the profiles. Select another folder..
+        /// </summary>
+        public static string FolderIsUsedForTheProfilesMessage {
+            get {
+                return ResourceManager.GetString("FolderIsUsedForTheProfilesMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This folder is used for the settings. Select another folder..
+        /// </summary>
+        public static string FolderIsUsedForTheSettingsMessage {
+            get {
+                return ResourceManager.GetString("FolderIsUsedForTheSettingsMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Follow redirects.
         /// </summary>
         public static string FollowRedirects {

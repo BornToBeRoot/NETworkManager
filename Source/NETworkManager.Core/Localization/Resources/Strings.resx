@@ -5790,4 +5790,10 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
   <data name="DeleteBackupsX" xml:space="preserve">
     <value>Delete backups ({0})</value>
   </data>
+  <data name="FolderIsUsedForTheProfilesMessage" xml:space="preserve">
+    <value>This folder is used for the profiles. Select another folder.</value>
+  </data>
+  <data name="FolderIsUsedForTheSettingsMessage" xml:space="preserve">
+    <value>This folder is used for the settings. Select another folder.</value>
+  </data>
 </root>
