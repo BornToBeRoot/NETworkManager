@@ -26,8 +26,9 @@ public static class LocalSettingsManager
     private static string SettingsFileName => "LocalSettings.json";
 
     /// <summary>
-    ///     File name of the local settings before 2026.12.19.0 (renamed when they are loaded). Remove with the next required
-    ///     release.
+    ///     File name of the local settings before 2026.12.19.0 (renamed when they are loaded). Remove when
+    ///     <see cref="SettingsManager.MinimumVersion" /> is 2026.12.19.0 or later (every user has run a version with the
+    ///     rename then).
     /// </summary>
     private static string LegacySettingsFileName => "Settings.json";
 
