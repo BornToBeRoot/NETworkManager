@@ -107,39 +107,6 @@ public partial class App
         Log.Info(
             $"Application localization culture has been set to {localizationManager.Current.Code} (Settings value is \"{SettingsManager.Current.Localization_CultureCode}\").");
 
-        // Settings older than the last required release can't be upgraded: reset them or close the application
-        if (!SettingsManager.IsUpgradeable(SettingsManager.Current.Version))
-        {
-            Log.Warn($"Settings version \"{SettingsManager.Current.Version}\" is older than {SettingsManager.MinimumVersion} and can't be upgraded.");
-
-            if (MessageBox.Show(
-                    string.Format(Strings.SettingsCannotBeUpgradedMessage, SettingsManager.Current.Version,
-                        SettingsManager.MinimumVersion), Strings.SettingsCannotBeUpgraded, MessageBoxButton.YesNo,
-                    MessageBoxImage.Warning) != MessageBoxResult.Yes)
-            {
-                _closeWithoutSaving = true;
-                Shutdown();
-
-                return;
-            }
-
-            if (!TryAccessSettings(SettingsManager.Reset))
-                return;
-        }
-
-        // Upgrade settings if necessary
-        var settingsVersion = Version.Parse(SettingsManager.Current.Version);
-
-        if (settingsVersion < AssemblyManager.Current.Version)
-        {
-            if (!TryAccessSettings(() => SettingsManager.Upgrade(settingsVersion, AssemblyManager.Current.Version)))
-                return;
-        }
-        else
-        {
-            Log.Info($"Application settings are already on version {AssemblyManager.Current.Version}.");
-        }
-
         // Show help window
         if (CommandLineManager.Current.Help)
         {
@@ -179,6 +146,40 @@ public partial class App
             Shutdown();
 
             return;
+        }
+
+        // Settings older than the last required release can't be upgraded: reset them or close the application. Like the
+        // upgrade only in the instance that keeps running, otherwise the running instance writes its settings back.
+        if (!SettingsManager.IsUpgradeable(SettingsManager.Current.Version))
+        {
+            Log.Warn($"Settings version \"{SettingsManager.Current.Version}\" is older than {SettingsManager.MinimumVersion} and can't be upgraded.");
+
+            if (MessageBox.Show(
+                    string.Format(Strings.SettingsCannotBeUpgradedMessage, SettingsManager.Current.Version,
+                        SettingsManager.MinimumVersion), Strings.SettingsCannotBeUpgraded, MessageBoxButton.YesNo,
+                    MessageBoxImage.Warning) != MessageBoxResult.Yes)
+            {
+                _closeWithoutSaving = true;
+                Shutdown();
+
+                return;
+            }
+
+            if (!TryAccessSettings(SettingsManager.Reset))
+                return;
+        }
+
+        // Upgrade settings if necessary
+        var settingsVersion = Version.Parse(SettingsManager.Current.Version);
+
+        if (settingsVersion < AssemblyManager.Current.Version)
+        {
+            if (!TryAccessSettings(() => SettingsManager.Upgrade(settingsVersion, AssemblyManager.Current.Version)))
+                return;
+        }
+        else
+        {
+            Log.Info($"Application settings are already on version {AssemblyManager.Current.Version}.");
         }
 
         // Reset settings (only in the instance that keeps running, otherwise the running instance writes its settings
