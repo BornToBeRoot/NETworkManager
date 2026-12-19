@@ -66,6 +66,31 @@ public class FileHelperTests : IDisposable
     }
 
     [Fact]
+    public void ReplacesTheTargetOfASymbolicLink()
+    {
+        var target = Path.Combine(_folder, "Synced", "Default.json");
+        var link = Path.Combine(_folder, "Default.json");
+        Directory.CreateDirectory(Path.Combine(_folder, "Synced"));
+        File.WriteAllText(target, "old");
+
+        try
+        {
+            File.CreateSymbolicLink(link, target);
+        }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or IOException)
+        {
+            // Windows without developer mode / administrator rights
+            Assert.Skip("Symbolic links can't be created.");
+        }
+
+        FileHelper.WriteAllTextAtomic(link, "new");
+
+        Assert.NotNull(new FileInfo(link).LinkTarget);
+        Assert.Equal("new", File.ReadAllText(target));
+        Assert.False(File.Exists(target + ".tmp"));
+    }
+
+    [Fact]
     public void CopiesAFile()
     {
         var source = Path.Combine(_folder, "Settings.json");

@@ -52,12 +52,17 @@ public static class FileHelper
 
     /// <summary>
     ///     Writes the content to a temporary file next to the file first and then replaces the file with it. The file is
-    ///     never left half written, e.g. when the application is terminated or the power fails while writing.
+    ///     never left half written, e.g. when the application is terminated or the power fails while writing. A symbolic
+    ///     link is kept, its target is replaced (a hard link is replaced by a file).
     /// </summary>
     /// <param name="path">Path of the file.</param>
     /// <param name="content">Content to write.</param>
     public static void WriteAllBytesAtomic(string path, byte[] content)
     {
+        // Replace the target of a symbolic link (e.g. into a synced folder), not the link itself
+        if (File.Exists(path))
+            path = File.ResolveLinkTarget(path, true)?.FullName ?? path;
+
         var tempPath = path + ".tmp";
 
         try
