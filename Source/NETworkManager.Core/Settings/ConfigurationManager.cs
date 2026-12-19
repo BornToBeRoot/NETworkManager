@@ -27,9 +27,6 @@ public static class ConfigurationManager
     {
         Current = new ConfigurationInfo(
             isAdmin: new WindowsPrincipal(WindowsIdentity.GetCurrent()).IsInRole(WindowsBuiltInRole.Administrator),
-            executionPath: AssemblyManager.Current.Location,
-            applicationFullName: Path.Combine(AssemblyManager.Current.Location, AssemblyManager.Current.Name + ".exe"),
-            applicationName: AssemblyManager.Current.Name,
             isPortable: File.Exists(Path.Combine(AssemblyManager.Current.Location, $"{IsPortableFileName}.{IsPortableExtension}"))
         );
     }

@@ -1789,7 +1789,7 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
     public void RestartApplication(bool asAdmin = false)
     {
-        ExternalProcessStarter.RunProcess(ConfigurationManager.Current.ApplicationFullName,
+        ExternalProcessStarter.RunProcess(AssemblyManager.Current.FilePath,
             $"{CommandLineManager.GetParameterWithSplitIdentifier(CommandLineManager.ParameterRestartPid)}{Environment.ProcessId} {CommandLineManager.GetParameterWithSplitIdentifier(CommandLineManager.ParameterApplication)}{SelectedApplication.Name}{GetScreenshotParameter()}",
             asAdmin);
 

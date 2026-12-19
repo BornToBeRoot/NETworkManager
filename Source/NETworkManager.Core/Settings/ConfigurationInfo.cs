@@ -4,10 +4,11 @@ using NETworkManager.Utilities;
 
 namespace NETworkManager.Settings;
 
-/*
- * This class is used to store static and dynamic configuration used in the application
- * across multiple windows, views, dialogs, etc.
- */
+/// <summary>
+///     Runtime state of the application shared across windows, views and dialogs: the environment (administrator,
+///     portable), notes for the start and the state of the UI (tab counts, open dialogs, profile manager). Information
+///     about the application itself (version, path, name) is in <see cref="AssemblyManager" />.
+/// </summary>
 public class ConfigurationInfo : PropertyChangedBase
 {
     #region Constructor
@@ -15,13 +16,9 @@ public class ConfigurationInfo : PropertyChangedBase
     /// <summary>
     ///     Create a new instance of <see cref="ConfigurationInfo" /> with static configuration.
     /// </summary>
-    public ConfigurationInfo(bool isAdmin, string executionPath, string applicationFullName, string applicationName,
-        bool isPortable)
+    public ConfigurationInfo(bool isAdmin, bool isPortable)
     {
         IsAdmin = isAdmin;
-        ExecutionPath = executionPath;
-        ApplicationFullName = applicationFullName;
-        ApplicationName = applicationName;
         IsPortable = isPortable;
     }
 
@@ -33,21 +30,6 @@ public class ConfigurationInfo : PropertyChangedBase
     ///     Indicates that the application is running as administrator.
     /// </summary>
     public bool IsAdmin { get; }
-
-    /// <summary>
-    ///     Execution path of the application like "C:\Program Files\NETworkManager".
-    /// </summary>
-    public string ExecutionPath { get; }
-
-    /// <summary>
-    ///     Full path of the application like "C:\Program Files\NETworkManager\NETworkManager.exe"
-    /// </summary>
-    public string ApplicationFullName { get; }
-
-    /// <summary>
-    ///     Application name like "NETworkManager".
-    /// </summary>
-    public string ApplicationName { get; }
 
     /// <summary>
     ///     Indicates if the application is running in portable mode.

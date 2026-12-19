@@ -20,7 +20,7 @@ public static class AutostartManager
         {
             using var registryKey = Registry.CurrentUser.OpenSubKey(RunKeyCurrentUser);
 
-            return registryKey?.GetValue(ConfigurationManager.Current.ApplicationName) != null;
+            return registryKey?.GetValue(AssemblyManager.Current.Name) != null;
         }
     }
 
@@ -41,8 +41,8 @@ public static class AutostartManager
         // Created if it doesn't exist
         using var registryKey = Registry.CurrentUser.CreateSubKey(RunKeyCurrentUser, true);
 
-        registryKey.SetValue(ConfigurationManager.Current.ApplicationName,
-            GetCommand(ConfigurationManager.Current.ApplicationFullName));
+        registryKey.SetValue(AssemblyManager.Current.Name,
+            GetCommand(AssemblyManager.Current.FilePath));
     }
 
     /// <summary>
@@ -72,6 +72,6 @@ public static class AutostartManager
         using var registryKey = Registry.CurrentUser.OpenSubKey(RunKeyCurrentUser, true);
 
         // Nothing to disable
-        registryKey?.DeleteValue(ConfigurationManager.Current.ApplicationName, false);
+        registryKey?.DeleteValue(AssemblyManager.Current.Name, false);
     }
 }

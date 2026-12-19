@@ -307,7 +307,7 @@ public static class AppearanceManager
     {
         List<ThemeInfo> customThemes = [];
 
-        foreach (var file in Directory.GetFiles(Path.Combine(ConfigurationManager.Current.ExecutionPath,
+        foreach (var file in Directory.GetFiles(Path.Combine(AssemblyManager.Current.Location,
                      ThemeFolderName)))
         {
             var resources = new ResourceDictionary { Source = new Uri(file) };
