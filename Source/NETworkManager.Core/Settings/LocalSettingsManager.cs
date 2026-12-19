@@ -30,6 +30,7 @@ public static class LocalSettingsManager
     ///     <see cref="SettingsManager.MinimumVersion" /> is 2026.12.19.0 or later (every user has run a version with the
     ///     rename then).
     /// </summary>
+    // TODO (2028): Remove the rename of the old local settings file (this property and its use in Load)
     private static string LegacySettingsFileName => "Settings.json";
 
     /// <summary>
