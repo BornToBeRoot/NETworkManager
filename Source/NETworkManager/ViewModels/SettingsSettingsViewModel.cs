@@ -90,6 +90,23 @@ public class SettingsSettingsViewModel : ViewModelBase
     }
 
     /// <summary>
+    ///     Indicates whether the new location is checked before the confirmation (it can take a while on a network share
+    ///     that is not available); the buttons to change the location are disabled meanwhile.
+    /// </summary>
+    public bool IsCheckingLocation
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
     /// Gets or sets a value indicating whether daily backups are enabled.
     /// </summary>
     public bool IsDailyBackupEnabled
@@ -258,8 +275,11 @@ public class SettingsSettingsViewModel : ViewModelBase
     /// <returns>A task that represents the asynchronous operation.</returns>
     private async Task ChangeLocationAction()
     {
+        // The location can be edited while it is checked
+        var location = Location;
+
         var message = await GetLocationMessageAsync(Strings.ChangeSettingsLocationMessage,
-            Strings.ChangeSettingsLocationUseExistingMessage, Location);
+            Strings.ChangeSettingsLocationUseExistingMessage, location);
 
         if (message == null)
             return;
@@ -274,11 +294,11 @@ public class SettingsSettingsViewModel : ViewModelBase
             return;
 
         // Save settings at the current location and copy them to the new location (unless it already contains settings)
-        if (!await SaveAndCopySettingsFileTo(Location))
+        if (!await SaveAndCopySettingsFileTo(location))
             return;
 
         // Set new location
-        if (!await SaveSettingsFolderLocation(Location))
+        if (!await SaveSettingsFolderLocation(location))
             return;
 
         // Restart the application
@@ -496,22 +516,39 @@ public class SettingsSettingsViewModel : ViewModelBase
     /// <param name="useExistingMessage">Message if the new location already contains settings.</param>
     /// <param name="folderLocation">New location of the settings.</param>
     /// <returns>The message, <c>null</c> if the new location can't be read (an error is shown).</returns>
-    private static async Task<string> GetLocationMessageAsync(string copyMessage, string useExistingMessage,
+    private async Task<string> GetLocationMessageAsync(string copyMessage, string useExistingMessage,
         string folderLocation)
     {
+        var containsFiles = false;
+        string error = null;
+
+        IsCheckingLocation = true;
+
         try
         {
-            var message = SettingsManager.ContainsSettingsFile(folderLocation) ? useExistingMessage : copyMessage;
-
-            return string.Format(message, SettingsManager.GetSettingsFolderLocation(), folderLocation);
+            // Not on the UI thread: a network share that is not available blocks until it times out
+            containsFiles = await Task.Run(() => SettingsManager.ContainsSettingsFile(folderLocation));
         }
         catch (Exception ex)
         {
-            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, ex.Message,
+            error = ex.Message;
+        }
+        finally
+        {
+            IsCheckingLocation = false;
+        }
+
+        if (error != null)
+        {
+            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, error,
                 ChildWindowIcon.Error);
 
             return null;
         }
+
+        var message = containsFiles ? useExistingMessage : copyMessage;
+
+        return string.Format(message, SettingsManager.GetSettingsFolderLocation(), folderLocation);
     }
 
     /// <summary>

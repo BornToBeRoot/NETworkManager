@@ -86,6 +86,23 @@ public class SettingsProfilesViewModel : ViewModelBase
     }
 
     /// <summary>
+    ///     Indicates whether the new location is checked before the confirmation (it can take a while on a network share
+    ///     that is not available); the buttons to change the location are disabled meanwhile.
+    /// </summary>
+    public bool IsCheckingLocation
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
     /// Gets the collection view of profile files.
     /// </summary>    
     public ICollectionView ProfileFiles
@@ -236,8 +253,11 @@ public class SettingsProfilesViewModel : ViewModelBase
     /// <returns>A task that represents the asynchronous operation.</returns>
     private async Task ChangeLocationAction()
     {
+        // The location can be edited while it is checked
+        var location = Location;
+
         var message = await GetLocationMessageAsync(Strings.ChangeProfilesLocationMessage,
-            Strings.ChangeProfilesLocationUseExistingMessage, Location);
+            Strings.ChangeProfilesLocationUseExistingMessage, location);
 
         if (message == null)
             return;
@@ -252,11 +272,11 @@ public class SettingsProfilesViewModel : ViewModelBase
             return;
 
         // Save profiles at the current location and copy them to the new location (unless it already contains profiles)
-        if (!await SaveAndCopyProfileFilesTo(Location))
+        if (!await SaveAndCopyProfileFilesTo(location))
             return;
 
         // Set new location in SettingsInfo
-        if (!await SaveProfilesFolderLocation(Location))
+        if (!await SaveProfilesFolderLocation(location))
             return;
 
         // Restart the application
@@ -310,22 +330,39 @@ public class SettingsProfilesViewModel : ViewModelBase
     /// <param name="useExistingMessage">Message if the new location already contains profile files.</param>
     /// <param name="folderLocation">New location of the profiles.</param>
     /// <returns>The message, <c>null</c> if the new location can't be read (an error is shown).</returns>
-    private static async Task<string> GetLocationMessageAsync(string copyMessage, string useExistingMessage,
+    private async Task<string> GetLocationMessageAsync(string copyMessage, string useExistingMessage,
         string folderLocation)
     {
+        var containsFiles = false;
+        string error = null;
+
+        IsCheckingLocation = true;
+
         try
         {
-            var message = ProfileManager.ContainsProfileFiles(folderLocation) ? useExistingMessage : copyMessage;
-
-            return string.Format(message, ProfileManager.GetProfilesFolderLocation(), folderLocation);
+            // Not on the UI thread: a network share that is not available blocks until it times out
+            containsFiles = await Task.Run(() => ProfileManager.ContainsProfileFiles(folderLocation));
         }
         catch (Exception ex)
         {
-            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, ex.Message,
+            error = ex.Message;
+        }
+        finally
+        {
+            IsCheckingLocation = false;
+        }
+
+        if (error != null)
+        {
+            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, error,
                 ChildWindowIcon.Error);
 
             return null;
         }
+
+        var message = containsFiles ? useExistingMessage : copyMessage;
+
+        return string.Format(message, ProfileManager.GetProfilesFolderLocation(), folderLocation);
     }
 
     /// <summary>
