@@ -82,7 +82,7 @@ public static class CommandLineManager
     // Documentation (screenshots)
     public static string ParameterScreenshot => $"{ParameterIdentifier}screenshot";
 
-    public static CommandLineInfo Current { get; set; }
+    public static CommandLineInfo Current { get; }
 
     public static string GetParameterWithSplitIdentifier(string parameter)
     {

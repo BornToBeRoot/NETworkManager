@@ -6,7 +6,7 @@ namespace NETworkManager.Settings;
 /// <summary>
 ///     Class to manage the autostart of the application
 /// </summary>
-public class AutostartManager
+public static class AutostartManager
 {
     // Key where the autorun entries for the current user are stored
     private const string RunKeyCurrentUser = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Run";

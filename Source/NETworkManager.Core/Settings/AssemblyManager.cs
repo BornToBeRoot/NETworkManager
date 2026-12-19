@@ -29,5 +29,5 @@ public static class AssemblyManager
     /// <summary>
     ///     Current executing assembly.
     /// </summary>
-    public static AssemblyInfo Current { get; set; }
+    public static AssemblyInfo Current { get; }
 }
