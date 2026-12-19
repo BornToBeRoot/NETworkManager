@@ -10,7 +10,7 @@ keywords: [NETworkManager, profile settings, profile file location, profile stor
 
 Folder where the application profiles are stored. The folder of the settings and `%LocalAppData%\NETworkManager` (local settings) can't be used: all JSON files in the folder are listed as profile files.
 
-When the location is changed (or the default location restored), the profile files are copied to the new location, unless it already contains profile files, which are used then. The confirmation shows which of the two happens. Backups are not copied, they stay in the `Backups` subfolder of the old location.
+When the location is changed (or the default location restored), the profile files are copied to the new location, unless it already contains profile files, which are used then. The confirmation shows which of the two happens. The files at the old location are kept; backups are not copied, they stay in the `Backups` subfolder of the old location.
 
 **Type**: `String`
 

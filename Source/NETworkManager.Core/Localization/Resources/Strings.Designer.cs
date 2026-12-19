@@ -1953,7 +1953,7 @@ namespace NETworkManager.Localization.Resources {
         /// <summary>
         ///   Looks up a localized string similar to The profiles location is changed and the application is restarted afterwards.
         ///
-        ///The profile files are copied from &quot;{0}&quot; to &quot;{1}&quot;..
+        ///The profile files are copied from &quot;{0}&quot; to &quot;{1}&quot;. The files at the old location are kept..
         /// </summary>
         public static string ChangeProfilesLocationMessage {
             get {
@@ -1975,7 +1975,7 @@ namespace NETworkManager.Localization.Resources {
         /// <summary>
         ///   Looks up a localized string similar to The settings location is changed and the application is restarted afterwards.
         ///
-        ///The settings and their backups are copied from &quot;{0}&quot; to &quot;{1}&quot;..
+        ///The settings and their backups are copied from &quot;{0}&quot; to &quot;{1}&quot;. The files at the old location are kept..
         /// </summary>
         public static string ChangeSettingsLocationMessage {
             get {
@@ -13021,7 +13021,7 @@ namespace NETworkManager.Localization.Resources {
         /// <summary>
         ///   Looks up a localized string similar to The default profiles location is restored and the application is restarted afterwards.
         ///
-        ///The profile files are copied from &quot;{0}&quot; to &quot;{1}&quot;..
+        ///The profile files are copied from &quot;{0}&quot; to &quot;{1}&quot;. The files at the old location are kept..
         /// </summary>
         public static string RestoreDefaultProfilesLocationMessage {
             get {
@@ -13052,7 +13052,7 @@ namespace NETworkManager.Localization.Resources {
         /// <summary>
         ///   Looks up a localized string similar to The default settings location is restored and the application is restarted afterwards.
         ///
-        ///The settings and their backups are copied from &quot;{0}&quot; to &quot;{1}&quot;..
+        ///The settings and their backups are copied from &quot;{0}&quot; to &quot;{1}&quot;. The files at the old location are kept..
         /// </summary>
         public static string RestoreDefaultSettingsLocationMessage {
             get {
