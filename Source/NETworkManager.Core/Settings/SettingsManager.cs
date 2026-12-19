@@ -667,7 +667,7 @@ public static class SettingsManager
 
     /// <summary>
     ///     Replaces the current settings with a backup and saves them. A backup of the current settings is created first,
-    ///     the location of the profiles is kept. The application must be restarted afterwards.
+    ///     the location of the profiles and the maximum number of backups are kept. The application must be restarted afterwards.
     /// </summary>
     /// <param name="backupFilePath">Path of the backup file.</param>
     public static void Restore(string backupFilePath)
@@ -679,6 +679,9 @@ public static class SettingsManager
         SaveAndBackup();
 
         settings.Profiles_FolderLocation = Current.Profiles_FolderLocation;
+
+        // Otherwise a smaller number of an older backup deletes the backups over it (like a reset)
+        settings.Settings_MaximumNumberOfBackups = Current.Settings_MaximumNumberOfBackups;
 
         // Otherwise the next save creates another daily backup of the same settings
         settings.LastBackup = Current.LastBackup;
@@ -701,9 +704,17 @@ public static class SettingsManager
 
         Log.Info($"Settings restored from the backup: {backupFilePath}");
 
-        BackupHelper.CleanupBackups(GetSettingsBackupFolderLocation(),
-            GetSettingsFileName(),
-            Current.Settings_MaximumNumberOfBackups);
+        // The restore is done, a failing cleanup must not report it as failed (no restart)
+        try
+        {
+            BackupHelper.CleanupBackups(GetSettingsBackupFolderLocation(),
+                GetSettingsFileName(),
+                Current.Settings_MaximumNumberOfBackups);
+        }
+        catch (Exception ex)
+        {
+            Log.Error("Could not delete old backups of the settings after the restore.", ex);
+        }
     }
 
     /// <summary>

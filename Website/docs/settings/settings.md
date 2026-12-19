@@ -105,7 +105,7 @@ List of the backups of the settings, newest first. Only backups that can be used
 
 Right-click on a backup:
 
-- **Restore...** (or double-click): Replaces the settings with the backup and restarts the application. A backup of the current settings is created first. The location of the profiles is kept.
+- **Restore...** (or double-click): Replaces the settings with the backup and restarts the application. A backup of the current settings is created first. The location of the profiles and the maximum number of backups are kept.
 - **Delete** (`Del`): Deletes the selected backups.
 
 ### Reset
