@@ -250,7 +250,8 @@ public class SettingsProfilesViewModel : ViewModelBase
             return;
 
         // Set new location in SettingsInfo
-        SettingsManager.Current.Profiles_FolderLocation = Location;
+        if (!await SaveProfilesFolderLocation(Location))
+            return;
 
         // Restart the application
         (Application.Current.MainWindow as MainWindow)?.RestartApplication();
@@ -282,7 +283,8 @@ public class SettingsProfilesViewModel : ViewModelBase
             return;
 
         // Clear custom location to revert to default
-        SettingsManager.Current.Profiles_FolderLocation = null;
+        if (!await SaveProfilesFolderLocation(null))
+            return;
 
         // Restart the application
         (Application.Current.MainWindow as MainWindow)?.RestartApplication();
@@ -304,6 +306,34 @@ public class SettingsProfilesViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
+            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, ex.Message,
+                ChildWindowIcon.Error);
+
+            return false;
+        }
+    }
+
+    /// <summary>
+    ///     Stores the location of the profiles in the settings and saves them (otherwise a failing save when the application
+    ///     is closed is only logged and the old location is used after the restart).
+    /// </summary>
+    /// <param name="folderLocation">New location of the profiles, <c>null</c> for the default location.</param>
+    /// <returns><c>false</c> if it failed (an error is shown), the location is not changed.</returns>
+    private static async Task<bool> SaveProfilesFolderLocation(string folderLocation)
+    {
+        var previousFolderLocation = SettingsManager.Current.Profiles_FolderLocation;
+
+        try
+        {
+            SettingsManager.Current.Profiles_FolderLocation = folderLocation;
+            SettingsManager.Save();
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            SettingsManager.Current.Profiles_FolderLocation = previousFolderLocation;
+
             await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, ex.Message,
                 ChildWindowIcon.Error);
 

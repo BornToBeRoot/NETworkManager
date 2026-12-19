@@ -272,8 +272,8 @@ public class SettingsSettingsViewModel : ViewModelBase
             return;
 
         // Set new location
-        LocalSettingsManager.Current.Settings_FolderLocation = Location;
-        LocalSettingsManager.Save();
+        if (!await SaveSettingsFolderLocation(Location))
+            return;
 
         // Restart the application
         (Application.Current.MainWindow as MainWindow)?.RestartApplication();
@@ -309,8 +309,8 @@ public class SettingsSettingsViewModel : ViewModelBase
             return;
 
         // Clear custom location to revert to default
-        LocalSettingsManager.Current.Settings_FolderLocation = null;
-        LocalSettingsManager.Save();
+        if (!await SaveSettingsFolderLocation(null))
+            return;
 
         // Restart the application
         (Application.Current.MainWindow as MainWindow)?.RestartApplication();
@@ -492,6 +492,34 @@ public class SettingsSettingsViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
+            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, ex.Message,
+                ChildWindowIcon.Error);
+
+            return false;
+        }
+    }
+
+    /// <summary>
+    ///     Stores the location of the settings in the local settings (used after the restart).
+    /// </summary>
+    /// <param name="folderLocation">New location of the settings, <c>null</c> for the default location.</param>
+    /// <returns><c>false</c> if it failed (an error is shown), the location is not changed.</returns>
+    private static async Task<bool> SaveSettingsFolderLocation(string folderLocation)
+    {
+        var previousFolderLocation = LocalSettingsManager.Current.Settings_FolderLocation;
+
+        try
+        {
+            LocalSettingsManager.Current.Settings_FolderLocation = folderLocation;
+            LocalSettingsManager.Save();
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            // E.g. the local settings file is locked: not saved later when the application is closed either
+            LocalSettingsManager.Current.Settings_FolderLocation = previousFolderLocation;
+
             await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, ex.Message,
                 ChildWindowIcon.Error);
 
