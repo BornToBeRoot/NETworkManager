@@ -8,8 +8,8 @@ using System.Text.Json.Serialization;
 namespace NETworkManager.Settings;
 
 /// <summary>
-///     Manages local application settings that are stored outside the main settings file.
-///     This is used for settings that control where the main settings file is located.
+///     Manages local application settings that are stored outside the main settings file: the location of the main
+///     settings file and settings of this device (e.g. the position of the main window).
 /// </summary>
 public static class LocalSettingsManager
 {
@@ -35,6 +35,13 @@ public static class LocalSettingsManager
     ///     Settings that are currently loaded.
     /// </summary>
     public static LocalSettingsInfo Current { get; private set; }
+
+    /// <summary>
+    ///     The file couldn't be read (e.g. locked by another program) and the default values are used: it's not
+    ///     overwritten when the application is closed (the custom location of the settings in it would be lost), only when
+    ///     the location of the settings is changed.
+    /// </summary>
+    public static bool IsReadOnly { get; private set; }
 
     /// <summary>
     ///     JSON serializer options for consistent serialization/deserialization.
@@ -137,6 +144,7 @@ public static class LocalSettingsManager
                 Log.Error($"Could not read local settings from: {filePath}. Using the default values for this session.", ex);
 
                 Current = new LocalSettingsInfo();
+                IsReadOnly = true;
 
                 ConfigurationManager.Current.ShowLocalSettingsNoteOnStartup = true;
 
@@ -184,6 +192,7 @@ public static class LocalSettingsManager
                         Log.Error($"Could not move the local settings file: {filePath}", moveException);
 
                         Current = new LocalSettingsInfo();
+                        IsReadOnly = true;
 
                         return;
                     }
@@ -213,6 +222,7 @@ public static class LocalSettingsManager
 
         // Reset change tracking
         Current.SettingsChanged = false;
+        IsReadOnly = false;
     }
     #endregion
 }

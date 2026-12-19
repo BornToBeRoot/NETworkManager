@@ -5,8 +5,9 @@ using System.Text.Json.Serialization;
 namespace NETworkManager.Settings;
 
 /// <summary>
-///     Class contains local settings that are stored outside the main settings file.
-///     These settings control where the main settings file is located.
+///     Class contains local settings that are stored outside the main settings file (in
+///     <c>%LocalAppData%\NETworkManager</c>): where the main settings file is located and settings of this device (e.g. the
+///     position of the main window, the settings can be shared between devices).
 /// </summary>
 public class LocalSettingsInfo
 {
@@ -43,6 +44,23 @@ public class LocalSettingsInfo
         set
         {
             if (field == value)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    ///     Position, size and state of the main window (saved when it is closed), <see langword="null" /> if there is none:
+    ///     the window opens centered with the default size.
+    /// </summary>
+    public WindowPlacementInfo Window_Placement
+    {
+        get;
+        set
+        {
+            if (value == field)
                 return;
 
             field = value;

@@ -30,7 +30,7 @@ Release date: **xx.xx.2026**
 
 ## Improvements
 
-- The position and size of the main window are saved in the settings file, so they are kept with the portable version and a custom settings location (after the update the window opens centered once). If its title bar isn't on a screen any more (e.g. a monitor was removed), the window opens centered with the default size. [#1623](https://github.com/BornToBeRoot/NETworkManager/issues/1623)
+- The position and size of the main window are saved per device in the local settings (`%LocalAppData%\NETworkManager`), also with the portable version or settings shared between devices (after the update the window opens centered once). If its title bar isn't on a screen any more (e.g. a monitor was removed), the window opens centered with the default size. [#1623](https://github.com/BornToBeRoot/NETworkManager/issues/1623)
 - Slightly thinner scroll bars. On Windows 11, hovering the maximize button shows the snap layouts.
 - "Update available!" and "Restart required" in the title bar are now labels with an icon and a short text (only the icon if the window is narrow). The tooltip of the update shows the new version.
 

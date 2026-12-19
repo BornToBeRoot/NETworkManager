@@ -11,20 +11,15 @@ using Rect = System.Windows.Rect;
 namespace NETworkManager;
 
 /// <summary>
-///     Stores the position, size and state of the main window in the settings file (<see cref="SettingsInfo.Window_Placement" />)
-///     instead of the user.config of .NET, so it is kept with the settings (e.g. portable version). A position whose title
+///     Stores the position, size and state of the main window in the local settings of the device
+///     (<see cref="LocalSettingsInfo.Window_Placement" />, the settings can be shared between devices with other screens)
+///     instead of the user.config of .NET. A position whose title
 ///     bar is not on the screens any more (e.g. a monitor was removed or the resolution changed) is dropped: the window
 ///     opens centered with the default size.
 /// </summary>
 /// <param name="window">Window to save the placement of.</param>
 public class MainWindowPlacementSettings(MetroWindow window) : IWindowPlacementSettings
 {
-    /// <summary>
-    ///     Settings folder the placement was loaded from. When the location of the settings is changed (or restored),
-    ///     the settings are saved before the restart, nothing may be written to the new folder when the window closes.
-    /// </summary>
-    private string _settingsFolderLocation;
-
     public WindowPlacementSetting Placement { get; set; }
 
     public bool UpgradeSettings
@@ -35,9 +30,7 @@ public class MainWindowPlacementSettings(MetroWindow window) : IWindowPlacementS
 
     public void Reload()
     {
-        _settingsFolderLocation = LocalSettingsManager.Current.Settings_FolderLocation;
-
-        var placement = SettingsManager.Current.Window_Placement;
+        var placement = LocalSettingsManager.Current.Window_Placement;
 
         Placement = placement != null && IsTitleBarVisible(placement)
             ? new WindowPlacementSetting
@@ -57,12 +50,8 @@ public class MainWindowPlacementSettings(MetroWindow window) : IWindowPlacementS
         if (Placement == null || Placement.normalPosition.IsEmpty)
             return;
 
-        if (!string.Equals(_settingsFolderLocation, LocalSettingsManager.Current.Settings_FolderLocation,
-                StringComparison.OrdinalIgnoreCase))
-            return;
-
-        // The settings are saved with the other settings when the application is closed
-        SettingsManager.Current.Window_Placement = new WindowPlacementInfo
+        // Saved with the other settings when the application is closed
+        LocalSettingsManager.Current.Window_Placement = new WindowPlacementInfo
         {
             ShowCommand = Placement.showCmd,
             X = Placement.normalPosition.X,
@@ -76,7 +65,7 @@ public class MainWindowPlacementSettings(MetroWindow window) : IWindowPlacementS
     {
         Placement = null;
 
-        SettingsManager.Current.Window_Placement = null;
+        LocalSettingsManager.Current.Window_Placement = null;
     }
 
     /// <summary>

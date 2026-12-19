@@ -283,8 +283,9 @@ public partial class App
     /// saved (e.g. the folder on a network share is not available) is logged and doesn't prevent saving the others.</remarks>
     private void Save()
     {
-        // Save local settings if they have changed
-        if (LocalSettingsManager.Current.SettingsChanged)
+        // Save local settings if they have changed (not if the file couldn't be read, it contains the custom location of
+        // the settings)
+        if (LocalSettingsManager.Current.SettingsChanged && !LocalSettingsManager.IsReadOnly)
             TrySave("local settings", LocalSettingsManager.Save);
 
         // Save settings if they have changed
