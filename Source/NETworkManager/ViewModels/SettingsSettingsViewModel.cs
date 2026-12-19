@@ -336,9 +336,10 @@ public class SettingsSettingsViewModel : ViewModelBase
         if (!result)
             return;
 
-        // Init default settings (a backup of the current settings is created)
+        // Init default settings (a backup of the current settings is created, saved first to include the latest changes)
         try
         {
+            SettingsManager.Save();
             SettingsManager.Reset();
         }
         catch (Exception ex)
