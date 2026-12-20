@@ -17,11 +17,13 @@ public static class AssemblyManager
         var assembly = Assembly.GetEntryAssembly();
 
         var name = assembly.GetName();
+        var location = Path.GetDirectoryName(assembly.Location);
 
         Current = new AssemblyInfo
         {
             Version = name.Version,
-            Location = Path.GetDirectoryName(assembly.Location),
+            Location = location,
+            FilePath = Path.Combine(location, name.Name + ".exe"),
             Name = name.Name
         };
     }
@@ -29,5 +31,5 @@ public static class AssemblyManager
     /// <summary>
     ///     Current executing assembly.
     /// </summary>
-    public static AssemblyInfo Current { get; set; }
+    public static AssemblyInfo Current { get; }
 }

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using NETworkManager.Models;
 
 namespace NETworkManager.Settings;
@@ -10,73 +11,63 @@ public static class CommandLineManager
 
     static CommandLineManager()
     {
-        Current = new CommandLineInfo();
+        // The first parameter is the path of the .exe
+        Current = Parse(Environment.GetCommandLineArgs().Skip(1).ToArray());
+    }
 
-        // Detect start parameters
-        var parameters = Environment.GetCommandLineArgs();
+    /// <summary>
+    ///     Parses the command line parameters. A wrong parameter (unknown, missing or invalid value) shows the help with
+    ///     the parameters.
+    /// </summary>
+    /// <param name="parameters">Command line parameters (without the path of the .exe).</param>
+    /// <returns>Parsed command line parameters.</returns>
+    public static CommandLineInfo Parse(string[] parameters)
+    {
+        var info = new CommandLineInfo();
 
-        for (var i = 1; i < parameters.Length; i++)
+        foreach (var parameter in parameters)
         {
-            var param = parameters[i].Split(ValueSplitIdentifier);
+            var param = parameter.Split(ValueSplitIdentifier, 2);
+            var value = param.Length > 1 ? param[1] : null;
 
-            if (param[0].StartsWith(ParameterIdentifier))
+            if (param[0].Equals(ParameterHelp, StringComparison.InvariantCultureIgnoreCase))
             {
-                if (param[0].Equals(ParameterHelp, StringComparison.InvariantCultureIgnoreCase))
-                {
-                    Current.Help = true;
-                } // Autostart
-                else if (param[0].Equals(ParameterAutostart, StringComparison.InvariantCultureIgnoreCase))
-                {
-                    Current.Autostart = true;
-                } // Reset Settings                    
-                else if (param[0].Equals(ParameterResetSettings, StringComparison.InvariantCultureIgnoreCase))
-                {
-                    Current.ResetSettings = true;
-                } // Restart
-                else if (param[0].Equals(ParameterRestartPid, StringComparison.InvariantCultureIgnoreCase))
-                {
-                    if (int.TryParse(param[1], out var restartPid))
-                    {
-                        Current.RestartPid = restartPid;
-                    }
-                    else
-                    {
-                        WrongParameterDetected(parameters);
-                        return;
-                    }
-                } // Application
-                else if (param[0].Equals(ParameterApplication, StringComparison.InvariantCultureIgnoreCase))
-                {
-                    if (Enum.TryParse(param[1], out ApplicationName application))
-                    {
-                        Current.Application = application;
-                    }
-                    else
-                    {
-                        WrongParameterDetected(parameters);
-                        return;
-                    }
-                } // Screenshot mode
-                else if (param[0].Equals(ParameterScreenshot, StringComparison.InvariantCultureIgnoreCase))
-                {
-                    Current.Screenshot = true;
-                }
-                else
-                {
-                    WrongParameterDetected(parameters);
-                    return;
-                }
+                info.Help = true;
+            } // Autostart
+            else if (param[0].Equals(ParameterAutostart, StringComparison.InvariantCultureIgnoreCase))
+            {
+                info.Autostart = true;
+            } // Reset Settings
+            else if (param[0].Equals(ParameterResetSettings, StringComparison.InvariantCultureIgnoreCase))
+            {
+                info.ResetSettings = true;
+            } // Restart
+            else if (param[0].Equals(ParameterRestartPid, StringComparison.InvariantCultureIgnoreCase) &&
+                     int.TryParse(value, out var restartPid))
+            {
+                info.RestartPid = restartPid;
+            } // Application (by name, not by number)
+            else if (param[0].Equals(ParameterApplication, StringComparison.InvariantCultureIgnoreCase) &&
+                     Enum.GetNames<ApplicationName>().FirstOrDefault(name =>
+                             name != nameof(ApplicationName.None) &&
+                             name.Equals(value, StringComparison.OrdinalIgnoreCase)) is { } applicationName)
+            {
+                info.Application = Enum.Parse<ApplicationName>(applicationName);
+            } // Screenshot mode
+            else if (param[0].Equals(ParameterScreenshot, StringComparison.InvariantCultureIgnoreCase))
+            {
+                info.Screenshot = true;
             }
             else
             {
-                // Ignore the first parameter because it's the path of the .exe
-                if (i == 0)
-                    continue;
+                info.WrongParameter = string.Join(" ", parameters);
+                info.Help = true;
 
-                WrongParameterDetected(parameters);
-                return;
+                return info;
             }
         }
+
+        return info;
     }
 
     // Public 
@@ -91,16 +82,10 @@ public static class CommandLineManager
     // Documentation (screenshots)
     public static string ParameterScreenshot => $"{ParameterIdentifier}screenshot";
 
-    public static CommandLineInfo Current { get; set; }
+    public static CommandLineInfo Current { get; }
 
     public static string GetParameterWithSplitIdentifier(string parameter)
     {
         return $"{parameter}{ValueSplitIdentifier}";
-    }
-
-    private static void WrongParameterDetected(string[] parameters)
-    {
-        Current.WrongParameter = string.Join(" ", parameters);
-        Current.Help = true;
     }
 }

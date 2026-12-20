@@ -19,13 +19,18 @@ Release date: **xx.xx.2026**
 
 ## Breaking Changes
 
+- Settings of versions older than `2026.12.18.0` can't be upgraded any more: at the start you can reset them (a backup is kept) or close the application without changing them. To keep them, update to `2026.12.18.0` first and start it once. If the setup of a newer version is already installed (the setup can't downgrade), start the [archive version of 2026.12.18.0](https://github.com/BornToBeRoot/NETworkManager/releases/tag/2026.12.18.0) once instead, it uses the same settings. Settings in the old `XML` format (before `2026.2.22.0`) are no longer converted. [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
 
 ## What's new?
+
+**Settings**
+
+- The backups of the settings are listed in the settings, where you can create a backup, restore one or delete them. See [Backups](../settings/settings.md#backups). [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
 
 
 ## Improvements
 
-- The position and size of the main window are saved in the settings file, so they are kept with the portable version and a custom settings location (after the update the window opens centered once). If its title bar isn't on a screen any more (e.g. a monitor was removed), the window opens centered with the default size. [#1623](https://github.com/BornToBeRoot/NETworkManager/issues/1623)
+- The position and size of the main window are saved per device in the local settings (`%LocalAppData%\NETworkManager`), also with the portable version or settings shared between devices (after the update the window opens centered once and the old `user.config` file of the window position is deleted). If its title bar isn't on a screen any more (e.g. a monitor was removed), the window opens centered with the default size. [#1623](https://github.com/BornToBeRoot/NETworkManager/issues/1623) [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
 - Slightly thinner scroll bars. On Windows 11, hovering the maximize button shows the snap layouts.
 - "Update available!" and "Restart required" in the title bar are now labels with an icon and a short text (only the icon if the window is narrow). The tooltip of the update shows the new version.
 
@@ -33,6 +38,40 @@ Release date: **xx.xx.2026**
 
 - Confirmation dialogs show the question or warning icon instead of always the info icon.
 - The profile panel expands to the width it was last resized to, also after it was collapsed by dragging the splitter.
+
+**Settings**
+
+- Resetting the settings (button or `--reset-settings`) creates a backup and keeps a custom location of the profiles and the maximum numbers of backups (settings and profiles). `--reset-settings` also works when the settings file is damaged or from an old version, and no longer resets the settings when NETworkManager is already running (the running instance wrote its settings back). [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
+- The settings are saved safely: a save that is interrupted (e.g. by a power failure) no longer resets them. A damaged settings file is restored from the newest backup (with a note) instead of being reset, and no longer replaces the oldest good backup. [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
+- A settings or profile file that can't be read or written (e.g. locked by another program, read-only or on a network share that isn't available) no longer crashes the application: at startup a message is shown and the settings are kept, the automatic save logs the error and still saves the other files. [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
+- Changing the location of the settings (or restoring the default location) copies the settings and their backups to the new location, unless it already contains settings (the confirmation shows which of the two happens). Before, the application restarted with default settings. [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
+- A location of the settings on a drive or network share that isn't available at startup no longer crashes the application: the next location is used until the next start (with a note). Selecting `%LocalAppData%\NETworkManager` as location no longer crashes the application at every start. The folder of the profiles can no longer be selected as location. [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
+- A local settings file (with a custom location of the settings) that can't be read no longer crashes the application and is no longer overwritten when it is locked: a note is shown that the default location is used. [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
+- An invalid location in the system-wide policies (which is ignored) no longer shows the location as managed by the administrator. [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
+- The backup created before an update also counts towards the maximum number of backups, so backups no longer pile up when daily backups are disabled. [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
+- Changing the interval of the background job shows "Restart required", since it only applies after a restart. [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
+
+**Profiles**
+
+- Profile files are saved safely: a save that is interrupted (e.g. by a power failure) no longer leaves a damaged profile file. [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
+- The rotation of the profile backups no longer deletes backups of another profile file whose name ends with the same name (e.g. `My_Default` and `Default`). [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
+- Changing the location of the profiles (or restoring the default location) copies the profile files to the new location, unless it already contains profile files (the confirmation shows which of the two happens). Before, the application restarted without profiles. The folder of the settings can no longer be selected as location (the settings file was listed as a profile file). [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
+
+**Welcome dialog**
+
+- The "What's new" dialog is no longer shown right after the welcome dialog when the first start wasn't completed before an update. [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
+
+**Autostart**
+
+- The path of the autostart entry is quoted (it contains spaces with the setup). Turn the autostart off and on again to update an existing entry. If the autostart can't be changed, the switch shows the actual state. [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
+
+**Command line**
+
+- `--application` or `--restart-pid` without a value no longer crashes the application at startup, the help with the wrong parameter is shown instead. `--application` with a hidden tool opens the default tool instead of none. [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
+
+**System-wide policies**
+
+- A trailing comma (as in the example of the documentation) or comments in `config.json` no longer cause all policies to be ignored. [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
 
 ## Dependencies, Refactoring & Documentation
 

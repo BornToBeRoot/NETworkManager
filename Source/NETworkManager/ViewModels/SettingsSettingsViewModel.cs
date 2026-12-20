@@ -4,8 +4,10 @@ using NETworkManager.Settings;
 using NETworkManager.Utilities;
 using NETworkManager.Utilities.WPF;
 using System;
+using System.Collections;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
@@ -46,9 +48,14 @@ public class SettingsSettingsViewModel : ViewModelBase
     }
 
     /// <summary>
-    ///     Indicates whether the settings location is managed by a system-wide policy.
+    ///     Indicates whether the settings location is managed by a system-wide policy (not if the policy path is invalid
+    ///     or not available and the next location is used).
     /// </summary>
-    public bool IsLocationManagedByPolicy => !string.IsNullOrWhiteSpace(PolicyManager.Current?.Settings_FolderLocation);
+    public bool IsLocationManagedByPolicy { get; } =
+        !string.IsNullOrWhiteSpace(PolicyManager.Current?.Settings_FolderLocation) &&
+        string.Equals(DirectoryHelper.ValidateFolderPath(PolicyManager.Current.Settings_FolderLocation, "Policy-provided",
+                nameof(PolicyInfo.Settings_FolderLocation), "next priority"), SettingsManager.GetSettingsFolderLocation(),
+            StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
     /// Gets or sets a value indicating whether the location has changed.
@@ -70,6 +77,24 @@ public class SettingsSettingsViewModel : ViewModelBase
     /// Indicates whether the current location is the default settings folder location.
     /// </summary>
     public bool IsDefaultLocation
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    ///     Indicates whether the new location is checked (before the confirmation) or the files are copied to it
+    ///     (it can take a while on a network share that is not available); the buttons to change the location are
+    ///     disabled meanwhile.
+    /// </summary>
+    public bool IsChangingLocation
     {
         get;
         set
@@ -120,6 +145,43 @@ public class SettingsSettingsViewModel : ViewModelBase
         }
     }
 
+    /// <summary>
+    ///     Backups of the settings that can be restored, newest first.
+    /// </summary>
+    public ObservableRangeCollection<SettingsBackupInfo> Backups { get; } = [];
+
+    /// <summary>
+    ///     Gets or sets the selected backup.
+    /// </summary>
+    public SettingsBackupInfo SelectedBackup
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    ///     Gets or sets the selected backups (several can be deleted at once).
+    /// </summary>
+    public IList SelectedBackups
+    {
+        get;
+        set
+        {
+            if (Equals(value, field))
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = new ArrayList();
+
     #endregion
 
     #region Constructor, LoadSettings
@@ -145,6 +207,24 @@ public class SettingsSettingsViewModel : ViewModelBase
         IsDefaultLocation = string.Equals(Location, SettingsManager.GetDefaultSettingsFolderLocation(), StringComparison.OrdinalIgnoreCase);
         IsDailyBackupEnabled = SettingsManager.Current.Settings_IsDailyBackupEnabled;
         MaximumNumberOfBackups = SettingsManager.Current.Settings_MaximumNumberOfBackups;
+    }
+
+    /// <summary>
+    ///     Loads the backups (when the page is shown and after creating, deleting or restoring one; there is no folder
+    ///     watcher, backups are only changed by the application or by hand).
+    /// </summary>
+    public async Task LoadBackupsAsync()
+    {
+        try
+        {
+            // Reads the version of every backup file
+            Backups.ReplaceAll(await Task.Run(SettingsManager.GetBackups));
+        }
+        catch (Exception)
+        {
+            // E.g. the folder is not accessible
+            Backups.Clear();
+        }
     }
 
     #endregion
@@ -196,22 +276,31 @@ public class SettingsSettingsViewModel : ViewModelBase
     /// <returns>A task that represents the asynchronous operation.</returns>
     private async Task ChangeLocationAction()
     {
+        // The location can be edited while it is checked
+        var location = Location;
+
+        var message = await GetLocationMessageAsync(Strings.ChangeSettingsLocationMessage,
+            Strings.ChangeSettingsLocationUseExistingMessage, location);
+
+        if (message == null)
+            return;
+
         var result = await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow,
              Strings.ChangeLocationQuestion,
-             string.Format(Strings.ChangeSettingsLocationMessage, SettingsManager.GetSettingsFolderLocation(), Location),
+             message,
              ChildWindowIcon.Question,
              Strings.Change);
 
         if (!result)
             return;
 
-        // Save settings at the current location before changing it to prevent
-        // unintended saves to the new location (e.g., triggered by background timer or the app close & restart).
-        SettingsManager.Save();
+        // Save settings at the current location and copy them to the new location (unless it already contains settings)
+        if (!await SaveAndCopySettingsFileTo(location))
+            return;
 
         // Set new location
-        LocalSettingsManager.Current.Settings_FolderLocation = Location;
-        LocalSettingsManager.Save();
+        if (!await SaveSettingsFolderLocation(location))
+            return;
 
         // Restart the application
         (Application.Current.MainWindow as MainWindow)?.RestartApplication();
@@ -232,22 +321,29 @@ public class SettingsSettingsViewModel : ViewModelBase
     /// <returns>A task that represents the asynchronous operation.</returns>
     private async Task RestoreDefaultLocationActionAsync()
     {
+        var message = await GetLocationMessageAsync(Strings.RestoreDefaultSettingsLocationMessage,
+            Strings.RestoreDefaultSettingsLocationUseExistingMessage, SettingsManager.GetDefaultSettingsFolderLocation());
+
+        if (message == null)
+            return;
+
         var result = await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow,
             Strings.RestoreDefaultLocationQuestion,
-            string.Format(Strings.RestoreDefaultSettingsLocationMessage, SettingsManager.GetSettingsFolderLocation(), SettingsManager.GetDefaultSettingsFolderLocation()),
+            message,
             ChildWindowIcon.Question,
             Strings.Restore);
 
         if (!result)
             return;
 
-        // Save settings at the current location before changing it to prevent
-        // unintended saves to the new location (e.g., triggered by background timer or the app close & restart).
-        SettingsManager.Save();
+        // Save settings at the current location and copy them to the default location (unless it already contains
+        // settings)
+        if (!await SaveAndCopySettingsFileTo(SettingsManager.GetDefaultSettingsFolderLocation()))
+            return;
 
         // Clear custom location to revert to default
-        LocalSettingsManager.Current.Settings_FolderLocation = null;
-        LocalSettingsManager.Save();
+        if (!await SaveSettingsFolderLocation(null))
+            return;
 
         // Restart the application
         (Application.Current.MainWindow as MainWindow)?.RestartApplication();
@@ -273,16 +369,253 @@ public class SettingsSettingsViewModel : ViewModelBase
         if (!result)
             return;
 
-        // Init default settings
-        SettingsManager.Initialize();
+        // Init default settings (a backup of the current settings is created, saved first to include the latest changes)
+        try
+        {
+            SettingsManager.Save();
+            SettingsManager.Reset();
+        }
+        catch (Exception ex)
+        {
+            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, ex.Message,
+                ChildWindowIcon.Error);
+
+            return;
+        }
 
         // Restart the application
         (Application.Current.MainWindow as MainWindow)?.RestartApplication();
     }
 
+    /// <summary>
+    ///     Gets the command that creates a backup of the current settings.
+    /// </summary>
+    public ICommand CreateBackupCommand => new RelayCommand(_ => { _ = CreateBackupAction(); });
+
+    /// <summary>
+    ///     Creates a backup of the current settings.
+    /// </summary>
+    private async Task CreateBackupAction()
+    {
+        try
+        {
+            SettingsManager.CreateBackup();
+        }
+        catch (Exception ex)
+        {
+            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, ex.Message,
+                ChildWindowIcon.Error);
+        }
+
+        await LoadBackupsAsync();
+    }
+
+    /// <summary>
+    ///     Gets the command that opens the backup folder.
+    /// </summary>
+    public ICommand OpenBackupFolderCommand => new RelayCommand(_ => OpenBackupFolderAction());
+
+    /// <summary>
+    ///     Opens the backup folder (created if it doesn't exist yet) in Windows Explorer.
+    /// </summary>
+    private static void OpenBackupFolderAction()
+    {
+        var folder = SettingsManager.GetSettingsBackupFolderLocation();
+
+        Directory.CreateDirectory(folder);
+
+        Process.Start("explorer.exe", folder);
+    }
+
+    /// <summary>
+    ///     Gets the command that restores the selected backup.
+    /// </summary>
+    public ICommand RestoreBackupCommand => new RelayCommand(_ => { _ = RestoreBackupAction(); },
+        _ => SelectedBackup != null && SelectedBackups.Count == 1);
+
+    /// <summary>
+    ///     Restores the selected backup (after a confirmation) and restarts the application.
+    /// </summary>
+    private async Task RestoreBackupAction()
+    {
+        var backup = SelectedBackup;
+
+        var result = await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow,
+            Strings.RestoreBackupQuestion,
+            string.Format(Strings.RestoreBackupMessage, DateTimeHelper.DateTimeToFullDateTimeString(backup.Timestamp),
+                backup.Version),
+            ChildWindowIcon.Question,
+            Strings.Restore);
+
+        if (!result)
+            return;
+
+        try
+        {
+            SettingsManager.Restore(backup.FilePath);
+        }
+        catch (Exception ex)
+        {
+            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, ex.Message,
+                ChildWindowIcon.Error);
+
+            await LoadBackupsAsync();
+
+            return;
+        }
+
+        // Restart the application
+        (Application.Current.MainWindow as MainWindow)?.RestartApplication();
+    }
+
+    /// <summary>
+    ///     Gets the command that deletes the selected backups.
+    /// </summary>
+    public ICommand DeleteBackupCommand => new RelayCommand(_ => { _ = DeleteBackupAction(); },
+        _ => SelectedBackups.Count > 0);
+
+    /// <summary>
+    ///     Deletes the selected backups (after a confirmation that lists them).
+    /// </summary>
+    private async Task DeleteBackupAction()
+    {
+        var backups = SelectedBackups.Cast<SettingsBackupInfo>().ToList();
+
+        var result = await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow,
+            backups.Count == 1 ? Strings.DeleteBackup : string.Format(Strings.DeleteBackupsX, backups.Count),
+            (backups.Count == 1 ? Strings.DeleteBackupMessage : Strings.DeleteBackupsMessage) +
+            Environment.NewLine + Environment.NewLine +
+            DialogHelper.FormatItemList([.. backups.Select(x => DateTimeHelper.DateTimeToFullDateTimeString(x.Timestamp))]),
+            ChildWindowIcon.Info,
+            Strings.Delete);
+
+        if (!result)
+            return;
+
+        try
+        {
+            foreach (var backup in backups)
+                File.Delete(backup.FilePath);
+        }
+        catch (Exception ex)
+        {
+            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, ex.Message,
+                ChildWindowIcon.Error);
+        }
+
+        await LoadBackupsAsync();
+    }
+
     #endregion
 
     #region Methods
+    /// <summary>
+    ///     Gets the message of the confirmation dialog when the location is changed: the settings are copied to the new
+    ///     location, or the settings it already contains are used.
+    /// </summary>
+    /// <param name="copyMessage">Message if the settings are copied ({0} current, {1} new location).</param>
+    /// <param name="useExistingMessage">Message if the new location already contains settings.</param>
+    /// <param name="folderLocation">New location of the settings.</param>
+    /// <returns>The message, <c>null</c> if the new location can't be read (an error is shown).</returns>
+    private async Task<string> GetLocationMessageAsync(string copyMessage, string useExistingMessage,
+        string folderLocation)
+    {
+        var containsFiles = false;
+        string error = null;
+
+        IsChangingLocation = true;
+
+        try
+        {
+            // Not on the UI thread: a network share that is not available blocks until it times out
+            containsFiles = await Task.Run(() => SettingsManager.ContainsSettingsFile(folderLocation));
+        }
+        catch (Exception ex)
+        {
+            error = ex.Message;
+        }
+        finally
+        {
+            IsChangingLocation = false;
+        }
+
+        if (error != null)
+        {
+            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, error,
+                ChildWindowIcon.Error);
+
+            return null;
+        }
+
+        var message = containsFiles ? useExistingMessage : copyMessage;
+
+        return string.Format(message, SettingsManager.GetSettingsFolderLocation(), folderLocation);
+    }
+
+    /// <summary>
+    ///     Saves the settings and copies them to the new location (unless it already contains settings).
+    /// </summary>
+    /// <param name="folderLocation">New location of the settings.</param>
+    /// <returns><c>false</c> if it failed (an error is shown), the location is not changed.</returns>
+    private async Task<bool> SaveAndCopySettingsFileTo(string folderLocation)
+    {
+        string error = null;
+
+        IsChangingLocation = true;
+
+        try
+        {
+            SettingsManager.Save();
+
+            // Not on the UI thread: a network share that is not available blocks until it times out
+            await Task.Run(() => SettingsManager.CopySettingsFileTo(folderLocation));
+        }
+        catch (Exception ex)
+        {
+            error = ex.Message;
+        }
+        finally
+        {
+            IsChangingLocation = false;
+        }
+
+        if (error == null)
+            return true;
+
+        await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, error,
+            ChildWindowIcon.Error);
+
+        return false;
+    }
+
+    /// <summary>
+    ///     Stores the location of the settings in the local settings (used after the restart).
+    /// </summary>
+    /// <param name="folderLocation">New location of the settings, <c>null</c> for the default location.</param>
+    /// <returns><c>false</c> if it failed (an error is shown), the location is not changed.</returns>
+    private static async Task<bool> SaveSettingsFolderLocation(string folderLocation)
+    {
+        var previousFolderLocation = LocalSettingsManager.Current.Settings_FolderLocation;
+
+        try
+        {
+            LocalSettingsManager.Current.Settings_FolderLocation = folderLocation;
+            LocalSettingsManager.Save();
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            // E.g. the local settings file is locked: not saved later when the application is closed either
+            LocalSettingsManager.Current.Settings_FolderLocation = previousFolderLocation;
+
+            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, ex.Message,
+                ChildWindowIcon.Error);
+
+            return false;
+        }
+    }
+
     /// <summary>
     /// Sets the location path based on the provided drag-and-drop input.
     /// </summary>

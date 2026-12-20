@@ -1,7 +1,7 @@
 namespace NETworkManager.Settings;
 
 /// <summary>
-///     Position, size and state of the main window, saved in the settings (see <see cref="SettingsInfo.Window_Placement" />).
+///     Position, size and state of the main window, saved in the local settings of the device (see <see cref="LocalSettingsInfo.Window_Placement" />).
 ///     Values as MahApps.Metro saves them: the position in device pixels (workspace coordinates, i.e. relative to the
 ///     work area of the monitor), the size in device-independent pixels.
 /// </summary>

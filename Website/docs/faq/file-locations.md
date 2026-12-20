@@ -35,7 +35,7 @@ In addition, some files and settings, as well as the cache, are stored in the fo
 
 | File(s)             | Setup, Archiv and Portable                                           |
 | ------------------- | -------------------------------------------------------------------- |
-| Local settings      | `%LocalAppData%\NETworkManager\NETworkManager_Url_<RANDOM_STRING>\*` |
+| Local settings      | `%LocalAppData%\NETworkManager\LocalSettings.json`                   |
 | Log                 | `%LocalAppData%\NETworkManager\NETworkManager.log`                   |
 | PowerShell profiles | `HKCU:\Console\<PATH_OF_CONSOLE>`                                    |
 | PuTTY log           | `%LocalAppData%\NETworkManager\PuTTY_Log\*`                          |

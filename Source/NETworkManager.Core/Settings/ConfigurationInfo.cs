@@ -1,12 +1,14 @@
-﻿using NETworkManager.Models;
+﻿using System;
+using NETworkManager.Models;
 using NETworkManager.Utilities;
 
 namespace NETworkManager.Settings;
 
-/*
- * This class is used to store static and dynamic configuration used in the application
- * across multiple windows, views, dialogs, etc.
- */
+/// <summary>
+///     Runtime state of the application shared across windows, views and dialogs: the environment (administrator,
+///     portable), notes for the start and the state of the UI (tab counts, open dialogs, profile manager). Information
+///     about the application itself (version, path, name) is in <see cref="AssemblyManager" />.
+/// </summary>
 public class ConfigurationInfo : PropertyChangedBase
 {
     #region Constructor
@@ -14,13 +16,9 @@ public class ConfigurationInfo : PropertyChangedBase
     /// <summary>
     ///     Create a new instance of <see cref="ConfigurationInfo" /> with static configuration.
     /// </summary>
-    public ConfigurationInfo(bool isAdmin, string executionPath, string applicationFullName, string applicationName,
-        bool isPortable)
+    public ConfigurationInfo(bool isAdmin, bool isPortable)
     {
         IsAdmin = isAdmin;
-        ExecutionPath = executionPath;
-        ApplicationFullName = applicationFullName;
-        ApplicationName = applicationName;
         IsPortable = isPortable;
     }
 
@@ -32,21 +30,6 @@ public class ConfigurationInfo : PropertyChangedBase
     ///     Indicates that the application is running as administrator.
     /// </summary>
     public bool IsAdmin { get; }
-
-    /// <summary>
-    ///     Execution path of the application like "C:\Program Files\NETworkManager".
-    /// </summary>
-    public string ExecutionPath { get; }
-
-    /// <summary>
-    ///     Full path of the application like "C:\Program Files\NETworkManager\NETworkManager.exe"
-    /// </summary>
-    public string ApplicationFullName { get; }
-
-    /// <summary>
-    ///     Application name like "NETworkManager".
-    /// </summary>
-    public string ApplicationName { get; }
 
     /// <summary>
     ///     Indicates if the application is running in portable mode.
@@ -61,6 +44,22 @@ public class ConfigurationInfo : PropertyChangedBase
     ///     Shows a reset notice if the settings were corrupted and reset.
     /// </summary>
     public bool ShowSettingsResetNoteOnStartup { get; set; }
+
+    /// <summary>
+    ///     Time of the backup the settings were restored from because the settings file couldn't be read (shows a note).
+    /// </summary>
+    public DateTime? SettingsRestoredFromBackup { get; set; }
+
+    /// <summary>
+    ///     Shows a note if the local settings (with a custom location of the settings) couldn't be read.
+    /// </summary>
+    public bool ShowLocalSettingsNoteOnStartup { get; set; }
+
+    /// <summary>
+    ///     Location of the settings (policy or custom) that was not available at startup, the next location is used (shows
+    ///     a note).
+    /// </summary>
+    public string UnavailableSettingsFolderLocation { get; set; }
 
     /// <summary>
     ///     Currently selected application.

@@ -45,12 +45,29 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 {
     #region Events
 
+    /// <summary>
+    ///     Indicates that a hotkey was changed in the settings (registered again when the settings are closed).
+    /// </summary>
+    private bool _hotKeysChanged;
+
     private void SettingsManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
     {
         switch (e.PropertyName)
         {
+            // Register the hotkeys again when the settings are closed
+            case nameof(SettingsInfo.HotKey_ShowWindowEnabled):
+            case nameof(SettingsInfo.HotKey_ShowWindowKey):
+            case nameof(SettingsInfo.HotKey_ShowWindowModifier):
+            case nameof(SettingsInfo.HotKey_RunCommandEnabled):
+            case nameof(SettingsInfo.HotKey_RunCommandKey):
+            case nameof(SettingsInfo.HotKey_RunCommandModifier):
+                _hotKeysChanged = true;
+
+                break;
+
             // Show restart required note for some settings
             case nameof(SettingsInfo.Localization_CultureCode):
+            case nameof(SettingsInfo.General_BackgroundJobInterval):
                 IsRestartRequired = true;
 
                 break;
@@ -519,11 +536,31 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
     private async void WelcomeThenLoadAsync()
     {
-        // Show a note if settings have been reset
-        if (ConfigurationManager.Current.ShowSettingsResetNoteOnStartup)
+        // Show a note if settings have been restored from a backup or reset
+        if (ConfigurationManager.Current.SettingsRestoredFromBackup is { } backupTimestamp)
+        {
+            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.SettingsRestored,
+                string.Format(Strings.SettingsRestoredFromBackupMessage, backupTimestamp), ChildWindowIcon.Warn);
+        }
+        else if (ConfigurationManager.Current.ShowSettingsResetNoteOnStartup)
         {
             await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.SettingsHaveBeenReset,
                    Strings.SettingsFileFoundWasCorruptOrNotCompatibleMessage, ChildWindowIcon.Error);
+        }
+
+        // Show a note if the local settings (with a custom location of the settings) couldn't be read
+        if (ConfigurationManager.Current.ShowLocalSettingsNoteOnStartup)
+        {
+            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.LocalSettingsCouldNotBeRead,
+                Strings.LocalSettingsCouldNotBeReadMessage, ChildWindowIcon.Warn);
+        }
+
+        // Show a note if the location of the settings (e.g. a network drive) wasn't available and the next one is used
+        if (ConfigurationManager.Current.UnavailableSettingsFolderLocation is { } unavailableLocation)
+        {
+            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.SettingsLocationNotAvailable,
+                string.Format(Strings.SettingsLocationNotAvailableMessage, unavailableLocation,
+                    SettingsManager.GetSettingsFolderLocation()), ChildWindowIcon.Warn);
         }
 
         // Show welcome dialog
@@ -549,16 +586,11 @@ public sealed partial class MainWindow : INotifyPropertyChanged
                 SettingsManager.Current.Appearance_PowerShellModifyGlobalProfile =
                     instance.PowerShellModifyGlobalProfile;
 
-                // Generate lists at runtime
-                SettingsManager.Current.General_ApplicationList = [.. ApplicationManager.GetDefaultList()];
-                SettingsManager.Current.IPScanner_CustomCommands = [.. IPScannerCustomCommand.GetDefaultList()];
-                SettingsManager.Current.PortScanner_PortProfiles = [.. PortProfile.GetDefaultList()];
-                SettingsManager.Current.PingMonitor_PortProfiles = [.. PingMonitorPortProfile.GetDefaultList()];
-                SettingsManager.Current.MDNSDiscovery_ServiceTypeProfiles = [.. MDNSServiceTypeProfile.GetDefaultList()];
-                SettingsManager.Current.DNSLookup_DNSServers = [.. DNSServer.GetDefaultList()];
-                SettingsManager.Current.SNMP_OidProfiles = [.. SNMPOIDProfile.GetDefaultList()];
-                SettingsManager.Current.SNTPLookup_SNTPServers = [.. SNTPServer.GetDefaultList()];
                 SettingsManager.Current.WelcomeDialog_Show = false;
+
+                // New settings: no "what's new" dialog after the welcome dialog (e.g. the first start was closed before
+                // the welcome dialog was confirmed and the application was updated afterwards)
+                SettingsManager.Current.UpgradeDialog_Show = false;
 
                 // Save it to create a settings file
                 SettingsManager.Save();
@@ -725,11 +757,10 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         // Set application via command line, or select the default one, fallback to the first visible one
         var applicationList = Applications.Cast<ApplicationInfo>().ToArray();
 
-        if (CommandLineManager.Current.Application != ApplicationName.None)
-            SelectedApplication = applicationList.FirstOrDefault(x => x.Name == CommandLineManager.Current.Application);
-        else
-            SelectedApplication = applicationList.FirstOrDefault(x => x.IsDefault) ??
-                                  applicationList.FirstOrDefault(x => x.IsVisible);
+        // (a hidden application from the command line isn't in the list)
+        SelectedApplication = applicationList.FirstOrDefault(x => x.Name == CommandLineManager.Current.Application) ??
+                              applicationList.FirstOrDefault(x => x.IsDefault) ??
+                              applicationList.FirstOrDefault(x => x.IsVisible);
 
         // Expand application view
         ApplicationViewIsExpanded = SettingsManager.Current.ExpandApplicationView;
@@ -1285,12 +1316,12 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         _settingsView.OnViewHide();
 
         // Change HotKeys
-        if (SettingsManager.HotKeysChanged)
+        if (_hotKeysChanged)
         {
             UnregisterHotKeys();
             RegisterHotKeys();
 
-            SettingsManager.HotKeysChanged = false;
+            _hotKeysChanged = false;
         }
 
         // Refresh the application view
@@ -1766,7 +1797,7 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
     public void RestartApplication(bool asAdmin = false)
     {
-        ExternalProcessStarter.RunProcess(ConfigurationManager.Current.ApplicationFullName,
+        ExternalProcessStarter.RunProcess(AssemblyManager.Current.FilePath,
             $"{CommandLineManager.GetParameterWithSplitIdentifier(CommandLineManager.ParameterRestartPid)}{Environment.ProcessId} {CommandLineManager.GetParameterWithSplitIdentifier(CommandLineManager.ParameterApplication)}{SelectedApplication.Name}{GetScreenshotParameter()}",
             asAdmin);
 

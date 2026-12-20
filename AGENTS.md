@@ -199,7 +199,8 @@ Desktop, PuTTY, PowerShell, TigerVNC, WebView2) can't be animated, clipped or pu
   `UpgradeTo_<version>` method at release, otherwise e.g. deleted default entries come back. Default list entries with
   an ID are added on the first start / in the upgrade step, not in the property initializer (new IDs on every start
   would break references). A changed default only applies to new installations. The position of the main window is
-  saved in the settings too (`Window_Placement`, `MainWindowPlacementSettings`).
+  saved per device in the local settings (`LocalSettingsInfo.Window_Placement`, `MainWindowPlacementSettings`; the
+  settings can be shared between devices).
 - **Open a tool from code**: `NavigationManager.Open(new ApplicationRequest(ApplicationName.X) { Target = ... })` or a
   derived request (`Navigation/ApplicationRequest.cs`: `PortScannerRequest`, `DNSLookupRequest`, `RDAPRequest`, `WakeOnLANRequest`,
   `SubnetCalculatorRequest`, `LookupRequest`). Results of the tools use the shared **Open in** context menu

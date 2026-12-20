@@ -46,6 +46,7 @@
                     <Binding.ValidationRules>
                         <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
                         <validators:DirectoryPathWithEnvironmentVariablesValidator ValidatesOnTargetUpdated="True" />
+                        <validators:ProfilesFolderLocationValidator ValidatesOnTargetUpdated="True" />
                     </Binding.ValidationRules>
                 </Binding>
             </TextBox.Text>
@@ -73,8 +74,16 @@
                 <Button Command="{Binding RestoreDefaultLocationCommand}"
                         HorizontalAlignment="Left"
                         Margin="0,0,10,0"
-                        Visibility="{Binding IsDefaultLocation, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}"
-                        Style="{StaticResource ImageWithTextButton}">                    
+                        Visibility="{Binding IsDefaultLocation, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}">
+                    <Button.Style>
+                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageWithTextButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsChangingLocation}" Value="True">
+                                    <Setter Property="IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>                    
                     <Button.Content>
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -101,6 +110,9 @@
                                 <DataTrigger Binding="{Binding Path=(Validation.HasError), ElementName=TextBoxLocation}" Value="True">
                                     <Setter Property="IsEnabled" Value="False" />
                                 </DataTrigger>
+                                <DataTrigger Binding="{Binding IsChangingLocation}" Value="True">
+                                    <Setter Property="IsEnabled" Value="False" />
+                                </DataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Button.Style>
@@ -121,6 +133,9 @@
                         </Grid>
                     </Button.Content>
                 </Button>
+                <mah:ProgressRing Style="{StaticResource ProgressRingSmall}" Margin="10,0,0,0"
+                                  IsActive="{Binding IsChangingLocation}"
+                                  Visibility="{Binding IsChangingLocation, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
             </StackPanel>
             <StackPanel Grid.Column="0" Grid.Row="0"
                         Orientation="Horizontal"

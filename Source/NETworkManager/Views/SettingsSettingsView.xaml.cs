@@ -1,5 +1,6 @@
 ﻿using NETworkManager.ViewModels;
 using System.Windows;
+using System.Windows.Input;
 
 namespace NETworkManager.Views;
 
@@ -15,6 +16,9 @@ public partial class SettingsSettingsView
 
     private void UserControl_Loaded(object sender, RoutedEventArgs e)
     {
+        // The view is created once, but loaded every time the page is shown
+        _ = _viewModel.LoadBackupsAsync();
+
         if (_viewModel.CloseAction != null)
             return;
 
@@ -22,6 +26,12 @@ public partial class SettingsSettingsView
 
         if (window != null)
             _viewModel.CloseAction = window.Close;
+    }
+
+    private void DataGridRow_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+    {
+        if (_viewModel.RestoreBackupCommand.CanExecute(null))
+            _viewModel.RestoreBackupCommand.Execute(null);
     }
 
     private void TextBoxLocation_Drop(object sender, DragEventArgs e)

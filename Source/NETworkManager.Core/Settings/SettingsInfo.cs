@@ -235,23 +235,6 @@ public class SettingsInfo : INotifyPropertyChanged
             OnPropertyChanged();
         }
     }
-    /// <summary>
-    ///     Position, size and state of the main window (saved when it is closed), <see langword="null" /> if there is none:
-    ///     the window opens centered with the default size.
-    /// </summary>
-    public WindowPlacementInfo Window_Placement
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-            field = value;
-            OnPropertyChanged();
-        }
-    }
-
 
     public bool Window_MinimizeToTrayInsteadOfTaskbar
     {
@@ -459,21 +442,6 @@ public class SettingsInfo : INotifyPropertyChanged
     // Network
 
     public bool Network_UseCustomDNSServer
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-            field = value;
-            OnPropertyChanged();
-        }
-    }
-
-    [Obsolete("Use Network_CustomDNSServers instead.")]
-    [field: Obsolete("Use Network_CustomDNSServers instead.")]
-    public string Network_CustomDNSServer
     {
         get;
         set
@@ -3048,21 +3016,6 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = [];
 
-    [Obsolete("Use DNSLookup_SelectedDNSServer_v2 instead.")]
-    [field: Obsolete("Use DNSLookup_SelectedDNSServer_v2 instead.")]
-    public DNSServerConnectionInfoProfile DNSLookup_SelectedDNSServer
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-            field = value;
-            OnPropertyChanged();
-        }
-    } = null;
-
     public string DNSLookup_SelectedDNSServer_v2
     {
         get;
@@ -4310,21 +4263,6 @@ public class SettingsInfo : INotifyPropertyChanged
             OnPropertyChanged();
         }
     } = [];
-
-    [Obsolete("Use SNMP_Timeout_v2 instead (seconds). Only read to migrate the value (milliseconds), 0 = migrated.")]
-    [field: Obsolete("Use SNMP_Timeout_v2 instead (seconds). Only read to migrate the value (milliseconds), 0 = migrated.")]
-    public int SNMP_Timeout
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-            field = value;
-            OnPropertyChanged();
-        }
-    }
 
     public int SNMP_Timeout_v2
     {
