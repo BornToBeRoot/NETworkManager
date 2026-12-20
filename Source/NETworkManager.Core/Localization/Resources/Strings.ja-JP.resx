@@ -121,7 +121,7 @@
     <value>NETworkManager について</value>
   </data>
   <data name="Accent" xml:space="preserve">
-    <value>強調</value>
+    <value>アクセント</value>
   </data>
   <data name="AddEntry" xml:space="preserve">
     <value>エントリの追加</value>
@@ -184,13 +184,13 @@
     <value>接続</value>
   </data>
   <data name="ConnectAs" xml:space="preserve">
-    <value>連絡先</value>
+    <value>資格情報を指定して接続</value>
   </data>
   <data name="CopyProfile" xml:space="preserve">
     <value>プロファイルのコピー</value>
   </data>
   <data name="Credentials" xml:space="preserve">
-    <value>資格</value>
+    <value>資格情報</value>
   </data>
   <data name="Data" xml:space="preserve">
     <value>データ</value>
@@ -214,13 +214,13 @@
     <value>DNS</value>
   </data>
   <data name="DNSLookup" xml:space="preserve">
-    <value>DNS Lookup</value>
+    <value>DNS ルックアップ</value>
   </data>
   <data name="DontFragment" xml:space="preserve">
     <value>断片化しない</value>
   </data>
   <data name="Down" xml:space="preserve">
-    <value>下へ</value>
+    <value>到達不能</value>
   </data>
   <data name="EditGroup" xml:space="preserve">
     <value>グループの編集</value>
@@ -241,7 +241,7 @@
     <value>全般</value>
   </data>
   <data name="Headers" xml:space="preserve">
-    <value>ヘッダ</value>
+    <value>ヘッダー</value>
   </data>
   <data name="History" xml:space="preserve">
     <value>履歴</value>
@@ -256,10 +256,10 @@
     <value>情報</value>
   </data>
   <data name="Interface" xml:space="preserve">
-    <value>インタフェース</value>
+    <value>インターフェイス</value>
   </data>
   <data name="IPScanner" xml:space="preserve">
-    <value>IP スキャナ</value>
+    <value>IP スキャナー</value>
   </data>
   <data name="Keyboard" xml:space="preserve">
     <value>キーボード</value>
@@ -295,13 +295,13 @@
     <value>ネットワーク</value>
   </data>
   <data name="NetworkInterface" xml:space="preserve">
-    <value>ネットワーク インタフェース</value>
+    <value>ネットワーク インターフェイス</value>
   </data>
   <data name="NetworkInterfaceConfigurationAppliedSuccessfully" xml:space="preserve">
     <value>設定が適用されました</value>
   </data>
   <data name="NetworkInterfaceConfigureAdminMessage" xml:space="preserve">
-    <value>ネットワークインターフェースの設定には、管理者権限 (管理者、または「ネットワーク構成オペレーター」グループのメンバー) が必要です！</value>
+    <value>ネットワーク インターフェイスの設定には、管理者権限 (管理者、または「ネットワーク構成オペレーター」グループのメンバー) が必要です！</value>
   </data>
   <data name="NewTab" xml:space="preserve">
     <value>新しいタブ</value>
@@ -325,7 +325,7 @@
     <value>ポータブル</value>
   </data>
   <data name="PortScanner" xml:space="preserve">
-    <value>ポート スキャナ</value>
+    <value>ポート スキャナー</value>
   </data>
   <data name="Profiles" xml:space="preserve">
     <value>プロファイル</value>
@@ -337,7 +337,7 @@
     <value>クエリ</value>
   </data>
   <data name="RemoteDesktop" xml:space="preserve">
-    <value>リモートデスクトップ Desktop</value>
+    <value>リモート デスクトップ</value>
   </data>
   <data name="Reset" xml:space="preserve">
     <value>リセット</value>
@@ -391,7 +391,7 @@
     <value>トレースルート</value>
   </data>
   <data name="Tray" xml:space="preserve">
-    <value>トレイ</value>
+    <value>通知領域</value>
   </data>
   <data name="Update" xml:space="preserve">
     <value>更新</value>
@@ -403,7 +403,7 @@
     <value>Wake on LAN</value>
   </data>
   <data name="Window" xml:space="preserve">
-    <value>Window</value>
+    <value>ウィンドウ</value>
   </data>
   <data name="WrongPassword" xml:space="preserve">
     <value>パスワードが違います！</value>
@@ -415,7 +415,7 @@
     <value>Administrator</value>
   </data>
   <data name="AlwaysShowIconInTray" xml:space="preserve">
-    <value>トレイにアイコンを常に表示</value>
+    <value>通知領域にアイコンを常に表示する</value>
   </data>
   <data name="Attempts" xml:space="preserve">
     <value>試行回数</value>
@@ -520,7 +520,7 @@
     <value>IPv6 アドレスが更新されました</value>
   </data>
   <data name="IPv4DefaultGateway" xml:space="preserve">
-    <value>IPv4-デフォルト-ゲートウェイ</value>
+    <value>IPv4 デフォルト ゲートウェイ</value>
   </data>
   <data name="IPv6" xml:space="preserve">
     <value>IPv6</value>
@@ -529,16 +529,16 @@
     <value>IPv6 アドレス</value>
   </data>
   <data name="IPv6AddressLinkLocal" xml:space="preserve">
-    <value>リンク-ローカル IPv6 アドレス</value>
+    <value>リンクローカル IPv6 アドレス</value>
   </data>
   <data name="IPv6DefaultGateway" xml:space="preserve">
-    <value>IPv6-デフォルト-ゲートウェイ</value>
+    <value>IPv6 デフォルト ゲートウェイ</value>
   </data>
   <data name="Map" xml:space="preserve">
     <value>マップ</value>
   </data>
   <data name="PlusXMore" xml:space="preserve">
-    <value>(+{0} 以上)</value>
+    <value>(他 {0} 件)</value>
   </data>
   <data name="ScrollToZoomDragToPan" xml:space="preserve">
     <value>スクロール = ズーム, ドラッグ = パン</value>
@@ -550,13 +550,13 @@
     <value>最大</value>
   </data>
   <data name="MaximumHops" xml:space="preserve">
-    <value>最大 ホップ</value>
+    <value>最大ホップ数</value>
   </data>
   <data name="MinimizeInsteadOfTerminating" xml:space="preserve">
     <value>アプリケーションを終了せずにメインウィンドウを最小化</value>
   </data>
   <data name="MinimizeToTrayInsteadOfTaskbar" xml:space="preserve">
-    <value>タスクバーではなくトレイに最小化</value>
+    <value>タスクバーではなく通知領域に最小化</value>
   </data>
   <data name="Minimum" xml:space="preserve">
     <value>最小</value>
@@ -607,10 +607,10 @@
     <value>速度</value>
   </data>
   <data name="StartMinimizedInTray" xml:space="preserve">
-    <value>トレイに最小化状態で起動</value>
+    <value>通知領域に最小化状態で起動</value>
   </data>
   <data name="StartWithWindows" xml:space="preserve">
-    <value>ウィンドウで起動 (現在のユーザー)</value>
+    <value>Windows と同時に起動する (現在のユーザー)</value>
   </data>
   <data name="SubnetMask" xml:space="preserve">
     <value>サブネットマスク</value>
@@ -658,7 +658,7 @@
     <value>追加</value>
   </data>
   <data name="AddATabToPerformADNSLookup" xml:space="preserve">
-    <value>DNS Lookupを実行するタブの追加...</value>
+    <value>DNS ルックアップを実行するタブの追加...</value>
   </data>
   <data name="AddATabToPerformANetworkScan" xml:space="preserve">
     <value>ネットワークスキャンを実行するタブの追加...</value>
@@ -700,7 +700,7 @@
     <value>認証レベル</value>
   </data>
   <data name="AutomaticallyUpdateEvery" xml:space="preserve">
-    <value>Update every</value>
+    <value>更新間隔</value>
   </data>
   <data name="Back" xml:space="preserve">
     <value>戻る</value>
@@ -727,7 +727,7 @@
     <value>クラス</value>
   </data>
   <data name="ClearFilter" xml:space="preserve">
-    <value>フィルターの消去</value>
+    <value>フィルターのクリア</value>
   </data>
   <data name="ColorDepthBit" xml:space="preserve">
     <value>色深度 (bit)</value>
@@ -736,10 +736,10 @@
     <value>コミュニティ</value>
   </data>
   <data name="ConfigureThePathToPuTTYInTheSettingsDots" xml:space="preserve">
-    <value>PuTTYへのパスを設定...</value>
+    <value>設定で PuTTY へのパスを構成してください...</value>
   </data>
   <data name="ConfirmClose" xml:space="preserve">
-    <value>閉じるの確認</value>
+    <value>終了の確認</value>
   </data>
   <data name="ConfirmCloseMessage" xml:space="preserve">
     <value>アプリケーションを閉じますか?</value>
@@ -748,7 +748,7 @@
     <value>外部接続</value>
   </data>
   <data name="ConnectTheNetworkCardToConfigureIt" xml:space="preserve">
-    <value>ネットワークカードをネットワークに接続して設定!</value>
+    <value>設定するには、ネットワーク カードをネットワークに接続してください!</value>
   </data>
   <data name="Copy" xml:space="preserve">
     <value>コピー</value>
@@ -807,13 +807,13 @@
     <value>ドメイン</value>
   </data>
   <data name="Duration" xml:space="preserve">
-    <value>間隔</value>
+    <value>期間</value>
   </data>
   <data name="EditDots" xml:space="preserve">
     <value>編集...</value>
   </data>
   <data name="Enable" xml:space="preserve">
-    <value>有効</value>
+    <value>有効にする</value>
   </data>
   <data name="EnableCredentialSecuritySupportProvider" xml:space="preserve">
     <value>資格情報セキュリティサポートプロバイダーを有効にする</value>
@@ -828,7 +828,7 @@
     <value>'api.github.com' に接続できませんでした。ネットワーク接続を確認してください!</value>
   </data>
   <data name="Expand" xml:space="preserve">
-    <value>拡張</value>
+    <value>展開</value>
   </data>
   <data name="FirstUsableIPAddress" xml:space="preserve">
     <value>最初の使用可能なIPアドレス</value>
@@ -837,7 +837,7 @@
     <value>固定画面サイズ :</value>
   </data>
   <data name="Found" xml:space="preserve">
-    <value>検索</value>
+    <value>検出</value>
   </data>
   <data name="Group" xml:space="preserve">
     <value>グループ</value>
@@ -855,7 +855,7 @@
     <value>ID</value>
   </data>
   <data name="InheritHostFromGeneral" xml:space="preserve">
-    <value>一般からホストを継承</value>
+    <value>[全般] からホストを継承</value>
   </data>
   <data name="IPRange" xml:space="preserve">
     <value>IP 範囲</value>
@@ -873,7 +873,7 @@
     <value>マジックパケットが正常に送信されました!</value>
   </data>
   <data name="MaximumNumberOfHopsReached" xml:space="preserve">
-    <value>ルーターあたりの最大ホップ数 ({0}) に達しました!</value>
+    <value>ホップ/ルーターの最大数 ({0}) に達しました!</value>
   </data>
   <data name="MessageSize" xml:space="preserve">
     <value>メッセージ サイズ</value>
@@ -928,10 +928,10 @@
     <value>このコンピューター</value>
   </data>
   <data name="Open" xml:space="preserve">
-    <value>開く</value>
+    <value>オープン</value>
   </data>
   <data name="OpenPorts" xml:space="preserve">
-    <value>ポートを開く</value>
+    <value>オープン ポート</value>
   </data>
   <data name="OpenLicense" xml:space="preserve">
     <value>ライセンスを開く</value>
@@ -958,7 +958,7 @@
     <value>ポート</value>
   </data>
   <data name="Priv" xml:space="preserve">
-    <value>プライベート</value>
+    <value>プライバシー</value>
   </data>
   <data name="Profile" xml:space="preserve">
     <value>プロファイル</value>
@@ -988,7 +988,7 @@
     <value>ポートのリダイレクト</value>
   </data>
   <data name="RedirectPrinters" xml:space="preserve">
-    <value>プリンタのリダイレクト</value>
+    <value>プリンターのリダイレクト</value>
   </data>
   <data name="RedirectSmartcards" xml:space="preserve">
     <value>スマートカードのリダイレクト</value>
@@ -1003,7 +1003,7 @@
     <value>リモート ポート</value>
   </data>
   <data name="Repeat" xml:space="preserve">
-    <value>繰り返し</value>
+    <value>再入力</value>
   </data>
   <data name="Responses" xml:space="preserve">
     <value>応答</value>
@@ -1012,7 +1012,7 @@
     <value>Rlogin</value>
   </data>
   <data name="SearchedApplicationNotFound" xml:space="preserve">
-    <value>検索したアプリが見つかりません!</value>
+    <value>検索したアプリケーションが見つかりません!</value>
   </data>
   <data name="SearchedLanguageNotFound" xml:space="preserve">
     <value>検索した言語が見つかりません!</value>
@@ -1038,12 +1038,12 @@
   <data name="SettingsFileFoundWasCorruptOrNotCompatibleMessage" xml:space="preserve">
     <value>見つかった設定ファイルは破損しているか、このバージョンと互換性がありません! この問題は GitHub で報告できます。
 
-設定ファイルのバックアップを設定フォルダに作成し、設定をリセットしました。
+設定ファイルのバックアップを設定フォルダーに作成し、設定をリセットしました。
 
-プロファイルファイルは影響を受けません!</value>
+プロファイル ファイルは影響を受けません!</value>
   </data>
   <data name="ShowClosedPorts" xml:space="preserve">
-    <value>閉じたポートを表示</value>
+    <value>クローズ ポートを表示する</value>
   </data>
   <data name="ShowUnreachableIPAddressesAndPorts" xml:space="preserve">
     <value>到達不能なIPアドレスとポートを表示</value>
@@ -1070,19 +1070,19 @@
     <value>Telnet</value>
   </data>
   <data name="TheApplicationCanBeStartedWithoutParameters" xml:space="preserve">
-    <value>アプリはパラメータなしで起動できます!</value>
+    <value>アプリケーションはパラメーターなしで起動できます!</value>
   </data>
   <data name="TheFollowingHostnamesCouldNotBeResolved" xml:space="preserve">
     <value>解決できなかったホスト名 :</value>
   </data>
   <data name="TheFollowingParametersAreAvailable" xml:space="preserve">
-    <value>使用可能なパラメータ :</value>
+    <value>使用可能なパラメーター :</value>
   </data>
   <data name="TheFollowingParametersCanNotBeProcesses" xml:space="preserve">
-    <value>処理できないパラメータ :</value>
+    <value>処理できないパラメーター :</value>
   </data>
   <data name="TheProcessCanTakeUpSomeTimeAndResources" xml:space="preserve">
-    <value>このプロセスには時間とリソースがかかる場合があります。 (CPU / RAM)</value>
+    <value>このプロセスには時間とリソース (CPU / RAM) がかかる場合があります。</value>
   </data>
   <data name="TimeoutOnSNMPQuery" xml:space="preserve">
     <value>SNMPクエリがタイムアウトしました。ホストにアクセスできないか、コミュニティ/パスワードが間違っている可能性があります。</value>
@@ -1097,10 +1097,10 @@
     <value>不明なエラー!</value>
   </data>
   <data name="UntrayBringWindowToForeground" xml:space="preserve">
-    <value>トレイ解除/ウィンドウを前面に移動</value>
+    <value>通知領域から戻す / ウィンドウを前面に移動</value>
   </data>
   <data name="Up" xml:space="preserve">
-    <value>上へ</value>
+    <value>到達可能</value>
   </data>
   <data name="URL" xml:space="preserve">
     <value>URL</value>
@@ -1179,16 +1179,16 @@
     <value>前回の MAC アドレス: {0}</value>
   </data>
   <data name="PortChange_Opened" xml:space="preserve">
-    <value>新たに開いた</value>
+    <value>新たにオープン</value>
   </data>
   <data name="PortChange_Closed" xml:space="preserve">
-    <value>開かなくなった</value>
+    <value>オープンではなくなった</value>
   </data>
   <data name="XNowOpen" xml:space="preserve">
-    <value>{0} 新たに開いた</value>
+    <value>{0} 新たにオープン</value>
   </data>
   <data name="XNoLongerOpen" xml:space="preserve">
-    <value>{0} 開かなくなった</value>
+    <value>{0} オープンではなくなった</value>
   </data>
   <data name="ChangeMasterPasswordDots" xml:space="preserve">
     <value>マスターパスワードの変更...</value>
@@ -1200,7 +1200,7 @@
     <value>更新の確認</value>
   </data>
   <data name="Closed" xml:space="preserve">
-    <value>閉じる</value>
+    <value>クローズ</value>
   </data>
   <data name="Continue" xml:space="preserve">
     <value>続行</value>
@@ -1232,11 +1232,11 @@
   <data name="HelpMessage_RDPAuthenticationLevel" xml:space="preserve">
     <value>[0] サーバー認証に失敗した場合は、警告なしでコンピューターに接続する。
 [1] サーバー認証に失敗した場合は、接続を確立しない。
-[2] サーバー認証に失敗した場合は警告を表示し、接続を許可するか接続を拒否する。
+[2] サーバー認証に失敗した場合は警告を表示し、接続するか接続を拒否するかを選択できるようにする。
 [3] 認証要件は指定されていません。</value>
   </data>
   <data name="HelpMessage_Tags" xml:space="preserve">
-    <value>タグは、トピックやプロジェクトごとにプロフィールを整理するのに役立ちます。複数のタグを使用する場合は、";"で区切ります。 "tag=xxx"でタグ検索します。</value>
+    <value>タグは、トピックやプロジェクトごとにプロファイルを整理するのに役立ちます。複数のタグを使用する場合は、";"で区切ります。 "tag=xxx"でタグ検索します。</value>
   </data>
   <data name="TimeUnit_Hour" xml:space="preserve">
     <value>時間</value>
@@ -1251,13 +1251,13 @@
     <value>(変更なし)</value>
   </data>
   <data name="Off" xml:space="preserve">
-    <value>Off</value>
+    <value>オフ</value>
   </data>
   <data name="OK" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="On" xml:space="preserve">
-    <value>On</value>
+    <value>オン</value>
   </data>
   <data name="OpenLocation" xml:space="preserve">
     <value>場所を開く</value>
@@ -1338,7 +1338,7 @@
     <value>外観</value>
   </data>
   <data name="Applications" xml:space="preserve">
-    <value>アプリ</value>
+    <value>アプリケーション</value>
   </data>
   <data name="Theme_Dark" xml:space="preserve">
     <value>ダーク</value>
@@ -1395,16 +1395,16 @@
     <value>宛先ポートに到達できません。</value>
   </data>
   <data name="IPStatus_DestinationProtocolUnreachable" xml:space="preserve">
-    <value>Destination protocol unreachable.</value>
+    <value>宛先プロトコルに到達できません。</value>
   </data>
   <data name="IPStatus_DestinationUnreachable" xml:space="preserve">
-    <value>Destination unreachable.</value>
+    <value>宛先に到達できません。</value>
   </data>
   <data name="IPStatus_Success" xml:space="preserve">
     <value>成功</value>
   </data>
   <data name="IPStatus_TimedOut" xml:space="preserve">
-    <value>リクエストがタイムアウトしました。</value>
+    <value>要求がタイムアウトしました。</value>
   </data>
   <data name="IPStatus_TtlExpired" xml:space="preserve">
     <value>転送中にTTLが期限切れになりました。</value>
@@ -1437,10 +1437,10 @@
     <value>復号化エラー。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_DNSLookupFailed" xml:space="preserve">
-    <value>DNS 名 Lookupに失敗しました。</value>
+    <value>DNS 名の参照に失敗しました。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_DNSLookupFailed2" xml:space="preserve">
-    <value>DNS Lookupに失敗しました。</value>
+    <value>DNS ルックアップに失敗しました。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_EncryptionError" xml:space="preserve">
     <value>暗号化エラー。</value>
@@ -1617,10 +1617,10 @@
     <value>黄</value>
   </data>
   <data name="PortState_Closed" xml:space="preserve">
-    <value>閉じる</value>
+    <value>クローズ</value>
   </data>
   <data name="PortState_Open" xml:space="preserve">
-    <value>開く</value>
+    <value>オープン</value>
   </data>
   <data name="Whois" xml:space="preserve">
     <value>Whois</value>
@@ -1665,7 +1665,7 @@
     <value>TigerVNC</value>
   </data>
   <data name="ConfigureThePathToTigerVNCInTheSettingsDots" xml:space="preserve">
-    <value>TigerVNC へのパスを設定...</value>
+    <value>[設定] で TigerVNC へのパスを設定してください...</value>
   </data>
   <data name="TigerVNCProcessHasEnded" xml:space="preserve">
     <value>TigerVNCプロセスが終了しました!</value>
@@ -1689,7 +1689,7 @@
     <value>選択項目をエクスポート</value>
   </data>
   <data name="File" xml:space="preserve">
-    <value>File</value>
+    <value>ファイル</value>
   </data>
   <data name="EnterValidFilePath" xml:space="preserve">
     <value>有効なファイル パスを入力してください!</value>
@@ -1734,7 +1734,7 @@
     <value>PowerShell</value>
   </data>
   <data name="ConfigureThePathToPowerShellInTheSettingsDots" xml:space="preserve">
-    <value>PowerShellへのパスを設定...</value>
+    <value>[設定] で PowerShell へのパスを設定してください...</value>
   </data>
   <data name="PowerShellProcessHasEnded" xml:space="preserve">
     <value>PowerShell プロセスが終了しました!</value>
@@ -1773,7 +1773,7 @@
     <value>Windowsキーの組み合わせを適用</value>
   </data>
   <data name="CredentialSecuritySupportProvider" xml:space="preserve">
-    <value>認証情報セキュリティサポートプロバイダー</value>
+    <value>資格情報セキュリティ サポート プロバイダー</value>
   </data>
   <data name="BackgroundJob" xml:space="preserve">
     <value>バックグラウンド ジョブ</value>
@@ -1783,7 +1783,7 @@
 
 値が 0 の場合、この機能は無効になります。
 
-この値の変更は、アプリを再起動した後に有効になります。</value>
+この値の変更は、アプリケーションを再起動した後に有効になります。</value>
   </data>
   <data name="RunBackgroundJobEveryXMinute" xml:space="preserve">
     <value>x 分ごとにバックグラウンドジョブを実行する</value>
@@ -1808,11 +1808,11 @@
 URL: https://api.github.com/</value>
   </data>
   <data name="HelpMessage_CheckPublicIPAddress" xml:space="preserve">
-    <value>Requests your public IP address with every check of the network connection (dashboard and status window) to show it and to see if the internet is reachable. The service receives your IP address.
+    <value>ネットワーク接続を確認するたびに (ダッシュボードとステータス ウィンドウ)、パブリック IP アドレスを要求して表示し、インターネットに到達できるかどうかを確認します。サービスはお使いの IP アドレスを受け取ります。
 
-Default: ipify.org (https://api.ipify.org and https://api6.ipify.org), can be changed in the settings.
+既定: ipify.org (https://api.ipify.org および https://api6.ipify.org)。設定で変更できます。
 
-If the ping and the public IP address check are disabled, only the internet connectivity reported by Windows is used.</value>
+ping とパブリック IP アドレスの確認が無効の場合は、Windows が報告するインターネット接続のみが使用されます。</value>
   </data>
   <data name="Privacy" xml:space="preserve">
     <value>プライバシー</value>
@@ -1851,7 +1851,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>カスタム IPv4 アドレス API を使用する</value>
   </data>
   <data name="HelpMessage_CustomPublicIPv4AddressAPI" xml:space="preserve">
-    <value>URL to a web service that can be reached via http or https and returns an IPv4 address e.g., "xx.xx.xx.xx" as response (plain text, or a JSON object with the address as a string value).</value>
+    <value>http または https で到達でき、応答として IPv4 アドレス (例: "xx.xx.xx.xx") を返す Web サービスの URL (プレーン テキスト、またはアドレスを文字列値として含む JSON オブジェクト)。</value>
   </data>
   <data name="CouldNotConnectToXXXMessage" xml:space="preserve">
     <value>「{0}」に接続できませんでした!</value>
@@ -1875,10 +1875,10 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>デスクトップの背景</value>
   </data>
   <data name="DesktopComposition" xml:space="preserve">
-    <value>デスクトップ構成</value>
+    <value>デスクトップ コンポジション</value>
   </data>
   <data name="Experience" xml:space="preserve">
-    <value>経験</value>
+    <value>エクスペリエンス</value>
   </data>
   <data name="FontSmoothing" xml:space="preserve">
     <value>フォントスムージング</value>
@@ -1908,13 +1908,13 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>LAN (10 Mbps または それ以上)</value>
   </data>
   <data name="RemoteDesktopNetworkConnectionType_Modem" xml:space="preserve">
-    <value>Modem (56 kbps)</value>
+    <value>モデム (56 Kbps)</value>
   </data>
   <data name="RemoteDesktopNetworkConnectionType_Satellite" xml:space="preserve">
-    <value>サテライト (2 Mbps - 16 Mbps with high latency)</value>
+    <value>サテライト (2 Mbps - 16 Mbps、高遅延)</value>
   </data>
   <data name="RemoteDesktopNetworkConnectionType_WAN" xml:space="preserve">
-    <value>WAN (10 Mbps or higher with high latency)</value>
+    <value>WAN (10 Mbps 以上、高遅延)</value>
   </data>
   <data name="ShowWindowContentsWhileDragging" xml:space="preserve">
     <value>ドラッグ中にウィンドウの内容を表示する</value>
@@ -1938,7 +1938,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>リモート オーディオ録音</value>
   </data>
   <data name="RemoteDesktopAudioCaptureRedirectionMode_DoNotRecord" xml:space="preserve">
-    <value>記録しない</value>
+    <value>録音しない</value>
   </data>
   <data name="RemoteDesktopAudioCaptureRedirectionMode_RecordFromThisComputer" xml:space="preserve">
     <value>このコンピューターから録音する</value>
@@ -1947,10 +1947,10 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>再生しない</value>
   </data>
   <data name="RemoteDesktopAudioRedirectionMode_PlayOnRemoteComputer" xml:space="preserve">
-    <value>リモートコンピュータで再生</value>
+    <value>リモート コンピューターで再生</value>
   </data>
   <data name="RemoteDesktopAudioRedirectionMode_PlayOnThisComputer" xml:space="preserve">
-    <value>このコンピュータで再生</value>
+    <value>このコンピューターで再生</value>
   </data>
   <data name="Gateway" xml:space="preserve">
     <value>ゲートウェイ</value>
@@ -2010,7 +2010,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>エクスプローラー (Win+E)</value>
   </data>
   <data name="RunDialog" xml:space="preserve">
-    <value>ダイアログの実行 (Win+R)</value>
+    <value>[ファイル名を指定して実行] ダイアログ (Win+R)</value>
   </data>
   <data name="KeyboardShortcuts" xml:space="preserve">
     <value>キーボード ショートカット</value>
@@ -2151,13 +2151,13 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>成功しきい値</value>
   </data>
   <data name="HelpMessage_NotificationSuccessThreshold" xml:space="preserve">
-    <value>Number of consecutive successful pings required before a host is shown as up (status icon, group counters) and a "Host is up" notification is shown. Higher values reduce noise from flapping hosts.</value>
+    <value>ホストが到達可能として表示され (ステータス アイコン、グループのカウンター)、「ホストに到達可能」通知が表示されるまでに必要な、連続して成功した ping の数です。値を大きくすると、状態が頻繁に変わるホストによる不要な通知が減ります。</value>
   </data>
   <data name="NotificationFailureThreshold" xml:space="preserve">
     <value>失敗しきい値</value>
   </data>
   <data name="HelpMessage_NotificationFailureThreshold" xml:space="preserve">
-    <value>Number of consecutive failed pings (timeouts) required before a host is shown as down (status icon, group counters) and a "Host is down" notification is shown. Higher values reduce noise from flapping hosts.</value>
+    <value>ホストが到達不能として表示され (ステータス アイコン、グループのカウンター)、「ホストに到達不能」通知が表示されるまでに必要な、連続して失敗した ping (タイムアウト) の数です。値を大きくすると、状態が頻繁に変わるホストによる不要な通知が減ります。</value>
   </data>
   <data name="NotificationDurationInSeconds" xml:space="preserve">
     <value>表示時間 (秒)</value>
@@ -2178,13 +2178,13 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>プロファイルファイルの追加</value>
   </data>
   <data name="DisableEncryptionDots" xml:space="preserve">
-    <value>暗号化を無効...</value>
+    <value>暗号化を無効にする...</value>
   </data>
   <data name="EditProfileFile" xml:space="preserve">
     <value>プロファイルファイルの編集</value>
   </data>
   <data name="EnableEncryptionDots" xml:space="preserve">
-    <value>暗号化を有効...</value>
+    <value>暗号化を有効にする...</value>
   </data>
   <data name="EncryptionDots" xml:space="preserve">
     <value>暗号化...</value>
@@ -2220,7 +2220,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>デバイス</value>
   </data>
   <data name="DurationS" xml:space="preserve">
-    <value>間隔 (秒)</value>
+    <value>期間 (秒)</value>
   </data>
   <data name="Model" xml:space="preserve">
     <value>モデル</value>
@@ -2229,13 +2229,13 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>VLAN</value>
   </data>
   <data name="CaptureNetworkPacketsToViewLLDPorCDPInformation" xml:space="preserve">
-    <value>ネットワークパケットをキャプチャしてLLDPまたはCDP情報を表示!</value>
+    <value>ネットワーク パケットをキャプチャして LLDP または CDP 情報を表示してください。</value>
   </data>
   <data name="NoLLDPOrCDPPacketsReceived" xml:space="preserve">
     <value>LLDP パケットも CDP パケットも受信されていません！</value>
   </data>
   <data name="CapturingNetworkPackagesDots" xml:space="preserve">
-    <value>ネットワーク パッケージをキャプチャしています...</value>
+    <value>ネットワーク パケットをキャプチャしています...</value>
   </data>
   <data name="LLDPCDPCapture" xml:space="preserve">
     <value>LLDP / CDP キャプチャ</value>
@@ -2259,7 +2259,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>起動時に表示されるアプリケーション。</value>
   </data>
   <data name="Parameter" xml:space="preserve">
-    <value>パラメータ</value>
+    <value>パラメーター</value>
   </data>
   <data name="Value" xml:space="preserve">
     <value>値</value>
@@ -2271,7 +2271,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>再読み込み</value>
   </data>
   <data name="Browser" xml:space="preserve">
-    <value>ブラウザ</value>
+    <value>ブラウザー</value>
   </data>
   <data name="MicrosoftWindowsSDKContractsIsNotAvailable" xml:space="preserve">
     <value>この機能には Microsoft.Windows.SDK.Contracts が必要ですが、このシステム (Windows Server など) では使用できません。</value>
@@ -2289,13 +2289,13 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>LLDP / CDP キャプチャ</value>
   </data>
   <data name="ApplicationName_DNSLookup" xml:space="preserve">
-    <value>DNS Lookup</value>
+    <value>DNS ルックアップ</value>
   </data>
   <data name="ApplicationName_HTTPHeaders" xml:space="preserve">
-    <value>HTTP ヘッダ</value>
+    <value>HTTP ヘッダー</value>
   </data>
   <data name="ApplicationName_IPScanner" xml:space="preserve">
-    <value>IP スキャナ</value>
+    <value>IP スキャナー</value>
   </data>
   <data name="ApplicationName_Listeners" xml:space="preserve">
     <value>リスナー</value>
@@ -2304,7 +2304,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>Lookup</value>
   </data>
   <data name="ApplicationName_NetworkInterface" xml:space="preserve">
-    <value>ネットワーク インターフェース</value>
+    <value>ネットワーク インターフェイス</value>
   </data>
   <data name="ApplicationName_Ping" xml:space="preserve">
     <value>Ping</value>
@@ -2313,7 +2313,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>Ping モニター</value>
   </data>
   <data name="ApplicationName_PortScanner" xml:space="preserve">
-    <value>ポート スキャナ</value>
+    <value>ポート スキャナー</value>
   </data>
   <data name="ApplicationName_PowerShell" xml:space="preserve">
     <value>PowerShell</value>
@@ -2328,7 +2328,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>SNMP</value>
   </data>
   <data name="ApplicationName_SubnetCalculator" xml:space="preserve">
-    <value>サブネット 計算機</value>
+    <value>サブネット計算機</value>
   </data>
   <data name="ApplicationName_TigerVNC" xml:space="preserve">
     <value>TigerVNC</value>
@@ -2442,13 +2442,13 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>言語</value>
   </data>
   <data name="SettingsName_Profiles" xml:space="preserve">
-    <value>プロファイ</value>
+    <value>プロファイル</value>
   </data>
   <data name="SettingsName_Settings" xml:space="preserve">
     <value>設定</value>
   </data>
   <data name="SettingsName_Status" xml:space="preserve">
-    <value>状態</value>
+    <value>ステータス</value>
   </data>
   <data name="SettingsName_Update" xml:space="preserve">
     <value>更新</value>
@@ -2457,7 +2457,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>ウィンドウ</value>
   </data>
   <data name="EnableLog" xml:space="preserve">
-    <value>ログを有効</value>
+    <value>ログを有効にする</value>
   </data>
   <data name="LogFileName" xml:space="preserve">
     <value>ログファイル名</value>
@@ -2484,7 +2484,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>SSH ログ</value>
   </data>
   <data name="PuTTYLogMode_SSHRawLog" xml:space="preserve">
-    <value>SSH and Raw ログ</value>
+    <value>SSH および Raw ログ</value>
   </data>
   <data name="EnterValidFileName" xml:space="preserve">
     <value>有効なファイル名を入力してください!</value>
@@ -2496,7 +2496,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>受信済み</value>
   </data>
   <data name="StatusChange" xml:space="preserve">
-    <value>前回の変更</value>
+    <value>前回のステータス変更</value>
   </data>
   <data name="UpdateAvailable" xml:space="preserve">
     <value>更新が利用可能です!</value>
@@ -2505,22 +2505,22 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>プライベート キー ファイル</value>
   </data>
   <data name="PortProfiles" xml:space="preserve">
-    <value>ポートのプロファイル</value>
+    <value>ポート プロファイル</value>
   </data>
   <data name="AddPortProfile" xml:space="preserve">
-    <value>ポートのプロファイルを追加</value>
+    <value>ポート プロファイルを追加</value>
   </data>
   <data name="DeletePortProfile" xml:space="preserve">
-    <value>ポートのプロファイルを削除</value>
+    <value>ポート プロファイルを削除</value>
   </data>
   <data name="EditPortProfile" xml:space="preserve">
-    <value>ポートのプロファイルを編集</value>
+    <value>ポート プロファイルを編集</value>
   </data>
   <data name="DeletePortProfileMessage" xml:space="preserve">
     <value>選択したポート プロファイルは完全に削除されます。</value>
   </data>
   <data name="DeletePortProfiles" xml:space="preserve">
-    <value>ポートのプロファイルを削除</value>
+    <value>ポート プロファイルを削除</value>
   </data>
   <data name="DeletePortProfilesMessage" xml:space="preserve">
     <value>選択したポート プロファイルは完全に削除されます。</value>
@@ -2601,7 +2601,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>非表示のネットワーク</value>
   </data>
   <data name="DevelopedAndMaintainedByX" xml:space="preserve">
-    <value>{0}によって開発および保守</value>
+    <value>{0} によって開発および保守されています。協力:</value>
   </data>
   <data name="ExternalService_ipify_Description" xml:space="preserve">
     <value>シンプルなパブリックIPアドレスAPI</value>
@@ -2610,13 +2610,13 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>AirspacePanel は、WPF でホストされる Winforms のすべての Airspace の問題を修正します。</value>
   </data>
   <data name="Library_ControlzEx_Description" xml:space="preserve">
-    <value>WPF 用の Shared Controlz および ... 詳細</value>
+    <value>WPF 用の Shared Controlz など</value>
   </data>
   <data name="Library_DnsClientNET_Description" xml:space="preserve">
-    <value>DnsClient.NETは、.NET FrameworkでDNS Lookupsを行うためのシンプルでありながら非常に強力で高性能なオープンソースライブラリです</value>
+    <value>DnsClient.NETは、.NET FrameworkでDNS ルックアップを行うためのシンプルでありながら非常に強力で高性能なオープンソースライブラリです</value>
   </data>
   <data name="Library_Dragablz_Description" xml:space="preserve">
-    <value>WPF 用のドラッグおよび切り取り可能なタブ コントロール</value>
+    <value>WPF 用のドラッグおよび切り離し可能なタブ コントロール</value>
   </data>
   <data name="Library_IPNetwork_Description" xml:space="preserve">
     <value>C# ライブラリは、.NET 開発者向けに、複雑なネットワーク、IP、IPv4、IPv6、ネットマスク、CIDR、サブネット、サブネット化、スーパーネット、スーパーネット化の計算を処理します。</value>
@@ -2634,7 +2634,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>.NET 用の GitHub API クライアント ライブラリ</value>
   </data>
   <data name="Library_PSDicoveryProtocol_Description" xml:space="preserve">
-    <value>ローカルまたはリモート コンピュータ上の CDP および LLDP パケットをキャプチャして解析します</value>
+    <value>ローカルまたはリモート コンピューター上の CDP および LLDP パケットをキャプチャして解析します</value>
   </data>
   <data name="Library_SharpSNMP_Description" xml:space="preserve">
     <value>Sharp SNMP ライブラリ - .NET および Mono 用のオープンソース SNMP</value>
@@ -2667,7 +2667,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>C#/WinRT は、C# 言語用のパッケージ化された WinRT プロジェクション サポートを提供します。</value>
   </data>
   <data name="Library_PowerShellSDK_Description" xml:space="preserve">
-    <value>Runtime for hosting PowerShell</value>
+    <value>PowerShell をホストするためのランタイム</value>
   </data>
   <data name="Library_WebView2_Description" xml:space="preserve">
     <value>WebView2 コントロールを使用すると、Microsoft Edge (Chromium) を搭載したネイティブ アプリケーションに Web テクノロジ (HTML、CSS、JavaScript) を埋め込むことができます。</value>
@@ -2693,10 +2693,10 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>有効な IPv6 アドレスを入力してください!</value>
   </data>
   <data name="HelpMessage_PublicIPv4Address" xml:space="preserve">
-    <value>Public IPv4 address (not the one of your computer) that is pinged to check the internet connection (if enabled). The route to it is used to detect the local IPv4 address (of the network adapter that is used for the internet), nothing is sent for this.</value>
+    <value>インターネット接続を確認するために ping を送信するパブリック IPv4 アドレス (お使いのコンピューターのアドレスではありません) です (有効な場合)。このアドレスへのルートは、ローカル IPv4 アドレス (インターネットに使用されるネットワーク アダプターのアドレス) の検出に使用されます。この検出では何も送信されません。</value>
   </data>
   <data name="HelpMessage_PublicIPv6Address" xml:space="preserve">
-    <value>Public IPv6 address (not the one of your computer) that is pinged to check the internet connection (if enabled). The route to it is used to detect the local IPv6 address (of the network adapter that is used for the internet), nothing is sent for this.</value>
+    <value>インターネット接続を確認するために ping を送信するパブリック IPv6 アドレス (お使いのコンピューターのアドレスではありません) です (有効な場合)。このアドレスへのルートは、ローカル IPv6 アドレス (インターネットに使用されるネットワーク アダプターのアドレス) の検出に使用されます。この検出では何も送信されません。</value>
   </data>
   <data name="PublicIPv4Address" xml:space="preserve">
     <value>パブリック IPv4 アドレス</value>
@@ -2786,7 +2786,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>ローカル接続</value>
   </data>
   <data name="LocalInterface" xml:space="preserve">
-    <value>ローカル インターフェース</value>
+    <value>ローカル インターフェイス</value>
   </data>
   <data name="Library_log4net_Description" xml:space="preserve">
     <value>log4net は、プログラマがさまざまな出力ターゲットにログ ステートメントを出力するのに役立つツールです。</value>
@@ -2817,7 +2817,7 @@ If the ping and the public IP address check are disabled, only the internet conn
 
 変更されるのは、PowerShell の設定で構成された PowerShell コンソールのみです。Windows PowerShell および PWSH (PowerShell 7 以降) の両方がサポートされています。
 
-詳細については、右上隅のヘルプ/ドキュメントボタン (最小化ボタンの左側)をクリックするか、https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance にアクセスしてください。以下に、調整される値のドキュメントを記載します。
+詳細については、右上隅のヘルプ/ドキュメントボタン (最小化ボタンの左側)をクリックするか、https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance にアクセスしてください。そこには、調整される値が記載されています。
 
 このオプションを再度無効にすると、値は変更されなくなります。ただし、元の値は復元されません。</value>
   </data>
@@ -2885,7 +2885,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>プロキシ</value>
   </data>
   <data name="ResolveIPAddressForThisHost" xml:space="preserve">
-    <value>このホストのIPアドレスを解決します (IPv4が推奨されます)</value>
+    <value>このホストのIPアドレスを解決します (IPv4が優先されます)</value>
   </data>
   <data name="NoValidPowerShellPath" xml:space="preserve">
     <value>PowerShell への有効なパスは、「pwsh.exe」または「powershell.exe」で終わる必要があります!</value>
@@ -2897,19 +2897,19 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>TigerVNC への有効なパスは、「vncviewer-*.exe」または「vncviewer64-*.exe」で終わる必要があります!</value>
   </data>
   <data name="ApplicationName_SNTPLookup" xml:space="preserve">
-    <value>SNTP Lookup</value>
+    <value>SNTP ルックアップ</value>
   </data>
   <data name="Library_nulastudioNetBeauty_Description" xml:space="preserve">
     <value>.NET Framework/.NET Core アプリのランタイム コンポーネントと依存関係をサブディレクトリに移動して整理します。</value>
   </data>
   <data name="AddATabToPerformASNTPLookup" xml:space="preserve">
-    <value>SNTP Lookupを実行するためのタブを追加...</value>
+    <value>SNTP ルックアップを実行するためのタブを追加...</value>
   </data>
   <data name="SNTPServers" xml:space="preserve">
-    <value>SNTP サーバー(s)</value>
+    <value>SNTP サーバー</value>
   </data>
   <data name="HelpMessage_CustomPublicIPv6AddressAPI" xml:space="preserve">
-    <value>URL to a web service that can be reached via http or https and returns an IPv6 address e.g., "xxxx:xx:xxx::xx" as response (plain text, or a JSON object with the address as a string value).</value>
+    <value>http または https で到達でき、応答として IPv6 アドレス (例: "xxxx:xx:xxx::xx") を返す Web サービスの URL (プレーン テキスト、またはアドレスを文字列値として含む JSON オブジェクト)。</value>
   </data>
   <data name="IPEndPoint" xml:space="preserve">
     <value>IPエンドポイント</value>
@@ -2933,7 +2933,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>Server</value>
   </data>
   <data name="SNTPLookup" xml:space="preserve">
-    <value>SNTP Lookup</value>
+    <value>SNTP ルックアップ</value>
   </data>
   <data name="AddSNTPServer" xml:space="preserve">
     <value>SNTP サーバーの追加</value>
@@ -2987,13 +2987,13 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>ポートスキャンは無効です!</value>
   </data>
   <data name="ScanPorts" xml:space="preserve">
-    <value>スキャン ポート</value>
+    <value>ポートをスキャンする</value>
   </data>
   <data name="CouldNotFindApplicationXXXMessage" xml:space="preserve">
     <value>アプリケーション"{0}"が見つかりませんでした。設定でアプリケーションが非表示になっている可能性があります。</value>
   </data>
   <data name="StatusWindow" xml:space="preserve">
-    <value>状態ウィンドウ</value>
+    <value>ステータス ウィンドウ</value>
   </data>
   <data name="ShowAddressBar" xml:space="preserve">
     <value>アドレスバーを表示</value>
@@ -3017,7 +3017,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>サーバー名</value>
   </data>
   <data name="ShareGatewayCredentialsWithRemoteComputer" xml:space="preserve">
-    <value>ゲートウェイの資格情報をリモート コンピュータと共有する</value>
+    <value>ゲートウェイの資格情報をリモート コンピューターと共有する</value>
   </data>
   <data name="RemoteDesktopGatewayServerLogonMethod_Any" xml:space="preserve">
     <value>後で選択できるようにする</value>
@@ -3116,25 +3116,25 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>定期的なユーザー認証に失敗したため、RDゲートウェイ接続が終了しました。正しいユーザー名とパスワードで再接続してください。再接続に失敗した場合は、ネットワーク管理者にお問い合わせください。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_50331705" xml:space="preserve">
-    <value>定期的なユーザー認証に失敗したため、RDゲートウェイ接続が終了しました。正しいユーザー名とパスワードで再接続してください。再接続に失敗した場合は、ネットワーク管理者にお問い合わせください。</value>
+    <value>定期的なユーザー承認に失敗したため、RDゲートウェイ接続が終了しました。正しいユーザー名とパスワードで再接続してください。再接続に失敗した場合は、ネットワーク管理者にお問い合わせください。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_50331707" xml:space="preserve">
-    <value>リモートデスクトップゲートウェイとリモートコンピュータがポリシーを交換できないため、コンピュータはリモートコンピュータに接続できません。これは、次のいずれかの理由により発生する可能性があります。1. リモートコンピュータがリモートデスクトップゲートウェイとポリシーを交換できない。2. リモートコンピュータの構成で新しい接続が許可されていない。3. リモートデスクトップゲートウェイとリモートコンピュータ間の接続が終了している。ネットワーク管理者に問い合わせてください。</value>
+    <value>リモートデスクトップゲートウェイとリモートコンピューターがポリシーを交換できないため、コンピューターはリモートコンピューターに接続できません。これは、次のいずれかの理由により発生する可能性があります。1. リモートコンピューターがリモートデスクトップゲートウェイとポリシーを交換できない。2. リモートコンピューターの構成で新しい接続が許可されていない。3. リモートデスクトップゲートウェイとリモートコンピューター間の接続が終了している。ネットワーク管理者にお問い合わせください。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_50331713" xml:space="preserve">
-    <value>定期的なユーザー認証に失敗したため、RDゲートウェイ接続が終了しました。お使いのコンピューターまたはデバイスは、ネットワーク管理者が設定したネットワークアクセス保護 (NAP)の要件を満たしていませんでした。ネットワーク管理者にお問い合わせください。</value>
+    <value>定期的なユーザー承認に失敗したため、RDゲートウェイ接続が終了しました。お使いのコンピューターまたはデバイスは、ネットワーク管理者が設定したネットワークアクセス保護 (NAP)の要件を満たしていませんでした。ネットワーク管理者にお問い合わせください。</value>
   </data>
   <data name="Connected" xml:space="preserve">
     <value>接続済み</value>
   </data>
   <data name="ErrorWhileScanningWiFiAdapterXXXWithErrorXXX" xml:space="preserve">
-    <value>WiFi アダプタ"{0}"のスキャン中にエラー : "{1}"</value>
+    <value>WiFi アダプター"{0}"のスキャン中にエラー : "{1}"</value>
   </data>
   <data name="ConnectDots" xml:space="preserve">
     <value>接続...</value>
   </data>
   <data name="XXXDisconnected" xml:space="preserve">
-    <value>{0} 切断されました！</value>
+    <value>{0} が切断されました!</value>
   </data>
   <data name="ConnectToXXX" xml:space="preserve">
     <value>{0} に接続</value>
@@ -3146,7 +3146,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>自動的に接続</value>
   </data>
   <data name="PreSharedKey" xml:space="preserve">
-    <value>Pre-shared キー</value>
+    <value>事前共有キー</value>
   </data>
   <data name="ConnectingToXXX" xml:space="preserve">
     <value>{0} に接続しています...</value>
@@ -3221,7 +3221,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>SNTP サーバー</value>
   </data>
   <data name="ErrorMessage_TabPageHasError" xml:space="preserve">
-    <value>このページの設定にはエラーがあります。修正して保存してください。</value>
+    <value>このページの設定にはエラーがあります。保存するには修正してください。</value>
   </data>
   <data name="HelpMessage_PuTTYHostkey" xml:space="preserve">
     <value>接続に使用するSSHホストキー (例："71:b8:f2:6e...")。モードが "SSH" の場合にのみ使用できます。</value>
@@ -3251,31 +3251,31 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>通貨</value>
   </data>
   <data name="District" xml:space="preserve">
-    <value>区</value>
+    <value>地区</value>
   </data>
   <data name="DNSResolver" xml:space="preserve">
-    <value>DNS resolver</value>
+    <value>DNS リゾルバー</value>
   </data>
   <data name="EDNS" xml:space="preserve">
     <value>EDNS</value>
   </data>
   <data name="Geolocation" xml:space="preserve">
-    <value>Geolocation</value>
+    <value>位置情報</value>
   </data>
   <data name="Hosting" xml:space="preserve">
     <value>Hosting</value>
   </data>
   <data name="IPGeolocation" xml:space="preserve">
-    <value>IP geolocation</value>
+    <value>IP 位置情報</value>
   </data>
   <data name="ISP" xml:space="preserve">
     <value>ISP</value>
   </data>
   <data name="Latitude" xml:space="preserve">
-    <value>Latitude</value>
+    <value>緯度</value>
   </data>
   <data name="Longitude" xml:space="preserve">
-    <value>Longitude</value>
+    <value>経度</value>
   </data>
   <data name="Mobile" xml:space="preserve">
     <value>モバイル</value>
@@ -3305,23 +3305,23 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>マップを表示</value>
   </data>
   <data name="HelpMessage_CheckDNSResolver" xml:space="preserve">
-    <value>Requests the DNS server that resolves your requests from edns.ip-api.com with every check. ip-api.com receives your IP address and the IP address of your DNS server.
+    <value>確認のたびに、お使いの要求を解決している DNS サーバーを edns.ip-api.com に問い合わせます。ip-api.com はお使いの IP アドレスと DNS サーバーの IP アドレスを受け取ります。
 
 URL: https://edns.ip-api.com/</value>
   </data>
   <data name="HelpMessage_CheckIPGeolocation" xml:space="preserve">
-    <value>Requests the location and the internet provider of your public IP address from ip-api.com with every check. ip-api.com receives your IP address (http, not encrypted).
+    <value>確認のたびに、パブリック IP アドレスの所在地とインターネット プロバイダーを ip-api.com に問い合わせます。ip-api.com はお使いの IP アドレスを受け取ります (http、暗号化なし)。
 
 URL: http://ip-api.com/</value>
   </data>
   <data name="WelcomePrivacyMessage" xml:space="preserve">
-    <value>Some features use third-party services. You can turn them off below. NETworkManager doesn't collect any data, nothing is sent to the developers.</value>
+    <value>一部の機能はサードパーティ サービスを使用します。これらは下でオフにできます。NETworkManager はデータを一切収集せず、開発者には何も送信されません。</value>
   </data>
   <data name="CheckingDNSResolverDots" xml:space="preserve">
     <value>DNS リゾルバを確認しています...</value>
   </data>
   <data name="CheckingIPGeolocationDots" xml:space="preserve">
-    <value>IP 地理位置情報を確認しています...</value>
+    <value>IP 位置情報を確認しています...</value>
   </data>
   <data name="CheckNetworkConnectionTryAgainMessage" xml:space="preserve">
     <value>ネットワーク接続を確認し、数秒後にもう一度お試しください。</value>
@@ -3339,7 +3339,7 @@ URL: http://ip-api.com/</value>
     <value>BSSID</value>
   </data>
   <data name="NoReachableHostsFound" xml:space="preserve">
-    <value>アクセス可能なホストが見つかりません!</value>
+    <value>到達可能なホストが見つかりません!</value>
   </data>
   <data name="ProfileGroup_Application" xml:space="preserve">
     <value>アプリケーション</value>
@@ -3357,13 +3357,13 @@ URL: http://ip-api.com/</value>
     <value>whois を照会するドメインの入力...</value>
   </data>
   <data name="EnterHostToQueryIPGeolocationDots" xml:space="preserve">
-    <value>IP 位置情報を照会するにはホストの入力...</value>
+    <value>IP 位置情報を照会するホストを入力...</value>
   </data>
   <data name="SNMPV3ErrorCode_UnknownUserName" xml:space="preserve">
     <value>ユーザー名が不明です。</value>
   </data>
   <data name="SNMPV3ErrorCode_AuthenticationFailed" xml:space="preserve">
-    <value>認証に失敗しました (パスワード、コミュニティ、またはキーが正しくありません)。</value>
+    <value>認証に失敗しました (パスワード、Community、またはキーが正しくありません)。</value>
   </data>
   <data name="SNMPErrorCode_NoError" xml:space="preserve">
     <value>操作はエラーなく成功しました。</value>
@@ -3414,7 +3414,7 @@ URL: http://ip-api.com/</value>
     <value>設定操作が失敗し、以前の変更をロールバックできませんでした!</value>
   </data>
   <data name="SNMPErrorCode_AuthorizationError" xml:space="preserve">
-    <value>認証に失敗しました。コミュニティ文字列を確認してください!</value>
+    <value>認証に失敗しました。Community 文字列を確認してください!</value>
   </data>
   <data name="SNMPErrorCode_NotWritable" xml:space="preserve">
     <value>要求されたオブジェクトは書き込み可能ではなく、変更もできません!</value>
@@ -3504,7 +3504,7 @@ Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「�
     <value>BSD-3-Clause</value>
   </data>
   <data name="SetDefault" xml:space="preserve">
-    <value>デフォルトの設定</value>
+    <value>デフォルトに設定</value>
   </data>
   <data name="ExampleProfileDescription" xml:space="preserve">
     <value>Nextcloud と Traefik を使って Docker を実行する Ubuntu Server...</value>
@@ -3525,10 +3525,10 @@ Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「�
     <value>寄付</value>
   </data>
   <data name="ApplicationName_HostsFileEditor" xml:space="preserve">
-    <value>Hosts ファイルエディタ</value>
+    <value>hosts ファイル エディター</value>
   </data>
   <data name="HostsFileEditor" xml:space="preserve">
-    <value>Hosts ファイルエディタ</value>
+    <value>hosts ファイル エディター</value>
   </data>
   <data name="HostsFileEditorAdminMessage" xml:space="preserve">
     <value>読み取り専用モードです。hosts ファイルを変更するには、昇格された権限が必要です!</value>
@@ -3540,7 +3540,7 @@ Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「�
     <value>コメント</value>
   </data>
   <data name="Disable" xml:space="preserve">
-    <value>無効</value>
+    <value>無効にする</value>
   </data>
   <data name="EditEntry" xml:space="preserve">
     <value>エントリの編集</value>
@@ -3555,7 +3555,7 @@ Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「�
     <value>エントリの無効化</value>
   </data>
   <data name="ReloadedAtX" xml:space="preserve">
-    <value>再読み込み  {0}</value>
+    <value>{0} に再読み込みしました</value>
   </data>
   <data name="NextRefreshInX" xml:space="preserve">
     <value>次の更新まで {0}</value>
@@ -3564,7 +3564,7 @@ Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「�
     <value>次のスキャンまで {0}</value>
   </data>
   <data name="AutomaticallyScanEvery" xml:space="preserve">
-    <value>Scan every</value>
+    <value>スキャン間隔</value>
   </data>
   <data name="ShowNotificationPopupOnChanges" xml:space="preserve">
     <value>変更時に通知ポップアップを表示する</value>
@@ -3573,16 +3573,16 @@ Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「�
     <value>変更時にサウンドを再生する</value>
   </data>
   <data name="HelpMessage_ScanChangesNotification" xml:space="preserve">
-    <value>Only when the scan is repeated automatically ("Scan every"): one notification per scan with the changes since the previous scan.</value>
+    <value>スキャンが自動的に繰り返される場合 ("スキャン間隔") のみ: スキャンごとに、前回のスキャン以降の変更をまとめた通知が表示されます。</value>
   </data>
   <data name="FailedToLoadHostsFileMessage" xml:space="preserve">
-    <value>hosts ファイルの読み込みに失敗 : {0}</value>
+    <value>hosts ファイルの読み込みに失敗しました: {0}</value>
   </data>
   <data name="RetryingInXSecondsDots" xml:space="preserve">
     <value>{0} 秒後に再試行...</value>
   </data>
   <data name="WhatsNew" xml:space="preserve">
-    <value>更新されたものは?</value>
+    <value>新機能</value>
   </data>
   <data name="Changelog" xml:space="preserve">
     <value>変更ログ</value>
@@ -3647,7 +3647,7 @@ Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「�
     <value>閲覧データの削除中にエラーが発生しました。この問題はGitHubでご報告ください。</value>
   </data>
   <data name="ExampleTag" xml:space="preserve">
-    <value>制作</value>
+    <value>本番</value>
   </data>
   <data name="AddTag" xml:space="preserve">
     <value>タグの追加</value>
@@ -3656,7 +3656,7 @@ Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「�
     <value>フィルターを適用</value>
   </data>
   <data name="FilterProfilesDots" xml:space="preserve">
-    <value>フィルターのプロファイル...</value>
+    <value>プロファイルのフィルター...</value>
   </data>
   <data name="FilterByTags" xml:space="preserve">
     <value>タグでフィルタリング</value>
@@ -3668,7 +3668,7 @@ Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「�
     <value>一致</value>
   </data>
   <data name="Any" xml:space="preserve">
-    <value>どれでも</value>
+    <value>任意</value>
   </data>
   <data name="AddGroupDots" xml:space="preserve">
     <value>グループの追加...</value>
@@ -3680,7 +3680,7 @@ Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「�
     <value>すべて折りたたむ</value>
   </data>
   <data name="HelpMessage_UseCustomThemes" xml:space="preserve">
-    <value>カスタムテーマを使用して、アプリケーションの外観をカスタマイズできます。テーマは「プログラムフォルダー &gt; テーマ」ディレクトリで編集または追加できます。詳細についてはドキュメントをご覧ください。</value>
+    <value>カスタムテーマを使用して、アプリケーションの外観をカスタマイズできます。テーマは「プログラムフォルダー &gt; Themes」ディレクトリで編集または追加できます。詳細についてはドキュメントをご覧ください。</value>
   </data>
   <data name="AdminConsoleSession" xml:space="preserve">
     <value>管理者 (コンソール) セッション</value>
@@ -3692,7 +3692,7 @@ Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「�
     <value>暗号化を有効にしますか?</value>
   </data>
   <data name="EnableEncryptionForProfileFileMessage" xml:space="preserve">
-    <value>hosts、IPアドレス、URL、保存された認証情報などの機密データを保護するために、プロファイルファイルの暗号化を有効にしますか?
+    <value>ホスト、IP アドレス、URL、保存された資格情報などの機密データを保護するために、プロファイルファイルの暗号化を有効にしますか?
 
 プロファイルファイルを右クリックして暗号化設定を管理することで、いつでも暗号化を有効または無効にすることができます。
 「キャンセル」をクリックすると、プロファイルファイルは暗号化されません。</value>
@@ -3713,7 +3713,7 @@ Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「�
     <value>毎日バックアップを作成する</value>
   </data>
   <data name="HelpMessage_MaximumNumberOfBackups" xml:space="preserve">
-    <value>Number of backups (daily, before an update and created manually) that are retained before the oldest one is deleted.</value>
+    <value>最も古いものが削除されるまでに保持されるバックアップ (毎日、更新前、および手動で作成されたもの) の数です。</value>
   </data>
   <data name="SettingManagedByAdministrator" xml:space="preserve">
     <value>この設定は管理者によって管理されています。</value>
@@ -3728,50 +3728,50 @@ Windows の「設定」&gt;「プライバシーとセキュリティ」&gt;「�
     <value>既定の場所を復元しますか?</value>
   </data>
   <data name="RestoreDefaultSettingsLocationMessage" xml:space="preserve">
-    <value>The default settings location is restored and the application is restarted afterwards.
+    <value>設定の既定の場所が復元され、その後アプリケーションが再起動されます。
 
-The settings and their backups are copied from "{0}" to "{1}". The files at the old location are kept.</value>
+設定とそのバックアップは "{0}" から "{1}" にコピーされます。古い場所のファイルは保持されます。</value>
   </data>
   <data name="RestoreDefaultSettingsLocationUseExistingMessage" xml:space="preserve">
-    <value>The default settings location is restored and the application is restarted afterwards.
+    <value>設定の既定の場所が復元され、その後アプリケーションが再起動されます。
 
-The default location "{1}" already contains settings, they are used. The settings from "{0}" are not copied.</value>
+既定の場所 "{1}" には既に設定が存在するため、それが使用されます。"{0}" の設定はコピーされません。</value>
   </data>
   <data name="ChangeLocationQuestion" xml:space="preserve">
     <value>場所を変更しますか?</value>
   </data>
   <data name="ChangeSettingsLocationMessage" xml:space="preserve">
-    <value>The settings location is changed and the application is restarted afterwards.
+    <value>設定の場所が変更され、その後アプリケーションが再起動されます。
 
-The settings and their backups are copied from "{0}" to "{1}". The files at the old location are kept.</value>
+設定とそのバックアップは "{0}" から "{1}" にコピーされます。古い場所のファイルは保持されます。</value>
   </data>
   <data name="ChangeSettingsLocationUseExistingMessage" xml:space="preserve">
-    <value>The settings location is changed and the application is restarted afterwards.
+    <value>設定の場所が変更され、その後アプリケーションが再起動されます。
 
-The new location "{1}" already contains settings, they are used. The settings from "{0}" are not copied.</value>
+新しい場所 "{1}" には既に設定が存在するため、それが使用されます。"{0}" の設定はコピーされません。</value>
   </data>
   <data name="EnterValidFolderPath" xml:space="preserve">
     <value>有効なフォルダーパスを入力してください!</value>
   </data>
   <data name="ChangeProfilesLocationMessage" xml:space="preserve">
-    <value>The profiles location is changed and the application is restarted afterwards.
+    <value>プロファイルの場所が変更され、その後アプリケーションが再起動されます。
 
-The profile files are copied from "{0}" to "{1}". The files at the old location are kept.</value>
+プロファイル ファイルは "{0}" から "{1}" にコピーされます。古い場所のファイルは保持されます。</value>
   </data>
   <data name="ChangeProfilesLocationUseExistingMessage" xml:space="preserve">
-    <value>The profiles location is changed and the application is restarted afterwards.
+    <value>プロファイルの場所が変更され、その後アプリケーションが再起動されます。
 
-The new location "{1}" already contains profile files, they are used. The profile files from "{0}" are not copied.</value>
+新しい場所 "{1}" には既にプロファイル ファイルが存在するため、それが使用されます。"{0}" のプロファイル ファイルはコピーされません。</value>
   </data>
   <data name="RestoreDefaultProfilesLocationMessage" xml:space="preserve">
-    <value>The default profiles location is restored and the application is restarted afterwards.
+    <value>プロファイルの既定の場所が復元され、その後アプリケーションが再起動されます。
 
-The profile files are copied from "{0}" to "{1}". The files at the old location are kept.</value>
+プロファイル ファイルは "{0}" から "{1}" にコピーされます。古い場所のファイルは保持されます。</value>
   </data>
   <data name="RestoreDefaultProfilesLocationUseExistingMessage" xml:space="preserve">
-    <value>The default profiles location is restored and the application is restarted afterwards.
+    <value>プロファイルの既定の場所が復元され、その後アプリケーションが再起動されます。
 
-The default location "{1}" already contains profile files, they are used. The profile files from "{0}" are not copied.</value>
+既定の場所 "{1}" には既にプロファイル ファイルが存在するため、それが使用されます。"{0}" のプロファイル ファイルはコピーされません。</value>
   </data>
   <data name="NetworkConnection" xml:space="preserve">
     <value>ネットワーク接続</value>
@@ -3796,13 +3796,13 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>Active Directoryからインポートされました : {0}</value>
   </data>
   <data name="ActiveDirectoryNoComputersFound" xml:space="preserve">
-    <value>指定された検索条件とフィルターに一致するコンピュータは見つかりませんでした。</value>
+    <value>指定された検索ベースとフィルターに一致するコンピューターは見つかりませんでした。</value>
   </data>
   <data name="SearchingActiveDirectoryDots" xml:space="preserve">
     <value>Active Directory を検索中...</value>
   </data>
   <data name="ActiveDirectoryNonDomainHint" xml:space="preserve">
-    <value>コンピュータがドメインに参加していない場合は、ドメイン コントローラー (ホスト名またはIPアドレス) を指定し、カスタム認証情報を使用してください。</value>
+    <value>コンピューターがドメインに参加していない場合は、ドメイン コントローラー (ホスト名またはIPアドレス) を指定し、カスタム資格情報を使用してください。</value>
   </data>
   <data name="LdapServer" xml:space="preserve">
     <value>サーバー (任意)</value>
@@ -3814,13 +3814,13 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>SSL を使用 (LDAPS)</value>
   </data>
   <data name="UseCurrentWindowsCredentials" xml:space="preserve">
-    <value>現在のWindowsの認証情報を使用する</value>
+    <value>現在のWindowsの資格情報を使用する</value>
   </data>
   <data name="UseTheseCredentials" xml:space="preserve">
-    <value>これらの認証情報を使用する</value>
+    <value>これらの資格情報を使用する</value>
   </data>
   <data name="Advanced" xml:space="preserve">
-    <value>高度</value>
+    <value>詳細設定</value>
   </data>
   <data name="SelectAll" xml:space="preserve">
     <value>すべて選択</value>
@@ -3832,12 +3832,12 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>すでにインポート済みのものはスキップ</value>
   </data>
   <data name="ImportResultsHeader" xml:space="preserve">
-    <value>{0} · {1} 結果</value>
+    <value>{0} · {1} 件の結果</value>
   </data>
   <data name="ProfileImportSummary" xml:space="preserve">
-    <value>{0} プロファイルがインポート済み。
-{1} 重複エントリをスキップ。
-{2} ホストなしをスキップ。</value>
+    <value>{0} 個のプロファイルをインポートしました。
+{1} 個の重複エントリをスキップしました。
+{2} 個のホストのないエントリをスキップしました。</value>
   </data>
   <data name="ImportProfiles_Source_ActiveDirectory" xml:space="preserve">
     <value>Active Directory</value>
@@ -3852,16 +3852,16 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>CSV ファイルからプロファイルをインポート</value>
   </data>
   <data name="Csv_ImportDescription" xml:space="preserve">
-    <value>{0} の CSV ファイルからインポート済み</value>
+    <value>CSV ファイルからインポートされました: {0}</value>
   </data>
   <data name="CsvNoEntriesFound" xml:space="preserve">
     <value>CSV ファイルにエントリが見つかりませんでした。</value>
   </data>
   <data name="CsvImportFormatHint" xml:space="preserve">
-    <value>期待される CSV 形式  - 1行につき1つのプロファイル :</value>
+    <value>想定される CSV 形式 — 1 行につき 1 つのプロファイル:</value>
   </data>
   <data name="CsvImportFormatNote" xml:space="preserve">
-    <value>ヘッダ行と区切り文字 (セミコロン、カンマ、またはタブ) は自動的に検出されます。「説明」列は任意です。ホストが指定されていないエントリはインポートできません。</value>
+    <value>ヘッダー行と区切り文字 (セミコロン、カンマ、またはタブ) は自動的に検出されます。「説明」列は任意です。ホストが指定されていないエントリはインポートできません。</value>
   </data>
   <data name="ImportResults" xml:space="preserve">
     <value>インポート結果</value>
@@ -3906,7 +3906,7 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>NETworkManager で管理されているルールだけでなく、アクティブな Windows ファイアウォールのルールすべて (Windows 標準のルール、他のアプリケーションによって作成されたルール、グループポリシーによるルールなど) を表示します。NETworkManager で管理されていないルールについては、有効化、無効化、削除、コピーは可能ですが、編集はできません。ポリシー (グループポリシーや MDM など) に基づくルールは、コピーのみ可能です。</value>
   </data>
   <data name="FirewallRuleUnsupportedValuesMessage" xml:space="preserve">
-    <value>このルールには、NETworkManager がサポートしていない値 (RPC のようなポートキーワード、インターフェースタイプの組み合わせ、IGMP といったプロトコル、あるいは System というプログラムなど) が含まれています。これらの値は編集やコピーの際に失われてしまう可能性があり、その結果、新しいルールが意図せずより広範なトラフィック (例えばすべてのポートなど)  に適用されてしまう恐れがあるため、現時点では (まだ) このルールの編集やコピーはサポートされていません。</value>
+    <value>このルールには、NETworkManager がサポートしていない値 (RPC のようなポートキーワード、インターフェイスタイプの組み合わせ、IGMP といったプロトコル、あるいは System というプログラムなど) が含まれています。これらの値は編集やコピーの際に失われてしまう可能性があり、その結果、新しいルールが意図せずより広範なトラフィック (例えばすべてのポートなど) に適用されてしまう恐れがあるため、現時点では (まだ) このルールの編集やコピーはサポートされていません。</value>
   </data>
   <data name="FirewallRuleManagedByGroupPolicyMessage" xml:space="preserve">
     <value>グループポリシーによって管理されています。このルールをローカルで変更することはできませんが、コピーすることは可能です。</value>
@@ -3924,16 +3924,16 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>選択されたファイアウォール規則のうち、1つ以上が存在しなくなりました (例 : Windows ファイアウォールの管理コンソールで削除された)。設定の変更は一切行われていません。</value>
   </data>
   <data name="LoadingFirewallRulesDots" xml:space="preserve">
-    <value>ファイアウォールルールを読み込んでいます...</value>
+    <value>ファイアウォール規則を読み込んでいます...</value>
   </data>
   <data name="NoFirewallRulesFoundMessage" xml:space="preserve">
-    <value>ファイアウォールルールが見つかりませんでした。「ルールの追加...」を使用してルールを作成するか、設定で「すべてのルールを表示」を有効にして、Windows ファイアウォールのすべてのルールを表示してください。</value>
+    <value>ファイアウォール規則が見つかりませんでした。「ルールの追加...」を使用してルールを作成するか、設定で「すべてのルールを表示」を有効にして、Windows ファイアウォールのすべてのルールを表示してください。</value>
   </data>
   <data name="IcmpTypes" xml:space="preserve">
     <value>ICMP の種類</value>
   </data>
   <data name="NetworkAdapter" xml:space="preserve">
-    <value>Network adapter</value>
+    <value>ネットワーク アダプター</value>
   </data>
   <data name="NetworkAdapters" xml:space="preserve">
     <value>ネットワーク アダプター</value>
@@ -3945,11 +3945,11 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>アプリのパッケージ</value>
   </data>
   <data name="CopyFirewallRuleHiddenPropertiesMessage" xml:space="preserve">
-    <value>ルール "{0}" では、以下のプロパティが使用されていますが、これらはNetworkManagerではサポートされておらず、コピーされません :
+    <value>ルール "{0}" では、以下のプロパティが使用されていますが、これらはNETworkManagerではサポートされておらず、コピーされません:
 
 {1}
 
-新しいルールは、元のルールよりも広い範囲のトラフィックに適用される可能性があります (例 : 単一のサービスではなく、プログラムのすべてのサービスに適用されるなど)。保存する前に、新しいルールをよく確認してください。</value>
+新しいルールは、元のルールよりも広い範囲のトラフィックに適用される可能性があります (例: 単一のサービスではなく、プログラムのすべてのサービスに適用されるなど)。保存する前に、新しいルールをよく確認してください。</value>
   </data>
   <data name="ShowAllRules" xml:space="preserve">
     <value>すべてのルールを表示</value>
@@ -3958,7 +3958,7 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>NETworkManagerによって管理されています。</value>
   </data>
   <data name="FirewallRuleNotManagedMessage" xml:space="preserve">
-    <value>NetworkManager によって管理されていないルール (例 : Windows の組み込みルールや、他のアプリケーションによって作成されたルール)。このルールは有効化、無効化、削除、コピーが可能ですが、編集機能は (現時点では) サポートされていません。</value>
+    <value>NETworkManager によって管理されていないルール (例: Windows の組み込みルールや、他のアプリケーションによって作成されたルール)。このルールは有効化、無効化、削除、コピーが可能ですが、編集機能は (現時点では) サポートされていません。</value>
   </data>
   <data name="EnableRulesX" xml:space="preserve">
     <value>ルールを有効化 ({0})</value>
@@ -4002,16 +4002,16 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>ネットワーク プロファイル</value>
   </data>
   <data name="InterfaceType" xml:space="preserve">
-    <value>インタフェース</value>
+    <value>インターフェイスの種類</value>
   </data>
   <data name="FailedToLoadFirewallRulesMessage" xml:space="preserve">
     <value>ファイアウォール規則の読み込みに失敗しました。 {0}</value>
   </data>
   <data name="FirewallRulesLoadedWithErrorsMessage" xml:space="preserve">
-    <value>{0}で再読み込みを行いましたが、すべてのファイアウォールルールまたはそのプロパティを読み込めなかったため、リストに不備がある可能性があります (詳細についてはログファイルを参照してください)。 {1}</value>
+    <value>{0}で再読み込みを行いましたが、すべてのファイアウォール規則またはそのプロパティを読み込めなかったため、リストに不備がある可能性があります (詳細についてはログファイルを参照してください)。 {1}</value>
   </data>
   <data name="DeleteFirewallRuleMessage" xml:space="preserve">
-    <value>選択されたファイアウォールルールは完全に削除されます :
+    <value>選択されたファイアウォール規則は完全に削除されます:
 
 {0}</value>
   </data>
@@ -4073,7 +4073,7 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>リモートアクセス</value>
   </data>
   <data name="FirewallAdminMessage" xml:space="preserve">
-    <value>読み取り専用モードです。ファイアウォールルールを変更するには、管理者権限が必要です！</value>
+    <value>読み取り専用モードです。ファイアウォール規則を変更するには、管理者権限が必要です！</value>
   </data>
   <data name="FirewallRuleDirection_Inbound" xml:space="preserve">
     <value>受信</value>
@@ -4209,7 +4209,7 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>RDAP を照会するには、ドメイン、IP アドレス、AS 番号、またはエンティティハンドルを入力してください...</value>
   </data>
   <data name="Actor" xml:space="preserve">
-    <value>Actor</value>
+    <value>アクター</value>
   </data>
   <data name="Address" xml:space="preserve">
     <value>アドレス</value>
@@ -4305,13 +4305,13 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>電話</value>
   </data>
   <data name="Port43" xml:space="preserve">
-    <value>Port43 (Whois)</value>
+    <value>ポート 43 (Whois)</value>
   </data>
   <data name="PublicIDs" xml:space="preserve">
     <value>公開 ID</value>
   </data>
   <data name="Publication" xml:space="preserve">
-    <value>公開</value>
+    <value>公開日</value>
   </data>
   <data name="RDAPBadRequestX" xml:space="preserve">
     <value>サーバーがクエリを処理できませんでした : {0}</value>
@@ -4412,7 +4412,7 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>ルールをコピー</value>
   </data>
   <data name="DeleteFirewallRulesMessage" xml:space="preserve">
-    <value>選択したファイアウォールルールは完全に削除されます :
+    <value>選択したファイアウォール規則は完全に削除されます:
 
 {0}</value>
   </data>
@@ -4435,7 +4435,7 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>ネームサーバー</value>
   </data>
   <data name="EnterValidNameserver" xml:space="preserve">
-    <value>有効なネームサーバー (例 : ns1.example.com)を入力してください！</value>
+    <value>有効なネームサーバー (例: "ns1.example.com") を入力してください！</value>
   </data>
   <data name="ASNumbers" xml:space="preserve">
     <value>AS 番号</value>
@@ -4444,7 +4444,7 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>"{0}" は登録済みのドメインではありません。"{1}" の登録情報が表示されています。</value>
   </data>
   <data name="Resource_PublicSuffixList_Description" xml:space="preserve">
-    <value>publicsuffix.org (MPL-2.0) が提供するパブリックサフィックス (例 : co.uk) の一覧。これは、RDAP クエリにおいてホスト名の登録ドメインを取得するために使用される。</value>
+    <value>publicsuffix.org (MPL-2.0) が提供するパブリック サフィックス (例: "co.uk") の一覧です。RDAP クエリでホスト名の登録ドメインを取得するために使用されます。</value>
   </data>
   <data name="ProfileXNotFound" xml:space="preserve">
     <value>プロファイル "{0}" が見つかりません！</value>
@@ -4477,10 +4477,10 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>最近使った項目</value>
   </data>
   <data name="EnterSubnetmaskOrCIDRBetweenXAndY" xml:space="preserve">
-    <value>Enter a subnet mask or CIDR between /{0} ～ /{1} の範囲で、サブネットマスクまたは CIDR を入力してください!</value>
+    <value>/{0} ～ /{1} の範囲で、サブネット マスクまたは CIDR を入力してください！</value>
   </data>
   <data name="BringWindowToForegroundAndOpenRunCommand" xml:space="preserve">
-    <value>ウィンドウを最前面に移動し、実行コマンドを開く</value>
+    <value>ウィンドウを最前面に移動し、[コマンドを実行] を開く</value>
   </data>
   <data name="Commands" xml:space="preserve">
     <value>コマンド</value>
@@ -4495,7 +4495,7 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>選択</value>
   </data>
   <data name="Complete" xml:space="preserve">
-    <value>完了</value>
+    <value>補完</value>
   </data>
   <data name="Run" xml:space="preserve">
     <value>実行</value>
@@ -4582,7 +4582,7 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>ファイアウォールのせいにするのは後回し、まずは ping...</value>
   </data>
   <data name="RunCommandWatermark16" xml:space="preserve">
-    <value>私のマシンで動作しますか? あなたのを確認しましょう...</value>
+    <value>自分のマシンでは動く? じゃあ、あなたのマシンを確認しよう...</value>
   </data>
   <data name="RunCommandWatermark17" xml:space="preserve">
     <value>こことそこの間のどこかで、パケットが失われました...</value>
@@ -4591,7 +4591,7 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>まずは ping、パニックはその後...</value>
   </data>
   <data name="PortProfile" xml:space="preserve">
-    <value>ポートのプロファイル</value>
+    <value>ポート プロファイル</value>
   </data>
   <data name="ScanManyIPAddressesMessage" xml:space="preserve">
     <value>{0} IP アドレスのスキャンが行われます。これには時間がかかる場合があり、大量のメモリを必要とします。
@@ -4599,7 +4599,7 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
 スキャンを開始しますか？</value>
   </data>
   <data name="ScanTooManyIPAddressesMessage" xml:space="preserve">
-    <value>{0} IPアドレスは一度にスキャンできません (最大 {1})。 入力をより小さな範囲に分割します。</value>
+    <value>{0} 個の IP アドレスを一度にスキャンすることはできません (最大 {1})。入力をより小さな範囲に分割してください。</value>
   </data>
   <data name="ScanManyPortsMessage" xml:space="preserve">
     <value>{0} 個のポートがスキャンされます ({1} 台のホスト × {2} 個のポート)。 これには長い時間がかかり、大量のメモリが必要になります。
@@ -4610,10 +4610,10 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>{0} 個のポートを一度にスキャンすることはできません ({1} 台のホスト × {2} 個のポート、最大 {3})。 入力先を、より少ないホストまたはポートに分割してください。</value>
   </data>
   <data name="RunCommandWatermark19" xml:space="preserve">
-    <value>それに到達できますか、またはpingだけですか?</value>
+    <value>到達できる? それとも ping が通るだけ?</value>
   </data>
   <data name="RunCommandWatermark20" xml:space="preserve">
-    <value>ネットワークがダウンしています。あなたのコーヒーは違います。</value>
+    <value>ネットワークはダウン。でもコーヒーは無事。</value>
   </data>
   <data name="RunCommandWatermark21" xml:space="preserve">
     <value>すべてのタイムアウトにはストーリーがあります。</value>
@@ -4667,19 +4667,19 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>ホストを再スキャン</value>
   </data>
   <data name="XClosed" xml:space="preserve">
-    <value>{0} 閉じる</value>
+    <value>{0} クローズ</value>
   </data>
   <data name="XDown" xml:space="preserve">
-    <value>{0} 下へ</value>
+    <value>{0} 到達不能</value>
   </data>
   <data name="XOpen" xml:space="preserve">
-    <value>{0} 開く</value>
+    <value>{0} オープン</value>
   </data>
   <data name="XPaused" xml:space="preserve">
     <value>{0} 一時停止</value>
   </data>
   <data name="XUp" xml:space="preserve">
-    <value>{0} 上へ</value>
+    <value>{0} 到達可能</value>
   </data>
   <data name="XTimedOut" xml:space="preserve">
     <value>{0} タイムアウト</value>
@@ -4694,7 +4694,7 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>スキャン時に同時にスキャンするホスト数およびポート数を調整します。最大 512 の接続を同時に確立でき、ホスト数は最大 128、1 ホストあたりのポート数も最大 128 まで指定可能です (例 : 4ホストに対して 1〜1024 番ポートをスキャンする、あるいは 128 ホストに対してそれぞれ 1 つのポートをスキャンする、といった設定が可能です)。この機能を無効にすると、スレッド数を手動で設定できるようになり、スキャンの速度を落とすといった調整が可能になります。</value>
   </data>
   <data name="HelpMessage_PortScannerMaxThreads" xml:space="preserve">
-    <value>ホストスレッドとポートスレッドの組み合わせにより、最大 8,192 の同時接続が可能となります (各接続がローカルポートを 1 つ使用するため、これが上限の半分に相当します)。多数の接続が同時に発生すると、ファイアウォールによってブロックされたり、小規模なルーターに過負荷がかかったりする可能性があります。</value>
+    <value>ホスト スレッド × ポート スレッドは、同時接続数で最大 8,192 までです (各接続はローカル ポートを 1 つ使用します。これはローカル ポートの半分です)。多数の接続が同時に発生すると、ファイアウォールによってブロックされたり、小規模なルーターに過負荷がかかったりする可能性があります。</value>
   </data>
   <data name="EnterValidPortsOrPortProfiles" xml:space="preserve">
     <value>有効なポート、ポート範囲 (1～65535)、および/またはポートプロファイルを入力してください！</value>
@@ -4706,7 +4706,7 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>名前に ";" を含めてはならず、また、ポートやポート範囲であってはなりません。</value>
   </data>
   <data name="PortProfileOfProfileNotFoundMessage" xml:space="preserve">
-    <value>このプロファイルまたはそのグループ に関連付けられたポートプロファイルが見つかりませんでした。そのため、プロファイルまたはグループに保存されているポート設定が使用されます。ポートプロファイルは設定内に保存されており、プロファイルやグループからは内部 ID を通じて参照されます。もしプロファイルファイルが別のコンピューターから共有されたものである場合は、ポートプロファイルを改めて作成し、プロファイルまたはグループ内で再度選択 (編集) し直してください。</value>
+    <value>このプロファイルまたはそのグループに関連付けられたポートプロファイルが見つかりませんでした。そのため、プロファイルまたはグループに保存されているポート設定が使用されます。ポートプロファイルは設定内に保存されており、プロファイルやグループからは内部 ID を通じて参照されます。もしプロファイルファイルが別のコンピューターから共有されたものである場合は、ポートプロファイルを改めて作成し、プロファイルまたはグループ内で再度選択 (編集) し直してください。</value>
   </data>
   <data name="PingHostsBeforeScan" xml:space="preserve">
     <value>スキャン前にホストへ ping を送信する</value>
@@ -4724,7 +4724,7 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>名前に ";" を含めてはなりません。</value>
   </data>
   <data name="DNSServerOfProfileNotFoundMessage" xml:space="preserve">
-    <value>このプロファイルまたはそのグループに属する DNS サーバーが見つからなかった場合、プロファイルまたはグループに保存されている DNS サーバーが使用されます。DNS サーバーは設定に保存されており、プロファイルまたはグループでは内部 ID によって参照されます。プロファイルファイルが別のコンピューターから共有されている場合は、DNS サーバーを作成してから、プロファイルまたはグループで再度それを選択 (編集) してください。</value>
+    <value>このプロファイルまたはそのグループに属する DNS サーバーが見つからなかったため、プロファイルまたはグループに保存されている DNS サーバーが使用されます。DNS サーバーは設定に保存されており、プロファイルまたはグループでは内部 ID によって参照されます。プロファイルファイルが別のコンピューターから共有されている場合は、DNS サーバーを作成してから、プロファイルまたはグループで再度それを選択 (編集) してください。</value>
   </data>
   <data name="ApplicationName_Firewall" xml:space="preserve">
     <value>ファイアウォール</value>
@@ -4736,13 +4736,13 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>PTR レコードは、IP アドレスに対してのみ照会可能です。</value>
   </data>
   <data name="UpDetectedByX" xml:space="preserve">
-    <value>稼働中 ({0} により検出)</value>
+    <value>到達可能 ({0} により検出)</value>
   </data>
   <data name="TCP" xml:space="preserve">
     <value>TCP</value>
   </data>
   <data name="PingHosts" xml:space="preserve">
-    <value>Ping ホスト</value>
+    <value>ホストに ping を送信する</value>
   </data>
   <data name="HelpMessage_PingHosts" xml:space="preserve">
     <value>すべてのホストに ping (ICMP エコー要求) を送信します。ネットワークで ICMP がブロックまたはレート制限されている場合は無効にしてください。無効にするとスキャンが高速になります。ping にのみ応答するホストは、これを有効にしないと検出されません。</value>
@@ -4760,13 +4760,13 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>ローカル サブネット内のホストを検出</value>
   </data>
   <data name="HelpMessage_FindHostsInTheLocalSubnet" xml:space="preserve">
-    <value>ローカル サブネット内で ping、ポート、NetBIOS のいずれにも応答しないホスト (例: ファイアウォールがすべてを破棄している場合) を、近隣テーブル (ARP / NDP) のエントリから検出します。ローカル サブネット内のホストに到達するには、Windows がまず MAC アドレスを解決する必要があり、ホストはファイアウォールが他のすべてを破棄していても、この要求には応答します。以前の通信によるエントリを再確認する場合を除き、追加のパケットは送信されません。ルーターの背後にあるホストは、この方法では検出できません。ホストが稼働中かどうかのみを判定します。MAC アドレスとベンダーは "MACアドレスとベンダーを解決" で表示されます。</value>
+    <value>ローカル サブネット内で ping、ポート、NetBIOS のいずれにも応答しないホスト (例: ファイアウォールがすべてを破棄している場合) を、近隣テーブル (ARP / NDP) のエントリから検出します。ローカル サブネット内のホストに到達するには、Windows がまず MAC アドレスを解決する必要があり、ホストはファイアウォールが他のすべてを破棄していても、この要求には応答します。以前の通信によるエントリを再確認する場合を除き、追加のパケットは送信されません。ルーターの背後にあるホストは、この方法では検出できません。ホストが到達可能かどうかのみを判定します。MAC アドレスとベンダーは "MACアドレスとベンダーを解決" で表示されます。</value>
   </data>
   <data name="DetectLocalSubnet" xml:space="preserve">
     <value>ローカル サブネットを検出</value>
   </data>
   <data name="SubnetOfNetworkInterface" xml:space="preserve">
-    <value>ネットワーク インタフェースのサブネット</value>
+    <value>ネットワーク インターフェイスのサブネット</value>
   </data>
   <data name="AllLocalSubnets" xml:space="preserve">
     <value>すべてのローカル サブネット</value>
@@ -4811,7 +4811,7 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>SNMP システム情報を読み取る</value>
   </data>
   <data name="HelpMessage_ReadTheSNMPSystemInformation" xml:space="preserve">
-    <value>すべての IP アドレスの名前、説明、場所 (sysName、sysDescr、sysLocation) を、他のプローブと一緒に送信される UDP ポート 161 への SNMP v1 / v2c 要求で読み取ります。応答したホストは、ping、ポート、NetBIOS に応答しない場合でも、稼働中 (SNMP により検出) と表示されます。コミュニティが異なるホストは、通常応答しません (タイムアウト)。一般的なコミュニティを使った要求は、多くの侵入検知システムによって報告されます。</value>
+    <value>すべての IP アドレスの名前、説明、場所 (sysName、sysDescr、sysLocation) を、他のプローブと一緒に送信される UDP ポート 161 への SNMP v1 / v2c 要求で読み取ります。応答したホストは、ping、ポート、NetBIOS に応答しない場合でも、到達可能 (SNMP により検出) と表示されます。コミュニティが異なるホストは、通常応答しません (タイムアウト)。一般的なコミュニティを使った要求は、多くの侵入検知システムによって報告されます。</value>
   </data>
   <data name="WarnMessage_SNMPCommunity" xml:space="preserve">
     <value>コミュニティは設定ファイルにプレーン テキストで保存されます (暗号化されません)。書き込み権限のあるものではなく、読み取り専用のコミュニティ (例: public) を使用してください。</value>
@@ -4857,7 +4857,7 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>Web ページを読み取る</value>
   </data>
   <data name="HelpMessage_ReadWebPages" xml:space="preserve">
-    <value>下のリストにある開いているポートを持つ、到達可能なすべてのホストの Web ページ (GET /) を、この順序で読み取ります (ポート スキャンが有効で、ポートがそのリストにも含まれている必要があります)。取得するのは、状態コード、タイトル、Server と X-Powered-By ヘッダです。最初に応答したポートが使用され (80 と 8080 は http、それ以外のポートは https、次に http)、同一ホスト内のリダイレクトは追跡されます。Cookie や資格情報は送信されず、証明書エラーは受け入れられます。この要求は Web サーバーのログに記録されます。</value>
+    <value>下のリストにある開いているポートを持つ、到達可能なすべてのホストの Web ページ (GET /) を、この順序で読み取ります (ポート スキャンが有効で、ポートがそのリストにも含まれている必要があります)。取得するのは、状態コード、タイトル、Server と X-Powered-By ヘッダーです。最初に応答したポートが使用され (80 と 8080 は http、それ以外のポートは https、次に http)、同一ホスト内のリダイレクトは追跡されます。Cookie や資格情報は送信されず、証明書エラーは受け入れられます。この要求は Web サーバーのログに記録されます。</value>
   </data>
   <data name="Realm" xml:space="preserve">
     <value>レルム</value>
@@ -4895,10 +4895,10 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>Windows ホスト情報を読み取る</value>
   </data>
   <data name="HelpMessage_ReadWindowsHostInformation" xml:space="preserve">
-    <value>Windows の資格情報を使用して、ホストのオペレーティングシステム、エディション、役割、ログオンユーザー、SMB 署名などの情報を読み取ります。</value>
+    <value>到達可能なすべてのホストの Windows ホスト情報を SMB (TCP ポート 445) 経由で読み取ります。ポート スキャンが有効でそのリストにポート 445 が含まれている場合はポート 445 が開いているホストのみ、それ以外の場合は見つかったすべてのホストが対象です。資格情報なし (SMB / NTLM ネゴシエーション、ログオンなし): オペレーティング システムとビルド、コンピューター名、ドメイン、時刻オフセット。資格情報あり (NetApi): 役割 (ワークステーション、サーバー、ドメイン コントローラー)、説明、ワークグループ。ログオン ユーザーとパッチ レベル (リモート レジストリ) には、ホストの管理者権限が必要です。NETworkManager を実行しているユーザー、またはタブを開いたプロファイル / グループの Windows 資格情報が使用されます。ポート 445 で応答するすべてのホストに、これらの資格情報でログオンが行われます (IP アドレスで要求する場合は NTLM)。信頼できるネットワークのみをスキャンしてください。</value>
   </data>
   <data name="WindowsCredentialsOfX" xml:space="preserve">
-    <value>{0} の Windows 資格情報 ({1})</value>
+    <value>"{0}" の Windows 資格情報 ({1})</value>
     <comment>IP Scanner: the tab uses the Windows credentials of a profile or group, {0} is its name, {1} the user (e.g. CORP\admin).</comment>
   </data>
   <data name="OperatingSystem" xml:space="preserve">
@@ -4933,14 +4933,14 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>Windows ホスト情報の読み取りは無効になっています。</value>
   </data>
   <data name="WindowsLogonFailedMessage" xml:space="preserve">
-    <value>{0} としての Windows ログオンに失敗しました。</value>
+    <value>Windows 資格情報 "{0}" によるログオンに失敗しました (ユーザー名またはパスワードが間違っていませんか?)。アカウントのロックアウトを防ぐため、この資格情報は他のホストおよびこのタブの次回以降のスキャンでは使用されません。オプションの [Windows 資格情報を設定...] で再度設定するか、プロファイル / グループを修正してから新しいタブを開いてください。</value>
     <comment>{0} is the user (e.g. CORP\admin)</comment>
   </data>
   <data name="WindowsLogonSkippedMessage" xml:space="preserve">
-    <value>Windows ログオンはスキップされました。</value>
+    <value>試行されていません: Windows 資格情報が別のホストで、または以前のスキャンでこのホストによって拒否されました (アカウント ロックアウトからの保護)。</value>
   </data>
   <data name="WindowsLogonNotCheckedMessage" xml:space="preserve">
-    <value>Windows ログオンは確認されていません。</value>
+    <value>試行されていません: Windows 資格情報はまだ別のホストで確認中でした (アカウント ロックアウトからの保護)。</value>
   </data>
   <data name="WindowsCredentials" xml:space="preserve">
     <value>Windows 資格情報</value>
@@ -4954,7 +4954,7 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <comment>IP Scanner: the tab uses Windows credentials entered for it (not saved), {0} is the user (e.g. CORP\admin).</comment>
   </data>
   <data name="HelpMessage_WindowsCredentialsOfTheTab" xml:space="preserve">
-    <value>このタブ用に入力された Windows 資格情報は保存されず、このタブのスキャンにのみ使用されます。</value>
+    <value>このタブの Windows ホスト情報に使用する Windows 資格情報です (繰り返しのスキャンと [再スキャン] にも使用されます)。プロファイル / グループの資格情報の代わりに使用されます。保存されず、タブを閉じると破棄されます。資格情報がない場合は、NETworkManager を実行しているユーザーが使用されます。</value>
   </data>
   <data name="ScanAs" xml:space="preserve">
     <value>次のユーザーとしてスキャン</value>
@@ -4982,31 +4982,31 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>最大ログオン失敗回数</value>
   </data>
   <data name="HelpMessage_MaxLogonFailures" xml:space="preserve">
-    <value>この回数だけログオンに失敗すると、アカウントのロックやセキュリティポリシーによる制限を避けるため、それ以上のログオン試行は行われません。</value>
+    <value>資格情報のドメイン外 (例: 信頼されたドメイン) のホストで、プロファイル / グループ / タブの Windows 資格情報によるログオンが失敗できる回数です。この回数に達すると資格情報は拒否され、他のホストには使用されません。資格情報のドメイン内のホスト、またはドメインなしの資格情報でログオンに失敗した場合は、すぐに拒否されます。失敗回数は NETworkManager を終了するまで、すべてのタブを通じてアカウントごとにカウントされます。ドメイン コントローラーは 1 回のログオン失敗を 2 回とカウントする場合があります (Kerberos、次に NTLM)。この値は、ドメインのアカウント ロックアウトのしきい値の半分未満にしてください。</value>
   </data>
   <data name="Beta" xml:space="preserve">
     <value>ベータ</value>
   </data>
   <data name="BetaFeatureMessage" xml:space="preserve">
-    <value>この機能はベータ版です。予期しない動作をする可能性があります。</value>
+    <value>ベータ: この機能は公開テスト中で、変更される可能性があります。問題があれば GitHub で報告してください。</value>
   </data>
   <data name="CouldNotDisconnectFromXXXReasonXXX" xml:space="preserve">
     <value>{0} から切断できませんでした: {1}</value>
   </data>
   <data name="ChannelWidthEstimatedToolTip" xml:space="preserve">
-    <value>チャネル幅は推定値です。</value>
+    <value>バンドと WiFi 規格から推定した値です。アクセス ポイントのビーコンからチャネル幅を読み取れませんでした。</value>
   </data>
   <data name="WiFiNetworkChange_Changed" xml:space="preserve">
-    <value>Wi-Fi ネットワークが変更されました。</value>
+    <value>変更</value>
   </data>
   <data name="XChanged" xml:space="preserve">
-    <value>{0} が変更されました</value>
+    <value>{0} 変更</value>
   </data>
   <data name="PreviouslyX" xml:space="preserve">
     <value>以前: {0}</value>
   </data>
   <data name="HelpMessage_WiFiChangesNotification" xml:space="preserve">
-    <value>Only when the networks are scanned automatically ("Update every") and WiFi is shown: one notification per scan with the changes since the previous scan of the adapter.</value>
+    <value>ネットワークが自動的にスキャンされ ("更新間隔")、WiFi が表示されている場合のみ: スキャンごとに、アダプターの前回のスキャン以降の変更をまとめた通知が表示されます。</value>
   </data>
   <data name="Tabs" xml:space="preserve">
     <value>タブ</value>
@@ -5039,7 +5039,7 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>アクティブな接続</value>
   </data>
   <data name="HostsFileEntries" xml:space="preserve">
-    <value>Hosts ファイルのエントリ</value>
+    <value>hosts ファイルのエントリ</value>
   </data>
   <data name="ListeningPorts" xml:space="preserve">
     <value>待機ポート</value>
@@ -5123,34 +5123,34 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>mDNS Discovery</value>
   </data>
   <data name="MDNSDiscovery_Browse" xml:space="preserve">
-    <value>参照</value>
+    <value>検出</value>
   </data>
   <data name="MDNSDiscovery_Empty" xml:space="preserve">
-    <value>サービスが見つかりませんでした。デバイスは、選択したインターフェースのネットワーク上で自身のサービスを公開している必要があります。ファイアウォール、VPN、Wi-Fi クライアントの隔離機能などが、サービスの検出を妨げている可能性があります。</value>
+    <value>サービスが見つかりませんでした。デバイスは、選択したインターフェイスのネットワーク上で自身のサービスを公開している必要があります。ファイアウォール、VPN、Wi-Fi クライアントの隔離機能などが、サービスの検出を妨げている可能性があります。</value>
   </data>
   <data name="MDNSDiscovery_Failed" xml:space="preserve">
-    <value>サービス検出に失敗しました。ネットワークインターフェースを確認し、UDP ポート5353 が利用可能であること、およびファイアウォールで許可されていることを確認してください。</value>
+    <value>サービス検出に失敗しました。ネットワーク インターフェイスを確認し、UDP ポート 5353 が利用可能であること、およびファイアウォールで許可されていることを確認してください。</value>
   </data>
   <data name="MDNSDiscovery_InvalidServiceType" xml:space="preserve">
-    <value>* を入力し、_ipp._tcp などのサービスタイプやサービスタイププロファイルを「;」で区切って指定してください。</value>
+    <value>*、_ipp._tcp などのサービスタイプ、および/またはサービスタイプ プロファイルを「;」で区切って入力してください。</value>
   </data>
   <data name="MDNSDiscovery_NoInterface" xml:space="preserve">
-    <value>マルチキャストに対応したアクティブなネットワークインターフェースが見つかりませんでした。</value>
+    <value>マルチキャストに対応したアクティブなネットワーク インターフェイスが見つかりませんでした。</value>
   </data>
   <data name="MDNSDiscovery_Priority" xml:space="preserve">
     <value>SRV の優先順位</value>
   </data>
   <data name="MDNSDiscovery_ServiceType" xml:space="preserve">
-    <value>サービスの種類</value>
+    <value>サービスタイプ</value>
   </data>
   <data name="MDNSDiscovery_ServiceTypeHelp" xml:space="preserve">
-    <value>* を入力すると、広告されているすべてのサービスタイプ (一般的なプリンタ、スキャナ、Web、メディアのサービスタイプも検出されます) や、_ipp._tcp などのサービスタイプ、および / またはサービスタイプのプロファイル (例：プリンタ) を、「;」で区切って指定できます。プロファイルは設定で変更可能です。検出対象はローカルドメインに限定されます。</value>
+    <value>* を入力すると、アドバタイズされているすべてのサービスタイプを検出します (一般的なプリンター、スキャナー、Web、メディアのサービスタイプも照会します)。または、_ipp._tcp などのサービスタイプおよび/またはサービスタイプ プロファイル (例: プリンター) を「;」で区切って入力します。プロファイルは設定で変更できます。検出は local. ドメインに限定されます。</value>
   </data>
   <data name="MDNSDiscovery_TXTRecords" xml:space="preserve">
-    <value>TXT records</value>
+    <value>TXT レコード</value>
   </data>
   <data name="MDNSDiscovery_Weight" xml:space="preserve">
-    <value>SRV weight</value>
+    <value>SRV の重み</value>
   </data>
   <data name="MDNSDiscovery_NoRecords" xml:space="preserve">
     <value>DNS レコードは受信されませんでした。</value>
@@ -5165,7 +5165,7 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>{0} レコード</value>
   </data>
   <data name="MDNSDiscovery_RawRecords" xml:space="preserve">
-    <value>Raw DNS レコード</value>
+    <value>生の DNS レコード</value>
   </data>
   <data name="MDNSDiscovery_ServiceTypeProfiles" xml:space="preserve">
     <value>サービスタイププロファイル</value>
@@ -5291,10 +5291,10 @@ Cloudflareは、お客様のIPアドレスおよびネットワーク情報を�
     <value>Windows がインターネットアクセスが制限されていると報告しています (例 : サインインが必要なホットスポット/キャプティブポータル)。</value>
   </data>
   <data name="ConnectionCheckReason_InternetAccessReportedByWindows" xml:space="preserve">
-    <value>The ping or the public IP address check failed, but Windows reports internet access. ICMP or the API may be blocked by a firewall or only reachable via a proxy.</value>
+    <value>ping またはパブリック IP アドレスの確認に失敗しましたが、Windows はインターネット アクセスがあると報告しています。ICMP または API がファイアウォールでブロックされているか、プロキシ経由でのみ到達できる可能性があります。</value>
   </data>
   <data name="ConnectionCheckReason_InternetNotReachable" xml:space="preserve">
-    <value>The internet is not reachable (no reply to the ping of the public IP address, no answer from the public IP address API if enabled).</value>
+    <value>インターネットに到達できません (パブリック IP アドレスへの ping に応答がなく、有効な場合はパブリック IP アドレス API からも応答がありません)。</value>
   </data>
   <data name="ConnectionCheckReason_PublicIPAddressCheckDisabled" xml:space="preserve">
     <value>パブリック IP アドレスを要求していません (設定で無効になっています)。</value>
@@ -5332,7 +5332,7 @@ ip-api.com はあなたの IP アドレスと DNS サーバーの IP アドレ�
     <value>ダッシュボードにウィジェットを表示します。非表示のウィジェットは何もチェックしませんが、ステータスウィンドウは引き続きネットワーク接続をチェックします (例 : ネットワーク変更時、設定 &gt; ステータスを参照)。</value>
   </data>
   <data name="HelpMessage_ShowIPApiWidget" xml:space="preserve">
-    <value>ダッシュボードにウィジェットを表示します。チェックが有効な場合 (下記、ウェルカムダイアログ、またはウィジェットの「有効化」ボタン) にのみ ip-api.com へリクエストを送信し、それ以外の場合はリクエスト内容を表示します。非表示のウィジェットはリクエストを送信しません。</value>
+    <value>ダッシュボードにウィジェットを表示します。チェックが有効な場合 (下記、ウェルカムダイアログ、またはウィジェットの「有効にする」ボタン) にのみ ip-api.com へリクエストを送信し、それ以外の場合はリクエスト内容を表示します。非表示のウィジェットはリクエストを送信しません。</value>
   </data>
   <data name="NetworkConnectionWidgetAndStatusWindowUseTheseSettingsMessage" xml:space="preserve">
     <value>ネットワーク接続ウィジェットとステータスウィンドウは、ウィジェットが非表示の間も、これらの設定を使用してインターネットをチェックします。</value>
@@ -5347,14 +5347,14 @@ ip-api.com はあなたの IP アドレスと DNS サーバーの IP アドレ�
     <value>レイテンシをチェック</value>
   </data>
   <data name="HelpMessage_CheckLatency" xml:space="preserve">
-    <value>ダッシュボードが表示されている間のみ、数秒ごとにデフォルトゲートウェイとターゲットに ping を送信します (バックグラウンド、ウィンドウ最小化中、トレイ常駐中は行いません)。ターゲットは ping (ICMP エコー要求) を受信します。</value>
+    <value>ダッシュボードが表示されている間のみ、数秒ごとにデフォルトゲートウェイとターゲットに ping を送信します (バックグラウンド、ウィンドウ最小化中、通知領域への格納中は行いません)。ターゲットは ping (ICMP エコー要求) を受信します。</value>
   </data>
   <data name="HelpMessage_ShowLatencyWidget" xml:space="preserve">
-    <value>ダッシュボードにウィジェットを表示します。チェックが有効な場合 (下記、ウェルカムダイアログ、またはウィジェットの「有効化」ボタン) にのみデフォルトゲートウェイとターゲットに ping を送信し、それ以外の場合は ping 内容を表示します。非表示のウィジェットは何も送信しません。</value>
+    <value>ダッシュボードにウィジェットを表示します。チェックが有効な場合 (下記、ウェルカムダイアログ、またはウィジェットの「有効にする」ボタン) にのみデフォルトゲートウェイとターゲットに ping を送信し、それ以外の場合は ping 内容を表示します。非表示のウィジェットは何も送信しません。</value>
   </data>
   <data name="LatencyWidgetDisabledMessage" xml:space="preserve">
-    <value>Show the latency to your router and to targets on the internet or in your network (e.g. Cloudflare and Google), updated live while the dashboard is shown.
-The targets receive a ping (ICMP echo request) every few seconds.</value>
+    <value>ルーター、およびインターネット上またはネットワーク内のターゲット (例: Cloudflare や Google) までの遅延を表示し、ダッシュボードの表示中はリアルタイムで更新します。
+ターゲットには数秒ごとに ping (ICMP エコー要求) が送信されます。</value>
   </data>
   <data name="HelpMessage_LatencyInterval" xml:space="preserve">
     <value>ping の応答 (またはタイムアウト) から、そのターゲットへの次の ping までの時間。</value>
@@ -5380,9 +5380,9 @@ The targets receive a ping (ICMP echo request) every few seconds.</value>
 {0}</value>
   </data>
   <data name="HelpMessage_WelcomeCheckLatency" xml:space="preserve">
-    <value>Pings the default gateway and the targets of the latency widget every few seconds while the dashboard is shown. The targets receive a ping (ICMP echo request).
+    <value>ダッシュボードの表示中、デフォルト ゲートウェイと遅延ウィジェットのターゲットに数秒ごとに ping を送信します。ターゲットは ping (ICMP エコー要求) を受け取ります。
 
-Default targets: Cloudflare (1.1.1.1) and Google (8.8.8.8), can be changed in the settings.</value>
+既定のターゲット: Cloudflare (1.1.1.1) と Google (8.8.8.8)。設定で変更できます。</value>
   </data>
   <data name="LatencyTargetLimitReachedMessage" xml:space="preserve">
     <value>ターゲットの最大数 {0} に達しました。追加するにはターゲットを削除してください。</value>
@@ -5416,7 +5416,7 @@ ping とパブリック IP アドレスのチェックが無効な場合、Windo
     <value>チェックしていません : ping とパブリック IP アドレスのチェックは設定で無効になっています。</value>
   </data>
   <data name="HelpMessage_WelcomeCheckIPGeolocation" xml:space="preserve">
-    <value>パブリック IP アドレス (ダッシュボード) およびトレース (traceroute) のホップの位置情報とインターネットプロバイダーを ip-api.com から要求します。ip-api.com はこれらの IP アドレスを受信します (http、暗号化なし)。
+    <value>パブリック IP アドレス (ダッシュボード) およびトレース (トレースルート) のホップの位置情報とインターネットプロバイダーを ip-api.com から要求します。ip-api.com はこれらの IP アドレスを受信します (http、暗号化なし)。
 
 URL: http://ip-api.com/</value>
   </data>
@@ -5554,7 +5554,7 @@ Windows の設定 &gt; プライバシーとセキュリティ &gt; 位置情報
     <value>100～599 の範囲で有効なステータスコードを入力してください (例 : 200-299; 301)！</value>
   </data>
   <data name="HelpMessage_PingMonitorHTTPStatusCodes" xml:space="preserve">
-    <value>アップとみなす応答のステータスコードを「;」で区切って指定します (例 : 200-299; 301; 401)。「リダイレクトを追跡」が有効な場合、最終応答のステータスコードがチェックされます。</value>
+    <value>到達可能とみなす応答のステータスコードを「;」で区切って指定します (例 : 200-299; 301; 401)。「リダイレクトを追跡」が有効な場合、最終応答のステータスコードがチェックされます。</value>
   </data>
   <data name="HelpMessage_PingMonitorContentCheck" xml:space="preserve">
     <value>任意。応答のボディまたはヘッダー (「名前 : 値」) を大文字小文字を区別せずにテキスト検索します。例 : メンテナンス中にプロキシがステータス200で返すページに「Maintenance」が含まれていないこと。HEAD リクエストにはボディがないため、ヘッダーのみ検索できます。コンテンツをチェックしない場合はテキストを空のままにしてください。</value>
@@ -5581,7 +5581,7 @@ Windows の設定 &gt; プライバシーとセキュリティ &gt; 位置情報
     <value>プロキシサーバー経由の接続に失敗しました : {0}</value>
   </data>
   <data name="EnterValidUrls" xml:space="preserve">
-    <value>有効な http また はhttps の URL を入力してください (例 : https://borntoberoot.net/health)！</value>
+    <value>有効な http または https の URL を入力してください (例 : https://borntoberoot.net/health)！</value>
   </data>
   <data name="PortIsPartOfTheUrlMessage" xml:space="preserve">
     <value>ポートは URL の一部です (例 : https://borntoberoot.net:8443/health)！</value>
@@ -5593,7 +5593,7 @@ Windows の設定 &gt; プライバシーとセキュリティ &gt; 位置情報
     <value>ホストへの2回のpingの間隔 (100～15,000 ms)。ホストが多い場合、短い間隔では大量のパケットが送信されます (例 : 256 ホストを 100 msごと = 毎秒 2,560 ping)。1,000 ms以上を使用してください。</value>
   </data>
   <data name="HelpMessage_PingMonitorTCPTimeout" xml:space="preserve">
-    <value>チェックが損失とみなされるまでの接続待ち時間 (100～15,000 ms)。例 : ファイアウォールが接続要求をドロップした場合。閉じているポートは即座に応答します。</value>
+    <value>チェックが損失とみなされるまでの接続待ち時間 (100～15,000 ms)。例 : ファイアウォールが接続要求をドロップした場合。クローズ状態のポートは即座に応答します。</value>
   </data>
   <data name="HelpMessage_PingMonitorTCPWaitTime" xml:space="preserve">
     <value>ホストへの 2回の TCP チェックの間隔 (100～15,000 ms)。チェックごとに接続を開くため、頻繁な接続はセキュリティシステムにポートスキャンとして記録・ブロックされる可能性があります。他人のサーバーには 5,000 ms以上を使用してください。</value>
@@ -5626,7 +5626,7 @@ Windows の設定 &gt; プライバシーとセキュリティ &gt; 位置情報
     <value>TCP オプション</value>
   </data>
   <data name="HelpMessage_PingMonitorProfileUrl" xml:space="preserve">
-    <value>HTTP(S) チェックに使用 : プロファイルまたはそのグループのプロトコルが HTTP(S) の場合、またはプロトコルが設定されておらず Ping Monitor の入力が HTTP(S) の場合。</value>
+    <value>HTTP(S) チェックに使用 : プロファイルまたはそのグループのプロトコルが HTTP(S) の場合、またはプロトコルが設定されておらず Ping モニターの入力が HTTP(S) の場合。</value>
   </data>
   <data name="HelpMessage_TracerouteCheckIPGeolocation" xml:space="preserve">
     <value>すべてのパブリックホップの位置情報とインターネットプロバイダーを ip-api.com から要求します。ip-api.com はホップの IP アドレスを受信します (http、暗号化なし)。</value>
@@ -5713,7 +5713,7 @@ Windows の設定 &gt; プライバシーとセキュリティ &gt; 位置情報
     <value>{0} 件のエラー</value>
   </data>
   <data name="HelpMessage_DNSLookupGroupQueryType" xml:space="preserve">
-    <value>ホスト名を含むグループのプロファイルに使用するタイプ。IP アドレスを含むプロファイルは PTR で検索され、独自のタイプを持つプロファイルはそのタイプを維持します。</value>
+    <value>ホスト名を含むグループのプロファイルに使用するタイプ。IP アドレスを含むプロファイルは PTR でルックアップされ、独自のタイプを持つプロファイルはそのタイプを維持します。</value>
   </data>
   <data name="XOfXAnswered" xml:space="preserve">
     <value>{0}/{1} が応答</value>
@@ -5722,7 +5722,7 @@ Windows の設定 &gt; プライバシーとセキュリティ &gt; 位置情報
     <value>平均 {0} ms · 最大 {1} ms</value>
   </data>
   <data name="HelpMessage_DNSLookupChangesNotification" xml:space="preserve">
-    <value>検索が自動的に繰り返される場合 (「クエリ間隔」)のみ : 前回の検索からの変更 (新規または消失したレコード、例 : 伝播された変更済みDNSレコード) を含む、検索ごとに 1回の通知。</value>
+    <value>ルックアップが自動的に繰り返される場合 (「クエリ間隔」)のみ : 前回のルックアップからの変更 (新規または消失したレコード、例 : 伝播された変更済みDNSレコード) を含む、ルックアップごとに 1回の通知。</value>
   </data>
   <data name="AutomaticallyQueryEvery" xml:space="preserve">
     <value>クエリ間隔</value>
@@ -5740,7 +5740,7 @@ Windows の設定 &gt; プライバシーとセキュリティ &gt; 位置情報
     <value>変更あり</value>
   </data>
   <data name="OpenIn" xml:space="preserve">
-    <value>開く</value>
+    <value>次で開く</value>
   </data>
   <data name="UpdateAvailableVersionX" xml:space="preserve">
     <value>バージョン {0} が利用可能です。クリックでダウンロードページを開きます。</value>
@@ -5792,7 +5792,7 @@ Windows の設定 &gt; プライバシーとセキュリティ &gt; 位置情報
     <value>バックアップを復元しますか？</value>
   </data>
   <data name="RestoreBackupMessage" xml:space="preserve">
-    <value>設定は {0}（バージョン {1}）のバックアップで置き換えられ、アプリケーションが再起動されます。最初に現在の設定のバックアップが作成されます。</value>
+    <value>設定は {0} (バージョン {1})のバックアップで置き換えられ、アプリケーションが再起動されます。最初に現在の設定のバックアップが作成されます。</value>
   </data>
   <data name="SettingsCouldNotBeLoadedOrSavedMessage" xml:space="preserve">
     <value>設定ファイル「{0}」を読み込みまたは保存できませんでした :
@@ -5808,7 +5808,7 @@ Windows の設定 &gt; プライバシーとセキュリティ &gt; 位置情報
     <value>設定のカスタム場所を保存するローカル設定を読み取れませんでした。設定は既定の場所から読み込まれます。カスタム場所を使用している場合は、設定 &gt; 設定 で再度設定してください。</value>
   </data>
   <data name="DeleteBackupsX" xml:space="preserve">
-    <value>バックアップを削除（{0}）</value>
+    <value>バックアップを削除 ({0})</value>
   </data>
   <data name="FolderIsUsedForTheProfilesMessage" xml:space="preserve">
     <value>このフォルダーはプロファイルに使用されています。別のフォルダーを選択してください。</value>
