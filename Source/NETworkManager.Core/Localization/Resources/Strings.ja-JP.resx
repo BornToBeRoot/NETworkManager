@@ -5749,77 +5749,77 @@ Windows の設定 &gt; プライバシーとセキュリティ &gt; 位置情報
     <value>プレリリース版 {0} が利用可能です。クリックでダウンロードページを開きます。</value>
   </data>
   <data name="SettingsCannotBeUpgraded" xml:space="preserve">
-    <value>Settings can't be upgraded</value>
+    <value>設定をアップグレードできません</value>
   </data>
   <data name="SettingsCannotBeUpgradedMessage" xml:space="preserve">
-    <value>The settings are from version {0}. Settings of versions older than {1} can't be upgraded.
+    <value>設定はバージョン {0} のものです。{1} より古いバージョンの設定はアップグレードできません。
 
-To keep them, select No, start NETworkManager {1} once and then this version again.
+設定を保持するには「いいえ」を選択し、NETworkManager {1} を一度起動してから、このバージョンを再度起動してください。
 
-Reset the settings? A backup is kept. Otherwise the application is closed.</value>
+設定をリセットしますか？バックアップは保持されます。それ以外の場合はアプリケーションが閉じられます。</value>
   </data>
   <data name="SettingsRestored" xml:space="preserve">
-    <value>Settings restored</value>
+    <value>設定を復元しました</value>
   </data>
   <data name="SettingsRestoredFromBackupMessage" xml:space="preserve">
-    <value>The settings file could not be read. The settings were restored from the backup of {0}.</value>
+    <value>設定ファイルを読み取れませんでした。設定は {0} のバックアップから復元されました。</value>
   </data>
   <data name="FolderIsUsedForTheLocalSettingsMessage" xml:space="preserve">
-    <value>This folder is used for the local settings of the application. Select another folder.</value>
+    <value>このフォルダーはアプリケーションのローカル設定に使用されています。別のフォルダーを選択してください。</value>
   </data>
   <data name="Backups" xml:space="preserve">
-    <value>Backups</value>
+    <value>バックアップ</value>
   </data>
   <data name="CreateBackup" xml:space="preserve">
-    <value>Create backup</value>
+    <value>バックアップを作成</value>
   </data>
   <data name="OpenFolder" xml:space="preserve">
-    <value>Open folder</value>
+    <value>フォルダーを開く</value>
   </data>
   <data name="RestoreDots" xml:space="preserve">
-    <value>Restore...</value>
+    <value>復元...</value>
   </data>
   <data name="DeleteBackup" xml:space="preserve">
-    <value>Delete backup</value>
+    <value>バックアップを削除</value>
   </data>
   <data name="DeleteBackupMessage" xml:space="preserve">
-    <value>The selected backup will be deleted permanently.</value>
+    <value>選択したバックアップは完全に削除されます。</value>
   </data>
   <data name="DeleteBackupsMessage" xml:space="preserve">
-    <value>The selected backups will be deleted permanently.</value>
+    <value>選択したバックアップは完全に削除されます。</value>
   </data>
   <data name="RestoreBackupQuestion" xml:space="preserve">
-    <value>Restore backup?</value>
+    <value>バックアップを復元しますか？</value>
   </data>
   <data name="RestoreBackupMessage" xml:space="preserve">
-    <value>The settings are replaced by the backup of {0} (version {1}) and the application is restarted. A backup of the current settings is created first.</value>
+    <value>設定は {0}（バージョン {1}）のバックアップで置き換えられ、アプリケーションが再起動されます。最初に現在の設定のバックアップが作成されます。</value>
   </data>
   <data name="SettingsCouldNotBeLoadedOrSavedMessage" xml:space="preserve">
-    <value>The settings file "{0}" could not be loaded or saved:
+    <value>設定ファイル「{0}」を読み込みまたは保存できませんでした :
 
 {1}
 
-Check that the file and its folder are accessible (e.g. not opened by another program, not read-only) and start the application again. The application is closed.</value>
+ファイルとそのフォルダーにアクセスできること (例 : 別のプログラムで開かれていない、読み取り専用でない) を確認し、アプリケーションを再度起動してください。アプリケーションは閉じられます。</value>
   </data>
   <data name="LocalSettingsCouldNotBeRead" xml:space="preserve">
-    <value>Local settings could not be read</value>
+    <value>ローカル設定を読み取れませんでした</value>
   </data>
   <data name="LocalSettingsCouldNotBeReadMessage" xml:space="preserve">
-    <value>The local settings, which store a custom location of the settings, could not be read. The settings are loaded from the default location. If you use a custom location, set it again in Settings &gt; Settings.</value>
+    <value>設定のカスタム場所を保存するローカル設定を読み取れませんでした。設定は既定の場所から読み込まれます。カスタム場所を使用している場合は、設定 &gt; 設定 で再度設定してください。</value>
   </data>
   <data name="DeleteBackupsX" xml:space="preserve">
-    <value>Delete backups ({0})</value>
+    <value>バックアップを削除（{0}）</value>
   </data>
   <data name="FolderIsUsedForTheProfilesMessage" xml:space="preserve">
-    <value>This folder is used for the profiles. Select another folder.</value>
+    <value>このフォルダーはプロファイルに使用されています。別のフォルダーを選択してください。</value>
   </data>
   <data name="FolderIsUsedForTheSettingsMessage" xml:space="preserve">
-    <value>This folder is used for the settings. Select another folder.</value>
+    <value>このフォルダーは設定に使用されています。別のフォルダーを選択してください。</value>
   </data>
   <data name="SettingsLocationNotAvailable" xml:space="preserve">
-    <value>Settings location not available</value>
+    <value>設定の場所が利用できません</value>
   </data>
   <data name="SettingsLocationNotAvailableMessage" xml:space="preserve">
-    <value>The location of the settings "{0}" is not available (e.g. a network drive that is not connected, or a mapped drive when running as administrator). The settings in "{1}" are used until the next start.</value>
+    <value>設定の場所「{0}」が利用できません (例 : 接続されていないネットワークドライブ、または管理者として実行時のマップ済みドライブ)。次回起動まで「{1}」の設定が使用されます。</value>
   </data>
 </root>
