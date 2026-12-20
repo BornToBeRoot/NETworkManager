@@ -121,13 +121,13 @@
     <value>关于</value>
   </data>
   <data name="Accent" xml:space="preserve">
-    <value>强调</value>
+    <value>强调色</value>
   </data>
   <data name="AddEntry" xml:space="preserve">
-    <value>新增条目</value>
+    <value>添加条目</value>
   </data>
   <data name="AddProfile" xml:space="preserve">
-    <value>新增配置文件</value>
+    <value>添加配置文件</value>
   </data>
   <data name="AreYouSure" xml:space="preserve">
     <value>是否确定？</value>
@@ -157,7 +157,7 @@
     <value>过时</value>
   </data>
   <data name="NeighborState_Reachable" xml:space="preserve">
-    <value>可抵达</value>
+    <value>可达</value>
   </data>
   <data name="NeighborState_Permanent" xml:space="preserve">
     <value>永久</value>
@@ -166,7 +166,7 @@
     <value>认证</value>
   </data>
   <data name="Autostart" xml:space="preserve">
-    <value>自动开始</value>
+    <value>自动启动</value>
   </data>
   <data name="Calculator" xml:space="preserve">
     <value>计算器</value>
@@ -184,7 +184,7 @@
     <value>连接</value>
   </data>
   <data name="ConnectAs" xml:space="preserve">
-    <value>连接方式</value>
+    <value>连接身份</value>
   </data>
   <data name="CopyProfile" xml:space="preserve">
     <value>复制配置文件</value>
@@ -220,7 +220,7 @@
     <value>不分段</value>
   </data>
   <data name="Down" xml:space="preserve">
-    <value>下移</value>
+    <value>不可达</value>
   </data>
   <data name="EditGroup" xml:space="preserve">
     <value>编辑组</value>
@@ -238,7 +238,7 @@
     <value>筛选</value>
   </data>
   <data name="General" xml:space="preserve">
-    <value>全局</value>
+    <value>常规</value>
   </data>
   <data name="Headers" xml:space="preserve">
     <value>标头</value>
@@ -268,7 +268,7 @@
     <value>语言</value>
   </data>
   <data name="Libraries" xml:space="preserve">
-    <value>内容库</value>
+    <value>库</value>
   </data>
   <data name="License" xml:space="preserve">
     <value>许可证</value>
@@ -304,7 +304,7 @@
     <value>配置网络接口需要提升权限（管理员或“网络配置操作员”组成员）！</value>
   </data>
   <data name="NewTab" xml:space="preserve">
-    <value>新标签</value>
+    <value>新选项卡</value>
   </data>
   <data name="Next" xml:space="preserve">
     <value>下一步</value>
@@ -418,7 +418,7 @@
     <value>总是在托盘显示图标</value>
   </data>
   <data name="Attempts" xml:space="preserve">
-    <value>尝试</value>
+    <value>尝试次数</value>
   </data>
   <data name="AverageTime" xml:space="preserve">
     <value>平均时间</value>
@@ -427,7 +427,7 @@
     <value>广播</value>
   </data>
   <data name="Buffer" xml:space="preserve">
-    <value>缓冲</value>
+    <value>缓冲区</value>
   </data>
   <data name="Bytes" xml:space="preserve">
     <value>字节</value>
@@ -439,7 +439,7 @@
     <value>关闭</value>
   </data>
   <data name="DefaultGateway" xml:space="preserve">
-    <value>默认路由</value>
+    <value>默认网关</value>
   </data>
   <data name="Description" xml:space="preserve">
     <value>说明</value>
@@ -508,7 +508,7 @@
     <value>IPv4 地址已释放</value>
   </data>
   <data name="IPv4AddressRenewedSuccessfully" xml:space="preserve">
-    <value>IPv4 地址已释放</value>
+    <value>IPv4 地址已重新获取</value>
   </data>
   <data name="IPv6AddressReleasedAndRenewedSuccessfully" xml:space="preserve">
     <value>IPv6 地址已释放并重新获取</value>
@@ -517,28 +517,28 @@
     <value>IPv6 地址已释放</value>
   </data>
   <data name="IPv6AddressRenewedSuccessfully" xml:space="preserve">
-    <value>IPv6 地址已释放</value>
+    <value>IPv6 地址已重新获取</value>
   </data>
   <data name="IPv4DefaultGateway" xml:space="preserve">
-    <value>IPv4 默认路由</value>
+    <value>IPv4 默认网关</value>
   </data>
   <data name="IPv6" xml:space="preserve">
-    <value>IPv6 地址</value>
+    <value>IPv6</value>
   </data>
   <data name="IPv6Address" xml:space="preserve">
     <value>IPv6 地址</value>
   </data>
   <data name="IPv6AddressLinkLocal" xml:space="preserve">
-    <value>IPv6 链路地址</value>
+    <value>链路本地 IPv6 地址</value>
   </data>
   <data name="IPv6DefaultGateway" xml:space="preserve">
     <value>IPv6 默认网关</value>
   </data>
   <data name="Map" xml:space="preserve">
-    <value>映射</value>
+    <value>地图</value>
   </data>
   <data name="PlusXMore" xml:space="preserve">
-    <value>(+ {0}更多)</value>
+    <value>（还有 {0} 个）</value>
   </data>
   <data name="ScrollToZoomDragToPan" xml:space="preserve">
     <value>滚动 = 缩放，拖动 = 平移</value>
@@ -556,7 +556,7 @@
     <value>最小化主窗口而不是终止应用程序</value>
   </data>
   <data name="MinimizeToTrayInsteadOfTaskbar" xml:space="preserve">
-    <value>最小化到任务栏托盘</value>
+    <value>最小化到托盘而不是任务栏</value>
   </data>
   <data name="Minimum" xml:space="preserve">
     <value>最小值</value>
@@ -574,7 +574,7 @@
     <value>自动获取 IP 地址</value>
   </data>
   <data name="ObtainDNSServerAddressAutomatically" xml:space="preserve">
-    <value>自动获取 DNS</value>
+    <value>自动获取 DNS 服务器地址</value>
   </data>
   <data name="PacketLoss" xml:space="preserve">
     <value>丢包</value>
@@ -610,7 +610,7 @@
     <value>启动后最小化到托盘</value>
   </data>
   <data name="StartWithWindows" xml:space="preserve">
-    <value>开始菜单（当前用户）</value>
+    <value>随 Windows 启动（当前用户）</value>
   </data>
   <data name="SubnetMask" xml:space="preserve">
     <value>子网掩码</value>
@@ -658,28 +658,28 @@
     <value>添加</value>
   </data>
   <data name="AddATabToPerformADNSLookup" xml:space="preserve">
-    <value>添加一个 DNS 查询页...</value>
+    <value>添加一个 DNS 查询选项卡...</value>
   </data>
   <data name="AddATabToPerformANetworkScan" xml:space="preserve">
-    <value>添加一个网络扫描页...</value>
+    <value>添加一个网络扫描选项卡...</value>
   </data>
   <data name="AddATabToPerformAnSNMPAction" xml:space="preserve">
-    <value>添加一个 SNMP 动作页...</value>
+    <value>添加一个 SNMP 操作选项卡...</value>
   </data>
   <data name="AddATabToPerformAPortScan" xml:space="preserve">
-    <value>添加一个端口扫描页...</value>
+    <value>添加一个端口扫描选项卡...</value>
   </data>
   <data name="AddATabToPerformATrace" xml:space="preserve">
-    <value>添加一个路由追踪页...</value>
+    <value>添加一个路由跟踪选项卡...</value>
   </data>
   <data name="AddDNSSuffixToHostname" xml:space="preserve">
     <value>主机名后添加 DNS 后缀(主)</value>
   </data>
   <data name="AdditionalCommandLine" xml:space="preserve">
-    <value>附加到命令行</value>
+    <value>附加命令行</value>
   </data>
   <data name="AddProfileDots" xml:space="preserve">
-    <value>新增配置文件...</value>
+    <value>添加配置文件...</value>
   </data>
   <data name="AdjustScreenAutomatically" xml:space="preserve">
     <value>自动调整屏幕</value>
@@ -700,7 +700,7 @@
     <value>验证级别</value>
   </data>
   <data name="AutomaticallyUpdateEvery" xml:space="preserve">
-    <value>Update every</value>
+    <value>更新间隔</value>
   </data>
   <data name="Back" xml:space="preserve">
     <value>返回</value>
@@ -736,13 +736,13 @@
     <value>社区</value>
   </data>
   <data name="ConfigureThePathToPuTTYInTheSettingsDots" xml:space="preserve">
-    <value>配置 PuTTY 程序路径</value>
+    <value>请在设置中配置 PuTTY 的路径...</value>
   </data>
   <data name="ConfirmClose" xml:space="preserve">
-    <value>确认关闭...</value>
+    <value>确认关闭</value>
   </data>
   <data name="ConfirmCloseMessage" xml:space="preserve">
-    <value>您确定要关闭该应用吗？</value>
+    <value>确定要关闭应用程序吗？</value>
   </data>
   <data name="ConnectExternal" xml:space="preserve">
     <value>连接外部</value>
@@ -760,7 +760,7 @@
     <value>复制...</value>
   </data>
   <data name="ProfileEncryptionDisclaimer" xml:space="preserve">
-    <value>配置文件在磁盘上使用 AES 加密，密钥大小为 256 位，块大小为 128 位，采用 CBC 模式。加密密钥使用 Rfc2898DeriveBytes (PBKDF2) 从主密码中提取，迭代次数为 1,000,000 次。运行时，一旦加载配置文件，密码就会以 SecureString 的形式存储。对于某些函数，密码必须转换为普通字符串，并在内存中保持未加密状态，直到垃圾回收器将其清理干净。
+    <value>配置文件在磁盘上使用 AES 加密，密钥大小为 256 位，块大小为 128 位，采用 CBC 模式。加密密钥使用 Rfc2898DeriveBytes (PBKDF2) 从主密码中提取，迭代次数为 1,000,000 次。运行时，一旦加载配置文件，密码就会以 SecureString 的形式存储。对于某些功能，密码必须转换为普通字符串，并在内存中保持未加密状态，直到垃圾回收器将其清理干净。
 
 启用加密前，请先备份一份配置文件！</value>
   </data>
@@ -768,7 +768,7 @@
     <value>自定义</value>
   </data>
   <data name="CustomScreenSize" xml:space="preserve">
-    <value>自定义屏幕大小...</value>
+    <value>自定义屏幕大小：</value>
   </data>
   <data name="DataHasBeenUpdated" xml:space="preserve">
     <value>数据已更新！</value>
@@ -798,7 +798,7 @@
     <value>所选配置文件将被永久删除。</value>
   </data>
   <data name="DNSAutoconfiguration" xml:space="preserve">
-    <value>DNS 配置</value>
+    <value>DNS 自动配置</value>
   </data>
   <data name="DNSServer" xml:space="preserve">
     <value>DNS 服务器</value>
@@ -807,10 +807,10 @@
     <value>域名</value>
   </data>
   <data name="Duration" xml:space="preserve">
-    <value>延迟</value>
+    <value>持续时间</value>
   </data>
   <data name="EditDots" xml:space="preserve">
-    <value>编辑</value>
+    <value>编辑...</value>
   </data>
   <data name="Enable" xml:space="preserve">
     <value>启用</value>
@@ -822,7 +822,7 @@
     <value>输入子网进行计算…</value>
   </data>
   <data name="EnterSubnetAndANewSubnetmaskToCreateSubnets" xml:space="preserve">
-    <value>输入子网和子网掩码以创建子网</value>
+    <value>输入子网和新的子网掩码以创建子网...</value>
   </data>
   <data name="ErrorCheckingApiGithubComVerifyYourNetworkConnection" xml:space="preserve">
     <value>无法连接到“api.github.com”，请检查网络连接！</value>
@@ -837,7 +837,7 @@
     <value>固定屏幕大小：</value>
   </data>
   <data name="Found" xml:space="preserve">
-    <value>查找</value>
+    <value>已找到</value>
   </data>
   <data name="Group" xml:space="preserve">
     <value>组</value>
@@ -888,7 +888,7 @@
     <value>多实例</value>
   </data>
   <data name="NewConnectionDots" xml:space="preserve">
-    <value>创建新连接</value>
+    <value>创建新连接...</value>
   </data>
   <data name="NoDNSRecordFoundCheckYourInputAndSettings" xml:space="preserve">
     <value>没有找到“{0}”对应的DNS记录！请检查你的输入和设置。</value>
@@ -900,7 +900,7 @@
     <value>未找到任何端口。请检查你的输入！</value>
   </data>
   <data name="NoProfilesFoundCreateOne" xml:space="preserve">
-    <value>当前没有任何配置！
+    <value>未找到配置文件！
 创建一个...</value>
   </data>
   <data name="NothingFound" xml:space="preserve">
@@ -910,7 +910,7 @@
     <value>无可用更新！</value>
   </data>
   <data name="NoVendorFoundCheckYourInput" xml:space="preserve">
-    <value>找不到供应商。检查你的输入！</value>
+    <value>找不到供应商。请检查你的输入！</value>
   </data>
   <data name="NumberOfStoredEntries" xml:space="preserve">
     <value>存储的条目数</value>
@@ -919,7 +919,7 @@
     <value>OID</value>
   </data>
   <data name="OnlyCsvFilesAllowed" xml:space="preserve">
-    <value>仅允许上传 CSV 文件！</value>
+    <value>仅允许 CSV 文件！</value>
   </data>
   <data name="RemoteDesktopKeyboardHookMode_OnTheRemoteComputer" xml:space="preserve">
     <value>在远程计算机上</value>
@@ -931,7 +931,7 @@
     <value>打开</value>
   </data>
   <data name="OpenPorts" xml:space="preserve">
-    <value>Open ports</value>
+    <value>开放端口</value>
   </data>
   <data name="OpenLicense" xml:space="preserve">
     <value>打开许可证</value>
@@ -949,7 +949,7 @@
     <value>密码</value>
   </data>
   <data name="PasswordsDoNotMatch" xml:space="preserve">
-    <value>密码不正确！</value>
+    <value>密码不匹配！</value>
   </data>
   <data name="Path" xml:space="preserve">
     <value>路径</value>
@@ -958,7 +958,7 @@
     <value>端口</value>
   </data>
   <data name="Priv" xml:space="preserve">
-    <value>私有</value>
+    <value>Priv</value>
   </data>
   <data name="Profile" xml:space="preserve">
     <value>配置文件</value>
@@ -967,7 +967,7 @@
     <value>协议</value>
   </data>
   <data name="PuTTYProcessHasEnded" xml:space="preserve">
-    <value>PuTTY  进程已终止！</value>
+    <value>PuTTY 进程已终止！</value>
   </data>
   <data name="RAW" xml:space="preserve">
     <value>原始</value>
@@ -1097,10 +1097,10 @@
     <value>未知错误！</value>
   </data>
   <data name="UntrayBringWindowToForeground" xml:space="preserve">
-    <value>打开托盘/将窗口放到前台</value>
+    <value>从托盘还原/将窗口置于前台</value>
   </data>
   <data name="Up" xml:space="preserve">
-    <value>上移</value>
+    <value>可达</value>
   </data>
   <data name="URL" xml:space="preserve">
     <value>URL</value>
@@ -1139,10 +1139,10 @@
     <value>无法用给定的密码解密配置文件。</value>
   </data>
   <data name="AddDots" xml:space="preserve">
-    <value>添加</value>
+    <value>添加...</value>
   </data>
   <data name="AddEntryDots" xml:space="preserve">
-    <value>添加记录</value>
+    <value>添加条目...</value>
   </data>
   <data name="Calculate" xml:space="preserve">
     <value>计算</value>
@@ -1154,41 +1154,41 @@
     <value>更改</value>
   </data>
   <data name="SinceLastScan" xml:space="preserve">
-    <value>Since last scan</value>
+    <value>自上次扫描</value>
     <comment>Column header (IP Scanner, Port Scanner): what changed since the last scan, e.g. "New", "Gone".</comment>
   </data>
   <data name="HostChange_New" xml:space="preserve">
-    <value>New</value>
+    <value>新增</value>
   </data>
   <data name="HostChange_Gone" xml:space="preserve">
-    <value>Gone</value>
+    <value>消失</value>
   </data>
   <data name="HostChange_MACChanged" xml:space="preserve">
-    <value>MAC changed</value>
+    <value>MAC 已更改</value>
   </data>
   <data name="XNew" xml:space="preserve">
-    <value>{0} New</value>
+    <value>新增：{0}</value>
   </data>
   <data name="XGone" xml:space="preserve">
-    <value>{0} Gone</value>
+    <value>消失：{0}</value>
   </data>
   <data name="XMACChanged" xml:space="preserve">
-    <value>{0} MAC changed</value>
+    <value>MAC 已更改：{0}</value>
   </data>
   <data name="PreviousMACAddressX" xml:space="preserve">
-    <value>Previous MAC address: {0}</value>
+    <value>之前的 MAC 地址：{0}</value>
   </data>
   <data name="PortChange_Opened" xml:space="preserve">
-    <value>Now open</value>
+    <value>现已开放</value>
   </data>
   <data name="PortChange_Closed" xml:space="preserve">
-    <value>No longer open</value>
+    <value>不再开放</value>
   </data>
   <data name="XNowOpen" xml:space="preserve">
-    <value>{0} Now open</value>
+    <value>现已开放：{0}</value>
   </data>
   <data name="XNoLongerOpen" xml:space="preserve">
-    <value>{0} No longer open</value>
+    <value>不再开放：{0}</value>
   </data>
   <data name="ChangeMasterPasswordDots" xml:space="preserve">
     <value>更改主密码...</value>
@@ -1212,7 +1212,7 @@
     <value>删除</value>
   </data>
   <data name="DeleteTable" xml:space="preserve">
-    <value>删除表单</value>
+    <value>删除表</value>
   </data>
   <data name="EnterLocationDots" xml:space="preserve">
     <value>输入位置...</value>
@@ -1224,28 +1224,28 @@
     <value>已刷新 DNS 缓存</value>
   </data>
   <data name="HelpMessage_ParameterHelp" xml:space="preserve">
-    <value>查看此对话框。</value>
+    <value>显示此对话框。</value>
   </data>
   <data name="HelpMessage_ParameterResetSettings" xml:space="preserve">
     <value>重置所有应用程序设置。</value>
   </data>
   <data name="HelpMessage_RDPAuthenticationLevel" xml:space="preserve">
-    <value>[0]如果服务器身份验证失败，请在没有警告的情况下连接到计算机。
-[1] 如果服务器身份验证失败，请不要建立连接。
+    <value>[0] 如果服务器身份验证失败，则在不发出警告的情况下连接到计算机。
+[1] 如果服务器身份验证失败，则不建立连接。
 [2] 如果服务器身份验证失败，则显示警告并允许我连接或拒绝连接。
 [3] 未指定身份验证要求。</value>
   </data>
   <data name="HelpMessage_Tags" xml:space="preserve">
-    <value>标签帮助您按照主题/项目组织概要文件/概要文件。多个标签可以用";"隔开。通过标签“tag=xxx”进行搜索。</value>
+    <value>标签可帮助你按主题/项目组织配置文件。多个标签可以用“;”分隔。通过标签“tag=xxx”进行搜索。</value>
   </data>
   <data name="TimeUnit_Hour" xml:space="preserve">
-    <value>小时(H)</value>
+    <value>小时</value>
   </data>
   <data name="TimeUnit_Minute" xml:space="preserve">
-    <value>分钟(M)</value>
+    <value>分钟</value>
   </data>
   <data name="NetworkConnectionsDots" xml:space="preserve">
-    <value>网络连接</value>
+    <value>网络连接...</value>
   </data>
   <data name="NotChanged" xml:space="preserve">
     <value>（未更改）</value>
@@ -1287,7 +1287,7 @@
     <value>搜索...</value>
   </data>
   <data name="TimeUnit_Second" xml:space="preserve">
-    <value>秒(s)</value>
+    <value>秒</value>
   </data>
   <data name="Send" xml:space="preserve">
     <value>发送</value>
@@ -1308,10 +1308,10 @@
     <value>输入有效的 IP 范围！</value>
   </data>
   <data name="EnterValidIPv4Address" xml:space="preserve">
-    <value>輸入有效的 IPv4 地址！</value>
+    <value>请输入有效的 IPv4 地址！</value>
   </data>
   <data name="EnterValidMACAddress" xml:space="preserve">
-    <value>输入有效的 MAC 位址（例如：00:F1:23:AB:F2:35）！</value>
+    <value>请输入有效的 MAC 地址（例如：00:F1:23:AB:F2:35）！</value>
   </data>
   <data name="EnterValidPort" xml:space="preserve">
     <value>输入有效端口（1-65535）！</value>
@@ -1338,7 +1338,7 @@
     <value>外观</value>
   </data>
   <data name="Applications" xml:space="preserve">
-    <value>应用</value>
+    <value>应用程序</value>
   </data>
   <data name="Theme_Dark" xml:space="preserve">
     <value>深色</value>
@@ -1359,7 +1359,7 @@
     <value>输入有效主机（多个主机不能以“;”结尾）！</value>
   </data>
   <data name="EnterValidIPAddress" xml:space="preserve">
-    <value>输入有效的IPv4地址！</value>
+    <value>请输入有效的 IP 地址！</value>
   </data>
   <data name="EnterValidNumber" xml:space="preserve">
     <value>输入有效数字！</value>
@@ -1368,7 +1368,7 @@
     <value>输入有效的 OID！</value>
   </data>
   <data name="EnterValidPortOrPortProfile" xml:space="preserve">
-    <value>Enter a valid port (1 - 65535) or port profile!</value>
+    <value>请输入有效的端口（1 - 65535）或端口配置文件！</value>
   </data>
   <data name="EnterValidPortOrPortRange" xml:space="preserve">
     <value>输入有效的端口或端口范围（1 - 65535）！</value>
@@ -1377,7 +1377,7 @@
     <value>输入有效的子网（例如：192.168.178.133/26）！</value>
   </data>
   <data name="EnterValidWebsiteUri" xml:space="preserve">
-    <value>输入有效的网址（例如  https://example.com/index.html)</value>
+    <value>请输入有效的网址，例如 https://example.com/index.html</value>
   </data>
   <data name="Green" xml:space="preserve">
     <value>绿色</value>
@@ -1395,10 +1395,10 @@
     <value>目标端口无法访问。</value>
   </data>
   <data name="IPStatus_DestinationProtocolUnreachable" xml:space="preserve">
-    <value>Destination protocol unreachable.</value>
+    <value>目标协议不可达。</value>
   </data>
   <data name="IPStatus_DestinationUnreachable" xml:space="preserve">
-    <value>Destination unreachable.</value>
+    <value>目标不可达。</value>
   </data>
   <data name="IPStatus_Success" xml:space="preserve">
     <value>成功</value>
@@ -1413,7 +1413,7 @@
     <value>亮绿色</value>
   </data>
   <data name="Live" xml:space="preserve">
-    <value>Live</value>
+    <value>实时</value>
   </data>
   <data name="OnlyNumbersCanBeEntered" xml:space="preserve">
     <value>只能输入数字！</value>
@@ -1479,10 +1479,10 @@
     <value>许可协商失败。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LicensingTimeout" xml:space="preserve">
-    <value>许可暂停。</value>
+    <value>许可超时。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LocalNotError" xml:space="preserve">
-    <value>当地断开连接。</value>
+    <value>本地断开连接。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_NoInfo" xml:space="preserve">
     <value>无可用信息。</value>
@@ -1500,7 +1500,7 @@
     <value>用户主动断开连接。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ServerCertificateUnpackErr" xml:space="preserve">
-    <value>无法识别服务器证书。</value>
+    <value>无法解包服务器证书。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_SocketConnectFailed" xml:space="preserve">
     <value>Windows 套接字连接失败。</value>
@@ -1527,14 +1527,13 @@
     <value>该策略不支持将凭据委派给目标服务器。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_SslErrFreshCredRequiredByServer" xml:space="preserve">
-    <value>服务器身份验证策略不允许使用已保存凭据的连接请求。
-用户必须输入新凭据。</value>
+    <value>服务器身份验证策略不允许使用已保存凭据的连接请求。用户必须输入新凭据。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_SslErrLogonFailure" xml:space="preserve">
     <value>登录失败。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_SslErrNoAuthenticatingAuthority" xml:space="preserve">
-    <value>无法联系到权威机构进行认证。认证方的域名可能是错误的，域名可能是无法联系的，或者可能出现了信任关系失败。</value>
+    <value>无法联系任何颁发机构进行身份验证。身份验证方的域名可能有误，域可能无法访问，或者可能存在信任关系故障。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_SslErrNoSuchUser" xml:space="preserve">
     <value>没有此账户。</value>
@@ -1546,10 +1545,10 @@
     <value>首次登录前必须更改用户密码。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_SslErrPolicyNTLMOnly" xml:space="preserve">
-    <value>除非实现了相互认证，否则不允许将凭证委托给目标服务器。</value>
+    <value>除非实现了相互身份验证，否则不允许将凭据委派给目标服务器。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_SslErrSmartcardCardBlocked" xml:space="preserve">
-    <value>智能卡已禁用。</value>
+    <value>智能卡已被锁定。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_SslErrSmartcardWrongPIN" xml:space="preserve">
     <value>向智能卡提供了错误的 PIN。</value>
@@ -1570,19 +1569,19 @@
     <value>铁灰色</value>
   </data>
   <data name="TcpState_Closed" xml:space="preserve">
-    <value>已关闭</value>
+    <value>Closed</value>
   </data>
   <data name="TcpState_CloseWait" xml:space="preserve">
     <value>CloseWait</value>
   </data>
   <data name="TcpState_Closing" xml:space="preserve">
-    <value>正在关闭</value>
+    <value>Closing</value>
   </data>
   <data name="TcpState_DeleteTcb" xml:space="preserve">
     <value>DeleteTcb</value>
   </data>
   <data name="TcpState_Established" xml:space="preserve">
-    <value>已建立</value>
+    <value>Established</value>
   </data>
   <data name="TcpState_FinWait1" xml:space="preserve">
     <value>FinWait1</value>
@@ -1621,13 +1620,13 @@
     <value>已关闭</value>
   </data>
   <data name="PortState_Open" xml:space="preserve">
-    <value>打开</value>
+    <value>开放</value>
   </data>
   <data name="Whois" xml:space="preserve">
     <value>Whois</value>
   </data>
   <data name="AddATabToQueryWhois" xml:space="preserve">
-    <value>添加 whois 查询页...</value>
+    <value>添加选项卡以查询 Whois...</value>
   </data>
   <data name="EnterValidDomain" xml:space="preserve">
     <value>输入有效的域名（例如“example.com”）！</value>
@@ -1666,16 +1665,16 @@
     <value>TigerVNC</value>
   </data>
   <data name="ConfigureThePathToTigerVNCInTheSettingsDots" xml:space="preserve">
-    <value>配置 TigerVNC 程序路径</value>
+    <value>在设置中配置 TigerVNC 的路径...</value>
   </data>
   <data name="TigerVNCProcessHasEnded" xml:space="preserve">
-    <value>TigerVNC  进程已终止！</value>
+    <value>TigerVNC 进程已终止！</value>
   </data>
   <data name="ConnectingDots" xml:space="preserve">
     <value>正在连接...</value>
   </data>
   <data name="ResolveMACAddressAndVendor" xml:space="preserve">
-    <value>解析  MAC 地址和供应商</value>
+    <value>解析 MAC 地址和供应商</value>
   </data>
   <data name="Note" xml:space="preserve">
     <value>注意事项</value>
@@ -1705,8 +1704,7 @@
     <value>已选</value>
   </data>
   <data name="AnErrorOccurredWhileExportingTheData" xml:space="preserve">
-    <value>导出数据时发生错误。
-有关详细信息，请参阅：</value>
+    <value>导出数据时发生错误。有关详细信息，请参阅错误消息：</value>
   </data>
   <data name="Design" xml:space="preserve">
     <value>设计</value>
@@ -1718,7 +1716,7 @@
     <value>宽子网</value>
   </data>
   <data name="AddIPv4AddressDots" xml:space="preserve">
-    <value>添加 IPv4 地址</value>
+    <value>添加 IPv4 地址...</value>
   </data>
   <data name="AddIPv4Address" xml:space="preserve">
     <value>添加 IPv4 地址</value>
@@ -1730,7 +1728,7 @@
     <value>最大并发端口线程</value>
   </data>
   <data name="MaxWindowsThreads" xml:space="preserve">
-    <value>Max. concurrent Windows host information threads</value>
+    <value>Windows 主机信息的最大并发线程数</value>
   </data>
   <data name="PowerShell" xml:space="preserve">
     <value>PowerShell</value>
@@ -1739,7 +1737,7 @@
     <value>在设置中配置 PowerShell 的路径…</value>
   </data>
   <data name="PowerShellProcessHasEnded" xml:space="preserve">
-    <value>PowerShell  进程已终止！</value>
+    <value>PowerShell 进程已终止！</value>
   </data>
   <data name="ExecutionPolicy" xml:space="preserve">
     <value>执行策略</value>
@@ -1794,7 +1792,7 @@
     <value>仪表盘</value>
   </data>
   <data name="AllSettingsCanBeChangedLaterInTheSettings" xml:space="preserve">
-    <value>以后可以在程序设置中更改所有设置值</value>
+    <value>以后可以在设置中更改所有设置！</value>
   </data>
   <data name="CheckPublicIPAddress" xml:space="preserve">
     <value>检查公网 IP 地址</value>
@@ -1810,14 +1808,14 @@
 URL: https://api.github.com/</value>
   </data>
   <data name="HelpMessage_CheckPublicIPAddress" xml:space="preserve">
-    <value>Requests your public IP address with every check of the network connection (dashboard and status window) to show it and to see if the internet is reachable. The service receives your IP address.
+    <value>每次检查网络连接（仪表盘和状态窗口）时都会请求你的公网 IP 地址，以便显示该地址并检查互联网是否可达。该服务会收到你的 IP 地址。
 
-Default: ipify.org (https://api.ipify.org and https://api6.ipify.org), can be changed in the settings.
+默认：ipify.org (https://api.ipify.org 和 https://api6.ipify.org)，可在设置中更改。
 
-If the ping and the public IP address check are disabled, only the internet connectivity reported by Windows is used.</value>
+如果禁用了 Ping 和公网 IP 地址检查，则仅使用 Windows 报告的互联网连接状态。</value>
   </data>
   <data name="Privacy" xml:space="preserve">
-    <value>隐私政策</value>
+    <value>隐私</value>
   </data>
   <data name="Welcome" xml:space="preserve">
     <value>欢迎</value>
@@ -1841,10 +1839,10 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>计算机</value>
   </data>
   <data name="GatewayRouter" xml:space="preserve">
-    <value>网关/路由</value>
+    <value>网关/路由器</value>
   </data>
   <data name="Internet" xml:space="preserve">
-    <value>Internet</value>
+    <value>互联网</value>
   </data>
   <data name="CouldNotDetectLocalIPAddressMessage" xml:space="preserve">
     <value>无法检测本地 IP 地址！</value>
@@ -1853,7 +1851,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>使用自定义 IPv4 地址 API</value>
   </data>
   <data name="HelpMessage_CustomPublicIPv4AddressAPI" xml:space="preserve">
-    <value>URL to a web service that can be reached via http or https and returns an IPv4 address e.g., "xx.xx.xx.xx" as response (plain text, or a JSON object with the address as a string value).</value>
+    <value>可通过 http 或 https 访问的 Web 服务的 URL，该服务返回 IPv4 地址（例如“xx.xx.xx.xx”）作为响应（纯文本，或以字符串值包含该地址的 JSON 对象）。</value>
   </data>
   <data name="CouldNotConnectToXXXMessage" xml:space="preserve">
     <value>不能连接到“{0}”！</value>
@@ -1877,10 +1875,10 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>桌面背景</value>
   </data>
   <data name="DesktopComposition" xml:space="preserve">
-    <value>桌面组</value>
+    <value>桌面组合</value>
   </data>
   <data name="Experience" xml:space="preserve">
-    <value>经验</value>
+    <value>体验</value>
   </data>
   <data name="FontSmoothing" xml:space="preserve">
     <value>平滑字体</value>
@@ -1940,10 +1938,10 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>远程音频录制</value>
   </data>
   <data name="RemoteDesktopAudioCaptureRedirectionMode_DoNotRecord" xml:space="preserve">
-    <value>不要记录</value>
+    <value>不录制</value>
   </data>
   <data name="RemoteDesktopAudioCaptureRedirectionMode_RecordFromThisComputer" xml:space="preserve">
-    <value>从这台计算机上记录</value>
+    <value>从此计算机录制</value>
   </data>
   <data name="RemoteDesktopAudioRedirectionMode_DoNotPlay" xml:space="preserve">
     <value>不要播放</value>
@@ -1976,19 +1974,19 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>程序</value>
   </data>
   <data name="Private" xml:space="preserve">
-    <value>私密</value>
+    <value>专用</value>
   </data>
   <data name="Public" xml:space="preserve">
-    <value>公开</value>
+    <value>公用</value>
   </data>
   <data name="DeleteCustomCommandMessage" xml:space="preserve">
     <value>所选自定义命令将被永久删除。</value>
   </data>
   <data name="DeleteCustomCommands" xml:space="preserve">
-    <value>Delete custom commands</value>
+    <value>删除自定义命令</value>
   </data>
   <data name="DeleteCustomCommandsMessage" xml:space="preserve">
-    <value>The selected custom commands will be deleted permanently.</value>
+    <value>所选自定义命令将被永久删除。</value>
   </data>
   <data name="Restart" xml:space="preserve">
     <value>重启</value>
@@ -2048,13 +2046,13 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>网络</value>
   </data>
   <data name="SearchingForNetworksDots" xml:space="preserve">
-    <value>正在搜索网络</value>
+    <value>正在搜索网络...</value>
   </data>
   <data name="NoWiFiAdaptersFound" xml:space="preserve">
     <value>未找到任何无线网络适配器！</value>
   </data>
   <data name="SearchingWiFiAdaptersDots" xml:space="preserve">
-    <value>搜索WiFi适配器</value>
+    <value>正在搜索 WiFi 适配器...</value>
   </data>
   <data name="NoWiFiNetworksFound" xml:space="preserve">
     <value>未检测到任何无线网络！</value>
@@ -2066,7 +2064,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>信道</value>
   </data>
   <data name="ChannelWidth" xml:space="preserve">
-    <value>通道宽度</value>
+    <value>信道宽度</value>
   </data>
   <data name="GHz2dot4" xml:space="preserve">
     <value>2.4 GHz</value>
@@ -2084,7 +2082,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>网络用量</value>
   </data>
   <data name="Retries" xml:space="preserve">
-    <value>重试</value>
+    <value>重试次数</value>
   </data>
   <data name="UseOnlyTCP" xml:space="preserve">
     <value>只使用TCP</value>
@@ -2096,7 +2094,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>域名</value>
   </data>
   <data name="TimeoutS" xml:space="preserve">
-    <value>超时</value>
+    <value>超时（秒）</value>
   </data>
   <data name="ReportIssueOrCreateFeatureRequest" xml:space="preserve">
     <value>报告一个问题或创建一个功能请求.</value>
@@ -2114,7 +2112,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>网络类型</value>
   </data>
   <data name="PhyKind" xml:space="preserve">
-    <value>种类</value>
+    <value>Phy 类型</value>
   </data>
   <data name="Uptime" xml:space="preserve">
     <value>正常运行时间</value>
@@ -2135,10 +2133,10 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>已暂停</value>
   </data>
   <data name="Resume" xml:space="preserve">
-    <value>恢复</value>
+    <value>继续</value>
   </data>
   <data name="CouldNotResolveIPAddressFor" xml:space="preserve">
-    <value>无法解析主机名ip地址："{0}"</value>
+    <value>无法解析以下主机的 IP 地址：“{0}”</value>
   </data>
   <data name="PingMonitorNotification" xml:space="preserve">
     <value>通知</value>
@@ -2153,13 +2151,13 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>成功阈值</value>
   </data>
   <data name="HelpMessage_NotificationSuccessThreshold" xml:space="preserve">
-    <value>Number of consecutive successful pings required before a host is shown as up (status icon, group counters) and a "Host is up" notification is shown. Higher values reduce noise from flapping hosts.</value>
+    <value>主机显示为可达（状态图标、组计数器）并显示“主机可达”通知之前所需的连续成功 Ping 次数。较高的值可减少状态频繁变化的主机带来的干扰。</value>
   </data>
   <data name="NotificationFailureThreshold" xml:space="preserve">
     <value>失败阈值</value>
   </data>
   <data name="HelpMessage_NotificationFailureThreshold" xml:space="preserve">
-    <value>Number of consecutive failed pings (timeouts) required before a host is shown as down (status icon, group counters) and a "Host is down" notification is shown. Higher values reduce noise from flapping hosts.</value>
+    <value>主机显示为不可达（状态图标、组计数器）并显示“主机不可达”通知之前所需的连续失败 Ping（超时）次数。较高的值可减少状态频繁变化的主机带来的干扰。</value>
   </data>
   <data name="NotificationDurationInSeconds" xml:space="preserve">
     <value>显示持续时间（秒）</value>
@@ -2189,7 +2187,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>启用加密...</value>
   </data>
   <data name="EncryptionDots" xml:space="preserve">
-    <value>加密</value>
+    <value>加密...</value>
   </data>
   <data name="ProfileNameAlreadyExists" xml:space="preserve">
     <value>配置文件名称已经存在!</value>
@@ -2210,7 +2208,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>LLDP / CDP</value>
   </data>
   <data name="RestartAsAdmin" xml:space="preserve">
-    <value>以管理员身份启动</value>
+    <value>以管理员身份重启</value>
   </data>
   <data name="NetworkPacketsCaptureAdminMessage" xml:space="preserve">
     <value>分析网络数据包需要提升权限！</value>
@@ -2234,13 +2232,13 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>捕获网络数据包以查看LLDP或CDP信息!</value>
   </data>
   <data name="NoLLDPOrCDPPacketsReceived" xml:space="preserve">
-    <value>No LLDP or CDP packets received!</value>
+    <value>未收到 LLDP 或 CDP 数据包！</value>
   </data>
   <data name="CapturingNetworkPackagesDots" xml:space="preserve">
-    <value>捕获网络包...</value>
+    <value>正在捕获网络数据包...</value>
   </data>
   <data name="LLDPCDPCapture" xml:space="preserve">
-    <value>LLDP / CDP Capture</value>
+    <value>LLDP / CDP 捕获</value>
   </data>
   <data name="LLDPCDPProtocol_Cdp" xml:space="preserve">
     <value>CDP</value>
@@ -2252,7 +2250,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>LLDP / CDP</value>
   </data>
   <data name="XXSecondsRemainingDots" xml:space="preserve">
-    <value>{0} 秒剩余...</value>
+    <value>剩余 {0} 秒...</value>
   </data>
   <data name="Help" xml:space="preserve">
     <value>帮助</value>
@@ -2288,13 +2286,13 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>仪表盘</value>
   </data>
   <data name="ApplicationName_LLDPCDPCapture" xml:space="preserve">
-    <value>LLDP / CDP Capture</value>
+    <value>LLDP / CDP 捕获</value>
   </data>
   <data name="ApplicationName_DNSLookup" xml:space="preserve">
     <value>DNS 查询</value>
   </data>
   <data name="ApplicationName_HTTPHeaders" xml:space="preserve">
-    <value>HTTP 头</value>
+    <value>HTTP 标头</value>
   </data>
   <data name="ApplicationName_IPScanner" xml:space="preserve">
     <value>IP 扫描器</value>
@@ -2318,7 +2316,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>端口扫描器</value>
   </data>
   <data name="ApplicationName_PowerShell" xml:space="preserve">
-    <value>命令行</value>
+    <value>PowerShell</value>
   </data>
   <data name="ApplicationName_PuTTY" xml:space="preserve">
     <value>PuTTY</value>
@@ -2423,7 +2421,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>常规</value>
   </data>
   <data name="SettingsGroup_Application" xml:space="preserve">
-    <value>应用</value>
+    <value>应用程序</value>
   </data>
   <data name="SettingsGroup_General" xml:space="preserve">
     <value>常规</value>
@@ -2489,7 +2487,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>SSH 和原始日志</value>
   </data>
   <data name="EnterValidFileName" xml:space="preserve">
-    <value>输入一个有效的文件名!</value>
+    <value>请输入有效的文件名！</value>
   </data>
   <data name="Lost" xml:space="preserve">
     <value>丢失</value>
@@ -2522,10 +2520,10 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>选定的端口配置文件将被永久删除。</value>
   </data>
   <data name="DeletePortProfiles" xml:space="preserve">
-    <value>Delete port profiles</value>
+    <value>删除端口配置文件</value>
   </data>
   <data name="DeletePortProfilesMessage" xml:space="preserve">
-    <value>The selected port profiles will be deleted permanently.</value>
+    <value>所选端口配置文件将被永久删除。</value>
   </data>
   <data name="ShowSplashScreenOnStart" xml:space="preserve">
     <value>在开始时显示启动画面</value>
@@ -2582,7 +2580,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>更改主密码</value>
   </data>
   <data name="UnlockProfile" xml:space="preserve">
-    <value>打开配置文件</value>
+    <value>解锁配置文件</value>
   </data>
   <data name="UnlockTheProfileFileMessage" xml:space="preserve">
     <value>解锁配置文件以使用配置文件！</value>
@@ -2597,13 +2595,13 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>移动</value>
   </data>
   <data name="LastScanAtX" xml:space="preserve">
-    <value>最后一次扫描在{0}</value>
+    <value>上次扫描时间：{0}</value>
   </data>
   <data name="HiddenNetwork" xml:space="preserve">
     <value>隐藏网络</value>
   </data>
   <data name="DevelopedAndMaintainedByX" xml:space="preserve">
-    <value>由 {0}在以下机构的帮助下开发和维护</value>
+    <value>由 {0} 开发和维护，并得到了以下各方的帮助</value>
   </data>
   <data name="ExternalService_ipify_Description" xml:space="preserve">
     <value>一个简单的公网 IP 地址 API</value>
@@ -2612,13 +2610,13 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>AirspacePanel 修复了所有 Airspace 与 WPF-hosted Winforms 的问题。</value>
   </data>
   <data name="Library_ControlzEx_Description" xml:space="preserve">
-    <value>强大的 WPF 共享控件库</value>
+    <value>适用于 WPF 的共享控件及更多功能</value>
   </data>
   <data name="Library_DnsClientNET_Description" xml:space="preserve">
     <value>DnsClient.NET 是一个简单但功能强大且高性能的开源库，用于在 .NET Framework 中执行 DNS 查询</value>
   </data>
   <data name="Library_Dragablz_Description" xml:space="preserve">
-    <value>适用于 WPF 的可拖拽标签控件</value>
+    <value>适用于 WPF 的可拖拽、可拆分的选项卡控件</value>
   </data>
   <data name="Library_IPNetwork_Description" xml:space="preserve">
     <value>C# 库为 .NET 开发人员处理复杂的网络、IP、IPv4、IPv6、子网掩码、CIDR、子网、子网划分、超网和超网划分计算。</value>
@@ -2660,7 +2658,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>Apache 2.0许可</value>
   </data>
   <data name="License_BDS2Clause" xml:space="preserve">
-    <value>BSD-2-条款</value>
+    <value>BSD-2-Clause</value>
   </data>
   <data name="License_MITLicense" xml:space="preserve">
     <value>MIT许可协议</value>
@@ -2681,8 +2679,8 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>Microsoft WebView2 许可</value>
   </data>
   <data name="WarningMessage_ProfileFileNotEncryptedStoringPasswords" xml:space="preserve">
-    <value>当前配置文件未加密，密码将不加密存储在磁盘上!
- 
+    <value>当前配置文件未加密，密码将不加密存储在磁盘上！
+
 在“设置&gt;配置文件”中启用配置文件加密，以安全存储凭据。</value>
   </data>
   <data name="ICMPv4" xml:space="preserve">
@@ -2695,10 +2693,10 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>请输入有效的 IPv6 地址!</value>
   </data>
   <data name="HelpMessage_PublicIPv4Address" xml:space="preserve">
-    <value>Public IPv4 address (not the one of your computer) that is pinged to check the internet connection (if enabled). The route to it is used to detect the local IPv4 address (of the network adapter that is used for the internet), nothing is sent for this.</value>
+    <value>用于 Ping 以检查互联网连接（如果已启用）的公网 IPv4 地址（不是你计算机的地址）。到该地址的路由用于检测本地 IPv4 地址（用于访问互联网的网络适配器的地址），此过程不会发送任何数据。</value>
   </data>
   <data name="HelpMessage_PublicIPv6Address" xml:space="preserve">
-    <value>Public IPv6 address (not the one of your computer) that is pinged to check the internet connection (if enabled). The route to it is used to detect the local IPv6 address (of the network adapter that is used for the internet), nothing is sent for this.</value>
+    <value>用于 Ping 以检查互联网连接（如果已启用）的公网 IPv6 地址（不是你计算机的地址）。到该地址的路由用于检测本地 IPv6 地址（用于访问互联网的网络适配器的地址），此过程不会发送任何数据。</value>
   </data>
   <data name="PublicIPv4Address" xml:space="preserve">
     <value>公网 IPv4 地址</value>
@@ -2713,7 +2711,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>存活时间</value>
   </data>
   <data name="ChassisId" xml:space="preserve">
-    <value>Chassis Id</value>
+    <value>机箱 ID</value>
   </data>
   <data name="Management" xml:space="preserve">
     <value>管理</value>
@@ -2722,28 +2720,28 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>设备描述</value>
   </data>
   <data name="PortClosed" xml:space="preserve">
-    <value>Port closed</value>
+    <value>端口已关闭</value>
   </data>
   <data name="PortDescription" xml:space="preserve">
     <value>端口描述</value>
   </data>
   <data name="RemoveIPv4Address" xml:space="preserve">
-    <value>删除 IPv4 地址</value>
+    <value>移除 IPv4 地址</value>
   </data>
   <data name="AdditionalConfigDots" xml:space="preserve">
     <value>额外的配置...</value>
   </data>
   <data name="RemoveIPv4AddressDots" xml:space="preserve">
-    <value>删除 IPv4 地址...</value>
+    <value>移除 IPv4 地址...</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_TotalLoginTimeLimitReached" xml:space="preserve">
     <value>远程会话已结束，因为已达到总登录时间限制。此限制由服务器管理员或网络策略设置。</value>
   </data>
   <data name="EnterValidHostname" xml:space="preserve">
-    <value>输入一个有效的主机名！</value>
+    <value>请输入有效的主机名！</value>
   </data>
   <data name="EnterValidHostnameAndPort" xml:space="preserve">
-    <value>输入一个有效的主机名与端口！</value>
+    <value>请输入有效的主机名和端口！</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_UnableToReconnectToRemoteSession" xml:space="preserve">
     <value>无法重新连接远程会话。</value>
@@ -2767,7 +2765,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>该名称已被使用！</value>
   </data>
   <data name="Resize" xml:space="preserve">
-    <value>缩放</value>
+    <value>调整大小</value>
   </data>
   <data name="DeleteProfiles" xml:space="preserve">
     <value>删除配置文件</value>
@@ -2794,7 +2792,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>log4net 是一款帮助程序员向各种输出目标输出日志语句的工具。</value>
   </data>
   <data name="Enabled" xml:space="preserve">
-    <value>启用</value>
+    <value>已启用</value>
   </data>
   <data name="Region" xml:space="preserve">
     <value>区域</value>
@@ -2819,13 +2817,12 @@ If the ping and the public IP address check are disabled, only the internet conn
 
 仅修改在 PowerShell 设置中配置的 PowerShell 控制台。同时支持 Windows PowerShell 和 PWSH（PowerShell 7 及更高版本）。
 
-点击右上角的帮助/文档按钮（最小化按钮左侧）或访问 https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance
-https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance 了解更多详情。此处记录了将被调整的值。
+点击右上角的帮助/文档按钮（最小化按钮左侧）或访问 https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance 了解更多详情。此处记录了将被调整的值。
 
-如果再次禁用此选项，将不再修改这些值。但是，**不会**恢复原始值。</value>
+如果再次禁用此选项，将不再修改这些值。但是，不会恢复原始值。</value>
   </data>
   <data name="InputCannotEndWithSemicolon" xml:space="preserve">
-    <value>输入不能以"; "结束！</value>
+    <value>输入不能以“;”结束！</value>
   </data>
   <data name="InputDoesNotContainAnyText" xml:space="preserve">
     <value>输入不包含任何文本！</value>
@@ -2837,7 +2834,7 @@ https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance 了解
     <value>位计算器</value>
   </data>
   <data name="Notation" xml:space="preserve">
-    <value>符号</value>
+    <value>表示法</value>
   </data>
   <data name="Input" xml:space="preserve">
     <value>输入</value>
@@ -2912,7 +2909,7 @@ https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance 了解
     <value>SNTP 服务器</value>
   </data>
   <data name="HelpMessage_CustomPublicIPv6AddressAPI" xml:space="preserve">
-    <value>URL to a web service that can be reached via http or https and returns an IPv6 address e.g., "xxxx:xx:xxx::xx" as response (plain text, or a JSON object with the address as a string value).</value>
+    <value>可通过 http 或 https 访问的 Web 服务的 URL，该服务返回 IPv6 地址（例如“xxxx:xx:xxx::xx”）作为响应（纯文本，或以字符串值包含该地址的 JSON 对象）。</value>
   </data>
   <data name="IPEndPoint" xml:space="preserve">
     <value>IP 端点</value>
@@ -2945,7 +2942,7 @@ https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance 了解
     <value>删除 SNTP 服务器</value>
   </data>
   <data name="DeleteSNTPServerMessage" xml:space="preserve">
-    <value>选中的 SNTP  服务器将被永久删除。</value>
+    <value>选中的 SNTP 服务器将被永久删除。</value>
   </data>
   <data name="EditSNTPServer" xml:space="preserve">
     <value>编辑 SNTP 服务器</value>
@@ -2963,7 +2960,7 @@ https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance 了解
     <value>解锁配置文件</value>
   </data>
   <data name="PortState_TimedOut" xml:space="preserve">
-    <value>超时</value>
+    <value>已超时</value>
   </data>
   <data name="Hostkey" xml:space="preserve">
     <value>主机密钥</value>
@@ -2972,7 +2969,7 @@ https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance 了解
     <value>设置将被重置，然后应用程序将重新启动！</value>
   </data>
   <data name="SettingsHaveBeenReset" xml:space="preserve">
-    <value>设置将被重置！</value>
+    <value>设置已重置！</value>
   </data>
   <data name="PingStatus" xml:space="preserve">
     <value>Ping 状态</value>
@@ -2984,7 +2981,7 @@ https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance 了解
     <value>Ping 详细信息</value>
   </data>
   <data name="NoOpenPortsFound" xml:space="preserve">
-    <value>找不到打开的端口！</value>
+    <value>未找到开放的端口！</value>
   </data>
   <data name="PortScanIsDisabled" xml:space="preserve">
     <value>端口扫描被禁用！</value>
@@ -3023,7 +3020,7 @@ https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance 了解
     <value>与远程计算机共享网关凭据</value>
   </data>
   <data name="RemoteDesktopGatewayServerLogonMethod_Any" xml:space="preserve">
-    <value>请允许我稍后选择</value>
+    <value>允许我稍后选择</value>
   </data>
   <data name="RemoteDesktopGatewayServerLogonMethod_Smartcard" xml:space="preserve">
     <value>智能卡或 Windows Hello 商业版</value>
@@ -3035,37 +3032,37 @@ https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance 了解
     <value>使用网关凭据</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_50331661" xml:space="preserve">
-    <value>由于 Remote Desktop Gateway 服务器暂时不可用，您的计算机无法连接到远程计算机。请稍后再尝试重新连接，或联系网络管理员寻求帮助。</value>
+    <value>由于远程桌面网关服务器暂时不可用，您的计算机无法连接到远程计算机。请稍后再尝试重新连接，或联系网络管理员寻求帮助。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_50331651" xml:space="preserve">
-    <value>由于以下原因之一，您的计算机无法连接到远程计算机： 1) 请求的 Remote Desktop Gateway 服务器地址和服务器 SSL 证书主题名不匹配。2) 证书已过期或被撤销。3) 证书根授权机构不信任该证书。 请联系网络管理员寻求帮助。</value>
+    <value>由于以下原因之一，您的计算机无法连接到远程计算机： 1) 请求的远程桌面网关服务器地址和服务器 SSL 证书主题名不匹配。2) 证书已过期或被撤销。3) 证书根授权机构不信任该证书。 请联系网络管理员寻求帮助。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_50331653" xml:space="preserve">
     <value>此计算机无法验证 RD Gateway "" 的身份。连接到无法识别的服务器是不安全的。请联系网络管理员寻求帮助。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_50331654" xml:space="preserve">
-    <value>由于请求的 Remote Desktop Gateway 服务器地址和证书主题名不匹配，您的计算机无法连接到远程计算机。请联系网络管理员寻求帮助。</value>
+    <value>由于请求的远程桌面网关服务器地址和证书主题名不匹配，您的计算机无法连接到远程计算机。请联系网络管理员寻求帮助。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_50331655" xml:space="preserve">
-    <value>由于 Remote Desktop Gateway 服务器的证书已过期或被撤销，您的计算机无法连接到远程计算机。请联系网络管理员寻求帮助。</value>
+    <value>由于远程桌面网关服务器的证书已过期或被撤销，您的计算机无法连接到远程计算机。请联系网络管理员寻求帮助。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_50331657" xml:space="preserve">
-    <value>向 Remote Desktop Gateway 服务器发送数据时发生错误。服务器暂时不可用或网络连接中断。请稍后再试，或联系网络管理员寻求帮助。</value>
+    <value>向远程桌面网关服务器发送数据时发生错误。服务器暂时不可用或网络连接中断。请稍后再试，或联系网络管理员寻求帮助。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_50331658" xml:space="preserve">
-    <value>从 Remote Desktop Gateway 服务器接收数据时发生错误。要么是服务器暂时不可用，要么是网络连接出现故障。请稍后再试，或联系网络管理员寻求帮助。</value>
+    <value>从远程桌面网关服务器接收数据时发生错误。要么是服务器暂时不可用，要么是网络连接出现故障。请稍后再试，或联系网络管理员寻求帮助。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_50331660" xml:space="preserve">
-    <value>由于 Remote Desktop Gateway 服务器地址不可达或不正确，您的计算机无法连接到远程计算机。输入有效的 Remote Desktop Gateway 服务器地址。</value>
+    <value>由于远程桌面网关服务器地址不可达或不正确，您的计算机无法连接到远程计算机。请输入有效的远程桌面网关服务器地址。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_50331663" xml:space="preserve">
-    <value>您的计算机无法连接到远程计算机，因为 Remote Desktop Gateway 服务器资源不足，暂时无法使用。请稍后再尝试重新连接，或联系网络管理员寻求帮助。</value>
+    <value>您的计算机无法连接到远程计算机，因为远程桌面网关服务器资源不足，暂时无法使用。请稍后再尝试重新连接，或联系网络管理员寻求帮助。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_50331672" xml:space="preserve">
-    <value>Remote Desktop Gateway 服务器已结束连接。请稍后再尝试重新连接，或联系网络管理员寻求帮助。</value>
+    <value>远程桌面网关服务器已结束连接。请稍后再尝试重新连接，或联系网络管理员寻求帮助。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_50331673" xml:space="preserve">
-    <value>Remote Desktop Gateway 服务器管理员已结束连接。请稍后再尝试重新连接，或联系网络管理员寻求帮助。</value>
+    <value>远程桌面网关服务器管理员已结束连接。请稍后再尝试重新连接，或联系网络管理员寻求帮助。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_50331675" xml:space="preserve">
     <value>远程桌面无法连接到远程计算机“”，原因如下：1） 您的用户帐户未在 RD 网关的权限列表中列出 2） 您可能已经以 NetBIOS 格式（例如：computer1）指定了远程计算机，但 RD 网关需要 FQDN 或 IP 地址格式（例如：computer1.fabrikam.com 或 157.60.0.1）。 请联系您的网络管理员以获取帮助。</value>
@@ -3116,16 +3113,16 @@ https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance 了解
     <value>您的计算机无法连接到远程计算机，因为远程桌面网关服务器需要的身份验证方法与尝试的身份验证方法不同。请联系您的网络管理员以获取帮助。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_50331704" xml:space="preserve">
-    <value>RD 网关连接已结束，因为间歇性或定期用户身份验证失败。请尝试使用正确的用户名和密码重新连接。如果重新连接仍失败，请联系您的网络管理员以获得进一步的帮助。</value>
+    <value>RD 网关连接已结束，因为定期用户身份验证失败。请尝试使用正确的用户名和密码重新连接。如果重新连接仍失败，请联系您的网络管理员以获得进一步的帮助。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_50331705" xml:space="preserve">
-    <value>RD 网关连接已结束，因为间歇性或定期用户身份验证失败。请尝试使用正确的用户名和密码重新连接。如果重新连接仍失败，请联系您的网络管理员以获得进一步的帮助。</value>
+    <value>RD 网关连接已结束，因为定期用户授权失败。请尝试使用正确的用户名和密码重新连接。如果重新连接仍失败，请联系您的网络管理员以获得进一步的帮助。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_50331707" xml:space="preserve">
     <value>您的计算机无法连接到远程计算机，因为远程桌面网关和远程计算机无法交换策略。这可能是由于以下原因造成的： 1. 远程计算机无法与远程桌面网关交换策略。 2. 远程计算机的配置不允许新连接。 3. 远程桌面网关与远程计算机之间的连接已结束。请联系您的网络管理员以获取帮助。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_50331713" xml:space="preserve">
-    <value>RD 网关连接已结束，因为间歇性或定期用户身份验证失败。您的计算机或设备未通过网络管理员设置的网络访问保护 （NAP） 要求。请联系您的网络管理员以获取帮助。</value>
+    <value>RD 网关连接已结束，因为定期用户授权失败。您的计算机或设备未通过网络管理员设置的网络访问保护 （NAP） 要求。请联系您的网络管理员以获取帮助。</value>
   </data>
   <data name="Connected" xml:space="preserve">
     <value>已连接</value>
@@ -3134,7 +3131,7 @@ https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance 了解
     <value>扫描WiFi适配器“{0}”时出错，错误：“{1}”。</value>
   </data>
   <data name="ConnectDots" xml:space="preserve">
-    <value>正在连接...</value>
+    <value>连接...</value>
   </data>
   <data name="XXXDisconnected" xml:space="preserve">
     <value>{0} 已断开连接！</value>
@@ -3161,7 +3158,7 @@ https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance 了解
     <value>已成功连接到 {0}！</value>
   </data>
   <data name="WiFiConnectionStatus_AccessRevoked" xml:space="preserve">
-    <value>网络访问已被取消</value>
+    <value>网络访问已被撤销</value>
   </data>
   <data name="WiFiConnectionStatus_InvalidCredential" xml:space="preserve">
     <value>凭据无效</value>
@@ -3209,13 +3206,13 @@ https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance 了解
     <value>编辑 OID 配置文件</value>
   </data>
   <data name="AddTab" xml:space="preserve">
-    <value>添加标签</value>
+    <value>添加选项卡</value>
   </data>
   <data name="FromProfile" xml:space="preserve">
     <value>（从配置文件）</value>
   </data>
   <data name="NewSubnetMask" xml:space="preserve">
-    <value>新建子网掩码</value>
+    <value>新子网掩码</value>
   </data>
   <data name="AddServer" xml:space="preserve">
     <value>添加服务器</value>
@@ -3281,7 +3278,7 @@ https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance 了解
     <value>经度</value>
   </data>
   <data name="Mobile" xml:space="preserve">
-    <value>移动</value>
+    <value>移动网络</value>
   </data>
   <data name="Organization" xml:space="preserve">
     <value>组织</value>
@@ -3293,7 +3290,7 @@ https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance 了解
     <value>时区</value>
   </data>
   <data name="ZipCode" xml:space="preserve">
-    <value>压缩</value>
+    <value>邮政编码</value>
   </data>
   <data name="ExternalService_ip_api_Description" xml:space="preserve">
     <value>IP 地理位置 API - 快速、准确、可靠</value>
@@ -3308,23 +3305,23 @@ https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance 了解
     <value>显示地图</value>
   </data>
   <data name="HelpMessage_CheckDNSResolver" xml:space="preserve">
-    <value>Requests the DNS server that resolves your requests from edns.ip-api.com with every check. ip-api.com receives your IP address and the IP address of your DNS server.
+    <value>每次检查时都会从 edns.ip-api.com 请求为你解析请求的 DNS 服务器。ip-api.com 会收到你的 IP 地址和你的 DNS 服务器的 IP 地址。
 
-URL: https://edns.ip-api.com/</value>
+URL：https://edns.ip-api.com/</value>
   </data>
   <data name="HelpMessage_CheckIPGeolocation" xml:space="preserve">
-    <value>Requests the location and the internet provider of your public IP address from ip-api.com with every check. ip-api.com receives your IP address (http, not encrypted).
+    <value>每次检查时都会从 ip-api.com 请求你的公网 IP 地址的地理位置和互联网服务提供商。ip-api.com 会收到你的 IP 地址（http，未加密）。
 
-URL: http://ip-api.com/</value>
+URL：http://ip-api.com/</value>
   </data>
   <data name="WelcomePrivacyMessage" xml:space="preserve">
-    <value>Some features use third-party services. You can turn them off below. NETworkManager doesn't collect any data, nothing is sent to the developers.</value>
+    <value>某些功能使用第三方服务，你可以在下方将其关闭。NETworkManager 不会收集任何数据，也不会向开发者发送任何内容。</value>
   </data>
   <data name="CheckingDNSResolverDots" xml:space="preserve">
-    <value>正在检查 DNS 解析...</value>
+    <value>正在检查 DNS 解析器...</value>
   </data>
   <data name="CheckingIPGeolocationDots" xml:space="preserve">
-    <value>检查 IP 地理位置...</value>
+    <value>正在检查 IP 地理位置...</value>
   </data>
   <data name="CheckNetworkConnectionTryAgainMessage" xml:space="preserve">
     <value>请检查您的网络连接，稍后再试。</value>
@@ -3342,7 +3339,7 @@ URL: http://ip-api.com/</value>
     <value>BSSID</value>
   </data>
   <data name="NoReachableHostsFound" xml:space="preserve">
-    <value>未找到可连接的主机！</value>
+    <value>未找到可达的主机！</value>
   </data>
   <data name="ProfileGroup_Application" xml:space="preserve">
     <value>应用程序</value>
@@ -3354,7 +3351,7 @@ URL: http://ip-api.com/</value>
     <value>IP 地理位置</value>
   </data>
   <data name="AddATabToQueryTheIPGeolocation" xml:space="preserve">
-    <value>添加一个 IP 地理位置查询页...</value>
+    <value>添加一个选项卡以查询 IP 地理位置...</value>
   </data>
   <data name="EnterADomainToQueryWhoisDots" xml:space="preserve">
     <value>输入要查询 whois 的域名...</value>
@@ -3435,7 +3432,7 @@ URL: http://ip-api.com/</value>
     <value>展开地图视图</value>
   </data>
   <data name="CannotSetHostWhileRunningMessage" xml:space="preserve">
-    <value>正在添加其他主机时无法设置主机。请等待进程完成后再试。</value>
+    <value>正在添加其他主机时无法设置主机。请等待操作完成后再试。</value>
   </data>
   <data name="RemoteHostname" xml:space="preserve">
     <value>远程主机名</value>
@@ -3468,13 +3465,13 @@ URL: http://ip-api.com/</value>
     <value>关闭组</value>
   </data>
   <data name="StartGroup" xml:space="preserve">
-    <value>启动群组</value>
+    <value>启动组</value>
   </data>
   <data name="GroupActions" xml:space="preserve">
-    <value>群组操作</value>
+    <value>组操作</value>
   </data>
   <data name="PauseGroup" xml:space="preserve">
-    <value>暂停群组</value>
+    <value>暂停组</value>
   </data>
   <data name="RunCommandDotsWithHotKey" xml:space="preserve">
     <value>运行命令... (Ctrl+Shift+P)</value>
@@ -3491,29 +3488,29 @@ URL: http://ip-api.com/</value>
   <data name="WiFiAccessNotAvailableMessage" xml:space="preserve">
     <value>从 Windows 11 24H2 开始，您需要允许程序访问 Wi-Fi 适配器。
 
-打开“Windows 设置</value>
+打开“Windows 设置 &gt; 隐私和安全性 &gt; 位置”，为桌面应用 / NETworkManager 启用访问权限，然后重启应用程序。</value>
   </data>
   <data name="DragDropApplicationsToReorderRightClickForMoreOptions" xml:space="preserve">
     <value>拖放应用程序以重新排序它们。
 右键单击可查看更多选项。</value>
   </data>
   <data name="RestoreDefaults" xml:space="preserve">
-    <value>恢复默认</value>
+    <value>还原默认值</value>
   </data>
   <data name="Library_GongSolutionsWpfDragDrop_Description" xml:space="preserve">
     <value>一个易于使用的 WPF 拖放框架。</value>
   </data>
   <data name="License_BDS3Clause" xml:space="preserve">
-    <value>BSD-3-条款</value>
+    <value>BSD-3-Clause</value>
   </data>
   <data name="SetDefault" xml:space="preserve">
     <value>设为默认</value>
   </data>
   <data name="ExampleProfileDescription" xml:space="preserve">
-    <value>运行 Docker 并部署 Nextcloud 和 Traefik 的 Ubuntu Server</value>
+    <value>运行 Docker 并部署 Nextcloud 和 Traefik 的 Ubuntu Server...</value>
   </data>
   <data name="ExampleGroupDescription" xml:space="preserve">
-    <value>在 AWS 运行的 Linux 服务器</value>
+    <value>在 AWS 运行的 Linux 服务器...</value>
   </data>
   <data name="GHz6" xml:space="preserve">
     <value>6 GHz</value>
@@ -3528,10 +3525,10 @@ URL: http://ip-api.com/</value>
     <value>捐款</value>
   </data>
   <data name="ApplicationName_HostsFileEditor" xml:space="preserve">
-    <value>Hosts 文件编辑器</value>
+    <value>hosts 文件编辑器</value>
   </data>
   <data name="HostsFileEditor" xml:space="preserve">
-    <value>Hosts 文件编辑器</value>
+    <value>hosts 文件编辑器</value>
   </data>
   <data name="HostsFileEditorAdminMessage" xml:space="preserve">
     <value>只读模式。修改 hosts 文件需要提升权限！</value>
@@ -3561,10 +3558,10 @@ URL: http://ip-api.com/</value>
     <value>重新加载于：{0}</value>
   </data>
   <data name="NextRefreshInX" xml:space="preserve">
-    <value>Next refresh in {0}</value>
+    <value>{0} 后下次刷新</value>
   </data>
   <data name="NextScanInX" xml:space="preserve">
-    <value>Next scan in {0}</value>
+    <value>{0} 后下次扫描</value>
   </data>
   <data name="AutomaticallyScanEvery" xml:space="preserve">
     <value>每隔…扫描一次</value>
@@ -3582,7 +3579,7 @@ URL: http://ip-api.com/</value>
     <value>加载 hosts 文件失败：{0}</value>
   </data>
   <data name="RetryingInXSecondsDots" xml:space="preserve">
-    <value>将于{0} 秒後重试...</value>
+    <value>将于 {0} 秒后重试...</value>
   </data>
   <data name="WhatsNew" xml:space="preserve">
     <value>有什么新功能？</value>
@@ -3597,12 +3594,12 @@ URL: http://ip-api.com/</value>
     <value>此版本包含新功能、改进和错误修复。查看更新日志了解所有详情！</value>
   </data>
   <data name="Entries" xml:space="preserve">
-    <value>项目</value>
+    <value>条目</value>
   </data>
   <data name="DeleteHostsFileEntryMessage" xml:space="preserve">
-    <value>所选条目已被永久删除
+    <value>所选条目将被永久删除：
 
-{0}{1}{2}</value>
+{0} {1} {2}</value>
   </data>
   <data name="ExampleHostsFileEntryComment" xml:space="preserve">
     <value>主要 DNS 服务器</value>
@@ -3629,10 +3626,10 @@ URL: http://ip-api.com/</value>
     <value>将鼠标悬停在链接上时，在 WebView 的左下角显示状态栏。</value>
   </data>
   <data name="SaveCredentials" xml:space="preserve">
-    <value>存储凭证</value>
+    <value>保存凭据</value>
   </data>
   <data name="HelpMessage_SaveCredentials" xml:space="preserve">
-    <value>在成功登入后显示对话框以存储凭证。</value>
+    <value>在成功登录后显示对话框以保存凭据。</value>
   </data>
   <data name="DeleteBrowsingData" xml:space="preserve">
     <value>删除浏览数据</value>
@@ -3644,7 +3641,7 @@ URL: http://ip-api.com/</value>
     <value>浏览数据</value>
   </data>
   <data name="BrowsingDataSuccessfullyDeletedMessage" xml:space="preserve">
-    <value>浏览数据已成功删除</value>
+    <value>浏览数据已成功删除！</value>
   </data>
   <data name="BrowsingDataErrorMessage" xml:space="preserve">
     <value>删除浏览数据时发生错误。您可以到 GitHub 上报告此问题。</value>
@@ -3653,7 +3650,7 @@ URL: http://ip-api.com/</value>
     <value>生产环境</value>
   </data>
   <data name="AddTag" xml:space="preserve">
-    <value>新增标签</value>
+    <value>添加标签</value>
   </data>
   <data name="ApplyFilter" xml:space="preserve">
     <value>应用筛选</value>
@@ -3674,7 +3671,7 @@ URL: http://ip-api.com/</value>
     <value>任意</value>
   </data>
   <data name="AddGroupDots" xml:space="preserve">
-    <value>新增群主</value>
+    <value>添加组...</value>
   </data>
   <data name="ExpandAll" xml:space="preserve">
     <value>展开所有</value>
@@ -3683,7 +3680,7 @@ URL: http://ip-api.com/</value>
     <value>收起所有</value>
   </data>
   <data name="HelpMessage_UseCustomThemes" xml:space="preserve">
-    <value>使用自定义主题来个性化应用程序的外观。您可以在「程序文件夹 &gt; 主题」目录中编辑或添加主题。如需更多详细信息，请参阅文档。</value>
+    <value>使用自定义主题来个性化应用程序的外观。您可以在「程序文件夹 &gt; Themes」目录中编辑或添加主题。如需更多详细信息，请参阅文档。</value>
   </data>
   <data name="AdminConsoleSession" xml:space="preserve">
     <value>管理员（控制台）会话</value>
@@ -3695,7 +3692,7 @@ URL: http://ip-api.com/</value>
     <value>启用加密?</value>
   </data>
   <data name="EnableEncryptionForProfileFileMessage" xml:space="preserve">
-    <value>您是否希望启用配置文件加密以保护主机、IP地址、URL和存储的凭证等敏感数据？
+    <value>您是否希望启用配置文件加密以保护主机、IP地址、URL和存储的凭据等敏感数据？
 
 您可以随时通过右键单击配置文件来管理加密设置，从而稍后启用或禁用加密。
 如果单击“取消”，配置文件将保持未加密状态。</value>
@@ -3716,7 +3713,7 @@ URL: http://ip-api.com/</value>
     <value>创建每日备份</value>
   </data>
   <data name="HelpMessage_MaximumNumberOfBackups" xml:space="preserve">
-    <value>Number of backups (daily, before an update and created manually) that are retained before the oldest one is deleted.</value>
+    <value>在删除最旧的备份之前保留的备份数量（每日备份、更新前的备份和手动创建的备份）。</value>
   </data>
   <data name="SettingManagedByAdministrator" xml:space="preserve">
     <value>此设置由您的管理员管理。</value>
@@ -3731,50 +3728,50 @@ URL: http://ip-api.com/</value>
     <value>还原默认位置？</value>
   </data>
   <data name="RestoreDefaultSettingsLocationMessage" xml:space="preserve">
-    <value>The default settings location is restored and the application is restarted afterwards.
+    <value>将还原默认设置位置，随后重启应用程序。
 
-The settings and their backups are copied from "{0}" to "{1}". The files at the old location are kept.</value>
+设置及其备份将从“{0}”复制到“{1}”。旧位置的文件将保留。</value>
   </data>
   <data name="RestoreDefaultSettingsLocationUseExistingMessage" xml:space="preserve">
-    <value>The default settings location is restored and the application is restarted afterwards.
+    <value>将还原默认设置位置，随后重启应用程序。
 
-The default location "{1}" already contains settings, they are used. The settings from "{0}" are not copied.</value>
+默认位置“{1}”已包含设置，将使用这些设置。不会复制“{0}”中的设置。</value>
   </data>
   <data name="ChangeLocationQuestion" xml:space="preserve">
     <value>更改位置？</value>
   </data>
   <data name="ChangeSettingsLocationMessage" xml:space="preserve">
-    <value>The settings location is changed and the application is restarted afterwards.
+    <value>将更改设置位置，随后重启应用程序。
 
-The settings and their backups are copied from "{0}" to "{1}". The files at the old location are kept.</value>
+设置及其备份将从“{0}”复制到“{1}”。旧位置的文件将保留。</value>
   </data>
   <data name="ChangeSettingsLocationUseExistingMessage" xml:space="preserve">
-    <value>The settings location is changed and the application is restarted afterwards.
+    <value>将更改设置位置，随后重启应用程序。
 
-The new location "{1}" already contains settings, they are used. The settings from "{0}" are not copied.</value>
+新位置“{1}”已包含设置，将使用这些设置。不会复制“{0}”中的设置。</value>
   </data>
   <data name="EnterValidFolderPath" xml:space="preserve">
     <value>请输入有效的文件夹路径！</value>
   </data>
   <data name="ChangeProfilesLocationMessage" xml:space="preserve">
-    <value>The profiles location is changed and the application is restarted afterwards.
+    <value>将更改配置文件位置，随后重启应用程序。
 
-The profile files are copied from "{0}" to "{1}". The files at the old location are kept.</value>
+配置文件将从“{0}”复制到“{1}”。旧位置的文件将保留。</value>
   </data>
   <data name="ChangeProfilesLocationUseExistingMessage" xml:space="preserve">
-    <value>The profiles location is changed and the application is restarted afterwards.
+    <value>将更改配置文件位置，随后重启应用程序。
 
-The new location "{1}" already contains profile files, they are used. The profile files from "{0}" are not copied.</value>
+新位置“{1}”已包含配置文件，将使用这些配置文件。不会复制“{0}”中的配置文件。</value>
   </data>
   <data name="RestoreDefaultProfilesLocationMessage" xml:space="preserve">
-    <value>The default profiles location is restored and the application is restarted afterwards.
+    <value>将还原默认配置文件位置，随后重启应用程序。
 
-The profile files are copied from "{0}" to "{1}". The files at the old location are kept.</value>
+配置文件将从“{0}”复制到“{1}”。旧位置的文件将保留。</value>
   </data>
   <data name="RestoreDefaultProfilesLocationUseExistingMessage" xml:space="preserve">
-    <value>The default profiles location is restored and the application is restarted afterwards.
+    <value>将还原默认配置文件位置，随后重启应用程序。
 
-The default location "{1}" already contains profile files, they are used. The profile files from "{0}" are not copied.</value>
+默认位置“{1}”已包含配置文件，将使用这些配置文件。不会复制“{0}”中的配置文件。</value>
   </data>
   <data name="NetworkConnection" xml:space="preserve">
     <value>网络连接</value>
@@ -3796,13 +3793,13 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>搜索基准必须是有效的 LDAP 可分辨名称（例如 DC=example,DC=com）。</value>
   </data>
   <data name="ActiveDirectory_ImportDescription" xml:space="preserve">
-    <value>从活动目录导入于{0} </value>
+    <value>于 {0} 从 Active Directory 导入</value>
   </data>
   <data name="ActiveDirectoryNoComputersFound" xml:space="preserve">
     <value>未在指定的搜索基准和过滤条件下找到任何计算机。</value>
   </data>
   <data name="SearchingActiveDirectoryDots" xml:space="preserve">
-    <value>正在搜索活动目录...</value>
+    <value>正在搜索 Active Directory...</value>
   </data>
   <data name="ActiveDirectoryNonDomainHint" xml:space="preserve">
     <value>如果您的计算机未加入域，请指定域控制器（主机名或 IP）并使用自定义凭据。</value>
@@ -3835,15 +3832,15 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>跳过已导入的项</value>
   </data>
   <data name="ImportResultsHeader" xml:space="preserve">
-    <value>{0}· {1}结果(s)</value>
+    <value>{0} · {1} 个结果</value>
   </data>
   <data name="ProfileImportSummary" xml:space="preserve">
-    <value>{0}已导入个人配置文件(s)。
-{1}跳过重复条目。
-{2}已跳过没有主机的条目。</value>
+    <value>已导入 {0} 个配置文件。
+已跳过 {1} 个重复条目。
+已跳过 {2} 个没有主机的条目。</value>
   </data>
   <data name="ImportProfiles_Source_ActiveDirectory" xml:space="preserve">
-    <value>活动目录</value>
+    <value>Active Directory</value>
   </data>
   <data name="ImportProfiles_Source_Csv" xml:space="preserve">
     <value>CSV 文件</value>
@@ -3855,7 +3852,7 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>从 CSV 文件导入配置文件</value>
   </data>
   <data name="Csv_ImportDescription" xml:space="preserve">
-    <value>从 CSV 文件于{0}导入</value>
+    <value>于 {0} 从 CSV 文件导入</value>
   </data>
   <data name="CsvNoEntriesFound" xml:space="preserve">
     <value>在 CSV 文件中未找到任何条目。</value>
@@ -3882,7 +3879,7 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>排除已禁用的账户</value>
   </data>
   <data name="ImportComputersFromActiveDirectory" xml:space="preserve">
-    <value>从活动目录导入计算机</value>
+    <value>从 Active Directory 导入计算机</value>
   </data>
   <data name="ImportProfiles" xml:space="preserve">
     <value>导入配置文件</value>
@@ -3891,7 +3888,7 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>源</value>
   </data>
   <data name="ImportProfiles_Method_ActiveDirectory" xml:space="preserve">
-    <value>活动目录</value>
+    <value>Active Directory</value>
   </data>
   <data name="ProfileGroup" xml:space="preserve">
     <value>配置文件组</value>
@@ -3955,27 +3952,27 @@ The default location "{1}" already contains profile files, they are used. The pr
 新规则可能比原规则应用于更多流量（例如应用于程序的所有服务而非单个服务）。保存前请仔细检查新规则。</value>
   </data>
   <data name="ShowAllRules" xml:space="preserve">
-    <value>Show all rules</value>
+    <value>显示所有规则</value>
   </data>
   <data name="FirewallRuleManagedMessage" xml:space="preserve">
-    <value>Managed by NETworkManager.</value>
+    <value>由 NETworkManager 管理。</value>
   </data>
   <data name="FirewallRuleNotManagedMessage" xml:space="preserve">
-    <value>Not managed by NETworkManager (e.g. a Windows built-in rule or a rule created by another application). The rule can be enabled, disabled, deleted or copied, but editing is not supported (yet).</value>
+    <value>不由 NETworkManager 管理（例如 Windows 内置规则或由其他应用程序创建的规则）。可以启用、禁用、删除或复制该规则，但（暂）不支持编辑。</value>
   </data>
   <data name="EnableRulesX" xml:space="preserve">
-    <value>Enable rules ({0})</value>
+    <value>启用规则（{0}）</value>
   </data>
   <data name="DisableRulesX" xml:space="preserve">
-    <value>Disable rules ({0})</value>
+    <value>禁用规则（{0}）</value>
   </data>
   <data name="FirewallRulesNotManagedWarningMessage" xml:space="preserve">
-    <value>The following rules are not managed by NETworkManager (e.g. Windows built-in rules or rules created by other applications). Changing them may affect the network functionality of Windows or other applications:
+    <value>以下规则不由 NETworkManager 管理（例如 Windows 内置规则或由其他应用程序创建的规则）。更改这些规则可能会影响 Windows 或其他应用程序的网络功能：
 
 {0}</value>
   </data>
   <data name="EditFirewallRuleNotManagedMessage" xml:space="preserve">
-    <value>Editing rules that are not managed by NETworkManager is not supported (yet), because they may use properties that can't be shown in the dialog (e.g. rule group, service or ICMP types). Use "Copy as..." to create a managed copy of the rule.</value>
+    <value>（暂）不支持编辑不由 NETworkManager 管理的规则，因为这些规则可能使用了对话框中无法显示的属性（例如规则组、服务或 ICMP 类型）。请使用“复制为...”创建该规则的受管理副本。</value>
   </data>
   <data name="WindowsFirewallSettings" xml:space="preserve">
     <value>Windows 防火墙设置</value>
@@ -3990,7 +3987,7 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>出站</value>
   </data>
   <data name="Action" xml:space="preserve">
-    <value>动作</value>
+    <value>操作</value>
   </data>
   <data name="Allow" xml:space="preserve">
     <value>允许</value>
@@ -4011,10 +4008,10 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>未能加载防火墙规则。{0}</value>
   </data>
   <data name="FirewallRulesLoadedWithErrorsMessage" xml:space="preserve">
-    <value>Reloaded at {0}, but not all firewall rules or their properties could be loaded, so the list may be incomplete (see log file for details). {1}</value>
+    <value>已于 {0} 重新加载，但未能加载所有防火墙规则或其属性，因此列表可能不完整（详细信息请参阅日志文件）。{1}</value>
   </data>
   <data name="DeleteFirewallRuleMessage" xml:space="preserve">
-    <value>已永久删除所选防火墙规则：
+    <value>将永久删除所选防火墙规则：
 
 {0}</value>
   </data>
@@ -4043,16 +4040,16 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>IPv6</value>
   </data>
   <data name="FirewallProtocol_IPv6_Route" xml:space="preserve">
-    <value>IPv6 路由</value>
+    <value>IPv6-Route</value>
   </data>
   <data name="FirewallProtocol_IPv6_Frag" xml:space="preserve">
-    <value>IPv6 分片</value>
+    <value>IPv6-Frag</value>
   </data>
   <data name="FirewallProtocol_IPv6_NoNxt" xml:space="preserve">
-    <value>IPv6 无下一个标头</value>
+    <value>IPv6-NoNxt</value>
   </data>
   <data name="FirewallProtocol_IPv6_Opts" xml:space="preserve">
-    <value>IPv6 选项</value>
+    <value>IPv6-Opts</value>
   </data>
   <data name="FirewallProtocol_VRRP" xml:space="preserve">
     <value>VRRP</value>
@@ -4133,7 +4130,7 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>编辑规则</value>
   </data>
   <data name="EditRuleDots" xml:space="preserve">
-    <value>编辑规则</value>
+    <value>编辑规则...</value>
   </data>
   <data name="DeleteRule" xml:space="preserve">
     <value>删除规则</value>
@@ -4166,7 +4163,8 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>正在测量上传速度...</value>
   </data>
   <data name="SpeedTestDisclaimerMessage" xml:space="preserve">
-    <value>使用 speed.cloudflare.com 测量下载和上传速度、延迟以及抖动。Cloudflare 可能会记录您的 IP 地址和网络信息。有关详细信息，请参阅 Cloudflare 的隐私政策。</value>
+    <value>使用 speed.cloudflare.com 测量下载和上传速度、延迟以及抖动。
+Cloudflare 可能会记录您的 IP 地址和网络信息。有关详细信息，请参阅 Cloudflare 的隐私政策。</value>
   </data>
   <data name="Latency" xml:space="preserve">
     <value>延迟</value>
@@ -4190,7 +4188,7 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>RDAP</value>
   </data>
   <data name="RDAPQueryType_Domain" xml:space="preserve">
-    <value>域</value>
+    <value>域名</value>
   </data>
   <data name="RDAPQueryType_TLD" xml:space="preserve">
     <value>TLD</value>
@@ -4271,10 +4269,10 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>传真</value>
   </data>
   <data name="FollowReferralToRegistrar" xml:space="preserve">
-    <value>跟随至注册商推荐</value>
+    <value>跟随指向注册商的推荐链接</value>
   </data>
   <data name="Handle" xml:space="preserve">
-    <value>处理</value>
+    <value>标识符</value>
   </data>
   <data name="HelpMessage_RDAPBootstrapFiles" xml:space="preserve">
     <value>IANA 引导文件用于查找域名、IP 地址、AS 号或实体对应的 RDAP 服务器。这些文件在首次查询时下载，并每周自动刷新一次。</value>
@@ -4319,7 +4317,7 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>服务器无法处理该查询：{0}</value>
   </data>
   <data name="RDAPBootstrapUnavailableX" xml:space="preserve">
-    <value>The IANA bootstrap files could not be downloaded: {0}</value>
+    <value>无法下载 IANA 引导文件：{0}</value>
   </data>
   <data name="RDAPHttpErrorX" xml:space="preserve">
     <value>服务器返回错误：{0}</value>
@@ -4370,7 +4368,7 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>注册管理机构</value>
   </data>
   <data name="Roles" xml:space="preserve">
-    <value>职位</value>
+    <value>角色</value>
   </data>
   <data name="Size" xml:space="preserve">
     <value>大小</value>
@@ -4385,137 +4383,137 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>未跟随指向注册商 RDAP 服务器的推荐链接，因为它指向本地或私有地址：{0}</value>
   </data>
   <data name="DomainCannotBeQueriedViaRDAPTryWhois" xml:space="preserve">
-    <value>This domain cannot be queried via RDAP. Try Whois instead.</value>
+    <value>无法通过 RDAP 查询此域名，请改用 Whois。</value>
   </data>
   <data name="DeleteEntries" xml:space="preserve">
-    <value>Delete entries</value>
+    <value>删除条目</value>
   </data>
   <data name="DeleteHostsFileEntriesMessage" xml:space="preserve">
-    <value>The selected entries are permanently deleted:
+    <value>所选条目将被永久删除：
 
 {0}</value>
   </data>
   <data name="EditEntriesX" xml:space="preserve">
-    <value>Edit entries ({0})</value>
+    <value>编辑条目（{0}）</value>
   </data>
   <data name="EditEntriesDots" xml:space="preserve">
-    <value>Edit entries...</value>
+    <value>编辑条目...</value>
   </data>
   <data name="MultipleValues" xml:space="preserve">
-    <value>Multiple values</value>
+    <value>多个值</value>
   </data>
   <data name="DeleteEntriesX" xml:space="preserve">
-    <value>Delete entries ({0})</value>
+    <value>删除条目（{0}）</value>
   </data>
   <data name="CopyEntry" xml:space="preserve">
-    <value>Copy entry</value>
+    <value>复制条目</value>
   </data>
   <data name="CopyRule" xml:space="preserve">
-    <value>Copy rule</value>
+    <value>复制规则</value>
   </data>
   <data name="DeleteFirewallRulesMessage" xml:space="preserve">
-    <value>The selected firewall rules are permanently deleted:
+    <value>所选防火墙规则将被永久删除：
 
 {0}</value>
   </data>
   <data name="DeleteRules" xml:space="preserve">
-    <value>Delete rules</value>
+    <value>删除规则</value>
   </data>
   <data name="DeleteRulesX" xml:space="preserve">
-    <value>Delete rules ({0})</value>
+    <value>删除规则（{0}）</value>
   </data>
   <data name="RDAPQueryType_Auto" xml:space="preserve">
-    <value>Auto</value>
+    <value>自动</value>
   </data>
   <data name="EnterValidRDAPQuery" xml:space="preserve">
-    <value>Enter a valid domain, IP address, AS number or entity handle!</value>
+    <value>请输入有效的域名、IP 地址、AS 号或实体标识符！</value>
   </data>
   <data name="RDAPTimeoutAfterXSeconds" xml:space="preserve">
-    <value>The RDAP server did not respond within {0} seconds.</value>
+    <value>RDAP 服务器未在 {0} 秒内响应。</value>
   </data>
   <data name="RDAPQueryType_Nameserver" xml:space="preserve">
-    <value>Nameserver</value>
+    <value>名称服务器</value>
   </data>
   <data name="EnterValidNameserver" xml:space="preserve">
-    <value>Enter a valid nameserver (e.g., "ns1.example.com")!</value>
+    <value>请输入有效的名称服务器（例如“ns1.example.com”）！</value>
   </data>
   <data name="ASNumbers" xml:space="preserve">
-    <value>AS numbers</value>
+    <value>AS 号</value>
   </data>
   <data name="RDAPXIsNotARegisteredDomainShowingY" xml:space="preserve">
-    <value>"{0}" is not a registered domain, showing the registration data of "{1}".</value>
+    <value>“{0}”不是已注册的域名，正在显示“{1}”的注册数据。</value>
   </data>
   <data name="Resource_PublicSuffixList_Description" xml:space="preserve">
-    <value>List of public suffixes (e.g. "co.uk") from publicsuffix.org (MPL-2.0), which is used to get the registered domain of a hostname for RDAP queries.</value>
+    <value>来自 publicsuffix.org（MPL-2.0）的公共后缀列表（例如“co.uk”），用于在 RDAP 查询中获取主机名的注册域名。</value>
   </data>
   <data name="ProfileXNotFound" xml:space="preserve">
-    <value>Profile "{0}" not found!</value>
+    <value>未找到配置文件“{0}”！</value>
   </data>
   <data name="SeveralProfilesAreNamedXSelectOne" xml:space="preserve">
-    <value>Several profiles are named "{0}", select one!</value>
+    <value>有多个配置文件名为“{0}”，请选择一个！</value>
   </data>
   <data name="EnterACommand" xml:space="preserve">
-    <value>Enter a command!</value>
+    <value>请输入命令！</value>
   </data>
   <data name="UnknownCommandX" xml:space="preserve">
-    <value>Unknown command "{0}"!</value>
+    <value>未知命令“{0}”！</value>
   </data>
   <data name="CommandXDoesNotAcceptArguments" xml:space="preserve">
-    <value>The command "{0}" does not accept arguments!</value>
+    <value>命令“{0}”不接受参数！</value>
   </data>
   <data name="CommandXDoesNotSupportProfiles" xml:space="preserve">
-    <value>The command "{0}" does not support profiles!</value>
+    <value>命令“{0}”不支持配置文件！</value>
   </data>
   <data name="EnterTheNameOfAProfileAfterAt" xml:space="preserve">
-    <value>Enter the name of a profile after "@"!</value>
+    <value>请在“@”后输入配置文件的名称！</value>
   </data>
   <data name="UnknownArgumentX" xml:space="preserve">
-    <value>Unknown argument "{0}"!</value>
+    <value>未知参数“{0}”！</value>
   </data>
   <data name="RunCommand" xml:space="preserve">
-    <value>Run command</value>
+    <value>运行命令</value>
   </data>
   <data name="Recent" xml:space="preserve">
-    <value>Recent</value>
+    <value>最近使用</value>
   </data>
   <data name="EnterSubnetmaskOrCIDRBetweenXAndY" xml:space="preserve">
-    <value>Enter a subnet mask or CIDR between /{0} and /{1}!</value>
+    <value>请输入介于 /{0} 和 /{1} 之间的子网掩码或 CIDR！</value>
   </data>
   <data name="BringWindowToForegroundAndOpenRunCommand" xml:space="preserve">
-    <value>Bring window to foreground and open the run command</value>
+    <value>将窗口置于前台并打开“运行命令”</value>
   </data>
   <data name="Commands" xml:space="preserve">
-    <value>Commands</value>
+    <value>命令</value>
   </data>
   <data name="Clipboard" xml:space="preserve">
-    <value>Clipboard</value>
+    <value>剪贴板</value>
   </data>
   <data name="Examples" xml:space="preserve">
-    <value>Examples</value>
+    <value>示例</value>
   </data>
   <data name="Select" xml:space="preserve">
-    <value>Select</value>
+    <value>选择</value>
   </data>
   <data name="Complete" xml:space="preserve">
-    <value>Complete</value>
+    <value>补全</value>
   </data>
   <data name="Run" xml:space="preserve">
-    <value>Run</value>
+    <value>运行</value>
   </data>
   <data name="RunAndKeepOpen" xml:space="preserve">
-    <value>Run and keep open</value>
+    <value>运行并保持打开</value>
   </data>
   <data name="FillInWithoutStarting" xml:space="preserve">
-    <value>Fill in without starting</value>
+    <value>填入但不启动</value>
   </data>
   <data name="RemoveFromHistory" xml:space="preserve">
-    <value>Remove from history</value>
+    <value>从历史记录中移除</value>
   </data>
   <data name="SuggestTheClipboardAsTarget" xml:space="preserve">
-    <value>Suggest the clipboard content (e.g. an IP address) as target</value>
+    <value>建议将剪贴板内容（例如 IP 地址）作为目标</value>
   </data>
   <data name="ShowKeyHints" xml:space="preserve">
-    <value>Show key hints</value>
+    <value>显示按键提示</value>
   </data>
   <data name="CtrlShiftP" xml:space="preserve">
     <value>Ctrl+Shift+P</value>
@@ -4539,1289 +4537,1289 @@ The default location "{1}" already contains profile files, they are used. The pr
     <value>Esc</value>
   </data>
   <data name="RunCommandWatermark1" xml:space="preserve">
-    <value>It's always DNS. Until it's not.</value>
+    <value>永远是 DNS 的锅。直到它不是。</value>
   </data>
   <data name="RunCommandWatermark2" xml:space="preserve">
-    <value>Got an IP address? Drop it here...</value>
+    <value>有 IP 地址？丢这儿就行...</value>
   </data>
   <data name="RunCommandWatermark3" xml:space="preserve">
-    <value>Your whole network, one command away...</value>
+    <value>整个网络，只差一条命令...</value>
   </data>
   <data name="RunCommandWatermark4" xml:space="preserve">
-    <value>Every tool, one line away...</value>
+    <value>所有工具，只差一行...</value>
   </data>
   <data name="RunCommandWatermark5" xml:space="preserve">
-    <value>Something down? Let's investigate...</value>
+    <value>有东西挂了？查查看...</value>
   </data>
   <data name="RunCommandWatermark6" xml:space="preserve">
-    <value>Is it DNS? It's always DNS...</value>
+    <value>是 DNS 吗？肯定是 DNS...</value>
   </data>
   <data name="RunCommandWatermark7" xml:space="preserve">
-    <value>Have you tried pinging it?</value>
+    <value>试过 Ping 一下吗？</value>
   </data>
   <data name="RunCommandWatermark8" xml:space="preserve">
-    <value>Packets in, answers out...</value>
+    <value>数据包进去，答案出来...</value>
   </data>
   <data name="RunCommandWatermark9" xml:space="preserve">
-    <value>Ready when your network isn't...</value>
+    <value>网络掉链子时，我随时待命...</value>
   </data>
   <data name="RunCommandWatermark10" xml:space="preserve">
-    <value>Before you reboot it, ping it...</value>
+    <value>重启之前，先 Ping 一下...</value>
   </data>
   <data name="RunCommandWatermark11" xml:space="preserve">
-    <value>Ping it, trace it, fix it...</value>
+    <value>Ping 一下，跟踪一下，修好它...</value>
   </data>
   <data name="RunCommandWatermark12" xml:space="preserve">
-    <value>Is it up? Let's find out...</value>
+    <value>通不通？一试便知...</value>
   </data>
   <data name="RunCommandWatermark13" xml:space="preserve">
-    <value>Need to connect? Just type the host...</value>
+    <value>要连接？输入主机就行...</value>
   </data>
   <data name="RunCommandWatermark14" xml:space="preserve">
-    <value>It's not the network. Probably...</value>
+    <value>不是网络的问题。大概吧...</value>
   </data>
   <data name="RunCommandWatermark15" xml:space="preserve">
-    <value>Blame the firewall later, ping first...</value>
+    <value>先 Ping，再甩锅给防火墙...</value>
   </data>
   <data name="RunCommandWatermark16" xml:space="preserve">
-    <value>Works on my machine? Let's check yours...</value>
+    <value>我电脑上好好的？来看看你的...</value>
   </data>
   <data name="RunCommandWatermark17" xml:space="preserve">
-    <value>Somewhere between here and there, a packet got lost...</value>
+    <value>从这儿到那儿的路上，有个数据包走丢了...</value>
   </data>
   <data name="RunCommandWatermark18" xml:space="preserve">
-    <value>Ping first, panic later...</value>
+    <value>先 Ping，再慌...</value>
   </data>
   <data name="PortProfile" xml:space="preserve">
-    <value>Port profile</value>
+    <value>端口配置文件</value>
   </data>
   <data name="ScanManyIPAddressesMessage" xml:space="preserve">
-    <value>{0} IP addresses will be scanned. This can take a long time and needs a lot of memory.
+    <value>将扫描 {0} 个 IP 地址。这可能需要很长时间并占用大量内存。
 
-Do you want to start the scan?</value>
+是否开始扫描？</value>
   </data>
   <data name="ScanTooManyIPAddressesMessage" xml:space="preserve">
-    <value>{0} IP addresses cannot be scanned at once (maximum {1}). Split the input into smaller ranges.</value>
+    <value>无法一次扫描 {0} 个 IP 地址（最多 {1} 个）。请将输入拆分为较小的范围。</value>
   </data>
   <data name="ScanManyPortsMessage" xml:space="preserve">
-    <value>{0} ports will be scanned ({1} hosts × {2} ports). This can take a long time and needs a lot of memory.
+    <value>将扫描 {0} 个端口（{1} 个主机 × {2} 个端口）。这可能需要很长时间并占用大量内存。
 
-Do you want to start the scan?</value>
+是否开始扫描？</value>
   </data>
   <data name="ScanTooManyPortsMessage" xml:space="preserve">
-    <value>{0} ports cannot be scanned at once ({1} hosts × {2} ports, maximum {3}). Split the input into fewer hosts or ports.</value>
+    <value>无法一次扫描 {0} 个端口（{1} 个主机 × {2} 个端口，最多 {3} 个）。请将输入拆分为更少的主机或端口。</value>
   </data>
   <data name="RunCommandWatermark19" xml:space="preserve">
-    <value>Can you reach it, or just ping it?</value>
+    <value>是真能连上，还是只能 Ping 通？</value>
   </data>
   <data name="RunCommandWatermark20" xml:space="preserve">
-    <value>The network is down. Your coffee isn't.</value>
+    <value>网络挂了，咖啡没挂。</value>
   </data>
   <data name="RunCommandWatermark21" xml:space="preserve">
-    <value>Every timeout has a story.</value>
+    <value>每次超时背后都有一个故事。</value>
   </data>
   <data name="RunCommandWatermark22" xml:space="preserve">
-    <value>Your network tools, at your fingertips.</value>
+    <value>你的网络工具，触手可及。</value>
   </data>
   <data name="RunCommandWatermark23" xml:space="preserve">
-    <value>No route to sanity.</value>
+    <value>没有通往理智的路由。</value>
   </data>
   <data name="RunCommandWatermark24" xml:space="preserve">
-    <value>The firewall says no.</value>
+    <value>防火墙说不行。</value>
   </data>
   <data name="RunCommandWatermark25" xml:space="preserve">
-    <value>One command closer to "it's working".</value>
+    <value>离“好了”又近了一条命令。</value>
   </data>
   <data name="RunCommandWatermark26" xml:space="preserve">
-    <value>Commands are faster than mouse adventures.</value>
+    <value>敲命令比鼠标探险快多了。</value>
   </data>
   <data name="RunCommandWatermark27" xml:space="preserve">
-    <value>Packets don't lie. Monitoring sometimes does.</value>
+    <value>数据包不会说谎，监控有时会。</value>
   </data>
   <data name="RunCommandWatermark28" xml:space="preserve">
-    <value>First, establish whether it's actually broken.</value>
+    <value>先确认它是不是真的坏了。</value>
   </data>
   <data name="RunCommandWatermark29" xml:space="preserve">
-    <value>It's not a bug. It's packet loss.</value>
+    <value>这不是 bug，是丢包。</value>
   </data>
   <data name="RunCommandWatermark30" xml:space="preserve">
-    <value>There is no cloud. Just someone else's network.</value>
+    <value>世上本没有云，只有别人的网络。</value>
   </data>
   <data name="RunCommandWatermark31" xml:space="preserve">
-    <value>It's a feature. Probably.</value>
+    <value>这是特性。大概吧。</value>
   </data>
   <data name="RunCommandWatermark32" xml:space="preserve">
-    <value>Trust, but verify with ping.</value>
+    <value>信任，但要用 Ping 验证。</value>
   </data>
   <data name="RunCommandWatermark33" xml:space="preserve">
-    <value>The packets know what they did.</value>
+    <value>数据包知道自己干了什么。</value>
   </data>
   <data name="RunCommandWatermark34" xml:space="preserve">
-    <value>Have you checked the obvious?</value>
+    <value>最明显的地方检查过了吗？</value>
   </data>
   <data name="RunCommandWatermark35" xml:space="preserve">
-    <value>If it resolves, it exists. If it doesn't, clear the cache.</value>
+    <value>能解析，就存在。解析不了，就清缓存。</value>
   </data>
   <data name="Rescan" xml:space="preserve">
-    <value>Rescan</value>
+    <value>重新扫描</value>
   </data>
   <data name="RescanHost" xml:space="preserve">
-    <value>Rescan host</value>
+    <value>重新扫描主机</value>
   </data>
   <data name="XClosed" xml:space="preserve">
-    <value>{0} Closed</value>
+    <value>关闭：{0}</value>
   </data>
   <data name="XDown" xml:space="preserve">
-    <value>{0} Down</value>
+    <value>不可达：{0}</value>
   </data>
   <data name="XOpen" xml:space="preserve">
-    <value>{0} Open</value>
+    <value>开放：{0}</value>
   </data>
   <data name="XPaused" xml:space="preserve">
-    <value>{0} Paused</value>
+    <value>已暂停：{0}</value>
   </data>
   <data name="XUp" xml:space="preserve">
-    <value>{0} Up</value>
+    <value>可达：{0}</value>
   </data>
   <data name="XTimedOut" xml:space="preserve">
-    <value>{0} Timed out</value>
+    <value>已超时：{0}</value>
   </data>
   <data name="HelpMessage_ScanForNetBIOS" xml:space="preserve">
-    <value>Only IPv4 addresses are scanned for NetBIOS, NetBIOS doesn't exist over IPv6.</value>
+    <value>仅对 IPv4 地址扫描 NetBIOS，IPv6 上不存在 NetBIOS。</value>
   </data>
   <data name="AdjustThreadsAutomatically" xml:space="preserve">
-    <value>Adjust threads automatically</value>
+    <value>自动调整线程</value>
   </data>
   <data name="HelpMessage_AdjustThreadsAutomatically" xml:space="preserve">
-    <value>Adjusts the number of hosts and ports scanned at the same time to the scan: up to 512 connections at the same time, at most 128 hosts and 128 ports per host (e.g. 4 hosts with 1-1024, 128 hosts with one port). Disable it to set the threads yourself, e.g. to slow down a scan.</value>
+    <value>根据扫描调整同时扫描的主机和端口数量：最多同时 512 个连接，最多 128 个主机，每个主机最多 128 个端口（例如 4 个主机扫描 1-1024，128 个主机各扫描一个端口）。禁用此选项可自行设置线程数，例如用于减慢扫描速度。</value>
   </data>
   <data name="HelpMessage_PortScannerMaxThreads" xml:space="preserve">
-    <value>Host threads × port threads can be at most 8,192 connections at the same time (every connection uses a local port, this is half of them). Many connections at the same time may be blocked by a firewall or overload small routers.</value>
+    <value>主机线程数 × 端口线程数最多为 8,192 个同时连接（每个连接使用一个本地端口，这是本地端口总数的一半）。大量同时连接可能会被防火墙阻止或使小型路由器过载。</value>
   </data>
   <data name="EnterValidPortsOrPortProfiles" xml:space="preserve">
-    <value>Enter valid ports, port ranges (1 - 65535) and/or port profiles!</value>
+    <value>请输入有效的端口、端口范围（1 - 65535）和/或端口配置文件！</value>
   </data>
   <data name="ErrorMessage_PingMonitorPortProfileNameInvalid" xml:space="preserve">
-    <value>The name must not be a port (e.g. 443 or 443/tcp).</value>
+    <value>名称不能是端口（例如 443 或 443/tcp）。</value>
   </data>
   <data name="ErrorMessage_PortProfileNameInvalid" xml:space="preserve">
-    <value>The name must not contain ";" and must not be a port or port range.</value>
+    <value>名称不能包含“;”，也不能是端口或端口范围。</value>
   </data>
   <data name="PortProfileOfProfileNotFoundMessage" xml:space="preserve">
-    <value>A port profile of this profile or its group was not found, the ports saved with the profile or group are used. Port profiles are saved in the settings and the profile or group refers to them by an internal ID - if the profile file was shared from another computer, create the port profile and then select it in the profile or group again (edit it).</value>
+    <value>未找到此配置文件或其组的某个端口配置文件，将使用配置文件或组中保存的端口。端口配置文件保存在设置中，配置文件或组通过内部 ID 引用它们 - 如果配置文件是从其他计算机共享的，请创建该端口配置文件，然后在配置文件或组中重新选择它（编辑）。</value>
   </data>
   <data name="PingHostsBeforeScan" xml:space="preserve">
-    <value>Ping hosts before the scan</value>
+    <value>扫描前 Ping 主机</value>
   </data>
   <data name="HelpMessage_PingHostsBeforeScan" xml:space="preserve">
-    <value>Only hosts that answer a ping (ICMP echo, with the attempts, timeout and buffer below) are scanned. Faster for ranges with many unused IP addresses. Hosts that block ICMP (e.g. Windows with the firewall enabled) are not scanned.</value>
+    <value>仅扫描响应 Ping（ICMP 回显，使用下方的尝试次数、超时和缓冲区）的主机。对于包含大量未使用 IP 地址的范围，速度更快。阻止 ICMP 的主机（例如启用了防火墙的 Windows）不会被扫描。</value>
   </data>
   <data name="XHostsDidNotAnswerThePingAndWereNotScanned" xml:space="preserve">
-    <value>{0} host(s) did not answer the ping and were not scanned.</value>
+    <value>{0} 个主机未响应 Ping，未被扫描。</value>
   </data>
   <data name="EnterValidDNSServersOrDNSServerProfiles" xml:space="preserve">
-    <value>Enter valid DNS servers (IP address or hostname, optional port) and/or names of DNS servers!</value>
+    <value>请输入有效的 DNS 服务器（IP 地址或主机名，端口可选）和/或 DNS 服务器的名称！</value>
   </data>
   <data name="ErrorMessage_NameMustNotContainSemicolon" xml:space="preserve">
-    <value>The name must not contain ";".</value>
+    <value>名称不能包含“;”。</value>
   </data>
   <data name="DNSServerOfProfileNotFoundMessage" xml:space="preserve">
-    <value>A DNS server of this profile or its group was not found, the DNS servers saved with the profile or group are used. DNS servers are saved in the settings and the profile or group refers to them by an internal ID - if the profile file was shared from another computer, create the DNS server and then select it in the profile or group again (edit it).</value>
+    <value>未找到此配置文件或其组的某个 DNS 服务器，将使用配置文件或组中保存的 DNS 服务器。DNS 服务器保存在设置中，配置文件或组通过内部 ID 引用它们 - 如果配置文件是从其他计算机共享的，请创建该 DNS 服务器，然后在配置文件或组中重新选择它（编辑）。</value>
   </data>
   <data name="ApplicationName_Firewall" xml:space="preserve">
-    <value>Firewall</value>
+    <value>防火墙</value>
   </data>
   <data name="PTRRequiresIPAddressX" xml:space="preserve">
-    <value>PTR records can only be looked up for IP addresses, "{0}" is skipped.</value>
+    <value>只能查找 IP 地址的 PTR 记录，已跳过“{0}”。</value>
   </data>
   <data name="ErrorMessage_PTRRequiresIPAddresses" xml:space="preserve">
-    <value>PTR records can only be looked up for IP addresses.</value>
+    <value>只能查找 IP 地址的 PTR 记录。</value>
   </data>
   <data name="UpDetectedByX" xml:space="preserve">
-    <value>Up (detected by {0})</value>
+    <value>可达（通过 {0} 检测到）</value>
   </data>
   <data name="TCP" xml:space="preserve">
     <value>TCP</value>
   </data>
   <data name="PingHosts" xml:space="preserve">
-    <value>Ping hosts</value>
+    <value>Ping 主机</value>
   </data>
   <data name="HelpMessage_PingHosts" xml:space="preserve">
-    <value>Send a ping (ICMP echo request) to every host. Disable it if ICMP is blocked or rate limited in the network, the scan is faster then. Hosts that only answer the ping are not found without it.</value>
+    <value>向每个主机发送 Ping（ICMP 回显请求）。如果网络中的 ICMP 被阻止或限速，请禁用此选项，这样扫描会更快。禁用后将无法发现仅响应 Ping 的主机。</value>
   </data>
   <data name="PingIsDisabled" xml:space="preserve">
-    <value>Ping is disabled!</value>
+    <value>Ping 已禁用！</value>
   </data>
   <data name="EnableAtLeastOneProbeToFindHostsMessage" xml:space="preserve">
-    <value>Enable at least one of ping, port scan, NetBIOS or SNMP in the settings. A host is only found if it answers one of them.</value>
+    <value>请在设置中至少启用 Ping、端口扫描、NetBIOS 或 SNMP 中的一项。只有响应其中一项的主机才会被发现。</value>
   </data>
   <data name="ARPNDP" xml:space="preserve">
     <value>ARP / NDP</value>
   </data>
   <data name="FindHostsInTheLocalSubnet" xml:space="preserve">
-    <value>Find hosts in the local subnet</value>
+    <value>查找本地子网中的主机</value>
   </data>
   <data name="HelpMessage_FindHostsInTheLocalSubnet" xml:space="preserve">
-    <value>Find hosts in a local subnet that don't answer the ping, a port or NetBIOS (e.g. a firewall drops everything) by their entry in the neighbor table (ARP / NDP). To reach a host in a local subnet, Windows has to resolve its MAC address first, and a host answers this request even if its firewall drops everything else. No additional packets are sent, except to check an entry from earlier traffic again. Hosts behind a router can't be found this way. Only decides if a host is up - the MAC address and vendor are shown with "Resolve MAC address and vendor".</value>
+    <value>通过邻居表（ARP / NDP）中的条目查找本地子网中不响应 Ping、端口或 NetBIOS 的主机（例如防火墙丢弃所有流量）。要访问本地子网中的主机，Windows 必须先解析其 MAC 地址，即使主机的防火墙丢弃了其他所有流量，它也会响应此请求。除了重新检查来自先前流量的条目外，不会发送额外的数据包。无法通过此方式查找路由器后面的主机。仅判断主机是否可达 - MAC 地址和供应商通过“解析 MAC 地址和供应商”显示。</value>
   </data>
   <data name="DetectLocalSubnet" xml:space="preserve">
-    <value>Detect local subnet</value>
+    <value>检测本地子网</value>
   </data>
   <data name="SubnetOfNetworkInterface" xml:space="preserve">
-    <value>Subnet of network interface</value>
+    <value>网络接口的子网</value>
   </data>
   <data name="AllLocalSubnets" xml:space="preserve">
-    <value>All local subnets</value>
+    <value>所有本地子网</value>
   </data>
   <data name="GuessTheOperatingSystemFromTheTTL" xml:space="preserve">
-    <value>Guess the operating system from the TTL</value>
+    <value>根据 TTL 推测操作系统</value>
   </data>
   <data name="HelpMessage_GuessTheOperatingSystemFromTheTTL" xml:space="preserve">
-    <value>Guess the operating system from the TTL of the ping reply: every operating system starts with a typical TTL, 64 (Linux, Unix, macOS, Android, iOS), 128 (Windows) or 255 (network devices like routers, switches and printers), and every router on the way reduces it by one. No additional packets are sent. It's a hint, not a detection: the TTL can be changed on the host, NAT and VPN can change it. Not available for IPv6 (the ping reply has no TTL).</value>
+    <value>根据 Ping 回复的 TTL 推测操作系统：每种操作系统都以一个典型的 TTL 开始，即 64（Linux、Unix、macOS、Android、iOS）、128（Windows）或 255（路由器、交换机和打印机等网络设备），途中每经过一个路由器就减一。不会发送额外的数据包。这只是提示，并非检测：TTL 可以在主机上更改，NAT 和 VPN 也可能改变它。不适用于 IPv6（Ping 回复没有 TTL）。</value>
   </data>
   <data name="OSGuess" xml:space="preserve">
-    <value>OS (guess)</value>
+    <value>操作系统（推测）</value>
   </data>
   <data name="LinuxUnix" xml:space="preserve">
     <value>Linux / Unix</value>
   </data>
   <data name="NetworkDevice" xml:space="preserve">
-    <value>Network device</value>
+    <value>网络设备</value>
   </data>
   <data name="Windows" xml:space="preserve">
     <value>Windows</value>
   </data>
   <data name="OSGuessBasedOnTheTTLXHops" xml:space="preserve">
-    <value>Based on the TTL of the ping reply ({0} hops)</value>
+    <value>基于 Ping 回复的 TTL（{0} 跳）</value>
   </data>
   <data name="ThisComputer" xml:space="preserve">
-    <value>This computer</value>
+    <value>此计算机</value>
   </data>
   <data name="MDNS" xml:space="preserve">
     <value>mDNS</value>
   </data>
   <data name="ResolveMDNSHostname" xml:space="preserve">
-    <value>Resolve mDNS hostname</value>
+    <value>解析 mDNS 主机名</value>
   </data>
   <data name="HelpMessage_ResolveMDNSHostname" xml:space="preserve">
-    <value>Resolve the mDNS hostname (e.g. macbook.local) of every reachable host with a reverse lookup sent to UDP port 5353 of the host. Answered by Apple devices, Linux (Avahi), Android, printers and many IoT devices, usually only in the local subnet. Used as hostname if there is no DNS hostname.</value>
+    <value>通过向主机的 UDP 端口 5353 发送反向查找，解析每个可达主机的 mDNS 主机名（例如 macbook.local）。Apple 设备、Linux（Avahi）、Android、打印机和许多 IoT 设备会响应，通常仅限于本地子网。如果没有 DNS 主机名，则用作主机名。</value>
   </data>
   <data name="SNMPName" xml:space="preserve">
-    <value>SNMP name</value>
+    <value>SNMP 名称</value>
   </data>
   <data name="ReadTheSNMPSystemInformation" xml:space="preserve">
-    <value>Read the SNMP system information</value>
+    <value>读取 SNMP 系统信息</value>
   </data>
   <data name="HelpMessage_ReadTheSNMPSystemInformation" xml:space="preserve">
-    <value>Read the name, description and location (sysName, sysDescr, sysLocation) of every IP address with an SNMP v1 / v2c request to UDP port 161, sent with the other probes. A host that answers is shown as up (detected by SNMP), also if it doesn't answer the ping, a port or NetBIOS. A host with another community usually doesn't answer (timeout). Many intrusion detection systems report requests with common communities.</value>
+    <value>通过发送到 UDP 端口 161 的 SNMP v1 / v2c 请求（与其他探测一起发送）读取每个 IP 地址的名称、描述和位置（sysName、sysDescr、sysLocation）。响应的主机显示为可达（通过 SNMP 检测到），即使它不响应 Ping、端口或 NetBIOS。使用其他 社区 的主机通常不会响应（超时）。许多入侵检测系统会报告使用常见 社区 的请求。</value>
   </data>
   <data name="WarnMessage_SNMPCommunity" xml:space="preserve">
-    <value>The community is saved as plain text in the settings file (not encrypted). Use a read-only community (e.g. public), not one with write access.</value>
+    <value>社区 以纯文本形式保存在设置文件中（未加密）。请使用只读 社区（例如 public），不要使用具有写入权限的 社区。</value>
   </data>
   <data name="HelpMessage_ResolveMACAddressAndVendor" xml:space="preserve">
-    <value>Show the MAC address and vendor of every found host: read from the neighbor table (ARP / NDP) for hosts in a local subnet, otherwise from the NetBIOS answer (if NetBIOS is enabled). Doesn't find hosts - a host that doesn't answer the ping, a port or NetBIOS is only found with "Find hosts in the local subnet".</value>
+    <value>显示每个已发现主机的 MAC 地址和供应商：本地子网中的主机从邻居表（ARP / NDP）读取，否则从 NetBIOS 响应读取（如果已启用 NetBIOS）。不会发现主机 - 不响应 Ping、端口或 NetBIOS 的主机只能通过“查找本地子网中的主机”发现。</value>
   </data>
   <data name="StatusCode" xml:space="preserve">
-    <value>Status code</value>
+    <value>状态代码</value>
   </data>
   <data name="Title" xml:space="preserve">
-    <value>Title</value>
+    <value>标题</value>
   </data>
   <data name="Web" xml:space="preserve">
     <value>Web</value>
   </data>
   <data name="Hostnames" xml:space="preserve">
-    <value>Hostnames</value>
+    <value>主机名</value>
   </data>
   <data name="XPoweredBy" xml:space="preserve">
     <value>X-Powered-By</value>
   </data>
   <data name="SNMPLocation" xml:space="preserve">
-    <value>Location</value>
+    <value>位置</value>
     <comment>Physical location of a device (SNMP sysLocation, e.g. "Server room"), not the location of a file or folder.</comment>
   </data>
   <data name="HostnameResolutionIsDisabled" xml:space="preserve">
-    <value>Hostname resolution is disabled!</value>
+    <value>主机名解析已禁用！</value>
   </data>
   <data name="ReadingWebPagesIsDisabled" xml:space="preserve">
-    <value>Reading web pages is disabled!</value>
+    <value>读取网页已禁用！</value>
   </data>
   <data name="SNMPIsDisabled" xml:space="preserve">
-    <value>SNMP is disabled!</value>
+    <value>SNMP 已禁用！</value>
   </data>
   <data name="Answered" xml:space="preserve">
-    <value>Answered</value>
+    <value>已响应</value>
   </data>
   <data name="NoAnswer" xml:space="preserve">
-    <value>No answer</value>
+    <value>无响应</value>
   </data>
   <data name="ReadWebPages" xml:space="preserve">
-    <value>Read web pages</value>
+    <value>读取网页</value>
   </data>
   <data name="HelpMessage_ReadWebPages" xml:space="preserve">
-    <value>Read the web page (GET /) of every reachable host with an open port of the list below, in this order (the port scan must be enabled and the ports must also be in its list): status code, title and the Server and X-Powered-By headers. The first port that answers is used (http on 80 and 8080, https and then http on other ports), redirects on the same host are followed. No cookies or credentials are sent, certificate errors are accepted. The request appears in the log of the web server.</value>
+    <value>按此顺序读取每个可达主机在下方列表中开放端口上的网页（GET /）（必须启用端口扫描，且这些端口也必须在其列表中）：状态代码、标题以及 Server 和 X-Powered-By 标头。使用第一个响应的端口（80 和 8080 上使用 http，其他端口先 https 再 http），并跟随同一主机上的重定向。不发送 Cookie 或凭据，接受证书错误。该请求会出现在 Web 服务器的日志中。</value>
   </data>
   <data name="Realm" xml:space="preserve">
-    <value>Realm</value>
+    <value>领域</value>
     <comment>Realm of an HTTP login prompt (WWW-Authenticate header), e.g. the name of a router.</comment>
   </data>
   <data name="RedirectTo" xml:space="preserve">
-    <value>Redirect to</value>
+    <value>重定向到</value>
   </data>
   <data name="Certificate" xml:space="preserve">
-    <value>Certificate</value>
+    <value>证书</value>
   </data>
   <data name="Issuer" xml:space="preserve">
-    <value>Issuer</value>
+    <value>颁发者</value>
   </data>
   <data name="ValidUntil" xml:space="preserve">
-    <value>Valid until</value>
+    <value>有效期至</value>
   </data>
   <data name="SelfSigned" xml:space="preserve">
-    <value>Self-signed</value>
+    <value>自签名</value>
   </data>
   <data name="XExpired" xml:space="preserve">
-    <value>{0} (expired)</value>
+    <value>{0}（已过期）</value>
   </data>
   <data name="AllIPAddressesAreExcludedMessage" xml:space="preserve">
-    <value>All IP addresses are excluded (inputs starting with !), there is nothing to scan.</value>
+    <value>所有 IP 地址均已排除（以 ! 开头的输入），没有可扫描的内容。</value>
   </data>
   <data name="MDNSHostname" xml:space="preserve">
-    <value>mDNS hostname</value>
+    <value>mDNS 主机名</value>
   </data>
   <data name="SNMPVersionAndCredentialsOfX" xml:space="preserve">
-    <value>SNMP version and credentials of "{0}"</value>
+    <value>“{0}”的 SNMP 版本和凭据</value>
     <comment>IP Scanner: the tab uses the SNMP version and credentials of a profile or group, {0} is its name.</comment>
   </data>
   <data name="ReadWindowsHostInformation" xml:space="preserve">
-    <value>Read Windows host information</value>
+    <value>读取 Windows 主机信息</value>
   </data>
   <data name="HelpMessage_ReadWindowsHostInformation" xml:space="preserve">
-    <value>Read the Windows host information of every reachable host over SMB (TCP port 445): with the port scan and port 445 in its list only for hosts with port 445 open, otherwise for every found host. Without credentials (SMB / NTLM negotiation, no logon): operating system and build, computer name, domain and the time offset. With credentials (NetApi): role (workstation, server, domain controller), description and workgroup; logged-on users and the patch level (remote registry) need admin rights on the host. The user running NETworkManager is used, or the Windows credentials of the profile / group the tab was opened with. Every host that answers on port 445 receives a logon with these credentials (NTLM if it is asked by its IP address) - only scan networks you trust.</value>
+    <value>通过 SMB（TCP 端口 445）读取每个可达主机的 Windows 主机信息：如果启用了端口扫描且其列表中包含端口 445，则仅针对端口 445 开放的主机，否则针对每个已发现的主机。不使用凭据（SMB / NTLM 协商，不登录）：操作系统和内部版本、计算机名、域和时间偏差。使用凭据（NetApi）：角色（工作站、服务器、域控制器）、描述和工作组；已登录用户和补丁级别（远程注册表）需要主机上的管理员权限。将使用运行 NETworkManager 的用户，或打开该选项卡时所用配置文件 / 组的 Windows 凭据。每个在端口 445 上响应的主机都会收到使用这些凭据的登录（如果通过其 IP 地址访问，则使用 NTLM）- 请仅扫描你信任的网络。</value>
   </data>
   <data name="WindowsCredentialsOfX" xml:space="preserve">
-    <value>Windows credentials of "{0}" ({1})</value>
+    <value>“{0}”的 Windows 凭据（{1}）</value>
     <comment>IP Scanner: the tab uses the Windows credentials of a profile or group, {0} is its name, {1} the user (e.g. CORP\admin).</comment>
   </data>
   <data name="OperatingSystem" xml:space="preserve">
-    <value>Operating system</value>
+    <value>操作系统</value>
   </data>
   <data name="Edition" xml:space="preserve">
-    <value>Edition</value>
+    <value>版本</value>
     <comment>Edition of Windows, e.g. Pro or Enterprise</comment>
   </data>
   <data name="Role" xml:space="preserve">
-    <value>Role</value>
+    <value>角色</value>
     <comment>Role of a Windows host: workstation, server or domain controller</comment>
   </data>
   <data name="Workstation" xml:space="preserve">
-    <value>Workstation</value>
+    <value>工作站</value>
     <comment>Role of a Windows host (client)</comment>
   </data>
   <data name="DomainController" xml:space="preserve">
-    <value>Domain controller</value>
+    <value>域控制器</value>
   </data>
   <data name="TimeOffset" xml:space="preserve">
-    <value>Time offset</value>
+    <value>时间偏差</value>
     <comment>Time of the host minus the local time</comment>
   </data>
   <data name="LoggedOnUsers" xml:space="preserve">
-    <value>Logged-on users</value>
+    <value>已登录用户</value>
   </data>
   <data name="SMB" xml:space="preserve">
     <value>SMB</value>
   </data>
   <data name="ReadingWindowsHostInformationIsDisabled" xml:space="preserve">
-    <value>Reading Windows host information is disabled!</value>
+    <value>读取 Windows 主机信息已禁用！</value>
   </data>
   <data name="WindowsLogonFailedMessage" xml:space="preserve">
-    <value>The logon with the Windows credentials "{0}" failed (wrong username or password?). To protect the account from being locked out, they are not used for the other hosts and the next scans of this tab. Set them again with Set Windows credentials... in the options, or open a new tab after correcting the profile / group.</value>
+    <value>使用 Windows 凭据“{0}”登录失败（用户名或密码错误？）。为防止帐户被锁定，这些凭据不会用于其他主机以及此选项卡的后续扫描。请在选项中通过“设置 Windows 凭据...”重新设置，或在更正配置文件 / 组后打开新的选项卡。</value>
     <comment>{0} is the user (e.g. CORP\admin)</comment>
   </data>
   <data name="WindowsLogonSkippedMessage" xml:space="preserve">
-    <value>Not tried: the Windows credentials were rejected on another host, or by this host in an earlier scan (protection against an account lockout).</value>
+    <value>未尝试：Windows 凭据已在其他主机上被拒绝，或在之前的扫描中被此主机拒绝（防止帐户被锁定）。</value>
   </data>
   <data name="WindowsLogonNotCheckedMessage" xml:space="preserve">
-    <value>Not tried: the Windows credentials were still being checked on another host (protection against an account lockout).</value>
+    <value>未尝试：Windows 凭据仍在其他主机上检查中（防止帐户被锁定）。</value>
   </data>
   <data name="WindowsCredentials" xml:space="preserve">
-    <value>Windows credentials</value>
+    <value>Windows 凭据</value>
   </data>
   <data name="ScanAsDots" xml:space="preserve">
-    <value>Scan as...</value>
+    <value>以其他身份扫描...</value>
     <comment>IP Scanner: scan a profile with other Windows credentials</comment>
   </data>
   <data name="WindowsCredentialsOfThisTabX" xml:space="preserve">
-    <value>Windows credentials of this tab ({0})</value>
+    <value>此选项卡的 Windows 凭据（{0}）</value>
     <comment>IP Scanner: the tab uses Windows credentials entered for it (not saved), {0} is the user (e.g. CORP\admin).</comment>
   </data>
   <data name="HelpMessage_WindowsCredentialsOfTheTab" xml:space="preserve">
-    <value>Windows credentials for the Windows host information of this tab (also for repeated scans and Rescan), replacing the ones of the profile / group. They are not saved and are discarded when the tab is closed. Without credentials, the user running NETworkManager is used.</value>
+    <value>用于此选项卡的 Windows 主机信息的 Windows 凭据（也用于重复扫描和“重新扫描”），替代配置文件 / 组的凭据。这些凭据不会保存，关闭选项卡时将被丢弃。如果没有凭据，则使用运行 NETworkManager 的用户。</value>
   </data>
   <data name="ScanAs" xml:space="preserve">
-    <value>Scan as</value>
+    <value>扫描身份</value>
     <comment>IP Scanner: title of the dialog to scan a profile with other Windows credentials</comment>
   </data>
   <data name="SMBSigning" xml:space="preserve">
-    <value>SMB signing</value>
+    <value>SMB 签名</value>
     <comment>Whether the SMB server of a host requires signed messages</comment>
   </data>
   <data name="Required" xml:space="preserve">
-    <value>Required</value>
+    <value>必需</value>
   </data>
   <data name="NotRequired" xml:space="preserve">
-    <value>Not required</value>
+    <value>非必需</value>
   </data>
   <data name="OS" xml:space="preserve">
     <value>OS</value>
     <comment>Column of the IP Scanner: operating system (Windows version or guess from the TTL)</comment>
   </data>
   <data name="SetWindowsCredentialsDots" xml:space="preserve">
-    <value>Set Windows credentials...</value>
+    <value>设置 Windows 凭据...</value>
     <comment>IP Scanner: options menu, Windows credentials of the tab (not saved)</comment>
   </data>
   <data name="MaxLogonFailures" xml:space="preserve">
-    <value>Max. logon failures</value>
+    <value>最大登录失败次数</value>
   </data>
   <data name="HelpMessage_MaxLogonFailures" xml:space="preserve">
-    <value>Logon failures with the Windows credentials of a profile / group / tab on hosts outside the domain of the credentials (e.g. in a trusted domain) before they are rejected and not used for the other hosts. A logon failure on a host in the domain of the credentials, or with credentials without domain, rejects them right away. The failures are counted per account for all tabs until NETworkManager is closed. A domain controller may count one failed logon twice (Kerberos, then NTLM): keep this value below half of the account lockout threshold of your domain.</value>
+    <value>使用配置文件 / 组 / 选项卡的 Windows 凭据在凭据所属域之外的主机上（例如在受信任的域中）登录失败的次数，达到后这些凭据将被拒绝且不再用于其他主机。在凭据所属域内的主机上登录失败，或使用不含域的凭据登录失败，会立即拒绝这些凭据。失败次数按帐户对所有选项卡统计，直到关闭 NETworkManager。域控制器可能会将一次失败的登录计为两次（先 Kerberos，再 NTLM）：请将此值保持在你所在域的帐户锁定阈值的一半以下。</value>
   </data>
   <data name="Beta" xml:space="preserve">
-    <value>Beta</value>
+    <value>测试版</value>
   </data>
   <data name="BetaFeatureMessage" xml:space="preserve">
-    <value>Beta: this feature is tested publicly and may change. Please report problems on GitHub.</value>
+    <value>Beta：此功能正在公开测试，可能会发生变化。请在 GitHub 上报告问题。</value>
   </data>
   <data name="CouldNotDisconnectFromXXXReasonXXX" xml:space="preserve">
-    <value>Could not disconnect from {0} ({1})!</value>
+    <value>无法断开与 {0} 的连接（{1}）！</value>
   </data>
   <data name="ChannelWidthEstimatedToolTip" xml:space="preserve">
-    <value>Estimated from the band and the WiFi standard: the channel width could not be read from the beacon of the access point.</value>
+    <value>根据频段和 WiFi 标准估算：无法从接入点的信标中读取信道宽度。</value>
   </data>
   <data name="WiFiNetworkChange_Changed" xml:space="preserve">
-    <value>Changed</value>
+    <value>已更改</value>
   </data>
   <data name="XChanged" xml:space="preserve">
-    <value>{0} Changed</value>
+    <value>已更改：{0}</value>
   </data>
   <data name="PreviouslyX" xml:space="preserve">
-    <value>Previously: {0}</value>
+    <value>之前：{0}</value>
   </data>
   <data name="HelpMessage_WiFiChangesNotification" xml:space="preserve">
-    <value>Only when the networks are scanned automatically ("Update every") and WiFi is shown: one notification per scan with the changes since the previous scan of the adapter.</value>
+    <value>仅当自动扫描网络（“更新间隔”）且显示 WiFi 时：每次扫描发送一条通知，包含自该适配器上次扫描以来的更改。</value>
   </data>
   <data name="Tabs" xml:space="preserve">
-    <value>Tabs</value>
+    <value>选项卡</value>
   </data>
   <data name="DynamicTabWidth" xml:space="preserve">
-    <value>Dynamic tab width</value>
+    <value>动态选项卡宽度</value>
   </data>
   <data name="MaximumTabWidth" xml:space="preserve">
-    <value>Maximum tab width</value>
+    <value>最大选项卡宽度</value>
   </data>
   <data name="HelpMessage_DynamicTabWidth" xml:space="preserve">
-    <value>The tabs of the tools (e.g. IP Scanner, Remote Desktop, PuTTY) are as wide as their title, up to the maximum tab width. Longer titles are shortened, the tooltip of the tab shows the full title. When disabled, all tabs have the same width.</value>
+    <value>工具的选项卡（例如 IP 扫描器、远程桌面、PuTTY）宽度与其标题一致，最大不超过最大选项卡宽度。较长的标题会被截断，选项卡的工具提示会显示完整标题。禁用时，所有选项卡宽度相同。</value>
   </data>
   <data name="Animations" xml:space="preserve">
-    <value>Animations</value>
+    <value>动画</value>
   </data>
   <data name="AnimationMode_System" xml:space="preserve">
-    <value>System (Windows setting)</value>
+    <value>系统（Windows 设置）</value>
   </data>
   <data name="AnimationMode_On" xml:space="preserve">
-    <value>On</value>
+    <value>开</value>
   </data>
   <data name="AnimationMode_Off" xml:space="preserve">
-    <value>Off</value>
+    <value>关</value>
   </data>
   <data name="HelpMessage_Animations" xml:space="preserve">
-    <value>Animations of the application, e.g. when a dialog is opened or closed. "System" follows the Windows setting "Animation effects" (Settings &gt; Accessibility &gt; Visual effects), which is often turned off on terminal servers and in remote sessions.</value>
+    <value>应用程序的动画，例如打开或关闭对话框时。“系统”遵循 Windows 设置“动画效果”（设置 &gt; 辅助功能 &gt; 视觉效果），该设置在终端服务器和远程会话中通常处于关闭状态。</value>
   </data>
   <data name="ActiveConnections" xml:space="preserve">
-    <value>Active connections</value>
+    <value>活动连接</value>
   </data>
   <data name="HostsFileEntries" xml:space="preserve">
-    <value>Hosts file entries</value>
+    <value>hosts 文件条目</value>
   </data>
   <data name="ListeningPorts" xml:space="preserve">
-    <value>Listening ports</value>
+    <value>监听端口</value>
   </data>
   <data name="NeighborEntries" xml:space="preserve">
-    <value>Neighbor entries</value>
+    <value>邻居条目</value>
   </data>
   <data name="AccentGlow" xml:space="preserve">
-    <value>Accent glow</value>
+    <value>强调色光晕</value>
   </data>
   <data name="HelpMessage_AccentGlow" xml:space="preserve">
-    <value>Glow of the accent color in the top left corner of the windows (window background, title bar and navigation), weaker while the window is inactive.</value>
+    <value>窗口左上角的强调色光晕（窗口背景、标题栏和导航），窗口处于非活动状态时较弱。</value>
   </data>
   <data name="Theme_Black" xml:space="preserve">
-    <value>Black</value>
+    <value>黑色</value>
   </data>
   <data name="Theme_Midnight" xml:space="preserve">
-    <value>Midnight</value>
+    <value>午夜</value>
   </data>
   <data name="Theme_Steel" xml:space="preserve">
-    <value>Steel</value>
+    <value>钢灰</value>
   </data>
   <data name="Theme_Indigo" xml:space="preserve">
-    <value>Indigo</value>
+    <value>靛蓝</value>
   </data>
   <data name="Accent_Sky" xml:space="preserve">
-    <value>Sky</value>
+    <value>天空</value>
   </data>
   <data name="Accent_Ocean" xml:space="preserve">
-    <value>Ocean</value>
+    <value>海洋</value>
   </data>
   <data name="Accent_Mint" xml:space="preserve">
-    <value>Mint</value>
+    <value>薄荷</value>
   </data>
   <data name="Accent_Rose" xml:space="preserve">
-    <value>Rose</value>
+    <value>玫瑰</value>
   </data>
   <data name="Accent_Coral" xml:space="preserve">
-    <value>Coral</value>
+    <value>珊瑚</value>
   </data>
   <data name="Accent_Gold" xml:space="preserve">
-    <value>Gold</value>
+    <value>金色</value>
   </data>
   <data name="Accent_Lavender" xml:space="preserve">
-    <value>Lavender</value>
+    <value>薰衣草</value>
   </data>
   <data name="Accent_Slate" xml:space="preserve">
-    <value>Slate</value>
+    <value>石板</value>
   </data>
   <data name="Theme_Mist" xml:space="preserve">
-    <value>Mist</value>
+    <value>薄雾</value>
   </data>
   <data name="Theme_Soft" xml:space="preserve">
-    <value>Soft</value>
+    <value>柔和</value>
   </data>
   <data name="Theme_Paper" xml:space="preserve">
-    <value>Paper</value>
+    <value>纸张</value>
   </data>
   <data name="Accent_Graphite" xml:space="preserve">
-    <value>Graphite</value>
+    <value>石墨</value>
   </data>
   <data name="AccentGlowIntensity_Off" xml:space="preserve">
-    <value>Off</value>
+    <value>关</value>
   </data>
   <data name="AccentGlowIntensity_Subtle" xml:space="preserve">
-    <value>Subtle</value>
+    <value>微弱</value>
   </data>
   <data name="AccentGlowIntensity_Medium" xml:space="preserve">
-    <value>Medium</value>
+    <value>中等</value>
   </data>
   <data name="AccentGlowIntensity_Strong" xml:space="preserve">
-    <value>Strong</value>
+    <value>强烈</value>
   </data>
   <data name="Library_Lucide_Description" xml:space="preserve">
-    <value>Beautiful &amp; consistent icons</value>
+    <value>美观且一致的图标</value>
   </data>
   <data name="License_ISCLicense" xml:space="preserve">
-    <value>ISC License</value>
+    <value>ISC 许可证</value>
   </data>
   <data name="ApplicationName_MDNSDiscovery" xml:space="preserve">
-    <value>mDNS Discovery</value>
+    <value>mDNS 发现</value>
   </data>
   <data name="MDNSDiscovery_Browse" xml:space="preserve">
-    <value>Browse</value>
+    <value>浏览</value>
   </data>
   <data name="MDNSDiscovery_Empty" xml:space="preserve">
-    <value>No services found. Devices must advertise their services on the network of the selected interface; firewalls, VPNs and Wi-Fi client isolation can block discovery.</value>
+    <value>未找到服务。设备必须在所选接口的网络上通告其服务；防火墙、VPN 和 WiFi 客户端隔离可能会阻止发现。</value>
   </data>
   <data name="MDNSDiscovery_Failed" xml:space="preserve">
-    <value>Service discovery failed. Check the network interface and whether UDP port 5353 is available and allowed by the firewall.</value>
+    <value>服务发现失败。请检查网络接口，以及 UDP 端口 5353 是否可用并被防火墙允许。</value>
   </data>
   <data name="MDNSDiscovery_InvalidServiceType" xml:space="preserve">
-    <value>Enter *, service types such as _ipp._tcp and/or service type profiles, separated by ";".</value>
+    <value>请输入 *、服务类型（例如 _ipp._tcp）和/或服务类型配置文件，以“;”分隔。</value>
   </data>
   <data name="MDNSDiscovery_NoInterface" xml:space="preserve">
-    <value>No active network interface with multicast support was found.</value>
+    <value>未找到支持多播的活动网络接口。</value>
   </data>
   <data name="MDNSDiscovery_Priority" xml:space="preserve">
-    <value>SRV priority</value>
+    <value>SRV 优先级</value>
   </data>
   <data name="MDNSDiscovery_ServiceType" xml:space="preserve">
-    <value>Service type</value>
+    <value>服务类型</value>
   </data>
   <data name="MDNSDiscovery_ServiceTypeHelp" xml:space="preserve">
-    <value>Enter * to discover all advertised service types (also probes common printer, scanner, web and media service types), or service types such as _ipp._tcp and/or service type profiles (e.g. Printers), separated by ";". The profiles can be changed in the settings. Discovery is limited to the local. domain.</value>
+    <value>输入 * 以发现所有已通告的服务类型（也会探测常见的打印机、扫描仪、Web 和媒体服务类型），或输入服务类型（例如 _ipp._tcp）和/或服务类型配置文件（例如“打印机”），以“;”分隔。可在设置中更改配置文件。发现仅限于 local. 域。</value>
   </data>
   <data name="MDNSDiscovery_TXTRecords" xml:space="preserve">
-    <value>TXT records</value>
+    <value>TXT 记录</value>
   </data>
   <data name="MDNSDiscovery_Weight" xml:space="preserve">
-    <value>SRV weight</value>
+    <value>SRV 权重</value>
   </data>
   <data name="MDNSDiscovery_NoRecords" xml:space="preserve">
-    <value>No DNS records received.</value>
+    <value>未收到 DNS 记录。</value>
   </data>
   <data name="MDNSDiscovery_UntilStopped" xml:space="preserve">
-    <value>Until stopped</value>
+    <value>直到停止</value>
   </data>
   <data name="MDNSDiscovery_XServices" xml:space="preserve">
-    <value>{0} services</value>
+    <value>{0} 个服务</value>
   </data>
   <data name="MDNSDiscovery_XRecords" xml:space="preserve">
-    <value>{0} records</value>
+    <value>{0} 条记录</value>
   </data>
   <data name="MDNSDiscovery_RawRecords" xml:space="preserve">
-    <value>Raw DNS records</value>
+    <value>原始 DNS 记录</value>
   </data>
   <data name="MDNSDiscovery_ServiceTypeProfiles" xml:space="preserve">
-    <value>Service type profiles</value>
+    <value>服务类型配置文件</value>
   </data>
   <data name="MDNSDiscovery_AddServiceTypeProfile" xml:space="preserve">
-    <value>Add service type profile</value>
+    <value>添加服务类型配置文件</value>
   </data>
   <data name="MDNSDiscovery_EditServiceTypeProfile" xml:space="preserve">
-    <value>Edit service type profile</value>
+    <value>编辑服务类型配置文件</value>
   </data>
   <data name="MDNSDiscovery_DeleteServiceTypeProfile" xml:space="preserve">
-    <value>Delete service type profile</value>
+    <value>删除服务类型配置文件</value>
   </data>
   <data name="MDNSDiscovery_DeleteServiceTypeProfiles" xml:space="preserve">
-    <value>Delete service type profiles</value>
+    <value>删除服务类型配置文件</value>
   </data>
   <data name="MDNSDiscovery_DeleteServiceTypeProfileMessage" xml:space="preserve">
-    <value>The selected service type profile will be deleted permanently.</value>
+    <value>所选服务类型配置文件将被永久删除。</value>
   </data>
   <data name="MDNSDiscovery_DeleteServiceTypeProfilesMessage" xml:space="preserve">
-    <value>The selected service type profiles will be deleted permanently.</value>
+    <value>所选服务类型配置文件将被永久删除。</value>
   </data>
   <data name="MDNSDiscovery_ServiceTypes" xml:space="preserve">
-    <value>Service types</value>
+    <value>服务类型</value>
   </data>
   <data name="MDNSDiscovery_ServiceTypeProfileNameInvalid" xml:space="preserve">
-    <value>The name must not contain ";" and must not be "*" or a service type.</value>
+    <value>名称不能包含“;”，也不能是“*”或服务类型。</value>
   </data>
   <data name="MDNSDiscovery_EnterValidServiceTypes" xml:space="preserve">
-    <value>Enter service types such as _ipp._tcp, separated by ";".</value>
+    <value>请输入服务类型（例如 _ipp._tcp），以“;”分隔。</value>
   </data>
   <data name="MDNSDiscovery_AllServiceTypes" xml:space="preserve">
-    <value>All advertised service types</value>
+    <value>所有已通告的服务类型</value>
   </data>
   <data name="MDNSDiscovery_EnterValidDuration" xml:space="preserve">
-    <value>Enter a duration in seconds: {0} (0 = until stopped).</value>
+    <value>请输入以秒为单位的持续时间：{0}（0 = 直到停止）。</value>
   </data>
   <data name="MDNSDiscovery_InterfaceNotAvailable" xml:space="preserve">
-    <value>The last used network interface is not available, "{0}" is used instead.</value>
+    <value>上次使用的网络接口不可用，改为使用“{0}”。</value>
   </data>
   <data name="NetworkInterfaceConfigInvalidValueX" xml:space="preserve">
-    <value>"{0}" is not a valid IPv4 address or subnet mask. Check the configuration (or the profile) and try again.</value>
+    <value>“{0}”不是有效的 IPv4 地址或子网掩码。请检查配置（或配置文件）后重试。</value>
   </data>
   <data name="BindToNetworkInterface" xml:space="preserve">
-    <value>Bind to network interface</value>
+    <value>绑定到网络接口</value>
   </data>
   <data name="HelpMessage_BindToNetworkInterface" xml:space="preserve">
-    <value>The profile is always applied to this network interface (not to the one selected in Network Interface), selecting the profile also selects the network interface. The network interface is identified by its ID, which is unique per computer: on another computer, select the network interface again or disable this option.</value>
+    <value>配置文件始终应用于此网络接口（而不是在“网络接口”中选择的接口），选择配置文件时也会选择该网络接口。网络接口通过其 ID 识别，该 ID 在每台计算机上是唯一的：在其他计算机上，请重新选择网络接口或禁用此选项。</value>
   </data>
   <data name="NotFoundOnThisComputer" xml:space="preserve">
-    <value>Not found on this computer</value>
+    <value>在此计算机上未找到</value>
   </data>
   <data name="NetworkInterfaceNotFound" xml:space="preserve">
-    <value>Network interface not found</value>
+    <value>未找到网络接口</value>
   </data>
   <data name="NetworkInterfaceOfProfileXNotFoundOnThisComputer" xml:space="preserve">
-    <value>The network interface of the profile "{0}" was not found on this computer:</value>
+    <value>在此计算机上未找到配置文件“{0}”的网络接口：</value>
   </data>
   <data name="ApplyProfileToSelectedNetworkInterfaceXInstead" xml:space="preserve">
-    <value>Apply the profile to the selected network interface "{0}" instead?</value>
+    <value>是否改为将配置文件应用于所选网络接口“{0}”？</value>
   </data>
   <data name="FixNetworkInterfaceOfProfileHint" xml:space="preserve">
-    <value>To fix this, edit the profile and select another network interface or disable "Bind to network interface".</value>
+    <value>要解决此问题，请编辑配置文件并选择其他网络接口，或禁用“绑定到网络接口”。</value>
   </data>
   <data name="NetworkInterfaceXNotFoundNothingChanged" xml:space="preserve">
-    <value>The network interface "{0}" was not found (e.g. it was removed). Nothing was changed.</value>
+    <value>未找到网络接口“{0}”（例如已被移除）。未进行任何更改。</value>
   </data>
   <data name="NetworkInterfaceXOfProfileNotFoundCheckSelected" xml:space="preserve">
-    <value>The network interface "{0}" of the profile was not found on this computer. The values are filled in for the selected network interface, check it before you apply them.</value>
+    <value>在此计算机上未找到配置文件的网络接口“{0}”。已为所选网络接口填入这些值，请在应用前进行检查。</value>
   </data>
   <data name="NetworkInterfaceConfigIPAddressAndSubnetmaskRequired" xml:space="preserve">
-    <value>A static IP address needs an IPv4 address and a subnet mask. Check the configuration (or the profile) and try again.</value>
+    <value>静态 IP 地址需要 IPv4 地址和子网掩码。请检查配置（或配置文件）后重试。</value>
   </data>
   <data name="FailedToLoadNetworkInterfacesTryAgain" xml:space="preserve">
-    <value>Failed to load the network interfaces. Disable "Bind to network interface" and enable it again to try again.</value>
+    <value>无法加载网络接口。请禁用“绑定到网络接口”后再重新启用以重试。</value>
   </data>
   <data name="CommandXOnlyAcceptsAProfile" xml:space="preserve">
-    <value>The command "{0}" only accepts a profile: enter "@" and the name of the profile!</value>
+    <value>命令“{0}”只接受配置文件：请输入“@”和配置文件的名称！</value>
   </data>
   <data name="ProfileXNotLoadedConfigurationRunning" xml:space="preserve">
-    <value>The profile "{0}" was not loaded, because a configuration is being applied. Run the command again when it has finished.</value>
+    <value>未加载配置文件“{0}”，因为正在应用配置。请在应用完成后再次运行该命令。</value>
   </data>
   <data name="SearchingNetworkAdaptersDots" xml:space="preserve">
-    <value>Searching for network adapters...</value>
+    <value>正在搜索网络适配器...</value>
   </data>
   <data name="ConnectionCheckReason_NoIPv4Address" xml:space="preserve">
-    <value>No IPv4 address.</value>
+    <value>没有 IPv4 地址。</value>
   </data>
   <data name="ConnectionCheckReason_IPv4LinkLocal" xml:space="preserve">
-    <value>Link-local address (169.254.x.x): the network adapter did not get an IPv4 address from a DHCP server.</value>
+    <value>链路本地地址（169.254.x.x）：网络适配器未从 DHCP 服务器获取到 IPv4 地址。</value>
   </data>
   <data name="ConnectionCheckReason_NoRoute" xml:space="preserve">
-    <value>No route to the internet (no default gateway). The address of the first active network adapter is shown.</value>
+    <value>没有到互联网的路由（没有默认网关）。显示的是第一个活动网络适配器的地址。</value>
   </data>
   <data name="ConnectionCheckReason_IPv6NotAvailable" xml:space="preserve">
-    <value>No IPv6 connection. The network or the internet provider may not support IPv6.</value>
+    <value>没有 IPv6 连接。网络或互联网服务提供商可能不支持 IPv6。</value>
   </data>
   <data name="ConnectionCheckReason_NoIPAddressToResolve" xml:space="preserve">
-    <value>No IP address to resolve.</value>
+    <value>没有要解析的 IP 地址。</value>
   </data>
   <data name="ConnectionCheckReason_PTRNotFound" xml:space="preserve">
-    <value>No DNS record (PTR) found for the IP address. Many networks don't have one, this is not an error.</value>
+    <value>未找到该 IP 地址的 DNS 记录（PTR）。许多网络都没有此记录，这不是错误。</value>
   </data>
   <data name="ConnectionCheckReason_DNSError" xml:space="preserve">
-    <value>The DNS server did not answer or returned an error.</value>
+    <value>DNS 服务器未响应或返回了错误。</value>
   </data>
   <data name="ConnectionCheckReason_NoGateway" xml:space="preserve">
-    <value>No default gateway found on the network adapter (e.g. a VPN connection without a gateway).</value>
+    <value>在网络适配器上未找到默认网关（例如没有网关的 VPN 连接）。</value>
   </data>
   <data name="ConnectionCheckReason_GatewayNoReply" xml:space="preserve">
-    <value>The gateway did not reply to the ping. It may be offline or block ICMP.</value>
+    <value>网关未回复 Ping。它可能已离线或阻止了 ICMP。</value>
   </data>
   <data name="ConnectionCheckReason_PublicIPAddressPrivate" xml:space="preserve">
-    <value>The API returned a private IP address instead of the public one (e.g. the page of a hotspot / captive portal or a proxy).</value>
+    <value>API 返回的是私有 IP 地址而不是公网 IP 地址（例如热点 / 强制门户的页面或代理）。</value>
   </data>
   <data name="ConnectionCheckReason_PublicIPAddressRequestFailed" xml:space="preserve">
-    <value>The public IP address could not be requested from the API (no answer, an error or no IP address in the answer).</value>
+    <value>无法从 API 请求公网 IP 地址（无响应、出现错误或响应中没有 IP 地址）。</value>
   </data>
   <data name="ConnectionCheckReason_NameResolutionFailed" xml:space="preserve">
-    <value>The name of the public IP address API could not be resolved. Check the DNS server.</value>
+    <value>无法解析公网 IP 地址 API 的名称。请检查 DNS 服务器。</value>
   </data>
   <data name="ConnectionCheckReason_CaptivePortal" xml:space="preserve">
-    <value>Windows reports limited internet access (e.g. a hotspot / captive portal that requires a sign-in).</value>
+    <value>Windows 报告互联网访问受限（例如需要登录的热点 / 强制门户）。</value>
   </data>
   <data name="ConnectionCheckReason_InternetAccessReportedByWindows" xml:space="preserve">
-    <value>The ping or the public IP address check failed, but Windows reports internet access. ICMP or the API may be blocked by a firewall or only reachable via a proxy.</value>
+    <value>Ping 或公网 IP 地址检查失败，但 Windows 报告可以访问互联网。ICMP 或 API 可能被防火墙阻止，或只能通过代理访问。</value>
   </data>
   <data name="ConnectionCheckReason_InternetNotReachable" xml:space="preserve">
-    <value>The internet is not reachable (no reply to the ping of the public IP address, no answer from the public IP address API if enabled).</value>
+    <value>无法访问互联网（Ping 公网 IP 地址无回复；如已启用，公网 IP 地址 API 也无响应）。</value>
   </data>
   <data name="ConnectionCheckReason_PublicIPAddressCheckDisabled" xml:space="preserve">
-    <value>The public IP address is not requested (disabled in the settings).</value>
+    <value>不请求公网 IP 地址（已在设置中禁用）。</value>
   </data>
   <data name="CopyAll" xml:space="preserve">
-    <value>Copy all</value>
+    <value>全部复制</value>
   </data>
   <data name="AllWidgetsAreHiddenMessage" xml:space="preserve">
-    <value>All widgets are hidden. You can show them in the settings of the dashboard.</value>
+    <value>所有小组件均已隐藏。可以在仪表盘的设置中显示它们。</value>
   </data>
   <data name="XXXDidNotRespondWithinXXXSecondsMessage" xml:space="preserve">
-    <value>{0} did not respond within {1} seconds.</value>
+    <value>{0} 未在 {1} 秒内响应。</value>
   </data>
   <data name="XRequestsFailedAndWereSkippedMessage" xml:space="preserve">
-    <value>{0} requests failed and were skipped. The result may be less accurate.</value>
+    <value>{0} 个请求失败并已跳过。结果可能不太准确。</value>
   </data>
   <data name="LastTestAtX" xml:space="preserve">
-    <value>Last test at {0}</value>
+    <value>上次测试时间：{0}</value>
   </data>
   <data name="IPGeolocationWidgetDisabledMessage" xml:space="preserve">
-    <value>Show the location and the internet provider of your public IP address with ip-api.com.
-ip-api.com receives your IP address (http, not encrypted).</value>
+    <value>通过 ip-api.com 显示公网 IP 地址的地理位置和互联网服务提供商。
+ip-api.com 会收到你的 IP 地址（http，未加密）。</value>
   </data>
   <data name="DNSResolverWidgetDisabledMessage" xml:space="preserve">
-    <value>Show the DNS server that resolves your requests with edns.ip-api.com.
-ip-api.com receives your IP address and the IP address of your DNS server.</value>
+    <value>通过 edns.ip-api.com 显示解析你的请求的 DNS 服务器。
+ip-api.com 会收到你的 IP 地址和你的 DNS 服务器的 IP 地址。</value>
   </data>
   <data name="XXXHasNoIPGeolocationForXXXReasonXXX" xml:space="preserve">
-    <value>{0} has no IP geolocation for "{1}" ({2}).</value>
+    <value>{0} 没有“{1}”的 IP 地理位置（{2}）。</value>
   </data>
   <data name="ShowWidget" xml:space="preserve">
-    <value>Show widget</value>
+    <value>显示小组件</value>
   </data>
   <data name="HelpMessage_ShowNetworkConnectionWidget" xml:space="preserve">
-    <value>Shows the widget on the dashboard. A hidden widget doesn't check anything, but the status window still checks the network connection (e.g. on a network change, see Settings &gt; Status).</value>
+    <value>在仪表盘上显示小组件。隐藏的小组件不会检查任何内容，但状态窗口仍会检查网络连接（例如在网络变化时，请参阅“设置 &gt; 状态”）。</value>
   </data>
   <data name="HelpMessage_ShowIPApiWidget" xml:space="preserve">
-    <value>Shows the widget on the dashboard. It only sends a request to ip-api.com if the check is enabled (below, in the welcome dialog or with the "Enable" button of the widget), otherwise it shows what it would request. A hidden widget sends no request.</value>
+    <value>在仪表盘上显示小组件。仅当启用了检查时（在下方、欢迎对话框中或通过小组件的“启用”按钮），才会向 ip-api.com 发送请求，否则只显示将要请求的内容。隐藏的小组件不会发送请求。</value>
   </data>
   <data name="NetworkConnectionWidgetAndStatusWindowUseTheseSettingsMessage" xml:space="preserve">
-    <value>The network connection widget and the status window use these settings to check the internet, also while the widget is hidden.</value>
+    <value>网络连接小组件和状态窗口使用这些设置检查互联网，即使小组件已隐藏也是如此。</value>
   </data>
   <data name="IntervalInSeconds" xml:space="preserve">
-    <value>Interval (seconds)</value>
+    <value>间隔（秒）</value>
   </data>
   <data name="Position" xml:space="preserve">
-    <value>Position</value>
+    <value>位置</value>
   </data>
   <data name="CheckLatency" xml:space="preserve">
-    <value>Check latency</value>
+    <value>检查延迟</value>
   </data>
   <data name="HelpMessage_CheckLatency" xml:space="preserve">
-    <value>Pings the default gateway and the targets every few seconds, only while the dashboard is shown (not in the background, not while the window is minimized or in the tray). The targets receive a ping (ICMP echo request).</value>
+    <value>每隔几秒 Ping 一次默认网关和目标，仅在显示仪表盘时进行（不在后台进行，窗口最小化或在托盘中时也不进行）。目标会收到 Ping（ICMP 回显请求）。</value>
   </data>
   <data name="HelpMessage_ShowLatencyWidget" xml:space="preserve">
-    <value>Shows the widget on the dashboard. It only pings the default gateway and the targets if the check is enabled (below, in the welcome dialog or with the "Enable" button of the widget), otherwise it shows what it would ping. A hidden widget sends nothing.</value>
+    <value>在仪表盘上显示小组件。仅当启用了检查时（在下方、欢迎对话框中或通过小组件的“启用”按钮），才会 Ping 默认网关和目标，否则只显示将要 Ping 的内容。隐藏的小组件不会发送任何内容。</value>
   </data>
   <data name="LatencyWidgetDisabledMessage" xml:space="preserve">
-    <value>Show the latency to your router and to targets on the internet or in your network (e.g. Cloudflare and Google), updated live while the dashboard is shown.
-The targets receive a ping (ICMP echo request) every few seconds.</value>
+    <value>显示到路由器以及到互联网或本地网络中目标（例如 Cloudflare 和 Google）的延迟，在显示仪表盘时实时更新。
+目标每隔几秒会收到一次 Ping（ICMP 回显请求）。</value>
   </data>
   <data name="HelpMessage_LatencyInterval" xml:space="preserve">
-    <value>Time between the reply (or timeout) of a ping and the next ping of the target.</value>
+    <value>从一次 Ping 收到回复（或超时）到对该目标进行下一次 Ping 之间的时间。</value>
   </data>
   <data name="NoLatencyTargetsConfiguredMessage" xml:space="preserve">
-    <value>No targets configured.</value>
+    <value>未配置目标。</value>
   </data>
   <data name="Targets" xml:space="preserve">
-    <value>Targets</value>
+    <value>目标</value>
   </data>
   <data name="AddTarget" xml:space="preserve">
-    <value>Add target</value>
+    <value>添加目标</value>
   </data>
   <data name="EditTarget" xml:space="preserve">
-    <value>Edit target</value>
+    <value>编辑目标</value>
   </data>
   <data name="DeleteTarget" xml:space="preserve">
-    <value>Delete target</value>
+    <value>删除目标</value>
   </data>
   <data name="DeleteTargetMessage" xml:space="preserve">
-    <value>The selected target is permanently deleted:
+    <value>所选目标将被永久删除：
 
 {0}</value>
   </data>
   <data name="HelpMessage_WelcomeCheckLatency" xml:space="preserve">
-    <value>Pings the default gateway and the targets of the latency widget every few seconds while the dashboard is shown. The targets receive a ping (ICMP echo request).
+    <value>在显示仪表盘时，每隔几秒 Ping 一次默认网关和延迟小组件的目标。目标会收到 Ping（ICMP 回显请求）。
 
-Default targets: Cloudflare (1.1.1.1) and Google (8.8.8.8), can be changed in the settings.</value>
+默认目标：Cloudflare（1.1.1.1）和 Google（8.8.8.8），可在设置中更改。</value>
   </data>
   <data name="LatencyTargetLimitReachedMessage" xml:space="preserve">
-    <value>The maximum of {0} targets is reached. Delete a target to add another one.</value>
+    <value>已达到最多 {0} 个目标的上限。请删除一个目标后再添加新目标。</value>
   </data>
   <data name="PingDefaultGateway" xml:space="preserve">
-    <value>Ping default gateway</value>
+    <value>Ping 默认网关</value>
   </data>
   <data name="HelpMessage_LatencyGateway" xml:space="preserve">
-    <value>Pings the default gateway (router) of the network adapter that is used for the internet, in the first line in front of the targets. If only the targets fail, the problem is the internet connection, not your network. It is detected again when the pings start, e.g. after a network change (VPN, another Wi-Fi).</value>
+    <value>Ping 用于访问互联网的网络适配器的默认网关（路由器），显示在第一行、位于目标之前。如果只有目标失败，则问题出在互联网连接，而不是你的网络。每次开始 Ping 时都会重新检测默认网关，例如在网络变化后（VPN、其他 WLAN）。</value>
   </data>
   <data name="HelpMessage_LatencyTargets" xml:space="preserve">
-    <value>Up to 5 targets: IP addresses or host names on the internet or in your network (e.g. a server). In an internal or air-gapped network, replace the default targets on the internet with your own hosts.</value>
+    <value>最多 5 个目标：互联网或本地网络中的 IP 地址或主机名（例如服务器）。在内部网络或物理隔离网络中，请将互联网上的默认目标替换为你自己的主机。</value>
   </data>
   <data name="PingPublicIPAddress" xml:space="preserve">
-    <value>Ping public IP address</value>
+    <value>Ping 公网 IP 地址</value>
   </data>
   <data name="HelpMessage_PingPublicIPAddress" xml:space="preserve">
-    <value>Pings a public IP address with every check of the network connection (dashboard and status window) to see if the internet is reachable. The target receives a ping (ICMP echo request).
+    <value>每次检查网络连接时（仪表盘和状态窗口）Ping 一个公网 IP 地址，以确定是否可以访问互联网。目标会收到 Ping（ICMP 回显请求）。
 
-Default: Cloudflare (1.1.1.1 and 2606:4700:4700::1111), can be changed in the settings.
+默认：Cloudflare（1.1.1.1 和 2606:4700:4700::1111），可在设置中更改。
 
-If the ping and the public IP address check are disabled, only the internet connectivity reported by Windows is used.</value>
+如果 Ping 和公网 IP 地址检查均已禁用，则仅使用 Windows 报告的互联网连接状态。</value>
   </data>
   <data name="ConnectionCheckReason_InternetAccessReportedByWindowsOnly" xml:space="preserve">
-    <value>Windows reports internet access. The ping and the public IP address check are disabled in the settings.</value>
+    <value>Windows 报告可以访问互联网。Ping 和公网 IP 地址检查已在设置中禁用。</value>
   </data>
   <data name="ConnectionCheckReason_NoInternetAccessReportedByWindows" xml:space="preserve">
-    <value>Windows reports no internet access. The ping and the public IP address check are disabled in the settings.</value>
+    <value>Windows 报告无法访问互联网。Ping 和公网 IP 地址检查已在设置中禁用。</value>
   </data>
   <data name="ConnectionCheckReason_InternetCheckDisabled" xml:space="preserve">
-    <value>Not checked: the ping and the public IP address check are disabled in the settings.</value>
+    <value>未检查：Ping 和公网 IP 地址检查已在设置中禁用。</value>
   </data>
   <data name="HelpMessage_WelcomeCheckIPGeolocation" xml:space="preserve">
-    <value>Requests the location and the internet provider of your public IP address (dashboard) and of the hops of a trace (traceroute) from ip-api.com. ip-api.com receives these IP addresses (http, not encrypted).
+    <value>从 ip-api.com 请求公网 IP 地址（仪表盘）和跟踪中各跃点（路由跟踪）的地理位置和互联网服务提供商。ip-api.com 会收到这些 IP 地址（http，未加密）。
 
-URL: http://ip-api.com/</value>
+URL：http://ip-api.com/</value>
   </data>
   <data name="StatusWindowUsesDashboardSettingsMessage" xml:space="preserve">
-    <value>The status window checks the network connection with the settings of Dashboard &gt; Network connection (ping and public IP address).</value>
+    <value>状态窗口使用“仪表盘 &gt; 网络连接”的设置（Ping 和公网 IP 地址）检查网络连接。</value>
   </data>
   <data name="LinkSpeed" xml:space="preserve">
-    <value>Link speed</value>
+    <value>链接速度</value>
   </data>
   <data name="NotConnectedToAWiFiNetwork" xml:space="preserve">
-    <value>Not connected to a WiFi network</value>
+    <value>未连接到 WiFi 网络</value>
   </data>
   <data name="HelpMessage_ShowWiFiWidget" xml:space="preserve">
-    <value>Shows the widget on the dashboard. It reads the current WiFi connection of this computer every 2 seconds while the dashboard is shown (no scan, nothing is sent). A hidden widget reads nothing.</value>
+    <value>在仪表盘上显示小组件。在显示仪表盘时，每 2 秒读取一次此计算机当前的 WiFi 连接（不扫描，不发送任何内容）。隐藏的小组件不会读取任何内容。</value>
   </data>
   <data name="LinkSpeedToolTip" xml:space="preserve">
-    <value>Receive / transmit rate of the connection to the access point (negotiated by the WiFi adapter, not the measured throughput).</value>
+    <value>与接入点连接的接收 / 发送速率（由 WiFi 适配器协商，而不是实测吞吐量）。</value>
   </data>
   <data name="WiFiConnectionCouldNotBeReadMessage" xml:space="preserve">
-    <value>The WiFi connection could not be read. See log file for more details.</value>
+    <value>无法读取 WiFi 连接。有关详细信息，请参阅日志文件。</value>
   </data>
   <data name="SignalQuality" xml:space="preserve">
-    <value>Signal quality</value>
+    <value>信号质量</value>
   </data>
   <data name="WiFiSignalStrength_Good" xml:space="preserve">
-    <value>Good</value>
+    <value>良好</value>
   </data>
   <data name="WiFiSignalStrength_Fair" xml:space="preserve">
-    <value>Fair</value>
+    <value>一般</value>
   </data>
   <data name="WiFiSignalStrength_Weak" xml:space="preserve">
-    <value>Weak</value>
+    <value>弱</value>
   </data>
   <data name="NextToTheNetworkConnection" xml:space="preserve">
-    <value>Next to the network connection</value>
+    <value>在网络连接旁边</value>
   </data>
   <data name="NextToTheSpeedTest" xml:space="preserve">
-    <value>Next to the speed test</value>
+    <value>在速度测试旁边</value>
   </data>
   <data name="OwnRow" xml:space="preserve">
-    <value>Own row</value>
+    <value>单独一行</value>
   </data>
   <data name="HelpMessage_LatencyPosition" xml:space="preserve">
-    <value>Next to the network connection: on the right of the network connection (1/3 of the width), the targets one below the other. In a narrow window, the widget gets its own row below the network connection; without the network connection, it spans the row.
+    <value>在网络连接旁边：位于网络连接的右侧（宽度的 1/3），目标上下排列。在窄窗口中，小组件在网络连接下方单独占一行；没有网络连接时，它占满整行。
 
-Own row: below the network connection, the targets side by side.</value>
+单独一行：位于网络连接下方，目标并排排列。</value>
   </data>
   <data name="HelpMessage_WiFiPosition" xml:space="preserve">
-    <value>Next to the speed test: on the right of the speed test (1/3 of the width). In a narrow window, the widget gets its own row above the speed test; without the speed test, it spans the row.
+    <value>在速度测试旁边：位于速度测试的右侧（宽度的 1/3）。在窄窗口中，小组件在速度测试上方单独占一行；没有速度测试时，它占满整行。
 
-Own row: above the speed test.</value>
+单独一行：位于速度测试上方。</value>
   </data>
   <data name="WiFiWidgetAccessNotAvailableMessage" xml:space="preserve">
-    <value>Starting with Windows 11 24H2, you’ll need to allow access to the Wi-Fi adapter.
+    <value>从 Windows 11 24H2 开始，需要允许访问 Wi-Fi 适配器。
 
-Open Windows Settings &gt; Privacy &amp; security &gt; Location and enable access for Desktop Apps / NETworkManager. The widget shows the connection a few seconds later, a restart is not needed.</value>
+请打开“Windows 设置 &gt; 隐私和安全性 &gt; 位置”，并为桌面应用 / NETworkManager 启用访问权限。几秒钟后小组件就会显示连接，无需重启。</value>
   </data>
   <data name="PingMonitorManyHostsMessage" xml:space="preserve">
-    <value>{0} hosts will be added. Each host is pinged continuously and has its own chart, this needs a lot of resources.
+    <value>将添加 {0} 个主机。每个主机都会被持续 Ping，并有自己的图表，这需要大量资源。
 
-Do you want to add the hosts?</value>
+是否要添加这些主机？</value>
   </data>
   <data name="PingMonitorPortProfileOfProfileNotFoundMessage" xml:space="preserve">
-    <value>The port profile of this profile or its group was not found, the port saved with the profile or group is used. Port profiles are saved in the settings and the profile or group refers to them by an internal ID - if the profile file was shared from another computer, create the port profile and then select it in the profile or group again (edit it).</value>
+    <value>未找到此配置文件或其组的端口配置文件，将使用与配置文件或组一起保存的端口。端口配置文件保存在设置中，配置文件或组通过内部 ID 引用它们 - 如果配置文件是从其他计算机共享的，请创建该端口配置文件，然后在配置文件或组中重新选择它（编辑）。</value>
   </data>
   <data name="PingMonitorTooManyHostsMessage" xml:space="preserve">
-    <value>{0} hosts cannot be monitored at once (maximum {1}). Split the input into smaller ranges.</value>
+    <value>无法同时监控 {0} 个主机（最多 {1} 个）。请将输入拆分为较小的范围。</value>
   </data>
   <data name="HistoryInHours" xml:space="preserve">
-    <value>History (hours)</value>
+    <value>历史记录（小时）</value>
   </data>
   <data name="HelpMessage_PingMonitorHistoryHours" xml:space="preserve">
-    <value>Pings older than this are removed from the history of a host (export, chart when returning to live mode). The counters (received, lost, packet loss) include all pings since the host was started.</value>
+    <value>早于此时间的 Ping 会从主机的历史记录中移除（导出、返回实时模式时的图表）。计数器（已接收、丢失、丢包）包括自主机启动以来的所有 Ping。</value>
   </data>
   <data name="TheFollowingHostsAreAlreadyMonitoredInThisGroup" xml:space="preserve">
-    <value>The following hosts are already monitored in this group:</value>
+    <value>以下主机已在此组中被监控：</value>
   </data>
   <data name="PauseAll" xml:space="preserve">
-    <value>Pause all</value>
+    <value>全部暂停</value>
   </data>
   <data name="ResumeAll" xml:space="preserve">
-    <value>Resume all</value>
+    <value>全部继续</value>
   </data>
   <data name="XHosts" xml:space="preserve">
-    <value>{0} Hosts</value>
+    <value>{0} 个主机</value>
   </data>
   <data name="CloseAllHostsMessage" xml:space="preserve">
-    <value>{0} hosts will be stopped and removed.
+    <value>将停止并移除 {0} 个主机。
 
-Do you want to close all hosts?</value>
+是否要关闭所有主机？</value>
   </data>
   <data name="MonitoredHosts" xml:space="preserve">
-    <value>Monitored hosts</value>
+    <value>受监控的主机</value>
   </data>
   <data name="Actions" xml:space="preserve">
-    <value>Actions</value>
+    <value>操作</value>
   </data>
   <data name="Transparency" xml:space="preserve">
-    <value>Transparency</value>
+    <value>透明度</value>
   </data>
   <data name="EnableTransparency" xml:space="preserve">
-    <value>Enable transparency</value>
+    <value>启用透明效果</value>
   </data>
   <data name="HelpMessage_Transparency" xml:space="preserve">
-    <value>Makes the main window, the windows of dragged-out tabs, the status window and the notifications transparent, so you can see what is behind them.</value>
+    <value>使主窗口、拖出的选项卡窗口、状态窗口和通知变为透明，以便看到它们后面的内容。</value>
   </data>
   <data name="RequestMethod" xml:space="preserve">
-    <value>Request method</value>
+    <value>请求方法</value>
   </data>
   <data name="SuccessStatusCodes" xml:space="preserve">
-    <value>Success status codes</value>
+    <value>成功状态代码</value>
   </data>
   <data name="FollowRedirects" xml:space="preserve">
-    <value>Follow redirects</value>
+    <value>跟随重定向</value>
   </data>
   <data name="IgnoreCertificateErrors" xml:space="preserve">
-    <value>Ignore certificate errors</value>
+    <value>忽略证书错误</value>
   </data>
   <data name="ContentCheck" xml:space="preserve">
-    <value>Content check</value>
+    <value>内容检查</value>
   </data>
   <data name="HttpContentMode_Contains" xml:space="preserve">
-    <value>Must contain</value>
+    <value>必须包含</value>
   </data>
   <data name="HttpContentMode_NotContains" xml:space="preserve">
-    <value>Must not contain</value>
+    <value>不得包含</value>
   </data>
   <data name="HttpContentTarget_Body" xml:space="preserve">
-    <value>Body</value>
+    <value>正文</value>
   </data>
   <data name="HttpContentTarget_Headers" xml:space="preserve">
-    <value>Headers</value>
+    <value>标头</value>
   </data>
   <data name="EnterValidHttpStatusCodes" xml:space="preserve">
-    <value>Enter valid status codes between 100 and 599 (e.g. 200-299; 301)!</value>
+    <value>请输入 100 到 599 之间的有效状态代码（例如 200-299; 301）！</value>
   </data>
   <data name="HelpMessage_PingMonitorHTTPStatusCodes" xml:space="preserve">
-    <value>Status codes of the response that count as up, separated by ";" (e.g. 200-299; 301; 401). With "Follow redirects", the status code of the final response is checked.</value>
+    <value>视为可达的响应状态代码，以“;”分隔（例如 200-299; 301; 401）。启用“跟随重定向”时，检查最终响应的状态代码。</value>
   </data>
   <data name="HelpMessage_PingMonitorContentCheck" xml:space="preserve">
-    <value>Optional. Searches the body or the headers ("Name: Value") of the response for a text, case-insensitive. Example: "Maintenance" must not be in the page that a proxy returns with status 200 during maintenance. A HEAD request has no body, only the headers can be searched. Leave the text empty to not check the content.</value>
+    <value>可选。在响应的正文或标头（“Name: Value”）中搜索文本，不区分大小写。示例：代理在维护期间以状态 200 返回的页面中不得包含“Maintenance”。HEAD 请求没有正文，只能搜索标头。将文本留空则不检查内容。</value>
   </data>
   <data name="HttpOptions" xml:space="preserve">
-    <value>HTTP options</value>
+    <value>HTTP 选项</value>
   </data>
   <data name="HttpBodyContainsX" xml:space="preserve">
-    <value>Body contains "{0}"</value>
+    <value>正文包含“{0}”</value>
   </data>
   <data name="HttpBodyDoesNotContainX" xml:space="preserve">
-    <value>Body doesn't contain "{0}"</value>
+    <value>正文不包含“{0}”</value>
   </data>
   <data name="HttpHeadersContainX" xml:space="preserve">
-    <value>Headers contain "{0}"</value>
+    <value>标头包含“{0}”</value>
   </data>
   <data name="HttpHeadersDoNotContainX" xml:space="preserve">
-    <value>Headers don't contain "{0}"</value>
+    <value>标头不包含“{0}”</value>
   </data>
   <data name="SecureConnectionCouldNotBeEstablishedX" xml:space="preserve">
-    <value>The secure connection (TLS) could not be established: {0}</value>
+    <value>无法建立安全连接（TLS）：{0}</value>
   </data>
   <data name="ConnectionViaProxyFailedX" xml:space="preserve">
-    <value>The connection via the proxy server failed: {0}</value>
+    <value>通过代理服务器连接失败：{0}</value>
   </data>
   <data name="EnterValidUrls" xml:space="preserve">
-    <value>Enter valid http or https URLs (e.g. https://borntoberoot.net/health)!</value>
+    <value>请输入有效的 http 或 https URL！例如：https://borntoberoot.net/health</value>
   </data>
   <data name="PortIsPartOfTheUrlMessage" xml:space="preserve">
-    <value>The port is part of the URL (e.g. https://borntoberoot.net:8443/health)!</value>
+    <value>端口是 URL 的一部分！例如：https://borntoberoot.net:8443/health</value>
   </data>
   <data name="HelpMessage_PingMonitorICMPTimeout" xml:space="preserve">
-    <value>Time to wait for a reply before the ping counts as lost (100 - 15,000 ms). Increase it for hosts on a slow link, e.g. via VPN or mobile network.</value>
+    <value>等待回复的时间，超过此时间 Ping 将被视为丢失（100 - 15,000 毫秒）。对于慢速链路上的主机（例如通过 VPN 或移动网络），请增大此值。</value>
   </data>
   <data name="HelpMessage_PingMonitorICMPWaitTime" xml:space="preserve">
-    <value>Time between two pings of a host (100 - 15,000 ms). With many hosts, a short time sends many packets (e.g. 256 hosts every 100 ms = 2,560 pings per second): use 1,000 ms or more.</value>
+    <value>对一个主机两次 Ping 之间的时间（100 - 15,000 毫秒）。主机较多时，时间过短会发送大量数据包（例如 256 个主机每 100 毫秒 = 每秒 2,560 次 Ping）：请使用 1,000 毫秒或更长。</value>
   </data>
   <data name="HelpMessage_PingMonitorTCPTimeout" xml:space="preserve">
-    <value>Time to wait for the connection before the check counts as lost (100 - 15,000 ms), e.g. if a firewall drops the connection request. A closed port answers at once.</value>
+    <value>等待连接的时间，超过此时间检查将被视为丢失（100 - 15,000 毫秒），例如防火墙丢弃了连接请求时。关闭的端口会立即响应。</value>
   </data>
   <data name="HelpMessage_PingMonitorTCPWaitTime" xml:space="preserve">
-    <value>Time between two TCP checks of a host (100 - 15,000 ms). Every check opens a connection: frequent connections can be logged or blocked as a port scan by security systems. For servers of others, use 5,000 ms or more.</value>
+    <value>对一个主机两次 TCP 检查之间的时间（100 - 15,000 毫秒）。每次检查都会建立一个连接：频繁的连接可能会被安全系统记录或作为端口扫描阻止。对于他人的服务器，请使用 5,000 毫秒或更长。</value>
   </data>
   <data name="HelpMessage_PingMonitorHTTPTimeout" xml:space="preserve">
-    <value>Time to wait for the response, and the body of a content check, before the check counts as lost (1 - 60 s). Increase it for slow pages.</value>
+    <value>等待响应（以及内容检查的正文）的时间，超过此时间检查将被视为丢失（1 - 60 秒）。对于加载较慢的页面，请增大此值。</value>
   </data>
   <data name="HelpMessage_PingMonitorHTTPWaitTime" xml:space="preserve">
-    <value>Time between two requests to a URL (1 - 3,600 s = 1 hour). Web servers, CDNs and firewalls can limit or block frequent requests (rate limit, e.g. HTTP 429 Too Many Requests). For servers of others, use 30 s or more.</value>
+    <value>对一个 URL 两次请求之间的时间（1 - 3,600 秒 = 1 小时）。Web 服务器、CDN 和防火墙可能会限制或阻止频繁的请求（速率限制，例如 HTTP 429 Too Many Requests）。对于他人的服务器，请使用 30 秒或更长。</value>
   </data>
   <data name="TimeSToWaitBetweenEachCheck" xml:space="preserve">
-    <value>Time (s) to wait between each check</value>
+    <value>每次检查之间的等待时间（秒）</value>
   </data>
   <data name="HeadRequestHasNoBodyMessage" xml:space="preserve">
-    <value>A HEAD request has no body: search the headers or use GET!</value>
+    <value>HEAD 请求没有正文：请搜索标头或使用 GET！</value>
   </data>
   <data name="HostsAndUrlsCannotBeMixedMessage" xml:space="preserve">
-    <value>Hosts and URLs can't be mixed: enter hosts (ICMP / TCP) or http(s) URLs (HTTP(S))!</value>
+    <value>不能混用主机和 URL：请输入主机（ICMP / TCP）或 http(s) URL（HTTP(S)）！</value>
   </data>
   <data name="IcmpHasNoPortMessage" xml:space="preserve">
-    <value>ICMP has no port: remove the port or use tcp!</value>
+    <value>ICMP 没有端口：请移除端口或使用 tcp！</value>
   </data>
   <data name="HostCantBeUrlMessage" xml:space="preserve">
-    <value>A range, subnet or exclusion can't be a URL: enter hosts or URLs!</value>
+    <value>范围、子网或排除项不能是 URL：请输入主机或 URL！</value>
   </data>
   <data name="RedirectNotFollowed" xml:space="preserve">
-    <value>Redirect not followed</value>
+    <value>未跟随重定向</value>
   </data>
   <data name="TcpOptions" xml:space="preserve">
-    <value>TCP options</value>
+    <value>TCP 选项</value>
   </data>
   <data name="HelpMessage_PingMonitorProfileUrl" xml:space="preserve">
-    <value>Used for HTTP(S) checks: if the protocol of the profile or its group is HTTP(S), or if no protocol is set and the input of the Ping Monitor is HTTP(S).</value>
+    <value>用于 HTTP(S) 检查：如果配置文件或其组的协议为 HTTP(S)，或者未设置协议且 Ping 监控的输入为 HTTP(S)。</value>
   </data>
   <data name="HelpMessage_TracerouteCheckIPGeolocation" xml:space="preserve">
-    <value>Requests the location and the internet provider of every public hop from ip-api.com. ip-api.com receives the IP addresses of the hops (http, not encrypted).</value>
+    <value>从 ip-api.com 请求每个公网跃点的地理位置和互联网服务提供商。ip-api.com 会收到这些跃点的 IP 地址（http，未加密）。</value>
   </data>
   <data name="IPStatus_PacketTooBig" xml:space="preserve">
-    <value>Packet too big.</value>
+    <value>数据包太大。</value>
   </data>
   <data name="IPStatus_ParameterProblem" xml:space="preserve">
-    <value>Parameter problem.</value>
+    <value>参数问题。</value>
   </data>
   <data name="IPStatus_DestinationScopeMismatch" xml:space="preserve">
-    <value>Destination scope mismatch.</value>
+    <value>目标范围不匹配。</value>
   </data>
   <data name="Continuous" xml:space="preserve">
-    <value>Continuous</value>
+    <value>连续</value>
   </data>
   <data name="ExpandHopView" xml:space="preserve">
-    <value>Expand hop view</value>
+    <value>展开跃点视图</value>
   </data>
   <data name="HelpMessage_TracerouteWaitTime" xml:space="preserve">
-    <value>Time between two pings of a hop in the continuous mode (500 - 15,000 ms). Routers limit their ICMP replies: a shorter time can show packet loss on a hop that is not a problem of the path.</value>
+    <value>在连续模式下对一个跃点两次 Ping 之间的时间（500 - 15,000 毫秒）。路由器会限制其 ICMP 回复：时间较短时，可能会在某个跃点上显示丢包，但这并不是路径的问题。</value>
   </data>
   <data name="TracerouteDestinationDidNotReplyMessage" xml:space="preserve">
-    <value>The destination did not reply. The hops up to the last hop that replied are monitored.</value>
+    <value>目标未回复。将监控直到最后一个有回复的跃点为止的所有跃点。</value>
   </data>
   <data name="TracerouteHopStateOkMessage" xml:space="preserve">
-    <value>No packet loss.</value>
+    <value>无丢包。</value>
   </data>
   <data name="TracerouteHopStateLossMessage" xml:space="preserve">
-    <value>Packet loss that continues to the following hops.</value>
+    <value>丢包延续到后续跃点。</value>
   </data>
   <data name="TracerouteHopStateRateLimitedMessage" xml:space="preserve">
-    <value>Packet loss only on this hop: the router limits its replies (ICMP rate limiting), but forwards the traffic.</value>
+    <value>仅在此跃点上丢包：路由器限制了其回复（ICMP 速率限制），但会转发流量。</value>
   </data>
   <data name="TracerouteHopStateNoReplyMessage" xml:space="preserve">
-    <value>No replies: the router does not reply to pings, but forwards the traffic.</value>
+    <value>无回复：路由器不回复 Ping，但会转发流量。</value>
   </data>
   <data name="TracerouteHopStateDownMessage" xml:space="preserve">
-    <value>No replies, also not from the following hops.</value>
+    <value>无回复，后续跃点也无回复。</value>
   </data>
   <data name="TracerouteHopStateUnreachableMessage" xml:space="preserve">
-    <value>Replies only with an error (e.g. destination unreachable): the path ends at this hop.</value>
+    <value>仅回复错误（例如目标不可达）：路径在此跃点结束。</value>
   </data>
   <data name="TracerouteNoHopRepliedMessage" xml:space="preserve">
-    <value>No hop replied up to the maximum number of hops ({0}).</value>
+    <value>直到最大跃点数（{0}）为止，没有跃点回复。</value>
   </data>
   <data name="Sent" xml:space="preserve">
-    <value>Sent</value>
+    <value>已发送</value>
   </data>
   <data name="Last" xml:space="preserve">
-    <value>Last</value>
+    <value>最近</value>
   </data>
   <data name="Start" xml:space="preserve">
-    <value>Start</value>
+    <value>开始</value>
   </data>
   <data name="Addresses" xml:space="preserve">
-    <value>Addresses</value>
+    <value>地址</value>
   </data>
   <data name="Local" xml:space="preserve">
-    <value>Local</value>
+    <value>本地</value>
   </data>
   <data name="RunningSinceX" xml:space="preserve">
-    <value>Running since {0}</value>
+    <value>运行开始于 {0}</value>
   </data>
   <data name="LastTraceAtX" xml:space="preserve">
-    <value>Last trace at {0}</value>
+    <value>上次跟踪时间：{0}</value>
   </data>
   <data name="StoppedAtX" xml:space="preserve">
-    <value>Stopped at {0}</value>
+    <value>停止于 {0}</value>
   </data>
   <data name="ShowOrHideHostsWithThisStatus" xml:space="preserve">
-    <value>Show or hide the hosts with this status</value>
+    <value>显示或隐藏具有此状态的主机</value>
   </data>
   <data name="ShowXMore" xml:space="preserve">
-    <value>Show {0} more</value>
+    <value>再显示 {0} 条</value>
   </data>
   <data name="ShowLess" xml:space="preserve">
-    <value>Show less</value>
+    <value>收起</value>
   </data>
   <data name="XRecords" xml:space="preserve">
-    <value>{0} records</value>
+    <value>{0} 条记录</value>
   </data>
   <data name="XErrors" xml:space="preserve">
-    <value>{0} errors</value>
+    <value>{0} 个错误</value>
   </data>
   <data name="HelpMessage_DNSLookupGroupQueryType" xml:space="preserve">
-    <value>Type for the profiles of the group with hostnames. Profiles with IP addresses are looked up with PTR, a profile with its own type keeps it.</value>
+    <value>组中使用主机名的配置文件的类型。使用 IP 地址的配置文件通过 PTR 查询，具有自己类型的配置文件保留其类型。</value>
   </data>
   <data name="XOfXAnswered" xml:space="preserve">
-    <value>{0}/{1} answered</value>
+    <value>已响应 {0}/{1}</value>
   </data>
   <data name="AverageXMsMaximumXMs" xml:space="preserve">
-    <value>avg {0} ms · max {1} ms</value>
+    <value>平均 {0} 毫秒 · 最大 {1} 毫秒</value>
   </data>
   <data name="HelpMessage_DNSLookupChangesNotification" xml:space="preserve">
-    <value>Only when the lookup is repeated automatically ("Query every"): one notification per lookup with the changes since the previous lookup (new or gone records, e.g. a changed DNS record that was propagated).</value>
+    <value>仅在自动重复查询时（“查询间隔”）：每次查询发送一条通知，列出自上次查询以来的更改（新增或消失的记录，例如已传播的更改后的 DNS 记录）。</value>
   </data>
   <data name="AutomaticallyQueryEvery" xml:space="preserve">
-    <value>Query every</value>
+    <value>查询间隔</value>
   </data>
   <data name="LastQueryAtX" xml:space="preserve">
-    <value>Last query at {0}</value>
+    <value>上次查询时间：{0}</value>
   </data>
   <data name="NextQueryInX" xml:space="preserve">
-    <value>Next query in {0}</value>
+    <value>{0} 后下次查询</value>
   </data>
   <data name="SinceLastQuery" xml:space="preserve">
-    <value>Since last query</value>
+    <value>自上次查询以来</value>
   </data>
   <data name="RecordChange_Changed" xml:space="preserve">
-    <value>Changed</value>
+    <value>已更改</value>
   </data>
   <data name="OpenIn" xml:space="preserve">
-    <value>Open in</value>
+    <value>打开方式</value>
   </data>
   <data name="UpdateAvailableVersionX" xml:space="preserve">
-    <value>Version {0} is available. Click to open the download page.</value>
+    <value>版本 {0} 可用。单击以打开下载页面。</value>
   </data>
   <data name="PreReleaseAvailableVersionX" xml:space="preserve">
-    <value>Pre-release {0} is available. Click to open the download page.</value>
+    <value>预发布版本 {0} 可用。单击以打开下载页面。</value>
   </data>
   <data name="SettingsCannotBeUpgraded" xml:space="preserve">
-    <value>Settings can't be upgraded</value>
+    <value>无法升级设置</value>
   </data>
   <data name="SettingsCannotBeUpgradedMessage" xml:space="preserve">
-    <value>The settings are from version {0}. Settings of versions older than {1} can't be upgraded.
+    <value>这些设置来自版本 {0}。早于 {1} 的版本的设置无法升级。
 
-To keep them, select No, start NETworkManager {1} once and then this version again.
+要保留这些设置，请选择“否”，先启动一次 NETworkManager {1}，然后再启动此版本。
 
-Reset the settings? A backup is kept. Otherwise the application is closed.</value>
+是否重置设置？将保留一份备份。否则应用程序将关闭。</value>
   </data>
   <data name="SettingsRestored" xml:space="preserve">
-    <value>Settings restored</value>
+    <value>设置已还原</value>
   </data>
   <data name="SettingsRestoredFromBackupMessage" xml:space="preserve">
-    <value>The settings file could not be read. The settings were restored from the backup of {0}.</value>
+    <value>无法读取设置文件。已从 {0} 的备份还原设置。</value>
   </data>
   <data name="FolderIsUsedForTheLocalSettingsMessage" xml:space="preserve">
-    <value>This folder is used for the local settings of the application. Select another folder.</value>
+    <value>此文件夹用于应用程序的本地设置。请选择其他文件夹。</value>
   </data>
   <data name="Backups" xml:space="preserve">
-    <value>Backups</value>
+    <value>备份</value>
   </data>
   <data name="CreateBackup" xml:space="preserve">
-    <value>Create backup</value>
+    <value>创建备份</value>
   </data>
   <data name="OpenFolder" xml:space="preserve">
-    <value>Open folder</value>
+    <value>打开文件夹</value>
   </data>
   <data name="RestoreDots" xml:space="preserve">
-    <value>Restore...</value>
+    <value>还原...</value>
   </data>
   <data name="DeleteBackup" xml:space="preserve">
-    <value>Delete backup</value>
+    <value>删除备份</value>
   </data>
   <data name="DeleteBackupMessage" xml:space="preserve">
-    <value>The selected backup will be deleted permanently.</value>
+    <value>所选备份将被永久删除。</value>
   </data>
   <data name="DeleteBackupsMessage" xml:space="preserve">
-    <value>The selected backups will be deleted permanently.</value>
+    <value>所选备份将被永久删除。</value>
   </data>
   <data name="RestoreBackupQuestion" xml:space="preserve">
-    <value>Restore backup?</value>
+    <value>是否还原备份？</value>
   </data>
   <data name="RestoreBackupMessage" xml:space="preserve">
-    <value>The settings are replaced by the backup of {0} (version {1}) and the application is restarted. A backup of the current settings is created first.</value>
+    <value>设置将被 {0} 的备份（版本 {1}）替换，并且应用程序将重启。会先创建当前设置的备份。</value>
   </data>
   <data name="SettingsCouldNotBeLoadedOrSavedMessage" xml:space="preserve">
-    <value>The settings file "{0}" could not be loaded or saved:
+    <value>无法加载或保存设置文件“{0}”：
 
 {1}
 
-Check that the file and its folder are accessible (e.g. not opened by another program, not read-only) and start the application again. The application is closed.</value>
+请检查该文件及其文件夹是否可访问（例如未被其他程序打开、不是只读），然后重新启动应用程序。应用程序将关闭。</value>
   </data>
   <data name="LocalSettingsCouldNotBeRead" xml:space="preserve">
-    <value>Local settings could not be read</value>
+    <value>无法读取本地设置</value>
   </data>
   <data name="LocalSettingsCouldNotBeReadMessage" xml:space="preserve">
-    <value>The local settings, which store a custom location of the settings, could not be read. The settings are loaded from the default location. If you use a custom location, set it again in Settings &gt; Settings.</value>
+    <value>无法读取用于存储设置自定义位置的本地设置。将从默认位置加载设置。如果使用自定义位置，请在“设置 &gt; 设置”中重新设置。</value>
   </data>
   <data name="DeleteBackupsX" xml:space="preserve">
-    <value>Delete backups ({0})</value>
+    <value>删除备份（{0}）</value>
   </data>
   <data name="FolderIsUsedForTheProfilesMessage" xml:space="preserve">
-    <value>This folder is used for the profiles. Select another folder.</value>
+    <value>此文件夹用于配置文件。请选择其他文件夹。</value>
   </data>
   <data name="FolderIsUsedForTheSettingsMessage" xml:space="preserve">
-    <value>This folder is used for the settings. Select another folder.</value>
+    <value>此文件夹用于设置。请选择其他文件夹。</value>
   </data>
   <data name="SettingsLocationNotAvailable" xml:space="preserve">
-    <value>Settings location not available</value>
+    <value>设置位置不可用</value>
   </data>
   <data name="SettingsLocationNotAvailableMessage" xml:space="preserve">
-    <value>The location of the settings "{0}" is not available (e.g. a network drive that is not connected, or a mapped drive when running as administrator). The settings in "{1}" are used until the next start.</value>
+    <value>设置的位置“{0}”不可用（例如未连接的网络驱动器，或以管理员身份运行时的映射驱动器）。在下次启动之前，将使用“{1}”中的设置。</value>
   </data>
 </root>
