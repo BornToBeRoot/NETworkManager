@@ -2,6 +2,7 @@ using log4net;
 using NETworkManager.Utilities;
 using System;
 using System.IO;
+using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -106,6 +107,9 @@ public static class LocalSettingsManager
     /// </summary>
     public static void Load()
     {
+        // TODO (2028): Remove the cleanup of the old user.config (see DeleteLegacyWindowSettings)
+        DeleteLegacyWindowSettings(GetSettingsFolderLocation(), AssemblyManager.Current.Name);
+
         var filePath = GetSettingsFilePath();
 
         // Rename the file of a version before 2026.12.19.0 (it would be used as settings file if the folder is selected as
@@ -205,6 +209,79 @@ public static class LocalSettingsManager
 
         // Initialize new local settings if file does not exist or loading failed
         Initialize();
+    }
+
+    /// <summary>
+    ///     Deletes the folders of the .NET user.config of versions before 2026.12.19.0, in which MahApps saved the
+    ///     position of the main window (now in the local settings): <c>&lt;application name&gt;*_Url_*</c> or
+    ///     <c>*_StrongName_*</c> folders in the folder of the local settings. Only folders with nothing but user.config
+    ///     files are deleted, every deleted file and folder is logged. Errors are only logged.
+    /// </summary>
+    /// <param name="folderLocation">Folder of the local settings.</param>
+    /// <param name="applicationName">Name of the application (start of the folder names).</param>
+    /// <returns>Number of deleted folders.</returns>
+    // TODO (2028): Remove the cleanup of the old user.config (this method, its use in Load and its tests)
+    public static int DeleteLegacyWindowSettings(string folderLocation, string applicationName)
+    {
+        string[] folders;
+
+        try
+        {
+            if (!Directory.Exists(folderLocation))
+                return 0;
+
+            folders =
+            [
+                .. Directory.GetDirectories(folderLocation, $"{applicationName}*").Where(folder =>
+                    Path.GetFileName(folder).Contains("_Url_", StringComparison.OrdinalIgnoreCase) ||
+                    Path.GetFileName(folder).Contains("_StrongName_", StringComparison.OrdinalIgnoreCase))
+            ];
+        }
+        catch (Exception ex)
+        {
+            Log.Error($"Could not search for the old window settings (user.config) in: {folderLocation}", ex);
+            return 0;
+        }
+
+        var deletedFolders = 0;
+
+        foreach (var folder in folders)
+        {
+            try
+            {
+                var files = Directory.GetFiles(folder, "*", SearchOption.AllDirectories);
+
+                // Not created by MahApps: keep it
+                if (files.Any(file => !string.Equals(Path.GetFileName(file), "user.config",
+                        StringComparison.OrdinalIgnoreCase)))
+                {
+                    Log.Warn($"Old window settings not deleted, the folder contains other files: {folder}");
+                    continue;
+                }
+
+                foreach (var file in files)
+                {
+                    File.Delete(file);
+                    Log.Info($"Old window settings deleted: {file}");
+                }
+
+                // Deepest folders first, not recursive: a folder that isn't empty (e.g. a new file) fails and is kept
+                foreach (var subfolder in Directory.GetDirectories(folder, "*", SearchOption.AllDirectories)
+                             .OrderByDescending(subfolder => subfolder.Length).Append(folder))
+                {
+                    Directory.Delete(subfolder);
+                    Log.Info($"Old window settings folder deleted: {subfolder}");
+                }
+
+                deletedFolders++;
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"Could not delete the old window settings: {folder}", ex);
+            }
+        }
+
+        return deletedFolders;
     }
 
     /// <summary>
