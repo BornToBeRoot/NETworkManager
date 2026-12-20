@@ -63,3 +63,5 @@ ToDo.md
 # Claude Code: only the shared skills are versioned (local settings, reviews and runtime files are ignored)
 **/.claude/*
 !/.claude/skills/
+# not shared yet
+/.claude/skills/translation-review/
