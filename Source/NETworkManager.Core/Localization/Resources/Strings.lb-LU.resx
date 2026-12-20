@@ -220,7 +220,7 @@
     <value>Net fragmentéieren</value>
   </data>
   <data name="Down" xml:space="preserve">
-    <value>Down</value>
+    <value>Net erreechbar</value>
   </data>
   <data name="EditGroup" xml:space="preserve">
     <value>Grupp beaarbechten</value>
@@ -244,7 +244,7 @@
     <value>Headers</value>
   </data>
   <data name="History" xml:space="preserve">
-    <value>History</value>
+    <value>Verlaf</value>
   </data>
   <data name="HotKeys" xml:space="preserve">
     <value>HotKeys</value>
@@ -301,7 +301,7 @@
     <value>Konfiguratioun ugewannt</value>
   </data>
   <data name="NetworkInterfaceConfigureAdminMessage" xml:space="preserve">
-    <value>Configuring the network interface requires elevated rights (administrator or member of the "Network Configuration Operators" group)!</value>
+    <value>Fir d'Netzwierkinterface ze konfiguréieren, sinn erweidert Rechter erfuerderlech (Administrator oder Member vun der Grupp "Network Configuration Operators")!</value>
   </data>
   <data name="NewTab" xml:space="preserve">
     <value>Neien Tab</value>
@@ -439,7 +439,7 @@
     <value>Zoumaachen</value>
   </data>
   <data name="DefaultGateway" xml:space="preserve">
-    <value>Default-Gateway</value>
+    <value>Standard-Gateway</value>
   </data>
   <data name="Description" xml:space="preserve">
     <value>Beschreiwung</value>
@@ -520,7 +520,7 @@
     <value>IPv6-Adress erneiert</value>
   </data>
   <data name="IPv4DefaultGateway" xml:space="preserve">
-    <value>IPv4-Default-Gateway</value>
+    <value>IPv4-Standard-Gateway</value>
   </data>
   <data name="IPv6" xml:space="preserve">
     <value>IPv6</value>
@@ -532,19 +532,19 @@
     <value>Link-lokal IPv6-Adress</value>
   </data>
   <data name="IPv6DefaultGateway" xml:space="preserve">
-    <value>IPv6-Default-Gateway</value>
+    <value>IPv6-Standard-Gateway</value>
   </data>
   <data name="Map" xml:space="preserve">
-    <value>Map</value>
+    <value>Kaart</value>
   </data>
   <data name="PlusXMore" xml:space="preserve">
-    <value>(+{0} more)</value>
+    <value>(+{0} weider)</value>
   </data>
   <data name="ScrollToZoomDragToPan" xml:space="preserve">
-    <value>Scroll = Zoom, Drag = Pan</value>
+    <value>Scrollen = Zoomen, Zéien = Verschieben</value>
   </data>
   <data name="Unknown" xml:space="preserve">
-    <value>Unknown</value>
+    <value>Onbekannt</value>
   </data>
   <data name="Maximum" xml:space="preserve">
     <value>Maximum</value>
@@ -700,7 +700,7 @@
     <value>Authentifizéierungsniveau</value>
   </data>
   <data name="AutomaticallyUpdateEvery" xml:space="preserve">
-    <value>Update every</value>
+    <value>Aktualiséieren all</value>
   </data>
   <data name="Back" xml:space="preserve">
     <value>zréck</value>
@@ -762,7 +762,7 @@
   <data name="ProfileEncryptionDisclaimer" xml:space="preserve">
     <value>Profildateie ginn op der Festplack mat AES mat enger Schlësselgréisst vun 256 Bit an enger Blockgréisst vun 128 Bit am CBC-Modus verschlësselt. De Verschlësselungsschlëssel gëtt aus engem Masterpasswuert mat Rfc2898DeriveBytes (PBKDF2) mat 1.000.000 Iteratiounen ofgeleet. Zur Laafzäit ginn d'Passwierder als SecureString gespäichert, soubal d'Profildatei gelueden ass. Bei e puer Funktioune muss d'Passwuert an en normale String konvertéiert ginn a bleift onverschlësselt am Speicher, bis de Garbage Collector se opraumt.
 
-Maacht als éischt eng Sécherungskopie vun ären Profildateien, ier Dir d'Verschlësselung aktivéiert!</value>
+Maacht als éischt eng Sécherungskopie vun Äre Profildateien, ier Dir d'Verschlësselung aktivéiert!</value>
   </data>
   <data name="Custom" xml:space="preserve">
     <value>Benotzerdefinéiert</value>
@@ -825,7 +825,7 @@ Maacht als éischt eng Sécherungskopie vun ären Profildateien, ier Dir d'Versc
     <value>Gitt e Subnet an eng nei Subnetmask an fir Subnete ze erstellen...</value>
   </data>
   <data name="ErrorCheckingApiGithubComVerifyYourNetworkConnection" xml:space="preserve">
-    <value>Verbindung zu 'api.github.com' net méiglech, iwwerpréift är Netzwierkverbindung!</value>
+    <value>Verbindung zu 'api.github.com' net méiglech, iwwerpréift Är Netzwierkverbindung!</value>
   </data>
   <data name="Expand" xml:space="preserve">
     <value>Erweideren</value>
@@ -891,13 +891,13 @@ Maacht als éischt eng Sécherungskopie vun ären Profildateien, ier Dir d'Versc
     <value>Nei Verbindung...</value>
   </data>
   <data name="NoDNSRecordFoundCheckYourInputAndSettings" xml:space="preserve">
-    <value>Keen DNS-Entrée fir "{0}" fonnt! Iwwerpréift är Agab an d'Astellungen.</value>
+    <value>Keen DNS-Entrée fir "{0}" fonnt! Iwwerpréift Är Agab an d'Astellungen.</value>
   </data>
   <data name="NoEnabledNetworkAdaptersFound" xml:space="preserve">
     <value>Keng aktivéiert Netzwierkadapter fonnt!</value>
   </data>
   <data name="NoPortsFoundCheckYourInput" xml:space="preserve">
-    <value>Keng Ports fonnt. Iwwerpréift är Agab!</value>
+    <value>Keng Ports fonnt. Iwwerpréift Är Agab!</value>
   </data>
   <data name="NoProfilesFoundCreateOne" xml:space="preserve">
     <value>Keng Profiler fonnt!
@@ -910,7 +910,7 @@ Erstellt een...</value>
     <value>Keen Update verfügbar!</value>
   </data>
   <data name="NoVendorFoundCheckYourInput" xml:space="preserve">
-    <value>Keen Hiersteller fonnt. Iwwerpréift är Agab!</value>
+    <value>Keen Hiersteller fonnt. Iwwerpréift Är Agab!</value>
   </data>
   <data name="NumberOfStoredEntries" xml:space="preserve">
     <value>Unzuel gespäichert Entréen</value>
@@ -931,7 +931,7 @@ Erstellt een...</value>
     <value>Op</value>
   </data>
   <data name="OpenPorts" xml:space="preserve">
-    <value>Open ports</value>
+    <value>Oppe Ports</value>
   </data>
   <data name="OpenLicense" xml:space="preserve">
     <value>Lizenz opmaachen</value>
@@ -1030,7 +1030,7 @@ Erstellt een...</value>
     <value>Seriell</value>
   </data>
   <data name="SerialLine" xml:space="preserve">
-    <value>Serial line</value>
+    <value>Seriell Leitung</value>
   </data>
   <data name="Service" xml:space="preserve">
     <value>Déngscht</value>
@@ -1088,7 +1088,7 @@ Profildateie sinn net betraff!</value>
     <value>Zäitiwwerschreidung bei der SNMP-Ufro. De Host ass méiglecherweis net erreechbar oder d'Community / d'Passwuert ass falsch.</value>
   </data>
   <data name="Timestamp" xml:space="preserve">
-    <value>Timestamp</value>
+    <value>Zäitstempel</value>
   </data>
   <data name="Trace" xml:space="preserve">
     <value>Verfollegen</value>
@@ -1100,7 +1100,7 @@ Profildateie sinn net betraff!</value>
     <value>Untray / Fënster an de Virdergrond bréngen</value>
   </data>
   <data name="Up" xml:space="preserve">
-    <value>Up</value>
+    <value>Erreechbar</value>
   </data>
   <data name="URL" xml:space="preserve">
     <value>URL</value>
@@ -1154,41 +1154,41 @@ Profildateie sinn net betraff!</value>
     <value>Änneren</value>
   </data>
   <data name="SinceLastScan" xml:space="preserve">
-    <value>Since last scan</value>
+    <value>Zënter dem leschte Scan</value>
     <comment>Column header (IP Scanner, Port Scanner): what changed since the last scan, e.g. "New", "Gone".</comment>
   </data>
   <data name="HostChange_New" xml:space="preserve">
-    <value>New</value>
+    <value>Nei</value>
   </data>
   <data name="HostChange_Gone" xml:space="preserve">
-    <value>Gone</value>
+    <value>Verschwonnen</value>
   </data>
   <data name="HostChange_MACChanged" xml:space="preserve">
-    <value>MAC changed</value>
+    <value>MAC geännert</value>
   </data>
   <data name="XNew" xml:space="preserve">
-    <value>{0} New</value>
+    <value>{0} Nei</value>
   </data>
   <data name="XGone" xml:space="preserve">
-    <value>{0} Gone</value>
+    <value>{0} Verschwonnen</value>
   </data>
   <data name="XMACChanged" xml:space="preserve">
-    <value>{0} MAC changed</value>
+    <value>{0} MAC geännert</value>
   </data>
   <data name="PreviousMACAddressX" xml:space="preserve">
-    <value>Previous MAC address: {0}</value>
+    <value>Viregt MAC-Adress: {0}</value>
   </data>
   <data name="PortChange_Opened" xml:space="preserve">
-    <value>Now open</value>
+    <value>Elo op</value>
   </data>
   <data name="PortChange_Closed" xml:space="preserve">
-    <value>No longer open</value>
+    <value>Net méi op</value>
   </data>
   <data name="XNowOpen" xml:space="preserve">
-    <value>{0} Now open</value>
+    <value>{0} Elo op</value>
   </data>
   <data name="XNoLongerOpen" xml:space="preserve">
-    <value>{0} No longer open</value>
+    <value>{0} Net méi op</value>
   </data>
   <data name="ChangeMasterPasswordDots" xml:space="preserve">
     <value>Masterpasswuert änneren...</value>
@@ -1368,7 +1368,7 @@ Profildateie sinn net betraff!</value>
     <value>Gitt eng gülteg OID an!</value>
   </data>
   <data name="EnterValidPortOrPortProfile" xml:space="preserve">
-    <value>Enter a valid port (1 - 65535) or port profile!</value>
+    <value>Gitt e gültege Port (1 - 65535) oder e Port-Profil an!</value>
   </data>
   <data name="EnterValidPortOrPortRange" xml:space="preserve">
     <value>Gitt e gültege Port an/oder Port-Beräich an (1 - 65535)!</value>
@@ -1395,10 +1395,10 @@ Profildateie sinn net betraff!</value>
     <value>Zilport net erreechbar.</value>
   </data>
   <data name="IPStatus_DestinationProtocolUnreachable" xml:space="preserve">
-    <value>Destination protocol unreachable.</value>
+    <value>Zilprotokoll net erreechbar.</value>
   </data>
   <data name="IPStatus_DestinationUnreachable" xml:space="preserve">
-    <value>Destination unreachable.</value>
+    <value>Zil net erreechbar.</value>
   </data>
   <data name="IPStatus_Success" xml:space="preserve">
     <value>Erfollegräich</value>
@@ -1728,7 +1728,7 @@ Profildateie sinn net betraff!</value>
     <value>Max. gläichzäiteg Port-Threads</value>
   </data>
   <data name="MaxWindowsThreads" xml:space="preserve">
-    <value>Max. concurrent Windows host information threads</value>
+    <value>Max. gläichzäiteg Windows-Hostinformatiouns-Threads</value>
   </data>
   <data name="PowerShell" xml:space="preserve">
     <value>PowerShell</value>
@@ -1808,11 +1808,11 @@ Wann en Iech gefält, kënnt Dir d'Entwécklung ënnerstëtzen – mat engem St�
 URL: https://api.github.com/</value>
   </data>
   <data name="HelpMessage_CheckPublicIPAddress" xml:space="preserve">
-    <value>Requests your public IP address with every check of the network connection (dashboard and status window) to show it and to see if the internet is reachable. The service receives your IP address.
+    <value>Freet bei all Préifung vun der Netzwierkverbindung (Dashboard a Statusfënster) Är ëffentlech IP-Adress of, fir se unzeweisen an ze préiwen, ob den Internet erreechbar ass. De Déngscht kritt Är IP-Adress.
 
-Default: ipify.org (https://api.ipify.org and https://api6.ipify.org), can be changed in the settings.
+Standard: ipify.org (https://api.ipify.org an https://api6.ipify.org), kann an den Astellunge geännert ginn.
 
-If the ping and the public IP address check are disabled, only the internet connectivity reported by Windows is used.</value>
+Wann de Ping an d'Préifung vun der ëffentlecher IP-Adress deaktivéiert sinn, gëtt nëmmen d'Internetverbindung benotzt, déi vu Windows gemellt gëtt.</value>
   </data>
   <data name="Privacy" xml:space="preserve">
     <value>Privatsphär</value>
@@ -1851,7 +1851,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>Benotzerdefinéiert IPv4-Adressen-API benotzen</value>
   </data>
   <data name="HelpMessage_CustomPublicIPv4AddressAPI" xml:space="preserve">
-    <value>URL to a web service that can be reached via http or https and returns an IPv4 address e.g., "xx.xx.xx.xx" as response (plain text, or a JSON object with the address as a string value).</value>
+    <value>URL zu engem Webdéngscht, deen iwwer http oder https erreechbar ass an als Äntwert eng IPv4-Adress, z. B. "xx.xx.xx.xx", zréckgëtt (puren Text oder en JSON-Objet mat der Adress als String-Wäert).</value>
   </data>
   <data name="CouldNotConnectToXXXMessage" xml:space="preserve">
     <value>Verbindung zu "{0}" konnt net hiergestallt ginn!</value>
@@ -1923,7 +1923,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>Visuell Stiler</value>
   </data>
   <data name="ViewOnly" xml:space="preserve">
-    <value>View only</value>
+    <value>Nëmmen uweisen</value>
   </data>
   <data name="ViewOnlyDescription" xml:space="preserve">
     <value>Tastatur- a Mausagaben un d'Remote-Sessioun blockéieren</value>
@@ -1983,10 +1983,10 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>De ausgewielte benotzerdefinéierte Befeel gëtt onwidderbréiflech geläscht.</value>
   </data>
   <data name="DeleteCustomCommands" xml:space="preserve">
-    <value>Delete custom commands</value>
+    <value>Benotzerdefinéiert Befeeler läschen</value>
   </data>
   <data name="DeleteCustomCommandsMessage" xml:space="preserve">
-    <value>The selected custom commands will be deleted permanently.</value>
+    <value>Déi ausgewielt benotzerdefinéiert Befeeler ginn onwidderbréiflech geläscht.</value>
   </data>
   <data name="Restart" xml:space="preserve">
     <value>Neistart</value>
@@ -1995,10 +1995,10 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>IP-Adress fir den Hostname konnt net opgeléist ginn!</value>
   </data>
   <data name="CtrlAltDel" xml:space="preserve">
-    <value>Ctrl+Alt+Del</value>
+    <value>Strg+Alt+Entf</value>
   </data>
   <data name="TaskManager" xml:space="preserve">
-    <value>Task Manager (Ctrl+Shift+Esc)</value>
+    <value>Task-Manager (Strg+Umschalt+Esc)</value>
   </data>
   <data name="Lock" xml:space="preserve">
     <value>Spären (Win+L)</value>
@@ -2130,7 +2130,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>Paus</value>
   </data>
   <data name="Paused" xml:space="preserve">
-    <value>Paused</value>
+    <value>Pauséiert</value>
   </data>
   <data name="Resume" xml:space="preserve">
     <value>Fortsetzen</value>
@@ -2151,13 +2151,13 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>Erfollegsschwell</value>
   </data>
   <data name="HelpMessage_NotificationSuccessThreshold" xml:space="preserve">
-    <value>Number of consecutive successful pings required before a host is shown as up (status icon, group counters) and a "Host is up" notification is shown. Higher values reduce noise from flapping hosts.</value>
+    <value>Unzuel vun openeen erfollegräiche Pings, ier en Host als erreechbar ugewise gëtt (Statussymbol, Gruppenzieler) an eng Notifikatioun "Host ass erreechbar" erschéngt. Méi héich Wäerter reduzéiere Meldunge vun Hosts, deenen hire Status dauernd wiesselt.</value>
   </data>
   <data name="NotificationFailureThreshold" xml:space="preserve">
     <value>Feelerschwell</value>
   </data>
   <data name="HelpMessage_NotificationFailureThreshold" xml:space="preserve">
-    <value>Number of consecutive failed pings (timeouts) required before a host is shown as down (status icon, group counters) and a "Host is down" notification is shown. Higher values reduce noise from flapping hosts.</value>
+    <value>Unzuel vun openeen feelgeschloene Pings (Timeouts), ier en Host als net erreechbar ugewise gëtt (Statussymbol, Gruppenzieler) an eng Notifikatioun "Host ass net erreechbar" erschéngt. Méi héich Wäerter reduzéiere Meldunge vun Hosts, deenen hire Status dauernd wiesselt.</value>
   </data>
   <data name="NotificationDurationInSeconds" xml:space="preserve">
     <value>Uweisungsdauer (Sekonnen)</value>
@@ -2232,7 +2232,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>Huelt Netzwierkpäck op fir LLDP- oder CDP-Informatiounen unzeweisen!</value>
   </data>
   <data name="NoLLDPOrCDPPacketsReceived" xml:space="preserve">
-    <value>No LLDP or CDP packets received!</value>
+    <value>Keng LLDP- oder CDP-Päck empfaangen!</value>
   </data>
   <data name="CapturingNetworkPackagesDots" xml:space="preserve">
     <value>Netzwierkpäck gi opgeholl...</value>
@@ -2496,7 +2496,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>Empfaangen</value>
   </data>
   <data name="StatusChange" xml:space="preserve">
-    <value>Last status change</value>
+    <value>Lescht Statusännerung</value>
   </data>
   <data name="UpdateAvailable" xml:space="preserve">
     <value>Update verfügbar!</value>
@@ -2520,10 +2520,10 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>Dat ausgewielt Port-Profil gëtt onwidderbréiflech geläscht.</value>
   </data>
   <data name="DeletePortProfiles" xml:space="preserve">
-    <value>Delete port profiles</value>
+    <value>Port-Profiler läschen</value>
   </data>
   <data name="DeletePortProfilesMessage" xml:space="preserve">
-    <value>The selected port profiles will be deleted permanently.</value>
+    <value>Déi ausgewielt Port-Profiler ginn onwidderbréiflech geläscht.</value>
   </data>
   <data name="ShowSplashScreenOnStart" xml:space="preserve">
     <value>SplashScreen beim Starten uweisen</value>
@@ -2646,7 +2646,7 @@ Feelermeldung:
     <value>Lëscht vun den Top-Level-Domains vun iana.org, déi benotzt gëtt fir Whois-Server vun der TLD vu whois.iana.org iwwer Port 43 ofzefroen</value>
   </data>
   <data name="Resource_NaturalEarth_Description" xml:space="preserve">
-    <value>GeoJSON conversion of Natural Earth vector map data (CC0-1.0).</value>
+    <value>GeoJSON-Konvertéierung vun de Vektorkaartendaten vun Natural Earth (CC0-1.0).</value>
   </data>
   <data name="Resource_OUI_Description" xml:space="preserve">
     <value>OUI-Daten vun ieee.org.</value>
@@ -2670,10 +2670,10 @@ Feelermeldung:
     <value>Laafzäit fir d'Hosting vu PowerShell</value>
   </data>
   <data name="Library_WebView2_Description" xml:space="preserve">
-    <value>Mam WebView2-Steierelement kënnt Dir Webtechnologien (HTML, CSS a JavaScript) an är native Applikatiounen abetten, déi vu Microsoft Edge (Chromium) bedriwwe ginn.</value>
+    <value>Mam WebView2-Steierelement kënnt Dir Webtechnologien (HTML, CSS a JavaScript) an Är native Applikatiounen abetten, déi vu Microsoft Edge (Chromium) bedriwwe ginn.</value>
   </data>
   <data name="Library_XamlBehaviorsWpf_Description" xml:space="preserve">
-    <value>Füügt ären Applikatioune mat XAML Behaviors fir WPF op eng einfach Manéier Interaktivitéit bäi.</value>
+    <value>Füügt Ären Applikatioune mat XAML Behaviors fir WPF op eng einfach Manéier Interaktivitéit bäi.</value>
   </data>
   <data name="License_MicrosoftWebView2License" xml:space="preserve">
     <value>Microsoft WebView2 Lizenz</value>
@@ -2693,10 +2693,10 @@ Aktivéiert d'Verschlësselung vun der Profildatei an Astellungen&gt;Profil fir 
     <value>Gitt eng gülteg IPv6-Adress an!</value>
   </data>
   <data name="HelpMessage_PublicIPv4Address" xml:space="preserve">
-    <value>Public IPv4 address (not the one of your computer) that is pinged to check the internet connection (if enabled). The route to it is used to detect the local IPv4 address (of the network adapter that is used for the internet), nothing is sent for this.</value>
+    <value>Ëffentlech IPv4-Adress (net déi vun Ärem Computer), déi ugepingt gëtt, fir d'Internetverbindung ze préiwen (wann aktivéiert). D'Route dohinner gëtt benotzt, fir déi lokal IPv4-Adress z'ermëttelen (vum Netzwierkadapter, deen fir den Internet benotzt gëtt). Dofir gëtt näischt geschéckt.</value>
   </data>
   <data name="HelpMessage_PublicIPv6Address" xml:space="preserve">
-    <value>Public IPv6 address (not the one of your computer) that is pinged to check the internet connection (if enabled). The route to it is used to detect the local IPv6 address (of the network adapter that is used for the internet), nothing is sent for this.</value>
+    <value>Ëffentlech IPv6-Adress (net déi vun Ärem Computer), déi ugepingt gëtt, fir d'Internetverbindung ze préiwen (wann aktivéiert). D'Route dohinner gëtt benotzt, fir déi lokal IPv6-Adress z'ermëttelen (vum Netzwierkadapter, deen fir den Internet benotzt gëtt). Dofir gëtt näischt geschéckt.</value>
   </data>
   <data name="PublicIPv4Address" xml:space="preserve">
     <value>Ëffentlech IPv4-Adress</value>
@@ -2720,7 +2720,7 @@ Aktivéiert d'Verschlësselung vun der Profildatei an Astellungen&gt;Profil fir 
     <value>Apparatbeschreiwung</value>
   </data>
   <data name="PortClosed" xml:space="preserve">
-    <value>Port closed</value>
+    <value>Port zou</value>
   </data>
   <data name="PortDescription" xml:space="preserve">
     <value>Portbeschreiwung</value>
@@ -2909,7 +2909,7 @@ Wann d'Optioun erëm deaktivéiert gëtt, ginn d'Wäerter net méi geännert. D�
     <value>SNTP-Server</value>
   </data>
   <data name="HelpMessage_CustomPublicIPv6AddressAPI" xml:space="preserve">
-    <value>URL to a web service that can be reached via http or https and returns an IPv6 address e.g., "xxxx:xx:xxx::xx" as response (plain text, or a JSON object with the address as a string value).</value>
+    <value>URL zu engem Webdéngscht, deen iwwer http oder https erreechbar ass an als Äntwert eng IPv6-Adress, z. B. "xxxx:xx:xxx::xx", zréckgëtt (puren Text oder en JSON-Objet mat der Adress als String-Wäert).</value>
   </data>
   <data name="IPEndPoint" xml:space="preserve">
     <value>IP-Endpunkt</value>
@@ -3302,20 +3302,20 @@ Wann d'Optioun erëm deaktivéiert gëtt, ginn d'Wäerter net méi geännert. D�
     <value>IP-Geolokatioun iwwerpréiwen</value>
   </data>
   <data name="ShowMap" xml:space="preserve">
-    <value>Show map</value>
+    <value>Kaart uweisen</value>
   </data>
   <data name="HelpMessage_CheckDNSResolver" xml:space="preserve">
-    <value>Requests the DNS server that resolves your requests from edns.ip-api.com with every check. ip-api.com receives your IP address and the IP address of your DNS server.
+    <value>Freet bei all Préifung bei edns.ip-api.com den DNS-Server of, deen Är Ufroen opléist. ip-api.com kritt Är IP-Adress an d'IP-Adress vun Ärem DNS-Server.
 
 URL: https://edns.ip-api.com/</value>
   </data>
   <data name="HelpMessage_CheckIPGeolocation" xml:space="preserve">
-    <value>Requests the location and the internet provider of your public IP address from ip-api.com with every check. ip-api.com receives your IP address (http, not encrypted).
+    <value>Freet bei all Préifung bei ip-api.com de Standuert an den Internetubidder vun Ärer ëffentlecher IP-Adress of. ip-api.com kritt Är IP-Adress (http, net verschlësselt).
 
 URL: http://ip-api.com/</value>
   </data>
   <data name="WelcomePrivacyMessage" xml:space="preserve">
-    <value>Some features use third-party services. You can turn them off below. NETworkManager doesn't collect any data, nothing is sent to the developers.</value>
+    <value>E puer Funktioune benotzen Déngschter vun Drëttubidder. Dir kënnt se hei ënnen deaktivéieren. NETworkManager sammelt keng Daten, et gëtt näischt un d'Entwéckler geschéckt.</value>
   </data>
   <data name="CheckingDNSResolverDots" xml:space="preserve">
     <value>DNS-Resolver gëtt gepréift...</value>
@@ -3324,7 +3324,7 @@ URL: http://ip-api.com/</value>
     <value>IP-Geolokatioun gëtt gepréift...</value>
   </data>
   <data name="CheckNetworkConnectionTryAgainMessage" xml:space="preserve">
-    <value>Iwwerpréift är Netzwierkverbindung a probéiert et an e puer Sekonnen erëm.</value>
+    <value>Iwwerpréift Är Netzwierkverbindung a probéiert et an e puer Sekonnen erëm.</value>
   </data>
   <data name="HTTPStatusCode" xml:space="preserve">
     <value>HTTP-Statuscode</value>
@@ -3369,7 +3369,7 @@ URL: http://ip-api.com/</value>
     <value>De Virgang war erfollegräich an ouni Feeler.</value>
   </data>
   <data name="SNMPErrorCode_TooBig" xml:space="preserve">
-    <value>D'Äntwert op är Ufro war ze grouss fir an eng eenzeg Äntwert ze passen!</value>
+    <value>D'Äntwert op Är Ufro war ze grouss fir an eng eenzeg Äntwert ze passen!</value>
   </data>
   <data name="SNMPErrorCode_NoSuchName" xml:space="preserve">
     <value>Déi ugefrot OID konnt net fonnt ginn!</value>
@@ -3429,7 +3429,7 @@ URL: http://ip-api.com/</value>
     <value>Hostusiicht opklappen</value>
   </data>
   <data name="ExpandMapView" xml:space="preserve">
-    <value>Expand map view</value>
+    <value>Kaartenusiicht vergréisseren</value>
   </data>
   <data name="CannotSetHostWhileRunningMessage" xml:space="preserve">
     <value>Den Host kann net gesat ginn, wärend aner Hosts bäigefüügt ginn. Waart w.e.g. bis de Virgang ofgeschloss ass a probéiert et erëm.</value>
@@ -3465,13 +3465,13 @@ URL: http://ip-api.com/</value>
     <value>Grupp zoumaachen</value>
   </data>
   <data name="StartGroup" xml:space="preserve">
-    <value>Start group</value>
+    <value>Grupp starten</value>
   </data>
   <data name="GroupActions" xml:space="preserve">
-    <value>Group actions</value>
+    <value>Gruppenaktiounen</value>
   </data>
   <data name="PauseGroup" xml:space="preserve">
-    <value>Pause group</value>
+    <value>Grupp pauséieren</value>
   </data>
   <data name="RunCommandDotsWithHotKey" xml:space="preserve">
     <value>Befeel ausféieren… (Ctrl+Shift+P)</value>
@@ -3558,22 +3558,22 @@ Rietsklick fir weider Optiounen.</value>
     <value>Aktualiséiert um {0}</value>
   </data>
   <data name="NextRefreshInX" xml:space="preserve">
-    <value>Next refresh in {0}</value>
+    <value>Nächst Aktualiséierung an {0}</value>
   </data>
   <data name="NextScanInX" xml:space="preserve">
-    <value>Next scan in {0}</value>
+    <value>Nächste Scan an {0}</value>
   </data>
   <data name="AutomaticallyScanEvery" xml:space="preserve">
-    <value>Scan every</value>
+    <value>Scannen all</value>
   </data>
   <data name="ShowNotificationPopupOnChanges" xml:space="preserve">
-    <value>Show notification popup on changes</value>
+    <value>Bei Ännerungen e Notifikatiounsfenster uweisen</value>
   </data>
   <data name="PlaySoundOnChanges" xml:space="preserve">
-    <value>Play sound on changes</value>
+    <value>Toun bei Ännerungen ofspillen</value>
   </data>
   <data name="HelpMessage_ScanChangesNotification" xml:space="preserve">
-    <value>Only when the scan is repeated automatically ("Scan every"): one notification per scan with the changes since the previous scan.</value>
+    <value>Nëmme wann de Scan automatesch widderholl gëtt ("Scannen all"): eng Notifikatioun pro Scan mat den Ännerunge zënter dem virege Scan.</value>
   </data>
   <data name="FailedToLoadHostsFileMessage" xml:space="preserve">
     <value>Hosts-Datei konnt net gelueden ginn: {0}</value>
@@ -3713,7 +3713,7 @@ Wann Dir op „Ofbriechen" klickt, bleift d'Profildatei onverschlësselt.</value
     <value>Deeglecht Backup erstellen</value>
   </data>
   <data name="HelpMessage_MaximumNumberOfBackups" xml:space="preserve">
-    <value>Unzuel u Backups, déi behale ginn, ier dat eelst geläscht gëtt.</value>
+    <value>Unzuel u Backups (deeglech, virun engem Update a manuell erstallt), déi behale ginn, ier dat eelst geläscht gëtt.</value>
   </data>
   <data name="SettingManagedByAdministrator" xml:space="preserve">
     <value>Dës Astellung gëtt vun Ärem Administrator verwalt.</value>
@@ -3730,7 +3730,12 @@ Wann Dir op „Ofbriechen" klickt, bleift d'Profildatei onverschlësselt.</value
   <data name="RestoreDefaultSettingsLocationMessage" xml:space="preserve">
     <value>De Standard-Späicherplaz fir d'Astellunge gëtt widderhiergestallt an d'Applikatioun gëtt duerno nei gestart.
 
-Bei Bedarf kënnt Dir d'Datei „settings.json" vu "{0}" no "{1}" kopéieren fir är bisherég Astellungen ze migréieren. Dofir muss d'Applikatioun zougemaach sinn, fir datt d'Astellungen net iwwerschriwwe ginn.</value>
+D'Astellungen an hir Backups gi vu "{0}" no "{1}" kopéiert. D'Dateien op der aler Späicherplaz bleiwen erhalen.</value>
+  </data>
+  <data name="RestoreDefaultSettingsLocationUseExistingMessage" xml:space="preserve">
+    <value>De Standard-Späicherplaz fir d'Astellunge gëtt widderhiergestallt an d'Applikatioun gëtt duerno nei gestart.
+
+De Standard-Späicherplaz "{1}" enthält schonn Astellungen, dës gi benotzt. D'Astellunge vu "{0}" ginn net kopéiert.</value>
   </data>
   <data name="ChangeLocationQuestion" xml:space="preserve">
     <value>Späicherplaz änneren?</value>
@@ -3738,7 +3743,12 @@ Bei Bedarf kënnt Dir d'Datei „settings.json" vu "{0}" no "{1}" kopéieren fir
   <data name="ChangeSettingsLocationMessage" xml:space="preserve">
     <value>De Späicherplaz fir d'Astellunge gëtt geännert an d'Applikatioun gëtt duerno nei gestart.
 
-Bei Bedarf kënnt Dir d'Datei „settings.json" vu "{0}" no "{1}" kopéieren fir är bisherég Astellungen ze migréieren. Dofir muss d'Applikatioun zougemaach sinn, fir datt d'Astellungen net iwwerschriwwe ginn.</value>
+D'Astellungen an hir Backups gi vu "{0}" no "{1}" kopéiert. D'Dateien op der aler Späicherplaz bleiwen erhalen.</value>
+  </data>
+  <data name="ChangeSettingsLocationUseExistingMessage" xml:space="preserve">
+    <value>De Späicherplaz fir d'Astellunge gëtt geännert an d'Applikatioun gëtt duerno nei gestart.
+
+Den neie Späicherplaz "{1}" enthält schonn Astellungen, dës gi benotzt. D'Astellunge vu "{0}" ginn net kopéiert.</value>
   </data>
   <data name="EnterValidFolderPath" xml:space="preserve">
     <value>Gitt e gültegen Uerdnerpad an!</value>
@@ -3746,12 +3756,22 @@ Bei Bedarf kënnt Dir d'Datei „settings.json" vu "{0}" no "{1}" kopéieren fir
   <data name="ChangeProfilesLocationMessage" xml:space="preserve">
     <value>De Späicherplaz fir d'Profiler gëtt geännert an d'Applikatioun gëtt duerno nei gestart.
 
-Bei Bedarf kënnt Dir är Profildateie vu "{0}" no "{1}" kopéieren fir är bisherég Profiler ze migréieren. Dofir muss d'Applikatioun zougemaach sinn, fir datt d'Profiler net iwwerschriwwe ginn.</value>
+D'Profildateie gi vu "{0}" no "{1}" kopéiert. D'Dateien op der aler Späicherplaz bleiwen erhalen.</value>
+  </data>
+  <data name="ChangeProfilesLocationUseExistingMessage" xml:space="preserve">
+    <value>De Späicherplaz fir d'Profiler gëtt geännert an d'Applikatioun gëtt duerno nei gestart.
+
+Den neie Späicherplaz "{1}" enthält schonn Profildateien, dës gi benotzt. D'Profildateie vu "{0}" ginn net kopéiert.</value>
   </data>
   <data name="RestoreDefaultProfilesLocationMessage" xml:space="preserve">
     <value>De Standard-Späicherplaz fir d'Profiler gëtt widderhiergestallt an d'Applikatioun gëtt duerno nei gestart.
 
-Bei Bedarf kënnt Dir är Profildateie vu "{0}" no "{1}" kopéieren fir är bisherég Profiler ze migréieren. Dofir muss d'Applikatioun zougemaach sinn, fir datt d'Profiler net iwwerschriwwe ginn.</value>
+D'Profildateie gi vu "{0}" no "{1}" kopéiert. D'Dateien op der aler Späicherplaz bleiwen erhalen.</value>
+  </data>
+  <data name="RestoreDefaultProfilesLocationUseExistingMessage" xml:space="preserve">
+    <value>De Standard-Späicherplaz fir d'Profiler gëtt widderhiergestallt an d'Applikatioun gëtt duerno nei gestart.
+
+De Standard-Späicherplaz "{1}" enthält schonn Profildateien, dës gi benotzt. D'Profildateie vu "{0}" ginn net kopéiert.</value>
   </data>
   <data name="NetworkConnection" xml:space="preserve">
     <value>Netzwierkverbindung</value>
@@ -3883,76 +3903,76 @@ Bei Bedarf kënnt Dir är Profildateie vu "{0}" no "{1}" kopéieren fir är bish
     <value>Firewall-Reegelen</value>
   </data>
   <data name="HelpMessage_FirewallShowAllRules" xml:space="preserve">
-    <value>Show all active Windows Firewall rules (e.g. Windows built-in rules, rules created by other applications or from Group Policy) instead of only the rules managed by NETworkManager. Rules not managed by NETworkManager can be enabled, disabled, deleted or copied, but not edited. Rules from a policy (e.g. Group Policy or MDM) can only be copied.</value>
+    <value>All aktiv Windows-Firewall-Reegelen uweisen (z. B. agebaute Windows-Reegelen, Reegelen, déi vun anere Applikatiounen oder iwwer Gruppenrichtlinne erstallt goufen) amplaz nëmmen déi Reegelen, déi vum NETworkManager verwalt ginn. Reegelen, déi net vum NETworkManager verwalt ginn, kënnen aktivéiert, deaktivéiert, geläscht oder kopéiert, awer net beaarbecht ginn. Reegelen aus enger Richtlinn (z. B. Gruppenrichtlinn oder MDM) kënnen nëmme kopéiert ginn.</value>
   </data>
   <data name="FirewallRuleUnsupportedValuesMessage" xml:space="preserve">
-    <value>This rule uses values that are not supported by NETworkManager (e.g. port keywords like RPC, a combination of interface types, a protocol like IGMP or the program System). Editing or copying the rule is not supported (yet), because these values would be lost and the new rule could apply to more traffic (e.g. to all ports).</value>
+    <value>Dës Reegel benotzt Wäerter, déi vum NETworkManager net ënnerstëtzt ginn (z. B. Port-Schlësselwierder wéi RPC, eng Kombinatioun vu Schnëttstellentypen, e Protokoll wéi IGMP oder d'Programm System). D'Beaarbechten oder Kopéiere vun der Reegel gëtt (nach) net ënnerstëtzt, well dës Wäerter verluer géife goen an déi nei Reegel fir méi Datentrafic gëlle kéint (z. B. fir all Ports).</value>
   </data>
   <data name="FirewallRuleManagedByGroupPolicyMessage" xml:space="preserve">
-    <value>Managed by Group Policy. The rule can't be changed locally, but it can be copied.</value>
+    <value>Iwwer Gruppenrichtlinn verwalt. D'Reegel kann lokal net geännert, awer kopéiert ginn.</value>
   </data>
   <data name="FirewallRuleManagedByMDMMessage" xml:space="preserve">
-    <value>Managed by Mobile Device Management (MDM), e.g. Microsoft Intune. The rule can't be changed locally, but it can be copied.</value>
+    <value>Iwwer Mobile Device Management (MDM) verwalt, z. B. Microsoft Intune. D'Reegel kann lokal net geännert, awer kopéiert ginn.</value>
   </data>
   <data name="FirewallRuleManagedByOtherMessage" xml:space="preserve">
-    <value>Created by Windows at runtime (e.g. dynamic or hardcoded rule). The rule can't be changed locally, but it can be copied.</value>
+    <value>Zur Laafzäit vu Windows erstallt (z. B. dynamesch oder fest programméiert Reegel). D'Reegel kann lokal net geännert, awer kopéiert ginn.</value>
   </data>
   <data name="FirewallRulesManagedByPolicyMessage" xml:space="preserve">
-    <value>At least one of the selected rules is managed by a policy (e.g. Group Policy or MDM) or created by Windows at runtime and can't be changed locally.</value>
+    <value>Mindestens eng vun den ausgewielte Reegele gëtt iwwer eng Richtlinn verwalt (z. B. Gruppenrichtlinn oder MDM) oder gouf zur Laafzäit vu Windows erstallt a kann lokal net geännert ginn.</value>
   </data>
   <data name="FirewallRulesNoLongerExistMessage" xml:space="preserve">
-    <value>One or more of the selected firewall rules no longer exist (e.g. deleted in the Windows Firewall management console). Nothing was changed.</value>
+    <value>Eng oder méi vun den ausgewielte Firewall-Reegele gëtt et net méi (z. B. an der Verwaltungskonsol vun der Windows-Firewall geläscht). Et gouf näischt geännert.</value>
   </data>
   <data name="LoadingFirewallRulesDots" xml:space="preserve">
-    <value>Loading firewall rules...</value>
+    <value>Firewall-Reegele gi gelueden...</value>
   </data>
   <data name="NoFirewallRulesFoundMessage" xml:space="preserve">
-    <value>No firewall rules found. Use "Add rule..." to create a rule or enable "Show all rules" in the settings to show all Windows Firewall rules.</value>
+    <value>Keng Firewall-Reegele fonnt. Benotzt "Reegel bäifügen...", fir eng Reegel z'erstellen, oder aktivéiert "All Reegelen uweisen" an den Astellungen, fir all Windows-Firewall-Reegelen unzeweisen.</value>
   </data>
   <data name="IcmpTypes" xml:space="preserve">
-    <value>ICMP types</value>
+    <value>ICMP-Typen</value>
   </data>
   <data name="NetworkAdapter" xml:space="preserve">
-    <value>Network adapter</value>
+    <value>Netzwierkadapter</value>
   </data>
   <data name="NetworkAdapters" xml:space="preserve">
-    <value>Network adapters</value>
+    <value>Netzwierkadapter</value>
   </data>
   <data name="UsersAndAuthentication" xml:space="preserve">
-    <value>Users and authentication</value>
+    <value>Benotzer an Authentifizéierung</value>
   </data>
   <data name="AppPackage" xml:space="preserve">
-    <value>App package</value>
+    <value>App-Paket</value>
   </data>
   <data name="CopyFirewallRuleHiddenPropertiesMessage" xml:space="preserve">
-    <value>The rule "{0}" uses the following properties, which are not supported by NETworkManager and are not copied:
+    <value>D'Reegel "{0}" benotzt déi folgend Eegeschaften, déi vum NETworkManager net ënnerstëtzt an net kopéiert ginn:
 
 {1}
 
-The new rule may apply to more traffic than the original rule (e.g. to all services of a program instead of a single one). Please review the new rule carefully before saving it.</value>
+Déi nei Reegel kann fir méi Datentrafic gëllen wéi déi ursprénglech Reegel (z. B. fir all Déngschter vun engem Programm amplaz just fir een eenzelen). Iwwerpréift w.e.g. déi nei Reegel suergfälteg, ier Dir se späichert.</value>
   </data>
   <data name="ShowAllRules" xml:space="preserve">
-    <value>Show all rules</value>
+    <value>All Reegelen uweisen</value>
   </data>
   <data name="FirewallRuleManagedMessage" xml:space="preserve">
-    <value>Managed by NETworkManager.</value>
+    <value>Vum NETworkManager verwalt.</value>
   </data>
   <data name="FirewallRuleNotManagedMessage" xml:space="preserve">
-    <value>Not managed by NETworkManager (e.g. a Windows built-in rule or a rule created by another application). The rule can be enabled, disabled, deleted or copied, but editing is not supported (yet).</value>
+    <value>Net vum NETworkManager verwalt (z. B. eng agebaute Windows-Reegel oder eng Reegel, déi vun enger anerer Applikatioun erstallt gouf). D'Reegel kann aktivéiert, deaktivéiert, geläscht oder kopéiert ginn, d'Beaarbechte gëtt awer (nach) net ënnerstëtzt.</value>
   </data>
   <data name="EnableRulesX" xml:space="preserve">
-    <value>Enable rules ({0})</value>
+    <value>Reegelen aktivéieren ({0})</value>
   </data>
   <data name="DisableRulesX" xml:space="preserve">
-    <value>Disable rules ({0})</value>
+    <value>Reegelen deaktivéieren ({0})</value>
   </data>
   <data name="FirewallRulesNotManagedWarningMessage" xml:space="preserve">
-    <value>The following rules are not managed by NETworkManager (e.g. Windows built-in rules or rules created by other applications). Changing them may affect the network functionality of Windows or other applications:
+    <value>Déi folgend Reegele ginn net vum NETworkManager verwalt (z. B. agebaute Windows-Reegelen oder Reegelen, déi vun anere Applikatiounen erstallt goufen). Wann Dir se ännert, kann dat d'Netzwierkfunktioune vu Windows oder vun anere Applikatiounen beanträchtegen:
 
 {0}</value>
   </data>
   <data name="EditFirewallRuleNotManagedMessage" xml:space="preserve">
-    <value>Editing rules that are not managed by NETworkManager is not supported (yet), because they may use properties that can't be shown in the dialog (e.g. rule group, service or ICMP types). Use "Copy as..." to create a managed copy of the rule.</value>
+    <value>D'Beaarbechte vu Reegelen, déi net vum NETworkManager verwalt ginn, gëtt (nach) net ënnerstëtzt, well se Eegeschafte benotze kënnen, déi am Dialog net ugewise kënne ginn (z. B. Reegelgrupp, Déngscht oder ICMP-Typen). Benotzt "Kopéieren als...", fir eng verwalt Kopie vun der Reegel z'erstellen.</value>
   </data>
   <data name="WindowsFirewallSettings" xml:space="preserve">
     <value>Windows-Firewall-Astellungen</value>
@@ -3988,7 +4008,7 @@ The new rule may apply to more traffic than the original rule (e.g. to all servi
     <value>Firewall-Reegele konnten net gelueden ginn. {0}</value>
   </data>
   <data name="FirewallRulesLoadedWithErrorsMessage" xml:space="preserve">
-    <value>Reloaded at {0}, but not all firewall rules or their properties could be loaded, so the list may be incomplete (see log file for details). {1}</value>
+    <value>Ëm {0} nei gelueden, awer net all Firewall-Reegelen oder hir Eegeschafte konnte gelueden ginn, dofir ass d'Lëscht eventuell net komplett (kuckt d'Logdatei fir Detailer). {1}</value>
   </data>
   <data name="DeleteFirewallRuleMessage" xml:space="preserve">
     <value>Déi ausgewielte Firewall-Reegel gëtt endgülteg geläscht:
@@ -4068,19 +4088,19 @@ The new rule may apply to more traffic than the original rule (e.g. to all servi
     <value>Zoulossen</value>
   </data>
   <data name="FirewallRuleSource_Local" xml:space="preserve">
-    <value>Local</value>
+    <value>Lokal</value>
   </data>
   <data name="FirewallRuleSource_GroupPolicy" xml:space="preserve">
-    <value>Group Policy</value>
+    <value>Gruppenrichtlinn</value>
   </data>
   <data name="FirewallRuleSource_MDM" xml:space="preserve">
     <value>Mobile Device Management (MDM)</value>
   </data>
   <data name="FirewallRuleSource_Other" xml:space="preserve">
-    <value>Windows (runtime)</value>
+    <value>Windows (Laafzäit)</value>
   </data>
   <data name="UnsupportedProperties" xml:space="preserve">
-    <value>Unsupported properties</value>
+    <value>Net ënnerstëtzt Eegeschaften</value>
   </data>
   <data name="LocalPorts" xml:space="preserve">
     <value>Lokal Ports</value>
@@ -4095,7 +4115,7 @@ The new rule may apply to more traffic than the original rule (e.g. to all servi
     <value>Remote Adressen</value>
   </data>
   <data name="EnterValidFirewallLocalAddress" xml:space="preserve">
-    <value>Enter a valid IP address, subnet (e.g. 10.0.0.0/8), range (e.g. 10.0.0.1-10.0.0.10), or the keyword Any. Other keywords (e.g. LocalSubnet) are only valid for remote addresses.</value>
+    <value>Gitt eng gülteg IP-Adress, e Subnet (z. B. 10.0.0.0/8), e Beräich (z. B. 10.0.0.1-10.0.0.10) oder d'Schlësselwuert Any an. Aner Schlësselwierder (z. B. LocalSubnet) si just fir Remote-Adresse gülteg.</value>
   </data>
   <data name="EnterValidFirewallAddress" xml:space="preserve">
     <value>Gitt eng gülteg IP-Adress, e Subnet (z. B. 10.0.0.0/8), e Beräich (z. B. 10.0.0.1-10.0.0.10) oder e Schlësselwuert an (Any, LocalSubnet, DNS, DHCP, WINS, DefaultGateway, Internet, Intranet, IntranetRemoteAccess, PlayToDevice, CaptivePortal)</value>
@@ -4144,7 +4164,7 @@ The new rule may apply to more traffic than the original rule (e.g. to all servi
   </data>
   <data name="SpeedTestDisclaimerMessage" xml:space="preserve">
     <value>Moosst Download- an Upload-Geschwindegkeeten, Latenz a Jitter mat speed.cloudflare.com.
-Cloudflare späichert méiglecherweis är IP-Adress an Netzwierkinformatiounen. Méi Informatioune fannt Dir an der Dateschutzerklärung vu Cloudflare.</value>
+Cloudflare späichert méiglecherweis Är IP-Adress an Netzwierkinformatiounen. Méi Informatioune fannt Dir an der Dateschutzerklärung vu Cloudflare.</value>
   </data>
   <data name="Latency" xml:space="preserve">
     <value>Latenz</value>
@@ -4159,7 +4179,7 @@ Cloudflare späichert méiglecherweis är IP-Adress an Netzwierkinformatiounen. 
     <value>Stoppen</value>
   </data>
   <data name="NotSet" xml:space="preserve">
-    <value>Not set</value>
+    <value>Net gesat</value>
   </data>
   <data name="RDAP" xml:space="preserve">
     <value>RDAP</value>
@@ -4174,169 +4194,169 @@ Cloudflare späichert méiglecherweis är IP-Adress an Netzwierkinformatiounen. 
     <value>TLD</value>
   </data>
   <data name="RDAPQueryType_IPAddress" xml:space="preserve">
-    <value>IP address</value>
+    <value>IP-Adress</value>
   </data>
   <data name="RDAPQueryType_ASN" xml:space="preserve">
     <value>ASN</value>
   </data>
   <data name="RDAPQueryType_Entity" xml:space="preserve">
-    <value>Entity</value>
+    <value>Entitéit</value>
   </data>
   <data name="AddATabToQueryRDAP" xml:space="preserve">
-    <value>Add a tab to query RDAP...</value>
+    <value>E Tab bäifügen fir eng RDAP-Ofro duerchzeféieren...</value>
   </data>
   <data name="EnterAQueryToQueryRDAPDots" xml:space="preserve">
-    <value>Enter a domain, IP address, AS number or entity handle to query RDAP...</value>
+    <value>Gitt eng Domain, IP-Adress, AS-Nummer oder en Entity-Handle fir eng RDAP-Ofro an...</value>
   </data>
   <data name="Actor" xml:space="preserve">
-    <value>Actor</value>
+    <value>Akteur</value>
   </data>
   <data name="Address" xml:space="preserve">
-    <value>Address</value>
+    <value>Adress</value>
   </data>
   <data name="Algorithm" xml:space="preserve">
-    <value>Algorithm</value>
+    <value>Algorithmus</value>
   </data>
   <data name="BootstrapFiles" xml:space="preserve">
-    <value>Bootstrap files</value>
+    <value>Bootstrap-Dateien</value>
   </data>
   <data name="BootstrapFilesAreUpToDate" xml:space="preserve">
-    <value>The bootstrap files are up to date.</value>
+    <value>D'Bootstrap-Dateie sinn um neiste Stand.</value>
   </data>
   <data name="Conformance" xml:space="preserve">
-    <value>Conformance</value>
+    <value>Konformitéit</value>
   </data>
   <data name="Contacts" xml:space="preserve">
-    <value>Contacts</value>
+    <value>Kontakter</value>
   </data>
   <data name="DNSSEC" xml:space="preserve">
     <value>DNSSEC</value>
   </data>
   <data name="Date" xml:space="preserve">
-    <value>Date</value>
+    <value>Datum</value>
   </data>
   <data name="DelegationSigned" xml:space="preserve">
-    <value>Delegation signed</value>
+    <value>Delegatioun signéiert</value>
   </data>
   <data name="Digest" xml:space="preserve">
     <value>Digest</value>
   </data>
   <data name="DigestType" xml:space="preserve">
-    <value>Digest type</value>
+    <value>Digest-Typ</value>
   </data>
   <data name="Downloaded" xml:space="preserve">
-    <value>Downloaded</value>
+    <value>Erofgelueden</value>
   </data>
   <data name="Email" xml:space="preserve">
-    <value>Email</value>
+    <value>E-Mail</value>
   </data>
   <data name="EnterValidASN" xml:space="preserve">
-    <value>Enter a valid AS number (e.g., "AS15169")!</value>
+    <value>Gitt eng gülteg AS-Nummer an (z. B. "AS15169")!</value>
   </data>
   <data name="EnterValidEntityHandle" xml:space="preserve">
-    <value>Enter a valid entity handle (e.g., "ORG-RIEN1-RIPE")!</value>
+    <value>Gitt e gültegen Entity-Handle an (z. B. "ORG-RIEN1-RIPE")!</value>
   </data>
   <data name="EnterValidIPAddressOrCIDR" xml:space="preserve">
-    <value>Enter a valid IP address or CIDR (e.g., "192.0.2.0/24")!</value>
+    <value>Gitt eng gülteg IP-Adress oder CIDR an (z. B. "192.0.2.0/24")!</value>
   </data>
   <data name="EnterValidTLD" xml:space="preserve">
-    <value>Enter a valid top-level domain (e.g., "de")!</value>
+    <value>Gitt eng gülteg Top-Level-Domain an (z. B. "de")!</value>
   </data>
   <data name="Events" xml:space="preserve">
-    <value>Events</value>
+    <value>Evenementer</value>
   </data>
   <data name="Fax" xml:space="preserve">
     <value>Fax</value>
   </data>
   <data name="FollowReferralToRegistrar" xml:space="preserve">
-    <value>Follow referral to registrar</value>
+    <value>Dem Verweis op de Registrar nogoen</value>
   </data>
   <data name="Handle" xml:space="preserve">
     <value>Handle</value>
   </data>
   <data name="HelpMessage_RDAPBootstrapFiles" xml:space="preserve">
-    <value>The IANA bootstrap files are used to find the RDAP server for a domain, IP address, AS number or entity. They are downloaded with the first query and refreshed automatically once a week.</value>
+    <value>D'IANA-Bootstrap-Dateie gi benotzt, fir den RDAP-Server fir eng Domain, IP-Adress, AS-Nummer oder Entitéit z'ermëttelen. Si ginn bei der éischter Ofro erofgelueden an eemol pro Woch automatesch aktualiséiert.</value>
   </data>
   <data name="HelpMessage_RDAPFollowReferral" xml:space="preserve">
-    <value>For many domains (e.g., .com and .net), the registry only returns basic data and refers to the RDAP server of the registrar for details. If enabled, the RDAP server of the registrar is queried as well.</value>
+    <value>Bei ville Domains (z. B. .com an .net) liwwert d'Registry nëmme Basisdaten a verweist fir Detailer op den RDAP-Server vum Registrar. Wann aktivéiert, gëtt zousätzlech den RDAP-Server vum Registrar ofgefrot.</value>
   </data>
   <data name="KeyTag" xml:space="preserve">
-    <value>Key tag</value>
+    <value>Key-Tag</value>
   </data>
   <data name="LastChecked" xml:space="preserve">
-    <value>Last checked</value>
+    <value>Fir d'lescht gepréift</value>
   </data>
   <data name="Nameservers" xml:space="preserve">
-    <value>Nameservers</value>
+    <value>Nameserver</value>
   </data>
   <data name="Notices" xml:space="preserve">
-    <value>Notices</value>
+    <value>Hiweiser</value>
   </data>
   <data name="ObjectClass" xml:space="preserve">
-    <value>Object class</value>
+    <value>Objetklass</value>
   </data>
   <data name="OpenInWhois" xml:space="preserve">
-    <value>Open in Whois</value>
+    <value>Am Whois opmaachen</value>
   </data>
   <data name="ParentHandle" xml:space="preserve">
-    <value>Parent handle</value>
+    <value>Iwwergeuerdnete Handle</value>
   </data>
   <data name="Phone" xml:space="preserve">
-    <value>Phone</value>
+    <value>Telefon</value>
   </data>
   <data name="Port43" xml:space="preserve">
     <value>Port 43 (Whois)</value>
   </data>
   <data name="PublicIDs" xml:space="preserve">
-    <value>Public IDs</value>
+    <value>Ëffentlech IDen</value>
   </data>
   <data name="Publication" xml:space="preserve">
-    <value>Publication</value>
+    <value>Verëffentlechung</value>
   </data>
   <data name="RDAPBadRequestX" xml:space="preserve">
-    <value>The server could not process the query: {0}</value>
+    <value>De Server konnt d'Ofro net veraarbechten: {0}</value>
   </data>
   <data name="RDAPBootstrapUnavailableX" xml:space="preserve">
-    <value>The IANA bootstrap files could not be downloaded: {0}</value>
+    <value>D'IANA-Bootstrap-Dateie konnten net erofgeluede ginn: {0}</value>
   </data>
   <data name="RDAPHttpErrorX" xml:space="preserve">
-    <value>The server returned an error: {0}</value>
+    <value>De Server huet e Feeler zréckginn: {0}</value>
   </data>
   <data name="RDAPInsecureRedirectX" xml:space="preserve">
-    <value>The server redirected to an insecure URL, which was not followed: {0}</value>
+    <value>De Server huet op eng onsécher URL weidergeleet, där net nogaange gouf: {0}</value>
   </data>
   <data name="RDAPInvalidResponseX" xml:space="preserve">
-    <value>The server returned an invalid response: {0}</value>
+    <value>De Server huet eng ongülteg Äntwert zréckginn: {0}</value>
   </data>
   <data name="RDAPNetworkErrorX" xml:space="preserve">
-    <value>Could not connect to the RDAP server: {0}</value>
+    <value>Verbindung mam RDAP-Server feelgeschloen: {0}</value>
   </data>
   <data name="RDAPNoServerForX" xml:space="preserve">
-    <value>No RDAP server is known for "{0}". The registry may only provide Whois.</value>
+    <value>Fir "{0}" ass keen RDAP-Server bekannt. D'Registry stellt eventuell nëmmen Whois zur Verfügung.</value>
   </data>
   <data name="RDAPNoServerForEntityX" xml:space="preserve">
-    <value>No RDAP server is known for "{0}". Entity handles can only be resolved if they end with a known service provider tag (e.g., "-RIPE" or "-ARIN").</value>
+    <value>Fir "{0}" ass keen RDAP-Server bekannt. Entity-Handles kënnen nëmmen opgeléist ginn, wa se mat der Kennung vun engem bekannten Ubidder ophalen (z. B. "-RIPE" oder "-ARIN").</value>
   </data>
   <data name="RDAPNotFoundX" xml:space="preserve">
-    <value>No data found for "{0}".</value>
+    <value>Fir "{0}" goufe keng Date fonnt.</value>
   </data>
   <data name="RDAPNotImplemented" xml:space="preserve">
-    <value>The server does not support this query.</value>
+    <value>De Server ënnerstëtzt dës Ofro net.</value>
   </data>
   <data name="RDAPRateLimited" xml:space="preserve">
-    <value>The server limits the number of queries. Try again later.</value>
+    <value>De Server limitéiert d'Unzuel vun den Ofroen. Probéiert et méi spéit nach eng Kéier.</value>
   </data>
   <data name="RDAPRateLimitedTryAgainInXSeconds" xml:space="preserve">
-    <value>The server limits the number of queries. Try again in {0} seconds.</value>
+    <value>De Server limitéiert d'Unzuel vun den Ofroen. Probéiert et an {0} Sekonnen nach eng Kéier.</value>
   </data>
   <data name="RDAPReferralFailedX" xml:space="preserve">
-    <value>The RDAP server of the registrar could not be queried: {0}</value>
+    <value>Den RDAP-Server vum Registrar konnt net ofgefrot ginn: {0}</value>
   </data>
   <data name="RDAPTooManyRedirects" xml:space="preserve">
-    <value>Too many redirects.</value>
+    <value>Ze vill Weiderleedungen.</value>
   </data>
   <data name="Range" xml:space="preserve">
-    <value>Range</value>
+    <value>Beräich</value>
   </data>
   <data name="RawJSON" xml:space="preserve">
     <value>Raw JSON</value>
@@ -4348,164 +4368,164 @@ Cloudflare späichert méiglecherweis är IP-Adress an Netzwierkinformatiounen. 
     <value>Registry</value>
   </data>
   <data name="Roles" xml:space="preserve">
-    <value>Roles</value>
+    <value>Rollen</value>
   </data>
   <data name="Size" xml:space="preserve">
-    <value>Size</value>
+    <value>Gréisst</value>
   </data>
   <data name="UpdateNow" xml:space="preserve">
-    <value>Update now</value>
+    <value>Elo aktualiséieren</value>
   </data>
   <data name="RDAPReferralInsecureX" xml:space="preserve">
-    <value>The referral to the RDAP server of the registrar was not followed, because it does not use a secure connection (HTTPS): {0}</value>
+    <value>Dem Verweis op den RDAP-Server vum Registrar gouf net nogaangen, well en keng sécher Verbindung (HTTPS) benotzt: {0}</value>
   </data>
   <data name="RDAPReferralPrivateAddressX" xml:space="preserve">
-    <value>The referral to the RDAP server of the registrar was not followed, because it points to a local or private address: {0}</value>
+    <value>Dem Verweis op den RDAP-Server vum Registrar gouf net nogaangen, well en op eng lokal oder privat Adress weist: {0}</value>
   </data>
   <data name="DomainCannotBeQueriedViaRDAPTryWhois" xml:space="preserve">
-    <value>This domain cannot be queried via RDAP. Try Whois instead.</value>
+    <value>Dës Domain kann net iwwer RDAP ofgefrot ginn. Probéiert et amplaz mat Whois.</value>
   </data>
   <data name="DeleteEntries" xml:space="preserve">
-    <value>Delete entries</value>
+    <value>Entréeë läschen</value>
   </data>
   <data name="DeleteHostsFileEntriesMessage" xml:space="preserve">
-    <value>The selected entries are permanently deleted:
+    <value>Déi ausgewielt Entréeë ginn endgülteg geläscht:
 
 {0}</value>
   </data>
   <data name="EditEntriesX" xml:space="preserve">
-    <value>Edit entries ({0})</value>
+    <value>Entréeë beaarbechten ({0})</value>
   </data>
   <data name="EditEntriesDots" xml:space="preserve">
-    <value>Edit entries...</value>
+    <value>Entréeë beaarbechten...</value>
   </data>
   <data name="MultipleValues" xml:space="preserve">
-    <value>Multiple values</value>
+    <value>Méi Wäerter</value>
   </data>
   <data name="DeleteEntriesX" xml:space="preserve">
-    <value>Delete entries ({0})</value>
+    <value>Entréeë läschen ({0})</value>
   </data>
   <data name="CopyEntry" xml:space="preserve">
-    <value>Copy entry</value>
+    <value>Entrée kopéieren</value>
   </data>
   <data name="CopyRule" xml:space="preserve">
-    <value>Copy rule</value>
+    <value>Reegel kopéieren</value>
   </data>
   <data name="DeleteFirewallRulesMessage" xml:space="preserve">
-    <value>The selected firewall rules are permanently deleted:
+    <value>Déi ausgewielt Firewall-Reegele ginn endgülteg geläscht:
 
 {0}</value>
   </data>
   <data name="DeleteRules" xml:space="preserve">
-    <value>Delete rules</value>
+    <value>Reegelen läschen</value>
   </data>
   <data name="DeleteRulesX" xml:space="preserve">
-    <value>Delete rules ({0})</value>
+    <value>Reegelen läschen ({0})</value>
   </data>
   <data name="RDAPQueryType_Auto" xml:space="preserve">
     <value>Auto</value>
   </data>
   <data name="EnterValidRDAPQuery" xml:space="preserve">
-    <value>Enter a valid domain, IP address, AS number or entity handle!</value>
+    <value>Gitt eng gülteg Domain, IP-Adress, AS-Nummer oder e gültegen Entity-Handle an!</value>
   </data>
   <data name="RDAPTimeoutAfterXSeconds" xml:space="preserve">
-    <value>The RDAP server did not respond within {0} seconds.</value>
+    <value>Den RDAP-Server huet net bannent {0} Sekonnen geäntwert.</value>
   </data>
   <data name="RDAPQueryType_Nameserver" xml:space="preserve">
     <value>Nameserver</value>
   </data>
   <data name="EnterValidNameserver" xml:space="preserve">
-    <value>Enter a valid nameserver (e.g., "ns1.example.com")!</value>
+    <value>Gitt e gültegen Nameserver an (z. B. "ns1.example.com")!</value>
   </data>
   <data name="ASNumbers" xml:space="preserve">
-    <value>AS numbers</value>
+    <value>AS-Nummeren</value>
   </data>
   <data name="RDAPXIsNotARegisteredDomainShowingY" xml:space="preserve">
-    <value>"{0}" is not a registered domain, showing the registration data of "{1}".</value>
+    <value>"{0}" ass keng registréiert Domain, d'Registréierungsdate vun "{1}" ginn ugewisen.</value>
   </data>
   <data name="Resource_PublicSuffixList_Description" xml:space="preserve">
-    <value>List of public suffixes (e.g. "co.uk") from publicsuffix.org (MPL-2.0), which is used to get the registered domain of a hostname for RDAP queries.</value>
+    <value>Lëscht vu Public Suffixes (z. B. "co.uk") vu publicsuffix.org (MPL-2.0), déi benotzt gëtt, fir déi registréiert Domain vun engem Hostnumm fir RDAP-Ofroen z'ermëttelen.</value>
   </data>
   <data name="ProfileXNotFound" xml:space="preserve">
-    <value>Profile "{0}" not found!</value>
+    <value>Profil "{0}" net fonnt!</value>
   </data>
   <data name="SeveralProfilesAreNamedXSelectOne" xml:space="preserve">
-    <value>Several profiles are named "{0}", select one!</value>
+    <value>Méi Profiler heeschen "{0}", wielt een aus!</value>
   </data>
   <data name="EnterACommand" xml:space="preserve">
-    <value>Enter a command!</value>
+    <value>Gitt e Befeel an!</value>
   </data>
   <data name="UnknownCommandX" xml:space="preserve">
-    <value>Unknown command "{0}"!</value>
+    <value>Onbekannte Befeel "{0}"!</value>
   </data>
   <data name="CommandXDoesNotAcceptArguments" xml:space="preserve">
-    <value>The command "{0}" does not accept arguments!</value>
+    <value>De Befeel "{0}" akzeptéiert keng Argumenter!</value>
   </data>
   <data name="CommandXDoesNotSupportProfiles" xml:space="preserve">
-    <value>The command "{0}" does not support profiles!</value>
+    <value>De Befeel "{0}" ënnerstëtzt keng Profiler!</value>
   </data>
   <data name="EnterTheNameOfAProfileAfterAt" xml:space="preserve">
-    <value>Enter the name of a profile after "@"!</value>
+    <value>Gitt nom "@" den Numm vun engem Profil an!</value>
   </data>
   <data name="UnknownArgumentX" xml:space="preserve">
-    <value>Unknown argument "{0}"!</value>
+    <value>Onbekannt Argument "{0}"!</value>
   </data>
   <data name="RunCommand" xml:space="preserve">
-    <value>Run command</value>
+    <value>Befeel ausféieren</value>
   </data>
   <data name="Recent" xml:space="preserve">
-    <value>Recent</value>
+    <value>Fir d'lescht benotzt</value>
   </data>
   <data name="EnterSubnetmaskOrCIDRBetweenXAndY" xml:space="preserve">
-    <value>Enter a subnet mask or CIDR between /{0} and /{1}!</value>
+    <value>Gitt eng Subnetmask oder CIDR tëscht /{0} an /{1} an!</value>
   </data>
   <data name="BringWindowToForegroundAndOpenRunCommand" xml:space="preserve">
-    <value>Bring window to foreground and open the run command</value>
+    <value>Fënster an de Virdergrond bréngen an "Befeel ausféieren" opmaachen</value>
   </data>
   <data name="Commands" xml:space="preserve">
-    <value>Commands</value>
+    <value>Befeeler</value>
   </data>
   <data name="Clipboard" xml:space="preserve">
-    <value>Clipboard</value>
+    <value>Tëschenoflag</value>
   </data>
   <data name="Examples" xml:space="preserve">
-    <value>Examples</value>
+    <value>Beispiller</value>
   </data>
   <data name="Select" xml:space="preserve">
-    <value>Select</value>
+    <value>Auswielen</value>
   </data>
   <data name="Complete" xml:space="preserve">
-    <value>Complete</value>
+    <value>Vervollstännegen</value>
   </data>
   <data name="Run" xml:space="preserve">
-    <value>Run</value>
+    <value>Ausféieren</value>
   </data>
   <data name="RunAndKeepOpen" xml:space="preserve">
-    <value>Run and keep open</value>
+    <value>Ausféieren an op loossen</value>
   </data>
   <data name="FillInWithoutStarting" xml:space="preserve">
-    <value>Fill in without starting</value>
+    <value>Aféieren ouni ze starten</value>
   </data>
   <data name="RemoveFromHistory" xml:space="preserve">
-    <value>Remove from history</value>
+    <value>Aus dem Verlaf ewechhuelen</value>
   </data>
   <data name="SuggestTheClipboardAsTarget" xml:space="preserve">
-    <value>Suggest the clipboard content (e.g. an IP address) as target</value>
+    <value>Inhalt vun der Tëschenoflag (z. B. eng IP-Adress) als Zil virschloen</value>
   </data>
   <data name="ShowKeyHints" xml:space="preserve">
-    <value>Show key hints</value>
+    <value>Tastekombinatiouns-Hiweiser uweisen</value>
   </data>
   <data name="CtrlShiftP" xml:space="preserve">
-    <value>Ctrl+Shift+P</value>
+    <value>Strg+Shift+P</value>
   </data>
   <data name="CtrlEnter" xml:space="preserve">
-    <value>Ctrl+Enter</value>
+    <value>Strg+Enter</value>
   </data>
   <data name="ShiftEnter" xml:space="preserve">
     <value>Shift+Enter</value>
   </data>
   <data name="ShiftDel" xml:space="preserve">
-    <value>Shift+Del</value>
+    <value>Shift+Entf</value>
   </data>
   <data name="KeyEnter" xml:space="preserve">
     <value>Enter</value>
@@ -4517,379 +4537,379 @@ Cloudflare späichert méiglecherweis är IP-Adress an Netzwierkinformatiounen. 
     <value>Esc</value>
   </data>
   <data name="RunCommandWatermark1" xml:space="preserve">
-    <value>It's always DNS. Until it's not.</value>
+    <value>Et ass ëmmer DNS. Bis et net DNS ass.</value>
   </data>
   <data name="RunCommandWatermark2" xml:space="preserve">
-    <value>Got an IP address? Drop it here...</value>
+    <value>IP-Adress zur Hand? Einfach hei aginn...</value>
   </data>
   <data name="RunCommandWatermark3" xml:space="preserve">
-    <value>Your whole network, one command away...</value>
+    <value>Däi ganzt Netzwierk, just ee Befeel ewech...</value>
   </data>
   <data name="RunCommandWatermark4" xml:space="preserve">
-    <value>Every tool, one line away...</value>
+    <value>All Tool, just eng Zeil ewech...</value>
   </data>
   <data name="RunCommandWatermark5" xml:space="preserve">
-    <value>Something down? Let's investigate...</value>
+    <value>Eppes down? Loosse mer et erausfannen...</value>
   </data>
   <data name="RunCommandWatermark6" xml:space="preserve">
-    <value>Is it DNS? It's always DNS...</value>
+    <value>Ass et DNS? Et ass ëmmer DNS...</value>
   </data>
   <data name="RunCommandWatermark7" xml:space="preserve">
-    <value>Have you tried pinging it?</value>
+    <value>Scho probéiert, et ze pingen?</value>
   </data>
   <data name="RunCommandWatermark8" xml:space="preserve">
-    <value>Packets in, answers out...</value>
+    <value>Päck eran, Äntwerten eraus...</value>
   </data>
   <data name="RunCommandWatermark9" xml:space="preserve">
-    <value>Ready when your network isn't...</value>
+    <value>Prett, wann d'Netzwierk et net ass...</value>
   </data>
   <data name="RunCommandWatermark10" xml:space="preserve">
-    <value>Before you reboot it, ping it...</value>
+    <value>Éischt pingen, dann nei starten...</value>
   </data>
   <data name="RunCommandWatermark11" xml:space="preserve">
-    <value>Ping it, trace it, fix it...</value>
+    <value>Pingen, tracen, flécken...</value>
   </data>
   <data name="RunCommandWatermark12" xml:space="preserve">
-    <value>Is it up? Let's find out...</value>
+    <value>Ass et erreechbar? Loosse mer et erausfannen...</value>
   </data>
   <data name="RunCommandWatermark13" xml:space="preserve">
-    <value>Need to connect? Just type the host...</value>
+    <value>Verbannen? Einfach den Host aginn...</value>
   </data>
   <data name="RunCommandWatermark14" xml:space="preserve">
-    <value>It's not the network. Probably...</value>
+    <value>Et läit net um Netzwierk. Wahrscheinlech...</value>
   </data>
   <data name="RunCommandWatermark15" xml:space="preserve">
-    <value>Blame the firewall later, ping first...</value>
+    <value>Éischt pingen, dann der Firewall d'Schold ginn...</value>
   </data>
   <data name="RunCommandWatermark16" xml:space="preserve">
-    <value>Works on my machine? Let's check yours...</value>
+    <value>Op mengem Rechner geet et. Op dengem och?</value>
   </data>
   <data name="RunCommandWatermark17" xml:space="preserve">
-    <value>Somewhere between here and there, a packet got lost...</value>
+    <value>Iergendwou tëscht hei an do ass e Paket verluer gaangen...</value>
   </data>
   <data name="RunCommandWatermark18" xml:space="preserve">
-    <value>Ping first, panic later...</value>
+    <value>Éischt pingen, dann a Panik geroden...</value>
   </data>
   <data name="PortProfile" xml:space="preserve">
-    <value>Port profile</value>
+    <value>Port-Profil</value>
   </data>
   <data name="ScanManyIPAddressesMessage" xml:space="preserve">
-    <value>{0} IP addresses will be scanned. This can take a long time and needs a lot of memory.
+    <value>Et ginn {0} IP-Adresse gescannt. Dat kann laang daueren a brauch vill Aarbechtsspäicher.
 
-Do you want to start the scan?</value>
+Wëllt Dir de Scan starten?</value>
   </data>
   <data name="ScanTooManyIPAddressesMessage" xml:space="preserve">
-    <value>{0} IP addresses cannot be scanned at once (maximum {1}). Split the input into smaller ranges.</value>
+    <value>{0} IP-Adresse kënnen net op eemol gescannt ginn (maximal {1}). Deelt d'Agab a méi kleng Beräicher op.</value>
   </data>
   <data name="ScanManyPortsMessage" xml:space="preserve">
-    <value>{0} ports will be scanned ({1} hosts × {2} ports). This can take a long time and needs a lot of memory.
+    <value>Et ginn {0} Ports gescannt ({1} Hosts × {2} Ports). Dat kann laang daueren a brauch vill Aarbechtsspäicher.
 
-Do you want to start the scan?</value>
+Wëllt Dir de Scan starten?</value>
   </data>
   <data name="ScanTooManyPortsMessage" xml:space="preserve">
-    <value>{0} ports cannot be scanned at once ({1} hosts × {2} ports, maximum {3}). Split the input into fewer hosts or ports.</value>
+    <value>{0} Ports kënnen net op eemol gescannt ginn ({1} Hosts × {2} Ports, maximal {3}). Deelt d'Agab op manner Hosts oder Ports op.</value>
   </data>
   <data name="RunCommandWatermark19" xml:space="preserve">
-    <value>Can you reach it, or just ping it?</value>
+    <value>Erreechbar oder just pingbar?</value>
   </data>
   <data name="RunCommandWatermark20" xml:space="preserve">
-    <value>The network is down. Your coffee isn't.</value>
+    <value>D'Netzwierk ass down. De Kaffi net.</value>
   </data>
   <data name="RunCommandWatermark21" xml:space="preserve">
-    <value>Every timeout has a story.</value>
+    <value>All Timeout huet seng Geschicht.</value>
   </data>
   <data name="RunCommandWatermark22" xml:space="preserve">
-    <value>Your network tools, at your fingertips.</value>
+    <value>Deng Netzwierktools direkt zur Hand.</value>
   </data>
   <data name="RunCommandWatermark23" xml:space="preserve">
-    <value>No route to sanity.</value>
+    <value>Keng Route zum gesonde Mënscheverstand.</value>
   </data>
   <data name="RunCommandWatermark24" xml:space="preserve">
-    <value>The firewall says no.</value>
+    <value>D'Firewall seet Nee.</value>
   </data>
   <data name="RunCommandWatermark25" xml:space="preserve">
-    <value>One command closer to "it's working".</value>
+    <value>Ee Befeel méi no un "Et geet erëm".</value>
   </data>
   <data name="RunCommandWatermark26" xml:space="preserve">
-    <value>Commands are faster than mouse adventures.</value>
+    <value>Befeeler si méi séier wéi Maus-Expeditiounen.</value>
   </data>
   <data name="RunCommandWatermark27" xml:space="preserve">
-    <value>Packets don't lie. Monitoring sometimes does.</value>
+    <value>Päck léien net. Monitoring heiansdo schonn.</value>
   </data>
   <data name="RunCommandWatermark28" xml:space="preserve">
-    <value>First, establish whether it's actually broken.</value>
+    <value>Éischt emol préiwen, ob et wierklech futti ass.</value>
   </data>
   <data name="RunCommandWatermark29" xml:space="preserve">
-    <value>It's not a bug. It's packet loss.</value>
+    <value>Kee Bug. Paketverloscht.</value>
   </data>
   <data name="RunCommandWatermark30" xml:space="preserve">
-    <value>There is no cloud. Just someone else's network.</value>
+    <value>Et gëtt keng Cloud. Just d'Netzwierk vun engem aneren.</value>
   </data>
   <data name="RunCommandWatermark31" xml:space="preserve">
-    <value>It's a feature. Probably.</value>
+    <value>Dat ass e Feature. Wahrscheinlech.</value>
   </data>
   <data name="RunCommandWatermark32" xml:space="preserve">
-    <value>Trust, but verify with ping.</value>
+    <value>Vertrauen ass gutt, Pingen ass besser.</value>
   </data>
   <data name="RunCommandWatermark33" xml:space="preserve">
-    <value>The packets know what they did.</value>
+    <value>D'Päck wëssen, wat se gemaach hunn.</value>
   </data>
   <data name="RunCommandWatermark34" xml:space="preserve">
-    <value>Have you checked the obvious?</value>
+    <value>Schonn dat Offensichtlecht gepréift?</value>
   </data>
   <data name="RunCommandWatermark35" xml:space="preserve">
-    <value>If it resolves, it exists. If it doesn't, clear the cache.</value>
+    <value>Wann et opgeléist gëtt, gëtt et et. Wann net: Cache eidel maachen.</value>
   </data>
   <data name="Rescan" xml:space="preserve">
-    <value>Rescan</value>
+    <value>Nach eng Kéier scannen</value>
   </data>
   <data name="RescanHost" xml:space="preserve">
-    <value>Rescan host</value>
+    <value>Host nach eng Kéier scannen</value>
   </data>
   <data name="XClosed" xml:space="preserve">
-    <value>{0} Closed</value>
+    <value>{0} Zou</value>
   </data>
   <data name="XDown" xml:space="preserve">
-    <value>{0} Down</value>
+    <value>{0} Net erreechbar</value>
   </data>
   <data name="XOpen" xml:space="preserve">
-    <value>{0} Open</value>
+    <value>{0} Op</value>
   </data>
   <data name="XPaused" xml:space="preserve">
-    <value>{0} Paused</value>
+    <value>{0} Pauséiert</value>
   </data>
   <data name="XUp" xml:space="preserve">
-    <value>{0} Up</value>
+    <value>{0} Erreechbar</value>
   </data>
   <data name="XTimedOut" xml:space="preserve">
-    <value>{0} Timed out</value>
+    <value>{0} Zäitiwwerschreidung</value>
   </data>
   <data name="HelpMessage_ScanForNetBIOS" xml:space="preserve">
-    <value>Only IPv4 addresses are scanned for NetBIOS, NetBIOS doesn't exist over IPv6.</value>
+    <value>Et ginn nëmmen IPv4-Adressen op NetBIOS gescannt, well et NetBIOS iwwer IPv6 net gëtt.</value>
   </data>
   <data name="AdjustThreadsAutomatically" xml:space="preserve">
-    <value>Adjust threads automatically</value>
+    <value>Threads automatesch upassen</value>
   </data>
   <data name="HelpMessage_AdjustThreadsAutomatically" xml:space="preserve">
-    <value>Adjusts the number of hosts and ports scanned at the same time to the scan: up to 512 connections at the same time, at most 128 hosts and 128 ports per host (e.g. 4 hosts with 1-1024, 128 hosts with one port). Disable it to set the threads yourself, e.g. to slow down a scan.</value>
+    <value>Passt d'Unzuel vun de gläichzäiteg gescannten Hosts a Ports un de Scan un: bis zu 512 gläichzäiteg Verbindungen, maximal 128 Hosts an 128 Ports pro Host (z. B. 4 Hosts mat 1-1024, 128 Hosts mat engem Port). Deaktivéiert dës Optioun, fir d'Threads selwer festzeleeën, z. B. fir e Scan ze verlangsamen.</value>
   </data>
   <data name="HelpMessage_PortScannerMaxThreads" xml:space="preserve">
-    <value>Host threads × port threads can be at most 8,192 connections at the same time (every connection uses a local port, this is half of them). Many connections at the same time may be blocked by a firewall or overload small routers.</value>
+    <value>Host-Threads × Port-Threads kënne maximal 8.192 gläichzäiteg Verbindunge sinn (all Verbindung benotzt e lokale Port, dat ass d'Halschent dovun). Vill gläichzäiteg Verbindunge kënne vun enger Firewall blockéiert ginn oder kleng Router iwwerlaaschten.</value>
   </data>
   <data name="EnterValidPortsOrPortProfiles" xml:space="preserve">
-    <value>Enter valid ports, port ranges (1 - 65535) and/or port profiles!</value>
+    <value>Gitt gülteg Ports, Port-Beräicher (1 - 65535) an/oder Port-Profiler an!</value>
   </data>
   <data name="ErrorMessage_PingMonitorPortProfileNameInvalid" xml:space="preserve">
-    <value>The name must not be a port (e.g. 443 or 443/tcp).</value>
+    <value>Den Numm dierf kee Port sinn (z. B. 443 oder 443/tcp).</value>
   </data>
   <data name="ErrorMessage_PortProfileNameInvalid" xml:space="preserve">
-    <value>The name must not contain ";" and must not be a port or port range.</value>
+    <value>Den Numm dierf keen ";" enthalen an dierf kee Port oder Port-Beräich sinn.</value>
   </data>
   <data name="PortProfileOfProfileNotFoundMessage" xml:space="preserve">
-    <value>A port profile of this profile or its group was not found, the ports saved with the profile or group are used. Port profiles are saved in the settings and the profile or group refers to them by an internal ID - if the profile file was shared from another computer, create the port profile and then select it in the profile or group again (edit it).</value>
+    <value>E Port-Profil vun dësem Profil oder senger Grupp gouf net fonnt, et ginn d'Ports benotzt, déi am Profil oder an der Grupp gespäichert sinn. Port-Profiler ginn an den Astellunge gespäichert an de Profil oder d'Grupp verweist iwwer eng intern ID dorop - wann d'Profildatei vun engem anere Computer iwwerholl gouf, erstellt d'Port-Profil a wielt et duerno am Profil oder an der Grupp nach eng Kéier aus (beaarbechten).</value>
   </data>
   <data name="PingHostsBeforeScan" xml:space="preserve">
-    <value>Ping hosts before the scan</value>
+    <value>Hosts virum Scan upingen</value>
   </data>
   <data name="HelpMessage_PingHostsBeforeScan" xml:space="preserve">
-    <value>Only hosts that answer a ping (ICMP echo, with the attempts, timeout and buffer below) are scanned. Faster for ranges with many unused IP addresses. Hosts that block ICMP (e.g. Windows with the firewall enabled) are not scanned.</value>
+    <value>Nëmmen Hosts, déi op e Ping äntweren (ICMP-Echo, mat de Versich, dem Timeout an dem Buffer hei ënnen), ginn gescannt. Méi séier fir Beräicher mat ville net benotzten IP-Adressen. Hosts, déi ICMP blockéieren (z. B. Windows mat aktivéierter Firewall), ginn net gescannt.</value>
   </data>
   <data name="XHostsDidNotAnswerThePingAndWereNotScanned" xml:space="preserve">
-    <value>{0} host(s) did not answer the ping and were not scanned.</value>
+    <value>{0} Host(s) hunn net op de Ping geäntwert a goufen net gescannt.</value>
   </data>
   <data name="EnterValidDNSServersOrDNSServerProfiles" xml:space="preserve">
-    <value>Enter valid DNS servers (IP address or hostname, optional port) and/or names of DNS servers!</value>
+    <value>Gitt gülteg DNS-Server (IP-Adress oder Hostnumm, optional Port) an/oder Nimm vun DNS-Serveren an!</value>
   </data>
   <data name="ErrorMessage_NameMustNotContainSemicolon" xml:space="preserve">
-    <value>The name must not contain ";".</value>
+    <value>Den Numm dierf keen ";" enthalen.</value>
   </data>
   <data name="DNSServerOfProfileNotFoundMessage" xml:space="preserve">
-    <value>A DNS server of this profile or its group was not found, the DNS servers saved with the profile or group are used. DNS servers are saved in the settings and the profile or group refers to them by an internal ID - if the profile file was shared from another computer, create the DNS server and then select it in the profile or group again (edit it).</value>
+    <value>En DNS-Server vun dësem Profil oder senger Grupp gouf net fonnt, et ginn d'DNS-Server benotzt, déi am Profil oder an der Grupp gespäichert sinn. DNS-Server ginn an den Astellunge gespäichert an de Profil oder d'Grupp verweist iwwer eng intern ID dorop - wann d'Profildatei vun engem anere Computer iwwerholl gouf, erstellt den DNS-Server a wielt en duerno am Profil oder an der Grupp nach eng Kéier aus (beaarbechten).</value>
   </data>
   <data name="ApplicationName_Firewall" xml:space="preserve">
     <value>Firewall</value>
   </data>
   <data name="PTRRequiresIPAddressX" xml:space="preserve">
-    <value>PTR records can only be looked up for IP addresses, "{0}" is skipped.</value>
+    <value>PTR-Entréeë kënnen nëmme fir IP-Adressen ofgefrot ginn, "{0}" gëtt iwwersprongen.</value>
   </data>
   <data name="ErrorMessage_PTRRequiresIPAddresses" xml:space="preserve">
-    <value>PTR records can only be looked up for IP addresses.</value>
+    <value>PTR-Entréeë kënnen nëmme fir IP-Adressen ofgefrot ginn.</value>
   </data>
   <data name="UpDetectedByX" xml:space="preserve">
-    <value>Up (detected by {0})</value>
+    <value>Erreechbar (erkannt iwwer {0})</value>
   </data>
   <data name="TCP" xml:space="preserve">
     <value>TCP</value>
   </data>
   <data name="PingHosts" xml:space="preserve">
-    <value>Ping hosts</value>
+    <value>Hosts upingen</value>
   </data>
   <data name="HelpMessage_PingHosts" xml:space="preserve">
-    <value>Send a ping (ICMP echo request) to every host. Disable it if ICMP is blocked or rate limited in the network, the scan is faster then. Hosts that only answer the ping are not found without it.</value>
+    <value>E Ping (ICMP-Echo-Ufro) un all Host schécken. Deaktivéiert dës Optioun, wann ICMP am Netzwierk blockéiert oder limitéiert ass, de Scan ass dann méi séier. Hosts, déi nëmmen op de Ping äntweren, ginn ouni dës Optioun net fonnt.</value>
   </data>
   <data name="PingIsDisabled" xml:space="preserve">
-    <value>Ping is disabled!</value>
+    <value>Ping ass deaktivéiert!</value>
   </data>
   <data name="EnableAtLeastOneProbeToFindHostsMessage" xml:space="preserve">
-    <value>Enable at least one of ping, port scan, NetBIOS or SNMP in the settings. A host is only found if it answers one of them.</value>
+    <value>Aktivéiert an den Astellunge mindestens eng vun dësen Optiounen: Ping, Port-Scan, NetBIOS oder SNMP. En Host gëtt nëmme fonnt, wann en op eng dovun äntwert.</value>
   </data>
   <data name="ARPNDP" xml:space="preserve">
     <value>ARP / NDP</value>
   </data>
   <data name="FindHostsInTheLocalSubnet" xml:space="preserve">
-    <value>Find hosts in the local subnet</value>
+    <value>Hosts am lokale Subnet sichen</value>
   </data>
   <data name="HelpMessage_FindHostsInTheLocalSubnet" xml:space="preserve">
-    <value>Find hosts in a local subnet that don't answer the ping, a port or NetBIOS (e.g. a firewall drops everything) by their entry in the neighbor table (ARP / NDP). To reach a host in a local subnet, Windows has to resolve its MAC address first, and a host answers this request even if its firewall drops everything else. No additional packets are sent, except to check an entry from earlier traffic again. Hosts behind a router can't be found this way. Only decides if a host is up - the MAC address and vendor are shown with "Resolve MAC address and vendor".</value>
+    <value>Hosts an engem lokale Subnet, déi net op de Ping, e Port oder NetBIOS äntweren (z. B. well eng Firewall alles blockéiert), iwwer hiren Entrée an der Neighbor-Tabell (ARP / NDP) fannen. Fir en Host an engem lokale Subnet z'erreechen, muss Windows fir d'éischt seng MAC-Adress opléisen, an en Host äntwert op dës Ufro, och wann seng Firewall alles anescht blockéiert. Et gi keng zousätzlech Päck geschéckt, ausser fir en Entrée vu fréieren Datentrafic nach eng Kéier ze préiwen. Hosts hannert engem Router kënnen esou net fonnt ginn. Entscheet nëmmen, ob en Host erreechbar ass - d'MAC-Adress an den Hiersteller ginn mat "MAC-Adress an Hiersteller opléisen" ugewisen.</value>
   </data>
   <data name="DetectLocalSubnet" xml:space="preserve">
-    <value>Detect local subnet</value>
+    <value>Lokaalt Subnet erkennen</value>
   </data>
   <data name="SubnetOfNetworkInterface" xml:space="preserve">
-    <value>Subnet of network interface</value>
+    <value>Subnet vun engem Netzwierkinterface</value>
   </data>
   <data name="AllLocalSubnets" xml:space="preserve">
-    <value>All local subnets</value>
+    <value>All lokal Subnetter</value>
   </data>
   <data name="GuessTheOperatingSystemFromTheTTL" xml:space="preserve">
-    <value>Guess the operating system from the TTL</value>
+    <value>Betribssystem anhand vun der TTL roden</value>
   </data>
   <data name="HelpMessage_GuessTheOperatingSystemFromTheTTL" xml:space="preserve">
-    <value>Guess the operating system from the TTL of the ping reply: every operating system starts with a typical TTL, 64 (Linux, Unix, macOS, Android, iOS), 128 (Windows) or 255 (network devices like routers, switches and printers), and every router on the way reduces it by one. No additional packets are sent. It's a hint, not a detection: the TTL can be changed on the host, NAT and VPN can change it. Not available for IPv6 (the ping reply has no TTL).</value>
+    <value>D'Betribssystem anhand vun der TTL vun der Ping-Äntwert roden: all Betribssystem fänkt mat enger typescher TTL un, 64 (Linux, Unix, macOS, Android, iOS), 128 (Windows) oder 255 (Netzwierkapparater wéi Router, Switchen an Drécker), an all Router um Wee reduzéiert se ëm eent. Et gi keng zousätzlech Päck geschéckt. Et ass en Hiweis, keng Erkennung: d'TTL kann um Host geännert ginn, an NAT a VPN kënnen se veränneren. Net verfügbar fir IPv6 (d'Ping-Äntwert huet keng TTL).</value>
   </data>
   <data name="OSGuess" xml:space="preserve">
-    <value>OS (guess)</value>
+    <value>Betribssystem (Vermutung)</value>
   </data>
   <data name="LinuxUnix" xml:space="preserve">
     <value>Linux / Unix</value>
   </data>
   <data name="NetworkDevice" xml:space="preserve">
-    <value>Network device</value>
+    <value>Netzwierkapparat</value>
   </data>
   <data name="Windows" xml:space="preserve">
     <value>Windows</value>
   </data>
   <data name="OSGuessBasedOnTheTTLXHops" xml:space="preserve">
-    <value>Based on the TTL of the ping reply ({0} hops)</value>
+    <value>Baséiert op der TTL vun der Ping-Äntwert ({0} Hops)</value>
   </data>
   <data name="ThisComputer" xml:space="preserve">
-    <value>This computer</value>
+    <value>Dëse Computer</value>
   </data>
   <data name="MDNS" xml:space="preserve">
     <value>mDNS</value>
   </data>
   <data name="ResolveMDNSHostname" xml:space="preserve">
-    <value>Resolve mDNS hostname</value>
+    <value>mDNS-Hostnumm opléisen</value>
   </data>
   <data name="HelpMessage_ResolveMDNSHostname" xml:space="preserve">
-    <value>Resolve the mDNS hostname (e.g. macbook.local) of every reachable host with a reverse lookup sent to UDP port 5353 of the host. Answered by Apple devices, Linux (Avahi), Android, printers and many IoT devices, usually only in the local subnet. Used as hostname if there is no DNS hostname.</value>
+    <value>Den mDNS-Hostnumm (z. B. macbook.local) vun all erreechbaren Host mat engem Reverse-Lookup opléisen, deen un den UDP-Port 5353 vum Host geschéckt gëtt. Gëtt vun Apple-Apparater, Linux (Avahi), Android, Drécker a ville IoT-Apparater beäntwert, normalerweis nëmmen am lokale Subnet. Gëtt als Hostnumm benotzt, wann et keen DNS-Hostnumm gëtt.</value>
   </data>
   <data name="SNMPName" xml:space="preserve">
-    <value>SNMP name</value>
+    <value>SNMP-Numm</value>
   </data>
   <data name="ReadTheSNMPSystemInformation" xml:space="preserve">
-    <value>Read the SNMP system information</value>
+    <value>SNMP-Systeminformatioune liesen</value>
   </data>
   <data name="HelpMessage_ReadTheSNMPSystemInformation" xml:space="preserve">
-    <value>Read the name, description and location (sysName, sysDescr, sysLocation) of every IP address with an SNMP v1 / v2c request to UDP port 161, sent with the other probes. A host that answers is shown as up (detected by SNMP), also if it doesn't answer the ping, a port or NetBIOS. A host with another community usually doesn't answer (timeout). Many intrusion detection systems report requests with common communities.</value>
+    <value>Den Numm, d'Beschreiwung an de Standuert (sysName, sysDescr, sysLocation) vun all IP-Adress mat enger SNMP-v1-/v2c-Ufro un den UDP-Port 161 liesen, déi zesumme mat den anere Probes geschéckt gëtt. En Host, deen äntwert, gëtt als erreechbar ugewisen (vu SNMP erkannt), och wann en net op de Ping, e Port oder NetBIOS äntwert. En Host mat enger anerer Community äntwert normalerweis net (Timeout). Vill Intrusion-Detection-Systemer mellen Ufroe mat gängege Communityen.</value>
   </data>
   <data name="WarnMessage_SNMPCommunity" xml:space="preserve">
-    <value>The community is saved as plain text in the settings file (not encrypted). Use a read-only community (e.g. public), not one with write access.</value>
+    <value>D'Community gëtt als Kloertext an der Astellungsdatei gespäichert (net verschlësselt). Benotzt eng schreifgeschützt Community (z. B. public), keng mat Schreifzougang.</value>
   </data>
   <data name="HelpMessage_ResolveMACAddressAndVendor" xml:space="preserve">
-    <value>Show the MAC address and vendor of every found host: read from the neighbor table (ARP / NDP) for hosts in a local subnet, otherwise from the NetBIOS answer (if NetBIOS is enabled). Doesn't find hosts - a host that doesn't answer the ping, a port or NetBIOS is only found with "Find hosts in the local subnet".</value>
+    <value>D'MAC-Adress an den Hiersteller vun all fonnten Host uweisen: fir Hosts an engem lokale Subnet aus der Neighbor-Tabell (ARP / NDP) gelies, soss aus der NetBIOS-Äntwert (wann NetBIOS aktivéiert ass). Fënnt keng Hosts - en Host, deen net op de Ping, e Port oder NetBIOS äntwert, gëtt nëmme mat "Hosts am lokale Subnet sichen" fonnt.</value>
   </data>
   <data name="StatusCode" xml:space="preserve">
-    <value>Status code</value>
+    <value>Statuscode</value>
   </data>
   <data name="Title" xml:space="preserve">
-    <value>Title</value>
+    <value>Titel</value>
   </data>
   <data name="Web" xml:space="preserve">
     <value>Web</value>
   </data>
   <data name="Hostnames" xml:space="preserve">
-    <value>Hostnames</value>
+    <value>Hostnimm</value>
   </data>
   <data name="XPoweredBy" xml:space="preserve">
     <value>X-Powered-By</value>
   </data>
   <data name="SNMPLocation" xml:space="preserve">
-    <value>Location</value>
+    <value>Standuert</value>
     <comment>Physical location of a device (SNMP sysLocation, e.g. "Server room"), not the location of a file or folder.</comment>
   </data>
   <data name="HostnameResolutionIsDisabled" xml:space="preserve">
-    <value>Hostname resolution is disabled!</value>
+    <value>D'Hostnummopléisung ass deaktivéiert!</value>
   </data>
   <data name="ReadingWebPagesIsDisabled" xml:space="preserve">
-    <value>Reading web pages is disabled!</value>
+    <value>D'Liese vu Websäiten ass deaktivéiert!</value>
   </data>
   <data name="SNMPIsDisabled" xml:space="preserve">
-    <value>SNMP is disabled!</value>
+    <value>SNMP ass deaktivéiert!</value>
   </data>
   <data name="Answered" xml:space="preserve">
-    <value>Answered</value>
+    <value>Beäntwert</value>
   </data>
   <data name="NoAnswer" xml:space="preserve">
-    <value>No answer</value>
+    <value>Keng Äntwert</value>
   </data>
   <data name="ReadWebPages" xml:space="preserve">
-    <value>Read web pages</value>
+    <value>Websäite liesen</value>
   </data>
   <data name="HelpMessage_ReadWebPages" xml:space="preserve">
-    <value>Read the web page (GET /) of every reachable host with an open port of the list below, in this order (the port scan must be enabled and the ports must also be in its list): status code, title and the Server and X-Powered-By headers. The first port that answers is used (http on 80 and 8080, https and then http on other ports), redirects on the same host are followed. No cookies or credentials are sent, certificate errors are accepted. The request appears in the log of the web server.</value>
+    <value>D'Websäit (GET /) vun all erreechbaren Host mat engem oppene Port aus der Lëscht hei ënnen an dëser Reiefolleg liesen (de Port-Scan muss aktivéiert sinn an d'Ports mussen och a senger Lëscht sinn): Statuscode, Titel an d'Headeren Server an X-Powered-By. Den éischte Port, deen äntwert, gëtt benotzt (http op 80 an 8080, https an dann http op anere Ports), Weiderleedungen um selwechten Host gi nogaangen. Et gi keng Cookies oder Umeldungsdaten geschéckt, Zertifikatsfeeler ginn akzeptéiert. D'Ufro erschéngt am Log vum Webserver.</value>
   </data>
   <data name="Realm" xml:space="preserve">
     <value>Realm</value>
     <comment>Realm of an HTTP login prompt (WWW-Authenticate header), e.g. the name of a router.</comment>
   </data>
   <data name="RedirectTo" xml:space="preserve">
-    <value>Redirect to</value>
+    <value>Weiderleedung op</value>
   </data>
   <data name="Certificate" xml:space="preserve">
-    <value>Certificate</value>
+    <value>Zertifikat</value>
   </data>
   <data name="Issuer" xml:space="preserve">
-    <value>Issuer</value>
+    <value>Aussteller</value>
   </data>
   <data name="ValidUntil" xml:space="preserve">
-    <value>Valid until</value>
+    <value>Gülteg bis</value>
   </data>
   <data name="SelfSigned" xml:space="preserve">
-    <value>Self-signed</value>
+    <value>Selwer signéiert</value>
   </data>
   <data name="XExpired" xml:space="preserve">
-    <value>{0} (expired)</value>
+    <value>{0} (ofgelaf)</value>
   </data>
   <data name="AllIPAddressesAreExcludedMessage" xml:space="preserve">
-    <value>All IP addresses are excluded (inputs starting with !), there is nothing to scan.</value>
+    <value>All IP-Adresse sinn ausgeschloss (Agaben, déi mat ! ufänken), et gëtt näischt ze scannen.</value>
   </data>
   <data name="MDNSHostname" xml:space="preserve">
-    <value>mDNS hostname</value>
+    <value>mDNS-Hostnumm</value>
   </data>
   <data name="SNMPVersionAndCredentialsOfX" xml:space="preserve">
-    <value>SNMP version and credentials of "{0}"</value>
+    <value>SNMP-Versioun an Umeldungsdate vun "{0}"</value>
     <comment>IP Scanner: the tab uses the SNMP version and credentials of a profile or group, {0} is its name.</comment>
   </data>
   <data name="ReadWindowsHostInformation" xml:space="preserve">
-    <value>Read Windows host information</value>
+    <value>Windows-Hostinformatioune liesen</value>
   </data>
   <data name="HelpMessage_ReadWindowsHostInformation" xml:space="preserve">
-    <value>Read the Windows host information of every reachable host over SMB (TCP port 445): with the port scan and port 445 in its list only for hosts with port 445 open, otherwise for every found host. Without credentials (SMB / NTLM negotiation, no logon): operating system and build, computer name, domain and the time offset. With credentials (NetApi): role (workstation, server, domain controller), description and workgroup; logged-on users and the patch level (remote registry) need admin rights on the host. The user running NETworkManager is used, or the Windows credentials of the profile / group the tab was opened with. Every host that answers on port 445 receives a logon with these credentials (NTLM if it is asked by its IP address) - only scan networks you trust.</value>
+    <value>D'Windows-Hostinformatioune vun all erreechbaren Host iwwer SMB (TCP-Port 445) liesen: mam Port-Scan an dem Port 445 a senger Lëscht nëmme bei Hosts mat oppenem Port 445, soss bei all fonnten Host. Ouni Umeldungsdaten (SMB-/NTLM-Aushandlung, keng Umeldung): Betribssystem a Build, Computernumm, Domain an d'Zäitofwäichung. Mat Umeldungsdaten (NetApi): Roll (Workstation, Server, Domain-Controller), Beschreiwung an Aarbechtsgrupp; ugemellt Benotzer an de Patchstand (Remote-Registry) brauchen Administratorrechter um Host. Et gëtt de Benotzer benotzt, deen NETworkManager ausféiert, oder d'Windows-Umeldungsdate vum Profil / vun der Grupp, mat deem / där den Tab opgemaach gouf. All Host, deen um Port 445 äntwert, kritt eng Umeldung mat dësen Umeldungsdaten (NTLM, wann en iwwer seng IP-Adress ofgefrot gëtt) - scannt nëmmen Netzwierker, deenen Dir vertraut.</value>
   </data>
   <data name="WindowsCredentialsOfX" xml:space="preserve">
-    <value>Windows credentials of "{0}" ({1})</value>
+    <value>Windows-Umeldungsdate vun "{0}" ({1})</value>
     <comment>IP Scanner: the tab uses the Windows credentials of a profile or group, {0} is its name, {1} the user (e.g. CORP\admin).</comment>
   </data>
   <data name="OperatingSystem" xml:space="preserve">
-    <value>Operating system</value>
+    <value>Betribssystem</value>
   </data>
   <data name="Edition" xml:space="preserve">
     <value>Edition</value>
     <comment>Edition of Windows, e.g. Pro or Enterprise</comment>
   </data>
   <data name="Role" xml:space="preserve">
-    <value>Role</value>
+    <value>Roll</value>
     <comment>Role of a Windows host: workstation, server or domain controller</comment>
   </data>
   <data name="Workstation" xml:space="preserve">
@@ -4897,632 +4917,632 @@ Do you want to start the scan?</value>
     <comment>Role of a Windows host (client)</comment>
   </data>
   <data name="DomainController" xml:space="preserve">
-    <value>Domain controller</value>
+    <value>Domain-Controller</value>
   </data>
   <data name="TimeOffset" xml:space="preserve">
-    <value>Time offset</value>
+    <value>Zäitofwäichung</value>
     <comment>Time of the host minus the local time</comment>
   </data>
   <data name="LoggedOnUsers" xml:space="preserve">
-    <value>Logged-on users</value>
+    <value>Ugemellt Benotzer</value>
   </data>
   <data name="SMB" xml:space="preserve">
     <value>SMB</value>
   </data>
   <data name="ReadingWindowsHostInformationIsDisabled" xml:space="preserve">
-    <value>Reading Windows host information is disabled!</value>
+    <value>D'Liese vun de Windows-Hostinformatiounen ass deaktivéiert!</value>
   </data>
   <data name="WindowsLogonFailedMessage" xml:space="preserve">
-    <value>The logon with the Windows credentials "{0}" failed (wrong username or password?). To protect the account from being locked out, they are not used for the other hosts and the next scans of this tab. Set them again with Set Windows credentials... in the options, or open a new tab after correcting the profile / group.</value>
+    <value>D'Umeldung mat de Windows-Umeldungsdaten "{0}" ass feelgeschloen (falsche Benotzernumm oder falscht Passwuert?). Fir ze verhënneren, datt de Konto gespaart gëtt, gi se fir déi aner Hosts an déi nächst Scans vun dësem Tab net benotzt. Leet se mat Windows-Umeldungsdate festleeën... an den Optiounen nei fest, oder maacht en neien Tab op, nodeems Dir de Profil / d'Grupp korrigéiert hutt.</value>
     <comment>{0} is the user (e.g. CORP\admin)</comment>
   </data>
   <data name="WindowsLogonSkippedMessage" xml:space="preserve">
-    <value>Not tried: the Windows credentials were rejected on another host, or by this host in an earlier scan (protection against an account lockout).</value>
+    <value>Net probéiert: d'Windows-Umeldungsdate goufen op engem aneren Host oder vun dësem Host an engem fréiere Scan ofgeleent (Schutz géint eng Kontospär).</value>
   </data>
   <data name="WindowsLogonNotCheckedMessage" xml:space="preserve">
-    <value>Not tried: the Windows credentials were still being checked on another host (protection against an account lockout).</value>
+    <value>Net probéiert: d'Windows-Umeldungsdate goufen nach op engem aneren Host gepréift (Schutz géint eng Kontospär).</value>
   </data>
   <data name="WindowsCredentials" xml:space="preserve">
-    <value>Windows credentials</value>
+    <value>Windows-Umeldungsdaten</value>
   </data>
   <data name="ScanAsDots" xml:space="preserve">
-    <value>Scan as...</value>
+    <value>Scannen als...</value>
     <comment>IP Scanner: scan a profile with other Windows credentials</comment>
   </data>
   <data name="WindowsCredentialsOfThisTabX" xml:space="preserve">
-    <value>Windows credentials of this tab ({0})</value>
+    <value>Windows-Umeldungsdate vun dësem Tab ({0})</value>
     <comment>IP Scanner: the tab uses Windows credentials entered for it (not saved), {0} is the user (e.g. CORP\admin).</comment>
   </data>
   <data name="HelpMessage_WindowsCredentialsOfTheTab" xml:space="preserve">
-    <value>Windows credentials for the Windows host information of this tab (also for repeated scans and Rescan), replacing the ones of the profile / group. They are not saved and are discarded when the tab is closed. Without credentials, the user running NETworkManager is used.</value>
+    <value>Windows-Umeldungsdate fir d'Windows-Hostinformatioune vun dësem Tab (och fir widderholl Scans an "Nach eng Kéier scannen"), déi déi vum Profil / vun der Grupp ersetzen. Si ginn net gespäichert a ginn verworf, wann den Tab zougemaach gëtt. Ouni Umeldungsdate gëtt de Benotzer benotzt, deen NETworkManager ausféiert.</value>
   </data>
   <data name="ScanAs" xml:space="preserve">
-    <value>Scan as</value>
+    <value>Scannen als</value>
     <comment>IP Scanner: title of the dialog to scan a profile with other Windows credentials</comment>
   </data>
   <data name="SMBSigning" xml:space="preserve">
-    <value>SMB signing</value>
+    <value>SMB-Signéierung</value>
     <comment>Whether the SMB server of a host requires signed messages</comment>
   </data>
   <data name="Required" xml:space="preserve">
-    <value>Required</value>
+    <value>Erfuerderlech</value>
   </data>
   <data name="NotRequired" xml:space="preserve">
-    <value>Not required</value>
+    <value>Net erfuerderlech</value>
   </data>
   <data name="OS" xml:space="preserve">
     <value>OS</value>
     <comment>Column of the IP Scanner: operating system (Windows version or guess from the TTL)</comment>
   </data>
   <data name="SetWindowsCredentialsDots" xml:space="preserve">
-    <value>Set Windows credentials...</value>
+    <value>Windows-Umeldungsdate festleeën...</value>
     <comment>IP Scanner: options menu, Windows credentials of the tab (not saved)</comment>
   </data>
   <data name="MaxLogonFailures" xml:space="preserve">
-    <value>Max. logon failures</value>
+    <value>Max. Umeldungsfeeler</value>
   </data>
   <data name="HelpMessage_MaxLogonFailures" xml:space="preserve">
-    <value>Logon failures with the Windows credentials of a profile / group / tab on hosts outside the domain of the credentials (e.g. in a trusted domain) before they are rejected and not used for the other hosts. A logon failure on a host in the domain of the credentials, or with credentials without domain, rejects them right away. The failures are counted per account for all tabs until NETworkManager is closed. A domain controller may count one failed logon twice (Kerberos, then NTLM): keep this value below half of the account lockout threshold of your domain.</value>
+    <value>Umeldungsfeeler mat de Windows-Umeldungsdate vun engem Profil / enger Grupp / engem Tab op Hosts ausserhalb vun der Domain vun den Umeldungsdaten (z. B. an enger vertrauenswierdeger Domain), ier se ofgeleent a fir déi aner Hosts net méi benotzt ginn. En Umeldungsfeeler op engem Host an der Domain vun den Umeldungsdaten, oder mat Umeldungsdaten ouni Domain, leent se direkt of. D'Feeler gi pro Konto fir all Tabs gezielt, bis NETworkManager zougemaach gëtt. En Domain-Controller kann eng feelgeschloen Umeldung duebel zielen (Kerberos, dann NTLM): haalt dëse Wäert ënner der Halschent vum Schwellwäert fir d'Kontospär vun Ärer Domain.</value>
   </data>
   <data name="Beta" xml:space="preserve">
     <value>Beta</value>
   </data>
   <data name="BetaFeatureMessage" xml:space="preserve">
-    <value>Beta: this feature is tested publicly and may change. Please report problems on GitHub.</value>
+    <value>Beta: dës Funktioun gëtt ëffentlech getest a kann sech änneren. Mellt w.e.g. Problemer op GitHub.</value>
   </data>
   <data name="CouldNotDisconnectFromXXXReasonXXX" xml:space="preserve">
-    <value>Could not disconnect from {0} ({1})!</value>
+    <value>D'Verbindung mat {0} ({1}) konnt net getrennt ginn!</value>
   </data>
   <data name="ChannelWidthEstimatedToolTip" xml:space="preserve">
-    <value>Estimated from the band and the WiFi standard: the channel width could not be read from the beacon of the access point.</value>
+    <value>Geschätzt anhand vum Frequenzband an dem WLAN-Standard: d'Kanalbreet konnt net aus dem Beacon vum Access Point gelies ginn.</value>
   </data>
   <data name="WiFiNetworkChange_Changed" xml:space="preserve">
-    <value>Changed</value>
+    <value>Geännert</value>
   </data>
   <data name="XChanged" xml:space="preserve">
-    <value>{0} Changed</value>
+    <value>{0} Geännert</value>
   </data>
   <data name="PreviouslyX" xml:space="preserve">
-    <value>Previously: {0}</value>
+    <value>Virdrun: {0}</value>
   </data>
   <data name="HelpMessage_WiFiChangesNotification" xml:space="preserve">
-    <value>Only when the networks are scanned automatically ("Update every") and WiFi is shown: one notification per scan with the changes since the previous scan of the adapter.</value>
+    <value>Nëmme wann d'Netzwierker automatesch gescannt ginn ("Aktualiséieren all") an WLAN ugewise gëtt: eng Notifikatioun pro Scan mat den Ännerunge zënter dem virege Scan vum Adapter.</value>
   </data>
   <data name="Tabs" xml:space="preserve">
     <value>Tabs</value>
   </data>
   <data name="DynamicTabWidth" xml:space="preserve">
-    <value>Dynamic tab width</value>
+    <value>Dynamesch Tab-Breet</value>
   </data>
   <data name="MaximumTabWidth" xml:space="preserve">
-    <value>Maximum tab width</value>
+    <value>Maximal Tab-Breet</value>
   </data>
   <data name="HelpMessage_DynamicTabWidth" xml:space="preserve">
-    <value>The tabs of the tools (e.g. IP Scanner, Remote Desktop, PuTTY) are as wide as their title, up to the maximum tab width. Longer titles are shortened, the tooltip of the tab shows the full title. When disabled, all tabs have the same width.</value>
+    <value>D'Tabs vun den Tools (z. B. IP-Scanner, Remote Desktop, PuTTY) sinn esou breet wéi hiren Titel, bis zur maximaler Tab-Breet. Méi laang Titele ginn ofgekierzt, den Tooltip vum Tab weist de komplette Titel. Wann deaktivéiert, hunn all Tabs déiselwecht Breet.</value>
   </data>
   <data name="Animations" xml:space="preserve">
-    <value>Animations</value>
+    <value>Animatiounen</value>
   </data>
   <data name="AnimationMode_System" xml:space="preserve">
-    <value>System (Windows setting)</value>
+    <value>System (Windows-Astellung)</value>
   </data>
   <data name="AnimationMode_On" xml:space="preserve">
-    <value>On</value>
+    <value>Un</value>
   </data>
   <data name="AnimationMode_Off" xml:space="preserve">
-    <value>Off</value>
+    <value>Aus</value>
   </data>
   <data name="HelpMessage_Animations" xml:space="preserve">
-    <value>Animations of the application, e.g. when a dialog is opened or closed. "System" follows the Windows setting "Animation effects" (Settings &gt; Accessibility &gt; Visual effects), which is often turned off on terminal servers and in remote sessions.</value>
+    <value>Animatioune vun der Applikatioun, z. B. wann en Dialog opgemaach oder zougemaach gëtt. "System" follegt der Windows-Astellung "Animatiounseffekter" (Astellungen &gt; Accessibilitéit &gt; Visuell Effekter), déi op Terminalserveren an a Remote-Sessiounen dacks ausgeschalt ass.</value>
   </data>
   <data name="ActiveConnections" xml:space="preserve">
-    <value>Active connections</value>
+    <value>Aktiv Verbindungen</value>
   </data>
   <data name="HostsFileEntries" xml:space="preserve">
-    <value>Hosts file entries</value>
+    <value>Hosts-Datei-Entréeën</value>
   </data>
   <data name="ListeningPorts" xml:space="preserve">
-    <value>Listening ports</value>
+    <value>Listening Ports</value>
   </data>
   <data name="NeighborEntries" xml:space="preserve">
-    <value>Neighbor entries</value>
+    <value>Neighbor-Entréeën</value>
   </data>
   <data name="AccentGlow" xml:space="preserve">
-    <value>Accent glow</value>
+    <value>Akzent-Glow</value>
   </data>
   <data name="HelpMessage_AccentGlow" xml:space="preserve">
-    <value>Glow of the accent color in the top left corner of the windows (window background, title bar and navigation), weaker while the window is inactive.</value>
+    <value>Liichte vun der Akzentfaarf an der ieweschter lénkser Eck vun de Fënsteren (Fënsterhannergrond, Titelleescht an Navigatioun), méi schwaach, soulaang d'Fënster inaktiv ass.</value>
   </data>
   <data name="Theme_Black" xml:space="preserve">
-    <value>Black</value>
+    <value>Schwaarz</value>
   </data>
   <data name="Theme_Midnight" xml:space="preserve">
-    <value>Midnight</value>
+    <value>Mëtternuecht</value>
   </data>
   <data name="Theme_Steel" xml:space="preserve">
-    <value>Steel</value>
+    <value>Stol</value>
   </data>
   <data name="Theme_Indigo" xml:space="preserve">
     <value>Indigo</value>
   </data>
   <data name="Accent_Sky" xml:space="preserve">
-    <value>Sky</value>
+    <value>Himmel</value>
   </data>
   <data name="Accent_Ocean" xml:space="preserve">
-    <value>Ocean</value>
+    <value>Ozean</value>
   </data>
   <data name="Accent_Mint" xml:space="preserve">
-    <value>Mint</value>
+    <value>Mënz</value>
   </data>
   <data name="Accent_Rose" xml:space="preserve">
-    <value>Rose</value>
+    <value>Rosa</value>
   </data>
   <data name="Accent_Coral" xml:space="preserve">
-    <value>Coral</value>
+    <value>Koralle</value>
   </data>
   <data name="Accent_Gold" xml:space="preserve">
     <value>Gold</value>
   </data>
   <data name="Accent_Lavender" xml:space="preserve">
-    <value>Lavender</value>
+    <value>Lavendel</value>
   </data>
   <data name="Accent_Slate" xml:space="preserve">
-    <value>Slate</value>
+    <value>Schifer</value>
   </data>
   <data name="Theme_Mist" xml:space="preserve">
-    <value>Mist</value>
+    <value>Niwwel</value>
   </data>
   <data name="Theme_Soft" xml:space="preserve">
-    <value>Soft</value>
+    <value>Sanft</value>
   </data>
   <data name="Theme_Paper" xml:space="preserve">
-    <value>Paper</value>
+    <value>Pabeier</value>
   </data>
   <data name="Accent_Graphite" xml:space="preserve">
-    <value>Graphite</value>
+    <value>Graphit</value>
   </data>
   <data name="AccentGlowIntensity_Off" xml:space="preserve">
-    <value>Off</value>
+    <value>Aus</value>
   </data>
   <data name="AccentGlowIntensity_Subtle" xml:space="preserve">
-    <value>Subtle</value>
+    <value>Dezent</value>
   </data>
   <data name="AccentGlowIntensity_Medium" xml:space="preserve">
-    <value>Medium</value>
+    <value>Mëttel</value>
   </data>
   <data name="AccentGlowIntensity_Strong" xml:space="preserve">
-    <value>Strong</value>
+    <value>Staark</value>
   </data>
   <data name="Library_Lucide_Description" xml:space="preserve">
-    <value>Beautiful &amp; consistent icons</value>
+    <value>Schéin &amp; eenheetlech Icons</value>
   </data>
   <data name="License_ISCLicense" xml:space="preserve">
-    <value>ISC License</value>
+    <value>ISC-Lizenz</value>
   </data>
   <data name="ApplicationName_MDNSDiscovery" xml:space="preserve">
     <value>mDNS Discovery</value>
   </data>
   <data name="MDNSDiscovery_Browse" xml:space="preserve">
-    <value>Browse</value>
+    <value>Duerchsichen</value>
   </data>
   <data name="MDNSDiscovery_Empty" xml:space="preserve">
-    <value>No services found. Devices must advertise their services on the network of the selected interface; firewalls, VPNs and Wi-Fi client isolation can block discovery.</value>
+    <value>Keng Déngschter fonnt. Apparater mussen hir Déngschter am Netzwierk vum ausgewielten Interface ukënnegen; Firewallen, VPNen an d'WLAN-Client-Isolatioun kënnen d'Erkennung blockéieren.</value>
   </data>
   <data name="MDNSDiscovery_Failed" xml:space="preserve">
-    <value>Service discovery failed. Check the network interface and whether UDP port 5353 is available and allowed by the firewall.</value>
+    <value>D'Déngschterkennung ass feelgeschloen. Préift d'Netzwierkinterface an ob den UDP-Port 5353 verfügbar an an der Firewall erlaabt ass.</value>
   </data>
   <data name="MDNSDiscovery_InvalidServiceType" xml:space="preserve">
-    <value>Enter *, service types such as _ipp._tcp and/or service type profiles, separated by ";".</value>
+    <value>Gitt *, Déngschttype wéi _ipp._tcp an/oder Déngschttyp-Profiler an, getrennt duerch ";".</value>
   </data>
   <data name="MDNSDiscovery_NoInterface" xml:space="preserve">
-    <value>No active network interface with multicast support was found.</value>
+    <value>Et gouf keen aktivt Netzwierkinterface mat Multicast-Ënnerstëtzung fonnt.</value>
   </data>
   <data name="MDNSDiscovery_Priority" xml:space="preserve">
-    <value>SRV priority</value>
+    <value>SRV-Prioritéit</value>
   </data>
   <data name="MDNSDiscovery_ServiceType" xml:space="preserve">
-    <value>Service type</value>
+    <value>Déngschttyp</value>
   </data>
   <data name="MDNSDiscovery_ServiceTypeHelp" xml:space="preserve">
-    <value>Enter * to discover all advertised service types (also probes common printer, scanner, web and media service types), or service types such as _ipp._tcp and/or service type profiles (e.g. Printers), separated by ";". The profiles can be changed in the settings. Discovery is limited to the local. domain.</value>
+    <value>Gitt * an, fir all ugekënnegt Déngschttypen ze fannen (freet och gängeg Drécker-, Scanner-, Web- a Medien-Déngschttypen of), oder Déngschttype wéi _ipp._tcp an/oder Déngschttyp-Profiler (z. B. Drécker), getrennt duerch ";". D'Profiler kënnen an den Astellunge geännert ginn. D'Sich ass op d'Domain local. limitéiert.</value>
   </data>
   <data name="MDNSDiscovery_TXTRecords" xml:space="preserve">
-    <value>TXT records</value>
+    <value>TXT-Entréeën</value>
   </data>
   <data name="MDNSDiscovery_Weight" xml:space="preserve">
-    <value>SRV weight</value>
+    <value>SRV-Gewiichtung</value>
   </data>
   <data name="MDNSDiscovery_NoRecords" xml:space="preserve">
-    <value>No DNS records received.</value>
+    <value>Keng DNS-Entréeën empfaangen.</value>
   </data>
   <data name="MDNSDiscovery_UntilStopped" xml:space="preserve">
-    <value>Until stopped</value>
+    <value>Bis zum Stoppen</value>
   </data>
   <data name="MDNSDiscovery_XServices" xml:space="preserve">
-    <value>{0} services</value>
+    <value>{0} Déngschter</value>
   </data>
   <data name="MDNSDiscovery_XRecords" xml:space="preserve">
-    <value>{0} records</value>
+    <value>{0} Entréeën</value>
   </data>
   <data name="MDNSDiscovery_RawRecords" xml:space="preserve">
-    <value>Raw DNS records</value>
+    <value>DNS-Rohdaten</value>
   </data>
   <data name="MDNSDiscovery_ServiceTypeProfiles" xml:space="preserve">
-    <value>Service type profiles</value>
+    <value>Déngschttyp-Profiler</value>
   </data>
   <data name="MDNSDiscovery_AddServiceTypeProfile" xml:space="preserve">
-    <value>Add service type profile</value>
+    <value>Déngschttyp-Profil bäifügen</value>
   </data>
   <data name="MDNSDiscovery_EditServiceTypeProfile" xml:space="preserve">
-    <value>Edit service type profile</value>
+    <value>Déngschttyp-Profil beaarbechten</value>
   </data>
   <data name="MDNSDiscovery_DeleteServiceTypeProfile" xml:space="preserve">
-    <value>Delete service type profile</value>
+    <value>Déngschttyp-Profil läschen</value>
   </data>
   <data name="MDNSDiscovery_DeleteServiceTypeProfiles" xml:space="preserve">
-    <value>Delete service type profiles</value>
+    <value>Déngschttyp-Profiler läschen</value>
   </data>
   <data name="MDNSDiscovery_DeleteServiceTypeProfileMessage" xml:space="preserve">
-    <value>The selected service type profile will be deleted permanently.</value>
+    <value>Dat ausgewielt Déngschttyp-Profil gëtt onwidderbréiflech geläscht.</value>
   </data>
   <data name="MDNSDiscovery_DeleteServiceTypeProfilesMessage" xml:space="preserve">
-    <value>The selected service type profiles will be deleted permanently.</value>
+    <value>Déi ausgewielt Déngschttyp-Profiler ginn onwidderbréiflech geläscht.</value>
   </data>
   <data name="MDNSDiscovery_ServiceTypes" xml:space="preserve">
-    <value>Service types</value>
+    <value>Déngschttypen</value>
   </data>
   <data name="MDNSDiscovery_ServiceTypeProfileNameInvalid" xml:space="preserve">
-    <value>The name must not contain ";" and must not be "*" or a service type.</value>
+    <value>Den Numm dierf keen ";" enthalen an dierf weder "*" nach en Déngschttyp sinn.</value>
   </data>
   <data name="MDNSDiscovery_EnterValidServiceTypes" xml:space="preserve">
-    <value>Enter service types such as _ipp._tcp, separated by ";".</value>
+    <value>Gitt Déngschttype wéi _ipp._tcp an, getrennt duerch ";".</value>
   </data>
   <data name="MDNSDiscovery_AllServiceTypes" xml:space="preserve">
-    <value>All advertised service types</value>
+    <value>All ugekënnegt Déngschttypen</value>
   </data>
   <data name="MDNSDiscovery_EnterValidDuration" xml:space="preserve">
-    <value>Enter a duration in seconds: {0} (0 = until stopped).</value>
+    <value>Gitt eng Dauer a Sekonnen an: {0} (0 = bis zum Stoppen).</value>
   </data>
   <data name="MDNSDiscovery_InterfaceNotAvailable" xml:space="preserve">
-    <value>The last used network interface is not available, "{0}" is used instead.</value>
+    <value>Dat lescht benotzt Netzwierkinterface ass net verfügbar, amplaz gëtt "{0}" benotzt.</value>
   </data>
   <data name="NetworkInterfaceConfigInvalidValueX" xml:space="preserve">
-    <value>"{0}" is not a valid IPv4 address or subnet mask. Check the configuration (or the profile) and try again.</value>
+    <value>"{0}" ass keng gülteg IPv4-Adress oder Subnetmask. Préift d'Konfiguratioun (oder de Profil) a probéiert et nach eng Kéier.</value>
   </data>
   <data name="BindToNetworkInterface" xml:space="preserve">
-    <value>Bind to network interface</value>
+    <value>Un Netzwierkinterface bannen</value>
   </data>
   <data name="HelpMessage_BindToNetworkInterface" xml:space="preserve">
-    <value>The profile is always applied to this network interface (not to the one selected in Network Interface), selecting the profile also selects the network interface. The network interface is identified by its ID, which is unique per computer: on another computer, select the network interface again or disable this option.</value>
+    <value>De Profil gëtt ëmmer op dëst Netzwierkinterface ugewannt (net op dat, wat am Netzwierkinterface ausgewielt ass), wann de Profil ausgewielt gëtt, gëtt och d'Netzwierkinterface ausgewielt. D'Netzwierkinterface gëtt iwwer seng ID erkannt, déi pro Computer eendeiteg ass: wielt op engem anere Computer d'Netzwierkinterface nach eng Kéier aus oder deaktivéiert dës Optioun.</value>
   </data>
   <data name="NotFoundOnThisComputer" xml:space="preserve">
-    <value>Not found on this computer</value>
+    <value>Net op dësem Computer fonnt</value>
   </data>
   <data name="NetworkInterfaceNotFound" xml:space="preserve">
-    <value>Network interface not found</value>
+    <value>Netzwierkinterface net fonnt</value>
   </data>
   <data name="NetworkInterfaceOfProfileXNotFoundOnThisComputer" xml:space="preserve">
-    <value>The network interface of the profile "{0}" was not found on this computer:</value>
+    <value>D'Netzwierkinterface vum Profil "{0}" gouf op dësem Computer net fonnt:</value>
   </data>
   <data name="ApplyProfileToSelectedNetworkInterfaceXInstead" xml:space="preserve">
-    <value>Apply the profile to the selected network interface "{0}" instead?</value>
+    <value>De Profil amplaz op dat ausgewielt Netzwierkinterface "{0}" uwenden?</value>
   </data>
   <data name="FixNetworkInterfaceOfProfileHint" xml:space="preserve">
-    <value>To fix this, edit the profile and select another network interface or disable "Bind to network interface".</value>
+    <value>Fir dat ze behiewen, beaarbecht de Profil a wielt en anert Netzwierkinterface aus oder deaktivéiert "Un Netzwierkinterface bannen".</value>
   </data>
   <data name="NetworkInterfaceXNotFoundNothingChanged" xml:space="preserve">
-    <value>The network interface "{0}" was not found (e.g. it was removed). Nothing was changed.</value>
+    <value>D'Netzwierkinterface "{0}" gouf net fonnt (z. B. well et ewechgeholl gouf). Et gouf näischt geännert.</value>
   </data>
   <data name="NetworkInterfaceXOfProfileNotFoundCheckSelected" xml:space="preserve">
-    <value>The network interface "{0}" of the profile was not found on this computer. The values are filled in for the selected network interface, check it before you apply them.</value>
+    <value>D'Netzwierkinterface "{0}" vum Profil gouf op dësem Computer net fonnt. D'Wäerter goufe fir dat ausgewielt Netzwierkinterface agedroen, préift se, ier Dir se uwennt.</value>
   </data>
   <data name="NetworkInterfaceConfigIPAddressAndSubnetmaskRequired" xml:space="preserve">
-    <value>A static IP address needs an IPv4 address and a subnet mask. Check the configuration (or the profile) and try again.</value>
+    <value>Eng statesch IP-Adress brauch eng IPv4-Adress an eng Subnetmask. Préift d'Konfiguratioun (oder de Profil) a probéiert et nach eng Kéier.</value>
   </data>
   <data name="FailedToLoadNetworkInterfacesTryAgain" xml:space="preserve">
-    <value>Failed to load the network interfaces. Disable "Bind to network interface" and enable it again to try again.</value>
+    <value>D'Netzwierkinterfacer konnten net gelueden ginn. Deaktivéiert "Un Netzwierkinterface bannen" an aktivéiert et nach eng Kéier, fir et nach eng Kéier ze probéieren.</value>
   </data>
   <data name="CommandXOnlyAcceptsAProfile" xml:space="preserve">
-    <value>The command "{0}" only accepts a profile: enter "@" and the name of the profile!</value>
+    <value>De Befeel "{0}" akzeptéiert nëmmen e Profil: gitt "@" an den Numm vum Profil an!</value>
   </data>
   <data name="ProfileXNotLoadedConfigurationRunning" xml:space="preserve">
-    <value>The profile "{0}" was not loaded, because a configuration is being applied. Run the command again when it has finished.</value>
+    <value>De Profil "{0}" gouf net gelueden, well grad eng Konfiguratioun ugewannt gëtt. Féiert de Befeel nach eng Kéier aus, wann se fäerdeg ass.</value>
   </data>
   <data name="SearchingNetworkAdaptersDots" xml:space="preserve">
-    <value>Searching for network adapters...</value>
+    <value>No Netzwierkadapter sichen...</value>
   </data>
   <data name="ConnectionCheckReason_NoIPv4Address" xml:space="preserve">
-    <value>No IPv4 address.</value>
+    <value>Keng IPv4-Adress.</value>
   </data>
   <data name="ConnectionCheckReason_IPv4LinkLocal" xml:space="preserve">
-    <value>Link-local address (169.254.x.x): the network adapter did not get an IPv4 address from a DHCP server.</value>
+    <value>Link-Local-Adress (169.254.x.x): den Netzwierkadapter huet keng IPv4-Adress vun engem DHCP-Server kritt.</value>
   </data>
   <data name="ConnectionCheckReason_NoRoute" xml:space="preserve">
-    <value>No route to the internet (no default gateway). The address of the first active network adapter is shown.</value>
+    <value>Keng Route an den Internet (kee Standard-Gateway). D'Adress vum éischten aktiven Netzwierkadapter gëtt ugewisen.</value>
   </data>
   <data name="ConnectionCheckReason_IPv6NotAvailable" xml:space="preserve">
-    <value>No IPv6 connection. The network or the internet provider may not support IPv6.</value>
+    <value>Keng IPv6-Verbindung. D'Netzwierk oder den Internetubidder ënnerstëtzt eventuell keen IPv6.</value>
   </data>
   <data name="ConnectionCheckReason_NoIPAddressToResolve" xml:space="preserve">
-    <value>No IP address to resolve.</value>
+    <value>Keng IP-Adress fir opzeléisen.</value>
   </data>
   <data name="ConnectionCheckReason_PTRNotFound" xml:space="preserve">
-    <value>No DNS record (PTR) found for the IP address. Many networks don't have one, this is not an error.</value>
+    <value>Keen DNS-Entrée (PTR) fir d'IP-Adress fonnt. Vill Netzwierker hunn keen, dat ass kee Feeler.</value>
   </data>
   <data name="ConnectionCheckReason_DNSError" xml:space="preserve">
-    <value>The DNS server did not answer or returned an error.</value>
+    <value>Den DNS-Server huet net geäntwert oder e Feeler zréckginn.</value>
   </data>
   <data name="ConnectionCheckReason_NoGateway" xml:space="preserve">
-    <value>No default gateway found on the network adapter (e.g. a VPN connection without a gateway).</value>
+    <value>Kee Standard-Gateway um Netzwierkadapter fonnt (z. B. eng VPN-Verbindung ouni Gateway).</value>
   </data>
   <data name="ConnectionCheckReason_GatewayNoReply" xml:space="preserve">
-    <value>The gateway did not reply to the ping. It may be offline or block ICMP.</value>
+    <value>De Gateway huet net op de Ping geäntwert. E kéint offline sinn oder ICMP blockéieren.</value>
   </data>
   <data name="ConnectionCheckReason_PublicIPAddressPrivate" xml:space="preserve">
-    <value>The API returned a private IP address instead of the public one (e.g. the page of a hotspot / captive portal or a proxy).</value>
+    <value>D'API huet amplaz vun der ëffentlecher eng privat IP-Adress zréckginn (z. B. d'Säit vun engem Hotspot / Captive Portal oder engem Proxy).</value>
   </data>
   <data name="ConnectionCheckReason_PublicIPAddressRequestFailed" xml:space="preserve">
-    <value>The public IP address could not be requested from the API (no answer, an error or no IP address in the answer).</value>
+    <value>D'ëffentlech IP-Adress konnt net vun der API ofgefrot ginn (keng Äntwert, e Feeler oder keng IP-Adress an der Äntwert).</value>
   </data>
   <data name="ConnectionCheckReason_NameResolutionFailed" xml:space="preserve">
-    <value>The name of the public IP address API could not be resolved. Check the DNS server.</value>
+    <value>Den Numm vun der API fir d'ëffentlech IP-Adress konnt net opgeléist ginn. Préift den DNS-Server.</value>
   </data>
   <data name="ConnectionCheckReason_CaptivePortal" xml:space="preserve">
-    <value>Windows reports limited internet access (e.g. a hotspot / captive portal that requires a sign-in).</value>
+    <value>Windows mellt ageschränkten Internetzougang (z. B. en Hotspot / Captive Portal, deen eng Umeldung verlaangt).</value>
   </data>
   <data name="ConnectionCheckReason_InternetAccessReportedByWindows" xml:space="preserve">
-    <value>The ping or the public IP address check failed, but Windows reports internet access. ICMP or the API may be blocked by a firewall or only reachable via a proxy.</value>
+    <value>De Ping oder d'Préifung vun der ëffentlecher IP-Adress ass feelgeschloen, Windows mellt awer Internetzougang. ICMP oder d'API kéinte vun enger Firewall blockéiert oder nëmmen iwwer e Proxy erreechbar sinn.</value>
   </data>
   <data name="ConnectionCheckReason_InternetNotReachable" xml:space="preserve">
-    <value>The internet is not reachable (no reply to the ping of the public IP address, no answer from the public IP address API if enabled).</value>
+    <value>Den Internet ass net erreechbar (keng Äntwert op de Ping vun der ëffentlecher IP-Adress, keng Äntwert vun der API fir d'ëffentlech IP-Adress, wann aktivéiert).</value>
   </data>
   <data name="ConnectionCheckReason_PublicIPAddressCheckDisabled" xml:space="preserve">
-    <value>The public IP address is not requested (disabled in the settings).</value>
+    <value>D'ëffentlech IP-Adress gëtt net ofgefrot (an den Astellungen deaktivéiert).</value>
   </data>
   <data name="CopyAll" xml:space="preserve">
-    <value>Copy all</value>
+    <value>All kopéieren</value>
   </data>
   <data name="AllWidgetsAreHiddenMessage" xml:space="preserve">
-    <value>All widgets are hidden. You can show them in the settings of the dashboard.</value>
+    <value>All Widgete sinn ausgeblennt. Dir kënnt se an den Astellunge vum Dashboard abannen.</value>
   </data>
   <data name="XXXDidNotRespondWithinXXXSecondsMessage" xml:space="preserve">
-    <value>{0} did not respond within {1} seconds.</value>
+    <value>{0} huet net bannent {1} Sekonnen geäntwert.</value>
   </data>
   <data name="XRequestsFailedAndWereSkippedMessage" xml:space="preserve">
-    <value>{0} requests failed and were skipped. The result may be less accurate.</value>
+    <value>{0} Ufroe sinn feelgeschloen a goufen iwwersprongen. D'Resultat ass eventuell manner genee.</value>
   </data>
   <data name="LastTestAtX" xml:space="preserve">
-    <value>Last test at {0}</value>
+    <value>Leschten Test ëm {0}</value>
   </data>
   <data name="IPGeolocationWidgetDisabledMessage" xml:space="preserve">
-    <value>Show the location and the internet provider of your public IP address with ip-api.com.
-ip-api.com receives your IP address (http, not encrypted).</value>
+    <value>De Standuert an den Internetubidder vun Ärer ëffentlecher IP-Adress mat ip-api.com uweisen.
+ip-api.com kritt Är IP-Adress (http, net verschlësselt).</value>
   </data>
   <data name="DNSResolverWidgetDisabledMessage" xml:space="preserve">
-    <value>Show the DNS server that resolves your requests with edns.ip-api.com.
-ip-api.com receives your IP address and the IP address of your DNS server.</value>
+    <value>Den DNS-Server, deen Är Ufroen opléist, mat edns.ip-api.com uweisen.
+ip-api.com kritt Är IP-Adress an d'IP-Adress vun Ärem DNS-Server.</value>
   </data>
   <data name="XXXHasNoIPGeolocationForXXXReasonXXX" xml:space="preserve">
-    <value>{0} has no IP geolocation for "{1}" ({2}).</value>
+    <value>{0} huet keng IP-Geolokatioun fir "{1}" ({2}).</value>
   </data>
   <data name="ShowWidget" xml:space="preserve">
-    <value>Show widget</value>
+    <value>Widget uweisen</value>
   </data>
   <data name="HelpMessage_ShowNetworkConnectionWidget" xml:space="preserve">
-    <value>Shows the widget on the dashboard. A hidden widget doesn't check anything, but the status window still checks the network connection (e.g. on a network change, see Settings &gt; Status).</value>
+    <value>Weist de Widget um Dashboard un. En ausgeblennte Widget préift näischt, d'Statusfënster préift d'Netzwierkverbindung awer weiderhin (z. B. bei engem Netzwierkwiessel, kuckt Astellungen &gt; Status).</value>
   </data>
   <data name="HelpMessage_ShowIPApiWidget" xml:space="preserve">
-    <value>Shows the widget on the dashboard. It only sends a request to ip-api.com if the check is enabled (below, in the welcome dialog or with the "Enable" button of the widget), otherwise it shows what it would request. A hidden widget sends no request.</value>
+    <value>Weist de Widget um Dashboard un. En schéckt nëmmen eng Ufro un ip-api.com, wann d'Préifung aktivéiert ass (hei ënnen, am Wëllkommsdialog oder mam Knäppchen "Aktivéieren" vum Widget), soss weist en, wat en ofruffe géif. En ausgeblennte Widget schéckt keng Ufro.</value>
   </data>
   <data name="NetworkConnectionWidgetAndStatusWindowUseTheseSettingsMessage" xml:space="preserve">
-    <value>The network connection widget and the status window use these settings to check the internet, also while the widget is hidden.</value>
+    <value>De Widget fir d'Netzwierkverbindung an d'Statusfënster benotzen dës Astellungen, fir den Internet ze préiwen, och wann de Widget ausgeblennt ass.</value>
   </data>
   <data name="IntervalInSeconds" xml:space="preserve">
-    <value>Interval (seconds)</value>
+    <value>Intervall (Sekonnen)</value>
   </data>
   <data name="Position" xml:space="preserve">
     <value>Position</value>
   </data>
   <data name="CheckLatency" xml:space="preserve">
-    <value>Check latency</value>
+    <value>Latenz préiwen</value>
   </data>
   <data name="HelpMessage_CheckLatency" xml:space="preserve">
-    <value>Pings the default gateway and the targets every few seconds, only while the dashboard is shown (not in the background, not while the window is minimized or in the tray). The targets receive a ping (ICMP echo request).</value>
+    <value>Pingt de Standard-Gateway an d'Ziler all puer Sekonnen un, nëmme soulaang den Dashboard ugewise gëtt (net am Hannergrond, net wann d'Fënster miniméiert oder am Tray ass). D'Ziler kréien e Ping (ICMP-Echo-Ufro).</value>
   </data>
   <data name="HelpMessage_ShowLatencyWidget" xml:space="preserve">
-    <value>Shows the widget on the dashboard. It only pings the default gateway and the targets if the check is enabled (below, in the welcome dialog or with the "Enable" button of the widget), otherwise it shows what it would ping. A hidden widget sends nothing.</value>
+    <value>Weist de Widget um Dashboard un. En pingt de Standard-Gateway an d'Ziler nëmmen un, wann d'Préifung aktivéiert ass (hei ënnen, am Wëllkommsdialog oder mam Knäppchen "Aktivéieren" vum Widget), soss weist en, wat en upinge géif. En ausgeblennte Widget schéckt näischt.</value>
   </data>
   <data name="LatencyWidgetDisabledMessage" xml:space="preserve">
-    <value>Show the latency to your router and to targets on the internet or in your network (e.g. Cloudflare and Google), updated live while the dashboard is shown.
-The targets receive a ping (ICMP echo request) every few seconds.</value>
+    <value>D'Latenz zu Ärem Router an zu Ziler am Internet oder an Ärem Netzwierk (z. B. Cloudflare a Google) uweisen, live aktualiséiert, soulaang den Dashboard ugewise gëtt.
+D'Ziler kréien all puer Sekonnen e Ping (ICMP-Echo-Ufro).</value>
   </data>
   <data name="HelpMessage_LatencyInterval" xml:space="preserve">
-    <value>Time between the reply (or timeout) of a ping and the next ping of the target.</value>
+    <value>Zäit tëscht der Äntwert (oder dem Timeout) vun engem Ping an dem nächste Ping vum Zil.</value>
   </data>
   <data name="NoLatencyTargetsConfiguredMessage" xml:space="preserve">
-    <value>No targets configured.</value>
+    <value>Keng Ziler konfiguréiert.</value>
   </data>
   <data name="Targets" xml:space="preserve">
-    <value>Targets</value>
+    <value>Ziler</value>
   </data>
   <data name="AddTarget" xml:space="preserve">
-    <value>Add target</value>
+    <value>Zil bäifügen</value>
   </data>
   <data name="EditTarget" xml:space="preserve">
-    <value>Edit target</value>
+    <value>Zil beaarbechten</value>
   </data>
   <data name="DeleteTarget" xml:space="preserve">
-    <value>Delete target</value>
+    <value>Zil läschen</value>
   </data>
   <data name="DeleteTargetMessage" xml:space="preserve">
-    <value>The selected target is permanently deleted:
+    <value>Dat ausgewielt Zil gëtt endgülteg geläscht:
 
 {0}</value>
   </data>
   <data name="HelpMessage_WelcomeCheckLatency" xml:space="preserve">
-    <value>Pings the default gateway and the targets of the latency widget every few seconds while the dashboard is shown. The targets receive a ping (ICMP echo request).
+    <value>Pingt de Standard-Gateway an d'Ziler vum Latenz-Widget all puer Sekonnen un, soulaang den Dashboard ugewise gëtt. D'Ziler kréien e Ping (ICMP-Echo-Ufro).
 
-Default targets: Cloudflare (1.1.1.1) and Google (8.8.8.8), can be changed in the settings.</value>
+Standardziler: Cloudflare (1.1.1.1) a Google (8.8.8.8), kënnen an den Astellunge geännert ginn.</value>
   </data>
   <data name="LatencyTargetLimitReachedMessage" xml:space="preserve">
-    <value>The maximum of {0} targets is reached. Delete a target to add another one.</value>
+    <value>D'Maximum vu {0} Ziler ass erreecht. Läscht en Zil, fir en anert bäizefügen.</value>
   </data>
   <data name="PingDefaultGateway" xml:space="preserve">
-    <value>Ping default gateway</value>
+    <value>Standard-Gateway upingen</value>
   </data>
   <data name="HelpMessage_LatencyGateway" xml:space="preserve">
-    <value>Pings the default gateway (router) of the network adapter that is used for the internet, in the first line in front of the targets. If only the targets fail, the problem is the internet connection, not your network. It is detected again when the pings start, e.g. after a network change (VPN, another Wi-Fi).</value>
+    <value>Pingt de Standard-Gateway (Router) vum Netzwierkadapter un, deen fir den Internet benotzt gëtt, an der éischter Zeil virun den Ziler. Wann nëmmen d'Ziler feelschloen, läit de Problem un der Internetverbindung an net un Ärem Netzwierk. E gëtt nei erkannt, wann d'Pings starten, z. B. no engem Netzwierkwiessel (VPN, anert WLAN).</value>
   </data>
   <data name="HelpMessage_LatencyTargets" xml:space="preserve">
-    <value>Up to 5 targets: IP addresses or host names on the internet or in your network (e.g. a server). In an internal or air-gapped network, replace the default targets on the internet with your own hosts.</value>
+    <value>Bis zu 5 Ziler: IP-Adressen oder Hostnimm am Internet oder an Ärem Netzwierk (z. B. e Server). An engem internen oder vum Internet getrennten Netzwierk ersetzt Dir d'Standardziler am Internet duerch Är eegen Hosts.</value>
   </data>
   <data name="PingPublicIPAddress" xml:space="preserve">
-    <value>Ping public IP address</value>
+    <value>Ëffentlech IP-Adress upingen</value>
   </data>
   <data name="HelpMessage_PingPublicIPAddress" xml:space="preserve">
-    <value>Pings a public IP address with every check of the network connection (dashboard and status window) to see if the internet is reachable. The target receives a ping (ICMP echo request).
+    <value>Pingt bei all Préifung vun der Netzwierkverbindung (Dashboard a Statusfënster) eng ëffentlech IP-Adress un, fir ze kucken, ob den Internet erreechbar ass. D'Zil kritt e Ping (ICMP-Echo-Ufro).
 
-Default: Cloudflare (1.1.1.1 and 2606:4700:4700::1111), can be changed in the settings.
+Standard: Cloudflare (1.1.1.1 an 2606:4700:4700::1111), kann an den Astellunge geännert ginn.
 
-If the ping and the public IP address check are disabled, only the internet connectivity reported by Windows is used.</value>
+Wann de Ping an d'Préifung vun der ëffentlecher IP-Adress deaktivéiert sinn, gëtt nëmmen d'Internetverbindung benotzt, déi vu Windows gemellt gëtt.</value>
   </data>
   <data name="ConnectionCheckReason_InternetAccessReportedByWindowsOnly" xml:space="preserve">
-    <value>Windows reports internet access. The ping and the public IP address check are disabled in the settings.</value>
+    <value>Windows mellt Internetzougang. De Ping an d'Préifung vun der ëffentlecher IP-Adress sinn an den Astellungen deaktivéiert.</value>
   </data>
   <data name="ConnectionCheckReason_NoInternetAccessReportedByWindows" xml:space="preserve">
-    <value>Windows reports no internet access. The ping and the public IP address check are disabled in the settings.</value>
+    <value>Windows mellt keen Internetzougang. De Ping an d'Préifung vun der ëffentlecher IP-Adress sinn an den Astellungen deaktivéiert.</value>
   </data>
   <data name="ConnectionCheckReason_InternetCheckDisabled" xml:space="preserve">
-    <value>Not checked: the ping and the public IP address check are disabled in the settings.</value>
+    <value>Net gepréift: de Ping an d'Préifung vun der ëffentlecher IP-Adress sinn an den Astellungen deaktivéiert.</value>
   </data>
   <data name="HelpMessage_WelcomeCheckIPGeolocation" xml:space="preserve">
-    <value>Requests the location and the internet provider of your public IP address (dashboard) and of the hops of a trace (traceroute) from ip-api.com. ip-api.com receives these IP addresses (http, not encrypted).
+    <value>Freet de Standuert an den Internetubidder vun Ärer ëffentlecher IP-Adress (Dashboard) an vun den Hops vun enger Route (Traceroute) bei ip-api.com of. ip-api.com kritt dës IP-Adressen (http, net verschlësselt).
 
 URL: http://ip-api.com/</value>
   </data>
   <data name="StatusWindowUsesDashboardSettingsMessage" xml:space="preserve">
-    <value>The status window checks the network connection with the settings of Dashboard &gt; Network connection (ping and public IP address).</value>
+    <value>D'Statusfënster préift d'Netzwierkverbindung mat den Astellungen ënner Dashboard &gt; Netzwierkverbindung (Ping an ëffentlech IP-Adress).</value>
   </data>
   <data name="LinkSpeed" xml:space="preserve">
-    <value>Link speed</value>
+    <value>Verbindungsgeschwindegkeet</value>
   </data>
   <data name="NotConnectedToAWiFiNetwork" xml:space="preserve">
-    <value>Not connected to a WiFi network</value>
+    <value>Net mat engem WLAN-Netzwierk verbonnen</value>
   </data>
   <data name="HelpMessage_ShowWiFiWidget" xml:space="preserve">
-    <value>Shows the widget on the dashboard. It reads the current WiFi connection of this computer every 2 seconds while the dashboard is shown (no scan, nothing is sent). A hidden widget reads nothing.</value>
+    <value>Weist de Widget um Dashboard un. En liest all 2 Sekonnen déi aktuell WLAN-Verbindung vun dësem Computer, soulaang den Dashboard ugewise gëtt (kee Scan, et gëtt näischt geschéckt). En ausgeblennte Widget liest näischt.</value>
   </data>
   <data name="LinkSpeedToolTip" xml:space="preserve">
-    <value>Receive / transmit rate of the connection to the access point (negotiated by the WiFi adapter, not the measured throughput).</value>
+    <value>Empfangs- / Sendrate vun der Verbindung mam Access Point (vum WLAN-Adapter ausgehandelt, net de gemoossen Duerchsaz).</value>
   </data>
   <data name="WiFiConnectionCouldNotBeReadMessage" xml:space="preserve">
-    <value>The WiFi connection could not be read. See log file for more details.</value>
+    <value>D'WLAN-Verbindung konnt net gelies ginn. Kuckt d'Logdatei fir méi Detailer.</value>
   </data>
   <data name="SignalQuality" xml:space="preserve">
-    <value>Signal quality</value>
+    <value>Signalqualitéit</value>
   </data>
   <data name="WiFiSignalStrength_Good" xml:space="preserve">
-    <value>Good</value>
+    <value>Gutt</value>
   </data>
   <data name="WiFiSignalStrength_Fair" xml:space="preserve">
-    <value>Fair</value>
+    <value>Mëttel</value>
   </data>
   <data name="WiFiSignalStrength_Weak" xml:space="preserve">
-    <value>Weak</value>
+    <value>Schwaach</value>
   </data>
   <data name="NextToTheNetworkConnection" xml:space="preserve">
-    <value>Next to the network connection</value>
+    <value>Niewent der Netzwierkverbindung</value>
   </data>
   <data name="NextToTheSpeedTest" xml:space="preserve">
-    <value>Next to the speed test</value>
+    <value>Niewent dem Speedtest</value>
   </data>
   <data name="OwnRow" xml:space="preserve">
-    <value>Own row</value>
+    <value>Eege Zeil</value>
   </data>
   <data name="HelpMessage_LatencyPosition" xml:space="preserve">
-    <value>Next to the network connection: on the right of the network connection (1/3 of the width), the targets one below the other. In a narrow window, the widget gets its own row below the network connection; without the network connection, it spans the row.
+    <value>Niewent der Netzwierkverbindung: riets vun der Netzwierkverbindung (1/3 vun der Breet), d'Ziler ënnerteneen. An enger schmueler Fënster kritt de Widget eng eege Zeil ënner der Netzwierkverbindung; ouni Netzwierkverbindung hëlt en déi ganz Zeil an.
 
-Own row: below the network connection, the targets side by side.</value>
+Eege Zeil: ënner der Netzwierkverbindung, d'Ziler niewentenee.</value>
   </data>
   <data name="HelpMessage_WiFiPosition" xml:space="preserve">
-    <value>Next to the speed test: on the right of the speed test (1/3 of the width). In a narrow window, the widget gets its own row above the speed test; without the speed test, it spans the row.
+    <value>Niewent dem Speedtest: riets vum Speedtest (1/3 vun der Breet). An enger schmueler Fënster kritt de Widget eng eege Zeil iwwer dem Speedtest; ouni Speedtest hëlt en déi ganz Zeil an.
 
-Own row: above the speed test.</value>
+Eege Zeil: iwwer dem Speedtest.</value>
   </data>
   <data name="WiFiWidgetAccessNotAvailableMessage" xml:space="preserve">
-    <value>Starting with Windows 11 24H2, you’ll need to allow access to the Wi-Fi adapter.
+    <value>Ab Windows 11 24H2 musst Dir den Zougrëff op de WLAN-Adapter erlaben.
 
-Open Windows Settings &gt; Privacy &amp; security &gt; Location and enable access for Desktop Apps / NETworkManager. The widget shows the connection a few seconds later, a restart is not needed.</value>
+Maacht d'Windows-Astellungen &gt; Dateschutz &amp; Sécherheet &gt; Standuert op an aktivéiert den Zougrëff fir Desktop-Apps / NETworkManager. De Widget weist d'Verbindung e puer Sekonnen duerno un, en Neistart ass net néideg.</value>
   </data>
   <data name="PingMonitorManyHostsMessage" xml:space="preserve">
-    <value>{0} hosts will be added. Each host is pinged continuously and has its own chart, this needs a lot of resources.
+    <value>Et ginn {0} Hosts bäigefüügt. All Host gëtt dauernd ugepingt an huet säin eegenen Diagramm, dat brauch vill Ressourcen.
 
-Do you want to add the hosts?</value>
+Wëllt Dir d'Hosts bäifügen?</value>
   </data>
   <data name="PingMonitorPortProfileOfProfileNotFoundMessage" xml:space="preserve">
-    <value>The port profile of this profile or its group was not found, the port saved with the profile or group is used. Port profiles are saved in the settings and the profile or group refers to them by an internal ID - if the profile file was shared from another computer, create the port profile and then select it in the profile or group again (edit it).</value>
+    <value>D'Port-Profil vun dësem Profil oder senger Grupp gouf net fonnt, de Port, deen am Profil oder an der Grupp gespäichert ass, gëtt benotzt. Port-Profiler ginn an den Astellunge gespäichert an de Profil oder d'Grupp verweist iwwer eng intern ID dorop - wann d'Profildatei vun engem anere Computer iwwerholl gouf, erstellt d'Port-Profil a wielt et duerno am Profil oder an der Grupp nach eng Kéier aus (beaarbechten).</value>
   </data>
   <data name="PingMonitorTooManyHostsMessage" xml:space="preserve">
-    <value>{0} hosts cannot be monitored at once (maximum {1}). Split the input into smaller ranges.</value>
+    <value>{0} Hosts kënnen net gläichzäiteg iwwerwaacht ginn (maximal {1}). Deelt d'Agab a méi kleng Beräicher op.</value>
   </data>
   <data name="HistoryInHours" xml:space="preserve">
-    <value>History (hours)</value>
+    <value>Verlaf (Stonnen)</value>
   </data>
   <data name="HelpMessage_PingMonitorHistoryHours" xml:space="preserve">
-    <value>Pings older than this are removed from the history of a host (export, chart when returning to live mode). The counters (received, lost, packet loss) include all pings since the host was started.</value>
+    <value>Méi al Pings ginn aus dem Verlaf vun engem Host ewechgeholl (Export, Diagramm beim Zréckgoen an de Live-Modus). D'Zieler (empfaangen, verluer, Paketverloscht) enthalen all Pings zënter dem Start vum Host.</value>
   </data>
   <data name="TheFollowingHostsAreAlreadyMonitoredInThisGroup" xml:space="preserve">
-    <value>The following hosts are already monitored in this group:</value>
+    <value>Déi folgend Hosts ginn an dëser Grupp schonn iwwerwaacht:</value>
   </data>
   <data name="PauseAll" xml:space="preserve">
-    <value>Pause all</value>
+    <value>All pauséieren</value>
   </data>
   <data name="ResumeAll" xml:space="preserve">
-    <value>Resume all</value>
+    <value>All fortsetzen</value>
   </data>
   <data name="XHosts" xml:space="preserve">
     <value>{0} Hosts</value>
   </data>
   <data name="CloseAllHostsMessage" xml:space="preserve">
-    <value>{0} hosts will be stopped and removed.
+    <value>{0} Hosts ginn gestoppt an ewechgeholl.
 
-Do you want to close all hosts?</value>
+Wëllt Dir all Hosts zoumaachen?</value>
   </data>
   <data name="MonitoredHosts" xml:space="preserve">
-    <value>Monitored hosts</value>
+    <value>Iwwerwaacht Hosts</value>
   </data>
   <data name="Actions" xml:space="preserve">
-    <value>Actions</value>
+    <value>Aktiounen</value>
   </data>
   <data name="Transparency" xml:space="preserve">
-    <value>Transparency</value>
+    <value>Transparenz</value>
   </data>
   <data name="EnableTransparency" xml:space="preserve">
-    <value>Enable transparency</value>
+    <value>Transparenz aktivéieren</value>
   </data>
   <data name="HelpMessage_Transparency" xml:space="preserve">
-    <value>Makes the main window, the windows of dragged-out tabs, the status window and the notifications transparent, so you can see what is behind them.</value>
+    <value>Mécht d'Haaptfënster, d'Fënstere vun erausgezunnen Tabs, d'Statusfënster an d'Notifikatioune transparent, sou datt Dir gesitt, wat dohannert ass.</value>
   </data>
   <data name="RequestMethod" xml:space="preserve">
-    <value>Request method</value>
+    <value>Ufromethod</value>
   </data>
   <data name="SuccessStatusCodes" xml:space="preserve">
-    <value>Success status codes</value>
+    <value>Statuscodes fir Erfolleg</value>
   </data>
   <data name="FollowRedirects" xml:space="preserve">
-    <value>Follow redirects</value>
+    <value>Weiderleedungen nogoen</value>
   </data>
   <data name="IgnoreCertificateErrors" xml:space="preserve">
-    <value>Ignore certificate errors</value>
+    <value>Zertifikatsfeeler ignoréieren</value>
   </data>
   <data name="ContentCheck" xml:space="preserve">
-    <value>Content check</value>
+    <value>Inhaltspréifung</value>
   </data>
   <data name="HttpContentMode_Contains" xml:space="preserve">
-    <value>Must contain</value>
+    <value>Muss enthalen</value>
   </data>
   <data name="HttpContentMode_NotContains" xml:space="preserve">
-    <value>Must not contain</value>
+    <value>Dierf net enthalen</value>
   </data>
   <data name="HttpContentTarget_Body" xml:space="preserve">
     <value>Body</value>
@@ -5531,201 +5551,275 @@ Do you want to close all hosts?</value>
     <value>Headers</value>
   </data>
   <data name="EnterValidHttpStatusCodes" xml:space="preserve">
-    <value>Enter valid status codes between 100 and 599 (e.g. 200-299; 301)!</value>
+    <value>Gitt gülteg Statuscodes tëscht 100 an 599 an (z. B. 200-299; 301)!</value>
   </data>
   <data name="HelpMessage_PingMonitorHTTPStatusCodes" xml:space="preserve">
-    <value>Status codes of the response that count as up, separated by ";" (e.g. 200-299; 301; 401). With "Follow redirects", the status code of the final response is checked.</value>
+    <value>Statuscodes vun der Äntwert, déi als erreechbar gëllen, getrennt duerch ";" (z. B. 200-299; 301; 401). Mat "Weiderleedungen nogoen" gëtt de Statuscode vun der leschter Äntwert gepréift.</value>
   </data>
   <data name="HelpMessage_PingMonitorContentCheck" xml:space="preserve">
-    <value>Optional. Searches the body or the headers ("Name: Value") of the response for a text, case-insensitive. Example: "Maintenance" must not be in the page that a proxy returns with status 200 during maintenance. A HEAD request has no body, only the headers can be searched. Leave the text empty to not check the content.</value>
+    <value>Optional. Duerchsicht de Body oder d'Headeren ("Numm: Wäert") vun der Äntwert no engem Text, ouni op Grouss- a Klengschreiwung ze kucken. Beispill: "Maintenance" dierf net an der Säit stoen, déi e Proxy während enger Maintenance mam Status 200 zréckgëtt. Eng HEAD-Ufro huet kee Body, nëmmen d'Headere kënnen duerchsicht ginn. Loosst den Text eidel, fir den Inhalt net ze préiwen.</value>
   </data>
   <data name="HttpOptions" xml:space="preserve">
-    <value>HTTP options</value>
+    <value>HTTP-Optiounen</value>
   </data>
   <data name="HttpBodyContainsX" xml:space="preserve">
-    <value>Body contains "{0}"</value>
+    <value>Body enthält "{0}"</value>
   </data>
   <data name="HttpBodyDoesNotContainX" xml:space="preserve">
-    <value>Body doesn't contain "{0}"</value>
+    <value>Body enthält net "{0}"</value>
   </data>
   <data name="HttpHeadersContainX" xml:space="preserve">
-    <value>Headers contain "{0}"</value>
+    <value>Headeren enthalen "{0}"</value>
   </data>
   <data name="HttpHeadersDoNotContainX" xml:space="preserve">
-    <value>Headers don't contain "{0}"</value>
+    <value>Headeren enthalen net "{0}"</value>
   </data>
   <data name="SecureConnectionCouldNotBeEstablishedX" xml:space="preserve">
-    <value>The secure connection (TLS) could not be established: {0}</value>
+    <value>Déi sécher Verbindung (TLS) konnt net hiergestallt ginn: {0}</value>
   </data>
   <data name="ConnectionViaProxyFailedX" xml:space="preserve">
-    <value>The connection via the proxy server failed: {0}</value>
+    <value>D'Verbindung iwwer de Proxyserver ass feelgeschloen: {0}</value>
   </data>
   <data name="EnterValidUrls" xml:space="preserve">
-    <value>Enter valid http or https URLs (e.g. https://borntoberoot.net/health)!</value>
+    <value>Gitt gülteg http- oder https-URLen an (z. B. https://borntoberoot.net/health)!</value>
   </data>
   <data name="PortIsPartOfTheUrlMessage" xml:space="preserve">
-    <value>The port is part of the URL (e.g. https://borntoberoot.net:8443/health)!</value>
+    <value>De Port ass Deel vun der URL (z. B. https://borntoberoot.net:8443/health)!</value>
   </data>
   <data name="HelpMessage_PingMonitorICMPTimeout" xml:space="preserve">
-    <value>Time to wait for a reply before the ping counts as lost (100 - 15,000 ms). Increase it for hosts on a slow link, e.g. via VPN or mobile network.</value>
+    <value>Waardzäit op eng Äntwert, ier de Ping als verluer gëllt (100 - 15.000 ms). Erhéicht se fir Hosts mat enger lueser Verbindung, z. B. iwwer VPN oder Mobilfunk.</value>
   </data>
   <data name="HelpMessage_PingMonitorICMPWaitTime" xml:space="preserve">
-    <value>Time between two pings of a host (100 - 15,000 ms). With many hosts, a short time sends many packets (e.g. 256 hosts every 100 ms = 2,560 pings per second): use 1,000 ms or more.</value>
+    <value>Zäit tëscht zwee Pings vun engem Host (100 - 15.000 ms). Bei ville Hosts schéckt eng kuerz Zäit vill Päck (z. B. 256 Hosts all 100 ms = 2.560 Pings pro Sekonn): benotzt 1.000 ms oder méi.</value>
   </data>
   <data name="HelpMessage_PingMonitorTCPTimeout" xml:space="preserve">
-    <value>Time to wait for the connection before the check counts as lost (100 - 15,000 ms), e.g. if a firewall drops the connection request. A closed port answers at once.</value>
+    <value>Waardzäit op d'Verbindung, ier d'Préifung als verluer gëllt (100 - 15.000 ms), z. B. wann eng Firewall d'Verbindungsufro verwerft. En zouene Port äntwert direkt.</value>
   </data>
   <data name="HelpMessage_PingMonitorTCPWaitTime" xml:space="preserve">
-    <value>Time between two TCP checks of a host (100 - 15,000 ms). Every check opens a connection: frequent connections can be logged or blocked as a port scan by security systems. For servers of others, use 5,000 ms or more.</value>
+    <value>Zäit tëscht zwou TCP-Préifunge vun engem Host (100 - 15.000 ms). All Préifung baut eng Verbindung op: heefeg Verbindunge kënne vu Sécherheetssystemer als Port-Scan protokolléiert oder blockéiert ginn. Benotzt fir friem Serveren 5.000 ms oder méi.</value>
   </data>
   <data name="HelpMessage_PingMonitorHTTPTimeout" xml:space="preserve">
-    <value>Time to wait for the response, and the body of a content check, before the check counts as lost (1 - 60 s). Increase it for slow pages.</value>
+    <value>Waardzäit op d'Äntwert an de Body vun enger Inhaltspréifung, ier d'Préifung als verluer gëllt (1 - 60 s). Erhéicht se fir lues Säiten.</value>
   </data>
   <data name="HelpMessage_PingMonitorHTTPWaitTime" xml:space="preserve">
-    <value>Time between two requests to a URL (1 - 3,600 s = 1 hour). Web servers, CDNs and firewalls can limit or block frequent requests (rate limit, e.g. HTTP 429 Too Many Requests). For servers of others, use 30 s or more.</value>
+    <value>Zäit tëscht zwou Ufroen un eng URL (1 - 3.600 s = 1 Stonn). Webserveren, CDNen a Firewalle kënnen heefeg Ufroe limitéieren oder blockéieren (Rate Limit, z. B. HTTP 429 Too Many Requests). Benotzt fir friem Serveren 30 s oder méi.</value>
   </data>
   <data name="TimeSToWaitBetweenEachCheck" xml:space="preserve">
-    <value>Time (s) to wait between each check</value>
+    <value>Waardzäit (s) tëscht de Préifungen</value>
   </data>
   <data name="HeadRequestHasNoBodyMessage" xml:space="preserve">
-    <value>A HEAD request has no body: search the headers or use GET!</value>
+    <value>Eng HEAD-Ufro huet kee Body: duerchsicht d'Headeren oder benotzt GET!</value>
   </data>
   <data name="HostsAndUrlsCannotBeMixedMessage" xml:space="preserve">
-    <value>Hosts and URLs can't be mixed: enter hosts (ICMP / TCP) or http(s) URLs (HTTP(S))!</value>
+    <value>Hosts an URLe kënnen net gemëscht ginn: gitt Hosts (ICMP / TCP) oder http(s)-URLen (HTTP(S)) an!</value>
   </data>
   <data name="IcmpHasNoPortMessage" xml:space="preserve">
-    <value>ICMP has no port: remove the port or use tcp!</value>
+    <value>ICMP huet kee Port: huelt de Port ewech oder benotzt tcp!</value>
   </data>
   <data name="HostCantBeUrlMessage" xml:space="preserve">
-    <value>A range, subnet or exclusion can't be a URL: enter hosts or URLs!</value>
+    <value>E Beräich, Subnet oder Ausschloss kann keng URL sinn: gitt Hosts oder URLen an!</value>
   </data>
   <data name="RedirectNotFollowed" xml:space="preserve">
-    <value>Redirect not followed</value>
+    <value>Weiderleedung net nogaangen</value>
   </data>
   <data name="TcpOptions" xml:space="preserve">
-    <value>TCP options</value>
+    <value>TCP-Optiounen</value>
   </data>
   <data name="HelpMessage_PingMonitorProfileUrl" xml:space="preserve">
-    <value>Used for HTTP(S) checks: if the protocol of the profile or its group is HTTP(S), or if no protocol is set and the input of the Ping Monitor is HTTP(S).</value>
+    <value>Gëtt fir HTTP(S)-Préifunge benotzt: wann de Protokoll vum Profil oder vu senger Grupp HTTP(S) ass, oder wann kee Protokoll festgeluecht ass an d'Agab vum Ping-Monitor HTTP(S) ass.</value>
   </data>
   <data name="HelpMessage_TracerouteCheckIPGeolocation" xml:space="preserve">
-    <value>Requests the location and the internet provider of every public hop from ip-api.com. ip-api.com receives the IP addresses of the hops (http, not encrypted).</value>
+    <value>Freet de Standuert an den Internetubidder vun all ëffentlechen Hop bei ip-api.com of. ip-api.com kritt d'IP-Adresse vun den Hops (http, net verschlësselt).</value>
   </data>
   <data name="IPStatus_PacketTooBig" xml:space="preserve">
-    <value>Packet too big.</value>
+    <value>Paket ze grouss.</value>
   </data>
   <data name="IPStatus_ParameterProblem" xml:space="preserve">
-    <value>Parameter problem.</value>
+    <value>Parameterproblem.</value>
   </data>
   <data name="IPStatus_DestinationScopeMismatch" xml:space="preserve">
-    <value>Destination scope mismatch.</value>
+    <value>Zilberäich stëmmt net iwwereneen.</value>
   </data>
   <data name="Continuous" xml:space="preserve">
-    <value>Continuous</value>
+    <value>Kontinuéierlech</value>
   </data>
   <data name="ExpandHopView" xml:space="preserve">
-    <value>Expand hop view</value>
+    <value>Hop-Usiicht opklappen</value>
   </data>
   <data name="HelpMessage_TracerouteWaitTime" xml:space="preserve">
-    <value>Time between two pings of a hop in the continuous mode (500 - 15,000 ms). Routers limit their ICMP replies: a shorter time can show packet loss on a hop that is not a problem of the path.</value>
+    <value>Zäit tëscht zwee Pings vun engem Hop am kontinuéierleche Modus (500 - 15.000 ms). Router limitéieren hir ICMP-Äntwerten: eng méi kuerz Zäit kann Paketverloscht op engem Hop uweisen, deen kee Problem vum Pad ass.</value>
   </data>
   <data name="TracerouteDestinationDidNotReplyMessage" xml:space="preserve">
-    <value>The destination did not reply. The hops up to the last hop that replied are monitored.</value>
+    <value>D'Zil huet net geäntwert. D'Hops bis zum leschten Hop, deen geäntwert huet, ginn iwwerwaacht.</value>
   </data>
   <data name="TracerouteHopStateOkMessage" xml:space="preserve">
-    <value>No packet loss.</value>
+    <value>Kee Paketverloscht.</value>
   </data>
   <data name="TracerouteHopStateLossMessage" xml:space="preserve">
-    <value>Packet loss that continues to the following hops.</value>
+    <value>Paketverloscht, dee sech bei de folgenden Hops fortsetzt.</value>
   </data>
   <data name="TracerouteHopStateRateLimitedMessage" xml:space="preserve">
-    <value>Packet loss only on this hop: the router limits its replies (ICMP rate limiting), but forwards the traffic.</value>
+    <value>Paketverloscht nëmmen op dësem Hop: de Router limitéiert seng Äntwerten (ICMP-Rate-Limiting), leet den Datentrafic awer weider.</value>
   </data>
   <data name="TracerouteHopStateNoReplyMessage" xml:space="preserve">
-    <value>No replies: the router does not reply to pings, but forwards the traffic.</value>
+    <value>Keng Äntwerten: de Router äntwert net op Pings, leet den Datentrafic awer weider.</value>
   </data>
   <data name="TracerouteHopStateDownMessage" xml:space="preserve">
-    <value>No replies, also not from the following hops.</value>
+    <value>Keng Äntwerten, och net vun de folgenden Hops.</value>
   </data>
   <data name="TracerouteHopStateUnreachableMessage" xml:space="preserve">
-    <value>Replies only with an error (e.g. destination unreachable): the path ends at this hop.</value>
+    <value>Äntwert nëmme mat engem Feeler (z. B. Zil net erreechbar): de Pad hält bei dësem Hop op.</value>
   </data>
   <data name="TracerouteNoHopRepliedMessage" xml:space="preserve">
-    <value>No hop replied up to the maximum number of hops ({0}).</value>
+    <value>Bis zur maximaler Unzuel u Hops ({0}) huet keen Hop geäntwert.</value>
   </data>
   <data name="Sent" xml:space="preserve">
-    <value>Sent</value>
+    <value>Geschéckt</value>
   </data>
   <data name="Last" xml:space="preserve">
-    <value>Last</value>
+    <value>Leschten</value>
   </data>
   <data name="Start" xml:space="preserve">
     <value>Start</value>
   </data>
   <data name="Addresses" xml:space="preserve">
-    <value>Addresses</value>
+    <value>Adressen</value>
   </data>
   <data name="Local" xml:space="preserve">
-    <value>Local</value>
+    <value>Lokal</value>
   </data>
   <data name="RunningSinceX" xml:space="preserve">
-    <value>Running since {0}</value>
+    <value>Leeft zënter {0}</value>
   </data>
   <data name="LastTraceAtX" xml:space="preserve">
-    <value>Last trace at {0}</value>
+    <value>Leschte Trace ëm {0}</value>
   </data>
   <data name="StoppedAtX" xml:space="preserve">
-    <value>Stopped at {0}</value>
+    <value>Gestoppt ëm {0}</value>
   </data>
   <data name="ShowOrHideHostsWithThisStatus" xml:space="preserve">
-    <value>Show or hide the hosts with this status</value>
+    <value>Hosts mat dësem Status an- oder ausblenden</value>
   </data>
   <data name="ShowXMore" xml:space="preserve">
-    <value>Show {0} more</value>
+    <value>{0} weider uweisen</value>
   </data>
   <data name="ShowLess" xml:space="preserve">
-    <value>Show less</value>
+    <value>Manner uweisen</value>
   </data>
   <data name="XRecords" xml:space="preserve">
-    <value>{0} records</value>
+    <value>{0} Entréeën</value>
   </data>
   <data name="XErrors" xml:space="preserve">
-    <value>{0} errors</value>
+    <value>{0} Feeler</value>
   </data>
   <data name="HelpMessage_DNSLookupGroupQueryType" xml:space="preserve">
-    <value>Type for the profiles of the group with hostnames. Profiles with IP addresses are looked up with PTR, a profile with its own type keeps it.</value>
+    <value>Typ fir d'Profiler vun der Grupp mat Hostnimm. Profiler mat IP-Adresse ginn iwwer PTR ofgefrot, e Profil mat engem eegenen Typ behält dësen.</value>
   </data>
   <data name="XOfXAnswered" xml:space="preserve">
-    <value>{0}/{1} answered</value>
+    <value>{0}/{1} beäntwert</value>
   </data>
   <data name="AverageXMsMaximumXMs" xml:space="preserve">
-    <value>avg {0} ms · max {1} ms</value>
+    <value>Ø {0} ms · max. {1} ms</value>
   </data>
   <data name="HelpMessage_DNSLookupChangesNotification" xml:space="preserve">
-    <value>Only when the lookup is repeated automatically ("Query every"): one notification per lookup with the changes since the previous lookup (new or gone records, e.g. a changed DNS record that was propagated).</value>
+    <value>Nëmme wann d'Ofro automatesch widderholl gëtt ("Ofroen all"): eng Notifikatioun pro Ofro mat den Ännerunge zënter der vireger Ofro (nei oder verschwonnen Entréeën, z. B. en geännerten DNS-Entrée, deen verdeelt gouf).</value>
   </data>
   <data name="AutomaticallyQueryEvery" xml:space="preserve">
-    <value>Query every</value>
+    <value>Ofroen all</value>
   </data>
   <data name="LastQueryAtX" xml:space="preserve">
-    <value>Last query at {0}</value>
+    <value>Lescht Ofro ëm {0}</value>
   </data>
   <data name="NextQueryInX" xml:space="preserve">
-    <value>Next query in {0}</value>
+    <value>Nächst Ofro an {0}</value>
   </data>
   <data name="SinceLastQuery" xml:space="preserve">
-    <value>Since last query</value>
+    <value>Zënter der leschter Ofro</value>
   </data>
   <data name="RecordChange_Changed" xml:space="preserve">
-    <value>Changed</value>
+    <value>Geännert</value>
   </data>
   <data name="OpenIn" xml:space="preserve">
-    <value>Open in</value>
+    <value>Opmaachen an</value>
   </data>
   <data name="UpdateAvailableVersionX" xml:space="preserve">
-    <value>Version {0} is available. Click to open the download page.</value>
+    <value>Versioun {0} ass verfügbar. Klickt, fir d'Download-Säit opzemaachen.</value>
   </data>
   <data name="PreReleaseAvailableVersionX" xml:space="preserve">
-    <value>Pre-release {0} is available. Click to open the download page.</value>
+    <value>Virofversioun {0} ass verfügbar. Klickt, fir d'Download-Säit opzemaachen.</value>
+  </data>
+  <data name="SettingsCannotBeUpgraded" xml:space="preserve">
+    <value>Astellunge kënnen net aktualiséiert ginn</value>
+  </data>
+  <data name="SettingsCannotBeUpgradedMessage" xml:space="preserve">
+    <value>D'Astellunge sinn aus der Versioun {0}. Astellunge vu Versiounen, déi méi al si wéi {1}, kënnen net aktualiséiert ginn.
+
+Fir se ze behalen, wielt Nee, start NETworkManager {1} eemol an duerno nach eng Kéier dës Versioun.
+
+Astellunge zerécksetzen? E Backup gëtt behalen. Soss gëtt d'Applikatioun zougemaach.</value>
+  </data>
+  <data name="SettingsRestored" xml:space="preserve">
+    <value>Astellungen erëmhiergestallt</value>
+  </data>
+  <data name="SettingsRestoredFromBackupMessage" xml:space="preserve">
+    <value>D'Astellungsdatei konnt net gelies ginn. D'Astellunge goufen aus dem Backup vum {0} erëmhiergestallt.</value>
+  </data>
+  <data name="FolderIsUsedForTheLocalSettingsMessage" xml:space="preserve">
+    <value>Dësen Uerdner gëtt fir déi lokal Astellunge vun der Applikatioun benotzt. Wielt en aneren Uerdner.</value>
+  </data>
+  <data name="Backups" xml:space="preserve">
+    <value>Backups</value>
+  </data>
+  <data name="CreateBackup" xml:space="preserve">
+    <value>Backup erstellen</value>
+  </data>
+  <data name="OpenFolder" xml:space="preserve">
+    <value>Uerdner opmaachen</value>
+  </data>
+  <data name="RestoreDots" xml:space="preserve">
+    <value>Widderhierstellen...</value>
+  </data>
+  <data name="DeleteBackup" xml:space="preserve">
+    <value>Backup läschen</value>
+  </data>
+  <data name="DeleteBackupMessage" xml:space="preserve">
+    <value>De ausgewielte Backup gëtt onwidderbréiflech geläscht.</value>
+  </data>
+  <data name="DeleteBackupsMessage" xml:space="preserve">
+    <value>Déi ausgewielt Backups ginn onwidderbréiflech geläscht.</value>
+  </data>
+  <data name="RestoreBackupQuestion" xml:space="preserve">
+    <value>Backup widderhierstellen?</value>
+  </data>
+  <data name="RestoreBackupMessage" xml:space="preserve">
+    <value>D'Astellunge ginn duerch de Backup vum {0} (Versioun {1}) ersat an d'Applikatioun gëtt nei gestart. Virdru gëtt e Backup vun den aktuellen Astellungen erstallt.</value>
+  </data>
+  <data name="SettingsCouldNotBeLoadedOrSavedMessage" xml:space="preserve">
+    <value>D'Astellungsdatei "{0}" konnt net gelueden oder gespäichert ginn:
+
+{1}
+
+Iwwerpréift, ob d'Datei an hiren Uerdner zougänglech sinn (z. B. net vun engem anere Programm opgemaach, net schreifgeschützt), a start d'Applikatioun nach eng Kéier. D'Applikatioun gëtt zougemaach.</value>
+  </data>
+  <data name="LocalSettingsCouldNotBeRead" xml:space="preserve">
+    <value>Lokal Astellunge konnten net gelies ginn</value>
+  </data>
+  <data name="LocalSettingsCouldNotBeReadMessage" xml:space="preserve">
+    <value>Déi lokal Astellungen, an deenen e benotzerdefinéierte Späicherplaz fir d'Astellunge gespäichert ass, konnten net gelies ginn. D'Astellunge gi vum Standard-Späicherplaz gelueden. Wann Dir e benotzerdefinéierte Späicherplaz benotzt, leet en an Astellungen &gt; Astellungen nach eng Kéier fest.</value>
+  </data>
+  <data name="DeleteBackupsX" xml:space="preserve">
+    <value>Backups läschen ({0})</value>
+  </data>
+  <data name="FolderIsUsedForTheProfilesMessage" xml:space="preserve">
+    <value>Dësen Uerdner gëtt fir d'Profiler benotzt. Wielt en aneren Uerdner.</value>
+  </data>
+  <data name="FolderIsUsedForTheSettingsMessage" xml:space="preserve">
+    <value>Dësen Uerdner gëtt fir d'Astellunge benotzt. Wielt en aneren Uerdner.</value>
+  </data>
+  <data name="SettingsLocationNotAvailable" xml:space="preserve">
+    <value>Späicherplaz vun den Astellungen net verfügbar</value>
+  </data>
+  <data name="SettingsLocationNotAvailableMessage" xml:space="preserve">
+    <value>De Späicherplaz vun den Astellungen "{0}" ass net verfügbar (z. B. e Netzwierklaafwierk, dat net verbonnen ass, oder e verbonnent Laafwierk, wann d'Applikatioun als Administrator leeft). D'Astellungen an "{1}" gi bis zum nächste Start benotzt.</value>
   </data>
 </root>
