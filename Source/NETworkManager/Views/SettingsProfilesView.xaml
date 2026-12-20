@@ -78,7 +78,7 @@
                     <Button.Style>
                         <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageWithTextButton}">
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding IsCheckingLocation}" Value="True">
+                                <DataTrigger Binding="{Binding IsChangingLocation}" Value="True">
                                     <Setter Property="IsEnabled" Value="False" />
                                 </DataTrigger>
                             </Style.Triggers>
@@ -110,7 +110,7 @@
                                 <DataTrigger Binding="{Binding Path=(Validation.HasError), ElementName=TextBoxLocation}" Value="True">
                                     <Setter Property="IsEnabled" Value="False" />
                                 </DataTrigger>
-                                <DataTrigger Binding="{Binding IsCheckingLocation}" Value="True">
+                                <DataTrigger Binding="{Binding IsChangingLocation}" Value="True">
                                     <Setter Property="IsEnabled" Value="False" />
                                 </DataTrigger>
                             </Style.Triggers>
@@ -134,8 +134,8 @@
                     </Button.Content>
                 </Button>
                 <mah:ProgressRing Style="{StaticResource ProgressRingSmall}" Margin="10,0,0,0"
-                                  IsActive="{Binding IsCheckingLocation}"
-                                  Visibility="{Binding IsCheckingLocation, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
+                                  IsActive="{Binding IsChangingLocation}"
+                                  Visibility="{Binding IsChangingLocation, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
             </StackPanel>
             <StackPanel Grid.Column="0" Grid.Row="0"
                         Orientation="Horizontal"

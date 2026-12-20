@@ -90,10 +90,11 @@ public class SettingsSettingsViewModel : ViewModelBase
     }
 
     /// <summary>
-    ///     Indicates whether the new location is checked before the confirmation (it can take a while on a network share
-    ///     that is not available); the buttons to change the location are disabled meanwhile.
+    ///     Indicates whether the new location is checked (before the confirmation) or the files are copied to it
+    ///     (it can take a while on a network share that is not available); the buttons to change the location are
+    ///     disabled meanwhile.
     /// </summary>
-    public bool IsCheckingLocation
+    public bool IsChangingLocation
     {
         get;
         set
@@ -522,7 +523,7 @@ public class SettingsSettingsViewModel : ViewModelBase
         var containsFiles = false;
         string error = null;
 
-        IsCheckingLocation = true;
+        IsChangingLocation = true;
 
         try
         {
@@ -535,7 +536,7 @@ public class SettingsSettingsViewModel : ViewModelBase
         }
         finally
         {
-            IsCheckingLocation = false;
+            IsChangingLocation = false;
         }
 
         if (error != null)
@@ -556,22 +557,35 @@ public class SettingsSettingsViewModel : ViewModelBase
     /// </summary>
     /// <param name="folderLocation">New location of the settings.</param>
     /// <returns><c>false</c> if it failed (an error is shown), the location is not changed.</returns>
-    private static async Task<bool> SaveAndCopySettingsFileTo(string folderLocation)
+    private async Task<bool> SaveAndCopySettingsFileTo(string folderLocation)
     {
+        string error = null;
+
+        IsChangingLocation = true;
+
         try
         {
             SettingsManager.Save();
-            SettingsManager.CopySettingsFileTo(folderLocation);
 
-            return true;
+            // Not on the UI thread: a network share that is not available blocks until it times out
+            await Task.Run(() => SettingsManager.CopySettingsFileTo(folderLocation));
         }
         catch (Exception ex)
         {
-            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, ex.Message,
-                ChildWindowIcon.Error);
-
-            return false;
+            error = ex.Message;
         }
+        finally
+        {
+            IsChangingLocation = false;
+        }
+
+        if (error == null)
+            return true;
+
+        await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, error,
+            ChildWindowIcon.Error);
+
+        return false;
     }
 
     /// <summary>
