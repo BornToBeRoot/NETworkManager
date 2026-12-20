@@ -3710,7 +3710,7 @@ Windows 설정 &gt; 개인정보 보호 및 보안 &gt; 위치를 열고 데스�
     <value>일일 백업 생성</value>
   </data>
   <data name="HelpMessage_MaximumNumberOfBackups" xml:space="preserve">
-    <value>가장 오래된 백업이 삭제되기 전에 유지되는 백업 수입니다.</value>
+    <value>Number of backups (daily, before an update and created manually) that are retained before the oldest one is deleted.</value>
   </data>
   <data name="SettingManagedByAdministrator" xml:space="preserve">
     <value>이 설정은 관리자가 관리합니다.</value>
@@ -3725,30 +3725,50 @@ Windows 설정 &gt; 개인정보 보호 및 보안 &gt; 위치를 열고 데스�
     <value>기본 위치로 복원하시겠습니까?</value>
   </data>
   <data name="RestoreDefaultSettingsLocationMessage" xml:space="preserve">
-    <value>기본 설정 위치가 복원되고 이후에 응용 프로그램이 재시작됩니다.
+    <value>The default settings location is restored and the application is restarted afterwards.
 
-필요한 경우 "setings.json" 파일을 "{0}"에서 "{1}"로 복사하여 이전 설정을 마이그레이션할 수 있습니다. 이를 위해 응용 프로그램을 닫아야 설정이 덮어쓰이지 않습니다.</value>
+The settings and their backups are copied from "{0}" to "{1}". The files at the old location are kept.</value>
+  </data>
+  <data name="RestoreDefaultSettingsLocationUseExistingMessage" xml:space="preserve">
+    <value>The default settings location is restored and the application is restarted afterwards.
+
+The default location "{1}" already contains settings, they are used. The settings from "{0}" are not copied.</value>
   </data>
   <data name="ChangeLocationQuestion" xml:space="preserve">
     <value>위치를 변경하시겠습니까?</value>
   </data>
   <data name="ChangeSettingsLocationMessage" xml:space="preserve">
-    <value>설정 위치가 변경되고 이후 응용 프로그램이 재시작됩니다..
+    <value>The settings location is changed and the application is restarted afterwards.
 
-필요한 경우 "setings.json" 파일을 "{0}"에서 "{1}"로 복사하여 이전 설정을 마이그레이션할 수 있습니다. 이를 위해 응용 프로그램을 닫아야 설정이 덮어쓰이지 않습니다.</value>
+The settings and their backups are copied from "{0}" to "{1}". The files at the old location are kept.</value>
+  </data>
+  <data name="ChangeSettingsLocationUseExistingMessage" xml:space="preserve">
+    <value>The settings location is changed and the application is restarted afterwards.
+
+The new location "{1}" already contains settings, they are used. The settings from "{0}" are not copied.</value>
   </data>
   <data name="EnterValidFolderPath" xml:space="preserve">
     <value>유효한 폴더 경로를 입력하세요!</value>
   </data>
   <data name="ChangeProfilesLocationMessage" xml:space="preserve">
-    <value>프로필 위치가 변경되고 이후 응용 프로그램이 재시작됩니다
+    <value>The profiles location is changed and the application is restarted afterwards.
 
-필요한 경우 프로필 파일을 “{0}”에서 “{1}”로 복사하여 기존 프로필을 마이그레이션할 수 있습니다. 프로필을 덮어쓰지 않으려면 응용 프로그램을 닫아야 합니다.</value>
+The profile files are copied from "{0}" to "{1}". The files at the old location are kept.</value>
+  </data>
+  <data name="ChangeProfilesLocationUseExistingMessage" xml:space="preserve">
+    <value>The profiles location is changed and the application is restarted afterwards.
+
+The new location "{1}" already contains profile files, they are used. The profile files from "{0}" are not copied.</value>
   </data>
   <data name="RestoreDefaultProfilesLocationMessage" xml:space="preserve">
-    <value>기본 프로필 위치가 복원되고 이후에 애플리케이션이 재시작됩니다.
+    <value>The default profiles location is restored and the application is restarted afterwards.
 
-필요한 경우 프로필 파일을 “{0}”에서 “{1}”로 복사하여 기존 프로필을 마이그레이션할 수 있습니다. 프로필을 덮어쓰지 않으려면 애플리케이션을 닫아야 합니다.</value>
+The profile files are copied from "{0}" to "{1}". The files at the old location are kept.</value>
+  </data>
+  <data name="RestoreDefaultProfilesLocationUseExistingMessage" xml:space="preserve">
+    <value>The default profiles location is restored and the application is restarted afterwards.
+
+The default location "{1}" already contains profile files, they are used. The profile files from "{0}" are not copied.</value>
   </data>
   <data name="NetworkConnection" xml:space="preserve">
     <value>네트워크 연결</value>
@@ -5724,5 +5744,79 @@ Do you want to close all hosts?</value>
   </data>
   <data name="PreReleaseAvailableVersionX" xml:space="preserve">
     <value>사전 출시 {0}을(를) 이용할 수 있습니다. 다운로드 페이지를 열려면 클릭하세요.</value>
+  </data>
+  <data name="SettingsCannotBeUpgraded" xml:space="preserve">
+    <value>Settings can't be upgraded</value>
+  </data>
+  <data name="SettingsCannotBeUpgradedMessage" xml:space="preserve">
+    <value>The settings are from version {0}. Settings of versions older than {1} can't be upgraded.
+
+To keep them, select No, start NETworkManager {1} once and then this version again.
+
+Reset the settings? A backup is kept. Otherwise the application is closed.</value>
+  </data>
+  <data name="SettingsRestored" xml:space="preserve">
+    <value>Settings restored</value>
+  </data>
+  <data name="SettingsRestoredFromBackupMessage" xml:space="preserve">
+    <value>The settings file could not be read. The settings were restored from the backup of {0}.</value>
+  </data>
+  <data name="FolderIsUsedForTheLocalSettingsMessage" xml:space="preserve">
+    <value>This folder is used for the local settings of the application. Select another folder.</value>
+  </data>
+  <data name="Backups" xml:space="preserve">
+    <value>Backups</value>
+  </data>
+  <data name="CreateBackup" xml:space="preserve">
+    <value>Create backup</value>
+  </data>
+  <data name="OpenFolder" xml:space="preserve">
+    <value>Open folder</value>
+  </data>
+  <data name="RestoreDots" xml:space="preserve">
+    <value>Restore...</value>
+  </data>
+  <data name="DeleteBackup" xml:space="preserve">
+    <value>Delete backup</value>
+  </data>
+  <data name="DeleteBackupMessage" xml:space="preserve">
+    <value>The selected backup will be deleted permanently.</value>
+  </data>
+  <data name="DeleteBackupsMessage" xml:space="preserve">
+    <value>The selected backups will be deleted permanently.</value>
+  </data>
+  <data name="RestoreBackupQuestion" xml:space="preserve">
+    <value>Restore backup?</value>
+  </data>
+  <data name="RestoreBackupMessage" xml:space="preserve">
+    <value>The settings are replaced by the backup of {0} (version {1}) and the application is restarted. A backup of the current settings is created first.</value>
+  </data>
+  <data name="SettingsCouldNotBeLoadedOrSavedMessage" xml:space="preserve">
+    <value>The settings file "{0}" could not be loaded or saved:
+
+{1}
+
+Check that the file and its folder are accessible (e.g. not opened by another program, not read-only) and start the application again. The application is closed.</value>
+  </data>
+  <data name="LocalSettingsCouldNotBeRead" xml:space="preserve">
+    <value>Local settings could not be read</value>
+  </data>
+  <data name="LocalSettingsCouldNotBeReadMessage" xml:space="preserve">
+    <value>The local settings, which store a custom location of the settings, could not be read. The settings are loaded from the default location. If you use a custom location, set it again in Settings &gt; Settings.</value>
+  </data>
+  <data name="DeleteBackupsX" xml:space="preserve">
+    <value>Delete backups ({0})</value>
+  </data>
+  <data name="FolderIsUsedForTheProfilesMessage" xml:space="preserve">
+    <value>This folder is used for the profiles. Select another folder.</value>
+  </data>
+  <data name="FolderIsUsedForTheSettingsMessage" xml:space="preserve">
+    <value>This folder is used for the settings. Select another folder.</value>
+  </data>
+  <data name="SettingsLocationNotAvailable" xml:space="preserve">
+    <value>Settings location not available</value>
+  </data>
+  <data name="SettingsLocationNotAvailableMessage" xml:space="preserve">
+    <value>The location of the settings "{0}" is not available (e.g. a network drive that is not connected, or a mapped drive when running as administrator). The settings in "{1}" are used until the next start.</value>
   </data>
 </root>
