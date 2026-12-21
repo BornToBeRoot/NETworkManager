@@ -5837,17 +5837,17 @@ Vuoi chiudere tutti gli host?</value>
     <value>Le impostazioni non possono essere aggiornate</value>
   </data>
   <data name="SettingsCannotBeUpgradedMessage" xml:space="preserve">
-    <value>The settings are from version {0}. Settings of versions older than {1} can't be upgraded.
+    <value>Le impostazioni provengono dalla versione {0}. Le impostazioni delle versioni precedenti alla {1} non possono essere aggiornate.
 
-To keep them, select No, start NETworkManager {1} once and then this version again.
+Per mantenerle, seleziona 'No', avvia NETworkManager {1} una volta e poi di nuovo questa versione.
 
-Reset the settings? A backup is kept. Otherwise the application is closed.</value>
+Vuoi ripristinare le impostazioni? Verrà mantenuto un backup. Altrimenti l'applicazione verrà chiusa.</value>
   </data>
   <data name="SettingsRestored" xml:space="preserve">
     <value>Impostazioni ripristinate</value>
   </data>
   <data name="SettingsRestoredFromBackupMessage" xml:space="preserve">
-    <value>The settings file could not be read. The settings were restored from the backup of {0}.</value>
+    <value>Impossibile leggere il file delle impostazioni. Le impostazioni sono state ripristinate dal backup di {0}.</value>
   </data>
   <data name="FolderIsUsedForTheLocalSettingsMessage" xml:space="preserve">
     <value>Questa cartella viene usata per le impostazioni locali dell'applicazione. Seleziona un'altra cartella.</value>
@@ -5877,23 +5877,23 @@ Reset the settings? A backup is kept. Otherwise the application is closed.</valu
     <value>Vuoi ripristinare il backup?</value>
   </data>
   <data name="RestoreBackupMessage" xml:space="preserve">
-    <value>The settings are replaced by the backup of {0} (version {1}) and the application is restarted. A backup of the current settings is created first.</value>
+    <value>Le impostazioni verranno sostituite dal backup di {0} (versione {1}) e l'applicazione verrà riavviata. Per prima cosa verrà creato un backup delle impostazioni attuali.</value>
   </data>
   <data name="SettingsCouldNotBeLoadedOrSavedMessage" xml:space="preserve">
-    <value>The settings file "{0}" could not be loaded or saved:
+    <value>Non è stato possibile caricare o salvare il file delle impostazioni "{0}":
 
 {1}
 
-Check that the file and its folder are accessible (e.g. not opened by another program, not read-only) and start the application again. The application is closed.</value>
+Verifica che il file e la sua cartella siano accessibili (ad esempio non aperti da un altro programma, o non di sola lettura) e avvia nuovamente l'applicazione. L'applicazione è chiusa.</value>
   </data>
   <data name="LocalSettingsCouldNotBeRead" xml:space="preserve">
     <value>Impossibile leggere le impostazioni locali</value>
   </data>
   <data name="LocalSettingsCouldNotBeReadMessage" xml:space="preserve">
-    <value>The local settings, which store a custom location of the settings, could not be read. The settings are loaded from the default location. If you use a custom location, set it again in Settings &gt; Settings.</value>
+    <value>Non è stato possibile leggere le impostazioni locali, che memorizzano un percorso personalizzato delle impostazioni. Le impostazioni verranno caricate dal percorso predefinita. Se usi un percorso personalizzato, impostalo nuovamente in Impostazioni &gt; Impostazioni.</value>
   </data>
   <data name="DeleteBackupsX" xml:space="preserve">
-    <value>Delete backups ({0})</value>
+    <value>Elimina backup ({0})</value>
   </data>
   <data name="FolderIsUsedForTheProfilesMessage" xml:space="preserve">
     <value>Questa cartella viene usata per i profili. Seleziona un'altra cartella.</value>
@@ -5905,6 +5905,6 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
     <value>Percorso  impostazioni non disponibile</value>
   </data>
   <data name="SettingsLocationNotAvailableMessage" xml:space="preserve">
-    <value>The location of the settings "{0}" is not available (e.g. a network drive that is not connected, or a mapped drive when running as administrator). The settings in "{1}" are used until the next start.</value>
+    <value>Il percorso "{0}" delle impostazioni non è disponibile (es. un'unità di rete non connessa o un'unità mappata quando si esegue come amministratore). Fino al successivo avvio verranno usate le impostazioni in "{1}".</value>
   </data>
 </root>
