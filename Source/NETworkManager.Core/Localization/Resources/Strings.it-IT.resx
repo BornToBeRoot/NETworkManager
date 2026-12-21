@@ -3842,19 +3842,19 @@ Se il nuovo percorso "{1}" contiene già le impostazioni, verranno usate. Le imp
 I file del profilo verranno copiati da "{0}" a "{1}". I file nel vecchio percorso verranno mantenuti.</value>
   </data>
   <data name="ChangeProfilesLocationUseExistingMessage" xml:space="preserve">
-    <value>The profiles location is changed and the application is restarted afterwards.
+    <value>Verrà modificato il percorso dei profili e successivamente verrà riavviata l'applicazione.
 
-The new location "{1}" already contains profile files, they are used. The profile files from "{0}" are not copied.</value>
+Se il nuovo percorso "{1}" contiene già dei file profilo, verranno usati. Non verranno copiati i file profilo da "{0}".</value>
   </data>
   <data name="RestoreDefaultProfilesLocationMessage" xml:space="preserve">
-    <value>The default profiles location is restored and the application is restarted afterwards.
+    <value>Verrà ripristinato il percorso predefinito dei profili e successivamente verrà riavviata l'applicazione.
 
-The profile files are copied from "{0}" to "{1}". The files at the old location are kept.</value>
+I file del profilo verranno copiati da "{0}" a "{1}". I file nel vecchio percorso verranno mantenuti.</value>
   </data>
   <data name="RestoreDefaultProfilesLocationUseExistingMessage" xml:space="preserve">
-    <value>The default profiles location is restored and the application is restarted afterwards.
+    <value>Verra ripristinato il percorso predefinito dei profili e successivamente verrà riavviata l'applicazione.
 
-The default location "{1}" already contains profile files, they are used. The profile files from "{0}" are not copied.</value>
+Se il percorso predefinito "{1}" contiene già dei file profilo, verranno usati. Non verranno copiati i file del profilo da "{0}".</value>
   </data>
   <data name="NetworkConnection" xml:space="preserve">
     <value>Connessione di rete</value>
@@ -5828,13 +5828,13 @@ Vuoi chiudere tutti gli host?</value>
     <value>Apri in</value>
   </data>
   <data name="UpdateAvailableVersionX" xml:space="preserve">
-    <value>Version {0} is available. Click to open the download page.</value>
+    <value>È disponibile la versione {0}. Fai clic per aprire la pagina di download.</value>
   </data>
   <data name="PreReleaseAvailableVersionX" xml:space="preserve">
-    <value>Pre-release {0} is available. Click to open the download page.</value>
+    <value>È disponibile la versione brta {0}. Fai clic per aprire la pagina di download.</value>
   </data>
   <data name="SettingsCannotBeUpgraded" xml:space="preserve">
-    <value>Settings can't be upgraded</value>
+    <value>Le impostazioni non possono essere aggiornate</value>
   </data>
   <data name="SettingsCannotBeUpgradedMessage" xml:space="preserve">
     <value>The settings are from version {0}. Settings of versions older than {1} can't be upgraded.
@@ -5844,37 +5844,37 @@ To keep them, select No, start NETworkManager {1} once and then this version aga
 Reset the settings? A backup is kept. Otherwise the application is closed.</value>
   </data>
   <data name="SettingsRestored" xml:space="preserve">
-    <value>Settings restored</value>
+    <value>Impostazioni ripristinate</value>
   </data>
   <data name="SettingsRestoredFromBackupMessage" xml:space="preserve">
     <value>The settings file could not be read. The settings were restored from the backup of {0}.</value>
   </data>
   <data name="FolderIsUsedForTheLocalSettingsMessage" xml:space="preserve">
-    <value>This folder is used for the local settings of the application. Select another folder.</value>
+    <value>Questa cartella viene usata per le impostazioni locali dell'applicazione. Seleziona un'altra cartella.</value>
   </data>
   <data name="Backups" xml:space="preserve">
-    <value>Backups</value>
+    <value>Backup</value>
   </data>
   <data name="CreateBackup" xml:space="preserve">
-    <value>Create backup</value>
+    <value>Crea backup</value>
   </data>
   <data name="OpenFolder" xml:space="preserve">
-    <value>Open folder</value>
+    <value>Apri cartella</value>
   </data>
   <data name="RestoreDots" xml:space="preserve">
-    <value>Restore...</value>
+    <value>Ripristina...</value>
   </data>
   <data name="DeleteBackup" xml:space="preserve">
-    <value>Delete backup</value>
+    <value>Elimina backup</value>
   </data>
   <data name="DeleteBackupMessage" xml:space="preserve">
-    <value>The selected backup will be deleted permanently.</value>
+    <value>Il backup selezionato verrà eliminato in modo permanente.</value>
   </data>
   <data name="DeleteBackupsMessage" xml:space="preserve">
-    <value>The selected backups will be deleted permanently.</value>
+    <value>I backup selezionati verranno eliminati in modo permanente.</value>
   </data>
   <data name="RestoreBackupQuestion" xml:space="preserve">
-    <value>Restore backup?</value>
+    <value>Vuoi ripristinare il backup?</value>
   </data>
   <data name="RestoreBackupMessage" xml:space="preserve">
     <value>The settings are replaced by the backup of {0} (version {1}) and the application is restarted. A backup of the current settings is created first.</value>
@@ -5887,7 +5887,7 @@ Reset the settings? A backup is kept. Otherwise the application is closed.</valu
 Check that the file and its folder are accessible (e.g. not opened by another program, not read-only) and start the application again. The application is closed.</value>
   </data>
   <data name="LocalSettingsCouldNotBeRead" xml:space="preserve">
-    <value>Local settings could not be read</value>
+    <value>Impossibile leggere le impostazioni locali</value>
   </data>
   <data name="LocalSettingsCouldNotBeReadMessage" xml:space="preserve">
     <value>The local settings, which store a custom location of the settings, could not be read. The settings are loaded from the default location. If you use a custom location, set it again in Settings &gt; Settings.</value>
@@ -5896,13 +5896,13 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
     <value>Delete backups ({0})</value>
   </data>
   <data name="FolderIsUsedForTheProfilesMessage" xml:space="preserve">
-    <value>This folder is used for the profiles. Select another folder.</value>
+    <value>Questa cartella viene usata per i profili. Seleziona un'altra cartella.</value>
   </data>
   <data name="FolderIsUsedForTheSettingsMessage" xml:space="preserve">
-    <value>This folder is used for the settings. Select another folder.</value>
+    <value>Questa cartella viene usata per le impostazioni. Seleziona un'altra cartella.</value>
   </data>
   <data name="SettingsLocationNotAvailable" xml:space="preserve">
-    <value>Settings location not available</value>
+    <value>Percorso  impostazioni non disponibile</value>
   </data>
   <data name="SettingsLocationNotAvailableMessage" xml:space="preserve">
     <value>The location of the settings "{0}" is not available (e.g. a network drive that is not connected, or a mapped drive when running as administrator). The settings in "{1}" are used until the next start.</value>
