@@ -3796,7 +3796,7 @@ Se selezioni 'Annulla', il file del profilo non verrà crittografato.</value>
     <value>Crea backup giornaliero</value>
   </data>
   <data name="HelpMessage_MaximumNumberOfBackups" xml:space="preserve">
-    <value>Number of backups (daily, before an update and created manually) that are retained before the oldest one is deleted.</value>
+    <value>Numero di backup (giornalieri, prima di un aggiornamento e creati manualmente) conservati prima che quello più vecchio venga eliminato.</value>
   </data>
   <data name="SettingManagedByAdministrator" xml:space="preserve">
     <value>Questa impostazione è gestita dall'amministratore.</value>
@@ -3811,35 +3811,35 @@ Se selezioni 'Annulla', il file del profilo non verrà crittografato.</value>
     <value>Vuoi ripristinare il percorso predefinito?</value>
   </data>
   <data name="RestoreDefaultSettingsLocationMessage" xml:space="preserve">
-    <value>The default settings location is restored and the application is restarted afterwards.
+    <value>Verrà ripristinato il percorso predefinito delle impostazioni  e successivamente verrà riavviata l'applicazione.
 
-The settings and their backups are copied from "{0}" to "{1}". The files at the old location are kept.</value>
+Le impostazioni e i relativi backup verranno copiati da "{0}" a "{1}". I file nel vecchio percorso verranno mantenuti.</value>
   </data>
   <data name="RestoreDefaultSettingsLocationUseExistingMessage" xml:space="preserve">
-    <value>The default settings location is restored and the application is restarted afterwards.
+    <value>Verrà ripristinato il percorso predefinite delle impostazioni e successivamente verrà riavviata l'applicazione..
 
-The default location "{1}" already contains settings, they are used. The settings from "{0}" are not copied.</value>
+Se il percorso predefinito "{1}" contiene già le impostazioni, verranno usate. Le impostazioni non verranno copiate da "{0}".</value>
   </data>
   <data name="ChangeLocationQuestion" xml:space="preserve">
     <value>Vuoi modificare il percorso?</value>
   </data>
   <data name="ChangeSettingsLocationMessage" xml:space="preserve">
-    <value>The settings location is changed and the application is restarted afterwards.
+    <value>Verrà modificato il percorso delle impostazioni  e successivamente verrà riavviata l'applicazione.
 
-The settings and their backups are copied from "{0}" to "{1}". The files at the old location are kept.</value>
+Le impostazioni e i relativi backup verranno copiati da "{0}" a "{1}". I file nel vecchio percorso verranno mantenuti.</value>
   </data>
   <data name="ChangeSettingsLocationUseExistingMessage" xml:space="preserve">
-    <value>The settings location is changed and the application is restarted afterwards.
+    <value>Verrà modificato ii percorso delle impostazioni e successivamente verrà riavviata l'applicazione.
 
-The new location "{1}" already contains settings, they are used. The settings from "{0}" are not copied.</value>
+Se il nuovo percorso "{1}" contiene già le impostazioni, verranno usate. Le impostazioni non verranno copiate da "{0}".</value>
   </data>
   <data name="EnterValidFolderPath" xml:space="preserve">
     <value>Inserisci un percorso valido!</value>
   </data>
   <data name="ChangeProfilesLocationMessage" xml:space="preserve">
-    <value>The profiles location is changed and the application is restarted afterwards.
+    <value>Verrà modificato il percorso dei profili e successivamente verrà riavviata l'applicazione.
 
-The profile files are copied from "{0}" to "{1}". The files at the old location are kept.</value>
+I file del profilo verranno copiati da "{0}" a "{1}". I file nel vecchio percorso verranno mantenuti.</value>
   </data>
   <data name="ChangeProfilesLocationUseExistingMessage" xml:space="preserve">
     <value>The profiles location is changed and the application is restarted afterwards.
