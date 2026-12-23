@@ -72,16 +72,13 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
             // Show restart required note for some settings
             case nameof(SettingsInfo.Localization_CultureCode):
-                // Not if the current language is selected again
-                IsRestartRequired = _backgroundJobIntervalChanged ||
-                                    SettingsManager.Current.Localization_CultureCode !=
-                                    LocalizationManager.GetInstance().Current.Code;
+                CheckRestartRequired();
 
                 break;
 
             case nameof(SettingsInfo.General_BackgroundJobInterval):
                 _backgroundJobIntervalChanged = true;
-                IsRestartRequired = true;
+                CheckRestartRequired();
 
                 break;
 
@@ -120,6 +117,17 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
                 break;
         }
+    }
+
+    /// <summary>
+    ///     Shows the restart required note if a changed setting only applies after a restart (not if the current language
+    ///     is selected again).
+    /// </summary>
+    private void CheckRestartRequired()
+    {
+        IsRestartRequired = _backgroundJobIntervalChanged ||
+                            SettingsManager.Current.Localization_CultureCode !=
+                            LocalizationManager.GetInstance().Current.Code;
     }
 
     /// <summary>
