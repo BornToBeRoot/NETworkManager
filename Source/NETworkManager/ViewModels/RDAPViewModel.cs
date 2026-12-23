@@ -492,7 +492,6 @@ public class RDAPViewModel : ViewModelBase
         var childWindowViewModel = new ExportViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             try
             {
@@ -512,7 +511,6 @@ public class RDAPViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         }, [
             ExportFileType.Json, ExportFileType.Txt
         ], false, SettingsManager.Current.RDAP_ExportFileType, SettingsManager.Current.RDAP_ExportFilePath);
@@ -520,8 +518,6 @@ public class RDAPViewModel : ViewModelBase
         childWindow.Title = Strings.Export;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return window.ShowChildWindowAsync(childWindow);
     }

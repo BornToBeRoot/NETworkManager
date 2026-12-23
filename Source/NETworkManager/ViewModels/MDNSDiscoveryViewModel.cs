@@ -1081,7 +1081,6 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
         var childWindowViewModel = new ExportViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             try
             {
@@ -1118,7 +1117,6 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         }, [
             ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
         ], true, SettingsManager.Current.MDNSDiscovery_ExportFileType,
@@ -1127,8 +1125,6 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
         childWindow.Title = Strings.Export;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return window.ShowChildWindowAsync(childWindow);
     }

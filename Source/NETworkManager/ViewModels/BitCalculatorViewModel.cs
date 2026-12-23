@@ -209,7 +209,6 @@ public class BitCalculatorViewModel : ViewModelBase
         var childWindowViewModel = new ExportViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             try
             {
@@ -230,7 +229,6 @@ public class BitCalculatorViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         }, [
                 ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
             ], false, SettingsManager.Current.BitCalculator_ExportFileType,
@@ -239,8 +237,6 @@ public class BitCalculatorViewModel : ViewModelBase
         childWindow.Title = Strings.Export;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }

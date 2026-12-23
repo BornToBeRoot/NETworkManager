@@ -255,7 +255,6 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
         var childWindowViewModel = new RemoteDesktopConnectViewModel(instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             ConfigurationManager.OnDialogClose();
 
@@ -295,7 +294,6 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             ConfigurationManager.OnDialogClose();
         })
@@ -306,8 +304,6 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
         childWindow.Title = Strings.Connect;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         ConfigurationManager.OnDialogOpen();
 
@@ -338,7 +334,6 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
         var childWindowViewModel = new RemoteDesktopConnectViewModel(instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             ConfigurationManager.OnDialogClose();
 
@@ -358,7 +353,6 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             ConfigurationManager.OnDialogClose();
         },
@@ -372,8 +366,6 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
         childWindow.Title = Strings.ConnectAs;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         ConfigurationManager.OnDialogOpen();
 

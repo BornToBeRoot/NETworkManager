@@ -452,7 +452,6 @@ public class SettingsProfilesViewModel : ViewModelBase
         var childWindowViewModel = new ProfileFileViewModel(instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             profileName = instance.Name;
 
@@ -460,14 +459,11 @@ public class SettingsProfilesViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         });
 
         childWindow.Title = Strings.AddProfileFile;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
 
@@ -499,7 +495,6 @@ public class SettingsProfilesViewModel : ViewModelBase
         var childWindowViewModel = new ProfileFileViewModel(instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             profileName = instance.Name;
 
@@ -507,14 +502,11 @@ public class SettingsProfilesViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         }, SelectedProfileFile);
 
         childWindow.Title = Strings.EditProfileFile;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
 
@@ -573,7 +565,6 @@ public class SettingsProfilesViewModel : ViewModelBase
         var childWindowViewModel = new CredentialsSetPasswordViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
             try
             {
                 ProfileManager.EnableEncryption(profileFile, instance.Password);
@@ -588,14 +579,11 @@ public class SettingsProfilesViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         });
 
         childWindow.Title = Strings.SetMasterPassword;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
 
@@ -617,7 +605,6 @@ public class SettingsProfilesViewModel : ViewModelBase
         var childWindowViewModel = new CredentialsChangePasswordViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             try
             {
@@ -640,14 +627,11 @@ public class SettingsProfilesViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         });
 
         childWindow.Title = Strings.ChangeMasterPassword;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
 
@@ -669,7 +653,6 @@ public class SettingsProfilesViewModel : ViewModelBase
         var childWindowViewModel = new CredentialsPasswordViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             try
             {
@@ -693,14 +676,11 @@ public class SettingsProfilesViewModel : ViewModelBase
         }, _ =>
             {
                 childWindow.IsOpen = false;
-                ConfigurationManager.Current.IsChildWindowOpen = false;
             });
 
         childWindow.Title = Strings.MasterPassword;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
 

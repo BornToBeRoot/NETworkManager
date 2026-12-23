@@ -392,7 +392,6 @@ public class PowerShellHostViewModel : ProfileHostViewModelBase
         var childWindowViewModel = new PowerShellConnectViewModel(instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             ConfigurationManager.OnDialogClose();
 
@@ -417,7 +416,6 @@ public class PowerShellHostViewModel : ProfileHostViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             ConfigurationManager.OnDialogClose();
         }, host);
@@ -425,8 +423,6 @@ public class PowerShellHostViewModel : ProfileHostViewModelBase
         childWindow.Title = Strings.Connect;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         ConfigurationManager.OnDialogOpen();
 

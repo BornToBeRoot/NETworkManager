@@ -445,20 +445,16 @@ public class PortScannerSettingsViewModel : ViewModelBase
         var childWindowViewModel = new PortProfileViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             SettingsManager.Current.PortScanner_PortProfiles.Add(new PortProfileInfo(instance.Name, instance.Ports));
         }, async _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         });
 
         childWindow.Title = Strings.AddPortProfile;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }
@@ -472,7 +468,6 @@ public class PortScannerSettingsViewModel : ViewModelBase
         var childWindowViewModel = new PortProfileViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             // Same ID, profiles that reference the port profile still find it (also with a new name)
             var editedPortProfile = new PortProfileInfo(instance.Name, instance.Ports);
@@ -485,15 +480,12 @@ public class PortScannerSettingsViewModel : ViewModelBase
         }, async _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         }, true,
             portProfile);
 
         childWindow.Title = Strings.EditPortProfile;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }

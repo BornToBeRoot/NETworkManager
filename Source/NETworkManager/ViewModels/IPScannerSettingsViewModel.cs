@@ -885,7 +885,6 @@ public class IPScannerSettingsViewModel : ViewModelBase
         var childWindowViewModel = new CustomCommandViewModel(instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             SettingsManager.Current.IPScanner_CustomCommands.Add(new CustomCommandInfo(
                 instance.ID,
@@ -896,14 +895,11 @@ public class IPScannerSettingsViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         });
 
         childWindow.Title = Strings.AddCustomCommand;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }
@@ -919,7 +915,6 @@ public class IPScannerSettingsViewModel : ViewModelBase
         var childWindowViewModel = new CustomCommandViewModel(instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             SettingsManager.Current.IPScanner_CustomCommands.Remove(SelectedCustomCommand);
             SettingsManager.Current.IPScanner_CustomCommands.Add(new CustomCommandInfo(instance.ID, instance.Name,
@@ -927,14 +922,11 @@ public class IPScannerSettingsViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         }, true, SelectedCustomCommand);
 
         childWindow.Title = Strings.EditCustomCommand;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }

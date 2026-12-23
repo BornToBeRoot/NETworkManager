@@ -947,7 +947,6 @@ public class NetworkInterfaceViewModel : ProfileHostViewModelBase
         var childWindowViewModel = new ExportViewModel(async instance =>
             {
                 childWindow.IsOpen = false;
-                ConfigurationManager.Current.IsChildWindowOpen = false;
 
                 try
                 {
@@ -968,7 +967,6 @@ public class NetworkInterfaceViewModel : ProfileHostViewModelBase
             }, _ =>
             {
                 childWindow.IsOpen = false;
-                ConfigurationManager.Current.IsChildWindowOpen = false;
             }, [
                 ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
             ], true,
@@ -978,8 +976,6 @@ public class NetworkInterfaceViewModel : ProfileHostViewModelBase
         childWindow.Title = Strings.Export;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }
@@ -1252,20 +1248,16 @@ public class NetworkInterfaceViewModel : ProfileHostViewModelBase
         var childWindowViewModel = new IPAddressAndSubnetmaskViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             await AddIPv4Address(networkInterface, instance.IPAddress, instance.Subnetmask);
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         });
 
         childWindow.Title = Strings.AddIPv4Address;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }
@@ -1286,13 +1278,11 @@ public class NetworkInterfaceViewModel : ProfileHostViewModelBase
         var childWindowViewModel = new DropDownViewModel(async instance =>
             {
                 childWindow.IsOpen = false;
-                ConfigurationManager.Current.IsChildWindowOpen = false;
 
                 await RemoveIPv4Address(networkInterface, instance.SelectedValue.Split("/")[0]);
             }, _ =>
             {
                 childWindow.IsOpen = false;
-                ConfigurationManager.Current.IsChildWindowOpen = false;
             },
                 [.. networkInterface.IPv4Address.Select(x => $"{x.Item1}/{Subnetmask.ConvertSubnetmaskToCidr(x.Item2)}")],
                 Strings.IPv4Address
@@ -1301,8 +1291,6 @@ public class NetworkInterfaceViewModel : ProfileHostViewModelBase
         childWindow.Title = Strings.RemoveIPv4Address;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }

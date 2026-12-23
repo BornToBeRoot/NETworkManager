@@ -549,7 +549,6 @@ public static class ProfileDialogManager
         void CloseChild()
         {
             childWindow.IsOpen = false;
-            Settings.ConfigurationManager.Current.IsChildWindowOpen = false;
 
             viewModel.OnProfileManagerDialogClose();
         }
@@ -567,8 +566,6 @@ public static class ProfileDialogManager
 
         viewModel.OnProfileManagerDialogOpen();
 
-        Settings.ConfigurationManager.Current.IsChildWindowOpen = true;
-
         return parentWindow.ShowChildWindowAsync(childWindow);
     }
 
@@ -579,7 +576,6 @@ public static class ProfileDialogManager
         void CloseChild()
         {
             childWindow.IsOpen = false;
-            Settings.ConfigurationManager.Current.IsChildWindowOpen = false;
 
             viewModel.OnProfileManagerDialogClose();
         }
@@ -597,8 +593,6 @@ public static class ProfileDialogManager
 
         viewModel.OnProfileManagerDialogOpen();
 
-        Settings.ConfigurationManager.Current.IsChildWindowOpen = true;
-
         return parentWindow.ShowChildWindowAsync(childWindow);
     }
 
@@ -609,7 +603,6 @@ public static class ProfileDialogManager
         void CloseChild()
         {
             childWindow.IsOpen = false;
-            Settings.ConfigurationManager.Current.IsChildWindowOpen = false;
 
             viewModel.OnProfileManagerDialogClose();
         }
@@ -626,8 +619,6 @@ public static class ProfileDialogManager
         childWindow.DataContext = childWindowViewModel;
 
         viewModel.OnProfileManagerDialogOpen();
-
-        Settings.ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return parentWindow.ShowChildWindowAsync(childWindow);
     }
@@ -658,7 +649,6 @@ public static class ProfileDialogManager
         void CloseChild()
         {
             childWindow.IsOpen = false;
-            Settings.ConfigurationManager.Current.IsChildWindowOpen = false;
 
             viewModel.OnProfileManagerDialogClose();
         }
@@ -683,8 +673,6 @@ public static class ProfileDialogManager
 
         viewModel.OnProfileManagerDialogOpen();
 
-        Settings.ConfigurationManager.Current.IsChildWindowOpen = true;
-
         return parentWindow.ShowChildWindowAsync(childWindow);
     }
 
@@ -696,7 +684,6 @@ public static class ProfileDialogManager
         void CloseChild()
         {
             childWindow.IsOpen = false;
-            Settings.ConfigurationManager.Current.IsChildWindowOpen = false;
 
             viewModel.OnProfileManagerDialogClose();
         }
@@ -716,8 +703,6 @@ public static class ProfileDialogManager
 
         viewModel.OnProfileManagerDialogOpen();
 
-        Settings.ConfigurationManager.Current.IsChildWindowOpen = true;
-
         return parentWindow.ShowChildWindowAsync(childWindow);
     }
 
@@ -729,7 +714,6 @@ public static class ProfileDialogManager
         void CloseChild()
         {
             childWindow.IsOpen = false;
-            Settings.ConfigurationManager.Current.IsChildWindowOpen = false;
 
             viewModel.OnProfileManagerDialogClose();
         }
@@ -749,8 +733,6 @@ public static class ProfileDialogManager
 
         viewModel.OnProfileManagerDialogOpen();
 
-        Settings.ConfigurationManager.Current.IsChildWindowOpen = true;
-
         return parentWindow.ShowChildWindowAsync(childWindow);
     }
 
@@ -763,7 +745,6 @@ public static class ProfileDialogManager
         void CloseChild()
         {
             childWindow.IsOpen = false;
-            Settings.ConfigurationManager.Current.IsChildWindowOpen = false;
 
             viewModel.OnProfileManagerDialogClose();
         }
@@ -792,8 +773,6 @@ public static class ProfileDialogManager
 
         viewModel.OnProfileManagerDialogOpen();
 
-        Settings.ConfigurationManager.Current.IsChildWindowOpen = true;
-
         return parentWindow.ShowChildWindowAsync(childWindow);
     }
 
@@ -808,7 +787,6 @@ public static class ProfileDialogManager
         void CloseChild()
         {
             childWindow.IsOpen = false;
-            Settings.ConfigurationManager.Current.IsChildWindowOpen = false;
 
             viewModel.OnProfileManagerDialogClose();
         }
@@ -826,8 +804,6 @@ public static class ProfileDialogManager
 
         viewModel.OnProfileManagerDialogOpen();
 
-        Settings.ConfigurationManager.Current.IsChildWindowOpen = true;
-
         return parentWindow.ShowChildWindowAsync(childWindow);
     }
 
@@ -839,7 +815,6 @@ public static class ProfileDialogManager
         void CloseChild()
         {
             childWindow.IsOpen = false;
-            Settings.ConfigurationManager.Current.IsChildWindowOpen = false;
 
             viewModel.OnProfileManagerDialogClose();
         }
@@ -856,8 +831,6 @@ public static class ProfileDialogManager
         childWindow.DataContext = childWindowViewModel;
 
         viewModel.OnProfileManagerDialogOpen();
-
-        Settings.ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return parentWindow.ShowChildWindowAsync(childWindow);
     }

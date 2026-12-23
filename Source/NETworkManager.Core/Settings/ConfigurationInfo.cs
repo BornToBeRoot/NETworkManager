@@ -362,22 +362,6 @@ public class ConfigurationInfo : PropertyChangedBase
     } = string.Empty;
 
     /// <summary>
-    /// Indicates if a child window is open.
-    /// </summary>
-    public bool IsChildWindowOpen
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-            field = value;
-            OnPropertyChanged();
-        }
-    }
-
-    /// <summary>
     /// Indicates if a profile filter popup is open.
     /// </summary>
     public bool IsProfileFilterPopupOpen

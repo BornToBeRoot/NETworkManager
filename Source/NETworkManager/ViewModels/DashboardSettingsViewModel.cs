@@ -558,19 +558,15 @@ public class DashboardSettingsViewModel : ViewModelBase
         var childWindowViewModel = new LatencyTargetDialogViewModel(instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             save(instance.ToTarget());
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         }, target);
 
         childWindow.Title = title;
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }

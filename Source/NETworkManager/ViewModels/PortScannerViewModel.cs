@@ -1515,7 +1515,6 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
         var childWindowViewModel = new ExportViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             try
             {
@@ -1540,7 +1539,6 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         }, [
             ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
         ], true, SettingsManager.Current.PortScanner_ExportFileType,
@@ -1549,8 +1547,6 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
         childWindow.Title = Strings.Export;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return window.ShowChildWindowAsync(childWindow);
     }

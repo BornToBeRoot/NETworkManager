@@ -176,7 +176,6 @@ public class WebConsoleHostViewModel : ProfileHostViewModelBase
         var childWindowViewModel = new WebConsoleConnectViewModel(instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             ConfigurationManager.OnDialogClose();
 
@@ -196,7 +195,6 @@ public class WebConsoleHostViewModel : ProfileHostViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             ConfigurationManager.OnDialogClose();
         })
@@ -207,8 +205,6 @@ public class WebConsoleHostViewModel : ProfileHostViewModelBase
         childWindow.Title = Strings.Connect;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         ConfigurationManager.OnDialogOpen();
 

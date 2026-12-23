@@ -136,14 +136,12 @@ public class SNTPLookupSettingsViewModel : ViewModelBase
         var childWindowViewModel = new ServerConnectionInfoProfileViewModel(instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             SettingsManager.Current.SNTPLookup_SNTPServers.Add(
                 new ServerConnectionInfoProfile(instance.Name, [.. instance.Servers]));
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         },
             (ServerInfoProfileNames, false, false), _profileDialogDefaultValues);
 
@@ -151,8 +149,6 @@ public class SNTPLookupSettingsViewModel : ViewModelBase
         childWindow.Title = Strings.AddSNTPServer;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }
@@ -164,7 +160,6 @@ public class SNTPLookupSettingsViewModel : ViewModelBase
         var childWindowViewModel = new ServerConnectionInfoProfileViewModel(instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             SettingsManager.Current.SNTPLookup_SNTPServers.Remove(SelectedSNTPServer);
             SettingsManager.Current.SNTPLookup_SNTPServers.Add(
@@ -172,7 +167,6 @@ public class SNTPLookupSettingsViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         },
         (ServerInfoProfileNames, true, false),
             _profileDialogDefaultValues, SelectedSNTPServer);
@@ -180,8 +174,6 @@ public class SNTPLookupSettingsViewModel : ViewModelBase
         childWindow.Title = Strings.EditSNTPServer;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }

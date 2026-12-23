@@ -182,7 +182,6 @@ public class TigerVNCHostViewModel : ProfileHostViewModelBase
         var childWindowViewModel = new TigerVNCConnectViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             ConfigurationManager.OnDialogClose();
 
@@ -206,7 +205,6 @@ public class TigerVNCHostViewModel : ProfileHostViewModelBase
         }, async _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             ConfigurationManager.OnDialogClose();
         }, host);
@@ -215,8 +213,6 @@ public class TigerVNCHostViewModel : ProfileHostViewModelBase
         childWindow.Title = Strings.Connect;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         ConfigurationManager.OnDialogOpen();
 

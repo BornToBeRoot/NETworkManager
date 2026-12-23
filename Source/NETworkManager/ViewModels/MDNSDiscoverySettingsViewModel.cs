@@ -136,21 +136,17 @@ public class MDNSDiscoverySettingsViewModel : ViewModelBase
         var childWindowViewModel = new MDNSServiceTypeProfileViewModel(instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             SettingsManager.Current.MDNSDiscovery_ServiceTypeProfiles.Add(
                 new MDNSServiceTypeProfileInfo(instance.Name.Trim(), instance.ServiceTypes.Trim()));
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         });
 
         childWindow.Title = Strings.MDNSDiscovery_AddServiceTypeProfile;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }
@@ -164,7 +160,6 @@ public class MDNSDiscoverySettingsViewModel : ViewModelBase
         var childWindowViewModel = new MDNSServiceTypeProfileViewModel(instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             // Same ID, kept when the profile is edited
             var editedProfile = new MDNSServiceTypeProfileInfo(instance.Name.Trim(), instance.ServiceTypes.Trim());
@@ -177,14 +172,11 @@ public class MDNSDiscoverySettingsViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         }, profile);
 
         childWindow.Title = Strings.MDNSDiscovery_EditServiceTypeProfile;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }

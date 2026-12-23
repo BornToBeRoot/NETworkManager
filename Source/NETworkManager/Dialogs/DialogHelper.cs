@@ -67,14 +67,11 @@ namespace NETworkManager.Dialogs
             var childWindowViewModel = new MessageViewModel(_ =>
             {
                 childWindow.IsOpen = false;
-                ConfigurationManager.Current.IsChildWindowOpen = false;
             }, message, icon, confirmButtonText);
 
             childWindow.Title = title;
 
             childWindow.DataContext = childWindowViewModel;
-
-            ConfigurationManager.Current.IsChildWindowOpen = true;
 
             return parentWindow.ShowChildWindowAsync(childWindow);
         }
@@ -108,21 +105,17 @@ namespace NETworkManager.Dialogs
             var childWindowViewModel = new MessageConfirmationViewModel(_ =>
             {
                 childWindow.IsOpen = false;
-                ConfigurationManager.Current.IsChildWindowOpen = false;
 
                 result = true;
             },
             _ =>
             {
                 childWindow.IsOpen = false;
-                ConfigurationManager.Current.IsChildWindowOpen = false;
             },
             message, icon, confirmButtonText, cancelButtonText);
 
             childWindow.Title = title;
             childWindow.DataContext = childWindowViewModel;
-
-            ConfigurationManager.Current.IsChildWindowOpen = true;
 
             await parentWindow.ShowChildWindowAsync(childWindow);
 
@@ -134,10 +127,6 @@ namespace NETworkManager.Dialogs
         /// window doesn't exist yet - commands that would open another dialog, or run (e.g. refresh) behind it, can't be
         /// executed.
         /// </summary>
-        /// <remarks>
-        /// Asks the windows instead of <see cref="ConfigurationInfo.IsChildWindowOpen"/>: that flag is only reset by the
-        /// buttons of the dialog, not e.g. when the window is closed with the dialog.
-        /// </remarks>
         /// <returns>True if a dialog is open or there is no main window.</returns>
         public static bool IsAnyDialogOpen()
         {

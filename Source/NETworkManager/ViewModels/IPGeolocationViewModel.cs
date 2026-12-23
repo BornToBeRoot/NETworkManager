@@ -326,7 +326,6 @@ public class IPGeolocationViewModel : ViewModelBase
         var childWindowViewModel = new ExportViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             try
             {
@@ -347,7 +346,6 @@ public class IPGeolocationViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         }, [
                 ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
         ], false, SettingsManager.Current.IPGeolocation_ExportFileType,
@@ -356,8 +354,6 @@ public class IPGeolocationViewModel : ViewModelBase
         childWindow.Title = Strings.Export;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return window.ShowChildWindowAsync(childWindow);
     }

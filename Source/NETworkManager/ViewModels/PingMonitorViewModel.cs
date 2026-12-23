@@ -1041,7 +1041,6 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         var childWindowViewModel = new ExportViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             try
             {
@@ -1064,7 +1063,6 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         }, [
             ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
         ], false,
@@ -1074,8 +1072,6 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         childWindow.Title = Strings.Export;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }

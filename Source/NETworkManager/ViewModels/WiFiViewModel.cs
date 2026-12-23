@@ -1406,7 +1406,6 @@ public class WiFiViewModel : ViewModelBase
         {
             // Connect Open/PSK/EAP
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             var ssid = selectedNetwork.IsHidden ? instance.Ssid : selectedNetwork.AvailableNetwork.Ssid;
 
@@ -1440,7 +1439,6 @@ public class WiFiViewModel : ViewModelBase
         {
             // Connect WPS
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             var ssid = selectedNetwork.IsHidden ? instance.Ssid : selectedNetwork.AvailableNetwork.Ssid;
 
@@ -1450,7 +1448,6 @@ public class WiFiViewModel : ViewModelBase
             _ =>
             {
                 childWindow.IsOpen = false;
-                ConfigurationManager.Current.IsChildWindowOpen = false;
             }, (selectedAdapter, selectedNetwork),
             connectMode);
 
@@ -1460,8 +1457,6 @@ public class WiFiViewModel : ViewModelBase
                 : string.Format(Strings.ConnectToXXX, selectedNetwork.AvailableNetwork.Ssid);
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         _ = Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }
@@ -1567,7 +1562,6 @@ public class WiFiViewModel : ViewModelBase
         var childWindowViewModel = new ExportViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             try
             {
@@ -1591,7 +1585,6 @@ public class WiFiViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         }, [
             ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
         ], true, SettingsManager.Current.WiFi_ExportFileType,
@@ -1600,8 +1593,6 @@ public class WiFiViewModel : ViewModelBase
         childWindow.Title = Strings.Export;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }

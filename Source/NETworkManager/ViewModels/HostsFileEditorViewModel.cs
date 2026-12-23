@@ -292,7 +292,6 @@ public class HostsFileEditorViewModel : ViewModelBase
         var childWindowViewModel = new ExportViewModel(async instance =>
             {
                 childWindow.IsOpen = false;
-                ConfigurationManager.Current.IsChildWindowOpen = false;
 
                 try
                 {
@@ -316,7 +315,6 @@ public class HostsFileEditorViewModel : ViewModelBase
             }, _ =>
             {
                 childWindow.IsOpen = false;
-                ConfigurationManager.Current.IsChildWindowOpen = false;
             }, [
                 ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
             ], true, SettingsManager.Current.HostsFileEditor_ExportFileType,
@@ -325,8 +323,6 @@ public class HostsFileEditorViewModel : ViewModelBase
         childWindow.Title = Strings.Export;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }
@@ -415,7 +411,6 @@ public class HostsFileEditorViewModel : ViewModelBase
         var childWindowViewModel = new HostsFileEditorEntryViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             var result = await HostsFileEditor.AddEntryAsync(new HostsFileEntry
                 (
@@ -433,7 +428,6 @@ public class HostsFileEditorViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             IsModifying = false;
         });
@@ -441,8 +435,6 @@ public class HostsFileEditorViewModel : ViewModelBase
         childWindow.Title = Strings.AddEntry;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }
@@ -471,7 +463,6 @@ public class HostsFileEditorViewModel : ViewModelBase
         async void OKAction(HostsFileEditorEntryViewModel instance)
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             var result = instance.IsBulkEdit
                 ? await HostsFileEditor.EditCommentAsync(instance.Entries, instance.Comment)
@@ -493,7 +484,6 @@ public class HostsFileEditorViewModel : ViewModelBase
         void CancelAction(HostsFileEditorEntryViewModel _)
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             IsModifying = false;
         }
@@ -508,8 +498,6 @@ public class HostsFileEditorViewModel : ViewModelBase
             childWindow.Title = Strings.EditEntry;
             childWindow.DataContext = new HostsFileEditorEntryViewModel(OKAction, CancelAction, entries[0], EditMode.Edit);
         }
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }
@@ -536,7 +524,6 @@ public class HostsFileEditorViewModel : ViewModelBase
         var childWindowViewModel = new HostsFileEditorEntryViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             var result = await HostsFileEditor.AddEntryAsync(new HostsFileEntry
                 (
@@ -554,7 +541,6 @@ public class HostsFileEditorViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             IsModifying = false;
         }, SelectedResult, EditMode.Copy);
@@ -562,8 +548,6 @@ public class HostsFileEditorViewModel : ViewModelBase
         childWindow.Title = Strings.CopyEntry;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }

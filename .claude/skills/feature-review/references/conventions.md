@@ -150,8 +150,10 @@ Reference: `HostsFileEditorView.xaml`, `FirewallView.xaml`.
 
 ## Dialogs and confirmations
 
-- Child windows: set `ConfigurationManager.Current.IsChildWindowOpen` before showing and reset it in both
-  OK and Cancel handlers; dialog view models get OK/Cancel actions.
+- Child windows: dialog view models get OK/Cancel actions, both set `childWindow.IsOpen = false` first (before awaited
+  work). No own "dialog is open" flag: MahApps sets `IsAnyDialogOpen` of the window.
+- The window a dialog is shown in: `Application.Current.MainWindow`, or `DialogHelper.GetActiveWindow()` for tools with
+  tabs that can be dragged out.
 - **Every** command that opens a dialog (also only a message) or runs behind one (scan, refresh, auto refresh, modify)
   checks `!DialogHelper.IsAnyDialogOpen()` in its `CanExecute`, no own copy. The dialog gets the focus a moment later:
   without the check, `F2` or a fast second click opens it again. Don't check in the method that shows the dialog

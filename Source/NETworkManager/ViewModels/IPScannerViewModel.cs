@@ -1642,7 +1642,6 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
         var childWindowViewModel = new ExportViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             try
             {
@@ -1671,7 +1670,6 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         }, [
             ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
         ], true, SettingsManager.Current.IPScanner_ExportFileType, SettingsManager.Current.IPScanner_ExportFilePath);
@@ -1679,8 +1677,6 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
         childWindow.Title = Strings.Export;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return window.ShowChildWindowAsync(childWindow);
     }

@@ -192,7 +192,6 @@ public class SettingsNetworkViewModel : ViewModelBase
         var childWindowViewModel = new ServerConnectionInfoProfileViewModel(instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             SettingsManager.Current.Network_CustomDNSServers = new(instance.Servers);
 
@@ -200,7 +199,6 @@ public class SettingsNetworkViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         },
             ([], true, true),
             _profileDialogDefaultValues, info, true);
@@ -208,8 +206,6 @@ public class SettingsNetworkViewModel : ViewModelBase
         childWindow.Title = Strings.EditDNSServer;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }
