@@ -975,7 +975,8 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
             WakeOnLAN_MACAddress = SelectedResult.MACAddress
         };
 
-        var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive);
+        var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive) ??
+                     Application.Current.MainWindow;
 
         await ProfileDialogManager.ShowAddProfileDialog(window, this, profileInfo, null,
             ApplicationName.IPScanner);
@@ -1547,14 +1548,16 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
                 // Show error message if subnet could not be detected
                 if (!subnetDetected)
                 {
-                    var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive);
+                    var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive) ??
+                                 Application.Current.MainWindow;
 
                     await DialogHelper.ShowMessageAsync(window, Strings.Error, Strings.CouldNotDetectSubnetmask, ChildWindowIcon.Error);
                 }
             }
             else
             {
-                var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive);
+                var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive) ??
+                             Application.Current.MainWindow;
 
                 await DialogHelper.ShowMessageAsync(window, Strings.Error, Strings.CouldNotDetectLocalIPAddressMessage, ChildWindowIcon.Error);
             }
@@ -1563,7 +1566,8 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
         {
             Log.Error("Error while detecting the local subnet", ex);
 
-            var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive);
+            var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive) ??
+                         Application.Current.MainWindow;
 
             await DialogHelper.ShowMessageAsync(window, Strings.Error, ex.Message, ChildWindowIcon.Error);
         }
@@ -1620,7 +1624,8 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
             {
                 Log.Error("Error trying to run custom command", ex);
 
-                var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive);
+                var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive) ??
+                             Application.Current.MainWindow;
 
                 await DialogHelper.ShowMessageAsync(window, Strings.Error, ex.Message, ChildWindowIcon.Error);
             }
@@ -1633,7 +1638,8 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
     /// <returns>A task that represents the asynchronous operation.</returns>
     private Task Export()
     {
-        var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive);
+        var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive) ??
+                     Application.Current.MainWindow;
 
         var childWindow = new ExportChildWindow();
 

@@ -109,15 +109,19 @@ namespace NETworkManager.Dialogs
         }
 
         /// <summary>
-        /// Gets whether a dialog (MahApps dialog or child window) is open in the main window, or the main window doesn't
-        /// exist yet - commands that would open another dialog, or run (e.g. refresh) behind it, can't be executed.
+        /// Gets whether a dialog is open in a window of the application (also a dragged-out tab window), or the main
+        /// window doesn't exist yet - commands that would open another dialog, or run (e.g. refresh) behind it, can't be
+        /// executed.
         /// </summary>
+        /// <remarks>
+        /// Asks the windows instead of <see cref="ConfigurationInfo.IsChildWindowOpen"/>: that flag is only reset by the
+        /// buttons of the dialog, not e.g. when the window is closed with the dialog.
+        /// </remarks>
         /// <returns>True if a dialog is open or there is no main window.</returns>
         public static bool IsAnyDialogOpen()
         {
-            return Application.Current.MainWindow is not MetroWindow mainWindow ||
-                   mainWindow.IsAnyDialogOpen ||
-                   ConfigurationManager.Current.IsChildWindowOpen;
+            return Application.Current.MainWindow is not MetroWindow ||
+                   Application.Current.Windows.OfType<MetroWindow>().Any(x => x.IsAnyDialogOpen);
         }
 
         /// <summary>

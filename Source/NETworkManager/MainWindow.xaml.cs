@@ -1252,7 +1252,7 @@ public sealed partial class MainWindow : INotifyPropertyChanged
     private void OpenRunAction()
     {
         // Only one dialog at a time (e.g. the shortcut while another dialog is open)
-        if (ConfigurationManager.Current.IsChildWindowOpen)
+        if (DialogHelper.IsAnyDialogOpen())
             return;
 
         var childWindow = new RunCommandChildWindow(this);

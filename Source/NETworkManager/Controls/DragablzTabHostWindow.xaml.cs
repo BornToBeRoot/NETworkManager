@@ -360,6 +360,10 @@ public sealed partial class DragablzTabHostWindow : INotifyPropertyChanged
         foreach (var tabItem in DragablzTabItem.GetTabItems(this).ToList())
             ((IDragablzTabItem)tabItem.View).CloseTab();
 
+        // A dialog (e.g. export) is closed with the window, its buttons can't reset the state any more
+        if (IsAnyDialogOpen)
+            ConfigurationManager.Current.IsChildWindowOpen = false;
+
         // Reset the dragging state - only if this window is dragged (e.g. closed while merged into another window,
         // IsDraggingWindowChanged doesn't change back then). Another window of the application can be dragged while
         // this one closes (e.g. its last session ended): its placeholders must stay.
