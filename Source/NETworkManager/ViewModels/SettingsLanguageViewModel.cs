@@ -37,8 +37,12 @@ public class SettingsLanguageViewModel : ViewModelBase
                    info.NativeName.IndexOf(search, StringComparison.OrdinalIgnoreCase) > -1;
         };
 
-        SelectedLanguage = Languages.Cast<LocalizationInfo>()
-            .FirstOrDefault(x => x.Code == LocalizationManager.GetInstance().Current.Code);
+        // The language of the settings, it is used after a restart
+        var selectedLanguage =
+            LocalizationManager.GetLocalizationInfoBasedOnCode(SettingsManager.Current.Localization_CultureCode) ??
+            LocalizationManager.GetInstance().Current;
+
+        SelectedLanguage = Languages.Cast<LocalizationInfo>().FirstOrDefault(x => x.Code == selectedLanguage.Code);
 
         _isLoading = false;
     }
@@ -61,11 +65,7 @@ public class SettingsLanguageViewModel : ViewModelBase
 
             if (!_isLoading &&
                 value != null) // Don't change if the value is null (can happen when a user search for a language....)
-            {
-                LocalizationManager.GetInstance().Change(value);
-
                 SettingsManager.Current.Localization_CultureCode = value.Code;
-            }
 
             field = value;
             OnPropertyChanged();

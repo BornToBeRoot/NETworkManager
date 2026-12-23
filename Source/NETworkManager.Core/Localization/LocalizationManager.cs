@@ -30,22 +30,13 @@ public class LocalizationManager
     ///     Create an instance and load the language based on the culture code.
     /// </summary>
     /// <param name="cultureCode">Culture code (default is "en-US"). See also <see cref="LocalizationInfo.Code" />.</param>
-    private LocalizationManager(string cultureCode = DefaultCultureCode)
+    private LocalizationManager(string cultureCode)
     {
-        if (string.IsNullOrEmpty(cultureCode))
-            cultureCode = Detect(CultureInfo.CurrentUICulture).Code;
+        Current = string.IsNullOrEmpty(cultureCode)
+            ? Detect(CultureInfo.CurrentUICulture)
+            : GetLocalizationInfoBasedOnCode(cultureCode) ?? List.First();
 
-        var info = GetLocalizationInfoBasedOnCode(cultureCode) ?? List.First();
-
-        if (info.Code != List.First().Code)
-        {
-            Change(info);
-        }
-        else
-        {
-            Current = info;
-            Culture = new CultureInfo(info.Code);
-        }
+        Culture = new CultureInfo(Current.Code);
     }
 
     /// <summary>
@@ -91,17 +82,17 @@ public class LocalizationManager
     /// <summary>
     ///     Variable with the currently used <see cref="LocalizationInfo" />.
     /// </summary>
-    public LocalizationInfo Current { get; private set; } = new();
+    public LocalizationInfo Current { get; }
 
     /// <summary>
     ///     Variable with the currently used <see cref="CultureInfo" />.
     /// </summary>
-    public CultureInfo Culture { get; private set; }
+    public CultureInfo Culture { get; }
 
     /// <summary>
     ///     Returns the current instance of the class.
     ///     The language can be set on creation (first call), by passing a culture code (like "en-US") as parameter.
-    ///     Use <see cref="Change(LocalizationInfo)" /> to change it later.
+    ///     It can't be changed later, another language is used after a restart.
     /// </summary>
     /// <param name="cultureCode">Culture code (default is "en-US"). See also <see cref="LocalizationInfo.Code" />.</param>
     /// <returns>Instance of the class.</returns>
@@ -127,7 +118,7 @@ public class LocalizationManager
     /// </summary>
     /// <param name="cultureCode"></param>
     /// <returns>Return the <see cref="LocalizationInfo" /> or null if not found.</returns>
-    private static LocalizationInfo GetLocalizationInfoBasedOnCode(string cultureCode)
+    public static LocalizationInfo GetLocalizationInfoBasedOnCode(string cultureCode)
     {
         return List.FirstOrDefault(x => x.Code == cultureCode);
     }
@@ -161,18 +152,5 @@ public class LocalizationManager
         }
 
         return List.First();
-    }
-
-    /// <summary>
-    ///     Method to change the language.
-    /// </summary>
-    /// <param name="info">
-    ///     <see cref="LocalizationInfo" />
-    /// </param>
-    public void Change(LocalizationInfo info)
-    {
-        Current = info;
-
-        Culture = new CultureInfo(info.Code);
     }
 }
