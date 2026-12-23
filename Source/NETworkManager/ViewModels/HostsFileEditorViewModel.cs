@@ -654,7 +654,8 @@ public class HostsFileEditorViewModel : ViewModelBase
     /// <summary>
     /// Gets the command to restart the application as administrator.
     /// </summary>
-    public ICommand RestartAsAdminCommand => new RelayCommand(parameter => { _ = RestartAsAdminAction(); });
+    public ICommand RestartAsAdminCommand => new RelayCommand(parameter => { _ = RestartAsAdminAction(); },
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     /// Action to restart the application as administrator.
@@ -675,7 +676,8 @@ public class HostsFileEditorViewModel : ViewModelBase
     /// <summary>
     /// Gets the command to open the hosts file with the system default editor.
     /// </summary>
-    public ICommand OpenHostsFileCommand => new RelayCommand(parameter => { _ = OpenHostsFileAction(); });
+    public ICommand OpenHostsFileCommand => new RelayCommand(parameter => { _ = OpenHostsFileAction(); },
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     /// Opens the hosts file with the system default editor.

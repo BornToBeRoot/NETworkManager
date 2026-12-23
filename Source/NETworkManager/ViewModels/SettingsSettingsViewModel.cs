@@ -401,7 +401,8 @@ public class SettingsSettingsViewModel : ViewModelBase
     /// <summary>
     ///     Gets the command that creates a backup of the current settings.
     /// </summary>
-    public ICommand CreateBackupCommand => new RelayCommand(_ => { _ = CreateBackupAction(); });
+    public ICommand CreateBackupCommand => new RelayCommand(_ => { _ = CreateBackupAction(); },
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     ///     Creates a backup of the current settings.

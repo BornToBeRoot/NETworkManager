@@ -114,8 +114,8 @@ public partial class ProfileExpanderPanel
 
     private void ListBoxItem_MouseDoubleClick(object sender, MouseButtonEventArgs e)
     {
-        if (e.ChangedButton == MouseButton.Left)
-            RunProfileCommand?.Execute(null);
+        if (e.ChangedButton == MouseButton.Left && RunProfileCommand?.CanExecute(null) == true)
+            RunProfileCommand.Execute(null);
     }
 
     private void PopupProfileFilter_Closed(object sender, EventArgs e)

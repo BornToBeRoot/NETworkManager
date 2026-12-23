@@ -404,7 +404,8 @@ public class NeighborTableViewModel : ViewModelBase
                !IsModifying;
     }
 
-    public ICommand RestartAsAdminCommand => new RelayCommand(parameter => { _ = RestartAsAdminAction(); });
+    public ICommand RestartAsAdminCommand => new RelayCommand(parameter => { _ = RestartAsAdminAction(); },
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private async Task RestartAsAdminAction()
     {

@@ -117,7 +117,7 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
     private bool IsConnectedAndNotViewOnly_CanExecute(object view)
     {
         if (view is RemoteDesktopControl control)
-            return control.IsConnected && !control.IsViewOnly;
+            return !DialogHelper.IsAnyDialogOpen() && control.IsConnected && !control.IsViewOnly;
 
         return false;
     }

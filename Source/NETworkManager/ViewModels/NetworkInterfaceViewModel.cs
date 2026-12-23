@@ -1006,7 +1006,8 @@ public class NetworkInterfaceViewModel : ProfileHostViewModelBase
     public ICommand LoadProfileCommand =>
         new RelayCommand(_ => LoadProfileAfterLoad(SelectedProfile), LoadProfile_CanExecute);
 
-    private bool LoadProfile_CanExecute(object parameter) => SelectedProfile != null && !IsConfigurationRunning;
+    private bool LoadProfile_CanExecute(object parameter) =>
+        !DialogHelper.IsAnyDialogOpen() && SelectedProfile != null && !IsConfigurationRunning;
 
     /// <summary>
     /// Gets the command to apply the profile configuration.
@@ -1111,7 +1112,8 @@ public class NetworkInterfaceViewModel : ProfileHostViewModelBase
     /// <summary>
     /// Gets the command to restart the application with administrator privileges.
     /// </summary>
-    public ICommand RestartAsAdminCommand => new RelayCommand(parameter => { _ = RestartAsAdminAction(); });
+    public ICommand RestartAsAdminCommand => new RelayCommand(parameter => { _ = RestartAsAdminAction(); },
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private async Task RestartAsAdminAction()
     {

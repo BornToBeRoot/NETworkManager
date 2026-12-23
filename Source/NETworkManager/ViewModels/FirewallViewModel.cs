@@ -658,7 +658,8 @@ public class FirewallViewModel : ViewModelBase
     /// <summary>
     /// Gets the command to restart the application with administrator privileges.
     /// </summary>
-    public ICommand RestartAsAdminCommand => new RelayCommand(parameter => { _ = RestartAsAdminAction(); });
+    public ICommand RestartAsAdminCommand => new RelayCommand(parameter => { _ = RestartAsAdminAction(); },
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     /// Restarts the application elevated. Shows an error dialog if the restart fails.
@@ -736,7 +737,8 @@ public class FirewallViewModel : ViewModelBase
     /// <summary>
     /// Gets the command to open the Windows Firewall management console (WF.msc).
     /// </summary>
-    public ICommand OpenWindowsFirewallCommand => new RelayCommand(parameter => { _ = OpenWindowsFirewallAction(); });
+    public ICommand OpenWindowsFirewallCommand => new RelayCommand(parameter => { _ = OpenWindowsFirewallAction(); },
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     /// Action to open the Windows Firewall management console (WF.msc).

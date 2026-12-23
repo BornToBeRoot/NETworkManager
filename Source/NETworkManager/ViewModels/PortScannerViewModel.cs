@@ -728,13 +728,14 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
     /// <summary>
     /// Gets the command to rescan the selected ports (rows), updated in place.
     /// </summary>
-    public ICommand RescanSelectedPortsCommand => new RelayCommand(_ => RescanSelectedPorts());
+    public ICommand RescanSelectedPortsCommand => new RelayCommand(_ => RescanSelectedPorts(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     /// Gets the command to rescan the host of a group (with the ports and options of the last scan). The parameter is
     /// the group (<see cref="CollectionViewGroup"/>) of the host.
     /// </summary>
-    public ICommand RescanHostCommand => new RelayCommand(RescanHostAction);
+    public ICommand RescanHostCommand => new RelayCommand(RescanHostAction, _ => !DialogHelper.IsAnyDialogOpen());
 
     private void RescanHostAction(object parameter)
     {

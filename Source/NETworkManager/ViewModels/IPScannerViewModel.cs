@@ -783,7 +783,8 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
     /// <summary>
     /// Gets the command to detect the local subnet.
     /// </summary>
-    public ICommand DetectSubnetCommand => new RelayCommand(_ => DetectSubnetAction());
+    public ICommand DetectSubnetCommand => new RelayCommand(_ => DetectSubnetAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private void DetectSubnetAction()
     {
@@ -949,7 +950,7 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
     /// <summary>
     /// Gets the command to execute a custom command for the selected host.
     /// </summary>
-    public ICommand CustomCommandCommand => new RelayCommand(CustomCommandAction);
+    public ICommand CustomCommandCommand => new RelayCommand(CustomCommandAction, _ => !DialogHelper.IsAnyDialogOpen());
 
     private void CustomCommandAction(object guid)
     {
@@ -1025,7 +1026,8 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
     /// <summary>
     /// Gets the command to rescan the selected hosts (with the options of the last scan).
     /// </summary>
-    public ICommand RescanSelectedHostsCommand => new RelayCommand(_ => RescanSelectedHosts());
+    public ICommand RescanSelectedHostsCommand => new RelayCommand(_ => RescanSelectedHosts(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     /// Gets the command to export the scan results.

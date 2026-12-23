@@ -304,7 +304,8 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     /// <summary>
     /// Gets the command to restart the application as administrator.
     /// </summary>
-    public ICommand RestartAsAdminCommand => new RelayCommand(parameter => { _ = RestartAsAdminAction(); });
+    public ICommand RestartAsAdminCommand => new RelayCommand(parameter => { _ = RestartAsAdminAction(); },
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     /// Action to restart the application as administrator.
@@ -326,7 +327,7 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     /// </summary>
     public ICommand CaptureCommand => new RelayCommand(parameter => { _ = CaptureAction(); }, Capture_CanExecute);
 
-    private bool Capture_CanExecute(object _) => CanCapture && !IsCapturing;
+    private bool Capture_CanExecute(object _) => !DialogHelper.IsAnyDialogOpen() && CanCapture && !IsCapturing;
 
     /// <summary>
     /// Action to start the capture.
