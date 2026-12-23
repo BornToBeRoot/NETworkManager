@@ -28,4 +28,25 @@ public class LocalizationManagerTests
 
         Assert.Empty(missing);
     }
+
+    [Theory]
+    [InlineData("de-DE", "de-DE")]
+    [InlineData("de-AT", "de-DE")]
+    [InlineData("en-GB", "en-US")]
+    [InlineData("es-MX", "es-ES")]
+    [InlineData("fr-CA", "fr-FR")]
+    [InlineData("pt-BR", "pt-BR")]
+    [InlineData("pt-PT", "pt-PT")]
+    [InlineData("pt-AO", "pt-PT")]
+    [InlineData("zh-CN", "zh-CN")]
+    [InlineData("zh-SG", "zh-CN")]
+    [InlineData("zh-TW", "zh-TW")]
+    [InlineData("zh-HK", "zh-TW")]
+    [InlineData("nn-NO", "nb-NO")]
+    [InlineData("he-IL", "en-US")]
+    [InlineData("", "en-US")]
+    public void DetectsTheLanguage(string culture, string expected)
+    {
+        Assert.Equal(expected, LocalizationManager.Detect(new CultureInfo(culture)).Code);
+    }
 }

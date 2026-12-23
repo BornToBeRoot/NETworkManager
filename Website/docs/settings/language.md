@@ -12,7 +12,7 @@ Language for the user interface of the application.
 
 **Type:** `NETworkManager.Localization.LocalizationInfo`
 
-**Default:** `English` (`en-US`)
+**Default:** Display language of Windows, or `English` (`en-US`) if it is not available
 
 **Possible values:**
 
@@ -48,7 +48,7 @@ Language for the user interface of the application.
 
 :::note
 
-The language is automatically detected based on the system language. If the language is not available, the default language is used. Changes to this value will take effect after restarting the application.
+Until a language is selected, the display language of Windows is used. If only another region of the language is available, that one is used (e.g. `German (Germany)` for German (Austria)). Changes to this value will take effect after restarting the application.
 
 :::
 

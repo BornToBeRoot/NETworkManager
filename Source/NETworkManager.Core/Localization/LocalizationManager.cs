@@ -33,7 +33,7 @@ public class LocalizationManager
     private LocalizationManager(string cultureCode = DefaultCultureCode)
     {
         if (string.IsNullOrEmpty(cultureCode))
-            cultureCode = CultureInfo.CurrentCulture.Name;
+            cultureCode = Detect(CultureInfo.CurrentUICulture).Code;
 
         var info = GetLocalizationInfoBasedOnCode(cultureCode) ?? List.First();
 
@@ -130,6 +130,37 @@ public class LocalizationManager
     private static LocalizationInfo GetLocalizationInfoBasedOnCode(string cultureCode)
     {
         return List.FirstOrDefault(x => x.Code == cultureCode);
+    }
+
+    /// <summary>
+    ///     Method to detect the language for a culture (e.g. the display language of Windows): the language with the same
+    ///     code, otherwise the language of another region (e.g. German (Germany) for "de-AT"), otherwise English.
+    /// </summary>
+    /// <param name="culture">Culture to detect the language for.</param>
+    /// <returns><see cref="LocalizationInfo" /> of the detected language.</returns>
+    public static LocalizationInfo Detect(CultureInfo culture)
+    {
+        if (GetLocalizationInfoBasedOnCode(culture.Name) is { } exactMatch)
+            return exactMatch;
+
+        switch (culture.TwoLetterISOLanguageName)
+        {
+            // Outside of Brazil, Portuguese follows the European spelling
+            case "pt":
+                return GetLocalizationInfoBasedOnCode("pt-PT");
+            // Norwegian (nynorsk), only bokmål is available
+            case "nn":
+                return GetLocalizationInfoBasedOnCode("nb-NO");
+        }
+
+        // The parent also contains the script (e.g. "zh-Hant" for "zh-HK" and "zh-TW")
+        for (var parent = culture; parent.Name.Length > 0; parent = parent.Parent)
+        {
+            if (List.FirstOrDefault(x => new CultureInfo(x.Code).Parent.Name == parent.Name) is { } match)
+                return match;
+        }
+
+        return List.First();
     }
 
     /// <summary>
