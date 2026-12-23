@@ -47,7 +47,12 @@ public class ServerConnectionInfoProfileViewModel : ViewModelBase
 
     private void AddServerAction()
     {
-        Servers.Add(new ServerConnectionInfo(Server, Port, _defaultValues.TransportProtocol));
+        // The validator ignores leading / trailing spaces (e.g. a pasted IP address)
+        var server = Server.Trim();
+
+        // The same server only once
+        if (!Servers.Any(x => string.Equals(x.Server, server, StringComparison.OrdinalIgnoreCase) && x.Port == Port))
+            Servers.Add(new ServerConnectionInfo(server, Port, _defaultValues.TransportProtocol));
 
         Server = string.Empty;
     }

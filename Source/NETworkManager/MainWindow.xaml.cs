@@ -1950,7 +1950,8 @@ public sealed partial class MainWindow : INotifyPropertyChanged
                 dnsSettings.DNSServers =
                 [
                     .. SettingsManager.Current.Network_CustomDNSServers
-                        .Select(dnsServer => (dnsServer.Server, dnsServer.Port))
+                        // Trimmed: older versions saved a pasted IP address with its spaces, which can't be parsed
+                        .Select(dnsServer => (dnsServer.Server.Trim(), dnsServer.Port))
                 ];
             }
             else
