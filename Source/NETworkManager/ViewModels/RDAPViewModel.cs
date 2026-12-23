@@ -485,8 +485,7 @@ public class RDAPViewModel : ViewModelBase
         if (_result == null)
             return Task.CompletedTask;
 
-        var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive) ??
-                     Application.Current.MainWindow;
+        var window = DialogHelper.GetActiveWindow();
 
         var childWindow = new ExportChildWindow();
 

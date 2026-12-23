@@ -803,8 +803,7 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
             PortScanner_Ports = _lastPortsInput
         };
 
-        var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive) ??
-                     Application.Current.MainWindow;
+        var window = DialogHelper.GetActiveWindow();
 
         await ProfileDialogManager.ShowAddProfileDialog(window, this, profileInfo, null,
             ApplicationName.PortScanner);
@@ -933,8 +932,7 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
         // Confirmed by the first scan, not asked again when the scan is repeated
         if (!isRepeat && portCount > GlobalStaticConfiguration.PortScanner_ConfirmPortCount)
         {
-            var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive) ??
-                         Application.Current.MainWindow;
+            var window = DialogHelper.GetActiveWindow();
 
             bool confirmed;
 
@@ -1510,8 +1508,7 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
 
     private Task Export()
     {
-        var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive) ??
-                     Application.Current.MainWindow;
+        var window = DialogHelper.GetActiveWindow();
 
         var childWindow = new ExportChildWindow();
 

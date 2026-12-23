@@ -146,6 +146,16 @@ namespace NETworkManager.Dialogs
         }
 
         /// <summary>
+        /// Gets the window a dialog is shown in: the active one (e.g. a dragged-out tab window), or the main window if no
+        /// window of the application is active (e.g. the user switched to another application).
+        /// </summary>
+        public static Window GetActiveWindow()
+        {
+            return Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive) ??
+                   Application.Current.MainWindow;
+        }
+
+        /// <summary>
         /// Formats the given items as a bulleted list (one item per line, prefixed with "- ") to show them
         /// in a dialog message, e.g. the entries that will be deleted. Only the first <paramref name="maxItems"/>
         /// items are listed, the remaining items are summarized as "(+X more)".

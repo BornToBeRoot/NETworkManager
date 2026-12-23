@@ -239,8 +239,7 @@ public class WhoisViewModel : ViewModelBase
 
     private Task Export()
     {
-        var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive) ??
-                     Application.Current.MainWindow;
+        var window = DialogHelper.GetActiveWindow();
 
         var childWindow = new ExportChildWindow();
 
