@@ -12,6 +12,7 @@ using NETworkManager.Views;
 using System;
 using System.Collections;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
@@ -31,6 +32,10 @@ public class SNTPLookupViewModel : ViewModelBase
     private readonly bool _isLoading;
     private bool _closed;
 
+    // The selected SNTP server was removed from the settings, an edit adds it again (see SNTPServers_CollectionChanged)
+    private bool _isSNTPServerRemoved;
+    private ServerConnectionInfoProfile _editedSNTPServer;
+
     public ICollectionView SNTPServers { get; }
 
     public ServerConnectionInfoProfile SNTPServer
@@ -38,10 +43,12 @@ public class SNTPLookupViewModel : ViewModelBase
         get;
         set
         {
-            if (value == field)
+            // Null: the ComboBox lost its selection (e.g. the only SNTP server was edited in the settings)
+            if (value == null || value == field)
                 return;
 
-            if (!_isLoading)
+            // Not the server the ComboBox selects instead of a removed one
+            if (!_isLoading && !_isSNTPServerRemoved)
                 SettingsManager.Current.SNTPLookup_SelectedSNTPServer = value;
 
             field = value;
@@ -156,13 +163,16 @@ public class SNTPLookupViewModel : ViewModelBase
 
         _tabId = tabId;
 
+        // Before the view is created, so a removed SNTP server is noticed before the ComboBox selects another one
+        SettingsManager.Current.SNTPLookup_SNTPServers.CollectionChanged += SNTPServers_CollectionChanged;
+
         SNTPServers = new CollectionViewSource { Source = SettingsManager.Current.SNTPLookup_SNTPServers }.View;
         SNTPServers.SortDescriptions.Add(new SortDescription(nameof(ServerConnectionInfoProfile.Name),
             ListSortDirection.Ascending));
         SNTPServer =
             SNTPServers.SourceCollection.Cast<ServerConnectionInfoProfile>().FirstOrDefault(x =>
-                x.Name == SettingsManager.Current.SNTPLookup_SelectedSNTPServer.Name) ??
-            SNTPServers.SourceCollection.Cast<ServerConnectionInfoProfile>().First();
+                x.Name == SettingsManager.Current.SNTPLookup_SelectedSNTPServer?.Name) ??
+            SNTPServers.SourceCollection.Cast<ServerConnectionInfoProfile>().FirstOrDefault();
 
         ResultsView = CollectionViewSource.GetDefaultView(Results);
         ResultsView.SortDescriptions.Add(
@@ -283,12 +293,43 @@ public class SNTPLookupViewModel : ViewModelBase
 
         _closed = true;
 
+        SettingsManager.Current.SNTPLookup_SNTPServers.CollectionChanged -= SNTPServers_CollectionChanged;
+
         ConfigurationManager.Current.SNTPLookupTabCount--;
     }
 
     #endregion
 
     #region Events
+
+    /// <summary>
+    /// The selected SNTP server was edited (removed and added again) or deleted in the settings: the edited one is
+    /// selected again, otherwise the one selected by the ComboBox is kept (or the first one).
+    /// </summary>
+    private void SNTPServers_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+    {
+        switch (e.Action)
+        {
+            case NotifyCollectionChangedAction.Remove when e.OldItems?.Contains(SNTPServer) == true:
+                _isSNTPServerRemoved = true;
+                _editedSNTPServer = null;
+
+                // After an edited server was added again
+                Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal, new Action(() =>
+                {
+                    _isSNTPServerRemoved = false;
+
+                    if (_editedSNTPServer != null)
+                        SNTPServer = _editedSNTPServer;
+                    else if (!SettingsManager.Current.SNTPLookup_SNTPServers.Contains(SNTPServer))
+                        SNTPServer = SettingsManager.Current.SNTPLookup_SNTPServers.FirstOrDefault();
+                }));
+                break;
+            case NotifyCollectionChangedAction.Add when _isSNTPServerRemoved:
+                _editedSNTPServer = e.NewItems?.OfType<ServerConnectionInfoProfile>().FirstOrDefault();
+                break;
+        }
+    }
 
     private void Lookup_ResultReceived(object sender, SNTPLookupResultArgs e)
     {
