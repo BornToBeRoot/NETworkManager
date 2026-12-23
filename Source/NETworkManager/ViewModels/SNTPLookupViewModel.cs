@@ -15,6 +15,7 @@ using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Data;
@@ -31,6 +32,7 @@ public class SNTPLookupViewModel : ViewModelBase
     private readonly Guid _tabId;
     private readonly bool _isLoading;
     private bool _closed;
+    private CancellationTokenSource _cancellationTokenSource;
 
     // The selected SNTP server was removed from the settings, an edit adds it again (see SNTPServers_CollectionChanged)
     private bool _isSNTPServerRemoved;
@@ -57,6 +59,19 @@ public class SNTPLookupViewModel : ViewModelBase
     } = new();
 
     public bool IsRunning
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public bool IsCanceling
     {
         get;
         set
@@ -201,7 +216,9 @@ public class SNTPLookupViewModel : ViewModelBase
 
     private void QueryAction()
     {
-        if (!IsRunning)
+        if (IsRunning)
+            Cancel();
+        else
             Query();
     }
 
@@ -239,7 +256,32 @@ public class SNTPLookupViewModel : ViewModelBase
         lookup.LookupError += Lookup_LookupError;
         lookup.LookupComplete += Lookup_LookupComplete;
 
-        lookup.QueryAsync(SNTPServer.Servers, SettingsManager.Current.Network_ResolveHostnamePreferIPv4);
+        _cancellationTokenSource?.Dispose();
+        _cancellationTokenSource = new CancellationTokenSource();
+
+        // The lookup reports its errors and always completes (IsRunning = false)
+        _ = lookup.QueryAsync(SNTPServer.Servers, SettingsManager.Current.Network_ResolveHostnamePreferIPv4,
+            _cancellationTokenSource.Token);
+    }
+
+    private void Cancel()
+    {
+        if (IsCanceling)
+            return;
+
+        IsCanceling = true;
+        _cancellationTokenSource?.Cancel();
+    }
+
+    private void AppendStatusMessage(string message, StatusLevel level = StatusLevel.Error)
+    {
+        if (!string.IsNullOrEmpty(StatusMessage))
+            StatusMessage += Environment.NewLine;
+
+        StatusMessage += message;
+
+        StatusMessageLevel = StatusMessageLevel.MostSevere(level);
+        IsStatusMessageDisplayed = true;
     }
 
     private Task Export()
@@ -293,6 +335,9 @@ public class SNTPLookupViewModel : ViewModelBase
 
         _closed = true;
 
+        if (IsRunning)
+            Cancel();
+
         SettingsManager.Current.SNTPLookup_SNTPServers.CollectionChanged -= SNTPServers_CollectionChanged;
 
         ConfigurationManager.Current.SNTPLookupTabCount--;
@@ -339,17 +384,35 @@ public class SNTPLookupViewModel : ViewModelBase
 
     private void Lookup_LookupError(object sender, SNTPLookupErrorArgs e)
     {
-        if (!string.IsNullOrEmpty(StatusMessage))
-            StatusMessage += Environment.NewLine;
+        var message = e.Error switch
+        {
+            SNTPLookupError.Timeout => Strings.IPStatus_TimedOut,
+            SNTPLookupError.PortUnreachable => Strings.IPStatus_DestinationPortUnreachable,
+            SNTPLookupError.InvalidAnswer => Strings.InvalidAnswerFromSNTPServer,
+            _ => e.ErrorMessage
+        };
 
-        StatusMessage += e.IsDNSError ? e.ErrorMessage : $"{e.Server} ({e.IPEndPoint}) ==> {e.ErrorMessage}";
-        StatusMessageLevel = StatusLevel.Error;
-        IsStatusMessageDisplayed = true;
+        // The message of a DNS error contains the server
+        if (e.Error != SNTPLookupError.DNS)
+            message = string.IsNullOrEmpty(e.IPEndPoint)
+                ? $"{e.Server} ==> {message}"
+                : $"{e.Server} ({e.IPEndPoint}) ==> {message}";
+
+        Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal,
+            new Action(() => AppendStatusMessage(message)));
     }
 
     private void Lookup_LookupComplete(object sender, EventArgs e)
     {
-        IsRunning = false;
+        // After the results and errors, which are queued with the same priority
+        Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal, new Action(() =>
+        {
+            if (IsCanceling)
+                AppendStatusMessage(Strings.CanceledByUserMessage, StatusLevel.None);
+
+            IsCanceling = false;
+            IsRunning = false;
+        }));
     }
 
     #endregion

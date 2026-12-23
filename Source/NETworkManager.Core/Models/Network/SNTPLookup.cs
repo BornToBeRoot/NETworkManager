@@ -1,11 +1,11 @@
-﻿using NETworkManager.Localization.Resources;
-using NETworkManager.Utilities;
+﻿using NETworkManager.Utilities;
 using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
+using System.Linq;
 using System.Net;
 using System.Net.Sockets;
-using System.Text.RegularExpressions;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace NETworkManager.Models.Network;
@@ -53,30 +53,6 @@ public sealed class SNTPLookup
     #endregion
 
     #region Methods
-
-    private static SNTPDateTime GetNetworkTimeRfc2030(IPEndPoint server, int timeout = 4000)
-    {
-        var ntpData = new byte[48]; // RFC 2030
-        ntpData[0] = 0x1B; // LI = 0 (no warning), VN = 3 (IPv4 only), Mode = 3 (Client Mode)
-
-        // Disposed also if the request fails (e.g. timeout)
-        using var udpClient = new UdpClient(server.AddressFamily);
-        udpClient.Client.SendTimeout = timeout;
-        udpClient.Client.ReceiveTimeout = timeout;
-        udpClient.Connect(server);
-
-        // UtcNow: a local time is ambiguous in the hour repeated at the end of the daylight saving time
-        var localStartTime = DateTime.UtcNow;
-
-        udpClient.Send(ntpData, ntpData.Length);
-        ntpData = udpClient.Receive(ref server);
-
-        var localEndTime = DateTime.UtcNow;
-
-        return TryParseAnswer(ntpData, localStartTime, localEndTime, out var dateTime)
-            ? dateTime
-            : throw new InvalidOperationException(Strings.InvalidAnswerFromSNTPServer);
-    }
 
     /// <summary>
     ///     Parses the answer of an SNTP server and calculates the offset and round trip delay with the four timestamps of
@@ -146,53 +122,112 @@ public sealed class SNTPLookup
             totalSeconds * TimeSpan.TicksPerSecond + (long)(fraction * (ulong)TimeSpan.TicksPerSecond >> 32));
     }
 
-    public void QueryAsync(IEnumerable<ServerConnectionInfo> servers, bool dnsResolveHostnamePreferIPv4)
+    /// <summary>
+    ///     Queries all servers at the same time. <see cref="LookupComplete" /> is always raised at the end, also if the
+    ///     query was canceled.
+    /// </summary>
+    /// <param name="servers">SNTP servers (IP address or hostname and port).</param>
+    /// <param name="dnsResolveHostnamePreferIPv4">Resolve a hostname to an IPv4 address, if it has one.</param>
+    /// <param name="cancellationToken">Token to cancel the query.</param>
+    public async Task QueryAsync(IEnumerable<ServerConnectionInfo> servers, bool dnsResolveHostnamePreferIPv4,
+        CancellationToken cancellationToken)
     {
-        Task.Run(() =>
+        try
         {
-            Parallel.ForEach(servers, server =>
-            {
-                // NTP requires an IP address to connect to
-                IPAddress serverIP = null;
-
-                if (RegexHelper.IPv4AddressRegex().IsMatch(server.Server) ||
-                    Regex.IsMatch(server.Server, RegexHelper.IPv6AddressRegex))
-                {
-                    serverIP = IPAddress.Parse(server.Server);
-                }
-                else
-                {
-                    using var dnsResolverTask =
-                        DNSClientHelper.ResolveAorAaaaAsync(server.Server, dnsResolveHostnamePreferIPv4);
-
-                    // Wait for task inside a Parallel.Foreach
-                    dnsResolverTask.Wait();
-
-                    if (dnsResolverTask.Result.HasError)
-                    {
-                        OnLookupError(new SNTPLookupErrorArgs(
-                            DNSClientHelper.FormatDNSClientResultError(server.Server, dnsResolverTask.Result), true));
-                        return;
-                    }
-
-                    serverIP = dnsResolverTask.Result.Value;
-                }
-
-                try
-                {
-                    var dateTime = GetNetworkTimeRfc2030(new IPEndPoint(serverIP, server.Port), _settings.Timeout);
-
-                    OnResultReceived(new SNTPLookupResultArgs(
-                        new SNTPLookupInfo(server.Server, $"{serverIP}:{server.Port}", dateTime)));
-                }
-                catch (Exception ex)
-                {
-                    OnLookupError(new SNTPLookupErrorArgs(server.Server, $"{serverIP}:{server.Port}", ex.Message));
-                }
-            });
-
+            await Task.WhenAll(servers.Select(server => Task.Run(
+                () => QueryServerAsync(server, dnsResolveHostnamePreferIPv4, cancellationToken), cancellationToken)));
+        }
+        catch (OperationCanceledException)
+        {
+            // Canceled by the user
+        }
+        finally
+        {
             OnLookupComplete();
-        });
+        }
+    }
+
+    /// <summary>
+    ///     Queries a server and reports the result or the error.
+    /// </summary>
+    private async Task QueryServerAsync(ServerConnectionInfo server, bool dnsResolveHostnamePreferIPv4,
+        CancellationToken cancellationToken)
+    {
+        // Older versions saved a pasted server with its spaces
+        var host = server.Server.Trim();
+        string ipEndPoint = null;
+
+        try
+        {
+            // NTP requires an IP address to connect to
+            if (!IPAddressHelper.IsIPAddress(host) || !IPAddress.TryParse(host, out var ipAddress))
+            {
+                var dnsResult = await DNSClientHelper.ResolveAorAaaaAsync(host, dnsResolveHostnamePreferIPv4)
+                    .WaitAsync(cancellationToken);
+
+                if (dnsResult.HasError)
+                {
+                    OnLookupError(new SNTPLookupErrorArgs(host, null, SNTPLookupError.DNS,
+                        DNSClientHelper.FormatDNSClientResultError(host, dnsResult)));
+                    return;
+                }
+
+                ipAddress = dnsResult.Value;
+            }
+
+            ipEndPoint = $"{ipAddress}:{server.Port}";
+
+            var (answer, localStartTime, localEndTime) =
+                await RequestAsync(new IPEndPoint(ipAddress, server.Port), cancellationToken);
+
+            if (TryParseAnswer(answer, localStartTime, localEndTime, out var dateTime))
+                OnResultReceived(new SNTPLookupResultArgs(new SNTPLookupInfo(host, ipEndPoint, dateTime)));
+            else
+                OnLookupError(new SNTPLookupErrorArgs(host, ipEndPoint, SNTPLookupError.InvalidAnswer));
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            // Canceled by the user
+        }
+        catch (OperationCanceledException)
+        {
+            OnLookupError(new SNTPLookupErrorArgs(host, ipEndPoint, SNTPLookupError.Timeout));
+        }
+        catch (SocketException ex) when (ex.SocketErrorCode is SocketError.ConnectionReset
+                                             or SocketError.ConnectionRefused)
+        {
+            OnLookupError(new SNTPLookupErrorArgs(host, ipEndPoint, SNTPLookupError.PortUnreachable));
+        }
+        catch (Exception ex)
+        {
+            OnLookupError(new SNTPLookupErrorArgs(host, ipEndPoint, SNTPLookupError.Other, ex.Message));
+        }
+    }
+
+    /// <summary>
+    ///     Sends the request to the server and waits for the answer, an <see cref="OperationCanceledException" /> is
+    ///     thrown after the timeout.
+    /// </summary>
+    private async Task<(byte[] Answer, DateTime LocalStartTime, DateTime LocalEndTime)> RequestAsync(IPEndPoint server,
+        CancellationToken cancellationToken)
+    {
+        var request = new byte[48]; // RFC 2030
+        request[0] = 0x1B; // LI = 0 (no warning), VN = 3, Mode = 3 (Client Mode)
+
+        using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        timeoutCts.CancelAfter(_settings.Timeout);
+
+        // Connected: only answers of the server are received
+        using var udpClient = new UdpClient(server.AddressFamily);
+        udpClient.Connect(server);
+
+        // UtcNow: a local time is ambiguous in the hour repeated at the end of the daylight saving time
+        var localStartTime = DateTime.UtcNow;
+
+        await udpClient.SendAsync(request, timeoutCts.Token);
+        var result = await udpClient.ReceiveAsync(timeoutCts.Token);
+
+        return (result.Buffer, localStartTime, DateTime.UtcNow);
     }
 
     #endregion

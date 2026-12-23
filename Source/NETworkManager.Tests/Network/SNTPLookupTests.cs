@@ -1,5 +1,12 @@
 using System;
 using System.Buffers.Binary;
+using System.Collections.Concurrent;
+using System.Diagnostics;
+using System.Linq;
+using System.Net;
+using System.Net.Sockets;
+using System.Threading;
+using System.Threading.Tasks;
 using NETworkManager.Models.Network;
 using Xunit;
 
@@ -125,5 +132,77 @@ public class SNTPLookupTests
         Assert.False(SNTPLookup.TryParseAnswer(CreateAnswer(Start, Start)[..47], Start, Start, out _));
         Assert.False(SNTPLookup.TryParseAnswer([], Start, Start, out _));
         Assert.False(SNTPLookup.TryParseAnswer(null, Start, Start, out _));
+    }
+
+    /// <summary>
+    ///     Queries servers on the loopback address and waits until the lookup is complete.
+    /// </summary>
+    private static async Task<(SNTPLookupInfo[] Results, SNTPLookupErrorArgs[] Errors)> QueryAsync(int timeout,
+        CancellationToken cancellationToken, params ServerConnectionInfo[] servers)
+    {
+        var results = new ConcurrentQueue<SNTPLookupInfo>();
+        var errors = new ConcurrentQueue<SNTPLookupErrorArgs>();
+        var completed = 0;
+
+        var lookup = new SNTPLookup(new SNTPLookupSettings(timeout));
+        lookup.ResultReceived += (_, e) => results.Enqueue(e.Args);
+        lookup.LookupError += (_, e) => errors.Enqueue(e);
+        lookup.LookupComplete += (_, _) => completed++;
+
+        await lookup.QueryAsync(servers, true, cancellationToken);
+
+        Assert.Equal(1, completed);
+
+        return ([.. results], [.. errors]);
+    }
+
+    private static ServerConnectionInfo GetServer(UdpClient server, string host = "127.0.0.1")
+    {
+        return new ServerConnectionInfo(host, ((IPEndPoint)server.Client.LocalEndPoint!).Port, TransportProtocol.Udp);
+    }
+
+    private static async Task AnswerAsync(UdpClient server, byte[] answer)
+    {
+        var request = await server.ReceiveAsync();
+        await server.SendAsync(answer, request.RemoteEndPoint);
+    }
+
+    [Fact]
+    public async Task QueryAsync_ReportsResultsAndErrorsOfEveryServer()
+    {
+        using var server = new UdpClient(new IPEndPoint(IPAddress.Loopback, 0));
+        using var notSynchronizedServer = new UdpClient(new IPEndPoint(IPAddress.Loopback, 0));
+        using var silentServer = new UdpClient(new IPEndPoint(IPAddress.Loopback, 0));
+
+        var answers = Task.WhenAll(
+            AnswerAsync(server, CreateAnswer(DateTime.UtcNow, DateTime.UtcNow)),
+            AnswerAsync(notSynchronizedServer, CreateAnswer(DateTime.UtcNow, DateTime.UtcNow, stratum: 0)));
+
+        // Saved with a space by older versions
+        var (results, errors) = await QueryAsync(500, CancellationToken.None, GetServer(server, "127.0.0.1 "),
+            GetServer(notSynchronizedServer), GetServer(silentServer));
+
+        await answers;
+
+        var result = Assert.Single(results);
+        Assert.Equal("127.0.0.1", result.Server);
+        Assert.InRange(result.DateTime.Offset, -1, 1);
+
+        Assert.Equal([SNTPLookupError.Timeout, SNTPLookupError.InvalidAnswer],
+            errors.Select(x => x.Error).Order());
+    }
+
+    [Fact]
+    public async Task QueryAsync_Canceled_CompletesWithoutAnError()
+    {
+        using var silentServer = new UdpClient(new IPEndPoint(IPAddress.Loopback, 0));
+        using var cancellationTokenSource = new CancellationTokenSource(200);
+
+        var stopwatch = Stopwatch.StartNew();
+        var (results, errors) = await QueryAsync(30000, cancellationTokenSource.Token, GetServer(silentServer));
+
+        Assert.True(stopwatch.Elapsed < TimeSpan.FromSeconds(10));
+        Assert.Empty(results);
+        Assert.Empty(errors);
     }
 }
