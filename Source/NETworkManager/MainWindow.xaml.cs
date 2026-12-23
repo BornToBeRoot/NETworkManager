@@ -195,6 +195,7 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
     private bool _isInTray;
     private bool _isClosing;
+    private bool _isConfirmingClose;
 
     public bool ApplicationViewIsExpanded
     {
@@ -708,6 +709,12 @@ public sealed partial class MainWindow : INotifyPropertyChanged
             {
                 e.Cancel = true;
 
+                // Already asked (e.g. X or Alt+F4 again), also possible while another dialog is open
+                if (_isConfirmingClose)
+                    return;
+
+                _isConfirmingClose = true;
+
                 // If the window is minimized, bring it to front
                 if (WindowState == WindowState.Minimized)
                     BringWindowToFront();
@@ -716,6 +723,8 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
                 var result = await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow, Strings.ConfirmClose,
                     Strings.ConfirmCloseMessage, ChildWindowIcon.Question, Strings.Close, Strings.Cancel);
+
+                _isConfirmingClose = false;
 
                 ConfigurationManager.OnDialogClose();
 
