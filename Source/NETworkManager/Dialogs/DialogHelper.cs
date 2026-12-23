@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Input;
 
 namespace NETworkManager.Dialogs
 {
@@ -17,6 +18,26 @@ namespace NETworkManager.Dialogs
     /// </summary>
     public static class DialogHelper
     {
+        static DialogHelper()
+        {
+            // A closing dialog is still visible until it is faded out: ignore input, otherwise e.g. a double click on
+            // "Save" adds a profile twice
+            EventManager.RegisterClassHandler(typeof(ChildWindow), UIElement.PreviewKeyDownEvent,
+                new KeyEventHandler(ChildWindow_PreviewInput));
+            EventManager.RegisterClassHandler(typeof(ChildWindow), UIElement.PreviewMouseDownEvent,
+                new MouseButtonEventHandler(ChildWindow_PreviewInput));
+
+            // Commands are blocked until the dialog is closed (see IsAnyDialogOpen), enable their buttons again
+            EventManager.RegisterClassHandler(typeof(ChildWindow), ChildWindow.ClosingFinishedEvent,
+                new RoutedEventHandler((_, _) => CommandManager.InvalidateRequerySuggested()));
+        }
+
+        private static void ChildWindow_PreviewInput(object sender, InputEventArgs e)
+        {
+            if (sender is ChildWindow { IsOpen: false })
+                e.Handled = true;
+        }
+
         /// <summary>
         /// Occurs before a message or confirmation dialog is shown, e.g. so a dialog that stays open (the run command
         /// with Ctrl+Enter) can close itself first instead of the dialogs being shown on top of each other.
