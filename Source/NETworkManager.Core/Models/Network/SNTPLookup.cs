@@ -1,5 +1,7 @@
-﻿using NETworkManager.Utilities;
+﻿using NETworkManager.Localization.Resources;
+using NETworkManager.Utilities;
 using System;
+using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.Net;
 using System.Net.Sockets;
@@ -71,29 +73,77 @@ public sealed class SNTPLookup
 
         var localEndTime = DateTime.UtcNow;
 
-        var intPart = ((ulong)ntpData[40] << 24) | ((ulong)ntpData[41] << 16) | ((ulong)ntpData[42] << 8) | ntpData[43];
-        var fractionPart = ((ulong)ntpData[44] << 24) | ((ulong)ntpData[45] << 16) | ((ulong)ntpData[46] << 8) |
-                           ntpData[47];
+        return TryParseAnswer(ntpData, localStartTime, localEndTime, out var dateTime)
+            ? dateTime
+            : throw new InvalidOperationException(Strings.InvalidAnswerFromSNTPServer);
+    }
 
-        var milliseconds = intPart * 1000 + fractionPart * 1000 / 0x100000000L;
-        var networkTime = new DateTime(1900, 1, 1).AddMilliseconds((long)milliseconds);
+    /// <summary>
+    ///     Parses the answer of an SNTP server and calculates the offset and round trip delay with the four timestamps of
+    ///     NTP (RFC 4330), so the time the server needs to process the request is not part of the result.
+    /// </summary>
+    /// <param name="answer">Answer of the server.</param>
+    /// <param name="localStartTime">Local time (UTC) when the request was sent.</param>
+    /// <param name="localEndTime">Local time (UTC) when the answer was received.</param>
+    /// <param name="dateTime">Date and time of the server, null if the answer is invalid.</param>
+    /// <returns>
+    ///     False if the answer has no usable time: it is too short, not from a server, or the clock of the server is not
+    ///     synchronized (also a "Kiss-o'-Death", e.g. too many requests).
+    /// </returns>
+    public static bool TryParseAnswer(byte[] answer, DateTime localStartTime, DateTime localEndTime,
+        out SNTPDateTime dateTime)
+    {
+        dateTime = null;
 
-        // Offset like NTP (network time minus the local time in the middle of the request, positive if the local clock is
-        // behind: the correction for the local clock) in seconds and round trip delay in milliseconds - as double, so a
-        // part of a second / millisecond isn't cut off. The network time has a resolution of 1 ms
-        var roundTripDelayTicks = localEndTime.Ticks - localStartTime.Ticks;
-        var offsetInSeconds = Math.Round(
-            (networkTime.Ticks - (localStartTime.Ticks + roundTripDelayTicks / 2.0)) / TimeSpan.TicksPerSecond, 3) +
-            0.0; // + 0.0: no "-0" if a tiny negative offset is rounded to 0
+        if (answer is not { Length: >= 48 })
+            return false;
 
-        return new SNTPDateTime
+        var leapIndicator = answer[0] >> 6;
+        var mode = answer[0] & 0x07;
+        var stratum = answer[1];
+
+        // Leap indicator 3: clock not synchronized, mode 4: server, stratum 0: Kiss-o'-Death, 16: not synchronized
+        if (leapIndicator == 3 || mode != 4 || stratum is 0 or > 15)
+            return false;
+
+        if (ReadTimestamp(answer, 40) is not { } transmitTime)
+            return false;
+
+        var receiveTime = ReadTimestamp(answer, 32) ?? transmitTime;
+
+        // Offset: correction for the local clock (positive if the local clock is behind)
+        var offsetTicks = ((receiveTime - localStartTime).Ticks + (transmitTime - localEndTime).Ticks) / 2.0;
+        var roundTripDelayTicks = (localEndTime - localStartTime).Ticks - (transmitTime - receiveTime).Ticks;
+
+        dateTime = new SNTPDateTime
         {
             LocalStartTime = localStartTime,
             LocalEndTime = localEndTime,
-            NetworkTime = networkTime,
-            RoundTripDelay = Math.Round((double)roundTripDelayTicks / TimeSpan.TicksPerMillisecond, 2),
-            Offset = offsetInSeconds
+            NetworkTime = transmitTime,
+            RoundTripDelay = Math.Round((double)Math.Max(roundTripDelayTicks, 0) / TimeSpan.TicksPerMillisecond, 2),
+            // + 0.0: no "-0" if a tiny negative offset is rounded to 0
+            Offset = Math.Round(offsetTicks / TimeSpan.TicksPerSecond, 3) + 0.0
         };
+
+        return true;
+    }
+
+    /// <summary>
+    ///     Reads an NTP timestamp (seconds and fraction, 32 bit each), null if it is not set.
+    /// </summary>
+    private static DateTime? ReadTimestamp(byte[] data, int offset)
+    {
+        var seconds = BinaryPrimitives.ReadUInt32BigEndian(data.AsSpan(offset));
+        var fraction = BinaryPrimitives.ReadUInt32BigEndian(data.AsSpan(offset + 4));
+
+        if (seconds == 0 && fraction == 0)
+            return null;
+
+        // The seconds since 1900 overflow on 2036-02-07: without the highest bit, they are counted from there (RFC 4330)
+        var totalSeconds = (seconds & 0x80000000) != 0 ? seconds : seconds + 0x100000000L;
+
+        return new DateTime(1900, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddTicks(
+            totalSeconds * TimeSpan.TicksPerSecond + (long)(fraction * (ulong)TimeSpan.TicksPerSecond >> 32));
     }
 
     public void QueryAsync(IEnumerable<ServerConnectionInfo> servers, bool dnsResolveHostnamePreferIPv4)

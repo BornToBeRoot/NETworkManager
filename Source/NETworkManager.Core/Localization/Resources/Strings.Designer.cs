@@ -7415,6 +7415,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The server sent an invalid answer or its clock is not synchronized..
+        /// </summary>
+        public static string InvalidAnswerFromSNTPServer {
+            get {
+                return ResourceManager.GetString("InvalidAnswerFromSNTPServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to IP address.
         /// </summary>
         public static string IPAddress {

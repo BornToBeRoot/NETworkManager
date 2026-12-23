@@ -5822,4 +5822,7 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
   <data name="SettingsLocationNotAvailableMessage" xml:space="preserve">
     <value>The location of the settings "{0}" is not available (e.g. a network drive that is not connected, or a mapped drive when running as administrator). The settings in "{1}" are used until the next start.</value>
   </data>
+  <data name="InvalidAnswerFromSNTPServer" xml:space="preserve">
+    <value>The server sent an invalid answer or its clock is not synchronized.</value>
+  </data>
 </root>
