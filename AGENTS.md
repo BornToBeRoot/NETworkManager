@@ -39,8 +39,7 @@ Tests/Environments/               # Test environments for manual testing (SNMP, 
 .claude/skills/feature-review/    # Review skill + the app's conventions (references/conventions.md, dashboard.md)
 ```
 
-Also: `Chocolatey/`, `WinGet/` (package definitions), `Images/`. 29 languages (English + 28 translations; the
-enabled languages are listed in `LocalizationManager.cs`).
+Also: `Chocolatey/`, `WinGet/` (package definitions), `Images/`.
 
 **Key libraries**: MahApps.Metro 3 (incl. the child windows), Dragablz (tabs), gong-wpf-dragdrop, LiveChartsCore (charts),
 DnsClient, IPNetwork2, Lextm.SharpSnmpLib, Microsoft.PowerShell.SDK, Microsoft.Windows.CsWinRT (e.g. WiFi), WebView2,
@@ -56,9 +55,8 @@ WinGet, Evergreen.
   `.NET desktop development` and `Universal Windows Platform development` (or Rider + the UWP workload).
 - `Source/Directory.Build.props`: target `net10.0-windows`, `TargetPlatformVersion` `10.0.22621.0` (not in the TFM -
   otherwise Dependabot can't update the NuGet packages), the version from `GlobalAssemblyInfo.cs`; runtime identifiers
-  `win-x64` / `win-arm64` (application). Also in `Directory.Build.props`: CS0108 / CS0114 (a
-  member hiding an inherited one) are errors - WPF binds by name, a hiding property silently replaces e.g.
-  `ProfileSearch` of `ProfileHostViewModelBase`.
+  `win-x64` / `win-arm64` (application). CS0108 / CS0114 (a member hiding an inherited one) are errors: WPF binds by
+  name, a hiding property silently replaces e.g. `ProfileSearch` of `ProfileHostViewModelBase`.
 - Line endings: `.gitattributes` normalizes to LF in the repository (`* text=auto`).
 
 ```powershell
@@ -83,11 +81,10 @@ website changes also need `Build Website`), Transifex (`transifex.yml`: syncs th
 
 ## Code Conventions
 
-- MVVM: views in `Source/NETworkManager/Views/`, view models (`ViewModelBase`, `RelayCommand`) in `ViewModels/`, logic
-  in `NETworkManager.Core` (`Models/`). No logic in code-behind, no DI container. Style: `Source/.editorconfig`.
-- Where code goes: logic and data without UI in `NETworkManager.Core`; controls / WPF helpers without dependencies on
-  the application in `NETworkManager.UI` (`Controls/`, `Utilities.WPF/`); helpers of the application in the folder of their area in `Source/NETworkManager/`
-  (namespace = folder, e.g. `Charts/`, `Dialogs/`), not in its root.
+- MVVM: views in `Source/NETworkManager/Views/`, view models (`ViewModelBase`, `RelayCommand`) in `ViewModels/`. No logic
+  in code-behind, no DI container. Style: `Source/.editorconfig`.
+- Where code goes: see Project Structure (logic and data in `Core`, reusable WPF code in `UI`). Helpers of the
+  application go in the folder of their area in `Source/NETworkManager/` (e.g. `Charts/`, `Dialogs/`), not in its root.
 - **UI and code conventions** (commands, refresh / modify, admin rights, context menus, dialogs, tooltips, layout,
   export, settings, profiles, HTTP requests, PowerShell, shared helpers): `.claude/skills/feature-review/references/conventions.md`
   - read it before changing UI or view model code. Follow existing patterns; keep the code simple (no abstraction for a
@@ -173,8 +170,8 @@ Windows have rounded corners on Windows 11 (`WindowCornerHelper.RoundCorners`).
 - Empty areas: `EmptyStateMessage` (`Icon`, `Text`); loading texts stay `MessageTextBlock`. Not elevated:
   `AdminNotice` (`*AdminMessage` + restart button) below the list.
 - Status messages below the input: `StatusMessageText` (`Text`, `Level` = `StatusLevel`); the view model sets
-  `StatusMessageLevel` with every `StatusMessage`. Never the accent color for messages. More than `MaxLines` (5)
-  lines (e.g. one error per host) collapse to a "Show x more" link - append one line per error, don't cap it yourself.
+  `StatusMessageLevel` with every `StatusMessage`. Never the accent color for messages. Long messages collapse on
+  their own - append one line per error, don't cap it yourself.
 - Template copies of MahApps (keep in sync when updating the package): ComboBox toggle, ToolTip,
   ContextMenu / submenu, scrollbar thumb, `DefaultChildWindowTemplate`, `MahApps.Styles.DataGridRow`.
 
@@ -240,6 +237,18 @@ Desktop, PuTTY, PowerShell, TigerVNC, WebView2) can't be animated, clipped or pu
 3. A tool that must react while it is open subscribes to `SettingsManager.Current.PropertyChanged` (reference:
    `FirewallViewModel`). Options that need explanation get a help icon (`HelpImageRectangle` + `HelpMessage_*`).
 4. Document it in the `## Settings` section of `Website/docs/application/<tool>.md` and add a changelog entry.
+
+**New language**
+1. Entry in `LocalizationManager.List` and the flag `Source/NETworkManager/Resources/Flags/<code>.png`. A second variant
+   of a language (e.g. `fr-CA` next to `fr-FR`) also needs a rule in `LocalizationManager.Detect` for the other regions
+   (e.g. `fr-BE`) and a test case.
+2. Mapping in `.github/transifex.yml` (`fr_CA: fr-CA`) **before** the first sync, otherwise the file is named
+   `Strings.fr_CA.resx` and never used. `LocalizationManagerTests` checks that the list and the files match.
+3. Code signing: the `artifacts` configuration on SignPath.io (not in the repository, changed by the maintainer) lists
+   every language three times (zip files, x64 setup, ARM64 setup). Update it after the merge and before the next release
+   tag, otherwise the `NETworkManager.Core.resources.dll` of the language isn't signed.
+4. Docs: list and number of languages in `Website/docs/settings/language.md`, number in `README.md` (two places) and a
+   changelog entry.
 
 ## Documentation
 
