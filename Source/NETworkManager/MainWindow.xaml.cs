@@ -709,15 +709,15 @@ public sealed partial class MainWindow : INotifyPropertyChanged
             {
                 e.Cancel = true;
 
+                // If the window is minimized, bring it to front
+                if (WindowState == WindowState.Minimized)
+                    BringWindowToFront();
+
                 // Already asked (e.g. X or Alt+F4 again), also possible while another dialog is open
                 if (_isConfirmingClose)
                     return;
 
                 _isConfirmingClose = true;
-
-                // If the window is minimized, bring it to front
-                if (WindowState == WindowState.Minimized)
-                    BringWindowToFront();
 
                 ConfigurationManager.OnDialogOpen();
 

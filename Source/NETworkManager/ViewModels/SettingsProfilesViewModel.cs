@@ -609,7 +609,8 @@ public class SettingsProfilesViewModel : ViewModelBase
 
     private async Task ChangeMasterPasswordAction()
     {
-        var profileName = SelectedProfileFile.Name;
+        // The profile file the dialog is opened for
+        var profileFile = SelectedProfileFile;
 
         var childWindow = new CredentialsChangePasswordChildWindow();
 
@@ -620,7 +621,7 @@ public class SettingsProfilesViewModel : ViewModelBase
 
             try
             {
-                ProfileManager.ChangeMasterPassword(SelectedProfileFile, instance.Password, instance.NewPassword);
+                ProfileManager.ChangeMasterPassword(profileFile, instance.Password, instance.NewPassword);
             }
             catch (CryptographicException)
             {
@@ -651,11 +652,8 @@ public class SettingsProfilesViewModel : ViewModelBase
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
 
         // Re-select the profile file
-        if (string.IsNullOrEmpty(profileName))
-            return;
-
         SelectedProfileFile = ProfileFiles.Cast<ProfileFileInfo>()
-            .FirstOrDefault(p => p.Name.Equals(profileName, StringComparison.OrdinalIgnoreCase));
+            .FirstOrDefault(p => p.Name.Equals(profileFile.Name, StringComparison.OrdinalIgnoreCase));
     }
 
     public ICommand DisableEncryptionCommand => new RelayCommand(async _ => await DisableEncryptionAction().ConfigureAwait(false),
@@ -663,7 +661,8 @@ public class SettingsProfilesViewModel : ViewModelBase
 
     private async Task DisableEncryptionAction()
     {
-        var profileName = SelectedProfileFile.Name;
+        // The profile file the dialog is opened for
+        var profileFile = SelectedProfileFile;
 
         var childWindow = new CredentialsPasswordChildWindow();
 
@@ -674,7 +673,7 @@ public class SettingsProfilesViewModel : ViewModelBase
 
             try
             {
-                ProfileManager.DisableEncryption(SelectedProfileFile, instance.Password);
+                ProfileManager.DisableEncryption(profileFile, instance.Password);
             }
             catch (CryptographicException)
             {
@@ -706,11 +705,8 @@ public class SettingsProfilesViewModel : ViewModelBase
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
 
         // Re-select the profile file
-        if (string.IsNullOrEmpty(profileName))
-            return;
-
         SelectedProfileFile = ProfileFiles.Cast<ProfileFileInfo>()
-            .FirstOrDefault(p => p.Name.Equals(profileName, StringComparison.OrdinalIgnoreCase));
+            .FirstOrDefault(p => p.Name.Equals(profileFile.Name, StringComparison.OrdinalIgnoreCase));
     }
 
     #endregion
