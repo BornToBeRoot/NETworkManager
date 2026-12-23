@@ -37,21 +37,28 @@ public class SettingsLanguageViewModel : ViewModelBase
                    info.NativeName.IndexOf(search, StringComparison.OrdinalIgnoreCase) > -1;
         };
 
-        // The language of the settings, it is used after a restart
-        var selectedLanguage =
+        SelectLanguageOfSettings();
+
+        _isLoading = false;
+    }
+
+    /// <summary>
+    ///     Selects the language of the settings (used after a restart), if the search doesn't hide it.
+    /// </summary>
+    private void SelectLanguageOfSettings()
+    {
+        var language =
             LocalizationManager.GetLocalizationInfoBasedOnCode(SettingsManager.Current.Localization_CultureCode) ??
             LocalizationManager.GetInstance().Current;
 
-        SelectedLanguage = Languages.Cast<LocalizationInfo>().FirstOrDefault(x => x.Code == selectedLanguage.Code);
-
-        _isLoading = false;
+        SelectedLanguage = Languages.Cast<LocalizationInfo>().FirstOrDefault(x => x.Code == language.Code);
     }
 
     #endregion
 
     #region Variables
 
-    private readonly bool _isLoading;
+    private bool _isLoading;
 
     public ICollectionView Languages { get; }
 
@@ -83,6 +90,14 @@ public class SettingsLanguageViewModel : ViewModelBase
             field = value;
 
             Languages.Refresh();
+
+            // The search removes the selection when it hides the selected language
+            if (SelectedLanguage == null)
+            {
+                _isLoading = true;
+                SelectLanguageOfSettings();
+                _isLoading = false;
+            }
 
             OnPropertyChanged();
         }
