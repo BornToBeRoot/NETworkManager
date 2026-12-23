@@ -335,7 +335,6 @@
             </icons:MultiSelectDataGrid.RowStyle>
             <icons:MultiSelectDataGrid.Columns>
                 <DataGridTextColumn Header="{x:Static Member=localization:Strings.Server}" FontFamily="{StaticResource Fonts.Family.Mono}"
-                                    wpfHelpers:DataGridHelper.IsFillColumn="True"
                                     Binding="{Binding Path=(network:SNTPLookupInfo.Server)}"
                                     SortMemberPath="Server"
                                     MinWidth="150" />
@@ -388,6 +387,12 @@
                                     Binding="{Binding Path=(network:SNTPLookupInfo.DateTime).RoundTripDelay, Converter={StaticResource ResourceKey=DoubleToMillisecondsStringConverter}}"
                                     SortMemberPath="DateTime.RoundTripDelay"
                                     MinWidth="80" />
+                <!-- Empty column that fills the remaining width: a fill column before other columns can't be made
+                     narrower and flickers while they are resized, the last one would move its right aligned numbers to
+                     the edge of the window -->
+                <DataGridTextColumn wpfHelpers:DataGridHelper.IsFillColumn="True"
+                                    CanUserReorder="False" CanUserResize="False" CanUserSort="False"
+                                    IsReadOnly="True" MinWidth="0" />
             </icons:MultiSelectDataGrid.Columns>
         </icons:MultiSelectDataGrid>
     </Grid>
