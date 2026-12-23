@@ -4833,6 +4833,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Enter valid SNTP servers (IP address or hostname, optional port) and/or names of SNTP servers!.
+        /// </summary>
+        public static string EnterValidSNTPServersOrSNTPServerProfiles {
+            get {
+                return ResourceManager.GetString("EnterValidSNTPServersOrSNTPServerProfiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Enter a valid subnet (e.g., 192.168.178.133/26)!.
         /// </summary>
         public static string EnterValidSubnet {

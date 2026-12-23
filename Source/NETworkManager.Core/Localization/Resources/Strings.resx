@@ -5825,4 +5825,7 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
   <data name="InvalidAnswerFromSNTPServer" xml:space="preserve">
     <value>The server sent an invalid answer or its clock is not synchronized.</value>
   </data>
+  <data name="EnterValidSNTPServersOrSNTPServerProfiles" xml:space="preserve">
+    <value>Enter valid SNTP servers (IP address or hostname, optional port) and/or names of SNTP servers!</value>
+  </data>
 </root>

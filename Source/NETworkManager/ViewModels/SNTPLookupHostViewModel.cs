@@ -83,11 +83,17 @@ public class SNTPLookupHostViewModel : ViewModelBase
 
     #region Methods
 
-    private void AddTab()
+    /// <summary>
+    /// Adds a new tab.
+    /// </summary>
+    /// <param name="sntpServer">SNTP server input, null for the last used one.</param>
+    /// <param name="start">Queries the server. If false, the input is only filled in.</param>
+    public void AddTab(string sntpServer = null, bool start = true)
     {
         var tabId = Guid.NewGuid();
 
-        TabItems.Add(new DragablzTabItem(Strings.NewTab, new SNTPLookupView(tabId), tabId));
+        TabItems.Add(new DragablzTabItem(string.IsNullOrEmpty(sntpServer) ? Strings.NewTab : sntpServer,
+            new SNTPLookupView(tabId, sntpServer, start), tabId));
 
         SelectedTabIndex = TabItems.Count - 1;
     }

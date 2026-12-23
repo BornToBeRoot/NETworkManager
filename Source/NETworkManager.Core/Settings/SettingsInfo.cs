@@ -4413,7 +4413,24 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = [];
 
-    public ServerConnectionInfoProfile SNTPLookup_SelectedSNTPServer
+    public ObservableCollection<string> SNTPLookup_SNTPServerHistory
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            UpdateCollectionChanged(field, value);
+            field = value;
+            OnPropertyChanged();
+        }
+    } = [];
+
+    /// <summary>
+    ///     Last used SNTP server input, names of SNTP server profiles and / or SNTP servers (e.g. "Cloudflare; 10.0.0.1").
+    /// </summary>
+    public string SNTPLookup_SelectedSNTPServer_v2
     {
         get;
         set
@@ -4424,7 +4441,7 @@ public class SettingsInfo : INotifyPropertyChanged
             field = value;
             OnPropertyChanged();
         }
-    } = new();
+    }
 
     public int SNTPLookup_Timeout
     {
@@ -5429,6 +5446,7 @@ public class SettingsInfo : INotifyPropertyChanged
 
         // SNTP Lookup
         SNTPLookup_SNTPServers.CollectionChanged += CollectionChanged;
+        SNTPLookup_SNTPServerHistory.CollectionChanged += CollectionChanged;
 
         // mDNS Discovery
         MDNSDiscovery_ServiceTypeHistory.CollectionChanged += CollectionChanged;

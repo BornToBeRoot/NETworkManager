@@ -173,15 +173,11 @@ public class SNTPLookupSettingsViewModel : ViewModelBase
 
             var editedSNTPServer = new ServerConnectionInfoProfile(instance.Name, [.. instance.Servers]);
 
-            // Before the list is changed (open tabs may select another server while it is removed)
-            var isLastSelected = SettingsManager.Current.SNTPLookup_SelectedSNTPServer?.Name == sntpServer.Name;
-
             SettingsManager.Current.SNTPLookup_SNTPServers.Remove(sntpServer);
             SettingsManager.Current.SNTPLookup_SNTPServers.Add(editedSNTPServer);
 
-            // The last selected server (new tabs) follows a rename
-            if (isLastSelected)
-                SettingsManager.Current.SNTPLookup_SelectedSNTPServer = editedSNTPServer;
+            // The last used input (new tabs) and the history follow a rename
+            ReplaceSNTPServerName(sntpServer.Name, editedSNTPServer.Name);
 
             SelectedSNTPServer = editedSNTPServer;
         }, _ =>
@@ -213,6 +209,35 @@ public class SNTPLookupSettingsViewModel : ViewModelBase
             return;
 
         SettingsManager.Current.SNTPLookup_SNTPServers.Remove(sntpServer);
+
+        ReplaceSNTPServerName(sntpServer.Name, null);
+    }
+
+    /// <summary>
+    /// Replaces the name of an SNTP server in the last used input and in the history (otherwise an old name would be
+    /// queried as a hostname).
+    /// </summary>
+    /// <param name="oldName">Old name of the SNTP server.</param>
+    /// <param name="newName">New name, null if the SNTP server was deleted.</param>
+    private static void ReplaceSNTPServerName(string oldName, string newName)
+    {
+        SettingsManager.Current.SNTPLookup_SelectedSNTPServer_v2 = NamedReferenceInput.ReplaceName(
+            SettingsManager.Current.SNTPLookup_SelectedSNTPServer_v2, oldName, newName);
+
+        // An entry that is empty now, a single SNTP server name (the list shows it) or a duplicate is removed
+        var history = SettingsManager.Current.SNTPLookup_SNTPServerHistory;
+        var entries = history.Select(x => NamedReferenceInput.ReplaceName(x, oldName, newName))
+            .Where(x => !string.IsNullOrWhiteSpace(x) &&
+                        SNTPServer.FindByName(SettingsManager.Current.SNTPLookup_SNTPServers, x) == null)
+            .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+
+        if (entries.SequenceEqual(history))
+            return;
+
+        history.Clear();
+
+        foreach (var entry in entries)
+            history.Add(entry);
     }
 
     #endregion

@@ -12,6 +12,7 @@ using NETworkManager.Utilities.WPF;
 using NETworkManager.Views;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
@@ -32,33 +33,48 @@ public class SNTPLookupViewModel : ViewModelBase
     private static readonly ILog Log = LogManager.GetLogger(typeof(SNTPLookupViewModel));
 
     private readonly Guid _tabId;
-    private readonly bool _isLoading;
+    private bool _isLoading;
+    private bool _firstLoad = true;
+
+    // Opened with a server (e.g. run command): queried when the tab is shown
+    private readonly bool _startQuery;
     private bool _closed;
     private CancellationTokenSource _cancellationTokenSource;
 
-    // The selected SNTP server was removed from the settings, an edit adds it again (see SNTPServers_CollectionChanged)
-    private bool _isSNTPServerRemoved;
-    private ServerConnectionInfoProfile _editedSNTPServer;
+    // SNTP server removed from the settings, an edit adds it again (see SNTPServers_CollectionChanged)
+    private ServerConnectionInfoProfile _removedSNTPServer;
 
-    public ICollectionView SNTPServers { get; }
+    private readonly InputSuggestions _sntpServerSuggestions = InputSuggestions.ForSNTPLookupSNTPServers();
 
-    public ServerConnectionInfoProfile SNTPServer
+    /// <summary>
+    /// Gets the SNTP servers and the SNTP server history for the SNTP server input (grouped).
+    /// </summary>
+    public ICollectionView SNTPServers => _sntpServerSuggestions.View;
+
+    /// <summary>
+    /// Gets the names of the SNTP servers for the Tab completion of the SNTP server input.
+    /// </summary>
+    public IEnumerable<string> SNTPServerNames => _sntpServerSuggestions.ProfileNames;
+
+    /// <summary>
+    /// Gets or sets the SNTP server input: names of SNTP servers (profiles) and / or SNTP servers (ip/host:port),
+    /// separated by ";" (see <see cref="Models.Network.SNTPServer.TryResolveServers"/>).
+    /// </summary>
+    public string SNTPServer
     {
         get;
         set
         {
-            // Null: the ComboBox lost its selection (e.g. the only SNTP server was edited in the settings)
-            if (value == null || value == field)
+            if (value == field)
                 return;
 
-            // Not the server the ComboBox selects instead of a removed one
-            if (!_isLoading && !_isSNTPServerRemoved)
-                SettingsManager.Current.SNTPLookup_SelectedSNTPServer = value;
+            if (!_isLoading)
+                SettingsManager.Current.SNTPLookup_SelectedSNTPServer_v2 = value;
 
             field = value;
             OnPropertyChanged();
         }
-    } = new();
+    }
 
     public bool IsRunning
     {
@@ -236,30 +252,52 @@ public class SNTPLookupViewModel : ViewModelBase
 
     #region Contructor, load settings
 
-    public SNTPLookupViewModel(Guid tabId)
+    /// <summary>
+    /// Initializes a new instance of the <see cref="SNTPLookupViewModel"/> class.
+    /// </summary>
+    /// <param name="tabId">Id of the tab.</param>
+    /// <param name="sntpServer">SNTP server input, null for the last used one.</param>
+    /// <param name="start">Queries the server on the first load. If false, the input is only filled in.</param>
+    public SNTPLookupViewModel(Guid tabId, string sntpServer, bool start)
     {
         _isLoading = true;
 
         ConfigurationManager.Current.SNTPLookupTabCount++;
 
         _tabId = tabId;
+        _startQuery = start && !string.IsNullOrWhiteSpace(sntpServer);
 
-        // Before the view is created, so a removed SNTP server is noticed before the ComboBox selects another one
+        if (string.IsNullOrWhiteSpace(sntpServer))
+            sntpServer = SettingsManager.Current.SNTPLookup_SelectedSNTPServer_v2;
+
+        // The first SNTP server if the last used input is no longer valid
+        SNTPServer = Models.Network.SNTPServer.TryResolveServers(sntpServer,
+            SettingsManager.Current.SNTPLookup_SNTPServers, out _)
+            ? sntpServer
+            : SettingsManager.Current.SNTPLookup_SNTPServers.FirstOrDefault()?.Name;
+
+        // Follow a rename of an SNTP server in the settings
         SettingsManager.Current.SNTPLookup_SNTPServers.CollectionChanged += SNTPServers_CollectionChanged;
-
-        SNTPServers = new CollectionViewSource { Source = SettingsManager.Current.SNTPLookup_SNTPServers }.View;
-        SNTPServers.SortDescriptions.Add(new SortDescription(nameof(ServerConnectionInfoProfile.Name),
-            ListSortDirection.Ascending));
-        SNTPServer =
-            SNTPServers.SourceCollection.Cast<ServerConnectionInfoProfile>().FirstOrDefault(x =>
-                x.Name == SettingsManager.Current.SNTPLookup_SelectedSNTPServer?.Name) ??
-            SNTPServers.SourceCollection.Cast<ServerConnectionInfoProfile>().FirstOrDefault();
 
         ResultsView = CollectionViewSource.GetDefaultView(Results);
         ResultsView.SortDescriptions.Add(
             new SortDescription(nameof(SNTPLookupInfo.Server), ListSortDirection.Ascending));
 
         _isLoading = false;
+    }
+
+    /// <summary>
+    /// Called when the view is loaded.
+    /// </summary>
+    public void OnLoaded()
+    {
+        if (!_firstLoad)
+            return;
+
+        _firstLoad = false;
+
+        if (_startQuery)
+            Query();
     }
 
     #endregion
@@ -324,6 +362,15 @@ public class SNTPLookupViewModel : ViewModelBase
 
     private void Query()
     {
+        if (!Models.Network.SNTPServer.TryResolveServers(SNTPServer, SettingsManager.Current.SNTPLookup_SNTPServers,
+                out var servers))
+            return;
+
+        // A single SNTP server name is already in the list
+        if (Models.Network.SNTPServer.FindByName(SettingsManager.Current.SNTPLookup_SNTPServers, SNTPServer) == null)
+            ListHelper.Modify(SettingsManager.Current.SNTPLookup_SNTPServerHistory, SNTPServer.Trim(),
+                SettingsManager.Current.General_HistoryListEntries);
+
         IsStatusMessageDisplayed = false;
         StatusMessage = string.Empty;
         StatusMessageLevel = StatusLevel.None;
@@ -333,10 +380,10 @@ public class SNTPLookupViewModel : ViewModelBase
         // Reset the latest results
         Results.Clear();
         ErrorCount = 0;
-        ServerCount = SNTPServer.Servers.Count;
+        ServerCount = servers.Count;
         HasQuery = true;
 
-        DragablzTabItem.SetTabHeader(_tabId, SNTPServer.Name);
+        DragablzTabItem.SetTabHeader(_tabId, SNTPServer);
 
         SNTPLookupSettings settings = new(
             SettingsManager.Current.SNTPLookup_Timeout
@@ -352,7 +399,7 @@ public class SNTPLookupViewModel : ViewModelBase
         _cancellationTokenSource = new CancellationTokenSource();
 
         // The lookup reports its errors and always completes (IsRunning = false)
-        _ = lookup.QueryAsync(SNTPServer.Servers, SettingsManager.Current.Network_ResolveHostnamePreferIPv4,
+        _ = lookup.QueryAsync(servers, SettingsManager.Current.Network_ResolveHostnamePreferIPv4,
             _cancellationTokenSource.Token);
     }
 
@@ -440,32 +487,51 @@ public class SNTPLookupViewModel : ViewModelBase
     #region Events
 
     /// <summary>
-    /// The selected SNTP server was edited (removed and added again) or deleted in the settings: the edited one is
-    /// selected again, otherwise the one selected by the ComboBox is kept (or the first one).
+    /// An SNTP server was edited in the settings (removed and added again): a new name is replaced in the input. A
+    /// deleted SNTP server is removed from it (otherwise its name would be queried as a hostname).
     /// </summary>
     private void SNTPServers_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
     {
         switch (e.Action)
         {
-            case NotifyCollectionChangedAction.Remove when e.OldItems?.Contains(SNTPServer) == true:
-                _isSNTPServerRemoved = true;
-                _editedSNTPServer = null;
+            case NotifyCollectionChangedAction.Remove:
+                var removed = e.OldItems?.OfType<ServerConnectionInfoProfile>().FirstOrDefault();
+                _removedSNTPServer = removed;
 
-                // After an edited server was added again
+                // Not added again right after (edit, see SNTPLookupSettingsViewModel): deleted
                 Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal, new Action(() =>
                 {
-                    _isSNTPServerRemoved = false;
+                    if (removed == null || !ReferenceEquals(_removedSNTPServer, removed))
+                        return;
 
-                    if (_editedSNTPServer != null)
-                        SNTPServer = _editedSNTPServer;
-                    else if (!SettingsManager.Current.SNTPLookup_SNTPServers.Contains(SNTPServer))
-                        SNTPServer = SettingsManager.Current.SNTPLookup_SNTPServers.FirstOrDefault();
+                    _removedSNTPServer = null;
+                    ReplaceSNTPServerName(removed.Name, null);
                 }));
                 break;
-            case NotifyCollectionChangedAction.Add when _isSNTPServerRemoved:
-                _editedSNTPServer = e.NewItems?.OfType<ServerConnectionInfoProfile>().FirstOrDefault();
+            case NotifyCollectionChangedAction.Add when _removedSNTPServer != null:
+                var added = e.NewItems?.OfType<ServerConnectionInfoProfile>().FirstOrDefault();
+
+                ReplaceSNTPServerName(_removedSNTPServer.Name, added?.Name);
+                _removedSNTPServer = null;
                 break;
         }
+    }
+
+    /// <summary>
+    /// Replaces the name of an SNTP server in the input (null: removed), the first SNTP server if nothing is left. The
+    /// last used input of new tabs is changed by SNTPLookupSettingsViewModel.
+    /// </summary>
+    private void ReplaceSNTPServerName(string oldName, string newName)
+    {
+        var newInput = NamedReferenceInput.ReplaceName(SNTPServer, oldName, newName);
+
+        _isLoading = true;
+
+        SNTPServer = string.IsNullOrWhiteSpace(newInput)
+            ? SettingsManager.Current.SNTPLookup_SNTPServers.FirstOrDefault()?.Name
+            : newInput;
+
+        _isLoading = false;
     }
 
     private void Lookup_ResultReceived(object sender, SNTPLookupResultArgs e)

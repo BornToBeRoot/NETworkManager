@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using NETworkManager.Controls;
@@ -13,11 +14,11 @@ public partial class SNTPLookupView : IDragablzTabItem
 {
     private readonly SNTPLookupViewModel _viewModel;
 
-    public SNTPLookupView(Guid tabId)
+    public SNTPLookupView(Guid tabId, string sntpServer = null, bool start = true)
     {
         InitializeComponent();
 
-        _viewModel = new SNTPLookupViewModel(tabId);
+        _viewModel = new SNTPLookupViewModel(tabId, sntpServer, start);
 
         DataContext = _viewModel;
 
@@ -31,6 +32,11 @@ public partial class SNTPLookupView : IDragablzTabItem
         Dispatcher.ShutdownStarted -= Dispatcher_ShutdownStarted;
 
         _viewModel.OnClose();
+    }
+
+    private void UserControl_Loaded(object sender, RoutedEventArgs e)
+    {
+        _viewModel.OnLoaded();
     }
 
     private void Dispatcher_ShutdownStarted(object sender, EventArgs e)

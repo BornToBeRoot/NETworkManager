@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.UI"
              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
@@ -12,6 +13,7 @@
              xmlns:internalControls="clr-namespace:NETworkManager.Controls"
              xmlns:utilities="clr-namespace:NETworkManager.Utilities;assembly=NETworkManager.Core"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
+             Loaded="UserControl_Loaded"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:SNTPLookupViewModel}">
     <UserControl.Resources>
         <converters:BooleanReverseConverter x:Key="BooleanReverseConverter" />
@@ -48,12 +50,29 @@
                            Text="{x:Static Member=localization:Strings.SNTPServers}"
                            Style="{DynamicResource ResourceKey=DefaultTextBlock}"
                            VerticalAlignment="Center" />
-                <ComboBox Grid.Column="2" Grid.Row="0"
-                          ItemsSource="{Binding Path=SNTPServers}"
-                          SelectedItem="{Binding Path=SNTPServer}"
-                          IsReadOnly="{Binding Path=IsRunning}"
+                <!-- SNTP servers (name and servers) and history, like the DNS server of the DNS Lookup -->
+                <ComboBox FontFamily="{StaticResource Fonts.Family.Mono}" x:Name="ComboBoxSNTPServers"
+                          Grid.Column="2" Grid.Row="0"
+                          ItemsSource="{Binding SNTPServers}"
+                          TextSearch.TextPath="Text"
+                          ItemTemplate="{StaticResource InputSuggestionTemplate}"
+                          wpfHelpers:ComboBoxListCompletionBehavior.Items="{Binding SNTPServerNames}"
+                          wpfHelpers:PasteBehavior.ConvertMultilineToSemicolon="True"
+                          IsReadOnly="{Binding IsRunning}"
                           wpfHelpers:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
-                          DisplayMemberPath="Name" />
+                          Style="{StaticResource HistoryComboBox}">
+                    <ComboBox.GroupStyle>
+                        <GroupStyle HeaderTemplate="{StaticResource ComboBoxGroupHeaderTemplate}" />
+                    </ComboBox.GroupStyle>
+                    <ComboBox.Text>
+                        <Binding Path="SNTPServer" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                            <Binding.ValidationRules>
+                                <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
+                                <validators:SNTPServersValidator ValidatesOnTargetUpdated="True" />
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </ComboBox.Text>
+                </ComboBox>
                 <Button Grid.Column="4" Grid.Row="0"
                         Command="{Binding Path=QueryCommand}"
                         IsDefault="{Binding Path=IsRunning, Converter={StaticResource ResourceKey=BooleanReverseConverter}}"
@@ -64,6 +83,10 @@
                                BasedOn="{StaticResource ResourceKey=ImageWithTextButton}">
                             <Setter Property="IsEnabled" Value="True" />
                             <Style.Triggers>
+                                <DataTrigger Binding="{Binding Path=(Validation.HasError), ElementName=ComboBoxSNTPServers}"
+                                             Value="True">
+                                    <Setter Property="IsEnabled" Value="False" />
+                                </DataTrigger>
                                 <DataTrigger Binding="{Binding Path=IsCanceling}" Value="True">
                                     <Setter Property="IsEnabled" Value="False" />
                                 </DataTrigger>
