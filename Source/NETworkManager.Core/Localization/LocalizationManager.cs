@@ -29,23 +29,15 @@ public class LocalizationManager
     /// <summary>
     ///     Create an instance and load the language based on the culture code.
     /// </summary>
-    /// <param name="cultureCode">Culture code (default is "en-US"). See also <see cref="LocalizationInfo.Code" />.</param>
-    private LocalizationManager(string cultureCode = DefaultCultureCode)
+    /// <param name="cultureCode">Culture code, see also <see cref="LocalizationInfo.Code" />. If it is null or empty, the
+    ///     display language of Windows is detected. An unknown code falls back to English.</param>
+    private LocalizationManager(string cultureCode)
     {
-        if (string.IsNullOrEmpty(cultureCode))
-            cultureCode = CultureInfo.CurrentCulture.Name;
+        Current = string.IsNullOrEmpty(cultureCode)
+            ? Detect(CultureInfo.CurrentUICulture)
+            : GetLocalizationInfoBasedOnCode(cultureCode) ?? List.First();
 
-        var info = GetLocalizationInfoBasedOnCode(cultureCode) ?? List.First();
-
-        if (info.Code != List.First().Code)
-        {
-            Change(info);
-        }
-        else
-        {
-            Current = info;
-            Culture = new CultureInfo(info.Code);
-        }
+        Culture = new CultureInfo(Current.Code);
     }
 
     /// <summary>
@@ -91,17 +83,17 @@ public class LocalizationManager
     /// <summary>
     ///     Variable with the currently used <see cref="LocalizationInfo" />.
     /// </summary>
-    public LocalizationInfo Current { get; private set; } = new();
+    public LocalizationInfo Current { get; }
 
     /// <summary>
     ///     Variable with the currently used <see cref="CultureInfo" />.
     /// </summary>
-    public CultureInfo Culture { get; private set; }
+    public CultureInfo Culture { get; }
 
     /// <summary>
     ///     Returns the current instance of the class.
     ///     The language can be set on creation (first call), by passing a culture code (like "en-US") as parameter.
-    ///     Use <see cref="Change(LocalizationInfo)" /> to change it later.
+    ///     It can't be changed later, another language is used after a restart.
     /// </summary>
     /// <param name="cultureCode">Culture code (default is "en-US"). See also <see cref="LocalizationInfo.Code" />.</param>
     /// <returns>Instance of the class.</returns>
@@ -127,21 +119,39 @@ public class LocalizationManager
     /// </summary>
     /// <param name="cultureCode"></param>
     /// <returns>Return the <see cref="LocalizationInfo" /> or null if not found.</returns>
-    private static LocalizationInfo GetLocalizationInfoBasedOnCode(string cultureCode)
+    public static LocalizationInfo GetLocalizationInfoBasedOnCode(string cultureCode)
     {
         return List.FirstOrDefault(x => x.Code == cultureCode);
     }
 
     /// <summary>
-    ///     Method to change the language.
+    ///     Method to detect the language for a culture (e.g. the display language of Windows): the language with the same
+    ///     code, otherwise the language of another region (e.g. German (Germany) for "de-AT"), otherwise English.
     /// </summary>
-    /// <param name="info">
-    ///     <see cref="LocalizationInfo" />
-    /// </param>
-    public void Change(LocalizationInfo info)
+    /// <param name="culture">Culture to detect the language for.</param>
+    /// <returns><see cref="LocalizationInfo" /> of the detected language.</returns>
+    public static LocalizationInfo Detect(CultureInfo culture)
     {
-        Current = info;
+        if (GetLocalizationInfoBasedOnCode(culture.Name) is { } exactMatch)
+            return exactMatch;
 
-        Culture = new CultureInfo(info.Code);
+        switch (culture.TwoLetterISOLanguageName)
+        {
+            // Outside of Brazil, Portuguese follows the European spelling
+            case "pt":
+                return GetLocalizationInfoBasedOnCode("pt-PT");
+            // Norwegian (nynorsk), only bokmål is available
+            case "nn":
+                return GetLocalizationInfoBasedOnCode("nb-NO");
+        }
+
+        // The parent also contains the script (e.g. "zh-Hant" for "zh-HK" and "zh-TW")
+        for (var parent = culture; parent.Name.Length > 0; parent = parent.Parent)
+        {
+            if (List.FirstOrDefault(x => new CultureInfo(x.Code).Parent.Name == parent.Name) is { } match)
+                return match;
+        }
+
+        return List.First();
     }
 }

@@ -168,7 +168,8 @@ public class SettingsViewModel : ViewModelBase
             var search = regex.Replace(Search, "");
 
             // Search by TranslatedName and Name
-            return regex.Replace(ResourceTranslator.Translate(ResourceIdentifier.SettingsName, info.Name), "")
+            return regex.Replace(ResourceTranslator.Translate(
+                    [ResourceIdentifier.SettingsName, ResourceIdentifier.ApplicationName], info.Name), "")
                 .IndexOf(search, StringComparison.OrdinalIgnoreCase) > -1 || regex.Replace(info.Name.ToString(), "")
                 .IndexOf(search, StringComparison.OrdinalIgnoreCase) > -1;
         };

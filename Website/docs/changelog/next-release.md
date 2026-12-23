@@ -52,6 +52,11 @@ Release date: **xx.xx.2026**
 - An invalid location in the system-wide policies (which is ignored) no longer shows the location as managed by the administrator. [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
 - The backup created before an update also counts towards the maximum number of backups, so backups no longer pile up when daily backups are disabled. [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
 - Changing the interval of the background job shows "Restart required", since it only applies after a restart. [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
+- Until a language is selected, the display language of Windows is used (before, the regional format), also if only another region of the language is available (e.g. German for Austria or Spanish for Mexico). [#3817](https://github.com/BornToBeRoot/NETworkManager/pull/3817)
+- Selecting another language no longer mixes both languages until the restart, and selecting the current language again removes "Restart required". [#3817](https://github.com/BornToBeRoot/NETworkManager/pull/3817)
+- The selected language is still selected after a search. [#3817](https://github.com/BornToBeRoot/NETworkManager/pull/3817)
+- The search in the settings finds the pages of the tools by their translated name. [#3817](https://github.com/BornToBeRoot/NETworkManager/pull/3817)
+- The application no longer crashes at startup or after a restart if several instances are allowed and another one is still running. [#3817](https://github.com/BornToBeRoot/NETworkManager/pull/3817)
 
 **Profiles**
 
