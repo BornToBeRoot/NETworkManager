@@ -152,8 +152,13 @@ Reference: `HostsFileEditorView.xaml`, `FirewallView.xaml`.
 
 - Child windows: set `ConfigurationManager.Current.IsChildWindowOpen` before showing and reset it in both
   OK and Cancel handlers; dialog view models get OK/Cancel actions.
-- Commands that open a dialog or run behind one (scan, refresh, auto refresh, modify) check
-  `!DialogHelper.IsAnyDialogOpen()` in their `CanExecute` (main window, MahApps dialog, child window), no own copy.
+- **Every** command that opens a dialog (also only a message) or runs behind one (scan, refresh, auto refresh, modify)
+  checks `!DialogHelper.IsAnyDialogOpen()` in its `CanExecute`, no own copy. The dialog gets the focus a moment later:
+  without the check, `F2` or a fast second click opens it again. Don't check in the method that shows the dialog
+  (follow-up dialogs would be lost while the previous one fades out). Work awaited before the dialog needs its own flag
+  (reference: `SettingsSettingsViewModel.ChangeLocation_CanExecute`). Code-behind uses the command with `CanExecute`.
+- Store the selected item before a dialog is awaited, the selection can change (reference:
+  `SettingsProfilesViewModel.DeleteProfileFileAction`).
 - Add/edit/copy dialogs share one view model with `EditMode` (`Add`, `Edit`, `Copy`; profiles use
   `ProfileEditMode`). Copy appends `" - " + Strings.CopyNoun` to a name where names identify items.
 - Deletes are confirmed with `DialogHelper.ShowConfirmationMessageAsync(..., ChildWindowIcon.Info, Strings.Delete)`.

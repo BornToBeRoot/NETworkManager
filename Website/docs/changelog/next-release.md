@@ -39,6 +39,8 @@ Release date: **xx.xx.2026**
 ## Bug Fixes
 
 - Confirmation dialogs show the question or warning icon instead of always the info icon.
+- Dialogs are no longer opened several times by fast clicks or shortcuts (e.g. `F2`), and a double click on **Save** no longer adds an entry twice.
+- Closing a dragged-out tab window with an open dialog no longer blocks buttons in the main window (e.g. **Scan**).
 - The profile panel expands to the width it was last resized to, also after it was collapsed by dragging the splitter.
 
 **Settings**
@@ -60,6 +62,7 @@ Release date: **xx.xx.2026**
 
 **Profiles**
 
+- Deleting a profile file always deletes the file named in the confirmation, also if the confirmation was opened twice.
 - Profile files are saved safely: a save that is interrupted (e.g. by a power failure) no longer leaves a damaged profile file. [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
 - The rotation of the profile backups no longer deletes backups of another profile file whose name ends with the same name (e.g. `My_Default` and `Default`). [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
 - Changing the location of the profiles (or restoring the default location) copies the profile files to the new location, unless it already contains profile files (the confirmation shows which of the two happens). Before, the application restarted without profiles. The folder of the settings can no longer be selected as location (the settings file was listed as a profile file). [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
