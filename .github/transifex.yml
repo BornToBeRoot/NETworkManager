@@ -11,20 +11,30 @@ git:
     # https://www.codedigest.com/CodeDigest/207-Get-All-Language-Country-Code-List-for-all-Culture-in-C---ASP-Net.aspx
     language_mapping:
       cs_CZ: cs-CZ
+      da_DK: da-DK
       de_DE: de-DE
+      el_GR: el-GR
       es_ES: es-ES
+      fi_FI: fi-FI
       fr_FR: fr-FR
       hu_HU: hu-HU
+      id_ID: id-ID
       it_IT: it-IT
       ja_JP: ja-JP
       ko_KR: ko-KR
       lb: lb-LU
       nl_NL: nl-NL
+      no_NO: nb-NO
       pl_PL: pl-PL
       pt_BR: pt-BR
+      pt_PT: pt-PT
+      ro_RO: ro-RO
       ru_RU: ru-RU
+      sk_SK: sk-SK
       sl_SI: sl-SI
       sv_SE: sv-SE
+      tr_TR: tr-TR
       uk_UA: uk-UA
+      vi_VN: vi-VN
       zh_CN: zh-CN
       zh_TW: zh-TW

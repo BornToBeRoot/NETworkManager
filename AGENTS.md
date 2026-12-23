@@ -39,7 +39,7 @@ Tests/Environments/               # Test environments for manual testing (SNMP, 
 .claude/skills/feature-review/    # Review skill + the app's conventions (references/conventions.md, dashboard.md)
 ```
 
-Also: `Chocolatey/`, `WinGet/` (package definitions), `Images/`. 18 languages (English + 17 translations; the
+Also: `Chocolatey/`, `WinGet/` (package definitions), `Images/`. 29 languages (English + 28 translations; the
 enabled languages are listed in `LocalizationManager.cs`).
 
 **Key libraries**: MahApps.Metro 3 (incl. the child windows), Dragablz (tabs), gong-wpf-dragdrop, LiveChartsCore (charts),
