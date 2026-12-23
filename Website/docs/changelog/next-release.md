@@ -23,7 +23,7 @@ Release date: **xx.xx.2026**
 
 **SNTP Lookup**
 
-- The endpoint of IPv6 servers has brackets (`[2001:db8::1]:123`), also `IPEndPoint` in the export.
+- The endpoint of IPv6 servers has brackets (`[2001:db8::1]:123`), also `IPEndPoint` in the export. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 
 ## What's new?
 
@@ -35,10 +35,9 @@ Release date: **xx.xx.2026**
 
 **SNTP Lookup**
 
-- Servers can be entered directly (e.g. `10.0.0.1` or `Cloudflare; ntp.example.com:1123`), with a history, also in the run command (`sntp 10.0.0.1`). See [SNTP Lookup](../application/sntp-lookup.md).
-- `[Windows NTP]` queries the time source of Windows (the configured NTP servers or a domain controller).
-- New setting to show the times in local time instead of UTC. See [Show times in local time](../application/sntp-lookup.md#show-times-in-local-time-instead-of-utc).
-
+- Servers can be entered directly (e.g. `10.0.0.1` or `Cloudflare; ntp.example.com:1123`), with a history, also in the run command (`sntp 10.0.0.1`). See [SNTP Lookup](../application/sntp-lookup.md). [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
+- `[Windows NTP]` queries the time source of Windows (the configured NTP servers or a domain controller). [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
+- New setting to show the times in local time instead of UTC. See [Show times in local time](../application/sntp-lookup.md#show-times-in-local-time-instead-of-utc). [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 
 ## Improvements
 
@@ -48,8 +47,8 @@ Release date: **xx.xx.2026**
 
 **SNTP Lookup**
 
-- New design of the results with the number of answers and errors, **Open in** and **Copy** for several servers.
-- A running query can be canceled (`Esc`), and errors are shown in the language of the application.
+- New design of the results with the number of answers and errors, **Open in** and **Copy** for several servers. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
+- A running query can be canceled (`Esc`), and errors are shown in the language of the application. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 
 ## Bug Fixes
 
@@ -100,15 +99,15 @@ Release date: **xx.xx.2026**
 
 **SNTP Lookup**
 
-- A server that refuses the request or whose clock is not synchronized is shown with an error instead of a wrong time (e.g. the year 1900).
-- The offset no longer includes the time the server needs to process the request.
-- A query no longer runs forever if the address of a server is invalid, and no error is lost if several servers fail.
-- Editing or deleting an SNTP server in the settings while the tool is open no longer crashes the application.
-- The IP endpoint is sorted by IP address.
+- A server that refuses the request or whose clock is not synchronized is shown with an error instead of a wrong time (e.g. the year 1900). [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
+- The offset no longer includes the time the server needs to process the request. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
+- A query no longer runs forever if the address of a server is invalid, and no error is lost if several servers fail. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
+- Editing or deleting an SNTP server in the settings while the tool is open no longer crashes the application. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
+- The IP endpoint is sorted by IP address. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 
 **Settings > Network**
 
-- A custom DNS server with a leading or trailing space (e.g. pasted) no longer crashes the application, also at startup.
+- A custom DNS server with a leading or trailing space (e.g. pasted) no longer crashes the application, also at startup. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 
 ## Dependencies, Refactoring & Documentation
 
