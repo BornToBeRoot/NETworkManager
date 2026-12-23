@@ -50,6 +50,11 @@ public sealed partial class MainWindow : INotifyPropertyChanged
     /// </summary>
     private bool _hotKeysChanged;
 
+    /// <summary>
+    ///     Indicates that the interval of the background job was changed in the settings (applies after a restart).
+    /// </summary>
+    private bool _backgroundJobIntervalChanged;
+
     private void SettingsManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
     {
         switch (e.PropertyName)
@@ -67,7 +72,15 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
             // Show restart required note for some settings
             case nameof(SettingsInfo.Localization_CultureCode):
+                // Not if the current language is selected again
+                IsRestartRequired = _backgroundJobIntervalChanged ||
+                                    SettingsManager.Current.Localization_CultureCode !=
+                                    LocalizationManager.GetInstance().Current.Code;
+
+                break;
+
             case nameof(SettingsInfo.General_BackgroundJobInterval):
+                _backgroundJobIntervalChanged = true;
                 IsRestartRequired = true;
 
                 break;
