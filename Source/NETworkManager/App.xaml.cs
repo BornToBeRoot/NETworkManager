@@ -120,20 +120,14 @@ public partial class App
             return;
         }
 
-        // Create mutex (to detect single instance)
-        Log.Info($"Try to acquire mutex with GUID {Guid} for single instance detection...");
+        // Create mutex (to detect single instance): it already exists as long as another instance is running. It isn't
+        // acquired, otherwise it is abandoned when its owner is closed and the next instance crashes.
+        _mutex = new Mutex(false, "{" + Guid + "}", out var isFirstInstance);
 
-        _mutex = new Mutex(true, "{" + Guid + "}");
-        var mutexIsAcquired = _mutex.WaitOne(TimeSpan.Zero, true);
-
-        Log.Info($"Mutex value for {Guid} is {mutexIsAcquired}");
-
-        // Release mutex
-        if (mutexIsAcquired)
-            _mutex.ReleaseMutex();
+        Log.Info($"Mutex with GUID {Guid} created for single instance detection (first instance: {isFirstInstance}).");
 
         // If another instance is running, bring it to the foreground
-        if (!mutexIsAcquired && !SettingsManager.Current.Window_MultipleInstances)
+        if (!isFirstInstance && !SettingsManager.Current.Window_MultipleInstances)
         {
             // Bring the already running application into the foreground
             Log.Info(
