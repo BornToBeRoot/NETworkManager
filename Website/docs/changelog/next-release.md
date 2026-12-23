@@ -40,9 +40,17 @@ Release date: **xx.xx.2026**
 
 - Confirmation dialogs show the question or warning icon instead of always the info icon.
 - The profile panel expands to the width it was last resized to, also after it was collapsed by dragging the splitter.
+- The application no longer crashes at startup or after a restart if several instances are allowed and another one is still running. [fcc6027](https://github.com/BornToBeRoot/NETworkManager/commit/fcc6027f1673a57590aa6d91bd18734434f65247)
+
+**Language**
+
+- Until a language is selected, the display language of Windows is used (before, the regional format), also if only another region of the language is available (e.g. German for Austria or Spanish for Mexico). [2eb2f19](https://github.com/BornToBeRoot/NETworkManager/commit/2eb2f190c5fd35437cf790859dc35500d72dba84)
+- Selecting another language no longer mixes both languages until the restart, and selecting the current language again removes "Restart required". [d8097fb](https://github.com/BornToBeRoot/NETworkManager/commit/d8097fb01d450fb31cfc4d711f6478d70751492d) [5f5c9d2](https://github.com/BornToBeRoot/NETworkManager/commit/5f5c9d20cd645333c07861dcb114fa100bb5ea8b)
+- The selected language is still selected after a search. [a006993](https://github.com/BornToBeRoot/NETworkManager/commit/a0069933441cece182368a123124cd0305192053)
 
 **Settings**
 
+- The search in the settings finds the pages of the tools by their translated name. [e3f5a7a](https://github.com/BornToBeRoot/NETworkManager/commit/e3f5a7ab150cf985a136198de76e0f92865185ed)
 - Resetting the settings (button or `--reset-settings`) creates a backup and keeps a custom location of the profiles and the maximum numbers of backups (settings and profiles). `--reset-settings` also works when the settings file is damaged or from an old version, and no longer resets the settings when NETworkManager is already running (the running instance wrote its settings back). [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
 - The settings are saved safely: a save that is interrupted (e.g. by a power failure) no longer resets them. A damaged settings file is restored from the newest backup (with a note) instead of being reset, and no longer replaces the oldest good backup. [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
 - A settings or profile file that can't be read or written (e.g. locked by another program, read-only or on a network share that isn't available) no longer crashes the application: at startup a message is shown and the settings are kept, the automatic save logs the error and still saves the other files. [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
