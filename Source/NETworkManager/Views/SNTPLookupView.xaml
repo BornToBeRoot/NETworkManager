@@ -335,6 +335,7 @@
             </icons:MultiSelectDataGrid.RowStyle>
             <icons:MultiSelectDataGrid.Columns>
                 <DataGridTextColumn Header="{x:Static Member=localization:Strings.Server}" FontFamily="{StaticResource Fonts.Family.Mono}"
+                                    wpfHelpers:DataGridHelper.IsFillColumn="True"
                                     Binding="{Binding Path=(network:SNTPLookupInfo.Server)}"
                                     SortMemberPath="Server"
                                     MinWidth="150" />
