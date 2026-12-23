@@ -524,16 +524,19 @@ public class SettingsProfilesViewModel : ViewModelBase
 
     private async Task DeleteProfileFileAction()
     {
+        // The profile file the dialog is opened for
+        var profileFile = SelectedProfileFile;
+
         var result = await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow,
             Strings.DeleteProfileFile,
-            string.Format(Strings.DeleteProfileFileXMessage, SelectedProfileFile.Name),
+            string.Format(Strings.DeleteProfileFileXMessage, profileFile.Name),
             ChildWindowIcon.Info,
             Strings.Delete);
 
         if (!result)
             return;
 
-        ProfileManager.DeleteProfileFile(SelectedProfileFile);
+        ProfileManager.DeleteProfileFile(profileFile);
 
         // Select the first profile file
         SelectedProfileFile = ProfileFiles.Cast<ProfileFileInfo>().FirstOrDefault();
@@ -543,14 +546,14 @@ public class SettingsProfilesViewModel : ViewModelBase
 
     private async Task EnableEncryptionAction()
     {
+        // The profile file the dialogs are opened for
+        var profileFile = SelectedProfileFile;
+
         // Show encryption disclaimer
         if (!await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow,
              Strings.Disclaimer,
              Strings.ProfileEncryptionDisclaimer))
             return;
-
-
-        var profileFile = SelectedProfileFile.Name;
 
         var childWindow = new CredentialsSetPasswordChildWindow();
 
@@ -560,7 +563,7 @@ public class SettingsProfilesViewModel : ViewModelBase
             ConfigurationManager.Current.IsChildWindowOpen = false;
             try
             {
-                ProfileManager.EnableEncryption(SelectedProfileFile, instance.Password);
+                ProfileManager.EnableEncryption(profileFile, instance.Password);
             }
             catch (Exception ex)
             {
@@ -584,11 +587,8 @@ public class SettingsProfilesViewModel : ViewModelBase
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
 
         // Re-select the profile file
-        if (string.IsNullOrEmpty(profileFile))
-            return;
-
         SelectedProfileFile = ProfileFiles.Cast<ProfileFileInfo>()
-            .FirstOrDefault(p => p.Name.Equals(profileFile, StringComparison.OrdinalIgnoreCase));
+            .FirstOrDefault(p => p.Name.Equals(profileFile.Name, StringComparison.OrdinalIgnoreCase));
     }
 
     public ICommand ChangeMasterPasswordCommand => new RelayCommand(async _ => await ChangeMasterPasswordAction().ConfigureAwait(false));

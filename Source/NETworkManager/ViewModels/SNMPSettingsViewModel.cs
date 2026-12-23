@@ -203,6 +203,8 @@ public class SNMPSettingsViewModel : ViewModelBase
 
     private async Task DeleteOIDProfile()
     {
+        var oidProfile = SelectedOIDProfile;
+
         var result = await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow,
             Strings.DeleteOIDProfile,
             Strings.DeleteOIDProfileMessage,
@@ -212,7 +214,7 @@ public class SNMPSettingsViewModel : ViewModelBase
         if (!result)
             return;
 
-        SettingsManager.Current.SNMP_OidProfiles.Remove(SelectedOIDProfile);
+        SettingsManager.Current.SNMP_OidProfiles.Remove(oidProfile);
     }
 
     #endregion
