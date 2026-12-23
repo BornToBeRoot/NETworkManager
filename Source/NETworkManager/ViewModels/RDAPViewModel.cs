@@ -294,7 +294,7 @@ public class RDAPViewModel : ViewModelBase
         ExternalProcessStarter.OpenUrl((string)url);
     }
 
-    public ICommand ExportCommand => new RelayCommand(_ => ExportAction());
+    public ICommand ExportCommand => new RelayCommand(_ => ExportAction(), _ => !DialogHelper.IsAnyDialogOpen());
 
     private void ExportAction()
     {

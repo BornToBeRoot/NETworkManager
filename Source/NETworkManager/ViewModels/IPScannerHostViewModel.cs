@@ -1,5 +1,6 @@
 using Dragablz;
 using NETworkManager.Controls;
+using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.Network;
@@ -142,7 +143,8 @@ public class IPScannerHostViewModel : ProfileHostViewModelBase
     /// </summary>
     private bool ScanProfileAs_CanExecute(object obj)
     {
-        return ScanProfile_CanExecute(obj) && SettingsManager.Current.IPScanner_WindowsEnabled;
+        return !DialogHelper.IsAnyDialogOpen() &&
+               ScanProfile_CanExecute(obj) && SettingsManager.Current.IPScanner_WindowsEnabled;
     }
 
     private void ScanProfileAsAction()

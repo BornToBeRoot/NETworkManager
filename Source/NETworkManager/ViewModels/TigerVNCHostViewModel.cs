@@ -1,6 +1,7 @@
 using Dragablz;
 using MahApps.Metro.Controls;
 using NETworkManager.Controls;
+using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.TigerVNC;
@@ -117,7 +118,7 @@ public class TigerVNCHostViewModel : ProfileHostViewModelBase
 
     private bool Connect_CanExecute(object obj)
     {
-        return IsConfigured;
+        return !DialogHelper.IsAnyDialogOpen() && IsConfigured;
     }
 
     public ICommand ConnectCommand => new RelayCommand(_ => ConnectAction(), Connect_CanExecute);

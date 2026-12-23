@@ -267,7 +267,8 @@ public class LookupOUILookupViewModel : ViewModelBase
     /// <summary>
     /// Gets the command to export the results.
     /// </summary>
-    public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); });
+    public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); },
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     /// Exports the results.

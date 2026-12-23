@@ -419,7 +419,8 @@ public class NeighborTableViewModel : ViewModelBase
         }
     }
 
-    public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); });
+    public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); },
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private Task ExportAction()
     {

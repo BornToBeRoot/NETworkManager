@@ -226,7 +226,7 @@ public class IPGeolocationViewModel : ViewModelBase
     /// <summary>
     /// Gets the command to export the result.
     /// </summary>
-    public ICommand ExportCommand => new RelayCommand(_ => ExportAction());
+    public ICommand ExportCommand => new RelayCommand(_ => ExportAction(), _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     /// Action to export the result.

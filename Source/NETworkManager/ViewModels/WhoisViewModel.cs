@@ -174,7 +174,7 @@ public class WhoisViewModel : ViewModelBase
         _ = Query();
     }
 
-    public ICommand ExportCommand => new RelayCommand(_ => ExportAction());
+    public ICommand ExportCommand => new RelayCommand(_ => ExportAction(), _ => !DialogHelper.IsAnyDialogOpen());
 
     private void ExportAction()
     {

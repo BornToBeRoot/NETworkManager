@@ -3,6 +3,7 @@ using log4net;
 using MahApps.Metro.Controls;
 using NETworkManager.Appearance;
 using NETworkManager.Controls;
+using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.PuTTY;
@@ -188,7 +189,7 @@ public class PuTTYHostViewModel : ProfileHostViewModelBase
 
     private bool Connect_CanExecute(object obj)
     {
-        return IsExecutableConfigured;
+        return !DialogHelper.IsAnyDialogOpen() && IsExecutableConfigured;
     }
 
     public ICommand ConnectCommand => new RelayCommand(_ => ConnectAction(), Connect_CanExecute);

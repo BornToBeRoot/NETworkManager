@@ -679,7 +679,8 @@ public class FirewallViewModel : ViewModelBase
     /// <summary>
     /// Gets the command to export the current firewall rule list to a file.
     /// </summary>
-    public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); });
+    public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); },
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     /// Opens the export child window and writes the selected or all firewall rules to the

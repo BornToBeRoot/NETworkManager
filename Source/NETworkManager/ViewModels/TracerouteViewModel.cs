@@ -565,7 +565,7 @@ public class TracerouteViewModel : ViewModelBase
     /// Export only if there is something to export (the shown items: search and filters applied), also from the
     /// actions menu of the header, which is always visible.
     /// </summary>
-    private bool Export_CanExecute(object parameter) => !ResultsView.IsEmpty;
+    private bool Export_CanExecute(object parameter) => !DialogHelper.IsAnyDialogOpen() && !ResultsView.IsEmpty;
 
     private void ExportAction()
     {

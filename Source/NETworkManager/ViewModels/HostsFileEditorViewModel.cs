@@ -279,7 +279,8 @@ public class HostsFileEditorViewModel : ViewModelBase
     /// <summary>
     /// Gets the command to export the entries.
     /// </summary>
-    public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); });
+    public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); },
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     /// Action to export the entries.

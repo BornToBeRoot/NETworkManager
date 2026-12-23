@@ -826,7 +826,7 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
     /// <see cref="WindowsCredentialsChildWindow" />.
     /// </summary>
     public ICommand SetWindowsCredentialsCommand =>
-        new RelayCommand(_ => SetWindowsCredentialsAction(), _ => !IsRunning);
+        new RelayCommand(_ => SetWindowsCredentialsAction(), _ => !DialogHelper.IsAnyDialogOpen() && !IsRunning);
 
     private void SetWindowsCredentialsAction()
     {
@@ -959,7 +959,8 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
     /// <summary>
     /// Gets the command to add the selected host as a profile.
     /// </summary>
-    public ICommand AddProfileSelectedHostCommand => new RelayCommand(_ => AddProfileSelectedHostAction());
+    public ICommand AddProfileSelectedHostCommand => new RelayCommand(_ => AddProfileSelectedHostAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private async void AddProfileSelectedHostAction()
     {
@@ -1035,7 +1036,7 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
     /// Export only if there is something to export (the shown items: search and filters applied), also from the
     /// actions menu of the header, which is always visible.
     /// </summary>
-    private bool Export_CanExecute(object parameter) => !ResultsView.IsEmpty;
+    private bool Export_CanExecute(object parameter) => !DialogHelper.IsAnyDialogOpen() && !ResultsView.IsEmpty;
 
     private void ExportAction()
     {

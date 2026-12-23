@@ -1763,7 +1763,8 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         TextBoxApplicationSearch.Focus();
     }
 
-    public ICommand UnlockProfileCommand => new RelayCommand(_ => UnlockProfileAction());
+    public ICommand UnlockProfileCommand => new RelayCommand(_ => UnlockProfileAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private void UnlockProfileAction()
     {

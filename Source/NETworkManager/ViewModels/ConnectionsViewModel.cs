@@ -297,7 +297,8 @@ public class ConnectionsViewModel : ViewModelBase
     /// <summary>
     /// Gets the command to export the connections.
     /// </summary>
-    public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); });
+    public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); },
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     /// Action to export the connections.

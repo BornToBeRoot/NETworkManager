@@ -823,7 +823,7 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     /// <summary>
     /// Export only if there are ping results (e.g. not right after the host was added).
     /// </summary>
-    private bool Export_CanExecute(object parameter) => _pingInfoList.Count > 0;
+    private bool Export_CanExecute(object parameter) => !DialogHelper.IsAnyDialogOpen() && _pingInfoList.Count > 0;
 
     private void ExportAction()
     {

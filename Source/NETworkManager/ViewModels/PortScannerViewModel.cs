@@ -784,7 +784,8 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
     /// Gets the command to add a host as a profile (with the ports of the shown scan), see <see cref="GetHostRow"/>.
     /// </summary>
     public ICommand AddProfileSelectedHostCommand =>
-        new RelayCommand(parameter => AddProfileSelectedHostAction(GetHostRow(parameter)));
+        new RelayCommand(parameter => AddProfileSelectedHostAction(GetHostRow(parameter)),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private async void AddProfileSelectedHostAction(PortScannerPortInfo row)
     {
@@ -839,7 +840,7 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
     /// Export only if there is something to export (the shown items: search and filters applied), also from the
     /// actions menu of the header, which is always visible.
     /// </summary>
-    private bool Export_CanExecute(object parameter) => !ResultsView.IsEmpty;
+    private bool Export_CanExecute(object parameter) => !DialogHelper.IsAnyDialogOpen() && !ResultsView.IsEmpty;
 
     private void ExportAction()
     {

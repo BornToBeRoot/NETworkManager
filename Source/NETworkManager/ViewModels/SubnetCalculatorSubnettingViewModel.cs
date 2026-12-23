@@ -159,7 +159,8 @@ public class SubnetCalculatorSubnettingViewModel : ViewModelBase
         _ = Calculate();
     }
 
-    public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); });
+    public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); },
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private Task ExportAction()
     {

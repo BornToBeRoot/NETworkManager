@@ -90,7 +90,7 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
 
     #region ICommand & Actions
 
-    public ICommand ConnectCommand => new RelayCommand(_ => ConnectAction());
+    public ICommand ConnectCommand => new RelayCommand(_ => ConnectAction(), _ => !DialogHelper.IsAnyDialogOpen());
 
     private void ConnectAction()
     {
@@ -214,7 +214,8 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
         ConnectProfile(SelectedProfile);
     }
 
-    public ICommand ConnectProfileAsCommand => new RelayCommand(_ => ConnectProfileAsAction());
+    public ICommand ConnectProfileAsCommand => new RelayCommand(_ => ConnectProfileAsAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private void ConnectProfileAsAction()
     {

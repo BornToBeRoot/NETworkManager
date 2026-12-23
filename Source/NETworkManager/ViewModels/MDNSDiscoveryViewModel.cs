@@ -632,7 +632,7 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
     /// <summary>
     ///     Gets the command to export the services or the records (what is shown, see <see cref="ShowRecords" />).
     /// </summary>
-    public ICommand ExportCommand => new RelayCommand(_ => ExportAction());
+    public ICommand ExportCommand => new RelayCommand(_ => ExportAction(), _ => !DialogHelper.IsAnyDialogOpen());
 
     private void ExportAction()
     {

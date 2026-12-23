@@ -713,7 +713,8 @@ public class WiFiViewModel : ViewModelBase
     /// </summary>
     private bool ConnectDisconnect_CanExecute(object obj)
     {
-        return SelectedNetwork is { Change: not WiFiNetworkChange.Gone } && !IsConnecting && !IsAdaptersLoading &&
+        return !DialogHelper.IsAnyDialogOpen() &&
+               SelectedNetwork is { Change: not WiFiNetworkChange.Gone } && !IsConnecting && !IsAdaptersLoading &&
                !IsNetworksLoading && !IsBackgroundSearchRunning;
     }
 
@@ -758,7 +759,7 @@ public class WiFiViewModel : ViewModelBase
     /// Export only if there is something to export (the shown items: search and filters applied), also from the
     /// actions menu of the header, which is always visible.
     /// </summary>
-    private bool Export_CanExecute(object parameter) => !NetworksView.IsEmpty;
+    private bool Export_CanExecute(object parameter) => !DialogHelper.IsAnyDialogOpen() && !NetworksView.IsEmpty;
 
     private void ExportAction()
     {

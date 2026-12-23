@@ -463,7 +463,8 @@ public class SNMPViewModel : ViewModelBase
         Work();
     }
 
-    public ICommand OpenOIDProfilesCommand => new RelayCommand(_ => OpenOIDProfilesAction());
+    public ICommand OpenOIDProfilesCommand => new RelayCommand(_ => OpenOIDProfilesAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
 
     private void OpenOIDProfilesAction()
@@ -471,7 +472,7 @@ public class SNMPViewModel : ViewModelBase
         _ = OpenOIDProfileSelection();
     }
 
-    public ICommand ExportCommand => new RelayCommand(_ => ExportAction());
+    public ICommand ExportCommand => new RelayCommand(_ => ExportAction(), _ => !DialogHelper.IsAnyDialogOpen());
 
     private void ExportAction()
     {

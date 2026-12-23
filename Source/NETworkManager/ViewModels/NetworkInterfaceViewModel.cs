@@ -934,7 +934,8 @@ public class NetworkInterfaceViewModel : ProfileHostViewModelBase
     /// <summary>
     /// Export only if a network adapter is selected (e.g. not while the adapters are loaded).
     /// </summary>
-    private bool Export_CanExecute(object parameter) => SelectedNetworkInterface != null;
+    private bool Export_CanExecute(object parameter) =>
+        !DialogHelper.IsAnyDialogOpen() && SelectedNetworkInterface != null;
 
     /// <summary>
     /// Action to export the network interfaces.
