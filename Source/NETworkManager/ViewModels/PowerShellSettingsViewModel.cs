@@ -159,7 +159,7 @@ public class PowerShellSettingsViewModel : ViewModelBase
             ApplicationFilePath = openFileDialog.FileName;
     }
 
-    public ICommand ConfigureCommand => new RelayCommand(_ => ConfigureAction());
+    public ICommand ConfigureCommand => new RelayCommand(_ => ConfigureAction(), _ => !DialogHelper.IsAnyDialogOpen());
 
     private void ConfigureAction()
     {

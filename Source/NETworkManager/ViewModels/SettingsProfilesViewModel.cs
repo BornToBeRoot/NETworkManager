@@ -246,7 +246,16 @@ public class SettingsProfilesViewModel : ViewModelBase
     /// <summary>
     /// Gets the command that initiates the action to change the location.
     /// </summary>    
-    public ICommand ChangeLocationCommand => new RelayCommand(parameter => { _ = ChangeLocationAction(); });
+    public ICommand ChangeLocationCommand => new RelayCommand(parameter => { _ = ChangeLocationAction(); },
+        ChangeLocation_CanExecute);
+
+    /// <summary>
+    /// The location is checked before the dialog is opened (can take some seconds, e.g. a network share).
+    /// </summary>
+    private bool ChangeLocation_CanExecute(object parameter)
+    {
+        return !DialogHelper.IsAnyDialogOpen() && !IsChangingLocation;
+    }
 
     /// <summary>
     /// Prompts the user to confirm and then changes the location of the profiles folder.
@@ -287,7 +296,8 @@ public class SettingsProfilesViewModel : ViewModelBase
     /// <summary>
     /// Gets the command that restores the default location.
     /// </summary>    
-    public ICommand RestoreDefaultLocationCommand => new RelayCommand(parameter => { _ = RestoreDefaultLocationActionAsync(); });
+    public ICommand RestoreDefaultLocationCommand => new RelayCommand(parameter => { _ = RestoreDefaultLocationActionAsync(); },
+        ChangeLocation_CanExecute);
 
     /// <summary>
     /// Restores the profiles folder location to the default path after obtaining user confirmation.
@@ -430,7 +440,8 @@ public class SettingsProfilesViewModel : ViewModelBase
         }
     }
 
-    public ICommand AddProfileFileCommand => new RelayCommand(async _ => await AddProfileFileAction().ConfigureAwait(false));
+    public ICommand AddProfileFileCommand => new RelayCommand(async _ => await AddProfileFileAction().ConfigureAwait(false),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private async Task AddProfileFileAction()
     {
@@ -441,7 +452,6 @@ public class SettingsProfilesViewModel : ViewModelBase
         var childWindowViewModel = new ProfileFileViewModel(instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             profileName = instance.Name;
 
@@ -449,14 +459,11 @@ public class SettingsProfilesViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         });
 
         childWindow.Title = Strings.AddProfileFile;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
 
@@ -476,7 +483,8 @@ public class SettingsProfilesViewModel : ViewModelBase
             EnableEncryptionAction();
     }
 
-    public ICommand EditProfileFileCommand => new RelayCommand(async _ => await EditProfileFileAction().ConfigureAwait(false));
+    public ICommand EditProfileFileCommand => new RelayCommand(async _ => await EditProfileFileAction().ConfigureAwait(false),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private async Task EditProfileFileAction()
     {
@@ -487,7 +495,6 @@ public class SettingsProfilesViewModel : ViewModelBase
         var childWindowViewModel = new ProfileFileViewModel(instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             profileName = instance.Name;
 
@@ -495,14 +502,11 @@ public class SettingsProfilesViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         }, SelectedProfileFile);
 
         childWindow.Title = Strings.EditProfileFile;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
 
@@ -519,48 +523,51 @@ public class SettingsProfilesViewModel : ViewModelBase
 
     private bool DeleteProfileFile_CanExecute(object obj)
     {
-        return ProfileFiles.Cast<ProfileFileInfo>().Count() > 1;
+        return !DialogHelper.IsAnyDialogOpen() && ProfileFiles.Cast<ProfileFileInfo>().Count() > 1;
     }
 
     private async Task DeleteProfileFileAction()
     {
+        // The profile file the dialog is opened for
+        var profileFile = SelectedProfileFile;
+
         var result = await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow,
             Strings.DeleteProfileFile,
-            string.Format(Strings.DeleteProfileFileXMessage, SelectedProfileFile.Name),
+            string.Format(Strings.DeleteProfileFileXMessage, profileFile.Name),
             ChildWindowIcon.Info,
             Strings.Delete);
 
         if (!result)
             return;
 
-        ProfileManager.DeleteProfileFile(SelectedProfileFile);
+        ProfileManager.DeleteProfileFile(profileFile);
 
         // Select the first profile file
         SelectedProfileFile = ProfileFiles.Cast<ProfileFileInfo>().FirstOrDefault();
     }
 
-    public ICommand EnableEncryptionCommand => new RelayCommand(async _ => await EnableEncryptionAction().ConfigureAwait(false));
+    public ICommand EnableEncryptionCommand => new RelayCommand(async _ => await EnableEncryptionAction().ConfigureAwait(false),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private async Task EnableEncryptionAction()
     {
+        // The profile file the dialogs are opened for
+        var profileFile = SelectedProfileFile;
+
         // Show encryption disclaimer
         if (!await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow,
              Strings.Disclaimer,
              Strings.ProfileEncryptionDisclaimer))
             return;
 
-
-        var profileFile = SelectedProfileFile.Name;
-
         var childWindow = new CredentialsSetPasswordChildWindow();
 
         var childWindowViewModel = new CredentialsSetPasswordViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
             try
             {
-                ProfileManager.EnableEncryption(SelectedProfileFile, instance.Password);
+                ProfileManager.EnableEncryption(profileFile, instance.Password);
             }
             catch (Exception ex)
             {
@@ -572,41 +579,36 @@ public class SettingsProfilesViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         });
 
         childWindow.Title = Strings.SetMasterPassword;
 
         childWindow.DataContext = childWindowViewModel;
 
-        ConfigurationManager.Current.IsChildWindowOpen = true;
-
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
 
         // Re-select the profile file
-        if (string.IsNullOrEmpty(profileFile))
-            return;
-
         SelectedProfileFile = ProfileFiles.Cast<ProfileFileInfo>()
-            .FirstOrDefault(p => p.Name.Equals(profileFile, StringComparison.OrdinalIgnoreCase));
+            .FirstOrDefault(p => p.Name.Equals(profileFile.Name, StringComparison.OrdinalIgnoreCase));
     }
 
-    public ICommand ChangeMasterPasswordCommand => new RelayCommand(async _ => await ChangeMasterPasswordAction().ConfigureAwait(false));
+    public ICommand ChangeMasterPasswordCommand => new RelayCommand(async _ => await ChangeMasterPasswordAction().ConfigureAwait(false),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private async Task ChangeMasterPasswordAction()
     {
-        var profileName = SelectedProfileFile.Name;
+        // The profile file the dialog is opened for
+        var profileFile = SelectedProfileFile;
 
         var childWindow = new CredentialsChangePasswordChildWindow();
 
         var childWindowViewModel = new CredentialsChangePasswordViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             try
             {
-                ProfileManager.ChangeMasterPassword(SelectedProfileFile, instance.Password, instance.NewPassword);
+                ProfileManager.ChangeMasterPassword(profileFile, instance.Password, instance.NewPassword);
             }
             catch (CryptographicException)
             {
@@ -625,41 +627,36 @@ public class SettingsProfilesViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         });
 
         childWindow.Title = Strings.ChangeMasterPassword;
 
         childWindow.DataContext = childWindowViewModel;
 
-        ConfigurationManager.Current.IsChildWindowOpen = true;
-
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
 
         // Re-select the profile file
-        if (string.IsNullOrEmpty(profileName))
-            return;
-
         SelectedProfileFile = ProfileFiles.Cast<ProfileFileInfo>()
-            .FirstOrDefault(p => p.Name.Equals(profileName, StringComparison.OrdinalIgnoreCase));
+            .FirstOrDefault(p => p.Name.Equals(profileFile.Name, StringComparison.OrdinalIgnoreCase));
     }
 
-    public ICommand DisableEncryptionCommand => new RelayCommand(async _ => await DisableEncryptionAction().ConfigureAwait(false));
+    public ICommand DisableEncryptionCommand => new RelayCommand(async _ => await DisableEncryptionAction().ConfigureAwait(false),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private async Task DisableEncryptionAction()
     {
-        var profileName = SelectedProfileFile.Name;
+        // The profile file the dialog is opened for
+        var profileFile = SelectedProfileFile;
 
         var childWindow = new CredentialsPasswordChildWindow();
 
         var childWindowViewModel = new CredentialsPasswordViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             try
             {
-                ProfileManager.DisableEncryption(SelectedProfileFile, instance.Password);
+                ProfileManager.DisableEncryption(profileFile, instance.Password);
             }
             catch (CryptographicException)
             {
@@ -679,23 +676,17 @@ public class SettingsProfilesViewModel : ViewModelBase
         }, _ =>
             {
                 childWindow.IsOpen = false;
-                ConfigurationManager.Current.IsChildWindowOpen = false;
             });
 
         childWindow.Title = Strings.MasterPassword;
 
         childWindow.DataContext = childWindowViewModel;
 
-        ConfigurationManager.Current.IsChildWindowOpen = true;
-
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
 
         // Re-select the profile file
-        if (string.IsNullOrEmpty(profileName))
-            return;
-
         SelectedProfileFile = ProfileFiles.Cast<ProfileFileInfo>()
-            .FirstOrDefault(p => p.Name.Equals(profileName, StringComparison.OrdinalIgnoreCase));
+            .FirstOrDefault(p => p.Name.Equals(profileFile.Name, StringComparison.OrdinalIgnoreCase));
     }
 
     #endregion

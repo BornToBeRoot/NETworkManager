@@ -36,7 +36,6 @@ public partial class WindowsCredentialsChildWindow
         childWindow.DataContext = new WindowsCredentialsChildWindowViewModel(instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             // The credentials have a copy of an entered password
             var entered = instance.ToCredentials();
@@ -46,14 +45,11 @@ public partial class WindowsCredentialsChildWindow
         }, instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             instance.ReleaseEnteredPassword();
 
             result.TrySetResult((false, null));
         }, credentials);
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await window.ShowChildWindowAsync(childWindow);
 

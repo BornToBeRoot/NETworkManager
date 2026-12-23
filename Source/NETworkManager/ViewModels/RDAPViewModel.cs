@@ -294,7 +294,7 @@ public class RDAPViewModel : ViewModelBase
         ExternalProcessStarter.OpenUrl((string)url);
     }
 
-    public ICommand ExportCommand => new RelayCommand(_ => ExportAction());
+    public ICommand ExportCommand => new RelayCommand(_ => ExportAction(), _ => !DialogHelper.IsAnyDialogOpen());
 
     private void ExportAction()
     {
@@ -485,14 +485,13 @@ public class RDAPViewModel : ViewModelBase
         if (_result == null)
             return Task.CompletedTask;
 
-        var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive);
+        var window = DialogHelper.GetActiveWindow();
 
         var childWindow = new ExportChildWindow();
 
         var childWindowViewModel = new ExportViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             try
             {
@@ -512,7 +511,6 @@ public class RDAPViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         }, [
             ExportFileType.Json, ExportFileType.Txt
         ], false, SettingsManager.Current.RDAP_ExportFileType, SettingsManager.Current.RDAP_ExportFilePath);
@@ -520,8 +518,6 @@ public class RDAPViewModel : ViewModelBase
         childWindow.Title = Strings.Export;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return window.ShowChildWindowAsync(childWindow);
     }

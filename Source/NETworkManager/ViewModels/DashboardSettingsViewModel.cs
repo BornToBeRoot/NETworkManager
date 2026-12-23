@@ -486,19 +486,20 @@ public class DashboardSettingsViewModel : ViewModelBase
     /// Gets the command to add a target of the latency widget (up to the maximum).
     /// </summary>
     public ICommand AddLatencyTargetCommand => new RelayCommand(_ => AddLatencyTargetAction().ConfigureAwait(false),
-        _ => !IsLatencyTargetLimitReached);
+        _ => !DialogHelper.IsAnyDialogOpen() && !IsLatencyTargetLimitReached);
 
     /// <summary>
     /// Gets the command to edit the selected target.
     /// </summary>
     public ICommand EditLatencyTargetCommand => new RelayCommand(_ => EditLatencyTargetAction().ConfigureAwait(false),
-        _ => SelectedLatencyTarget != null);
+        _ => !DialogHelper.IsAnyDialogOpen() && SelectedLatencyTarget != null);
 
     /// <summary>
     /// Gets the command to delete the selected target.
     /// </summary>
     public ICommand DeleteLatencyTargetCommand => new RelayCommand(
-        _ => DeleteLatencyTargetAction().ConfigureAwait(false), _ => SelectedLatencyTarget != null);
+        _ => DeleteLatencyTargetAction().ConfigureAwait(false),
+        _ => !DialogHelper.IsAnyDialogOpen() && SelectedLatencyTarget != null);
 
     private Task AddLatencyTargetAction()
     {
@@ -557,19 +558,15 @@ public class DashboardSettingsViewModel : ViewModelBase
         var childWindowViewModel = new LatencyTargetDialogViewModel(instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             save(instance.ToTarget());
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         }, target);
 
         childWindow.Title = title;
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }

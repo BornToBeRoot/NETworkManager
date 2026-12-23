@@ -713,7 +713,8 @@ public class WiFiViewModel : ViewModelBase
     /// </summary>
     private bool ConnectDisconnect_CanExecute(object obj)
     {
-        return SelectedNetwork is { Change: not WiFiNetworkChange.Gone } && !IsConnecting && !IsAdaptersLoading &&
+        return !DialogHelper.IsAnyDialogOpen() &&
+               SelectedNetwork is { Change: not WiFiNetworkChange.Gone } && !IsConnecting && !IsAdaptersLoading &&
                !IsNetworksLoading && !IsBackgroundSearchRunning;
     }
 
@@ -758,7 +759,7 @@ public class WiFiViewModel : ViewModelBase
     /// Export only if there is something to export (the shown items: search and filters applied), also from the
     /// actions menu of the header, which is always visible.
     /// </summary>
-    private bool Export_CanExecute(object parameter) => !NetworksView.IsEmpty;
+    private bool Export_CanExecute(object parameter) => !DialogHelper.IsAnyDialogOpen() && !NetworksView.IsEmpty;
 
     private void ExportAction()
     {
@@ -1405,7 +1406,6 @@ public class WiFiViewModel : ViewModelBase
         {
             // Connect Open/PSK/EAP
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             var ssid = selectedNetwork.IsHidden ? instance.Ssid : selectedNetwork.AvailableNetwork.Ssid;
 
@@ -1439,7 +1439,6 @@ public class WiFiViewModel : ViewModelBase
         {
             // Connect WPS
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             var ssid = selectedNetwork.IsHidden ? instance.Ssid : selectedNetwork.AvailableNetwork.Ssid;
 
@@ -1449,7 +1448,6 @@ public class WiFiViewModel : ViewModelBase
             _ =>
             {
                 childWindow.IsOpen = false;
-                ConfigurationManager.Current.IsChildWindowOpen = false;
             }, (selectedAdapter, selectedNetwork),
             connectMode);
 
@@ -1459,8 +1457,6 @@ public class WiFiViewModel : ViewModelBase
                 : string.Format(Strings.ConnectToXXX, selectedNetwork.AvailableNetwork.Ssid);
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         _ = Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }
@@ -1566,7 +1562,6 @@ public class WiFiViewModel : ViewModelBase
         var childWindowViewModel = new ExportViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             try
             {
@@ -1590,7 +1585,6 @@ public class WiFiViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         }, [
             ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
         ], true, SettingsManager.Current.WiFi_ExportFileType,
@@ -1599,8 +1593,6 @@ public class WiFiViewModel : ViewModelBase
         childWindow.Title = Strings.Export;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }

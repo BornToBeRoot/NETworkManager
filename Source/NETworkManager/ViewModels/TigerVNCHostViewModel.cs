@@ -1,6 +1,7 @@
 using Dragablz;
 using MahApps.Metro.Controls;
 using NETworkManager.Controls;
+using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.TigerVNC;
@@ -117,7 +118,7 @@ public class TigerVNCHostViewModel : ProfileHostViewModelBase
 
     private bool Connect_CanExecute(object obj)
     {
-        return IsConfigured;
+        return !DialogHelper.IsAnyDialogOpen() && IsConfigured;
     }
 
     public ICommand ConnectCommand => new RelayCommand(_ => ConnectAction(), Connect_CanExecute);
@@ -181,7 +182,6 @@ public class TigerVNCHostViewModel : ProfileHostViewModelBase
         var childWindowViewModel = new TigerVNCConnectViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             ConfigurationManager.OnDialogClose();
 
@@ -205,7 +205,6 @@ public class TigerVNCHostViewModel : ProfileHostViewModelBase
         }, async _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             ConfigurationManager.OnDialogClose();
         }, host);
@@ -214,8 +213,6 @@ public class TigerVNCHostViewModel : ProfileHostViewModelBase
         childWindow.Title = Strings.Connect;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         ConfigurationManager.OnDialogOpen();
 

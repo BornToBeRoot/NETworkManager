@@ -120,21 +120,24 @@ public class SNMPSettingsViewModel : ViewModelBase
 
     #region ICommand & Actions
 
-    public ICommand AddOIDProfileCommand => new RelayCommand(_ => AddOIDProfileAction());
+    public ICommand AddOIDProfileCommand => new RelayCommand(_ => AddOIDProfileAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private void AddOIDProfileAction()
     {
         _ = AddOIDProfile();
     }
 
-    public ICommand EditOIDProfileCommand => new RelayCommand(_ => EditOIDProfileAction());
+    public ICommand EditOIDProfileCommand => new RelayCommand(_ => EditOIDProfileAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private void EditOIDProfileAction()
     {
         _ = EditOIDProfile();
     }
 
-    public ICommand DeleteOIDProfileCommand => new RelayCommand(_ => DeleteOIDProfileAction());
+    public ICommand DeleteOIDProfileCommand => new RelayCommand(_ => DeleteOIDProfileAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private void DeleteOIDProfileAction()
     {
@@ -152,7 +155,6 @@ public class SNMPSettingsViewModel : ViewModelBase
         var childWindowViewModel = new SNMPOIDProfileViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             SettingsManager.Current.SNMP_OidProfiles.Add(new SNMPOIDProfileInfo(
                 instance.Name,
@@ -162,14 +164,11 @@ public class SNMPSettingsViewModel : ViewModelBase
         }, async _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         });
 
         childWindow.Title = Strings.AddOIDProfile;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }
@@ -181,7 +180,6 @@ public class SNMPSettingsViewModel : ViewModelBase
         var childWindowViewModel = new SNMPOIDProfileViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             SettingsManager.Current.SNMP_OidProfiles.Remove(SelectedOIDProfile);
             SettingsManager.Current.SNMP_OidProfiles.Add(new SNMPOIDProfileInfo(instance.Name, instance.OID,
@@ -189,20 +187,19 @@ public class SNMPSettingsViewModel : ViewModelBase
         }, async _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         }, true, SelectedOIDProfile);
 
         childWindow.Title = Strings.EditOIDProfile;
 
         childWindow.DataContext = childWindowViewModel;
 
-        ConfigurationManager.Current.IsChildWindowOpen = true;
-
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }
 
     private async Task DeleteOIDProfile()
     {
+        var oidProfile = SelectedOIDProfile;
+
         var result = await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow,
             Strings.DeleteOIDProfile,
             Strings.DeleteOIDProfileMessage,
@@ -212,7 +209,7 @@ public class SNMPSettingsViewModel : ViewModelBase
         if (!result)
             return;
 
-        SettingsManager.Current.SNMP_OidProfiles.Remove(SelectedOIDProfile);
+        SettingsManager.Current.SNMP_OidProfiles.Remove(oidProfile);
     }
 
     #endregion

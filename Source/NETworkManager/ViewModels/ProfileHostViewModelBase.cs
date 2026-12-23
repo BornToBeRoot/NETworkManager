@@ -248,7 +248,8 @@ public abstract class ProfileHostViewModelBase : ViewModelBase, IProfileHostView
     /// <summary>
     ///     Gets the command to add a new profile.
     /// </summary>
-    public ICommand AddProfileCommand => new RelayCommand(_ => AddProfileAction());
+    public ICommand AddProfileCommand => new RelayCommand(_ => AddProfileAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private void AddProfileAction()
     {
@@ -258,7 +259,7 @@ public abstract class ProfileHostViewModelBase : ViewModelBase, IProfileHostView
 
     private bool ModifyProfile_CanExecute(object obj)
     {
-        return SelectedProfile is { IsDynamic: false };
+        return !DialogHelper.IsAnyDialogOpen() && SelectedProfile is { IsDynamic: false };
     }
 
     /// <summary>
@@ -295,7 +296,7 @@ public abstract class ProfileHostViewModelBase : ViewModelBase, IProfileHostView
     /// <summary>
     ///     Gets the command to edit a group.
     /// </summary>
-    public ICommand EditGroupCommand => new RelayCommand(EditGroupAction);
+    public ICommand EditGroupCommand => new RelayCommand(EditGroupAction, _ => !DialogHelper.IsAnyDialogOpen());
 
     private void EditGroupAction(object group)
     {

@@ -823,7 +823,7 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
     /// <summary>
     /// Export only if there are ping results (e.g. not right after the host was added).
     /// </summary>
-    private bool Export_CanExecute(object parameter) => _pingInfoList.Count > 0;
+    private bool Export_CanExecute(object parameter) => !DialogHelper.IsAnyDialogOpen() && _pingInfoList.Count > 0;
 
     private void ExportAction()
     {
@@ -1041,7 +1041,6 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         var childWindowViewModel = new ExportViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             try
             {
@@ -1064,7 +1063,6 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         }, [
             ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
         ], false,
@@ -1074,8 +1072,6 @@ public class PingMonitorViewModel : ViewModelBase, IPingMonitorHostStatus
         childWindow.Title = Strings.Export;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }

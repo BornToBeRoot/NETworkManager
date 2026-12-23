@@ -334,19 +334,15 @@ public class FirewallViewModel : ViewModelBase
         var childWindowViewModel = new FirewallRuleViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             await ModifyRulesAsync(() => Firewall.AddRuleAsync(BuildRule(instance)), "Error while adding firewall rule");
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         });
 
         childWindow.Title = Strings.AddRule;
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }
@@ -430,20 +426,16 @@ public class FirewallViewModel : ViewModelBase
         var childWindowViewModel = new FirewallRuleViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             await ModifyRulesAsync(() => Firewall.UpdateRuleAsync(instance.Entry, BuildRule(instance)),
                 "Error while editing firewall rule");
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         }, SelectedResult, EditMode.Edit);
 
         childWindow.Title = Strings.EditRule;
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }
@@ -487,19 +479,15 @@ public class FirewallViewModel : ViewModelBase
         var childWindowViewModel = new FirewallRuleViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             await ModifyRulesAsync(() => Firewall.AddRuleAsync(BuildRule(instance)), "Error while copying firewall rule");
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         }, rule, EditMode.Copy);
 
         childWindow.Title = Strings.CopyRule;
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }
@@ -658,7 +646,8 @@ public class FirewallViewModel : ViewModelBase
     /// <summary>
     /// Gets the command to restart the application with administrator privileges.
     /// </summary>
-    public ICommand RestartAsAdminCommand => new RelayCommand(parameter => { _ = RestartAsAdminAction(); });
+    public ICommand RestartAsAdminCommand => new RelayCommand(parameter => { _ = RestartAsAdminAction(); },
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     /// Restarts the application elevated. Shows an error dialog if the restart fails.
@@ -679,7 +668,8 @@ public class FirewallViewModel : ViewModelBase
     /// <summary>
     /// Gets the command to export the current firewall rule list to a file.
     /// </summary>
-    public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); });
+    public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); },
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     /// Opens the export child window and writes the selected or all firewall rules to the
@@ -692,7 +682,6 @@ public class FirewallViewModel : ViewModelBase
         var childWindowViewModel = new ExportViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             try
             {
@@ -716,7 +705,6 @@ public class FirewallViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         }, [
             ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
         ], true, SettingsManager.Current.Firewall_ExportFileType,
@@ -724,8 +712,6 @@ public class FirewallViewModel : ViewModelBase
 
         childWindow.Title = Strings.Export;
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }
@@ -735,7 +721,8 @@ public class FirewallViewModel : ViewModelBase
     /// <summary>
     /// Gets the command to open the Windows Firewall management console (WF.msc).
     /// </summary>
-    public ICommand OpenWindowsFirewallCommand => new RelayCommand(parameter => { _ = OpenWindowsFirewallAction(); });
+    public ICommand OpenWindowsFirewallCommand => new RelayCommand(parameter => { _ = OpenWindowsFirewallAction(); },
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     /// Action to open the Windows Firewall management console (WF.msc).

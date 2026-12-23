@@ -268,7 +268,16 @@ public class SettingsSettingsViewModel : ViewModelBase
     /// <summary>
     /// Gets the command that initiates the action to change the location.
     /// </summary>    
-    public ICommand ChangeLocationCommand => new RelayCommand(parameter => { _ = ChangeLocationAction(); });
+    public ICommand ChangeLocationCommand => new RelayCommand(parameter => { _ = ChangeLocationAction(); },
+        ChangeLocation_CanExecute);
+
+    /// <summary>
+    /// The location is checked before the dialog is opened (can take some seconds, e.g. a network share).
+    /// </summary>
+    private bool ChangeLocation_CanExecute(object parameter)
+    {
+        return !DialogHelper.IsAnyDialogOpen() && !IsChangingLocation;
+    }
 
     /// <summary>
     /// Prompts the user to confirm and then changes the location of the settings folder.
@@ -309,7 +318,8 @@ public class SettingsSettingsViewModel : ViewModelBase
     /// <summary>
     /// Gets the command that restores the default location settings asynchronously.
     /// </summary>    
-    public ICommand RestoreDefaultLocationCommand => new RelayCommand(parameter => { _ = RestoreDefaultLocationActionAsync(); });
+    public ICommand RestoreDefaultLocationCommand => new RelayCommand(parameter => { _ = RestoreDefaultLocationActionAsync(); },
+        ChangeLocation_CanExecute);
 
     /// <summary>
     /// Restores the application's settings folder location to the default path after obtaining user confirmation.
@@ -352,7 +362,8 @@ public class SettingsSettingsViewModel : ViewModelBase
     /// <summary>
     /// Gets the command that resets the application settings to their default values.
     /// </summary>    
-    public ICommand ResetSettingsCommand => new RelayCommand(parameter => { _ = ResetSettingsAction(); });
+    public ICommand ResetSettingsCommand => new RelayCommand(parameter => { _ = ResetSettingsAction(); },
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     /// Resets the application settings to their default values.
@@ -390,7 +401,8 @@ public class SettingsSettingsViewModel : ViewModelBase
     /// <summary>
     ///     Gets the command that creates a backup of the current settings.
     /// </summary>
-    public ICommand CreateBackupCommand => new RelayCommand(_ => { _ = CreateBackupAction(); });
+    public ICommand CreateBackupCommand => new RelayCommand(_ => { _ = CreateBackupAction(); },
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     ///     Creates a backup of the current settings.
@@ -431,7 +443,7 @@ public class SettingsSettingsViewModel : ViewModelBase
     ///     Gets the command that restores the selected backup.
     /// </summary>
     public ICommand RestoreBackupCommand => new RelayCommand(_ => { _ = RestoreBackupAction(); },
-        _ => SelectedBackup != null && SelectedBackups.Count == 1);
+        _ => !DialogHelper.IsAnyDialogOpen() && SelectedBackup != null && SelectedBackups.Count == 1);
 
     /// <summary>
     ///     Restores the selected backup (after a confirmation) and restarts the application.
@@ -472,7 +484,7 @@ public class SettingsSettingsViewModel : ViewModelBase
     ///     Gets the command that deletes the selected backups.
     /// </summary>
     public ICommand DeleteBackupCommand => new RelayCommand(_ => { _ = DeleteBackupAction(); },
-        _ => SelectedBackups.Count > 0);
+        _ => !DialogHelper.IsAnyDialogOpen() && SelectedBackups.Count > 0);
 
     /// <summary>
     ///     Deletes the selected backups (after a confirmation that lists them).

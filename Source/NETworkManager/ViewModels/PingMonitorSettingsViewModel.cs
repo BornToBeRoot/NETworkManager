@@ -611,7 +611,8 @@ public class PingMonitorSettingsViewModel : ViewModelBase
 
     #region ICommand & Actions
 
-    public ICommand AddPortProfileCommand => new RelayCommand(_ => AddPortProfileAction());
+    public ICommand AddPortProfileCommand => new RelayCommand(_ => AddPortProfileAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private void AddPortProfileAction()
     {
@@ -626,7 +627,7 @@ public class PingMonitorSettingsViewModel : ViewModelBase
     /// </summary>
     private bool EditPortProfile_CanExecute(object parameter)
     {
-        return SelectedPortProfile != null && SelectedPortProfiles.Count == 1;
+        return !DialogHelper.IsAnyDialogOpen() && SelectedPortProfile != null && SelectedPortProfiles.Count == 1;
     }
 
     private void EditPortProfileAction()
@@ -642,7 +643,7 @@ public class PingMonitorSettingsViewModel : ViewModelBase
     /// </summary>
     private bool DeletePortProfile_CanExecute(object parameter)
     {
-        return SelectedPortProfiles.Count > 0;
+        return !DialogHelper.IsAnyDialogOpen() && SelectedPortProfiles.Count > 0;
     }
 
     private void DeletePortProfileAction()
@@ -661,21 +662,17 @@ public class PingMonitorSettingsViewModel : ViewModelBase
         var childWindowViewModel = new PingMonitorPortProfileViewModel(instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             SettingsManager.Current.PingMonitor_PortProfiles.Add(
                 new PingMonitorPortProfileInfo(instance.Name.Trim(), instance.PortNumber));
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         });
 
         childWindow.Title = Strings.AddPortProfile;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }
@@ -689,7 +686,6 @@ public class PingMonitorSettingsViewModel : ViewModelBase
         var childWindowViewModel = new PingMonitorPortProfileViewModel(instance =>
             {
                 childWindow.IsOpen = false;
-                ConfigurationManager.Current.IsChildWindowOpen = false;
 
                 // Same ID, profiles and groups that reference the port profile still find it (also with a new name)
                 var editedPortProfile = new PingMonitorPortProfileInfo(instance.Name.Trim(), instance.PortNumber);
@@ -706,15 +702,12 @@ public class PingMonitorSettingsViewModel : ViewModelBase
             }, _ =>
             {
                 childWindow.IsOpen = false;
-                ConfigurationManager.Current.IsChildWindowOpen = false;
             }, true,
             portProfile);
 
         childWindow.Title = Strings.EditPortProfile;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }

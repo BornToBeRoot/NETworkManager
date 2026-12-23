@@ -174,7 +174,7 @@ public class WhoisViewModel : ViewModelBase
         _ = Query();
     }
 
-    public ICommand ExportCommand => new RelayCommand(_ => ExportAction());
+    public ICommand ExportCommand => new RelayCommand(_ => ExportAction(), _ => !DialogHelper.IsAnyDialogOpen());
 
     private void ExportAction()
     {
@@ -239,14 +239,13 @@ public class WhoisViewModel : ViewModelBase
 
     private Task Export()
     {
-        var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive);
+        var window = DialogHelper.GetActiveWindow();
 
         var childWindow = new ExportChildWindow();
 
         var childWindowViewModel = new ExportViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             try
             {
@@ -266,7 +265,6 @@ public class WhoisViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         }, [
             ExportFileType.Txt
         ], false, SettingsManager.Current.Whois_ExportFileType, SettingsManager.Current.Whois_ExportFilePath);
@@ -274,8 +272,6 @@ public class WhoisViewModel : ViewModelBase
         childWindow.Title = Strings.Export;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return window.ShowChildWindowAsync(childWindow);
     }

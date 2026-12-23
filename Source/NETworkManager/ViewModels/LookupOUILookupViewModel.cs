@@ -267,7 +267,8 @@ public class LookupOUILookupViewModel : ViewModelBase
     /// <summary>
     /// Gets the command to export the results.
     /// </summary>
-    public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); });
+    public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); },
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     /// Exports the results.
@@ -280,7 +281,6 @@ public class LookupOUILookupViewModel : ViewModelBase
         var childWindowViewModel = new ExportViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             try
             {
@@ -304,7 +304,6 @@ public class LookupOUILookupViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         },
         [
             ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
@@ -313,8 +312,6 @@ public class LookupOUILookupViewModel : ViewModelBase
         childWindow.Title = Strings.Export;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }

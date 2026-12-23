@@ -90,7 +90,7 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
 
     #region ICommand & Actions
 
-    public ICommand ConnectCommand => new RelayCommand(_ => ConnectAction());
+    public ICommand ConnectCommand => new RelayCommand(_ => ConnectAction(), _ => !DialogHelper.IsAnyDialogOpen());
 
     private void ConnectAction()
     {
@@ -117,7 +117,7 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
     private bool IsConnectedAndNotViewOnly_CanExecute(object view)
     {
         if (view is RemoteDesktopControl control)
-            return control.IsConnected && !control.IsViewOnly;
+            return !DialogHelper.IsAnyDialogOpen() && control.IsConnected && !control.IsViewOnly;
 
         return false;
     }
@@ -214,7 +214,8 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
         ConnectProfile(SelectedProfile);
     }
 
-    public ICommand ConnectProfileAsCommand => new RelayCommand(_ => ConnectProfileAsAction());
+    public ICommand ConnectProfileAsCommand => new RelayCommand(_ => ConnectProfileAsAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private void ConnectProfileAsAction()
     {
@@ -254,7 +255,6 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
         var childWindowViewModel = new RemoteDesktopConnectViewModel(instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             ConfigurationManager.OnDialogClose();
 
@@ -294,7 +294,6 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             ConfigurationManager.OnDialogClose();
         })
@@ -305,8 +304,6 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
         childWindow.Title = Strings.Connect;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         ConfigurationManager.OnDialogOpen();
 
@@ -337,7 +334,6 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
         var childWindowViewModel = new RemoteDesktopConnectViewModel(instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             ConfigurationManager.OnDialogClose();
 
@@ -357,7 +353,6 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             ConfigurationManager.OnDialogClose();
         },
@@ -371,8 +366,6 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
         childWindow.Title = Strings.ConnectAs;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         ConfigurationManager.OnDialogOpen();
 

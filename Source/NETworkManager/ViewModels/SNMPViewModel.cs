@@ -463,7 +463,8 @@ public class SNMPViewModel : ViewModelBase
         Work();
     }
 
-    public ICommand OpenOIDProfilesCommand => new RelayCommand(_ => OpenOIDProfilesAction());
+    public ICommand OpenOIDProfilesCommand => new RelayCommand(_ => OpenOIDProfilesAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
 
     private void OpenOIDProfilesAction()
@@ -471,7 +472,7 @@ public class SNMPViewModel : ViewModelBase
         _ = OpenOIDProfileSelection();
     }
 
-    public ICommand ExportCommand => new RelayCommand(_ => ExportAction());
+    public ICommand ExportCommand => new RelayCommand(_ => ExportAction(), _ => !DialogHelper.IsAnyDialogOpen());
 
     private void ExportAction()
     {
@@ -622,14 +623,13 @@ public class SNMPViewModel : ViewModelBase
 
     private async Task OpenOIDProfileSelection()
     {
-        var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive);
+        var window = DialogHelper.GetActiveWindow();
 
         var childWindow = new SNMPOIDProfilesChildWindow(window);
 
         var childWindowViewModel = new SNMPOIDProfilesViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             if (instance.SelectedOIDProfile == null)
                 return;
@@ -639,28 +639,24 @@ public class SNMPViewModel : ViewModelBase
         }, async _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         });
 
         childWindow.Title = Strings.SelectOIDProfile;
 
         childWindow.DataContext = childWindowViewModel;
 
-        ConfigurationManager.Current.IsChildWindowOpen = true;
-
         await window.ShowChildWindowAsync(childWindow);
     }
 
     private Task Export()
     {
-        var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive);
+        var window = DialogHelper.GetActiveWindow();
 
         var childWindow = new ExportChildWindow();
 
         var childWindowViewModel = new ExportViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             try
             {
@@ -684,7 +680,6 @@ public class SNMPViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         }, [
             ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
         ], true, SettingsManager.Current.SNMP_ExportFileType, SettingsManager.Current.SNMP_ExportFilePath);
@@ -692,8 +687,6 @@ public class SNMPViewModel : ViewModelBase
         childWindow.Title = Strings.Export;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return window.ShowChildWindowAsync(childWindow);
     }

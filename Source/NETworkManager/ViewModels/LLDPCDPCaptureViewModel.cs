@@ -304,7 +304,8 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     /// <summary>
     /// Gets the command to restart the application as administrator.
     /// </summary>
-    public ICommand RestartAsAdminCommand => new RelayCommand(parameter => { _ = RestartAsAdminAction(); });
+    public ICommand RestartAsAdminCommand => new RelayCommand(parameter => { _ = RestartAsAdminAction(); },
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     /// Action to restart the application as administrator.
@@ -326,7 +327,7 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     /// </summary>
     public ICommand CaptureCommand => new RelayCommand(parameter => { _ = CaptureAction(); }, Capture_CanExecute);
 
-    private bool Capture_CanExecute(object _) => CanCapture && !IsCapturing;
+    private bool Capture_CanExecute(object _) => !DialogHelper.IsAnyDialogOpen() && CanCapture && !IsCapturing;
 
     /// <summary>
     /// Action to start the capture.
@@ -374,7 +375,8 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     /// <summary>
     /// Gets the command to export the result.
     /// </summary>
-    public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); });
+    public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); },
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     /// Action to export the result.
@@ -386,7 +388,6 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
         var childWindowViewModel = new ExportViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             try
             {
@@ -407,7 +408,6 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         },
             [
                 ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
@@ -417,8 +417,6 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
         childWindow.Title = Strings.Export;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }

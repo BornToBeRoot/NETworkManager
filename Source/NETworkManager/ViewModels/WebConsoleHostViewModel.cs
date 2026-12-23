@@ -2,6 +2,7 @@ using Dragablz;
 using MahApps.Metro.Controls;
 using Microsoft.Web.WebView2.Core;
 using NETworkManager.Controls;
+using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.WebConsole;
@@ -122,7 +123,7 @@ public class WebConsoleHostViewModel : ProfileHostViewModelBase
         ((args.DragablzItem.Content as DragablzTabItem)?.View as IDragablzTabItem)?.CloseTab();
     }
 
-    public ICommand ConnectCommand => new RelayCommand(_ => ConnectAction());
+    public ICommand ConnectCommand => new RelayCommand(_ => ConnectAction(), _ => !DialogHelper.IsAnyDialogOpen());
 
     private void ConnectAction()
     {
@@ -175,7 +176,6 @@ public class WebConsoleHostViewModel : ProfileHostViewModelBase
         var childWindowViewModel = new WebConsoleConnectViewModel(instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             ConfigurationManager.OnDialogClose();
 
@@ -195,7 +195,6 @@ public class WebConsoleHostViewModel : ProfileHostViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             ConfigurationManager.OnDialogClose();
         })
@@ -206,8 +205,6 @@ public class WebConsoleHostViewModel : ProfileHostViewModelBase
         childWindow.Title = Strings.Connect;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         ConfigurationManager.OnDialogOpen();
 

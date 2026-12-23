@@ -3,6 +3,7 @@ using log4net;
 using MahApps.Metro.Controls;
 using NETworkManager.Appearance;
 using NETworkManager.Controls;
+using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.PuTTY;
@@ -188,7 +189,7 @@ public class PuTTYHostViewModel : ProfileHostViewModelBase
 
     private bool Connect_CanExecute(object obj)
     {
-        return IsExecutableConfigured;
+        return !DialogHelper.IsAnyDialogOpen() && IsExecutableConfigured;
     }
 
     public ICommand ConnectCommand => new RelayCommand(_ => ConnectAction(), Connect_CanExecute);
@@ -309,7 +310,6 @@ public class PuTTYHostViewModel : ProfileHostViewModelBase
         var childWindowViewModel = new PuTTYConnectViewModel(instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             ConfigurationManager.OnDialogClose();
 
@@ -360,7 +360,6 @@ public class PuTTYHostViewModel : ProfileHostViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             ConfigurationManager.OnDialogClose();
         }, host);
@@ -368,8 +367,6 @@ public class PuTTYHostViewModel : ProfileHostViewModelBase
         childWindow.Title = Strings.Connect;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         ConfigurationManager.OnDialogOpen();
 

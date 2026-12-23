@@ -195,6 +195,16 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
     private bool _isInTray;
     private bool _isClosing;
+    private bool _isConfirmingClose;
+
+    // Kept in a field: RequerySuggested only has a weak reference
+    private readonly EventHandler _requerySuggested;
+
+    /// <summary>
+    ///     Gets whether a dialog is open in any window, also in a dragged-out tab window: the title bar is disabled, e.g.
+    ///     another profile file can't be selected while a profile is added. Evaluated together with the commands.
+    /// </summary>
+    public bool IsDialogOpen => DialogHelper.IsAnyDialogOpen();
 
     public bool ApplicationViewIsExpanded
     {
@@ -485,6 +495,9 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         InitializeComponent();
         DataContext = this;
 
+        _requerySuggested = (_, _) => OnPropertyChanged(nameof(IsDialogOpen));
+        CommandManager.RequerySuggested += _requerySuggested;
+
         // Position, size and state of the window from the settings file. Without one (e.g. first start or the saved
         // position is not on the screens any more), the window opens centered with the default size.
         var windowPlacementSettings = new MainWindowPlacementSettings(this);
@@ -593,8 +606,6 @@ public sealed partial class MainWindow : INotifyPropertyChanged
             {
                 childWindow.IsOpen = false;
 
-                ConfigurationManager.Current.IsChildWindowOpen = false;
-
                 // Set settings based on user choice
                 SettingsManager.Current.Update_CheckForUpdatesAtStartup = instance.CheckForUpdatesAtStartup;
                 SettingsManager.Current.Dashboard_PingPublicIPAddress = instance.PingPublicIPAddress;
@@ -621,8 +632,6 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
             childWindow.DataContext = viewModel;
 
-            ConfigurationManager.Current.IsChildWindowOpen = true;
-
             await this.ShowChildWindowAsync(childWindow);
         }
         else if (SettingsManager.Current.UpgradeDialog_Show)
@@ -633,8 +642,6 @@ public sealed partial class MainWindow : INotifyPropertyChanged
             {
                 childWindow.IsOpen = false;
 
-                ConfigurationManager.Current.IsChildWindowOpen = false;
-
                 SettingsManager.Current.UpgradeDialog_Show = false;
 
                 SettingsManager.Save();
@@ -643,8 +650,6 @@ public sealed partial class MainWindow : INotifyPropertyChanged
             });
 
             childWindow.DataContext = viewModel;
-
-            ConfigurationManager.Current.IsChildWindowOpen = true;
 
             await this.ShowChildWindowAsync(childWindow);
         }
@@ -712,10 +717,18 @@ public sealed partial class MainWindow : INotifyPropertyChanged
                 if (WindowState == WindowState.Minimized)
                     BringWindowToFront();
 
+                // Already asked (e.g. X or Alt+F4 again), also possible while another dialog is open
+                if (_isConfirmingClose)
+                    return;
+
+                _isConfirmingClose = true;
+
                 ConfigurationManager.OnDialogOpen();
 
                 var result = await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow, Strings.ConfirmClose,
                     Strings.ConfirmCloseMessage, ChildWindowIcon.Question, Strings.Close, Strings.Cancel);
+
+                _isConfirmingClose = false;
 
                 ConfigurationManager.OnDialogClose();
 
@@ -1247,14 +1260,10 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
     #region Run Command
 
-    public ICommand OpenRunCommand => new RelayCommand(_ => OpenRunAction());
+    public ICommand OpenRunCommand => new RelayCommand(_ => OpenRunAction(), _ => !DialogHelper.IsAnyDialogOpen());
 
     private void OpenRunAction()
     {
-        // Only one dialog at a time (e.g. the shortcut while another dialog is open)
-        if (ConfigurationManager.Current.IsChildWindowOpen)
-            return;
-
         var childWindow = new RunCommandChildWindow(this);
 
         // A message of an application that was run with Ctrl+Enter (the dialog stays open, e.g. an error of the Ping
@@ -1266,7 +1275,6 @@ public sealed partial class MainWindow : INotifyPropertyChanged
             DialogHelper.DialogOpening -= DialogHelper_DialogOpening;
 
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             ConfigurationManager.OnDialogClose();
         }
@@ -1286,8 +1294,6 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         }, _ => CloseDialog());
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         ConfigurationManager.OnDialogOpen();
 
@@ -1384,8 +1390,6 @@ public sealed partial class MainWindow : INotifyPropertyChanged
             {
                 childWindow.IsOpen = false;
 
-                ConfigurationManager.Current.IsChildWindowOpen = false;
-
                 ConfigurationManager.OnDialogClose();
 
                 info.Password = instance.Password;
@@ -1394,8 +1398,6 @@ public sealed partial class MainWindow : INotifyPropertyChanged
             }, _ =>
             {
                 childWindow.IsOpen = false;
-
-                ConfigurationManager.Current.IsChildWindowOpen = false;
 
                 ConfigurationManager.OnDialogClose();
 
@@ -1407,8 +1409,6 @@ public sealed partial class MainWindow : INotifyPropertyChanged
             childWindow.DataContext = viewModel;
 
             ConfigurationManager.OnDialogOpen();
-
-            ConfigurationManager.Current.IsChildWindowOpen = true;
 
             await this.ShowChildWindowAsync(childWindow);
         }
@@ -1538,7 +1538,10 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         if (msg == WmHotkey && wParam.ToInt32() == 2)
         {
             ShowWindow();
-            OpenRunAction();
+
+            if (OpenRunCommand.CanExecute(null))
+                OpenRunCommand.Execute(null);
+
             handled = true;
 
             return IntPtr.Zero;
@@ -1763,7 +1766,8 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         TextBoxApplicationSearch.Focus();
     }
 
-    public ICommand UnlockProfileCommand => new RelayCommand(_ => UnlockProfileAction());
+    public ICommand UnlockProfileCommand => new RelayCommand(_ => UnlockProfileAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private void UnlockProfileAction()
     {

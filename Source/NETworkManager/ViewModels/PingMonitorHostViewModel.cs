@@ -683,7 +683,7 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
 
     private bool PingProfile_CanExecute(object obj)
     {
-        return !IsProfileSearching && SelectedProfile != null;
+        return !DialogHelper.IsAnyDialogOpen() && !IsProfileSearching && SelectedProfile != null;
     }
 
     private void PingProfileAction()
@@ -704,7 +704,7 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     /// <summary>
     ///     Gets the command to start every host in a group that is not currently running.
     /// </summary>
-    public ICommand StartGroupCommand => new RelayCommand(StartGroupAction);
+    public ICommand StartGroupCommand => new RelayCommand(StartGroupAction, _ => !DialogHelper.IsAnyDialogOpen());
 
     private void StartGroupAction(object group)
     {
@@ -757,7 +757,8 @@ public class PingMonitorHostViewModel : ProfileHostViewModelBase
     /// <summary>
     ///     Gets the command to resume all paused hosts.
     /// </summary>
-    public ICommand ResumeAllCommand => new RelayCommand(_ => ResumeAllAction(), _ => Hosts.Any(x => !x.IsRunning));
+    public ICommand ResumeAllCommand => new RelayCommand(_ => ResumeAllAction(),
+        _ => !DialogHelper.IsAnyDialogOpen() && Hosts.Any(x => !x.IsRunning));
 
     private void ResumeAllAction()
     {

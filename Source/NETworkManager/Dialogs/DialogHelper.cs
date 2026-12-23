@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Input;
 
 namespace NETworkManager.Dialogs
 {
@@ -17,6 +18,26 @@ namespace NETworkManager.Dialogs
     /// </summary>
     public static class DialogHelper
     {
+        static DialogHelper()
+        {
+            // A closing dialog is still visible until it is faded out: ignore input, otherwise e.g. a double click on
+            // "Save" adds a profile twice
+            EventManager.RegisterClassHandler(typeof(ChildWindow), UIElement.PreviewKeyDownEvent,
+                new KeyEventHandler(ChildWindow_PreviewInput));
+            EventManager.RegisterClassHandler(typeof(ChildWindow), UIElement.PreviewMouseDownEvent,
+                new MouseButtonEventHandler(ChildWindow_PreviewInput));
+
+            // Commands are blocked until the dialog is closed (see IsAnyDialogOpen), enable their buttons again
+            EventManager.RegisterClassHandler(typeof(ChildWindow), ChildWindow.ClosingFinishedEvent,
+                new RoutedEventHandler((_, _) => CommandManager.InvalidateRequerySuggested()));
+        }
+
+        private static void ChildWindow_PreviewInput(object sender, InputEventArgs e)
+        {
+            if (sender is ChildWindow { IsOpen: false })
+                e.Handled = true;
+        }
+
         /// <summary>
         /// Occurs before a message or confirmation dialog is shown, e.g. so a dialog that stays open (the run command
         /// with Ctrl+Enter) can close itself first instead of the dialogs being shown on top of each other.
@@ -46,14 +67,11 @@ namespace NETworkManager.Dialogs
             var childWindowViewModel = new MessageViewModel(_ =>
             {
                 childWindow.IsOpen = false;
-                ConfigurationManager.Current.IsChildWindowOpen = false;
             }, message, icon, confirmButtonText);
 
             childWindow.Title = title;
 
             childWindow.DataContext = childWindowViewModel;
-
-            ConfigurationManager.Current.IsChildWindowOpen = true;
 
             return parentWindow.ShowChildWindowAsync(childWindow);
         }
@@ -87,21 +105,17 @@ namespace NETworkManager.Dialogs
             var childWindowViewModel = new MessageConfirmationViewModel(_ =>
             {
                 childWindow.IsOpen = false;
-                ConfigurationManager.Current.IsChildWindowOpen = false;
 
                 result = true;
             },
             _ =>
             {
                 childWindow.IsOpen = false;
-                ConfigurationManager.Current.IsChildWindowOpen = false;
             },
             message, icon, confirmButtonText, cancelButtonText);
 
             childWindow.Title = title;
             childWindow.DataContext = childWindowViewModel;
-
-            ConfigurationManager.Current.IsChildWindowOpen = true;
 
             await parentWindow.ShowChildWindowAsync(childWindow);
 
@@ -109,15 +123,25 @@ namespace NETworkManager.Dialogs
         }
 
         /// <summary>
-        /// Gets whether a dialog (MahApps dialog or child window) is open in the main window, or the main window doesn't
-        /// exist yet - commands that would open another dialog, or run (e.g. refresh) behind it, can't be executed.
+        /// Gets whether a dialog is open in a window of the application (also a dragged-out tab window), or the main
+        /// window doesn't exist yet - commands that would open another dialog, or run (e.g. refresh) behind it, can't be
+        /// executed.
         /// </summary>
         /// <returns>True if a dialog is open or there is no main window.</returns>
         public static bool IsAnyDialogOpen()
         {
-            return Application.Current.MainWindow is not MetroWindow mainWindow ||
-                   mainWindow.IsAnyDialogOpen ||
-                   ConfigurationManager.Current.IsChildWindowOpen;
+            return Application.Current.MainWindow is not MetroWindow ||
+                   Application.Current.Windows.OfType<MetroWindow>().Any(x => x.IsAnyDialogOpen);
+        }
+
+        /// <summary>
+        /// Gets the window a dialog is shown in: the active one (e.g. a dragged-out tab window), or the main window if no
+        /// window of the application is active (e.g. the user switched to another application).
+        /// </summary>
+        public static Window GetActiveWindow()
+        {
+            return Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive) ??
+                   Application.Current.MainWindow;
         }
 
         /// <summary>

@@ -728,13 +728,14 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
     /// <summary>
     /// Gets the command to rescan the selected ports (rows), updated in place.
     /// </summary>
-    public ICommand RescanSelectedPortsCommand => new RelayCommand(_ => RescanSelectedPorts());
+    public ICommand RescanSelectedPortsCommand => new RelayCommand(_ => RescanSelectedPorts(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     /// Gets the command to rescan the host of a group (with the ports and options of the last scan). The parameter is
     /// the group (<see cref="CollectionViewGroup"/>) of the host.
     /// </summary>
-    public ICommand RescanHostCommand => new RelayCommand(RescanHostAction);
+    public ICommand RescanHostCommand => new RelayCommand(RescanHostAction, _ => !DialogHelper.IsAnyDialogOpen());
 
     private void RescanHostAction(object parameter)
     {
@@ -784,7 +785,8 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
     /// Gets the command to add a host as a profile (with the ports of the shown scan), see <see cref="GetHostRow"/>.
     /// </summary>
     public ICommand AddProfileSelectedHostCommand =>
-        new RelayCommand(parameter => AddProfileSelectedHostAction(GetHostRow(parameter)));
+        new RelayCommand(parameter => AddProfileSelectedHostAction(GetHostRow(parameter)),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private async void AddProfileSelectedHostAction(PortScannerPortInfo row)
     {
@@ -801,7 +803,7 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
             PortScanner_Ports = _lastPortsInput
         };
 
-        var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive);
+        var window = DialogHelper.GetActiveWindow();
 
         await ProfileDialogManager.ShowAddProfileDialog(window, this, profileInfo, null,
             ApplicationName.PortScanner);
@@ -838,7 +840,7 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
     /// Export only if there is something to export (the shown items: search and filters applied), also from the
     /// actions menu of the header, which is always visible.
     /// </summary>
-    private bool Export_CanExecute(object parameter) => !ResultsView.IsEmpty;
+    private bool Export_CanExecute(object parameter) => !DialogHelper.IsAnyDialogOpen() && !ResultsView.IsEmpty;
 
     private void ExportAction()
     {
@@ -930,8 +932,7 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
         // Confirmed by the first scan, not asked again when the scan is repeated
         if (!isRepeat && portCount > GlobalStaticConfiguration.PortScanner_ConfirmPortCount)
         {
-            var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive) ??
-                         Application.Current.MainWindow;
+            var window = DialogHelper.GetActiveWindow();
 
             bool confirmed;
 
@@ -1507,14 +1508,13 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
 
     private Task Export()
     {
-        var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive);
+        var window = DialogHelper.GetActiveWindow();
 
         var childWindow = new ExportChildWindow();
 
         var childWindowViewModel = new ExportViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             try
             {
@@ -1539,7 +1539,6 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         }, [
             ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
         ], true, SettingsManager.Current.PortScanner_ExportFileType,
@@ -1548,8 +1547,6 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
         childWindow.Title = Strings.Export;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return window.ShowChildWindowAsync(childWindow);
     }

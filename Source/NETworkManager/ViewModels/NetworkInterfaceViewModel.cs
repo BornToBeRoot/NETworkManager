@@ -934,7 +934,8 @@ public class NetworkInterfaceViewModel : ProfileHostViewModelBase
     /// <summary>
     /// Export only if a network adapter is selected (e.g. not while the adapters are loaded).
     /// </summary>
-    private bool Export_CanExecute(object parameter) => SelectedNetworkInterface != null;
+    private bool Export_CanExecute(object parameter) =>
+        !DialogHelper.IsAnyDialogOpen() && SelectedNetworkInterface != null;
 
     /// <summary>
     /// Action to export the network interfaces.
@@ -946,7 +947,6 @@ public class NetworkInterfaceViewModel : ProfileHostViewModelBase
         var childWindowViewModel = new ExportViewModel(async instance =>
             {
                 childWindow.IsOpen = false;
-                ConfigurationManager.Current.IsChildWindowOpen = false;
 
                 try
                 {
@@ -967,7 +967,6 @@ public class NetworkInterfaceViewModel : ProfileHostViewModelBase
             }, _ =>
             {
                 childWindow.IsOpen = false;
-                ConfigurationManager.Current.IsChildWindowOpen = false;
             }, [
                 ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
             ], true,
@@ -977,8 +976,6 @@ public class NetworkInterfaceViewModel : ProfileHostViewModelBase
         childWindow.Title = Strings.Export;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }
@@ -1005,7 +1002,8 @@ public class NetworkInterfaceViewModel : ProfileHostViewModelBase
     public ICommand LoadProfileCommand =>
         new RelayCommand(_ => LoadProfileAfterLoad(SelectedProfile), LoadProfile_CanExecute);
 
-    private bool LoadProfile_CanExecute(object parameter) => SelectedProfile != null && !IsConfigurationRunning;
+    private bool LoadProfile_CanExecute(object parameter) =>
+        !DialogHelper.IsAnyDialogOpen() && SelectedProfile != null && !IsConfigurationRunning;
 
     /// <summary>
     /// Gets the command to apply the profile configuration.
@@ -1110,7 +1108,8 @@ public class NetworkInterfaceViewModel : ProfileHostViewModelBase
     /// <summary>
     /// Gets the command to restart the application with administrator privileges.
     /// </summary>
-    public ICommand RestartAsAdminCommand => new RelayCommand(parameter => { _ = RestartAsAdminAction(); });
+    public ICommand RestartAsAdminCommand => new RelayCommand(parameter => { _ = RestartAsAdminAction(); },
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private async Task RestartAsAdminAction()
     {
@@ -1249,20 +1248,16 @@ public class NetworkInterfaceViewModel : ProfileHostViewModelBase
         var childWindowViewModel = new IPAddressAndSubnetmaskViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             await AddIPv4Address(networkInterface, instance.IPAddress, instance.Subnetmask);
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         });
 
         childWindow.Title = Strings.AddIPv4Address;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }
@@ -1283,13 +1278,11 @@ public class NetworkInterfaceViewModel : ProfileHostViewModelBase
         var childWindowViewModel = new DropDownViewModel(async instance =>
             {
                 childWindow.IsOpen = false;
-                ConfigurationManager.Current.IsChildWindowOpen = false;
 
                 await RemoveIPv4Address(networkInterface, instance.SelectedValue.Split("/")[0]);
             }, _ =>
             {
                 childWindow.IsOpen = false;
-                ConfigurationManager.Current.IsChildWindowOpen = false;
             },
                 [.. networkInterface.IPv4Address.Select(x => $"{x.Item1}/{Subnetmask.ConvertSubnetmaskToCidr(x.Item2)}")],
                 Strings.IPv4Address
@@ -1298,8 +1291,6 @@ public class NetworkInterfaceViewModel : ProfileHostViewModelBase
         childWindow.Title = Strings.RemoveIPv4Address;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }

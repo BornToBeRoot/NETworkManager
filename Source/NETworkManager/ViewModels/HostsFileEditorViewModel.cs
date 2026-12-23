@@ -279,7 +279,8 @@ public class HostsFileEditorViewModel : ViewModelBase
     /// <summary>
     /// Gets the command to export the entries.
     /// </summary>
-    public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); });
+    public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); },
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     /// Action to export the entries.
@@ -291,7 +292,6 @@ public class HostsFileEditorViewModel : ViewModelBase
         var childWindowViewModel = new ExportViewModel(async instance =>
             {
                 childWindow.IsOpen = false;
-                ConfigurationManager.Current.IsChildWindowOpen = false;
 
                 try
                 {
@@ -315,7 +315,6 @@ public class HostsFileEditorViewModel : ViewModelBase
             }, _ =>
             {
                 childWindow.IsOpen = false;
-                ConfigurationManager.Current.IsChildWindowOpen = false;
             }, [
                 ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
             ], true, SettingsManager.Current.HostsFileEditor_ExportFileType,
@@ -324,8 +323,6 @@ public class HostsFileEditorViewModel : ViewModelBase
         childWindow.Title = Strings.Export;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }
@@ -414,7 +411,6 @@ public class HostsFileEditorViewModel : ViewModelBase
         var childWindowViewModel = new HostsFileEditorEntryViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             var result = await HostsFileEditor.AddEntryAsync(new HostsFileEntry
                 (
@@ -432,7 +428,6 @@ public class HostsFileEditorViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             IsModifying = false;
         });
@@ -440,8 +435,6 @@ public class HostsFileEditorViewModel : ViewModelBase
         childWindow.Title = Strings.AddEntry;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }
@@ -470,7 +463,6 @@ public class HostsFileEditorViewModel : ViewModelBase
         async void OKAction(HostsFileEditorEntryViewModel instance)
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             var result = instance.IsBulkEdit
                 ? await HostsFileEditor.EditCommentAsync(instance.Entries, instance.Comment)
@@ -492,7 +484,6 @@ public class HostsFileEditorViewModel : ViewModelBase
         void CancelAction(HostsFileEditorEntryViewModel _)
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             IsModifying = false;
         }
@@ -507,8 +498,6 @@ public class HostsFileEditorViewModel : ViewModelBase
             childWindow.Title = Strings.EditEntry;
             childWindow.DataContext = new HostsFileEditorEntryViewModel(OKAction, CancelAction, entries[0], EditMode.Edit);
         }
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }
@@ -535,7 +524,6 @@ public class HostsFileEditorViewModel : ViewModelBase
         var childWindowViewModel = new HostsFileEditorEntryViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             var result = await HostsFileEditor.AddEntryAsync(new HostsFileEntry
                 (
@@ -553,7 +541,6 @@ public class HostsFileEditorViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             IsModifying = false;
         }, SelectedResult, EditMode.Copy);
@@ -561,8 +548,6 @@ public class HostsFileEditorViewModel : ViewModelBase
         childWindow.Title = Strings.CopyEntry;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }
@@ -653,7 +638,8 @@ public class HostsFileEditorViewModel : ViewModelBase
     /// <summary>
     /// Gets the command to restart the application as administrator.
     /// </summary>
-    public ICommand RestartAsAdminCommand => new RelayCommand(parameter => { _ = RestartAsAdminAction(); });
+    public ICommand RestartAsAdminCommand => new RelayCommand(parameter => { _ = RestartAsAdminAction(); },
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     /// Action to restart the application as administrator.
@@ -674,7 +660,8 @@ public class HostsFileEditorViewModel : ViewModelBase
     /// <summary>
     /// Gets the command to open the hosts file with the system default editor.
     /// </summary>
-    public ICommand OpenHostsFileCommand => new RelayCommand(parameter => { _ = OpenHostsFileAction(); });
+    public ICommand OpenHostsFileCommand => new RelayCommand(parameter => { _ = OpenHostsFileAction(); },
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     /// Opens the hosts file with the system default editor.

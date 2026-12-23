@@ -1,4 +1,5 @@
 using MahApps.Metro.Controls;
+using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models.Network;
 using NETworkManager.Settings;
@@ -165,7 +166,8 @@ public class SettingsNetworkViewModel : ViewModelBase
 
     #region Commands
 
-    public ICommand EditCustomDNSServersCommand => new RelayCommand(_ => EditCustomDNSServersAction());
+    public ICommand EditCustomDNSServersCommand => new RelayCommand(_ => EditCustomDNSServersAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private void EditCustomDNSServersAction()
     {
@@ -190,7 +192,6 @@ public class SettingsNetworkViewModel : ViewModelBase
         var childWindowViewModel = new ServerConnectionInfoProfileViewModel(instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             SettingsManager.Current.Network_CustomDNSServers = new(instance.Servers);
 
@@ -198,7 +199,6 @@ public class SettingsNetworkViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         },
             ([], true, true),
             _profileDialogDefaultValues, info, true);
@@ -206,8 +206,6 @@ public class SettingsNetworkViewModel : ViewModelBase
         childWindow.Title = Strings.EditDNSServer;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }

@@ -334,7 +334,8 @@ public class DNSLookupSettingsViewModel : ViewModelBase
     /// <summary>
     /// Gets the command to add a DNS server.
     /// </summary>
-    public ICommand AddDNSServerCommand => new RelayCommand(_ => AddDNSServerAction());
+    public ICommand AddDNSServerCommand => new RelayCommand(_ => AddDNSServerAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     /// Action to add a DNS server.
@@ -367,7 +368,7 @@ public class DNSLookupSettingsViewModel : ViewModelBase
     /// </summary>
     private bool DNSServerSelected_CanExecute(object parameter)
     {
-        return SelectedDNSServer != null;
+        return !DialogHelper.IsAnyDialogOpen() && SelectedDNSServer != null;
     }
 
     /// <summary>
@@ -392,14 +393,12 @@ public class DNSLookupSettingsViewModel : ViewModelBase
         var childWindowViewModel = new ServerConnectionInfoProfileViewModel(instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             SettingsManager.Current.DNSLookup_DNSServers.Add(
                 new DNSServerConnectionInfoProfile(instance.Name, [.. instance.Servers]));
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         },
             (ServerInfoProfileNames, false, false),
             _profileDialogDefaultValues);
@@ -407,8 +406,6 @@ public class DNSLookupSettingsViewModel : ViewModelBase
         childWindow.Title = Strings.AddDNSServer;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }
@@ -425,7 +422,6 @@ public class DNSLookupSettingsViewModel : ViewModelBase
         var childWindowViewModel = new ServerConnectionInfoProfileViewModel(instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             // Same ID, profiles that reference the DNS server still find it (also with a new name)
             var editedDNSServer = new DNSServerConnectionInfoProfile(instance.Name, [.. instance.Servers]);
@@ -441,7 +437,6 @@ public class DNSLookupSettingsViewModel : ViewModelBase
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         },
             (ServerInfoProfileNames, true, false),
             _profileDialogDefaultValues, dnsServer);
@@ -449,8 +444,6 @@ public class DNSLookupSettingsViewModel : ViewModelBase
         childWindow.Title = Strings.EditDNSServer;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         await Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
     }

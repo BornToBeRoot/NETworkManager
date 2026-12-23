@@ -783,7 +783,8 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
     /// <summary>
     /// Gets the command to detect the local subnet.
     /// </summary>
-    public ICommand DetectSubnetCommand => new RelayCommand(_ => DetectSubnetAction());
+    public ICommand DetectSubnetCommand => new RelayCommand(_ => DetectSubnetAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private void DetectSubnetAction()
     {
@@ -826,7 +827,7 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
     /// <see cref="WindowsCredentialsChildWindow" />.
     /// </summary>
     public ICommand SetWindowsCredentialsCommand =>
-        new RelayCommand(_ => SetWindowsCredentialsAction(), _ => !IsRunning);
+        new RelayCommand(_ => SetWindowsCredentialsAction(), _ => !DialogHelper.IsAnyDialogOpen() && !IsRunning);
 
     private void SetWindowsCredentialsAction()
     {
@@ -949,7 +950,7 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
     /// <summary>
     /// Gets the command to execute a custom command for the selected host.
     /// </summary>
-    public ICommand CustomCommandCommand => new RelayCommand(CustomCommandAction);
+    public ICommand CustomCommandCommand => new RelayCommand(CustomCommandAction, _ => !DialogHelper.IsAnyDialogOpen());
 
     private void CustomCommandAction(object guid)
     {
@@ -959,7 +960,8 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
     /// <summary>
     /// Gets the command to add the selected host as a profile.
     /// </summary>
-    public ICommand AddProfileSelectedHostCommand => new RelayCommand(_ => AddProfileSelectedHostAction());
+    public ICommand AddProfileSelectedHostCommand => new RelayCommand(_ => AddProfileSelectedHostAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private async void AddProfileSelectedHostAction()
     {
@@ -975,7 +977,7 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
             WakeOnLAN_MACAddress = SelectedResult.MACAddress
         };
 
-        var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive);
+        var window = DialogHelper.GetActiveWindow();
 
         await ProfileDialogManager.ShowAddProfileDialog(window, this, profileInfo, null,
             ApplicationName.IPScanner);
@@ -1023,7 +1025,8 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
     /// <summary>
     /// Gets the command to rescan the selected hosts (with the options of the last scan).
     /// </summary>
-    public ICommand RescanSelectedHostsCommand => new RelayCommand(_ => RescanSelectedHosts());
+    public ICommand RescanSelectedHostsCommand => new RelayCommand(_ => RescanSelectedHosts(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     /// Gets the command to export the scan results.
@@ -1034,7 +1037,7 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
     /// Export only if there is something to export (the shown items: search and filters applied), also from the
     /// actions menu of the header, which is always visible.
     /// </summary>
-    private bool Export_CanExecute(object parameter) => !ResultsView.IsEmpty;
+    private bool Export_CanExecute(object parameter) => !DialogHelper.IsAnyDialogOpen() && !ResultsView.IsEmpty;
 
     private void ExportAction()
     {
@@ -1094,8 +1097,7 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
         // Confirmed by the first scan, not asked again when the scan is repeated
         if (!isRepeat && hostCount > GlobalStaticConfiguration.IPScanner_ConfirmHostCount)
         {
-            var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive) ??
-                         Application.Current.MainWindow;
+            var window = DialogHelper.GetActiveWindow();
 
             bool confirmed;
 
@@ -1547,14 +1549,14 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
                 // Show error message if subnet could not be detected
                 if (!subnetDetected)
                 {
-                    var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive);
+                    var window = DialogHelper.GetActiveWindow();
 
                     await DialogHelper.ShowMessageAsync(window, Strings.Error, Strings.CouldNotDetectSubnetmask, ChildWindowIcon.Error);
                 }
             }
             else
             {
-                var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive);
+                var window = DialogHelper.GetActiveWindow();
 
                 await DialogHelper.ShowMessageAsync(window, Strings.Error, Strings.CouldNotDetectLocalIPAddressMessage, ChildWindowIcon.Error);
             }
@@ -1563,7 +1565,7 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
         {
             Log.Error("Error while detecting the local subnet", ex);
 
-            var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive);
+            var window = DialogHelper.GetActiveWindow();
 
             await DialogHelper.ShowMessageAsync(window, Strings.Error, ex.Message, ChildWindowIcon.Error);
         }
@@ -1620,7 +1622,7 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
             {
                 Log.Error("Error trying to run custom command", ex);
 
-                var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive);
+                var window = DialogHelper.GetActiveWindow();
 
                 await DialogHelper.ShowMessageAsync(window, Strings.Error, ex.Message, ChildWindowIcon.Error);
             }
@@ -1633,14 +1635,13 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
     /// <returns>A task that represents the asynchronous operation.</returns>
     private Task Export()
     {
-        var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive);
+        var window = DialogHelper.GetActiveWindow();
 
         var childWindow = new ExportChildWindow();
 
         var childWindowViewModel = new ExportViewModel(async instance =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
 
             try
             {
@@ -1669,7 +1670,6 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
         }, _ =>
         {
             childWindow.IsOpen = false;
-            ConfigurationManager.Current.IsChildWindowOpen = false;
         }, [
             ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
         ], true, SettingsManager.Current.IPScanner_ExportFileType, SettingsManager.Current.IPScanner_ExportFilePath);
@@ -1677,8 +1677,6 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
         childWindow.Title = Strings.Export;
 
         childWindow.DataContext = childWindowViewModel;
-
-        ConfigurationManager.Current.IsChildWindowOpen = true;
 
         return window.ShowChildWindowAsync(childWindow);
     }

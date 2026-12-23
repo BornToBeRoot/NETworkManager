@@ -229,28 +229,30 @@ public class ProfilesViewModel : ViewModelBase, IProfileManager
 
     #region Commands & Actions
 
-    public ICommand AddGroupCommand => new RelayCommand(_ => AddGroupAction());
+    public ICommand AddGroupCommand => new RelayCommand(_ => AddGroupAction(), _ => !DialogHelper.IsAnyDialogOpen());
 
     private void AddGroupAction()
     {
         _ = ProfileDialogManager.ShowAddGroupDialog(Application.Current.MainWindow, this);
     }
 
-    public ICommand EditGroupCommand => new RelayCommand(_ => EditGroupAction());
+    public ICommand EditGroupCommand => new RelayCommand(_ => EditGroupAction(), _ => !DialogHelper.IsAnyDialogOpen());
 
     private void EditGroupAction()
     {
         _ = ProfileDialogManager.ShowEditGroupDialog(Application.Current.MainWindow, this, SelectedGroup);
     }
 
-    public ICommand DeleteGroupCommand => new RelayCommand(_ => DeleteGroupAction());
+    public ICommand DeleteGroupCommand => new RelayCommand(_ => DeleteGroupAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private void DeleteGroupAction()
     {
         _ = ProfileDialogManager.ShowDeleteGroupDialog(Application.Current.MainWindow, this, SelectedGroup);
     }
 
-    public ICommand AddProfileCommand => new RelayCommand(_ => AddProfileAction());
+    public ICommand AddProfileCommand => new RelayCommand(_ => AddProfileAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private void AddProfileAction()
     {
@@ -261,7 +263,7 @@ public class ProfilesViewModel : ViewModelBase, IProfileManager
 
     private bool EditProfile_CanExecute(object parameter)
     {
-        return SelectedProfiles.Count == 1;
+        return !DialogHelper.IsAnyDialogOpen() && SelectedProfiles.Count == 1;
     }
 
     private void EditProfileAction()
@@ -271,7 +273,7 @@ public class ProfilesViewModel : ViewModelBase, IProfileManager
 
     private bool ModifyProfile_CanExecute(object obj)
     {
-        return SelectedProfile is { IsDynamic: false };
+        return !DialogHelper.IsAnyDialogOpen() && SelectedProfile is { IsDynamic: false };
     }
 
     public ICommand CopyAsProfileCommand => new RelayCommand(_ => CopyAsProfileAction(), ModifyProfile_CanExecute);
@@ -289,7 +291,8 @@ public class ProfilesViewModel : ViewModelBase, IProfileManager
             .ShowDeleteProfileDialog(Application.Current.MainWindow, this, [.. SelectedProfiles.Cast<ProfileInfo>()]);
     }
 
-    public ICommand ImportProfilesCommand => new RelayCommand(_ => ImportProfilesAction());
+    public ICommand ImportProfilesCommand => new RelayCommand(_ => ImportProfilesAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private void ImportProfilesAction()
     {
