@@ -23,6 +23,8 @@ Release date: **xx.xx.2026**
 
 ## What's new?
 
+- New languages: Danish (`da-DK`), Finnish (`fi-FI`), Greek (`el-GR`), Indonesian (`id-ID`), Norwegian (`nb-NO`), Portuguese (Portugal) (`pt-PT`), Romanian (`ro-RO`), Slovak (`sk-SK`), Swedish (`sv-SE`), Turkish (`tr-TR`) and Vietnamese (`vi-VN`). [ba4cdd2](https://github.com/BornToBeRoot/NETworkManager/commit/ba4cdd29bae41306af667e55e242e2f25099bfd0)
+
 **Settings**
 
 - The backups of the settings are listed in the settings, where you can create a backup, restore one or delete them. See [Backups](../settings/settings.md#backups). [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
