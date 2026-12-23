@@ -9,6 +9,8 @@
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:network="clr-namespace:NETworkManager.Models.Network;assembly=NETworkManager.Core"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
+             xmlns:internalControls="clr-namespace:NETworkManager.Controls"
+             xmlns:utilities="clr-namespace:NETworkManager.Utilities;assembly=NETworkManager.Core"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:SNTPLookupViewModel}">
     <UserControl.Resources>
@@ -131,12 +133,81 @@
                        Visibility="{Binding Path=IsStatusMessageDisplayed, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
                        Margin="0,10,0,0" />
         </Grid>
-        <TextBlock Grid.Column="0" Grid.Row="2"
-                   Text="{x:Static Member=localization:Strings.Result}"
-                   Style="{StaticResource ResourceKey=HeaderTextBlock}" />
+        <!-- Header of the result: counters (once a query was started), last query and actions -->
+        <icons:ResultHeaderPanel Grid.Row="2" Margin="0,0,0,10">
+            <TextBlock icons:ResultHeaderPanel.Slot="Title"
+                       Style="{StaticResource HeaderTextBlock}"
+                       Text="{x:Static localization:Strings.Result}"
+                       Margin="0" />
+            <StackPanel icons:ResultHeaderPanel.Slot="Summary"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Center"
+                        Visibility="{Binding HasQuery, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                <Ellipse Style="{StaticResource StatusDot}"
+                         Tag="{x:Static utilities:StatusLevel.Success}"
+                         Margin="0,0,5,0" />
+                <TextBlock Style="{StaticResource DefaultTextBlock}"
+                           Foreground="{DynamicResource MahApps.Brushes.Gray5}">
+                    <TextBlock.Text>
+                        <MultiBinding StringFormat="{x:Static localization:Strings.XOfXAnswered}">
+                            <Binding Path="Results.Count" />
+                            <Binding Path="ServerCount" />
+                        </MultiBinding>
+                    </TextBlock.Text>
+                </TextBlock>
+                <TextBlock Text="·"
+                           Style="{StaticResource DefaultTextBlock}"
+                           Foreground="{DynamicResource MahApps.Brushes.Gray5}"
+                           Margin="6,0,6,0" />
+                <Ellipse Style="{StaticResource StatusDot}"
+                         Tag="{x:Static utilities:StatusLevel.Error}"
+                         Margin="0,0,5,0" />
+                <TextBlock Style="{StaticResource DefaultTextBlock}"
+                           Foreground="{DynamicResource MahApps.Brushes.Gray5}">
+                    <TextBlock.Text>
+                        <Binding Path="ErrorCount" StringFormat="{x:Static localization:Strings.XErrors}" />
+                    </TextBlock.Text>
+                </TextBlock>
+            </StackPanel>
+            <internalControls:RefreshStatusControl icons:ResultHeaderPanel.Slot="Fill"
+                                                   HorizontalAlignment="Right"
+                                                   LastRefreshTime="{Binding LastQueryTime}"
+                                                   LastRefreshFormat="{x:Static localization:Strings.LastQueryAtX}"
+                                                   IsRefreshing="{Binding IsRunning}" />
+            <StackPanel icons:ResultHeaderPanel.Slot="Tools"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Center">
+                <!-- Actions on the whole list (the row context menu has the actions on the selected rows) -->
+                <Button wpfHelpers:ContextMenuButtonHelper.OpenOnClick="True"
+                        Style="{StaticResource CleanButton}"
+                        ToolTip="{x:Static localization:Strings.Actions}"
+                        Margin="10,0,0,0">
+                    <Rectangle Style="{StaticResource ToolbarIconRectangle}">
+                        <Rectangle.OpacityMask>
+                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=EllipsisVertical}" />
+                        </Rectangle.OpacityMask>
+                    </Rectangle>
+                    <Button.ContextMenu>
+                        <ContextMenu Style="{StaticResource DefaultContextMenu}" MinWidth="150">
+                            <MenuItem Header="{x:Static localization:Strings.ExportDots}" Command="{Binding ExportCommand}">
+                                <MenuItem.Icon>
+                                    <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                                        <Rectangle.OpacityMask>
+                                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=FileOutput}" />
+                                        </Rectangle.OpacityMask>
+                                    </Rectangle>
+                                </MenuItem.Icon>
+                            </MenuItem>
+                        </ContextMenu>
+                    </Button.ContextMenu>
+                </Button>
+            </StackPanel>
+        </icons:ResultHeaderPanel>
         <icons:MultiSelectDataGrid x:Name="DataGridResults"
                                       Grid.Column="0" Grid.Row="3"
+                                      Style="{StaticResource ListDataGrid}"
                                       CanUserSortColumns="True"
+                                      VirtualizingPanel.ScrollUnit="Pixel"
                                       Sorting="DataGrid_OnSorting"
                                       ItemsSource="{Binding Path=ResultsView}"
                                       SelectedItem="{Binding Path=SelectedResult}"
@@ -144,6 +215,8 @@
                                       wpfHelpers:DataGridHelper.FillRemainingWidth="True">
             <icons:MultiSelectDataGrid.Resources>
                 <ContextMenu x:Key="RowContextMenu" DataContext="{Binding Data, Source={StaticResource BindingProxy}}" MinWidth="150">
+                    <internalControls:OpenInMenuItem Source="SNTPLookup" Target="{Binding SelectedResult.OpenInTarget}" />
+                    <Separator />
                     <MenuItem Header="{x:Static Member=localization:Strings.CopyDots}"
                               Style="{StaticResource ResourceKey=CopyMenuItem}">
                         <MenuItem Header="{x:Static Member=localization:Strings.Server}"
@@ -188,6 +261,29 @@
                     </MenuItem>
                 </ContextMenu>
                 <ContextMenu x:Key="MultiRowContextMenu" DataContext="{Binding Data, Source={StaticResource BindingProxy}}" MinWidth="150">
+                    <MenuItem Header="{x:Static Member=localization:Strings.CopyDots}"
+                              Style="{StaticResource ResourceKey=CopyMenuItem}">
+                        <MenuItem Header="{x:Static Member=localization:Strings.Server}"
+                                  Command="{Binding Path=CopySelectedResultsCommand}"
+                                  CommandParameter="Server"
+                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                        <MenuItem Header="{x:Static Member=localization:Strings.IPEndPoint}"
+                                  Command="{Binding Path=CopySelectedResultsCommand}"
+                                  CommandParameter="IPEndPoint"
+                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                        <MenuItem Header="{x:Static Member=localization:Strings.NetworkTime}"
+                                  Command="{Binding Path=CopySelectedResultsCommand}"
+                                  CommandParameter="NetworkTime"
+                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                        <MenuItem Header="{x:Static Member=localization:Strings.Offset}"
+                                  Command="{Binding Path=CopySelectedResultsCommand}"
+                                  CommandParameter="Offset"
+                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                        <MenuItem Header="{x:Static Member=localization:Strings.RoundTripDelay}"
+                                  Command="{Binding Path=CopySelectedResultsCommand}"
+                                  CommandParameter="RoundTripDelay"
+                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                    </MenuItem>
                     <MenuItem Header="{x:Static Member=localization:Strings.ExportDots}"
                               Command="{Binding Path=ExportCommand}">
                         <MenuItem.Icon>
@@ -203,7 +299,7 @@
             </icons:MultiSelectDataGrid.Resources>
             <icons:MultiSelectDataGrid.RowStyle>
                 <Style TargetType="{x:Type TypeName=DataGridRow}"
-                       BasedOn="{StaticResource ResourceKey=MahApps.Styles.DataGridRow}">
+                       BasedOn="{StaticResource ResourceKey=ListDataGridRow}">
                     <Setter Property="ContextMenu" Value="{StaticResource ResourceKey=MultiRowContextMenu}" />
                     <Style.Triggers>
                         <DataTrigger
@@ -224,22 +320,29 @@
                                     SortMemberPath="IPEndPoint"
                                     MinWidth="150" />
                 <DataGridTextColumn Header="{x:Static Member=localization:Strings.NetworkTime}"
+                                    HeaderStringFormat="{}{0} (UTC)"
                                     Binding="{Binding Path=(network:SNTPLookupInfo.DateTime).NetworkTime, Converter={StaticResource ResourceKey=DateTimeToStringConverter}}"
                                     SortMemberPath="DateTime.NetworkTime"
                                     MinWidth="180" />
                 <DataGridTextColumn Header="{x:Static Member=localization:Strings.LocalStartTime}"
+                                    HeaderStringFormat="{}{0} (UTC)"
                                     Binding="{Binding Path=(network:SNTPLookupInfo.DateTime).LocalStartTime, Converter={StaticResource ResourceKey=DateTimeToStringConverter}}"
                                     SortMemberPath="DateTime.LocalStartTime"
                                     MinWidth="180" />
                 <DataGridTextColumn Header="{x:Static Member=localization:Strings.LocalEndTime}"
+                                    HeaderStringFormat="{}{0} (UTC)"
                                     Binding="{Binding Path=(network:SNTPLookupInfo.DateTime).LocalEndTime, Converter={StaticResource ResourceKey=DateTimeToStringConverter}}"
                                     SortMemberPath="DateTime.LocalEndTime"
                                     MinWidth="180" />
                 <DataGridTextColumn Header="{x:Static Member=localization:Strings.Offset}"
+                                    HeaderStyle="{StaticResource ListDataGridNumberColumnHeader}"
+                                    ElementStyle="{StaticResource ListDataGridNumberTextBlock}"
                                     Binding="{Binding Path=(network:SNTPLookupInfo.DateTime).Offset, Converter={StaticResource ResourceKey=DoubleToSecondsStringConverter}}"
                                     SortMemberPath="DateTime.Offset"
                                     MinWidth="80" />
                 <DataGridTextColumn Header="{x:Static Member=localization:Strings.RoundTripDelay}"
+                                    HeaderStyle="{StaticResource ListDataGridNumberColumnHeader}"
+                                    ElementStyle="{StaticResource ListDataGridNumberTextBlock}"
                                     Binding="{Binding Path=(network:SNTPLookupInfo.DateTime).RoundTripDelay, Converter={StaticResource ResourceKey=DoubleToMillisecondsStringConverter}}"
                                     SortMemberPath="DateTime.RoundTripDelay"
                                     MinWidth="80" />

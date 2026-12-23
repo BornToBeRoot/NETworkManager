@@ -21,6 +21,15 @@ public class SNTPLookupInfoTests
     }
 
     [Fact]
+    public void OpenInTarget_HasHostnameAndIPAddress()
+    {
+        var target = Create("1.2.3.4").OpenInTarget;
+
+        Assert.Equal("pool.ntp.org", target.Hostname);
+        Assert.Equal("1.2.3.4", target.IPAddress);
+    }
+
+    [Fact]
     public void CompareIPEndPoints_SortsByAddressThenPort()
     {
         SNTPLookupInfo[] results = [Create("10.0.0.10"), Create("10.0.0.9", 124), Create("10.0.0.9")];

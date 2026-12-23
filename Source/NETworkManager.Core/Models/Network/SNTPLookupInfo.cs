@@ -46,6 +46,11 @@ public class SNTPLookupInfo
     public SNTPDateTime DateTime { get; }
 
     /// <summary>
+    ///     Server that can be opened in another tool ("Open in" context menu).
+    /// </summary>
+    public OpenInTarget OpenInTarget => OpenInTarget.FromHost(Server) with { IPAddress = IPAddress.ToString() };
+
+    /// <summary>
     ///     Compares the IP endpoints of two results: by IP address, then by port.
     /// </summary>
     /// <param name="x">First result.</param>

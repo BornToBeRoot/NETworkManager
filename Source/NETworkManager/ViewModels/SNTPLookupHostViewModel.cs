@@ -59,12 +59,6 @@ public class SNTPLookupHostViewModel : ViewModelBase
         [
             new DragablzTabItem(Strings.NewTab, new SNTPLookupView(tabId), tabId)
         ];
-
-        LoadSettings();
-    }
-
-    private void LoadSettings()
-    {
     }
 
     #endregion

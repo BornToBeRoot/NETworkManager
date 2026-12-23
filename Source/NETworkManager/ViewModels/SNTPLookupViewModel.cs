@@ -1,6 +1,7 @@
 ﻿using log4net;
 using MahApps.Metro.Controls;
 using NETworkManager.Controls;
+using NETworkManager.Converters;
 using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models.Export;
@@ -14,6 +15,7 @@ using System.Collections;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -75,6 +77,70 @@ public class SNTPLookupViewModel : ViewModelBase
     {
         get;
         set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets if a query was started in this tab (the counters are shown).
+    /// </summary>
+    public bool HasQuery
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets the number of servers of the query.
+    /// </summary>
+    public int ServerCount
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets the number of servers with an error.
+    /// </summary>
+    public int ErrorCount
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets the time of the last query.
+    /// </summary>
+    public DateTime? LastQueryTime
+    {
+        get;
+        private set
         {
             if (value == field)
                 return;
@@ -193,14 +259,7 @@ public class SNTPLookupViewModel : ViewModelBase
         ResultsView.SortDescriptions.Add(
             new SortDescription(nameof(SNTPLookupInfo.Server), ListSortDirection.Ascending));
 
-        LoadSettings();
-
         _isLoading = false;
-    }
-
-    private void LoadSettings()
-    {
-
     }
 
     #endregion
@@ -222,7 +281,37 @@ public class SNTPLookupViewModel : ViewModelBase
             Query();
     }
 
-    public ICommand ExportCommand => new RelayCommand(_ => ExportAction(), _ => !DialogHelper.IsAnyDialogOpen());
+    /// <summary>
+    /// Gets the command to copy a column of the selected results, one line per result (parameter: name of the column).
+    /// </summary>
+    public ICommand CopySelectedResultsCommand => new RelayCommand(CopySelectedResultsAction);
+
+    private void CopySelectedResultsAction(object parameter)
+    {
+        // Numbers like in the grid (with unit)
+        Func<SNTPLookupInfo, string> selector = parameter switch
+        {
+            "Server" => x => x.Server,
+            "IPEndPoint" => x => x.IPEndPoint,
+            "NetworkTime" => x => DateTimeHelper.DateTimeToFullDateTimeString(x.DateTime.NetworkTime),
+            "Offset" => x => Convert(new DoubleToSecondsStringConverter(), x.DateTime.Offset),
+            "RoundTripDelay" => x => Convert(new DoubleToMillisecondsStringConverter(), x.DateTime.RoundTripDelay),
+            _ => null
+        };
+
+        if (selector == null)
+            return;
+
+        ClipboardHelper.SetClipboard(string.Join(Environment.NewLine,
+            ResultsView.GetSelectedItemsInViewOrder<SNTPLookupInfo>(SelectedResults).Select(selector)));
+
+        static string Convert(IValueConverter converter, double value) =>
+            (string)converter.Convert(value, typeof(string), null, CultureInfo.CurrentCulture);
+    }
+
+    public ICommand ExportCommand => new RelayCommand(_ => ExportAction(), Export_CanExecute);
+
+    private bool Export_CanExecute(object parameter) => !DialogHelper.IsAnyDialogOpen() && !ResultsView.IsEmpty;
 
     private void ExportAction()
     {
@@ -243,6 +332,9 @@ public class SNTPLookupViewModel : ViewModelBase
 
         // Reset the latest results
         Results.Clear();
+        ErrorCount = 0;
+        ServerCount = SNTPServer.Servers.Count;
+        HasQuery = true;
 
         DragablzTabItem.SetTabHeader(_tabId, SNTPServer.Name);
 
@@ -399,7 +491,11 @@ public class SNTPLookupViewModel : ViewModelBase
                 : $"{e.Server} ({e.IPEndPoint}) ==> {message}";
 
         Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal,
-            new Action(() => AppendStatusMessage(message)));
+            new Action(() =>
+            {
+                ErrorCount++;
+                AppendStatusMessage(message);
+            }));
     }
 
     private void Lookup_LookupComplete(object sender, EventArgs e)
@@ -410,6 +506,7 @@ public class SNTPLookupViewModel : ViewModelBase
             if (IsCanceling)
                 AppendStatusMessage(Strings.CanceledByUserMessage, StatusLevel.None);
 
+            LastQueryTime = DateTime.Now;
             IsCanceling = false;
             IsRunning = false;
         }));
