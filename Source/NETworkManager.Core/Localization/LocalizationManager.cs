@@ -29,7 +29,8 @@ public class LocalizationManager
     /// <summary>
     ///     Create an instance and load the language based on the culture code.
     /// </summary>
-    /// <param name="cultureCode">Culture code (default is "en-US"). See also <see cref="LocalizationInfo.Code" />.</param>
+    /// <param name="cultureCode">Culture code, see also <see cref="LocalizationInfo.Code" />. If it is null or empty, the
+    ///     display language of Windows is detected. An unknown code falls back to English.</param>
     private LocalizationManager(string cultureCode)
     {
         Current = string.IsNullOrEmpty(cultureCode)
