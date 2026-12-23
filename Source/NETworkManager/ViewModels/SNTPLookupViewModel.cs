@@ -525,6 +525,10 @@ public class SNTPLookupViewModel : ViewModelBase
     {
         var newInput = NamedReferenceInput.ReplaceName(SNTPServer, oldName, newName);
 
+        // Another SNTP server, not used in this tab
+        if (newInput == SNTPServer)
+            return;
+
         _isLoading = true;
 
         SNTPServer = string.IsNullOrWhiteSpace(newInput)
