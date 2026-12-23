@@ -14,7 +14,8 @@ public class SNTPServersValidator : ValidationRule
 {
     public override ValidationResult Validate(object value, CultureInfo cultureInfo)
     {
-        return SNTPServer.TryResolveServers(value as string, SettingsManager.Current.SNTPLookup_SNTPServers, out _)
+        return SNTPServer.TryResolveServers(value as string, SettingsManager.Current.SNTPLookup_SNTPServers, out _,
+            out _)
             ? ValidationResult.ValidResult
             : new ValidationResult(false, Strings.EnterValidSNTPServersOrSNTPServerProfiles);
     }

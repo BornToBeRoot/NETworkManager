@@ -228,7 +228,7 @@ public class SNTPLookupSettingsViewModel : ViewModelBase
         var history = SettingsManager.Current.SNTPLookup_SNTPServerHistory;
         var entries = history.Select(x => NamedReferenceInput.ReplaceName(x, oldName, newName))
             .Where(x => !string.IsNullOrWhiteSpace(x) &&
-                        SNTPServer.FindByName(SettingsManager.Current.SNTPLookup_SNTPServers, x) == null)
+                        !SNTPServer.IsSingleName(x, SettingsManager.Current.SNTPLookup_SNTPServers))
             .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
 
         if (entries.SequenceEqual(history))

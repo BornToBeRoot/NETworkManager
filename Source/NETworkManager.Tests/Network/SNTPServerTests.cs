@@ -26,7 +26,8 @@ public class SNTPServerTests
         "10.0.0.1:123, 10.0.0.2:1123, TIME.cloudflare.com:123")]
     public void TryResolveServers_Valid(string input, string expected)
     {
-        Assert.True(SNTPServer.TryResolveServers(input, Profiles, out var servers));
+        Assert.True(SNTPServer.TryResolveServers(input, Profiles, out var servers, out var useWindows));
+        Assert.False(useWindows);
         Assert.Equal(expected, string.Join(", ", servers.Select(x => x.ToString())));
     }
 
@@ -38,7 +39,27 @@ public class SNTPServerTests
     [InlineData("Cloudflare; 10.0.0.1:99999")]
     public void TryResolveServers_Invalid(string input)
     {
-        Assert.False(SNTPServer.TryResolveServers(input, Profiles, out var servers));
+        Assert.False(SNTPServer.TryResolveServers(input, Profiles, out var servers, out _));
         Assert.Empty(servers);
+    }
+
+    [Theory]
+    [InlineData("[Windows NTP]", 0)]
+    [InlineData(" [windows ntp] ; Company", 2)]
+    public void TryResolveServers_WindowsNTPServer(string input, int expectedServers)
+    {
+        Assert.True(SNTPServer.TryResolveServers(input, Profiles, out var servers, out var useWindows));
+        Assert.True(useWindows);
+        Assert.Equal(expectedServers, servers.Count);
+    }
+
+    [Theory]
+    [InlineData("[Windows NTP]", true)]
+    [InlineData("company", true)]
+    [InlineData("10.0.0.1", false)]
+    [InlineData("[Windows NTP]; Company", false)]
+    public void IsSingleName(string input, bool expected)
+    {
+        Assert.Equal(expected, SNTPServer.IsSingleName(input, Profiles));
     }
 }

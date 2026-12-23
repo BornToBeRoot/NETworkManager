@@ -15,6 +15,28 @@ public static class SNTPServer
     public const int DefaultPort = 123;
 
     /// <summary>
+    ///     Name of the entry for the NTP servers of Windows (see <see cref="WindowsNTPServer" />), can be used like an
+    ///     SNTP server profile.
+    /// </summary>
+    public const string WindowsNTPServerName = "[Windows NTP]";
+
+    /// <summary>
+    ///     Checks if an input is only a name from the list: an SNTP server profile or the NTP servers of Windows.
+    /// </summary>
+    /// <param name="input">SNTP server input.</param>
+    /// <param name="profiles">SNTP server profiles.</param>
+    /// <returns>True if the input is a single name.</returns>
+    public static bool IsSingleName(string input, IEnumerable<ServerConnectionInfoProfile> profiles)
+    {
+        return IsWindowsNTPServer(input) || FindByName(profiles, input) != null;
+    }
+
+    private static bool IsWindowsNTPServer(string entry)
+    {
+        return string.Equals(entry?.Trim(), WindowsNTPServerName, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
     ///     Finds an SNTP server profile by its name (case-insensitive, leading / trailing spaces are ignored).
     /// </summary>
     /// <param name="profiles">SNTP server profiles.</param>
@@ -38,11 +60,16 @@ public static class SNTPServer
     /// <param name="input">SNTP server input.</param>
     /// <param name="profiles">SNTP server profiles that can be used by their name.</param>
     /// <param name="servers">SNTP servers (hostnames are not resolved).</param>
+    /// <param name="useWindowsNTPServer">
+    ///     The input contains <see cref="WindowsNTPServerName" />. Its servers are not part of <paramref name="servers" />,
+    ///     since getting them can take some seconds.
+    /// </param>
     /// <returns>True if the input is valid: every entry is an SNTP server profile or an SNTP server.</returns>
     public static bool TryResolveServers(string input, IEnumerable<ServerConnectionInfoProfile> profiles,
-        out List<ServerConnectionInfo> servers)
+        out List<ServerConnectionInfo> servers, out bool useWindowsNTPServer)
     {
         servers = [];
+        useWindowsNTPServer = false;
 
         if (string.IsNullOrWhiteSpace(input))
             return false;
@@ -52,7 +79,9 @@ public static class SNTPServer
 
         foreach (var entry in input.Split(NamedReferenceInput.EntrySeparator))
         {
-            if (FindByName(profileList, entry) is { } profile)
+            if (IsWindowsNTPServer(entry))
+                useWindowsNTPServer = true;
+            else if (FindByName(profileList, entry) is { } profile)
                 entries.AddRange(profile.Servers);
             else if (ServerConnectionInfo.TryParse(entry, out var server, DefaultPort, TransportProtocol.Udp))
                 entries.Add(server);
@@ -60,9 +89,19 @@ public static class SNTPServer
                 return false;
         }
 
-        servers = [.. entries.DistinctBy(x => (x.Server.Trim().ToLowerInvariant(), x.Port))];
+        servers = RemoveDuplicates(entries);
 
         return true;
+    }
+
+    /// <summary>
+    ///     Removes servers that are in the list more than once (same server and port).
+    /// </summary>
+    /// <param name="servers">SNTP servers.</param>
+    /// <returns>Every server only once.</returns>
+    public static List<ServerConnectionInfo> RemoveDuplicates(IEnumerable<ServerConnectionInfo> servers)
+    {
+        return [.. servers.DistinctBy(x => (x.Server.Trim().ToLowerInvariant(), x.Port))];
     }
 
     /// <summary>

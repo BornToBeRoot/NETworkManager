@@ -136,8 +136,8 @@ public sealed class InputSuggestions
     }
 
     /// <summary>
-    ///     Creates the list for the SNTP server of SNTP Lookup: the SNTP servers (sorted by name, with their servers) and
-    ///     the SNTP server history.
+    ///     Creates the list for the SNTP server of SNTP Lookup: the NTP servers of Windows (always first, not a stored
+    ///     profile), the SNTP servers (sorted by name, with their servers) and the SNTP server history.
     /// </summary>
     public static InputSuggestions ForSNTPLookupSNTPServers()
     {
@@ -145,7 +145,8 @@ public sealed class InputSuggestions
             () => SettingsManager.Current.SNTPLookup_SNTPServers
                 .OrderBy(x => x.Name, StringComparer.OrdinalIgnoreCase)
                 .Select(x => (x.Name, string.Join("; ", x.Servers.Select(server =>
-                    server.Port == SNTPServer.DefaultPort ? server.Server : server.ToString())))),
+                    server.Port == SNTPServer.DefaultPort ? server.Server : server.ToString()))))
+                .Prepend((SNTPServer.WindowsNTPServerName, null)),
             Strings.SNTPServers, SettingsManager.Current.SNTPLookup_SNTPServerHistory);
     }
 

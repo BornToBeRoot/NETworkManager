@@ -9920,6 +9920,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No NTP server was found for Windows: the Windows Time service has none configured or no domain controller was found..
+        /// </summary>
+        public static string NoWindowsNTPServerFoundMessage {
+            get {
+                return ResourceManager.GetString("NoWindowsNTPServerFoundMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Number of stored entries.
         /// </summary>
         public static string NumberOfStoredEntries {

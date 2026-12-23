@@ -272,7 +272,7 @@ public class SNTPLookupViewModel : ViewModelBase
 
         // The first SNTP server if the last used input is no longer valid
         SNTPServer = Models.Network.SNTPServer.TryResolveServers(sntpServer,
-            SettingsManager.Current.SNTPLookup_SNTPServers, out _)
+            SettingsManager.Current.SNTPLookup_SNTPServers, out _, out _)
             ? sntpServer
             : SettingsManager.Current.SNTPLookup_SNTPServers.FirstOrDefault()?.Name;
 
@@ -297,7 +297,7 @@ public class SNTPLookupViewModel : ViewModelBase
         _firstLoad = false;
 
         if (_startQuery)
-            Query();
+            _ = QueryAsync();
     }
 
     #endregion
@@ -316,7 +316,7 @@ public class SNTPLookupViewModel : ViewModelBase
         if (IsRunning)
             Cancel();
         else
-            Query();
+            _ = QueryAsync();
     }
 
     /// <summary>
@@ -360,14 +360,14 @@ public class SNTPLookupViewModel : ViewModelBase
 
     #region Methods
 
-    private void Query()
+    private async Task QueryAsync()
     {
         if (!Models.Network.SNTPServer.TryResolveServers(SNTPServer, SettingsManager.Current.SNTPLookup_SNTPServers,
-                out var servers))
+                out var servers, out var useWindowsNTPServer))
             return;
 
         // A single SNTP server name is already in the list
-        if (Models.Network.SNTPServer.FindByName(SettingsManager.Current.SNTPLookup_SNTPServers, SNTPServer) == null)
+        if (!Models.Network.SNTPServer.IsSingleName(SNTPServer, SettingsManager.Current.SNTPLookup_SNTPServers))
             ListHelper.Modify(SettingsManager.Current.SNTPLookup_SNTPServerHistory, SNTPServer.Trim(),
                 SettingsManager.Current.General_HistoryListEntries);
 
@@ -385,6 +385,38 @@ public class SNTPLookupViewModel : ViewModelBase
 
         DragablzTabItem.SetTabHeader(_tabId, SNTPServer);
 
+        _cancellationTokenSource?.Dispose();
+        _cancellationTokenSource = new CancellationTokenSource();
+        var cancellationToken = _cancellationTokenSource.Token;
+
+        if (useWindowsNTPServer)
+        {
+            try
+            {
+                // In the background, finding a domain controller can take some seconds
+                var windowsServers = await Task.Run(WindowsNTPServer.GetServers, cancellationToken)
+                    .WaitAsync(cancellationToken);
+
+                if (windowsServers.Count == 0)
+                    AppendStatusMessage(Strings.NoWindowsNTPServerFoundMessage);
+
+                servers = Models.Network.SNTPServer.RemoveDuplicates([.. windowsServers, .. servers]);
+            }
+            catch (OperationCanceledException)
+            {
+                EndQuery();
+                return;
+            }
+            catch (Exception ex)
+            {
+                Log.Error("Could not get the NTP servers of Windows", ex);
+
+                AppendStatusMessage(Strings.NoWindowsNTPServerFoundMessage);
+            }
+
+            ServerCount = servers.Count;
+        }
+
         SNTPLookupSettings settings = new(
             SettingsManager.Current.SNTPLookup_Timeout
         );
@@ -395,12 +427,19 @@ public class SNTPLookupViewModel : ViewModelBase
         lookup.LookupError += Lookup_LookupError;
         lookup.LookupComplete += Lookup_LookupComplete;
 
-        _cancellationTokenSource?.Dispose();
-        _cancellationTokenSource = new CancellationTokenSource();
-
         // The lookup reports its errors and always completes (IsRunning = false)
         _ = lookup.QueryAsync(servers, SettingsManager.Current.Network_ResolveHostnamePreferIPv4,
-            _cancellationTokenSource.Token);
+            cancellationToken);
+    }
+
+    private void EndQuery()
+    {
+        if (IsCanceling)
+            AppendStatusMessage(Strings.CanceledByUserMessage, StatusLevel.None);
+
+        LastQueryTime = DateTime.Now;
+        IsCanceling = false;
+        IsRunning = false;
     }
 
     private void Cancel()
@@ -571,15 +610,7 @@ public class SNTPLookupViewModel : ViewModelBase
     private void Lookup_LookupComplete(object sender, EventArgs e)
     {
         // After the results and errors, which are queued with the same priority
-        Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal, new Action(() =>
-        {
-            if (IsCanceling)
-                AppendStatusMessage(Strings.CanceledByUserMessage, StatusLevel.None);
-
-            LastQueryTime = DateTime.Now;
-            IsCanceling = false;
-            IsRunning = false;
-        }));
+        Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal, new Action(EndQuery));
     }
 
     #endregion
