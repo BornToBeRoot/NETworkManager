@@ -250,6 +250,14 @@
                                   Command="{Binding Path=CopyDataToClipboardCommand}"
                                   CommandParameter="{Binding Path=SelectedResult.IPEndPoint}"
                                   Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                        <MenuItem Header="{x:Static Member=localization:Strings.Offset}"
+                                  Command="{Binding Path=CopyDataToClipboardCommand}"
+                                  CommandParameter="{Binding Path=SelectedResult.DateTime.Offset, Converter={StaticResource ResourceKey=DoubleToSecondsStringConverter}}"
+                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                        <MenuItem Header="{x:Static Member=localization:Strings.RoundTripDelay}"
+                                  Command="{Binding Path=CopyDataToClipboardCommand}"
+                                  CommandParameter="{Binding Path=SelectedResult.DateTime.RoundTripDelay, Converter={StaticResource ResourceKey=DoubleToMillisecondsStringConverter}}"
+                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
                         <MenuItem Header="{x:Static Member=localization:Strings.NetworkTime}"
                                   Command="{Binding Path=CopySelectedResultsCommand}"
                                   CommandParameter="NetworkTime"
@@ -261,14 +269,6 @@
                         <MenuItem Header="{x:Static Member=localization:Strings.LocalEndTime}"
                                   Command="{Binding Path=CopySelectedResultsCommand}"
                                   CommandParameter="LocalEndTime"
-                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
-                        <MenuItem Header="{x:Static Member=localization:Strings.Offset}"
-                                  Command="{Binding Path=CopyDataToClipboardCommand}"
-                                  CommandParameter="{Binding Path=SelectedResult.DateTime.Offset, Converter={StaticResource ResourceKey=DoubleToSecondsStringConverter}}"
-                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
-                        <MenuItem Header="{x:Static Member=localization:Strings.RoundTripDelay}"
-                                  Command="{Binding Path=CopyDataToClipboardCommand}"
-                                  CommandParameter="{Binding Path=SelectedResult.DateTime.RoundTripDelay, Converter={StaticResource ResourceKey=DoubleToMillisecondsStringConverter}}"
                                   Style="{StaticResource ResourceKey=CopyMenuItem}" />
                     </MenuItem>
                     <MenuItem Header="{x:Static Member=localization:Strings.ExportDots}"
@@ -294,10 +294,6 @@
                                   Command="{Binding Path=CopySelectedResultsCommand}"
                                   CommandParameter="IPEndPoint"
                                   Style="{StaticResource ResourceKey=CopyMenuItem}" />
-                        <MenuItem Header="{x:Static Member=localization:Strings.NetworkTime}"
-                                  Command="{Binding Path=CopySelectedResultsCommand}"
-                                  CommandParameter="NetworkTime"
-                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
                         <MenuItem Header="{x:Static Member=localization:Strings.Offset}"
                                   Command="{Binding Path=CopySelectedResultsCommand}"
                                   CommandParameter="Offset"
@@ -305,6 +301,10 @@
                         <MenuItem Header="{x:Static Member=localization:Strings.RoundTripDelay}"
                                   Command="{Binding Path=CopySelectedResultsCommand}"
                                   CommandParameter="RoundTripDelay"
+                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                        <MenuItem Header="{x:Static Member=localization:Strings.NetworkTime}"
+                                  Command="{Binding Path=CopySelectedResultsCommand}"
+                                  CommandParameter="NetworkTime"
                                   Style="{StaticResource ResourceKey=CopyMenuItem}" />
                     </MenuItem>
                     <MenuItem Header="{x:Static Member=localization:Strings.ExportDots}"
@@ -342,6 +342,18 @@
                                     Binding="{Binding Path=(network:SNTPLookupInfo.IPEndPoint)}"
                                     SortMemberPath="IPEndPoint"
                                     MinWidth="150" />
+                <DataGridTextColumn Header="{x:Static Member=localization:Strings.Offset}"
+                                    HeaderStyle="{StaticResource ListDataGridNumberColumnHeader}"
+                                    ElementStyle="{StaticResource ListDataGridNumberTextBlock}"
+                                    Binding="{Binding Path=(network:SNTPLookupInfo.DateTime).Offset, Converter={StaticResource ResourceKey=DoubleToSecondsStringConverter}}"
+                                    SortMemberPath="DateTime.Offset"
+                                    MinWidth="80" />
+                <DataGridTextColumn Header="{x:Static Member=localization:Strings.RoundTripDelay}"
+                                    HeaderStyle="{StaticResource ListDataGridNumberColumnHeader}"
+                                    ElementStyle="{StaticResource ListDataGridNumberTextBlock}"
+                                    Binding="{Binding Path=(network:SNTPLookupInfo.DateTime).RoundTripDelay, Converter={StaticResource ResourceKey=DoubleToMillisecondsStringConverter}}"
+                                    SortMemberPath="DateTime.RoundTripDelay"
+                                    MinWidth="80" />
                 <DataGridTextColumn Header="{x:Static Member=localization:Strings.NetworkTime}"
                                     HeaderStringFormat="{Binding Data.TimeHeaderFormat, Source={StaticResource BindingProxy}}"
                                     SortMemberPath="DateTime.NetworkTime"
@@ -375,24 +387,6 @@
                         </MultiBinding>
                     </DataGridTextColumn.Binding>
                 </DataGridTextColumn>
-                <DataGridTextColumn Header="{x:Static Member=localization:Strings.Offset}"
-                                    HeaderStyle="{StaticResource ListDataGridNumberColumnHeader}"
-                                    ElementStyle="{StaticResource ListDataGridNumberTextBlock}"
-                                    Binding="{Binding Path=(network:SNTPLookupInfo.DateTime).Offset, Converter={StaticResource ResourceKey=DoubleToSecondsStringConverter}}"
-                                    SortMemberPath="DateTime.Offset"
-                                    MinWidth="80" />
-                <DataGridTextColumn Header="{x:Static Member=localization:Strings.RoundTripDelay}"
-                                    HeaderStyle="{StaticResource ListDataGridNumberColumnHeader}"
-                                    ElementStyle="{StaticResource ListDataGridNumberTextBlock}"
-                                    Binding="{Binding Path=(network:SNTPLookupInfo.DateTime).RoundTripDelay, Converter={StaticResource ResourceKey=DoubleToMillisecondsStringConverter}}"
-                                    SortMemberPath="DateTime.RoundTripDelay"
-                                    MinWidth="80" />
-                <!-- Empty column that fills the remaining width: a fill column before other columns can't be made
-                     narrower and flickers while they are resized, the last one would move its right aligned numbers to
-                     the edge of the window -->
-                <DataGridTextColumn wpfHelpers:DataGridHelper.IsFillColumn="True"
-                                    CanUserReorder="False" CanUserResize="False" CanUserSort="False"
-                                    IsReadOnly="True" MinWidth="0" />
             </icons:MultiSelectDataGrid.Columns>
         </icons:MultiSelectDataGrid>
     </Grid>
