@@ -352,7 +352,8 @@ public class SettingsSettingsViewModel : ViewModelBase
     /// <summary>
     /// Gets the command that resets the application settings to their default values.
     /// </summary>    
-    public ICommand ResetSettingsCommand => new RelayCommand(parameter => { _ = ResetSettingsAction(); });
+    public ICommand ResetSettingsCommand => new RelayCommand(parameter => { _ = ResetSettingsAction(); },
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     /// Resets the application settings to their default values.
@@ -431,7 +432,7 @@ public class SettingsSettingsViewModel : ViewModelBase
     ///     Gets the command that restores the selected backup.
     /// </summary>
     public ICommand RestoreBackupCommand => new RelayCommand(_ => { _ = RestoreBackupAction(); },
-        _ => SelectedBackup != null && SelectedBackups.Count == 1);
+        _ => !DialogHelper.IsAnyDialogOpen() && SelectedBackup != null && SelectedBackups.Count == 1);
 
     /// <summary>
     ///     Restores the selected backup (after a confirmation) and restarts the application.
@@ -472,7 +473,7 @@ public class SettingsSettingsViewModel : ViewModelBase
     ///     Gets the command that deletes the selected backups.
     /// </summary>
     public ICommand DeleteBackupCommand => new RelayCommand(_ => { _ = DeleteBackupAction(); },
-        _ => SelectedBackups.Count > 0);
+        _ => !DialogHelper.IsAnyDialogOpen() && SelectedBackups.Count > 0);
 
     /// <summary>
     ///     Deletes the selected backups (after a confirmation that lists them).

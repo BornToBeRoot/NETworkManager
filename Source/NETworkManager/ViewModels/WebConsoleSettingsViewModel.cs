@@ -142,7 +142,8 @@ public class WebConsoleSettingsViewModel : ViewModelBase
 
     #region ICommands & Actions
 
-    public ICommand DeleteBrowsingDataCommand => new RelayCommand(_ => DeleteBrowsingDataAction());
+    public ICommand DeleteBrowsingDataCommand => new RelayCommand(_ => DeleteBrowsingDataAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private void DeleteBrowsingDataAction()
     {

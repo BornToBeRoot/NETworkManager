@@ -98,14 +98,15 @@ public class SNTPLookupSettingsViewModel : ViewModelBase
 
     #region ICommand & Actions
 
-    public ICommand AddServerCommand => new RelayCommand(_ => AddServerAction());
+    public ICommand AddServerCommand => new RelayCommand(_ => AddServerAction(), _ => !DialogHelper.IsAnyDialogOpen());
 
     private void AddServerAction()
     {
         _ = AddServer();
     }
 
-    public ICommand EditServerCommand => new RelayCommand(_ => EditServerAction());
+    public ICommand EditServerCommand => new RelayCommand(_ => EditServerAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private void EditServerAction()
     {
@@ -116,7 +117,7 @@ public class SNTPLookupSettingsViewModel : ViewModelBase
 
     private bool DeleteServer_CanExecute(object obj)
     {
-        return SNTPServers.Cast<ServerConnectionInfoProfile>().Count() > 1;
+        return !DialogHelper.IsAnyDialogOpen() && SNTPServers.Cast<ServerConnectionInfoProfile>().Count() > 1;
     }
 
     private void DeleteServerAction()

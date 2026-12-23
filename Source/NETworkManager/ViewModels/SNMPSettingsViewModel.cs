@@ -120,21 +120,24 @@ public class SNMPSettingsViewModel : ViewModelBase
 
     #region ICommand & Actions
 
-    public ICommand AddOIDProfileCommand => new RelayCommand(_ => AddOIDProfileAction());
+    public ICommand AddOIDProfileCommand => new RelayCommand(_ => AddOIDProfileAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private void AddOIDProfileAction()
     {
         _ = AddOIDProfile();
     }
 
-    public ICommand EditOIDProfileCommand => new RelayCommand(_ => EditOIDProfileAction());
+    public ICommand EditOIDProfileCommand => new RelayCommand(_ => EditOIDProfileAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private void EditOIDProfileAction()
     {
         _ = EditOIDProfile();
     }
 
-    public ICommand DeleteOIDProfileCommand => new RelayCommand(_ => DeleteOIDProfileAction());
+    public ICommand DeleteOIDProfileCommand => new RelayCommand(_ => DeleteOIDProfileAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private void DeleteOIDProfileAction()
     {

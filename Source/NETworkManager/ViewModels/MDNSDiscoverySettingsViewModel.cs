@@ -84,7 +84,8 @@ public class MDNSDiscoverySettingsViewModel : ViewModelBase
 
     #region ICommand & Actions
 
-    public ICommand AddServiceTypeProfileCommand => new RelayCommand(_ => AddServiceTypeProfileAction());
+    public ICommand AddServiceTypeProfileCommand => new RelayCommand(_ => AddServiceTypeProfileAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private void AddServiceTypeProfileAction()
     {
@@ -99,7 +100,8 @@ public class MDNSDiscoverySettingsViewModel : ViewModelBase
     /// </summary>
     private bool EditServiceTypeProfile_CanExecute(object parameter)
     {
-        return SelectedServiceTypeProfile != null && SelectedServiceTypeProfiles.Count == 1;
+        return !DialogHelper.IsAnyDialogOpen() &&
+               SelectedServiceTypeProfile != null && SelectedServiceTypeProfiles.Count == 1;
     }
 
     private void EditServiceTypeProfileAction()
@@ -115,7 +117,7 @@ public class MDNSDiscoverySettingsViewModel : ViewModelBase
     /// </summary>
     private bool DeleteServiceTypeProfile_CanExecute(object parameter)
     {
-        return SelectedServiceTypeProfiles.Count > 0;
+        return !DialogHelper.IsAnyDialogOpen() && SelectedServiceTypeProfiles.Count > 0;
     }
 
     private void DeleteServiceTypeProfileAction()

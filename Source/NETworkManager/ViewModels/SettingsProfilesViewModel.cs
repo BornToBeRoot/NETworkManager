@@ -430,7 +430,8 @@ public class SettingsProfilesViewModel : ViewModelBase
         }
     }
 
-    public ICommand AddProfileFileCommand => new RelayCommand(async _ => await AddProfileFileAction().ConfigureAwait(false));
+    public ICommand AddProfileFileCommand => new RelayCommand(async _ => await AddProfileFileAction().ConfigureAwait(false),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private async Task AddProfileFileAction()
     {
@@ -476,7 +477,8 @@ public class SettingsProfilesViewModel : ViewModelBase
             EnableEncryptionAction();
     }
 
-    public ICommand EditProfileFileCommand => new RelayCommand(async _ => await EditProfileFileAction().ConfigureAwait(false));
+    public ICommand EditProfileFileCommand => new RelayCommand(async _ => await EditProfileFileAction().ConfigureAwait(false),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private async Task EditProfileFileAction()
     {
@@ -519,7 +521,7 @@ public class SettingsProfilesViewModel : ViewModelBase
 
     private bool DeleteProfileFile_CanExecute(object obj)
     {
-        return ProfileFiles.Cast<ProfileFileInfo>().Count() > 1;
+        return !DialogHelper.IsAnyDialogOpen() && ProfileFiles.Cast<ProfileFileInfo>().Count() > 1;
     }
 
     private async Task DeleteProfileFileAction()
@@ -542,7 +544,8 @@ public class SettingsProfilesViewModel : ViewModelBase
         SelectedProfileFile = ProfileFiles.Cast<ProfileFileInfo>().FirstOrDefault();
     }
 
-    public ICommand EnableEncryptionCommand => new RelayCommand(async _ => await EnableEncryptionAction().ConfigureAwait(false));
+    public ICommand EnableEncryptionCommand => new RelayCommand(async _ => await EnableEncryptionAction().ConfigureAwait(false),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private async Task EnableEncryptionAction()
     {
@@ -591,7 +594,8 @@ public class SettingsProfilesViewModel : ViewModelBase
             .FirstOrDefault(p => p.Name.Equals(profileFile.Name, StringComparison.OrdinalIgnoreCase));
     }
 
-    public ICommand ChangeMasterPasswordCommand => new RelayCommand(async _ => await ChangeMasterPasswordAction().ConfigureAwait(false));
+    public ICommand ChangeMasterPasswordCommand => new RelayCommand(async _ => await ChangeMasterPasswordAction().ConfigureAwait(false),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private async Task ChangeMasterPasswordAction()
     {
@@ -644,7 +648,8 @@ public class SettingsProfilesViewModel : ViewModelBase
             .FirstOrDefault(p => p.Name.Equals(profileName, StringComparison.OrdinalIgnoreCase));
     }
 
-    public ICommand DisableEncryptionCommand => new RelayCommand(async _ => await DisableEncryptionAction().ConfigureAwait(false));
+    public ICommand DisableEncryptionCommand => new RelayCommand(async _ => await DisableEncryptionAction().ConfigureAwait(false),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private async Task DisableEncryptionAction()
     {

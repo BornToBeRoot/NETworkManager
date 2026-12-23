@@ -1,4 +1,5 @@
 using MahApps.Metro.Controls;
+using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models.Network;
 using NETworkManager.Settings;
@@ -165,7 +166,8 @@ public class SettingsNetworkViewModel : ViewModelBase
 
     #region Commands
 
-    public ICommand EditCustomDNSServersCommand => new RelayCommand(_ => EditCustomDNSServersAction());
+    public ICommand EditCustomDNSServersCommand => new RelayCommand(_ => EditCustomDNSServersAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private void EditCustomDNSServersAction()
     {

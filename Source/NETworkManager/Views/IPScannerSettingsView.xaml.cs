@@ -17,6 +17,7 @@ public partial class IPScannerSettingsView
 
     private void DataGridRow_MouseDoubleClick(object sender, MouseButtonEventArgs e)
     {
-        _viewModel.EditCustomCommand();
+        if (_viewModel.EditCustomCommandCommand.CanExecute(null))
+            _viewModel.EditCustomCommandCommand.Execute(null);
     }
 }

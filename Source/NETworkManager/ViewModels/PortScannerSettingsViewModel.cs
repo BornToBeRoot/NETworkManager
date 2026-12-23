@@ -391,7 +391,8 @@ public class PortScannerSettingsViewModel : ViewModelBase
 
     #region ICommand & Actions
 
-    public ICommand AddPortProfileCommand => new RelayCommand(_ => AddPortProfileAction());
+    public ICommand AddPortProfileCommand => new RelayCommand(_ => AddPortProfileAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     private void AddPortProfileAction()
     {
@@ -409,7 +410,7 @@ public class PortScannerSettingsViewModel : ViewModelBase
     /// </summary>
     private bool EditPortProfile_CanExecute(object parameter)
     {
-        return SelectedPortProfile != null && SelectedPortProfiles.Count == 1;
+        return !DialogHelper.IsAnyDialogOpen() && SelectedPortProfile != null && SelectedPortProfiles.Count == 1;
     }
 
     /// <summary>
@@ -417,7 +418,7 @@ public class PortScannerSettingsViewModel : ViewModelBase
     /// </summary>
     private bool DeletePortProfile_CanExecute(object parameter)
     {
-        return SelectedPortProfiles.Count > 0;
+        return !DialogHelper.IsAnyDialogOpen() && SelectedPortProfiles.Count > 0;
     }
 
     private void EditPortProfileAction()

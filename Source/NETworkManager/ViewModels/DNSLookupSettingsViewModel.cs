@@ -334,7 +334,8 @@ public class DNSLookupSettingsViewModel : ViewModelBase
     /// <summary>
     /// Gets the command to add a DNS server.
     /// </summary>
-    public ICommand AddDNSServerCommand => new RelayCommand(_ => AddDNSServerAction());
+    public ICommand AddDNSServerCommand => new RelayCommand(_ => AddDNSServerAction(),
+        _ => !DialogHelper.IsAnyDialogOpen());
 
     /// <summary>
     /// Action to add a DNS server.
@@ -367,7 +368,7 @@ public class DNSLookupSettingsViewModel : ViewModelBase
     /// </summary>
     private bool DNSServerSelected_CanExecute(object parameter)
     {
-        return SelectedDNSServer != null;
+        return !DialogHelper.IsAnyDialogOpen() && SelectedDNSServer != null;
     }
 
     /// <summary>
