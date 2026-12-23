@@ -6,6 +6,7 @@ using NETworkManager.Settings;
 using NETworkManager.Utilities;
 using NETworkManager.Utilities.WPF;
 using NETworkManager.Views;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
@@ -105,8 +106,13 @@ public class SNTPLookupSettingsViewModel : ViewModelBase
         _ = AddServer();
     }
 
-    public ICommand EditServerCommand => new RelayCommand(_ => EditServerAction(),
-        _ => !DialogHelper.IsAnyDialogOpen());
+    public ICommand EditServerCommand => new RelayCommand(_ => EditServerAction(), EditServer_CanExecute);
+
+    // Also with F2 while no server is selected
+    private bool EditServer_CanExecute(object obj)
+    {
+        return !DialogHelper.IsAnyDialogOpen() && SelectedSNTPServer != null;
+    }
 
     private void EditServerAction()
     {
@@ -117,7 +123,9 @@ public class SNTPLookupSettingsViewModel : ViewModelBase
 
     private bool DeleteServer_CanExecute(object obj)
     {
-        return !DialogHelper.IsAnyDialogOpen() && SNTPServers.Cast<ServerConnectionInfoProfile>().Count() > 1;
+        // At least one server must exist
+        return !DialogHelper.IsAnyDialogOpen() && SelectedSNTPServer != null &&
+               SettingsManager.Current.SNTPLookup_SNTPServers.Count > 1;
     }
 
     private void DeleteServerAction()
@@ -157,19 +165,31 @@ public class SNTPLookupSettingsViewModel : ViewModelBase
     {
         var childWindow = new ServerConnectionInfoProfileChildWindow();
 
+        var sntpServer = SelectedSNTPServer;
+
         var childWindowViewModel = new ServerConnectionInfoProfileViewModel(instance =>
         {
             childWindow.IsOpen = false;
 
-            SettingsManager.Current.SNTPLookup_SNTPServers.Remove(SelectedSNTPServer);
-            SettingsManager.Current.SNTPLookup_SNTPServers.Add(
-                new ServerConnectionInfoProfile(instance.Name, [.. instance.Servers]));
+            var editedSNTPServer = new ServerConnectionInfoProfile(instance.Name, [.. instance.Servers]);
+
+            // Before the list is changed (open tabs may select another server while it is removed)
+            var isLastSelected = SettingsManager.Current.SNTPLookup_SelectedSNTPServer?.Name == sntpServer.Name;
+
+            SettingsManager.Current.SNTPLookup_SNTPServers.Remove(sntpServer);
+            SettingsManager.Current.SNTPLookup_SNTPServers.Add(editedSNTPServer);
+
+            // The last selected server (new tabs) follows a rename
+            if (isLastSelected)
+                SettingsManager.Current.SNTPLookup_SelectedSNTPServer = editedSNTPServer;
+
+            SelectedSNTPServer = editedSNTPServer;
         }, _ =>
         {
             childWindow.IsOpen = false;
         },
         (ServerInfoProfileNames, true, false),
-            _profileDialogDefaultValues, SelectedSNTPServer);
+            _profileDialogDefaultValues, sntpServer);
 
         childWindow.Title = Strings.EditSNTPServer;
 
@@ -180,16 +200,19 @@ public class SNTPLookupSettingsViewModel : ViewModelBase
 
     private async Task DeleteServer()
     {
+        var sntpServer = SelectedSNTPServer;
+
         var result = await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow,
             Strings.DeleteSNTPServer,
-            Strings.DeleteSNTPServerMessage,
+            Strings.DeleteSNTPServerMessage + Environment.NewLine + Environment.NewLine +
+            DialogHelper.FormatItemList([sntpServer.Name]),
             ChildWindowIcon.Info,
             Strings.Delete);
 
         if (!result)
             return;
 
-        SettingsManager.Current.SNTPLookup_SNTPServers.Remove(SelectedSNTPServer);
+        SettingsManager.Current.SNTPLookup_SNTPServers.Remove(sntpServer);
     }
 
     #endregion
