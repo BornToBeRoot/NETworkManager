@@ -197,6 +197,15 @@ public sealed partial class MainWindow : INotifyPropertyChanged
     private bool _isClosing;
     private bool _isConfirmingClose;
 
+    // Kept in a field: RequerySuggested only has a weak reference
+    private readonly EventHandler _requerySuggested;
+
+    /// <summary>
+    ///     Gets whether a dialog is open in any window, also in a dragged-out tab window: the title bar is disabled, e.g.
+    ///     another profile file can't be selected while a profile is added. Evaluated together with the commands.
+    /// </summary>
+    public bool IsDialogOpen => DialogHelper.IsAnyDialogOpen();
+
     public bool ApplicationViewIsExpanded
     {
         get;
@@ -485,6 +494,9 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
         InitializeComponent();
         DataContext = this;
+
+        _requerySuggested = (_, _) => OnPropertyChanged(nameof(IsDialogOpen));
+        CommandManager.RequerySuggested += _requerySuggested;
 
         // Position, size and state of the window from the settings file. Without one (e.g. first start or the saved
         // position is not on the screens any more), the window opens centered with the default size.

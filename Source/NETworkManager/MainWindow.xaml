@@ -91,7 +91,7 @@
         </mah:WindowCommands>
     </mah:MetroWindow.LeftWindowCommands>
     <mah:MetroWindow.RightWindowCommands>
-        <mah:WindowCommands ShowSeparators="False" IsEnabled="{Binding Path=IsAnyDialogOpen, RelativeSource={RelativeSource AncestorType={x:Type mah:MetroWindow}}, Converter={StaticResource ResourceKey=BooleanReverseConverter}}">
+        <mah:WindowCommands ShowSeparators="False" IsEnabled="{Binding Path=IsDialogOpen, Converter={StaticResource ResourceKey=BooleanReverseConverter}}">
             <!-- Status labels (TitleBarBadgeButton): the text only if the window is wide enough, so the run command keeps
                  its full width (narrower: only the icon, the tooltip has the details) -->
             <Button Style="{StaticResource ResourceKey=TitleBarBadgeButton}"
