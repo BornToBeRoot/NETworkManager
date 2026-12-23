@@ -53,7 +53,11 @@ public class SNTPLookupSettingsViewModel : ViewModelBase
     } = new();
 
     private List<string> ServerInfoProfileNames =>
-        SettingsManager.Current.SNTPLookup_SNTPServers.Select(x => x.Name).ToList();
+    [
+        // Also the NTP servers of Windows - names are used in the SNTP server input, they must be unique
+        .. SettingsManager.Current.SNTPLookup_SNTPServers.Select(x => x.Name),
+        SNTPServer.WindowsNTPServerName
+    ];
 
     public int Timeout
     {
