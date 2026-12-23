@@ -1,6 +1,9 @@
 using System;
 using System.Globalization;
+using System.IO;
+using System.IO.Packaging;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using NETworkManager.Localization;
 using NETworkManager.Localization.Resources;
 using Xunit;
@@ -11,9 +14,9 @@ public class LocalizationManagerTests
 {
     static LocalizationManagerTests()
     {
-        // The flags have pack URIs, the scheme is only known once WPF is loaded
-        if (!UriParser.IsKnownScheme("pack"))
-            UriParser.Register(new GenericUriParser(GenericUriParserOptions.GenericAuthority), "pack", -1);
+        // The flags have pack URIs, PackUriHelper registers the scheme (not registered here, WPF could do it at the
+        // same time in another test)
+        RuntimeHelpers.RunClassConstructor(typeof(PackUriHelper).TypeHandle);
     }
 
     [Fact]
@@ -27,6 +30,21 @@ public class LocalizationManagerTests
                            Strings.ResourceManager.GetResourceSet(new CultureInfo(code), true, false) == null);
 
         Assert.Empty(missing);
+    }
+
+    [Fact]
+    public void HasNoTranslationWithoutALanguage()
+    {
+        // Every translation file is built into a folder with the culture of its file name (e.g. "tr_TR" for a file with a
+        // wrong name, which is never used, or a language that is missing in the list)
+        var fileName = $"{typeof(Strings).Assembly.GetName().Name}.resources.dll";
+
+        var unknown = Directory.GetDirectories(AppContext.BaseDirectory)
+            .Where(folder => File.Exists(Path.Combine(folder, fileName)))
+            .Select(Path.GetFileName)
+            .Except(LocalizationManager.List.Select(x => x.Code));
+
+        Assert.Empty(unknown);
     }
 
     [Theory]
