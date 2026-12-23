@@ -8,9 +8,9 @@ keywords: [NETworkManager, SNTP lookup, NTP, time server, time synchronization, 
 
 With **SNTP Lookup** you can query one or more SNTP servers to get the current network time and view the offset to the local clock.
 
-Enter one or more servers, separated by `;`: the name of an [SNTP server](#sntp-servers) profile, an IP address or a hostname, optionally with a port (e.g. `Cloudflare; 10.0.0.1; ntp.example.com:1123`). Without a port, `123` is used. **Cancel** or `Esc` stops a running query.
+Enter one or more servers, separated by `;`: the name of an [SNTP server](#sntp-servers) profile, an IP address or a hostname, optionally with a port (e.g. `Cloudflare; 10.0.0.1; ntp.example.com:1123`). Without a port, `123` is used. `[Windows NTP]` uses the time source of Windows: the configured NTP servers, or a domain controller if the computer gets its time from the domain. **Cancel** or `Esc` stops a running query.
 
-The **Offset** (seconds) is the time of the server minus the local time, like in NTP tools (e.g. `w32tm /stripchart`): positive if the local clock is behind, negative if it is ahead. The times are shown in UTC.
+The **Offset** (seconds) is the time of the server minus the local time, like in NTP tools (e.g. `w32tm /stripchart`): positive if the local clock is behind, negative if it is ahead. The times are shown in UTC, or in [local time](#show-times-in-local-time-instead-of-utc).
 
 :::info
 
@@ -70,6 +70,14 @@ Timeout in milliseconds after which the SNTP request is canceled. Resolving the 
 **Type:** `Integer` [Min `100`, Max `15000`]
 
 **Default:** `4000`
+
+### Show times in local time (instead of UTC)
+
+Show the times in the time zone of the computer. The column headers show the difference to UTC (e.g. `UTC+01:00`). The export is always in UTC.
+
+**Type:** `Boolean`
+
+**Default:** `Disabled`
 
 ## Troubleshooting and limits
 

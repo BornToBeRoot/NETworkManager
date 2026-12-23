@@ -4443,6 +4443,19 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     }
 
+    public bool SNTPLookup_ShowLocalTime
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.SNTPLookup_ShowLocalTime;
+
     public int SNTPLookup_Timeout
     {
         get;

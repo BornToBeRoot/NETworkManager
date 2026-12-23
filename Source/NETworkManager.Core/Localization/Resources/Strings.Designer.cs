@@ -14384,6 +14384,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Show times in local time (instead of UTC).
+        /// </summary>
+        public static string ShowTimesInLocalTime {
+            get {
+                return ResourceManager.GetString("ShowTimesInLocalTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Show unreachable IP addresses and ports.
         /// </summary>
         public static string ShowUnreachableIPAddressesAndPorts {

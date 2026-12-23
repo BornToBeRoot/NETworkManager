@@ -18,6 +18,16 @@ public static class DateTimeHelper
     }
 
     /// <summary>
+    ///     Gets the label of an offset to UTC, e.g. "UTC", "UTC+01:00" or "UTC-03:30".
+    /// </summary>
+    /// <param name="offset">Offset to UTC.</param>
+    /// <returns>Label of the offset.</returns>
+    public static string GetUtcOffsetLabel(TimeSpan offset)
+    {
+        return offset == TimeSpan.Zero ? "UTC" : $"UTC{(offset < TimeSpan.Zero ? "-" : "+")}{offset:hh\\:mm}";
+    }
+
+    /// <summary>
     ///     Convert a DateTime to a string with the format "HH:mm:ss".
     /// </summary>
     /// <param name="dateTime">DateTime to convert.</param>

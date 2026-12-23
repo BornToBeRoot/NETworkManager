@@ -103,6 +103,17 @@ public class SNTPLookupViewModel : ViewModelBase
     }
 
     /// <summary>
+    /// Gets if the times are shown in local time instead of UTC (setting).
+    /// </summary>
+    public bool ShowLocalTime => SettingsManager.Current.SNTPLookup_ShowLocalTime;
+
+    /// <summary>
+    /// Gets the format of the headers of the time columns, e.g. "{0} (UTC)" or "{0} (UTC+01:00)".
+    /// </summary>
+    public string TimeHeaderFormat => "{0} (" + DateTimeHelper.GetUtcOffsetLabel(
+        ShowLocalTime ? TimeZoneInfo.Local.GetUtcOffset(DateTime.UtcNow) : TimeSpan.Zero) + ")";
+
+    /// <summary>
     /// Gets if a query was started in this tab (the counters are shown).
     /// </summary>
     public bool HasQuery
@@ -279,6 +290,9 @@ public class SNTPLookupViewModel : ViewModelBase
         // Follow a rename of an SNTP server in the settings
         SettingsManager.Current.SNTPLookup_SNTPServers.CollectionChanged += SNTPServers_CollectionChanged;
 
+        // Show the times in local time / UTC
+        SettingsManager.Current.PropertyChanged += SettingsManager_PropertyChanged;
+
         ResultsView = CollectionViewSource.GetDefaultView(Results);
         ResultsView.SortDescriptions.Add(
             new SortDescription(nameof(SNTPLookupInfo.Server), ListSortDirection.Ascending));
@@ -326,12 +340,14 @@ public class SNTPLookupViewModel : ViewModelBase
 
     private void CopySelectedResultsAction(object parameter)
     {
-        // Numbers like in the grid (with unit)
+        // Like in the grid (times in UTC or local time, numbers with unit)
         Func<SNTPLookupInfo, string> selector = parameter switch
         {
             "Server" => x => x.Server,
             "IPEndPoint" => x => x.IPEndPoint,
-            "NetworkTime" => x => DateTimeHelper.DateTimeToFullDateTimeString(x.DateTime.NetworkTime),
+            "NetworkTime" => x => FormatTime(x.DateTime.NetworkTime),
+            "LocalStartTime" => x => FormatTime(x.DateTime.LocalStartTime),
+            "LocalEndTime" => x => FormatTime(x.DateTime.LocalEndTime),
             "Offset" => x => Convert(new DoubleToSecondsStringConverter(), x.DateTime.Offset),
             "RoundTripDelay" => x => Convert(new DoubleToMillisecondsStringConverter(), x.DateTime.RoundTripDelay),
             _ => null
@@ -342,6 +358,9 @@ public class SNTPLookupViewModel : ViewModelBase
 
         ClipboardHelper.SetClipboard(string.Join(Environment.NewLine,
             ResultsView.GetSelectedItemsInViewOrder<SNTPLookupInfo>(SelectedResults).Select(selector)));
+
+        string FormatTime(DateTime time) =>
+            DateTimeHelper.DateTimeToFullDateTimeString(ShowLocalTime ? time.ToLocalTime() : time);
 
         static string Convert(IValueConverter converter, double value) =>
             (string)converter.Convert(value, typeof(string), null, CultureInfo.CurrentCulture);
@@ -382,6 +401,9 @@ public class SNTPLookupViewModel : ViewModelBase
         ErrorCount = 0;
         ServerCount = servers.Count;
         HasQuery = true;
+
+        // The offset to UTC may have changed (daylight saving time)
+        OnPropertyChanged(nameof(TimeHeaderFormat));
 
         DragablzTabItem.SetTabHeader(_tabId, SNTPServer);
 
@@ -517,6 +539,7 @@ public class SNTPLookupViewModel : ViewModelBase
             Cancel();
 
         SettingsManager.Current.SNTPLookup_SNTPServers.CollectionChanged -= SNTPServers_CollectionChanged;
+        SettingsManager.Current.PropertyChanged -= SettingsManager_PropertyChanged;
 
         ConfigurationManager.Current.SNTPLookupTabCount--;
     }
@@ -524,6 +547,15 @@ public class SNTPLookupViewModel : ViewModelBase
     #endregion
 
     #region Events
+
+    private void SettingsManager_PropertyChanged(object sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName != nameof(SettingsInfo.SNTPLookup_ShowLocalTime))
+            return;
+
+        OnPropertyChanged(nameof(ShowLocalTime));
+        OnPropertyChanged(nameof(TimeHeaderFormat));
+    }
 
     /// <summary>
     /// An SNTP server was edited in the settings (removed and added again): a new name is replaced in the input. A

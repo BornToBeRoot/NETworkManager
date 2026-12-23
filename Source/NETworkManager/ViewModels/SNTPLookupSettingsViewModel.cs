@@ -71,6 +71,22 @@ public class SNTPLookupSettingsViewModel : ViewModelBase
         }
     }
 
+    public bool ShowLocalTime
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            if (!_isLoading)
+                SettingsManager.Current.SNTPLookup_ShowLocalTime = value;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
     #endregion
 
     #region Constructor, load settings
@@ -93,6 +109,7 @@ public class SNTPLookupSettingsViewModel : ViewModelBase
     private void LoadSettings()
     {
         Timeout = SettingsManager.Current.SNTPLookup_Timeout;
+        ShowLocalTime = SettingsManager.Current.SNTPLookup_ShowLocalTime;
     }
 
     #endregion

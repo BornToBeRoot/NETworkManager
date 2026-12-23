@@ -5831,4 +5831,7 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
   <data name="NoWindowsNTPServerFoundMessage" xml:space="preserve">
     <value>No NTP server was found for Windows: the Windows Time service has none configured or no domain controller was found.</value>
   </data>
+  <data name="ShowTimesInLocalTime" xml:space="preserve">
+    <value>Show times in local time (instead of UTC)</value>
+  </data>
 </root>
