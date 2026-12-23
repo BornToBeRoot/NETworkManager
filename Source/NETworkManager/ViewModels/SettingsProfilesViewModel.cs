@@ -246,7 +246,16 @@ public class SettingsProfilesViewModel : ViewModelBase
     /// <summary>
     /// Gets the command that initiates the action to change the location.
     /// </summary>    
-    public ICommand ChangeLocationCommand => new RelayCommand(parameter => { _ = ChangeLocationAction(); });
+    public ICommand ChangeLocationCommand => new RelayCommand(parameter => { _ = ChangeLocationAction(); },
+        ChangeLocation_CanExecute);
+
+    /// <summary>
+    /// The location is checked before the dialog is opened (can take some seconds, e.g. a network share).
+    /// </summary>
+    private bool ChangeLocation_CanExecute(object parameter)
+    {
+        return !DialogHelper.IsAnyDialogOpen() && !IsChangingLocation;
+    }
 
     /// <summary>
     /// Prompts the user to confirm and then changes the location of the profiles folder.
@@ -287,7 +296,8 @@ public class SettingsProfilesViewModel : ViewModelBase
     /// <summary>
     /// Gets the command that restores the default location.
     /// </summary>    
-    public ICommand RestoreDefaultLocationCommand => new RelayCommand(parameter => { _ = RestoreDefaultLocationActionAsync(); });
+    public ICommand RestoreDefaultLocationCommand => new RelayCommand(parameter => { _ = RestoreDefaultLocationActionAsync(); },
+        ChangeLocation_CanExecute);
 
     /// <summary>
     /// Restores the profiles folder location to the default path after obtaining user confirmation.
