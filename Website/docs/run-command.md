@@ -47,12 +47,13 @@ The input is validated like the input field of the feature (e.g. a valid host or
 | [`ipgeolocation`](./application/ip-geolocation.md#run-command)       | `geo`              | `<host>`                            | `geo 1.1.1.1`                            |
 | [`lldpcdpcapture`](./application/lldp-cdp-capture.md#run-command)    | `lldp`, `cdp`      |                                     | `lldp`                                   |
 | [`mdnsdiscovery`](./application/mdns-discovery.md#run-command)       | `mdns`, `dnssd`    | `<service types\|profiles\|*> [duration]` | `mdns printers;_ssh._tcp 30`        |
+| [`sntplookup`](./application/sntp-lookup.md#run-command)           | `sntp`, `ntp`      | `<servers>`                         | `sntp time.cloudflare.com`              |
 | [`wakeonlan`](./application/wake-on-lan.md#run-command)              | `wol`              | `<MAC address> [broadcast]`         | `wol 00:11:22:33:44:55 192.168.1.255`    |
 | [`subnetcalculator`](./application/subnet-calculator.md#run-command) | `subnet`, `ipcalc` | `<subnet> [new mask \| subnet 2]`   | `subnet 10.0.0.0/16 /24`                 |
 | [`lookup`](./application/lookup.md#run-command)                      |                    | `<oui\|port> <query>`               | `lookup port 22; 443; ssh`               |
 | `settings`                                                           |                    |                                     | `settings`                               |
 
-The arguments, examples and the behavior of each command (e.g. the connect dialog of the remote tools, `Shift+Enter`) are described in the **Run command** section of the feature, linked in the table. All features that accept a target also accept a profile (`@profile`), except the Subnet Calculator, Lookup and mDNS Discovery tools, which have no profiles. **Network Interface** accepts no target, but a profile. The other features (e.g. `firewall`, `listeners`) can be opened with their name. Features that are hidden in [Settings > General](./settings/general.md) are not available.
+The arguments, examples and the behavior of each command (e.g. the connect dialog of the remote tools, `Shift+Enter`) are described in the **Run command** section of the feature, linked in the table. All features that accept a target also accept a profile (`@profile`), except the Subnet Calculator, Lookup, mDNS Discovery and SNTP Lookup tools, which have no profiles. **Network Interface** accepts no target, but a profile. The other features (e.g. `firewall`, `listeners`) can be opened with their name. Features that are hidden in [Settings > General](./settings/general.md) are not available.
 
 ## Target without a command
 
