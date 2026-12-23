@@ -1,7 +1,10 @@
 ﻿using System;
-using System.Windows;
+using System.Collections.Generic;
+using System.ComponentModel;
 using System.Windows.Controls;
+using System.Windows.Data;
 using NETworkManager.Controls;
+using NETworkManager.Models.Network;
 using NETworkManager.ViewModels;
 
 namespace NETworkManager.Views;
@@ -35,4 +38,31 @@ public partial class SNTPLookupView : IDragablzTabItem
         _viewModel.OnClose();
     }
 
+    private void DataGrid_OnSorting(object sender, DataGridSortingEventArgs e)
+    {
+        var column = e.Column;
+
+        if (column.SortMemberPath != nameof(SNTPLookupInfo.IPEndPoint))
+            return;
+
+        // Prevent the built-in sort from sorting
+        e.Handled = true;
+
+        // Get the direction
+        var direction = column.SortDirection == ListSortDirection.Ascending
+            ? ListSortDirection.Descending
+            : ListSortDirection.Ascending;
+
+        // Update the sort direction (the built-in sort resets the other columns)
+        foreach (var otherColumn in ((DataGrid)sender).Columns)
+            otherColumn.SortDirection = null;
+
+        column.SortDirection = direction;
+
+        // Sort the view by the IP address, not by its text
+        ((ListCollectionView)_viewModel.ResultsView).CustomSort = Comparer<SNTPLookupInfo>.Create((x, y) =>
+            direction == ListSortDirection.Ascending
+                ? SNTPLookupInfo.CompareIPEndPoints(x, y)
+                : SNTPLookupInfo.CompareIPEndPoints(y, x));
+    }
 }

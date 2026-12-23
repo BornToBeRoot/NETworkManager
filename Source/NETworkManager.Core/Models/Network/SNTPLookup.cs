@@ -175,13 +175,13 @@ public sealed class SNTPLookup
                 ipAddress = dnsResult.Value;
             }
 
-            ipEndPoint = $"{ipAddress}:{server.Port}";
+            var endPoint = new IPEndPoint(ipAddress, server.Port);
+            ipEndPoint = endPoint.ToString();
 
-            var (answer, localStartTime, localEndTime) =
-                await RequestAsync(new IPEndPoint(ipAddress, server.Port), cancellationToken);
+            var (answer, localStartTime, localEndTime) = await RequestAsync(endPoint, cancellationToken);
 
             if (TryParseAnswer(answer, localStartTime, localEndTime, out var dateTime))
-                OnResultReceived(new SNTPLookupResultArgs(new SNTPLookupInfo(host, ipEndPoint, dateTime)));
+                OnResultReceived(new SNTPLookupResultArgs(new SNTPLookupInfo(host, ipAddress, server.Port, dateTime)));
             else
                 OnLookupError(new SNTPLookupErrorArgs(host, ipEndPoint, SNTPLookupError.InvalidAnswer));
         }

@@ -322,7 +322,7 @@ public class ExportManagerToolTests
     {
         var files = ExportAll((f, t) => ExportManager.Export(f, t,
         [
-            new SNTPLookupInfo("pool.ntp.org", "1.2.3.4:123",
+            new SNTPLookupInfo("pool.ntp.org", System.Net.IPAddress.Parse("1.2.3.4"), 123,
                 new SNTPDateTime
                 {
                     LocalStartTime = Time, NetworkTime = Time.AddMilliseconds(5), LocalEndTime = Time.AddMilliseconds(10),
@@ -331,6 +331,7 @@ public class ExportManagerToolTests
         ]));
 
         AssertConsistent(files, "Server,IPEndPoint,NetworkTime,LocalStartTime,LocalEndTime,Offset,RoundTripDelay");
+        Assert.Equal("1.2.3.4:123", files.CsvValue("IPEndPoint"));
         Assert.Equal("2026-11-08 10:15:30.128", files.CsvValue("NetworkTime"));
 
         // Numbers without unit (s / ms), decimal point
