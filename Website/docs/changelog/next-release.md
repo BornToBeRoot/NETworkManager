@@ -21,6 +21,10 @@ Release date: **xx.xx.2026**
 
 - Settings of versions older than `2026.12.18.0` can't be upgraded any more: at the start you can reset them (a backup is kept) or close the application without changing them. To keep them, update to `2026.12.18.0` first and start it once. If the setup of a newer version is already installed (the setup can't downgrade), start the [archive version of 2026.12.18.0](https://github.com/BornToBeRoot/NETworkManager/releases/tag/2026.12.18.0) once instead, it uses the same settings. Settings in the old `XML` format (before `2026.2.22.0`) are no longer converted. [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
 
+**SNTP Lookup**
+
+- The endpoint of IPv6 servers has brackets (`[2001:db8::1]:123`), also `IPEndPoint` in the export. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
+
 ## What's new?
 
 - New languages: Danish (`da-DK`), Finnish (`fi-FI`), Greek (`el-GR`), Indonesian (`id-ID`), Norwegian (`nb-NO`), Portuguese (Portugal) (`pt-PT`), Romanian (`ro-RO`), Slovak (`sk-SK`), Swedish (`sv-SE`), Turkish (`tr-TR`) and Vietnamese (`vi-VN`). [ba4cdd2](https://github.com/BornToBeRoot/NETworkManager/commit/ba4cdd29bae41306af667e55e242e2f25099bfd0)
@@ -29,12 +33,22 @@ Release date: **xx.xx.2026**
 
 - The backups of the settings are listed in the settings, where you can create a backup, restore one or delete them. See [Backups](../settings/settings.md#backups). [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
 
+**SNTP Lookup**
+
+- Servers can be entered directly (e.g. `10.0.0.1` or `Cloudflare; ntp.example.com:1123`), with a history, also in the run command (`sntp 10.0.0.1`), which suggests the SNTP server profiles. See [SNTP Lookup](../application/sntp-lookup.md). [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
+- `[Windows NTP]` queries the time source of Windows (the configured NTP servers or a domain controller). [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
+- New setting to show the times in local time instead of UTC. See [Show times in local time](../application/sntp-lookup.md#show-times-in-local-time-instead-of-utc). [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 
 ## Improvements
 
 - The position and size of the main window are saved per device in the local settings (`%LocalAppData%\NETworkManager`), also with the portable version or settings shared between devices (after the update the window opens centered once and the old `user.config` file of the window position is deleted). If its title bar isn't on a screen any more (e.g. a monitor was removed), the window opens centered with the default size. [#1623](https://github.com/BornToBeRoot/NETworkManager/issues/1623) [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
 - Slightly thinner scroll bars. On Windows 11, hovering the maximize button shows the snap layouts.
 - "Update available!" and "Restart required" in the title bar are now labels with an icon and a short text (only the icon if the window is narrow). The tooltip of the update shows the new version.
+
+**SNTP Lookup**
+
+- New design of the results with the number of answers and errors, **Open in** and **Copy** for several servers. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
+- A running query can be canceled (`Esc`), and errors are shown in the language of the application. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 
 ## Bug Fixes
 
@@ -83,6 +97,18 @@ Release date: **xx.xx.2026**
 **System-wide policies**
 
 - A trailing comma (as in the example of the documentation) or comments in `config.json` no longer cause all policies to be ignored. [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
+
+**SNTP Lookup**
+
+- A server that refuses the request or whose clock is not synchronized is shown with an error instead of a wrong time (e.g. the year 1900). [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
+- The offset no longer includes the time the server needs to process the request. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
+- A query no longer runs forever if the address of a server is invalid, and no error is lost if several servers fail. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
+- Editing or deleting an SNTP server in the settings while the tool is open no longer crashes the application. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
+- The IP endpoint is sorted by IP address. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
+
+**Settings > Network**
+
+- A custom DNS server with a leading or trailing space (e.g. pasted) no longer crashes the application, also at startup. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 
 ## Dependencies, Refactoring & Documentation
 

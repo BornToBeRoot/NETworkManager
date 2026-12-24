@@ -471,6 +471,7 @@ public static class GlobalStaticConfiguration
 
     // SNTP Lookup
     public static int SNTPLookup_Timeout => 4000; // ms
+    public static bool SNTPLookup_ShowLocalTime => false;
     public static ExportFileType SNTPLookup_ExportFileType => ExportFileType.Csv;
 
     // Hosts File Editor

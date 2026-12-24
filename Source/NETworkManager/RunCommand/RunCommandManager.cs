@@ -416,6 +416,7 @@ public static class RunCommandManager
             ApplicationName.SubnetCalculator => new IPv4IPv6SubnetValidator(),
             ApplicationName.Lookup => new NotEndWithSemicolonValidator(),
             ApplicationName.MDNSDiscovery => new MDNSServiceTypeValidator(),
+            ApplicationName.SNTPLookup => new SNTPServersValidator(),
             _ => null
         };
 
@@ -673,6 +674,8 @@ public static class RunCommandManager
             ApplicationName.LLDPCDPCapture => Create(name, ["lldp", "cdp"], null),
             ApplicationName.MDNSDiscovery => Create(name, ["mdns", "dnssd"],
                 [Target(Strings.MDNSDiscovery_ServiceType), Argument(Strings.DurationS)], RunCommandArgument.Duration,
+                supportsProfile: false),
+            ApplicationName.SNTPLookup => Create(name, ["sntp", "ntp"], [Target(Strings.SNTPServer)],
                 supportsProfile: false),
             ApplicationName.WakeOnLAN => Create(name, ["wol"], [Target(Strings.MACAddress), Argument(Strings.Broadcast)],
                 RunCommandArgument.Broadcast),

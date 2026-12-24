@@ -1,8 +1,9 @@
-﻿using NETworkManager.ViewModels;
+﻿using NETworkManager.Navigation;
+using NETworkManager.ViewModels;
 
 namespace NETworkManager.Views;
 
-public partial class SNTPLookupHostView
+public partial class SNTPLookupHostView : IApplicationRequestHandler
 {
     private readonly SNTPLookupHostViewModel _viewModel = new();
 
@@ -10,6 +11,11 @@ public partial class SNTPLookupHostView
     {
         InitializeComponent();
         DataContext = _viewModel;
+    }
+
+    public void Open(ApplicationRequest request)
+    {
+        _viewModel.AddTab(request.Target, request.Start);
     }
 
     public void OnViewHide()

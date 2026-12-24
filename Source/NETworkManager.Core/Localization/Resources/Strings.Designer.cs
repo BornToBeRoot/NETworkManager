@@ -4833,6 +4833,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Enter valid SNTP servers (IP address or hostname, optional port) and/or names of SNTP servers!.
+        /// </summary>
+        public static string EnterValidSNTPServersOrSNTPServerProfiles {
+            get {
+                return ResourceManager.GetString("EnterValidSNTPServersOrSNTPServerProfiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Enter a valid subnet (e.g., 192.168.178.133/26)!.
         /// </summary>
         public static string EnterValidSubnet {
@@ -7415,6 +7424,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The server sent an invalid answer or its clock is not synchronized..
+        /// </summary>
+        public static string InvalidAnswerFromSNTPServer {
+            get {
+                return ResourceManager.GetString("InvalidAnswerFromSNTPServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to IP address.
         /// </summary>
         public static string IPAddress {
@@ -9898,6 +9916,15 @@ namespace NETworkManager.Localization.Resources {
         public static string NoWiFiNetworksFound {
             get {
                 return ResourceManager.GetString("NoWiFiNetworksFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No NTP server was found for Windows: the Windows Time service has none configured or no domain controller was found..
+        /// </summary>
+        public static string NoWindowsNTPServerFoundMessage {
+            get {
+                return ResourceManager.GetString("NoWindowsNTPServerFoundMessage", resourceCulture);
             }
         }
         
@@ -14353,6 +14380,15 @@ namespace NETworkManager.Localization.Resources {
         public static string ShowStatusWindowOnNetworkChange {
             get {
                 return ResourceManager.GetString("ShowStatusWindowOnNetworkChange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show times in local time (instead of UTC).
+        /// </summary>
+        public static string ShowTimesInLocalTime {
+            get {
+                return ResourceManager.GetString("ShowTimesInLocalTime", resourceCulture);
             }
         }
         

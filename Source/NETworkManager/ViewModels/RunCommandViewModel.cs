@@ -454,7 +454,8 @@ public class RunCommandViewModel : ViewModelBase
             RunCommandPosition.Target when _result.ProfileName is { Length: > 0 } =>
                 Suggestions.FirstOrDefault(x => x.Kind == RunCommandSuggestionKind.Profile),
             RunCommandPosition.Target when _result.CurrentWord is { Length: > 0 } =>
-                Suggestions.FirstOrDefault(x => x.Kind == RunCommandSuggestionKind.ServiceTypeProfile),
+                Suggestions.FirstOrDefault(x => x.Kind is RunCommandSuggestionKind.ServiceTypeProfile
+                    or RunCommandSuggestionKind.SNTPServer),
             RunCommandPosition.Argument when _result.CurrentWord.Length > 0 =>
                 Suggestions.FirstOrDefault(x => x.Kind is RunCommandSuggestionKind.DNSServer
                     or RunCommandSuggestionKind.PortProfile or RunCommandSuggestionKind.Duration
@@ -665,6 +666,7 @@ public class RunCommandViewModel : ViewModelBase
             RunCommandPosition.Target =>
             [
                 .. GetServiceTypeProfileSuggestions().Take(MaxSuggestions),
+                .. GetSNTPServerSuggestions().Take(MaxSuggestions),
                 .. GetHistorySuggestions().Take(MaxCommandHistorySuggestions),
                 .. GetProfileSuggestions().Take(MaxSuggestions)
             ],
@@ -1250,6 +1252,22 @@ public class RunCommandViewModel : ViewModelBase
         // The same list as in the input of the tool
         return GetValueSuggestions(InputSuggestions.GetMDNSDiscoveryServiceTypeProfiles(),
             RunCommandSuggestionKind.ServiceTypeProfile, Strings.MDNSDiscovery_ServiceTypeProfiles, isList: true);
+    }
+
+    /// <summary>
+    ///     SNTP servers configured in the SNTP lookup (e.g. "Cloudflare") and the NTP servers of Windows that contain the
+    ///     typed word, while the target is typed. The target can be a list of names and servers (e.g.
+    ///     "cloudflare;10.0.0.1"), the last entry is completed.
+    /// </summary>
+    private IEnumerable<RunCommandSuggestion> GetSNTPServerSuggestions()
+    {
+        if (_result.Command?.Application != ApplicationName.SNTPLookup || _result.ProfileName != null)
+            return [];
+
+        // The same list as in the input of the tool
+        return GetValueSuggestions(InputSuggestions.GetSNTPLookupSNTPServers()
+                .Select(x => (x.Name, x.Description ?? Strings.SNTPServer)),
+            RunCommandSuggestionKind.SNTPServer, Strings.SNTPServers, isList: true);
     }
 
     /// <summary>

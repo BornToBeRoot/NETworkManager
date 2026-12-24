@@ -6,6 +6,16 @@ namespace NETworkManager.Tests.Utilities;
 
 public class DateTimeHelperTests
 {
+    [Theory]
+    [InlineData(0, "UTC")]
+    [InlineData(60, "UTC+01:00")]
+    [InlineData(345, "UTC+05:45")]
+    [InlineData(-210, "UTC-03:30")]
+    public void GetUtcOffsetLabel(int minutes, string expected)
+    {
+        Assert.Equal(expected, DateTimeHelper.GetUtcOffsetLabel(TimeSpan.FromMinutes(minutes)));
+    }
+
     [Fact]
     public void TimeOnlyIfToday()
     {

@@ -304,6 +304,11 @@
                                             <Setter Property="OpacityMask"
                                                     Value="{StaticResource RunCommandDurationIcon}" />
                                         </DataTrigger>
+                                        <DataTrigger Binding="{Binding Kind}"
+                                                     Value="{x:Static runCommand:RunCommandSuggestionKind.SNTPServer}">
+                                            <Setter Property="OpacityMask"
+                                                    Value="{StaticResource RunCommandDNSServerIcon}" />
+                                        </DataTrigger>
                                         <!-- A list of service types, like a port profile -->
                                         <DataTrigger Binding="{Binding Kind}"
                                                      Value="{x:Static runCommand:RunCommandSuggestionKind.ServiceTypeProfile}">
