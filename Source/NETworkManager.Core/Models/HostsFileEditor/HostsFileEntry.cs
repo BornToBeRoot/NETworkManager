@@ -41,7 +41,7 @@ public class HostsFileEntry
     /// <summary>
     /// Host for the "Open in" menu: the IP address and the first hostname.
     /// </summary>
-    public OpenInTarget OpenInTarget => new() { IPAddress = IPAddress, Hostname = Hostname?.Split(' ')[0] };
+    public OpenInTarget OpenInTarget => OpenInTarget.FromHost(Hostname.Split(' ')[0]) with { IPAddress = IPAddress };
 
     /// <summary>
     /// Compares the IP addresses of two entries by their value (not as text), e.g. to sort them.

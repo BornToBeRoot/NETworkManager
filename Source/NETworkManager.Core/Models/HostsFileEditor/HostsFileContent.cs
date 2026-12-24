@@ -129,8 +129,10 @@ public static class HostsFileContent
         var hostname = NormalizeHostnames(match.Groups[3].Value);
         var comment = match.Groups[4].Value;
 
-        // A normal comment that starts with an IP address (e.g. "# 10.0.0.1 - gateway") or an example is not an entry
-        if (!isEnabled && (!AreHostnames(hostname) || ExampleValuesToIgnore.Contains((ipAddress, hostname))))
+        // A normal comment that starts with an IP address (e.g. "# 10.0.0.1 - gateway") or an example is not an entry.
+        // Not stricter, otherwise an entry with an unusual hostname (e.g. "server.1") would disappear when it is disabled
+        if (!isEnabled && (SplitHostnames(hostname).Any(x => !x.Any(char.IsLetterOrDigit)) ||
+                           ExampleValuesToIgnore.Contains((ipAddress, hostname))))
             return null;
 
         return new HostsFileEntry(isEnabled, ipAddress, hostname,
@@ -282,18 +284,30 @@ public static class HostsFileContent
     #endregion
 
     /// <summary>
-    /// Finds an entry (IP address and hostname) in the reloaded entries, e.g. to select it again. The same line is
-    /// preferred if there are several.
+    /// Finds entries (IP address and hostname) in the reloaded entries, e.g. to select them again. If there are several
+    /// with the same values, the one in the same line is preferred, then the one with the same text.
     /// </summary>
-    /// <returns>Entry, <see langword="null"/> if not found.</returns>
-    public static HostsFileEntry Find(IReadOnlyList<HostsFileEntry> entries, HostsFileEntry entry)
+    /// <param name="entries">Reloaded entries.</param>
+    /// <param name="entriesToFind">Entries to find.</param>
+    /// <returns>Entries that were found.</returns>
+    public static List<HostsFileEntry> Find(IReadOnlyList<HostsFileEntry> entries,
+        IReadOnlyList<HostsFileEntry> entriesToFind)
     {
-        if (entry == null)
-            return null;
+        if (entriesToFind.Count == 0)
+            return [];
 
-        var matches = entries.Where(x => x.IPAddress == entry.IPAddress && x.Hostname == entry.Hostname).ToList();
+        var lookup = entries.ToLookup(x => (x.IPAddress, x.Hostname));
 
-        return matches.FirstOrDefault(x => x.LineNumber == entry.LineNumber) ?? matches.FirstOrDefault();
+        return
+        [
+            .. entriesToFind
+                .Select(entry => lookup[(entry.IPAddress, entry.Hostname)]
+                    .OrderByDescending(x => x.LineNumber == entry.LineNumber)
+                    .ThenByDescending(x => x.Line == entry.Line)
+                    .FirstOrDefault())
+                .Where(x => x != null)
+                .Distinct()
+        ];
     }
 
     /// <summary>

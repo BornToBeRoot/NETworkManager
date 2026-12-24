@@ -56,7 +56,7 @@ public class HostsFileContentTests
 
         Assert.Empty(HostsFileContent.Parse(["# " + string.Concat(Enumerable.Repeat(value, 5000)),
             "10.0.0.1 " + string.Concat(Enumerable.Repeat("a ", 5000)) + "!",
-            "# 10.0.0.1 " + new string('a', 5000) + "-"]));
+            "# 10.0.0.1 " + new string('a', 5000) + "!"]));
 
         Assert.True(stopwatch.ElapsedMilliseconds < 2000);
     }
@@ -193,18 +193,47 @@ public class HostsFileContentTests
         Assert.Equal(Encoding.UTF8.GetBytes("# Büro €"), HostsFileContent.Encode(text, encoding));
     }
 
-    [Fact]
-    public void FindPrefersTheSameLine()
+    [Theory]
+    [InlineData("server.1")]
+    [InlineData("123")]
+    [InlineData("-a")]
+    [InlineData("host-")]
+    [InlineData("a..b")]
+    public void EntryWithUnusualHostnameIsStillListedWhenDisabled(string hostname)
     {
-        var entries = HostsFileContent.Parse(["10.0.0.1 a", "10.0.0.1 a", "10.0.0.2 b"]);
+        string[] lines = [$"10.0.0.1 {hostname}"];
 
-        Assert.Same(entries[1], HostsFileContent.Find(entries, ParseLineAt("# 10.0.0.1 a", 1)));
-        Assert.Same(entries[0], HostsFileContent.Find(entries, new HostsFileEntry(true, "10.0.0.1", "a", "")));
-        Assert.Null(HostsFileContent.Find(entries, new HostsFileEntry(true, "10.0.0.3", "a", "")));
-        Assert.Null(HostsFileContent.Find(entries, null));
+        var newLines = HostsFileContent.Modify(lines, HostsFileContent.Parse(lines),
+            e => new HostsFileEntry(false, e.IPAddress, e.Hostname, e.Comment));
 
-        static HostsFileEntry ParseLineAt(string line, int lineNumber) =>
-            HostsFileContent.Parse([.. Enumerable.Repeat("", lineNumber), line])[0];
+        var entry = Assert.Single(HostsFileContent.Parse(newLines));
+
+        Assert.Equal((false, hostname), (entry.IsEnabled, entry.Hostname));
+    }
+
+    [Fact]
+    public void FindPrefersTheSameLineThenTheSameText()
+    {
+        var entries = HostsFileContent.Parse(["10.0.0.1 a # old", "10.0.0.2 b", "10.0.0.1    a        # new"]);
+
+        // Edited (line number of the entry)
+        Assert.Same(entries[2], Find(new HostsFileEntry(true, "10.0.0.1", "a", "x") { LineNumber = 2 }));
+        // Added (without line number)
+        Assert.Same(entries[2], Find(new HostsFileEntry(true, "10.0.0.1", "a", "new")));
+        // Other text and line
+        Assert.Same(entries[0], Find(new HostsFileEntry(true, "10.0.0.1", "a", "")));
+
+        HostsFileEntry Find(HostsFileEntry entry) => Assert.Single(HostsFileContent.Find(entries, [entry]));
+    }
+
+    [Fact]
+    public void FindsAllEntriesThatStillExist()
+    {
+        var oldEntries = HostsFileContent.Parse(["10.0.0.1 a", "10.0.0.1 a", "10.0.0.2 b", "10.0.0.3 c"]);
+        var entries = HostsFileContent.Parse(["# 10.0.0.1 a", "# 10.0.0.1 a", "10.0.0.2 changed", "# 10.0.0.3 c"]);
+
+        Assert.Equal([entries[0], entries[1], entries[3]], HostsFileContent.Find(entries, oldEntries));
+        Assert.Empty(HostsFileContent.Find(entries, []));
     }
 
     [Fact]
@@ -222,6 +251,7 @@ public class HostsFileContentTests
 
         Assert.Equal("a.local", target.GetValue(ApplicationName.PingMonitor, OpenInValue.Host));
         Assert.Equal("10.0.0.1", target.GetValue(ApplicationName.DNSLookup, OpenInValue.IPAddress));
+        Assert.Contains("a.local", target.GetValue(ApplicationName.WebConsole, OpenInValue.Host));
     }
 
     [Fact]

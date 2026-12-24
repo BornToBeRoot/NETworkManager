@@ -37,6 +37,11 @@ public class HostsFileEditorViewModel : ViewModelBase
     private DateTime _lastWriteTime;
 
     /// <summary>
+    /// Maximum number of entries that are selected again after a refresh (selecting more rows blocks the UI).
+    /// </summary>
+    private const int MaxEntriesToReselect = 1000;
+
+    /// <summary>
     /// Delays filtering while the user is typing (see <see cref="Search"/>), so a large list is not filtered on
     /// every key press.
     /// </summary>
@@ -455,7 +460,7 @@ public class HostsFileEditorViewModel : ViewModelBase
                 return;
             }
 
-            var newEntry = CreateEntry(instance);
+            var newEntry = CreateEntry(instance, instance.Entry.LineNumber);
 
             await ModifyAsync(() => HostsFileEditor.EditEntryAsync(instance.Entry, newEntry), newEntry);
         }
@@ -504,7 +509,8 @@ public class HostsFileEditorViewModel : ViewModelBase
         {
             childWindow.IsOpen = false;
 
-            var newEntry = CreateEntry(instance);
+            // Added below the original entry
+            var newEntry = CreateEntry(instance, instance.Entry.LineNumber + 1);
 
             await ModifyAsync(() => HostsFileEditor.AddEntryAsync(newEntry, instance.Entry), newEntry);
         }, _ =>
@@ -572,8 +578,10 @@ public class HostsFileEditorViewModel : ViewModelBase
     /// <summary>
     /// Creates an entry from the values the user entered in the dialog.
     /// </summary>
-    private static HostsFileEntry CreateEntry(HostsFileEditorEntryViewModel instance) =>
-        new(instance.IsEnabled, instance.IPAddress, instance.Hostname, instance.Comment);
+    /// <param name="instance">View model of the dialog.</param>
+    /// <param name="lineNumber">Expected line in the hosts file (to select the entry afterwards), -1 if unknown.</param>
+    private static HostsFileEntry CreateEntry(HostsFileEditorEntryViewModel instance, int lineNumber = -1) =>
+        new(instance.IsEnabled, instance.IPAddress, instance.Hostname, instance.Comment) { LineNumber = lineNumber };
 
     /// <summary>
     /// Modifies the hosts file, reloads the entries (also after an error, the list may be outdated) and shows an error
@@ -760,16 +768,16 @@ public class HostsFileEditorViewModel : ViewModelBase
                 _lastWriteTime = lastWriteTime;
 
                 // Replacing the entries clears the selection
-                entryToSelect ??= SelectedResult;
+                var entriesToSelect = entryToSelect != null ? [entryToSelect] : GetTargetEntries();
 
                 Results.ReplaceAll(entries);
 
-                // Not if the entry is hidden by the search, otherwise actions (e.g. Del) would apply to an entry that is
-                // not visible
-                var reloadedEntry = HostsFileContent.Find(entries, entryToSelect);
-
-                if (reloadedEntry != null && ResultsView.Contains(reloadedEntry))
-                    SelectedResult = reloadedEntry;
+                // Select all of them again, so an action can be repeated. Nothing if there are too many, otherwise it
+                // would apply to a part. Not if an entry is hidden by the search, otherwise actions (e.g. Del) would
+                // apply to an entry that is not visible.
+                if (entriesToSelect.Count <= MaxEntriesToReselect)
+                    SelectedResults = new ArrayList(HostsFileContent.Find(entries, entriesToSelect)
+                        .Where(ResultsView.Contains).ToList());
 
                 isLoaded = true;
 
