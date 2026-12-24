@@ -75,7 +75,8 @@
                                 </Rectangle.OpacityMask>
                             </Rectangle>
                             <Button.ContextMenu>
-                                <ContextMenu Style="{StaticResource DefaultContextMenu}" MinWidth="150">
+                                <ContextMenu Style="{StaticResource DefaultContextMenu}" MinWidth="150"
+                                             DataContext="{Binding Data, Source={StaticResource BindingProxy}}">
                                     <MenuItem Header="{x:Static localization:Strings.ExportDots}" Command="{Binding ExportCommand}">
                                         <MenuItem.Icon>
                                             <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
