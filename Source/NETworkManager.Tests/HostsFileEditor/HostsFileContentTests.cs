@@ -228,16 +228,25 @@ public class HostsFileContentTests
     [Fact]
     public void FindPrefersTheSameLineThenTheSameText()
     {
-        var entries = HostsFileContent.Parse(["10.0.0.1 a # old", "10.0.0.2 b", "10.0.0.1    a        # new"]);
+        var entries = HostsFileContent.Parse(["10.0.0.1 a", "10.0.0.2 b", "10.0.0.1    a", "# 10.0.0.1 a"]);
 
         // Edited (line number of the entry)
-        Assert.Same(entries[2], Find(new HostsFileEntry(true, "10.0.0.1", "a", "x") { LineNumber = 2 }));
-        // Added (without line number)
-        Assert.Same(entries[2], Find(new HostsFileEntry(true, "10.0.0.1", "a", "new")));
+        Assert.Same(entries[3], Find(new HostsFileEntry(true, "10.0.0.1", "a", "") { LineNumber = 3 }));
+        // Added (without line number, no comment entered)
+        Assert.Same(entries[2], Find(new HostsFileEntry(true, "10.0.0.1", "a", null)));
         // Other text and line
-        Assert.Same(entries[0], Find(new HostsFileEntry(true, "10.0.0.1", "a", "")));
+        Assert.Same(entries[0], Find(new HostsFileEntry(false, "10.0.0.1", "a", "")));
 
         HostsFileEntry Find(HostsFileEntry entry) => Assert.Single(HostsFileContent.Find(entries, [entry]));
+    }
+
+    [Fact]
+    public void FindsNoEntryWithAnotherComment()
+    {
+        // The first line was removed by another program, so the other entry is in the same line now
+        var removed = HostsFileContent.Parse(["10.0.0.1 a # test", "10.0.0.1 a # prod"])[0];
+
+        Assert.Empty(HostsFileContent.Find(HostsFileContent.Parse(["10.0.0.1 a # prod"]), [removed]));
     }
 
     [Fact]

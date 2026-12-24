@@ -32,9 +32,9 @@ public class HostsFileEditorViewModel : ViewModelBase
     private static readonly ILog Log = LogManager.GetLogger(typeof(HostsFileEditorViewModel));
 
     /// <summary>
-    /// Last write time of the hosts file when it was loaded, to detect changes (see <see cref="RefreshIfChanged"/>).
+    /// State of the hosts file when it was loaded, to detect changes (see <see cref="RefreshIfChanged"/>).
     /// </summary>
-    private DateTime _lastWriteTime;
+    private (DateTime LastWriteTime, long Length) _fileState;
 
     /// <summary>
     /// Maximum number of entries that are selected again after a refresh (selecting more rows blocks the UI).
@@ -456,7 +456,12 @@ public class HostsFileEditorViewModel : ViewModelBase
 
             if (instance.IsBulkEdit)
             {
-                await ModifyAsync(() => HostsFileEditor.EditCommentAsync(instance.Entries, instance.Comment));
+                // The entries with the new comment, to select them afterwards
+                var newEntries = instance.Entries.Select(e =>
+                    new HostsFileEntry(e.IsEnabled, e.IPAddress, e.Hostname, instance.Comment) { LineNumber = e.LineNumber });
+
+                await ModifyAsync(() => HostsFileEditor.EditCommentAsync(instance.Entries, instance.Comment),
+                    [.. newEntries]);
                 return;
             }
 
@@ -730,7 +735,7 @@ public class HostsFileEditorViewModel : ViewModelBase
     /// </summary>
     private void RefreshIfChanged()
     {
-        if (!IsRefreshing && !IsModifying && HostsFileEditor.GetLastWriteTime() != _lastWriteTime)
+        if (!IsRefreshing && !IsModifying && HostsFileEditor.GetFileState() != _fileState)
             _ = Refresh();
     }
 
@@ -763,12 +768,12 @@ public class HostsFileEditorViewModel : ViewModelBase
 
             try
             {
-                var (entries, lastWriteTime) = isManual && attempt == 1
+                var (entries, fileState) = isManual && attempt == 1
                     ? await TaskHelper.WithMinimumDurationAsync(() => HostsFileEditor.GetHostsFileEntriesAsync(),
                         GlobalStaticConfiguration.ApplicationUIRefreshInterval)
                     : await HostsFileEditor.GetHostsFileEntriesAsync();
 
-                _lastWriteTime = lastWriteTime;
+                _fileState = fileState;
 
                 // Replacing the entries clears the selection
                 entriesToSelect ??= GetTargetEntries();

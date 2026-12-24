@@ -92,34 +92,39 @@ public static class HostsFileEditor
     /// <summary>
     /// Gets the entries from the hosts file asynchronously.
     /// </summary>
-    /// <returns>All entries from the hosts file and the last write time of the file when it was read (see
-    /// <see cref="GetLastWriteTime"/>).</returns>
-    public static Task<(List<HostsFileEntry> Entries, DateTime LastWriteTime)> GetHostsFileEntriesAsync()
+    /// <returns>All entries from the hosts file and the state of the file when it was read (see
+    /// <see cref="GetFileState"/>).</returns>
+    public static Task<(List<HostsFileEntry> Entries, (DateTime LastWriteTime, long Length) FileState)>
+        GetHostsFileEntriesAsync()
     {
         return Task.Run(() =>
         {
             // Before reading, so a change while reading is detected
-            var lastWriteTime = GetLastWriteTime();
+            var fileState = GetFileState();
 
             var (text, _) = HostsFileContent.Decode(File.ReadAllBytes(HostsFilePath));
 
-            return (HostsFileContent.Parse(HostsFileContent.SplitLines(text)), lastWriteTime);
+            return (HostsFileContent.Parse(HostsFileContent.SplitLines(text)), fileState);
         });
     }
 
     /// <summary>
-    /// Gets the last write time of the hosts file, e.g. to check if it was changed since it was loaded.
+    /// Gets the last write time and size of the hosts file, to check if it was changed since it was loaded. The time alone
+    /// is not enough, two writes right after each other can have the same one.
     /// </summary>
-    public static DateTime GetLastWriteTime()
+    /// <returns>State of the file, the default value if the file doesn't exist or on an error.</returns>
+    public static (DateTime LastWriteTime, long Length) GetFileState()
     {
         try
         {
-            return File.GetLastWriteTimeUtc(HostsFilePath);
+            var file = new FileInfo(HostsFilePath);
+
+            return file.Exists ? (file.LastWriteTimeUtc, file.Length) : default;
         }
         catch (Exception ex)
         {
-            Log.Error($"GetLastWriteTime - Failed to get the last write time: {HostsFilePath}", ex);
-            return DateTime.MinValue;
+            Log.Error($"GetFileState - Failed to get the state of the hosts file: {HostsFilePath}", ex);
+            return default;
         }
     }
 
