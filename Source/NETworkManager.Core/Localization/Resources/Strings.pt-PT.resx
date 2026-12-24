@@ -5822,4 +5822,16 @@ Verifique se o ficheiro e a respetiva pasta estão acessíveis (p. ex. não aber
   <data name="SettingsLocationNotAvailableMessage" xml:space="preserve">
     <value>A localização das definições "{0}" não está disponível (p. ex. uma unidade de rede que não está ligada, ou uma unidade mapeada ao executar como administrador). As definições em "{1}" são utilizadas até ao próximo arranque.</value>
   </data>
+  <data name="InvalidAnswerFromSNTPServer" xml:space="preserve">
+    <value>The server sent an invalid answer or its clock is not synchronized.</value>
+  </data>
+  <data name="EnterValidSNTPServersOrSNTPServerProfiles" xml:space="preserve">
+    <value>Enter valid SNTP servers (IP address or hostname, optional port) and/or names of SNTP servers!</value>
+  </data>
+  <data name="NoWindowsNTPServerFoundMessage" xml:space="preserve">
+    <value>No NTP server was found for Windows: the Windows Time service has none configured or no domain controller was found.</value>
+  </data>
+  <data name="ShowTimesInLocalTime" xml:space="preserve">
+    <value>Show times in local time (instead of UTC)</value>
+  </data>
 </root>

@@ -5822,4 +5822,16 @@ Windows の設定 &gt; プライバシーとセキュリティ &gt; 位置情報
   <data name="SettingsLocationNotAvailableMessage" xml:space="preserve">
     <value>設定の場所「{0}」が利用できません (例 : 接続されていないネットワークドライブ、または管理者として実行時のマップ済みドライブ)。次回起動まで「{1}」の設定が使用されます。</value>
   </data>
+  <data name="InvalidAnswerFromSNTPServer" xml:space="preserve">
+    <value>The server sent an invalid answer or its clock is not synchronized.</value>
+  </data>
+  <data name="EnterValidSNTPServersOrSNTPServerProfiles" xml:space="preserve">
+    <value>Enter valid SNTP servers (IP address or hostname, optional port) and/or names of SNTP servers!</value>
+  </data>
+  <data name="NoWindowsNTPServerFoundMessage" xml:space="preserve">
+    <value>No NTP server was found for Windows: the Windows Time service has none configured or no domain controller was found.</value>
+  </data>
+  <data name="ShowTimesInLocalTime" xml:space="preserve">
+    <value>Show times in local time (instead of UTC)</value>
+  </data>
 </root>

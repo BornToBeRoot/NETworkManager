@@ -5822,4 +5822,16 @@ Preverite, ali sta datoteka in njena mapa dostopni (npr. ni ju odprl drug progra
   <data name="SettingsLocationNotAvailableMessage" xml:space="preserve">
     <value>Mesto nastavitev "{0}" ni na voljo (npr. omrežni pogon, ki ni povezan, ali preslikan pogon pri zagonu kot skrbnik). Do naslednjega zagona se uporabljajo nastavitve v "{1}".</value>
   </data>
+  <data name="InvalidAnswerFromSNTPServer" xml:space="preserve">
+    <value>The server sent an invalid answer or its clock is not synchronized.</value>
+  </data>
+  <data name="EnterValidSNTPServersOrSNTPServerProfiles" xml:space="preserve">
+    <value>Enter valid SNTP servers (IP address or hostname, optional port) and/or names of SNTP servers!</value>
+  </data>
+  <data name="NoWindowsNTPServerFoundMessage" xml:space="preserve">
+    <value>No NTP server was found for Windows: the Windows Time service has none configured or no domain controller was found.</value>
+  </data>
+  <data name="ShowTimesInLocalTime" xml:space="preserve">
+    <value>Show times in local time (instead of UTC)</value>
+  </data>
 </root>
