@@ -5823,15 +5823,15 @@ Windows の設定 &gt; プライバシーとセキュリティ &gt; 位置情報
     <value>設定の場所「{0}」が利用できません (例 : 接続されていないネットワークドライブ、または管理者として実行時のマップ済みドライブ)。次回起動まで「{1}」の設定が使用されます。</value>
   </data>
   <data name="InvalidAnswerFromSNTPServer" xml:space="preserve">
-    <value>The server sent an invalid answer or its clock is not synchronized.</value>
+    <value>サーバーから無効な応答が送信されたか、サーバーの時計が同期されていません。</value>
   </data>
   <data name="EnterValidSNTPServersOrSNTPServerProfiles" xml:space="preserve">
-    <value>Enter valid SNTP servers (IP address or hostname, optional port) and/or names of SNTP servers!</value>
+    <value>有効な SNTP サーバー (IP アドレスまたはホスト名、必要に応じてポート番号も指定可) や、SNTP サーバー名を入力してください！</value>
   </data>
   <data name="NoWindowsNTPServerFoundMessage" xml:space="preserve">
-    <value>No NTP server was found for Windows: the Windows Time service has none configured or no domain controller was found.</value>
+    <value>Windows 用の NTP サーバーが見つかりませんでした。Windows Time サービスに何も設定されていないか、ドメインコントローラーが見つからなかった可能性があります。</value>
   </data>
   <data name="ShowTimesInLocalTime" xml:space="preserve">
-    <value>Show times in local time (instead of UTC)</value>
+    <value>時刻を (UTC ではなく) 現地時間で表示する</value>
   </data>
 </root>
