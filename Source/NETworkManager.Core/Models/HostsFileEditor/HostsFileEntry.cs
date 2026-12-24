@@ -1,4 +1,6 @@
-﻿namespace NETworkManager.Models.HostsFileEditor;
+﻿using NETworkManager.Utilities;
+
+namespace NETworkManager.Models.HostsFileEditor;
 
 /// <summary>
 /// Class that represents a single entry in the hosts file.
@@ -32,6 +34,25 @@ public class HostsFileEntry
     public string Line { get; init; }
 
     /// <summary>
+    /// Number of the line in the hosts file (starting with 0) when it was read, -1 for a new entry.
+    /// </summary>
+    public int LineNumber { get; init; } = -1;
+
+    /// <summary>
+    /// Host for the "Open in" menu: the IP address and the first hostname.
+    /// </summary>
+    public OpenInTarget OpenInTarget => new() { IPAddress = IPAddress, Hostname = Hostname?.Split(' ')[0] };
+
+    /// <summary>
+    /// Compares the IP addresses of two entries by their value (not as text), e.g. to sort them.
+    /// </summary>
+    public static int CompareIPAddresses(HostsFileEntry x, HostsFileEntry y)
+    {
+        return IPAddressHelper.CompareIPAddresses(System.Net.IPAddress.Parse(x.IPAddress),
+            System.Net.IPAddress.Parse(y.IPAddress));
+    }
+
+    /// <summary>
     /// Creates a new instance of <see cref="HostsFileEntry" />.
     /// </summary>
     public HostsFileEntry()
@@ -50,15 +71,15 @@ public class HostsFileEntry
     {
         IsEnabled = isEnabled;
         IPAddress = ipAddress;
-        Hostname = hostname;
-        Comment = comment;
+        Hostname = HostsFileContent.NormalizeHostnames(hostname);
+        Comment = comment?.Trim();
 
         var line = isEnabled ? "" : "# ";
 
-        line += $"{ipAddress}    {hostname}";
+        line += $"{ipAddress}    {Hostname}";
 
-        if (!string.IsNullOrWhiteSpace(comment))
-            line += $"        # {comment}";
+        if (!string.IsNullOrEmpty(Comment))
+            line += $"        # {Comment}";
 
         Line = line;
     }
@@ -71,13 +92,16 @@ public class HostsFileEntry
     /// <param name="hostname">Host name(s) of the host.</param>
     /// <param name="comment">Comment of the host.</param>
     /// <param name="line">Line of the entry in the hosts file.</param>
-    public HostsFileEntry(bool isEnabled, string ipAddress, string hostname, string comment, string line)
+    /// <param name="lineNumber">Number of the line in the hosts file (starting with 0).</param>
+    public HostsFileEntry(bool isEnabled, string ipAddress, string hostname, string comment, string line,
+        int lineNumber = -1)
     {
         IsEnabled = isEnabled;
         IPAddress = ipAddress;
         Hostname = hostname;
         Comment = comment;
         Line = line;
+        LineNumber = lineNumber;
     }
 
     /// <summary>
