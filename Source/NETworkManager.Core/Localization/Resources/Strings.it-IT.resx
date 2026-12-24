@@ -5823,15 +5823,15 @@ Verifica che il file e la relativa cartella siano accessibili (ad esempio non ap
     <value>Il percorso delle impostazioni "{0}" non è disponibile (ad esempio un'unità di rete non connessa o un'unità mappata quando l'applicazione viene eseguita come amministratore). Le impostazioni in "{1}" vengono utilizzate fino al prossimo avvio.</value>
   </data>
   <data name="InvalidAnswerFromSNTPServer" xml:space="preserve">
-    <value>The server sent an invalid answer or its clock is not synchronized.</value>
+    <value>Il server ha inviato una risposta non valida o il suo orologio non è sincronizzato.</value>
   </data>
   <data name="EnterValidSNTPServersOrSNTPServerProfiles" xml:space="preserve">
-    <value>Enter valid SNTP servers (IP address or hostname, optional port) and/or names of SNTP servers!</value>
+    <value>Inserisci server SNTP validi (indirizzo IP o nome host, porta opzionale) e/o nomi di server SNTP!</value>
   </data>
   <data name="NoWindowsNTPServerFoundMessage" xml:space="preserve">
-    <value>No NTP server was found for Windows: the Windows Time service has none configured or no domain controller was found.</value>
+    <value>Nessun server NTP trovato per Windows: il servizio Ora di Windows non ne ha configurato alcuno o non è stato trovato alcun controller di dominio.</value>
   </data>
   <data name="ShowTimesInLocalTime" xml:space="preserve">
-    <value>Show times in local time (instead of UTC)</value>
+    <value>Visualizza gli orari nell'ora locale (invece che in UTC)</value>
   </data>
 </root>
