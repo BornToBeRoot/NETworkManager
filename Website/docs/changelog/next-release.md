@@ -48,6 +48,8 @@ Release date: **xx.xx.2026**
 **Hosts File Editor**
 
 - New design of the list. **Export...** is also available in the actions menu (⋮) above the list. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
+- **Open in** opens an entry in another tool, and **Copy** works for several entries. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
+- The entry stays selected after a change, and the next change is possible right away. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
 
 **SNTP Lookup**
 
@@ -109,6 +111,36 @@ Release date: **xx.xx.2026**
 - A query no longer runs forever if the address of a server is invalid, and no error is lost if several servers fail. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 - Editing or deleting an SNTP server in the settings while the tool is open no longer crashes the application. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 - The IP endpoint is sorted by IP address. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
+
+**Hosts File Editor**
+
+- Changing an entry no longer damages umlauts and other special characters in an ANSI encoded `hosts` file, and the content is restored if writing fails. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
+- A line with many colons in the `hosts` file no longer blocks the tool. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
+- All valid addresses (e.g. `::` or `fe80::1%12`) are shown after adding them, and entries with tabs, several spaces or `_` can be edited. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
+- Changes by other programs are no longer missed, e.g. while the list is loading. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
+- The list is sorted correctly by comment and IP address. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
+- If the `hosts` file has identical lines, the selected one is changed. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
+- Only 5 backups are kept (instead of 6), and other files with a similar name no longer prevent changes. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
+
+**IP Scanner**
+
+- **Export...** only offers **Selected** if rows are selected. Before, an empty file was written. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
+
+**Port Scanner**
+
+- **Export...** only offers **Selected** if rows are selected. Before, an empty file was written. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
+
+**Traceroute**
+
+- **Export...** only offers **Selected** if rows are selected. Before, an empty file was written. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
+
+**DNS Lookup**
+
+- **Export...** only offers **Selected** if rows are selected. Before, an empty file was written. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
+
+**WiFi**
+
+- **Export...** only offers **Selected** if rows are selected. Before, an empty file was written. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
 
 **Settings > Network**
 
