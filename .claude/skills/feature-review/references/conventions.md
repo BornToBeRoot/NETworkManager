@@ -199,7 +199,9 @@ Reference: `HostsFileEditorView.xaml`, `FirewallView.xaml`.
 - Bottom row: secondary actions left (e.g. Open hosts file, Windows Firewall settings), primary action right
   (e.g. Add entry...), `ImageWithTextButton`.
 - Dialog: two-column grid (`1*`, 10, `2*`), 10px spacing between rows, OK (`HighlightedButton`, `IsDefault`)
-  and Cancel (`IsCancel`) bottom right, focus on the first input in `ChildWindow_OnLoaded`.
+  and Cancel (`IsCancel`) bottom right, focus on the first usable input
+  (visible and enabled) in `ChildWindow_OnLoaded` with `FocusHelper.FocusAtEnd` (text box, editable combo box: cursor after
+  pre-filled text).
 
 ## Export and history
 

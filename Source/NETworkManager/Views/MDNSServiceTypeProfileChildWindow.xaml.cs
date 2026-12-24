@@ -1,6 +1,7 @@
 using System;
 using System.Windows;
 using System.Windows.Threading;
+using NETworkManager.Utilities.WPF;
 
 namespace NETworkManager.Views;
 
@@ -15,8 +16,7 @@ public partial class MDNSServiceTypeProfileChildWindow
     {
         Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, new Action(delegate
         {
-            TextBoxName.Focus();
-            TextBoxName.CaretIndex = TextBoxName.Text.Length;
+            FocusHelper.FocusAtEnd(TextBoxName);
         }));
     }
 }

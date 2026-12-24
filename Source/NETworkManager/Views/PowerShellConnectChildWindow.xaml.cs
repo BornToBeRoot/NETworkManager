@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Windows;
 using System.Windows.Threading;
+using NETworkManager.Utilities.WPF;
 
 namespace NETworkManager.Views;
 
@@ -16,12 +17,9 @@ public partial class PowerShellConnectChildWindow
         Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, new Action(delegate
         {
             if (ComboBoxHost.Visibility == Visibility.Visible)
-                ComboBoxHost.Focus();
+                FocusHelper.FocusAtEnd(ComboBoxHost);
             else
-            {
-                TextBoxCommand.Focus();
-                TextBoxCommand.CaretIndex = TextBoxCommand.Text.Length;
-            }
+                FocusHelper.FocusAtEnd(TextBoxCommand);
         }));
     }
 }

@@ -26,8 +26,7 @@ public partial class ProfileChildWindow
     {
         Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, new Action(delegate
         {
-            TextBoxName.Focus();
-            TextBoxName.CaretIndex = TextBoxName.Text.Length;
+            FocusHelper.FocusAtEnd(TextBoxName);
         }));
     }
 

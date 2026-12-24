@@ -1,4 +1,5 @@
-﻿using NETworkManager.ViewModels;
+﻿using NETworkManager.Utilities.WPF;
+using NETworkManager.ViewModels;
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -20,18 +21,7 @@ public partial class ServerConnectionInfoProfileChildWindow
 
         Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, new Action(delegate
         {
-            // Focus() alone doesn't move the caret - place it after any existing text (e.g. when
-            // editing an existing profile) instead of leaving it at the start.
-            if (isNameReadOnly)
-            {
-                TextBoxServer.Focus();
-                TextBoxServer.CaretIndex = TextBoxServer.Text.Length;
-            }
-            else
-            {
-                TextBoxName.Focus();
-                TextBoxName.CaretIndex = TextBoxName.Text.Length;
-            }
+            FocusHelper.FocusAtEnd(isNameReadOnly ? TextBoxServer : TextBoxName);
         }));
     }
 

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Windows.Threading;
+using NETworkManager.Utilities.WPF;
 
 namespace NETworkManager.Views;
 
@@ -14,8 +15,7 @@ public partial class ExportChildWindow
     {
         Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, new Action(delegate
         {
-            TextBoxExportFilePath.Focus();
-            TextBoxExportFilePath.CaretIndex = TextBoxExportFilePath.Text.Length;
+            FocusHelper.FocusAtEnd(TextBoxExportFilePath);
         }));
     }
 }

@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Threading;
+using NETworkManager.Utilities.WPF;
 
 namespace NETworkManager.Views;
 
@@ -16,9 +16,7 @@ public partial class TigerVNCConnectChildWindow
     {
         Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, new Action(delegate
         {
-            // Workaround to focus the editable part of the ComboBox
-            var textBox = (TextBox)ComboBoxHost.Template.FindName("PART_EditableTextBox", ComboBoxHost);
-            textBox?.Focus();
+            FocusHelper.FocusAtEnd(ComboBoxHost);
         }));
     }
 }

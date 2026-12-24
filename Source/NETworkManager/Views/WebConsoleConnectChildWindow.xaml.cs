@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Threading;
+using NETworkManager.Utilities.WPF;
 
 namespace NETworkManager.Views;
 
@@ -16,9 +16,7 @@ public partial class WebConsoleConnectChildWindow
     {
         Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, new Action(delegate
         {
-            // Workaround to focus the editable part of the ComboBox
-            var textBox = (TextBox)ComboBoxUrl.Template.FindName("PART_EditableTextBox", ComboBoxUrl);
-            textBox?.Focus();
+            FocusHelper.FocusAtEnd(ComboBoxUrl);
         }));
     }
 }

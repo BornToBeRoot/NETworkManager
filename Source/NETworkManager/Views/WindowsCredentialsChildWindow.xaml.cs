@@ -1,5 +1,7 @@
+using System;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Threading;
 using MahApps.Metro.Controls;
 using NETworkManager.Models.Network;
 using NETworkManager.Settings;
@@ -15,6 +17,14 @@ public partial class WindowsCredentialsChildWindow
     public WindowsCredentialsChildWindow()
     {
         InitializeComponent();
+    }
+
+    private void ChildWindow_OnLoaded(object sender, RoutedEventArgs e)
+    {
+        Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, new Action(delegate
+        {
+            CredentialsControl.FocusInput();
+        }));
     }
 
     /// <summary>
