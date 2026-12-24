@@ -40,6 +40,9 @@ The application automatically creates a daily backup of the `hosts` file, retain
 
 | Button | Description |
 |--------|-------------|
+| **Refresh** | Reloads the entries from the hosts file |
+| **Actions** (⋮) | **Export...** exports the entries shown to a file (disabled without entries), see [Export format](../faq/export-format.md) |
+| **Open hosts file** | Opens the hosts file in the default editor |
 | **Add entry...** | Opens a dialog to add an entry to the hosts file |
 
 ### Context menu

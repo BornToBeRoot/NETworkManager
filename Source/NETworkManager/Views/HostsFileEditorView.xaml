@@ -10,6 +10,7 @@
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
              xmlns:internalControls="clr-namespace:NETworkManager.Controls"
              xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Core"
+             xmlns:utilities="clr-namespace:NETworkManager.Utilities;assembly=NETworkManager.Core"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:HostsFileEditorViewModel}">
@@ -35,60 +36,65 @@
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
-                <!-- Row 0: Header + Refresh + Search -->
-                <Grid Grid.Column="0" Grid.Row="0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Grid.Column="0"
+                <!-- Row 0: Header + Refresh + Search + Actions -->
+                <icons:ResultHeaderPanel Grid.Row="0">
+                    <TextBlock icons:ResultHeaderPanel.Slot="Title"
                                Style="{StaticResource HeaderTextBlock}"
                                Text="{x:Static localization:Strings.HostsFileEntries}"
-                               VerticalAlignment="Center" />
-                    <internalControls:RefreshStatusControl Grid.Column="1"
+                               Margin="0" />
+                    <internalControls:RefreshStatusControl icons:ResultHeaderPanel.Slot="Fill"
                                                            LastRefreshTime="{Binding LastRefreshTime}"
                                                            IsRefreshing="{Binding IsRefreshing}"
-                                                           HorizontalAlignment="Right"
-                                                           Margin="10,0,10,0" />
-                    <StackPanel Grid.Column="2"
+                                                           HorizontalAlignment="Right" />
+                    <StackPanel icons:ResultHeaderPanel.Slot="Tools"
                                 Orientation="Horizontal"
-                                VerticalAlignment="Center"
-                                HorizontalAlignment="Right">
+                                VerticalAlignment="Center">
                         <Button Command="{Binding Path=RefreshCommand}"
                                 Style="{StaticResource CleanButton}"
                                 ToolTip="{x:Static localization:Strings.Refresh}"
                                 Margin="0,0,10,0">
-                            <Rectangle Width="16" Height="16"
+                            <Rectangle Style="{StaticResource ToolbarIconRectangle}"
                                        wpfHelpers:ReloadAnimationHelper.IsReloading="{Binding IsRefreshing}">
                                 <Rectangle.OpacityMask>
-                                    <VisualBrush Stretch="Uniform"
-                                                 Visual="{icons:Lucide Kind=RefreshCw}" />
+                                    <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=RefreshCw}" />
                                 </Rectangle.OpacityMask>
-                                <Rectangle.Style>
-                                    <Style TargetType="{x:Type TypeName=Rectangle}">
-                                        <Setter Property="Fill"
-                                                Value="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsMouseOver}"
-                                                         Value="True">
-                                                <Setter Property="Fill"
-                                                        Value="{DynamicResource ResourceKey=MahApps.Brushes.Gray5}" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Rectangle.Style>
                             </Rectangle>
                         </Button>
                         <TextBox Width="250"
                                  Text="{Binding Path=Search, UpdateSourceTrigger=PropertyChanged}"
                                  wpfHelpers:SearchTextBoxHelper.EnterCommand="{Binding ApplySearchCommand}"
                                  Style="{StaticResource ResourceKey=SearchTextBox}" />
+                        <!-- Actions on the whole list (the row context menu has the actions on the selected rows) -->
+                        <Button wpfHelpers:ContextMenuButtonHelper.OpenOnClick="True"
+                                Style="{StaticResource CleanButton}"
+                                ToolTip="{x:Static localization:Strings.Actions}"
+                                Margin="10,0,0,0">
+                            <Rectangle Style="{StaticResource ToolbarIconRectangle}">
+                                <Rectangle.OpacityMask>
+                                    <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=EllipsisVertical}" />
+                                </Rectangle.OpacityMask>
+                            </Rectangle>
+                            <Button.ContextMenu>
+                                <ContextMenu Style="{StaticResource DefaultContextMenu}" MinWidth="150">
+                                    <MenuItem Header="{x:Static localization:Strings.ExportDots}" Command="{Binding ExportCommand}">
+                                        <MenuItem.Icon>
+                                            <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                                                <Rectangle.OpacityMask>
+                                                    <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=FileOutput}" />
+                                                </Rectangle.OpacityMask>
+                                            </Rectangle>
+                                        </MenuItem.Icon>
+                                    </MenuItem>
+                                </ContextMenu>
+                            </Button.ContextMenu>
+                        </Button>
                     </StackPanel>
-                </Grid>
+                </icons:ResultHeaderPanel>
                 <!-- Row 2: DataGrid -->
                 <icons:MultiSelectDataGrid x:Name="DataGridHostsFileTable"
                                               Grid.Column="0" Grid.Row="2"
+                                              Style="{StaticResource ListDataGrid}"
+                                              VirtualizingPanel.ScrollUnit="Pixel"
                                               ItemsSource="{Binding ResultsView}"
                                               SelectedItem="{Binding SelectedResult}"
                                               SelectedItemsList="{Binding SelectedResults, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
@@ -267,7 +273,7 @@
                         </ContextMenu>
                     </icons:MultiSelectDataGrid.Resources>
                     <icons:MultiSelectDataGrid.RowStyle>
-                        <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource MahApps.Styles.DataGridRow}">
+                        <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource ListDataGridRow}">
                             <EventSetter Event="MouseDoubleClick" Handler="DataGridRow_MouseDoubleClick" />
                             <Setter Property="ContextMenu" Value="{StaticResource MultiRowContextMenu}" />
                             <Style.Triggers>
@@ -280,10 +286,25 @@
                         </Style>
                     </icons:MultiSelectDataGrid.RowStyle>
                     <icons:MultiSelectDataGrid.Columns>
-                        <DataGridCheckBoxColumn Header="{x:Static Member=localization:Strings.Enabled}"
-                                                Binding="{Binding Path=(hostsFileEditor:HostsFileEntry.IsEnabled)}"
+                        <DataGridTemplateColumn Header="{x:Static Member=localization:Strings.Enabled}"
+                                                ClipboardContentBinding="{Binding Path=(hostsFileEditor:HostsFileEntry.IsEnabled), Converter={StaticResource BooleanToStringConverter}}"
                                                 SortMemberPath="IsEnabled"
-                                                MinWidth="100" />
+                                                MinWidth="100">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate DataType="{x:Type hostsFileEditor:HostsFileEntry}">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Ellipse x:Name="StatusDot" Style="{StaticResource StatusDot}" />
+                                        <TextBlock Text="{Binding Path=(hostsFileEditor:HostsFileEntry.IsEnabled), Converter={StaticResource BooleanToStringConverter}}"
+                                                   VerticalAlignment="Center" />
+                                    </StackPanel>
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding Path=(hostsFileEditor:HostsFileEntry.IsEnabled)}" Value="True">
+                                            <Setter TargetName="StatusDot" Property="Tag" Value="{x:Static utilities:StatusLevel.Success}" />
+                                        </DataTrigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
                         <DataGridTextColumn Header="{x:Static Member=localization:Strings.IPAddress}" FontFamily="{StaticResource Fonts.Family.Mono}"
                                             Binding="{Binding Path=(hostsFileEditor:HostsFileEntry.IPAddress)}"
                                             SortMemberPath="IPAddress"
@@ -303,19 +324,11 @@
                     </icons:MultiSelectDataGrid.InputBindings>
                 </icons:MultiSelectDataGrid>
                 <!-- Row 4: Status message -->
-                <Grid Grid.Row="4" VerticalAlignment="Center">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Grid.Column="1"
-                               Style="{StaticResource ResourceKey=AccentTextBlock}"
-                               Visibility="{Binding Path=IsStatusMessageDisplayed, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
-                               Text="{Binding Path=StatusMessage}"
-                               Margin="0,10,0,0"
-                               TextWrapping="Wrap"
-                               VerticalAlignment="Center" />
-                </Grid>
+                <icons:StatusMessageText Grid.Row="4"
+                                         Level="{Binding StatusMessageLevel}"
+                                         Text="{Binding StatusMessage}"
+                                         Visibility="{Binding IsStatusMessageDisplayed, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
+                                         Margin="0,10,0,0" />
                 <!-- Row 6: Open hosts file button (left) + Add entry button (right) -->
                 <Grid Grid.Row="6">
                     <Grid.ColumnDefinitions>

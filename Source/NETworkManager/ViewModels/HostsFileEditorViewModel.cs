@@ -207,6 +207,22 @@ public class HostsFileEditorViewModel : ViewModelBase
         }
     }
 
+    /// <summary>
+    /// Gets the level of the status message (icon and color).
+    /// </summary>
+    public StatusLevel StatusMessageLevel
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
     #endregion
 
     #region Constructor, LoadSettings
@@ -279,8 +295,12 @@ public class HostsFileEditorViewModel : ViewModelBase
     /// <summary>
     /// Gets the command to export the entries.
     /// </summary>
-    public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); },
-        _ => !DialogHelper.IsAnyDialogOpen());
+    public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); }, Export_CanExecute);
+
+    /// <summary>
+    /// Checks if the export command can be executed (only with entries in the list).
+    /// </summary>
+    private bool Export_CanExecute(object parameter) => !DialogHelper.IsAnyDialogOpen() && !ResultsView.IsEmpty;
 
     /// <summary>
     /// Action to export the entries.
@@ -738,6 +758,8 @@ public class HostsFileEditorViewModel : ViewModelBase
                     StatusMessage += Environment.NewLine + string.Format(Strings.RetryingInXSecondsDots,
                         (GlobalStaticConfiguration.ApplicationUIRefreshInterval / 1000d).ToString("0.#"));
 
+                // Warning while it is tried again, error after the last attempt
+                StatusMessageLevel = attempt < attempts ? StatusLevel.Warning : StatusLevel.Error;
                 IsStatusMessageDisplayed = true;
             }
         }
