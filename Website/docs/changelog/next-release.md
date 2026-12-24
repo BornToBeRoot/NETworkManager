@@ -47,7 +47,7 @@ Release date: **xx.xx.2026**
 
 **Hosts File Editor**
 
-- New design of the list. **Export...** is also available in the actions menu (⋮) above the list. [e3834cb](https://github.com/BornToBeRoot/NETworkManager/commit/e3834cb8f6d058530fa7c14602695d7af11e896c)
+- New design of the list. **Export...** is also available in the actions menu (⋮) above the list. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
 
 **SNTP Lookup**
 
