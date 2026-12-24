@@ -300,7 +300,8 @@ public static class HostsFileContent
 
     /// <summary>
     /// Finds entries (IP address, hostname and comment) in the reloaded entries, e.g. to select them again. If there are
-    /// several with the same values, the one in the same line is preferred, then the one with the same text.
+    /// several with the same values, the one with the same text is preferred (in the same line if possible), then the one
+    /// in the same line.
     /// </summary>
     /// <param name="entries">Reloaded entries.</param>
     /// <param name="entriesToFind">Entries to find.</param>
@@ -317,8 +318,8 @@ public static class HostsFileContent
         [
             .. entriesToFind
                 .Select(entry => lookup[(entry.IPAddress, entry.Hostname, entry.Comment ?? string.Empty)]
-                    .OrderByDescending(x => x.LineNumber == entry.LineNumber)
-                    .ThenByDescending(x => x.Line == entry.Line)
+                    .OrderByDescending(x => x.Line == entry.Line)
+                    .ThenByDescending(x => x.LineNumber == entry.LineNumber)
                     .FirstOrDefault())
                 .Where(x => x != null)
                 .Distinct()

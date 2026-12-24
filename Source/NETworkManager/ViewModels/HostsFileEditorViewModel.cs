@@ -371,7 +371,8 @@ public class HostsFileEditorViewModel : ViewModelBase
         if (entries.Count == 0)
             return;
 
-        await ModifyAsync(() => HostsFileEditor.EnableEntriesAsync(entries));
+        await ModifyAsync(() => HostsFileEditor.EnableEntriesAsync(entries),
+            [.. entries.Select(e => ChangeEntry(e, true, e.Comment))]);
     }
 
     /// <summary>
@@ -390,7 +391,8 @@ public class HostsFileEditorViewModel : ViewModelBase
         if (entries.Count == 0)
             return;
 
-        await ModifyAsync(() => HostsFileEditor.DisableEntriesAsync(entries));
+        await ModifyAsync(() => HostsFileEditor.DisableEntriesAsync(entries),
+            [.. entries.Select(e => ChangeEntry(e, false, e.Comment))]);
     }
 
     /// <summary>
@@ -456,12 +458,8 @@ public class HostsFileEditorViewModel : ViewModelBase
 
             if (instance.IsBulkEdit)
             {
-                // The entries with the new comment, to select them afterwards
-                var newEntries = instance.Entries.Select(e =>
-                    new HostsFileEntry(e.IsEnabled, e.IPAddress, e.Hostname, instance.Comment) { LineNumber = e.LineNumber });
-
                 await ModifyAsync(() => HostsFileEditor.EditCommentAsync(instance.Entries, instance.Comment),
-                    [.. newEntries]);
+                    [.. instance.Entries.Select(e => ChangeEntry(e, e.IsEnabled, instance.Comment))]);
                 return;
             }
 
@@ -588,6 +586,14 @@ public class HostsFileEditorViewModel : ViewModelBase
     /// <param name="lineNumber">Expected line in the hosts file (to select the entry afterwards), -1 if unknown.</param>
     private static HostsFileEntry CreateEntry(HostsFileEditorEntryViewModel instance, int lineNumber = -1) =>
         new(instance.IsEnabled, instance.IPAddress, instance.Hostname, instance.Comment) { LineNumber = lineNumber };
+
+    /// <summary>
+    /// Creates the entry as it is in the hosts file after the change, to select it again.
+    /// </summary>
+    private static HostsFileEntry ChangeEntry(HostsFileEntry entry, bool isEnabled, string comment) =>
+        entry.IsEnabled == isEnabled && entry.Comment == comment
+            ? entry
+            : new HostsFileEntry(isEnabled, entry.IPAddress, entry.Hostname, comment) { LineNumber = entry.LineNumber };
 
     /// <summary>
     /// Modifies the hosts file, reloads the entries (also after an error, the list may be outdated) and shows an error

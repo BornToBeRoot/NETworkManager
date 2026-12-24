@@ -238,18 +238,30 @@ public static class HostsFileEditor
         if (!CreateBackup())
             return HostsFileEntryModifyResult.BackupError;
 
+        var newBytes = HostsFileContent.Encode(string.Concat(newLines.Select(x => x + Environment.NewLine)), encoding);
+
         try
         {
             Log.Debug($"ChangeLines - Writing changes to hosts file: {HostsFilePath}");
-            File.WriteAllBytes(HostsFilePath,
-                HostsFileContent.Encode(string.Concat(newLines.Select(x => x + Environment.NewLine)), encoding));
+
+            // Not changed if this throws (e.g. in use by another program or read-only)
+            using var stream = new FileStream(HostsFilePath, FileMode.Open, FileAccess.Write, FileShare.Read, 0);
+
+            try
+            {
+                WriteContent(stream, newBytes);
+            }
+            catch
+            {
+                // Restore the old content (e.g. the disk is full). The file is still open, so changes of other programs
+                // can't be overwritten.
+                WriteContent(stream, oldBytes);
+                throw;
+            }
         }
         catch (Exception ex)
         {
             Log.Error($"ChangeLines - Failed to write changes to hosts file: {HostsFilePath}", ex);
-
-            RestoreContent(oldBytes);
-
             return HostsFileEntryModifyResult.WriteError;
         }
 
@@ -257,20 +269,13 @@ public static class HostsFileEditor
     }
 
     /// <summary>
-    /// Writes the old content back after a failed write (e.g. the disk is full), which may have cut off the file.
+    /// Replaces the content of the file.
     /// </summary>
-    private static void RestoreContent(byte[] bytes)
+    private static void WriteContent(FileStream stream, byte[] bytes)
     {
-        try
-        {
-            // Unchanged if the file couldn't be opened for writing (e.g. locked or read-only)
-            if (!File.ReadAllBytes(HostsFilePath).AsSpan().SequenceEqual(bytes))
-                File.WriteAllBytes(HostsFilePath, bytes);
-        }
-        catch (Exception ex)
-        {
-            Log.Error($"RestoreContent - Failed to restore hosts file: {HostsFilePath}", ex);
-        }
+        stream.Position = 0;
+        stream.Write(bytes);
+        stream.SetLength(bytes.Length);
     }
 
     /// <summary>
