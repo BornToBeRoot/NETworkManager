@@ -35,7 +35,7 @@ Release date: **xx.xx.2026**
 
 **SNTP Lookup**
 
-- Servers can be entered directly (e.g. `10.0.0.1` or `Cloudflare; ntp.example.com:1123`), with a history, also in the run command (`sntp 10.0.0.1`). See [SNTP Lookup](../application/sntp-lookup.md). [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
+- Servers can be entered directly (e.g. `10.0.0.1` or `Cloudflare; ntp.example.com:1123`), with a history, also in the run command (`sntp 10.0.0.1`), which suggests the SNTP server profiles. See [SNTP Lookup](../application/sntp-lookup.md). [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 - `[Windows NTP]` queries the time source of Windows (the configured NTP servers or a domain controller). [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 - New setting to show the times in local time instead of UTC. See [Show times in local time](../application/sntp-lookup.md#show-times-in-local-time-instead-of-utc). [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 

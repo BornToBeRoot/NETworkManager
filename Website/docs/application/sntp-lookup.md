@@ -34,7 +34,7 @@ The header of the result shows how many servers answered, the errors and the tim
 
 ## Run command
 
-Open the tool with `sntplookup`, `sntp` or `ntp`. Add servers (validated like the input) to query them, e.g. `sntp 10.0.0.1` or `sntp cloudflare;"Google Public NTP"` (a name with spaces in quotes). Without a server, only the tool is opened. See [Run Command](../run-command.md).
+Open the tool with `sntplookup`, `sntp` or `ntp`. Add servers (validated like the input) to query them, e.g. `sntp 10.0.0.1` or `sntp cloudflare;"Google Public NTP"` (a name with spaces in quotes). `[Windows NTP]` and the SNTP server profiles are suggested while the servers are typed (also after a `;`). Without a server, only the tool is opened. See [Run Command](../run-command.md).
 
 ## Settings
 

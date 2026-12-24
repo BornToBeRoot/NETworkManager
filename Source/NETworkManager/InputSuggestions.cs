@@ -142,12 +142,20 @@ public sealed class InputSuggestions
     public static InputSuggestions ForSNTPLookupSNTPServers()
     {
         return new InputSuggestions(SettingsManager.Current.SNTPLookup_SNTPServers,
-            () => SettingsManager.Current.SNTPLookup_SNTPServers
-                .OrderBy(x => x.Name, StringComparer.OrdinalIgnoreCase)
-                .Select(x => (x.Name, string.Join("; ", x.Servers.Select(server =>
-                    server.Port == SNTPServer.DefaultPort ? server.Server : server.ToString()))))
-                .Prepend((SNTPServer.WindowsNTPServerName, null)),
-            Strings.SNTPServers, SettingsManager.Current.SNTPLookup_SNTPServerHistory);
+            GetSNTPLookupSNTPServers, Strings.SNTPServers, SettingsManager.Current.SNTPLookup_SNTPServerHistory);
+    }
+
+    /// <summary>
+    ///     Gets the NTP servers of Windows (always first) and the SNTP servers of SNTP Lookup (sorted by name), with
+    ///     their servers - the same list in the input of the tool and in the run command.
+    /// </summary>
+    public static IEnumerable<(string Name, string Description)> GetSNTPLookupSNTPServers()
+    {
+        return SettingsManager.Current.SNTPLookup_SNTPServers
+            .OrderBy(x => x.Name, StringComparer.OrdinalIgnoreCase)
+            .Select(x => (x.Name, string.Join("; ", x.Servers.Select(server =>
+                server.Port == SNTPServer.DefaultPort ? server.Server : server.ToString()))))
+            .Prepend((SNTPServer.WindowsNTPServerName, null));
     }
 
     /// <summary>

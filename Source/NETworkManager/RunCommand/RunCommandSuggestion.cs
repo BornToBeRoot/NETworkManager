@@ -44,6 +44,11 @@ public enum RunCommandSuggestionKind
     ServiceTypeProfile,
 
     /// <summary>
+    ///     SNTP server configured in the SNTP lookup (e.g. "Cloudflare") or the NTP servers of Windows.
+    /// </summary>
+    SNTPServer,
+
+    /// <summary>
     ///     Duration of the mDNS Discovery tool (seconds, 0 = until stopped).
     /// </summary>
     Duration,
