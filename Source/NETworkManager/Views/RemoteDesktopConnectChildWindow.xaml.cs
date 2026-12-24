@@ -16,7 +16,8 @@ public partial class RemoteDesktopConnectChildWindow
     {
         Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, new Action(delegate
         {
-            FocusHelper.FocusAtEnd(ComboBoxHost);
+            // "Connect as...": name and host of the profile can't be changed
+            FocusHelper.FocusAtEnd(ComboBoxHost.IsEnabled ? ComboBoxHost : TextBoxUsername);
         }));
     }
 }

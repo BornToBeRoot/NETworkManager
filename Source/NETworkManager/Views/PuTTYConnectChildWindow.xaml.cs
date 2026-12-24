@@ -16,7 +16,8 @@ public partial class PuTTYConnectChildWindow
     {
         Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, new Action(delegate
         {
-            FocusHelper.FocusAtEnd(ComboBoxHost);
+            // The serial line replaces the host if "Serial" is the default connection mode
+            FocusHelper.FocusAtEnd(ComboBoxHost.Visibility == Visibility.Visible ? ComboBoxHost : ComboBoxSerialLine);
         }));
     }
 }
