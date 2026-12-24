@@ -1,3 +1,5 @@
+using NETworkManager.Utilities.WPF;
+
 namespace NETworkManager.Controls;
 
 /// <summary>
@@ -12,5 +14,16 @@ public partial class WindowsCredentialsControl
 
         // Invalid input of the text boxes: the dialog can't be saved
         InputErrorTracker.Track(this);
+    }
+
+    /// <summary>
+    ///     Focuses the username, or "Use credentials" if it is off (the username is disabled).
+    /// </summary>
+    public void FocusInput()
+    {
+        if (TextBoxUsername.IsEnabled)
+            FocusHelper.FocusAtEnd(TextBoxUsername);
+        else
+            ToggleSwitchUseCredentials.Focus();
     }
 }

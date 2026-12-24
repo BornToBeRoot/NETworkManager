@@ -11,6 +11,7 @@
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              TitleBarCloseButtonCommand="{Binding Path=CancelCommand}"
              Style="{StaticResource DefaultChildWindow}"
+             Loaded="ChildWindow_OnLoaded"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:DropDownViewModel}">
     <mah:ChildWindow.Resources>
         <converters:StringIsNotNullOrEmptyToBooleanConverter x:Key="StringIsNotNullOrEmptyToBooleanConverter" />

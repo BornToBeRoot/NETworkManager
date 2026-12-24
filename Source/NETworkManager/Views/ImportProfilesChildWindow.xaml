@@ -8,6 +8,7 @@
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              TitleBarCloseButtonCommand="{Binding CancelCommand}"
              Style="{StaticResource DefaultChildWindow}"
+             Loaded="ChildWindow_OnLoaded"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:ImportProfilesViewModel}">
     <Grid Margin="10">
         <Grid.RowDefinitions>
@@ -25,7 +26,7 @@
                 <ColumnDefinition Width="2*" />
             </Grid.ColumnDefinitions>
             <TextBlock Grid.Column="0" Text="{x:Static localization:Strings.Source}" />
-            <ListBox Grid.Column="2" ItemsSource="{Binding Methods}"
+            <ListBox x:Name="ListBoxMethods" Grid.Column="2" ItemsSource="{Binding Methods}"
                      SelectedItem="{Binding SelectedMethod}"
                      BorderThickness="0" Background="Transparent" Padding="0">
                 <ListBox.ItemContainerStyle>
