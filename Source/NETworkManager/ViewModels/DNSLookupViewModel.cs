@@ -1042,7 +1042,7 @@ public class DNSLookupViewModel : ViewModelBase
         },
             [
                 ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
-            ], true,
+            ], SelectedResults is { Count: > 0 },
             SettingsManager.Current.DNSLookup_ExportFileType, SettingsManager.Current.DNSLookup_ExportFilePath);
 
         childWindow.Title = Strings.Export;
