@@ -45,6 +45,10 @@ Release date: **xx.xx.2026**
 - Slightly thinner scroll bars. On Windows 11, hovering the maximize button shows the snap layouts.
 - "Update available!" and "Restart required" in the title bar are now labels with an icon and a short text (only the icon if the window is narrow). The tooltip of the update shows the new version.
 
+**Hosts File Editor**
+
+- New design of the list. **Export...** is also available in the actions menu (⋮) above the list. [e3834cb](https://github.com/BornToBeRoot/NETworkManager/commit/e3834cb8f6d058530fa7c14602695d7af11e896c)
+
 **SNTP Lookup**
 
 - New design of the results with the number of answers and errors, **Open in** and **Copy** for several servers. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
