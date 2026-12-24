@@ -44,12 +44,19 @@ public class HostsFileEntry
     public OpenInTarget OpenInTarget => OpenInTarget.FromHost(Hostname.Split(' ')[0]) with { IPAddress = IPAddress };
 
     /// <summary>
-    /// Compares the IP addresses of two entries by their value (not as text), e.g. to sort them.
+    /// Compares the IP addresses of two entries by their value (not as text), e.g. to sort them. Invalid ones are first.
     /// </summary>
     public static int CompareIPAddresses(HostsFileEntry x, HostsFileEntry y)
     {
-        return IPAddressHelper.CompareIPAddresses(System.Net.IPAddress.Parse(x.IPAddress),
-            System.Net.IPAddress.Parse(y.IPAddress));
+        var isXValid = System.Net.IPAddress.TryParse(x.IPAddress, out var xIPAddress);
+        var isYValid = System.Net.IPAddress.TryParse(y.IPAddress, out var yIPAddress);
+
+        if (isXValid && isYValid)
+            return IPAddressHelper.CompareIPAddresses(xIPAddress, yIPAddress);
+
+        return isXValid == isYValid
+            ? string.CompareOrdinal(x.IPAddress, y.IPAddress)
+            : isXValid.CompareTo(isYValid);
     }
 
     /// <summary>

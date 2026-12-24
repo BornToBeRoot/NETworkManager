@@ -39,6 +39,10 @@ public static class HostsFileContent
     /// <returns>Text and the encoding to write it back (see <see cref="Encode"/>).</returns>
     public static (string Text, Encoding Encoding) Decode(byte[] bytes, Encoding ansiEncoding = null)
     {
+        // Remove the byte order mark of UTF-8, otherwise the reader would replace invalid bytes instead of throwing
+        if (bytes.AsSpan().StartsWith(Encoding.UTF8.Preamble))
+            bytes = bytes[Encoding.UTF8.Preamble.Length..];
+
         try
         {
             using var reader = new StreamReader(new MemoryStream(bytes), Utf8);
@@ -121,7 +125,7 @@ public static class HostsFileContent
     {
         var match = RegexHelper.HostsFileEntryRegex().Match(line.Trim());
 
-        if (!match.Success || !IsIPAddress(match.Groups[2].Value))
+        if (!match.Success || !(IsIPAddress(match.Groups[2].Value) || HasIPv4Format(match.Groups[2].Value)))
             return null;
 
         var isEnabled = !match.Groups[1].Success;
@@ -149,6 +153,17 @@ public static class HostsFileContent
                RegexHelper.HostsFileIPAddressRegex().IsMatch(value) &&
                (value.Contains(':') || value.Count(x => x == '.') == 3) &&
                IPAddress.TryParse(value, out _);
+    }
+
+    /// <summary>
+    /// Checks if the value has 4 parts with 1 - 3 digits. Also if it is not valid (e.g. "192.168.008.009", which is read as
+    /// octal), so an existing entry is listed and can be corrected.
+    /// </summary>
+    private static bool HasIPv4Format(string value)
+    {
+        var parts = value.Split('.');
+
+        return parts.Length == 4 && parts.All(x => x.Length is > 0 and <= 3 && x.All(char.IsAsciiDigit));
     }
 
     /// <summary>

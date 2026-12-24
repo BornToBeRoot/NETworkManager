@@ -18,6 +18,7 @@ public class HostsFileContentTests
     [InlineData("#10.0.0.1 my_host", false, "10.0.0.1", "my_host", "")]
     [InlineData("10.0.0.1 a # #1 server", true, "10.0.0.1", "a", "#1 server")]
     [InlineData(":: ads.com", true, "::", "ads.com", "")]
+    [InlineData("192.168.008.009 a", true, "192.168.008.009", "a", "")]
     [InlineData("::1 localhost", true, "::1", "localhost", "")]
     [InlineData("fe80::1%12 a", true, "fe80::1%12", "a", "")]
     [InlineData("::ffff:10.0.0.1 a", true, "::ffff:10.0.0.1", "a", "")]
@@ -38,7 +39,8 @@ public class HostsFileContentTests
     [InlineData("# 10.0.0.1 - gateway")]
     [InlineData("## 10.0.0.1 a")]
     [InlineData("10.0.0.1")]
-    [InlineData("999.1.1.1 a")]
+    [InlineData("1.2.3 a")]
+    [InlineData("1.2.3.4444 a")]
     [InlineData("#      102.54.94.97     rhino.acme.com          # source server")]
     [InlineData("#       38.25.63.10     x.acme.com              # x client host")]
     public void IgnoresOtherLines(string line)
@@ -72,6 +74,7 @@ public class HostsFileContentTests
     [InlineData("[::1]", false)]
     [InlineData("[::1]:80", false)]
     [InlineData("10.0.0.256", false)]
+    [InlineData("192.168.008.009", false)]
     [InlineData("", false)]
     [InlineData(null, false)]
     public void IsIPAddress(string value, bool expected)
@@ -212,6 +215,17 @@ public class HostsFileContentTests
     }
 
     [Fact]
+    public void KeepsAnsiTextInFileWithUtf8ByteOrderMark()
+    {
+        var ansi = Encoding.Latin1.GetBytes("# Büro");
+
+        var (text, encoding) = HostsFileContent.Decode([.. Encoding.UTF8.GetPreamble(), .. ansi], Encoding.Latin1);
+
+        Assert.Equal("# Büro", text);
+        Assert.Equal(ansi, HostsFileContent.Encode(text, encoding));
+    }
+
+    [Fact]
     public void FindPrefersTheSameLineThenTheSameText()
     {
         var entries = HostsFileContent.Parse(["10.0.0.1 a # old", "10.0.0.2 b", "10.0.0.1    a        # new"]);
@@ -262,5 +276,11 @@ public class HostsFileContentTests
 
         Assert.True(HostsFileEntry.CompareIPAddresses(low, high) < 0);
         Assert.Equal(0, HostsFileEntry.CompareIPAddresses(low, low));
+
+        var invalid = new HostsFileEntry(true, "192.168.008.009", "a", "");
+
+        Assert.True(HostsFileEntry.CompareIPAddresses(invalid, low) < 0);
+        Assert.True(HostsFileEntry.CompareIPAddresses(low, invalid) > 0);
+        Assert.Equal(0, HostsFileEntry.CompareIPAddresses(invalid, invalid));
     }
 }

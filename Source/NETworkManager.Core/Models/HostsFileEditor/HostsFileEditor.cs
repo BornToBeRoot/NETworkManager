@@ -289,22 +289,42 @@ public static class HostsFileEditor
             return false;
         }
 
-        // The backup was created, an old one that can't be deleted doesn't matter
+        // The backup was created, an error while deleting old ones doesn't matter
+        DeleteOldBackups();
+
+        return true;
+    }
+
+    /// <summary>
+    /// Deletes old backups (see <see cref="HostsFileBackupsToKeep"/>).
+    /// </summary>
+    private static void DeleteOldBackups()
+    {
+        List<string> filePaths;
+
         try
         {
-            foreach (var filePath in HostsFileContent.GetBackupsToDelete(Directory.GetFiles(HostsFolderPath),
-                         HostsFileBackupIdentifier, HostsFileBackupsToKeep))
-            {
-                Log.Debug($"CreateBackup - Deleting old backup file: {filePath}");
-                File.Delete(filePath);
-            }
+            filePaths = HostsFileContent.GetBackupsToDelete(Directory.GetFiles(HostsFolderPath),
+                HostsFileBackupIdentifier, HostsFileBackupsToKeep);
         }
         catch (Exception ex)
         {
-            Log.Error("CreateBackup - Failed to delete old backup files.", ex);
+            Log.Error($"DeleteOldBackups - Failed to get backup files: {HostsFolderPath}", ex);
+            return;
         }
 
-        return true;
+        foreach (var filePath in filePaths)
+        {
+            try
+            {
+                Log.Debug($"DeleteOldBackups - Deleting old backup file: {filePath}");
+                File.Delete(filePath);
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"DeleteOldBackups - Failed to delete old backup file: {filePath}", ex);
+            }
+        }
     }
 
     #endregion

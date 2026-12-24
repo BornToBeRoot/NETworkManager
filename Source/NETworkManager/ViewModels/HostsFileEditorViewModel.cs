@@ -414,7 +414,7 @@ public class HostsFileEditorViewModel : ViewModelBase
 
             var newEntry = CreateEntry(instance);
 
-            await ModifyAsync(() => HostsFileEditor.AddEntryAsync(newEntry), newEntry);
+            await ModifyAsync(() => HostsFileEditor.AddEntryAsync(newEntry), [newEntry]);
         }, _ =>
         {
             childWindow.IsOpen = false;
@@ -462,7 +462,7 @@ public class HostsFileEditorViewModel : ViewModelBase
 
             var newEntry = CreateEntry(instance, instance.Entry.LineNumber);
 
-            await ModifyAsync(() => HostsFileEditor.EditEntryAsync(instance.Entry, newEntry), newEntry);
+            await ModifyAsync(() => HostsFileEditor.EditEntryAsync(instance.Entry, newEntry), [newEntry]);
         }
 
         void CancelAction(HostsFileEditorEntryViewModel _)
@@ -512,7 +512,7 @@ public class HostsFileEditorViewModel : ViewModelBase
             // Added below the original entry
             var newEntry = CreateEntry(instance, instance.Entry.LineNumber + 1);
 
-            await ModifyAsync(() => HostsFileEditor.AddEntryAsync(newEntry, instance.Entry), newEntry);
+            await ModifyAsync(() => HostsFileEditor.AddEntryAsync(newEntry, instance.Entry), [newEntry]);
         }, _ =>
         {
             childWindow.IsOpen = false;
@@ -572,7 +572,8 @@ public class HostsFileEditorViewModel : ViewModelBase
             return;
         }
 
-        await ModifyAsync(() => HostsFileEditor.DeleteEntriesAsync(entries));
+        // Select nothing, otherwise another entry with the same IP address and hostname would be selected
+        await ModifyAsync(() => HostsFileEditor.DeleteEntriesAsync(entries), []);
     }
 
     /// <summary>
@@ -588,8 +589,10 @@ public class HostsFileEditorViewModel : ViewModelBase
     /// message if it failed.
     /// </summary>
     /// <param name="modify">Function that modifies the hosts file.</param>
-    /// <param name="entryToSelect">Entry to select afterwards, <see langword="null"/> to keep the selection.</param>
-    private async Task ModifyAsync(Func<Task<HostsFileEntryModifyResult>> modify, HostsFileEntry entryToSelect = null)
+    /// <param name="entriesToSelect">Entries to select if it was successful, <see langword="null"/> to keep the
+    /// selection.</param>
+    private async Task ModifyAsync(Func<Task<HostsFileEntryModifyResult>> modify,
+        IReadOnlyList<HostsFileEntry> entriesToSelect = null)
     {
         IsModifying = true;
 
@@ -604,7 +607,7 @@ public class HostsFileEditorViewModel : ViewModelBase
             IsModifying = false;
         }
 
-        _ = Refresh(entryToSelect);
+        _ = Refresh(result == HostsFileEntryModifyResult.Success ? entriesToSelect : null);
 
         if (result != HostsFileEntryModifyResult.Success)
             await ShowErrorMessageAsync(result);
@@ -734,10 +737,10 @@ public class HostsFileEditorViewModel : ViewModelBase
     /// <summary>
     /// Refreshes the hosts file entries.
     /// </summary>
-    /// <param name="entryToSelect">Entry to select afterwards, <see langword="null"/> to keep the selection.</param>
+    /// <param name="entriesToSelect">Entries to select afterwards, <see langword="null"/> to keep the selection.</param>
     /// <param name="isManual">Refresh by the user: takes at least the refresh interval, so the refresh button can't be
     /// spammed.</param>
-    private async Task Refresh(HostsFileEntry entryToSelect = null, bool isManual = false)
+    private async Task Refresh(IReadOnlyList<HostsFileEntry> entriesToSelect = null, bool isManual = false)
     {
         if (IsRefreshing)
             return;
@@ -768,7 +771,7 @@ public class HostsFileEditorViewModel : ViewModelBase
                 _lastWriteTime = lastWriteTime;
 
                 // Replacing the entries clears the selection
-                var entriesToSelect = entryToSelect != null ? [entryToSelect] : GetTargetEntries();
+                entriesToSelect ??= GetTargetEntries();
 
                 Results.ReplaceAll(entries);
 
