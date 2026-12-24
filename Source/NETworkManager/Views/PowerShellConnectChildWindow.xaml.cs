@@ -17,7 +17,7 @@ public partial class PowerShellConnectChildWindow
         Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, new Action(delegate
         {
             if (ComboBoxHost.Visibility == Visibility.Visible)
-                ComboBoxHost.Focus();
+                FocusHelper.FocusAtEnd(ComboBoxHost);
             else
                 FocusHelper.FocusAtEnd(TextBoxCommand);
         }));
