@@ -12,7 +12,6 @@ using NETworkManager.Views;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
@@ -33,9 +32,9 @@ public class HostsFileEditorViewModel : ViewModelBase
     private static readonly ILog Log = LogManager.GetLogger(typeof(HostsFileEditorViewModel));
 
     /// <summary>
-    /// Indicates whether the view model is loading.
+    /// Last write time of the hosts file when it was loaded, to detect changes (see <see cref="RefreshIfChanged"/>).
     /// </summary>
-    private readonly bool _isLoading;
+    private DateTime _lastWriteTime;
 
     /// <summary>
     /// Delays filtering while the user is typing (see <see cref="Search"/>), so a large list is not filtered on
@@ -64,20 +63,9 @@ public class HostsFileEditorViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Gets or sets the collection of hosts file entries.
+    /// Gets the collection of hosts file entries.
     /// </summary>
-    public ObservableCollection<HostsFileEntry> Results
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-            field = value;
-            OnPropertyChanged();
-        }
-    } = [];
+    public ObservableRangeCollection<HostsFileEntry> Results { get; } = [];
 
     /// <summary>
     /// Gets the collection view for the hosts file entries.
@@ -234,8 +222,6 @@ public class HostsFileEditorViewModel : ViewModelBase
     {
         _searchDelay = new SearchDelay(GlobalStaticConfiguration.SearchDispatcherTimerTimeSpan, ApplySearch);
 
-        _isLoading = true;
-
         // Result view + search
         ResultsView = CollectionViewSource.GetDefaultView(Results);
         ResultsView.Filter = o =>
@@ -252,15 +238,13 @@ public class HostsFileEditorViewModel : ViewModelBase
         };
 
         // Get hosts file entries
-        _ = Refresh(true);
+        _ = Refresh();
 
         // Watch hosts file for changes
         HostsFileEditor.HostsFileChanged += (_, _) =>
         {
-            Application.Current.Dispatcher.Invoke(() => { _ = Refresh(); });
+            Application.Current.Dispatcher.Invoke(RefreshIfChanged);
         };
-
-        _isLoading = false;
     }
 
     #endregion
@@ -289,7 +273,7 @@ public class HostsFileEditorViewModel : ViewModelBase
     /// </summary>
     private async Task RefreshAction()
     {
-        await Refresh();
+        await Refresh(isManual: true);
     }
 
     /// <summary>
@@ -309,6 +293,9 @@ public class HostsFileEditorViewModel : ViewModelBase
     {
         var childWindow = new ExportChildWindow();
 
+        // The list can be reloaded while the dialog is open, which replaces the entries
+        var selectedEntries = ResultsView.GetSelectedItemsInViewOrder<HostsFileEntry>(SelectedResults);
+
         var childWindowViewModel = new ExportViewModel(async instance =>
             {
                 childWindow.IsOpen = false;
@@ -317,7 +304,9 @@ public class HostsFileEditorViewModel : ViewModelBase
                 {
                     // The rows shown in the grid (search / filter) in the order shown (sorting). Copied on the UI thread,
                     // exported in the background
-                    var results = ResultsView.GetItemsInViewOrder<HostsFileEntry>(instance.ExportAll, SelectedResults);
+                    var results = instance.ExportAll
+                        ? ResultsView.GetItemsInViewOrder<HostsFileEntry>()
+                        : selectedEntries;
 
                     await Task.Run(() => ExportManager.Export(instance.FilePath, instance.FileType, results));
                 }
@@ -337,7 +326,7 @@ public class HostsFileEditorViewModel : ViewModelBase
                 childWindow.IsOpen = false;
             }, [
                 ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
-            ], true, SettingsManager.Current.HostsFileEditor_ExportFileType,
+            ], selectedEntries.Count > 0, SettingsManager.Current.HostsFileEditor_ExportFileType,
             SettingsManager.Current.HostsFileEditor_ExportFilePath);
 
         childWindow.Title = Strings.Export;
@@ -377,14 +366,7 @@ public class HostsFileEditorViewModel : ViewModelBase
         if (entries.Count == 0)
             return;
 
-        IsModifying = true;
-
-        var result = await HostsFileEditor.EnableEntriesAsync(entries);
-
-        if (result != HostsFileEntryModifyResult.Success)
-            await ShowErrorMessageAsync(result);
-
-        IsModifying = false;
+        await ModifyAsync(() => HostsFileEditor.EnableEntriesAsync(entries));
     }
 
     /// <summary>
@@ -403,14 +385,7 @@ public class HostsFileEditorViewModel : ViewModelBase
         if (entries.Count == 0)
             return;
 
-        IsModifying = true;
-
-        var result = await HostsFileEditor.DisableEntriesAsync(entries);
-
-        if (result != HostsFileEntryModifyResult.Success)
-            await ShowErrorMessageAsync(result);
-
-        IsModifying = false;
+        await ModifyAsync(() => HostsFileEditor.DisableEntriesAsync(entries));
     }
 
     /// <summary>
@@ -432,24 +407,14 @@ public class HostsFileEditorViewModel : ViewModelBase
         {
             childWindow.IsOpen = false;
 
-            var result = await HostsFileEditor.AddEntryAsync(new HostsFileEntry
-                (
-                    instance.IsEnabled,
-                    instance.IPAddress,
-                    instance.Hostname,
-                    instance.Comment
-                )
-            );
+            var newEntry = CreateEntry(instance);
 
-            if (result != HostsFileEntryModifyResult.Success)
-                await ShowErrorMessageAsync(result);
-
-            IsModifying = false;
+            await ModifyAsync(() => HostsFileEditor.AddEntryAsync(newEntry), newEntry);
         }, _ =>
         {
             childWindow.IsOpen = false;
 
-            IsModifying = false;
+            CancelModify();
         });
 
         childWindow.Title = Strings.AddEntry;
@@ -484,28 +449,22 @@ public class HostsFileEditorViewModel : ViewModelBase
         {
             childWindow.IsOpen = false;
 
-            var result = instance.IsBulkEdit
-                ? await HostsFileEditor.EditCommentAsync(instance.Entries, instance.Comment)
-                : await HostsFileEditor.EditEntryAsync(instance.Entry, new HostsFileEntry
-                    (
-                        instance.IsEnabled,
-                        instance.IPAddress,
-                        instance.Hostname,
-                        instance.Comment
-                    )
-                );
+            if (instance.IsBulkEdit)
+            {
+                await ModifyAsync(() => HostsFileEditor.EditCommentAsync(instance.Entries, instance.Comment));
+                return;
+            }
 
-            if (result != HostsFileEntryModifyResult.Success)
-                await ShowErrorMessageAsync(result);
+            var newEntry = CreateEntry(instance);
 
-            IsModifying = false;
+            await ModifyAsync(() => HostsFileEditor.EditEntryAsync(instance.Entry, newEntry), newEntry);
         }
 
         void CancelAction(HostsFileEditorEntryViewModel _)
         {
             childWindow.IsOpen = false;
 
-            IsModifying = false;
+            CancelModify();
         }
 
         if (entries.Count > 1)
@@ -545,24 +504,14 @@ public class HostsFileEditorViewModel : ViewModelBase
         {
             childWindow.IsOpen = false;
 
-            var result = await HostsFileEditor.AddEntryAsync(new HostsFileEntry
-                (
-                    instance.IsEnabled,
-                    instance.IPAddress,
-                    instance.Hostname,
-                    instance.Comment
-                ), instance.Entry
-            );
+            var newEntry = CreateEntry(instance);
 
-            if (result != HostsFileEntryModifyResult.Success)
-                await ShowErrorMessageAsync(result);
-
-            IsModifying = false;
+            await ModifyAsync(() => HostsFileEditor.AddEntryAsync(newEntry, instance.Entry), newEntry);
         }, _ =>
         {
             childWindow.IsOpen = false;
 
-            IsModifying = false;
+            CancelModify();
         }, SelectedResult, EditMode.Copy);
 
         childWindow.Title = Strings.CopyEntry;
@@ -613,16 +562,76 @@ public class HostsFileEditorViewModel : ViewModelBase
 
         if (!result)
         {
-            IsModifying = false;
+            CancelModify();
             return;
         }
 
-        var modifyResult = await HostsFileEditor.DeleteEntriesAsync(entries);
+        await ModifyAsync(() => HostsFileEditor.DeleteEntriesAsync(entries));
+    }
 
-        if (modifyResult != HostsFileEntryModifyResult.Success)
-            await ShowErrorMessageAsync(modifyResult);
+    /// <summary>
+    /// Creates an entry from the values the user entered in the dialog.
+    /// </summary>
+    private static HostsFileEntry CreateEntry(HostsFileEditorEntryViewModel instance) =>
+        new(instance.IsEnabled, instance.IPAddress, instance.Hostname, instance.Comment);
 
+    /// <summary>
+    /// Modifies the hosts file, reloads the entries (also after an error, the list may be outdated) and shows an error
+    /// message if it failed.
+    /// </summary>
+    /// <param name="modify">Function that modifies the hosts file.</param>
+    /// <param name="entryToSelect">Entry to select afterwards, <see langword="null"/> to keep the selection.</param>
+    private async Task ModifyAsync(Func<Task<HostsFileEntryModifyResult>> modify, HostsFileEntry entryToSelect = null)
+    {
+        IsModifying = true;
+
+        HostsFileEntryModifyResult result;
+
+        try
+        {
+            result = await modify();
+        }
+        finally
+        {
+            IsModifying = false;
+        }
+
+        _ = Refresh(entryToSelect);
+
+        if (result != HostsFileEntryModifyResult.Success)
+            await ShowErrorMessageAsync(result);
+    }
+
+    /// <summary>
+    /// Called when a dialog to modify entries is canceled. Changes of the hosts file are not loaded while it is open.
+    /// </summary>
+    private void CancelModify()
+    {
         IsModifying = false;
+
+        RefreshIfChanged();
+    }
+
+    /// <summary>
+    /// Gets the command to copy a value of all selected entries, one line per entry.
+    /// </summary>
+    public ICommand CopySelectedResultsCommand => new RelayCommand(CopySelectedResultsAction);
+
+    private void CopySelectedResultsAction(object parameter)
+    {
+        Func<HostsFileEntry, string> selector = parameter switch
+        {
+            "IPAddress" => x => x.IPAddress,
+            "Hostname" => x => x.Hostname,
+            "Comment" => x => x.Comment,
+            _ => null
+        };
+
+        if (selector == null)
+            return;
+
+        ClipboardHelper.SetClipboard(string.Join(Environment.NewLine,
+            ResultsView.GetSelectedItemsInViewOrder<HostsFileEntry>(SelectedResults).Select(selector)));
     }
 
     /// <summary>
@@ -705,15 +714,29 @@ public class HostsFileEditorViewModel : ViewModelBase
     #region Methods
 
     /// <summary>
+    /// Refreshes the hosts file entries if the file was changed since it was loaded. Not while refreshing or modifying,
+    /// this is checked again afterwards.
+    /// </summary>
+    private void RefreshIfChanged()
+    {
+        if (!IsRefreshing && !IsModifying && HostsFileEditor.GetLastWriteTime() != _lastWriteTime)
+            _ = Refresh();
+    }
+
+    /// <summary>
     /// Refreshes the hosts file entries.
     /// </summary>
-    /// <param name="init">Indicates whether this is the initial refresh.</param>
-    private async Task Refresh(bool init = false)
+    /// <param name="entryToSelect">Entry to select afterwards, <see langword="null"/> to keep the selection.</param>
+    /// <param name="isManual">Refresh by the user: takes at least the refresh interval, so the refresh button can't be
+    /// spammed.</param>
+    private async Task Refresh(HostsFileEntry entryToSelect = null, bool isManual = false)
     {
         if (IsRefreshing)
             return;
 
         IsRefreshing = true;
+
+        var isLoaded = false;
 
         // An error of the last refresh / action is hidden (the refresh icon spins while refreshing)
         IsStatusMessageDisplayed = false;
@@ -729,16 +752,26 @@ public class HostsFileEditorViewModel : ViewModelBase
 
             try
             {
-                // The first load right away; a refresh takes at least the refresh interval (the refresh button can't
-                // be spammed), loading runs at the same time
-                var entries = init || attempt > 1
-                    ? await HostsFileEditor.GetHostsFileEntriesAsync()
-                    : await TaskHelper.WithMinimumDurationAsync(() => HostsFileEditor.GetHostsFileEntriesAsync(),
-                        GlobalStaticConfiguration.ApplicationUIRefreshInterval);
+                var (entries, lastWriteTime) = isManual && attempt == 1
+                    ? await TaskHelper.WithMinimumDurationAsync(() => HostsFileEditor.GetHostsFileEntriesAsync(),
+                        GlobalStaticConfiguration.ApplicationUIRefreshInterval)
+                    : await HostsFileEditor.GetHostsFileEntriesAsync();
 
-                Results.Clear();
+                _lastWriteTime = lastWriteTime;
 
-                entries.ToList().ForEach(Results.Add);
+                // Replacing the entries clears the selection
+                entryToSelect ??= SelectedResult;
+
+                Results.ReplaceAll(entries);
+
+                // Not if the entry is hidden by the search, otherwise actions (e.g. Del) would apply to an entry that is
+                // not visible
+                var reloadedEntry = HostsFileContent.Find(entries, entryToSelect);
+
+                if (reloadedEntry != null && ResultsView.Contains(reloadedEntry))
+                    SelectedResult = reloadedEntry;
+
+                isLoaded = true;
 
                 LastRefreshTime = DateTime.Now;
 
@@ -765,6 +798,10 @@ public class HostsFileEditorViewModel : ViewModelBase
         }
 
         IsRefreshing = false;
+
+        // The file was changed again while it was loaded
+        if (isLoaded)
+            RefreshIfChanged();
     }
 
     /// <summary>
