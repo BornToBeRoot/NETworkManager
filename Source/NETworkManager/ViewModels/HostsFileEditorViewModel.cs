@@ -32,9 +32,19 @@ public class HostsFileEditorViewModel : ViewModelBase
     private static readonly ILog Log = LogManager.GetLogger(typeof(HostsFileEditorViewModel));
 
     /// <summary>
-    /// State of the hosts file when it was loaded, to detect changes (see <see cref="RefreshIfChanged"/>).
+    /// State of the hosts file when it was loaded (default if loading failed), to detect changes (see <see cref="RefreshIfChanged"/>).
     /// </summary>
     private (DateTime LastWriteTime, long Length) _fileState;
+
+    /// <summary>
+    /// End of the last refresh (<see cref="Environment.TickCount64"/>), see <see cref="RefreshIfChanged"/>.
+    /// </summary>
+    private long _lastRefreshEnd;
+
+    /// <summary>
+    /// Indicates whether <see cref="RefreshIfChanged"/> waits to refresh.
+    /// </summary>
+    private bool _isRefreshPending;
 
     /// <summary>
     /// Maximum number of entries that are selected again after a refresh (selecting more rows blocks the UI).
@@ -248,7 +258,7 @@ public class HostsFileEditorViewModel : ViewModelBase
         // Watch hosts file for changes
         HostsFileEditor.HostsFileChanged += (_, _) =>
         {
-            Application.Current.Dispatcher.Invoke(RefreshIfChanged);
+            Application.Current.Dispatcher.Invoke(() => { _ = RefreshIfChanged(); });
         };
     }
 
@@ -631,7 +641,7 @@ public class HostsFileEditorViewModel : ViewModelBase
     {
         IsModifying = false;
 
-        RefreshIfChanged();
+        _ = RefreshIfChanged();
     }
 
     /// <summary>
@@ -739,10 +749,30 @@ public class HostsFileEditorViewModel : ViewModelBase
     /// Refreshes the hosts file entries if the file was changed since it was loaded. Not while refreshing or modifying,
     /// this is checked again afterwards.
     /// </summary>
-    private void RefreshIfChanged()
+    private async Task RefreshIfChanged()
     {
-        if (!IsRefreshing && !IsModifying && HostsFileEditor.GetFileState() != _fileState)
-            _ = Refresh();
+        if (_isRefreshPending || !IsRefreshNeeded())
+            return;
+
+        // Not more often than the refresh interval, e.g. if another program writes many times in a row
+        var delay = _lastRefreshEnd + GlobalStaticConfiguration.ApplicationUIRefreshInterval - Environment.TickCount64;
+
+        if (delay > 0)
+        {
+            _isRefreshPending = true;
+
+            await Task.Delay((int)delay);
+
+            _isRefreshPending = false;
+
+            // Refreshed or modified in the meantime
+            if (!IsRefreshNeeded())
+                return;
+        }
+
+        _ = Refresh();
+
+        bool IsRefreshNeeded() => !IsRefreshing && !IsModifying && HostsFileEditor.GetFileState() != _fileState;
     }
 
     /// <summary>
@@ -786,12 +816,17 @@ public class HostsFileEditorViewModel : ViewModelBase
 
                 Results.ReplaceAll(entries);
 
-                // Select all of them again, so an action can be repeated. Nothing if there are too many, otherwise it
-                // would apply to a part. Not if an entry is hidden by the search, otherwise actions (e.g. Del) would
-                // apply to an entry that is not visible.
+                // Select all of them again, so an action can be repeated. Nothing if there are too many or if one was not
+                // found or is hidden by the search, otherwise the action would only apply to a part.
                 if (entriesToSelect.Count <= MaxEntriesToReselect)
-                    SelectedResults = new ArrayList(HostsFileContent.Find(entries, entriesToSelect)
-                        .Where(ResultsView.Contains).ToList());
+                {
+                    var reloadedEntries = HostsFileContent.Find(entries, entriesToSelect)
+                        .Where(ResultsView.Contains).ToList();
+
+                    SelectedResults = reloadedEntries.Count == entriesToSelect.Count
+                        ? new ArrayList(reloadedEntries)
+                        : new ArrayList();
+                }
 
                 isLoaded = true;
 
@@ -820,10 +855,14 @@ public class HostsFileEditorViewModel : ViewModelBase
         }
 
         IsRefreshing = false;
+        _lastRefreshEnd = Environment.TickCount64;
 
         // The file was changed again while it was loaded
         if (isLoaded)
-            RefreshIfChanged();
+            _ = RefreshIfChanged();
+        // Refresh with the next change, also if the same file is back (e.g. it was renamed)
+        else
+            _fileState = default;
     }
 
     /// <summary>
