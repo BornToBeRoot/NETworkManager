@@ -121,7 +121,7 @@ public static class Whois
     /// </summary>
     public static string NormalizeDomain(string domain)
     {
-        var name = domain.Trim().TrimEnd('.').ToLowerInvariant();
+        var name = RDAPQueryParser.NormalizeSeparators(domain).TrimEnd('.').ToLowerInvariant();
 
         return RDAPQueryParser.ToALabel(name) ?? name;
     }

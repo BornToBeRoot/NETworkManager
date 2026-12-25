@@ -86,7 +86,7 @@ public static partial class RDAPQueryParser
     ///     Trims the input and replaces the other label separators of internationalized domain names (RFC 3490 3.1:
     ///     ideographic, fullwidth and halfwidth full stop) with a dot.
     /// </summary>
-    private static string NormalizeSeparators(string input)
+    public static string NormalizeSeparators(string input)
     {
         return input?.Trim().Replace('\u3002', '.').Replace('\uFF0E', '.').Replace('\uFF61', '.');
     }

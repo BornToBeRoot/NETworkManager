@@ -35,6 +35,7 @@ public class WhoisTests
     // Internationalized domains are queried in their ASCII form.
     [InlineData("www.München.de", "xn--mnchen-3ya.de")]
     [InlineData("www.пример.рф", "xn--e1afmkfd.xn--p1ai")]
+    [InlineData("www。example。com。", "example.com")]
     public void GetQueryDomain(string domain, string expected)
     {
         Assert.Equal(expected, Whois.GetQueryDomain(domain));
