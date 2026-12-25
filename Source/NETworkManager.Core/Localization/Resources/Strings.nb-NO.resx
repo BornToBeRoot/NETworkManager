@@ -5173,6 +5173,9 @@ Vil du starte skanningen?</value>
   <data name="MDNSDiscovery_AddServiceTypeProfile" xml:space="preserve">
     <value>Legg til tjenestetypeprofil</value>
   </data>
+  <data name="MDNSDiscovery_FullName" xml:space="preserve">
+    <value>Full name</value>
+  </data>
   <data name="MDNSDiscovery_EditServiceTypeProfile" xml:space="preserve">
     <value>Rediger tjenestetypeprofil</value>
   </data>
@@ -5836,5 +5839,17 @@ Kontroller at filen og mappen er tilgjengelige (f.eks. ikke åpnet av et annet p
   </data>
   <data name="NoHostsFileEntriesFoundMessage" xml:space="preserve">
     <value>No entries found. Use "Add entry..." to add an entry.</value>
+  </data>
+  <data name="CharacterXIsNotAllowed" xml:space="preserve">
+    <value>The character "{0}" is not allowed!</value>
+  </data>
+  <data name="DynamicKeywordAddresses" xml:space="preserve">
+    <value>Dynamic keyword addresses</value>
+  </data>
+  <data name="DynamicTarget" xml:space="preserve">
+    <value>Dynamic target</value>
+  </data>
+  <data name="Platform" xml:space="preserve">
+    <value>Platform</value>
   </data>
 </root>

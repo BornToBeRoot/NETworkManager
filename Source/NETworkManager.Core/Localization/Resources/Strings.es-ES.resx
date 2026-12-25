@@ -5173,6 +5173,9 @@ Cloudflare puede registrar tu dirección IP y la información de tu red. Consult
   <data name="MDNSDiscovery_AddServiceTypeProfile" xml:space="preserve">
     <value>Añadir perfil de tipos de servicio</value>
   </data>
+  <data name="MDNSDiscovery_FullName" xml:space="preserve">
+    <value>Full name</value>
+  </data>
   <data name="MDNSDiscovery_EditServiceTypeProfile" xml:space="preserve">
     <value>Editar perfil de tipos de servicio</value>
   </data>
@@ -5836,5 +5839,17 @@ Comprueba que el archivo y su carpeta sean accesibles (p. ej. que no estén abie
   </data>
   <data name="NoHostsFileEntriesFoundMessage" xml:space="preserve">
     <value>No entries found. Use "Add entry..." to add an entry.</value>
+  </data>
+  <data name="CharacterXIsNotAllowed" xml:space="preserve">
+    <value>The character "{0}" is not allowed!</value>
+  </data>
+  <data name="DynamicKeywordAddresses" xml:space="preserve">
+    <value>Dynamic keyword addresses</value>
+  </data>
+  <data name="DynamicTarget" xml:space="preserve">
+    <value>Dynamic target</value>
+  </data>
+  <data name="Platform" xml:space="preserve">
+    <value>Platform</value>
   </data>
 </root>

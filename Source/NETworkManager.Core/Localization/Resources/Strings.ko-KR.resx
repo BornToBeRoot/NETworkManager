@@ -5173,6 +5173,9 @@ Cloudflare는 사용자의 IP 주소와 네트워크 정보를 기록할 수 있
   <data name="MDNSDiscovery_AddServiceTypeProfile" xml:space="preserve">
     <value>서비스 유형 프로필 추가</value>
   </data>
+  <data name="MDNSDiscovery_FullName" xml:space="preserve">
+    <value>Full name</value>
+  </data>
   <data name="MDNSDiscovery_EditServiceTypeProfile" xml:space="preserve">
     <value>서비스 유형 프로필 편집</value>
   </data>
@@ -5836,5 +5839,17 @@ Windows 설정 &gt; 개인 정보 및 보안 &gt; 위치를 열고 데스크톱 
   </data>
   <data name="NoHostsFileEntriesFoundMessage" xml:space="preserve">
     <value>No entries found. Use "Add entry..." to add an entry.</value>
+  </data>
+  <data name="CharacterXIsNotAllowed" xml:space="preserve">
+    <value>The character "{0}" is not allowed!</value>
+  </data>
+  <data name="DynamicKeywordAddresses" xml:space="preserve">
+    <value>Dynamic keyword addresses</value>
+  </data>
+  <data name="DynamicTarget" xml:space="preserve">
+    <value>Dynamic target</value>
+  </data>
+  <data name="Platform" xml:space="preserve">
+    <value>Platform</value>
   </data>
 </root>
