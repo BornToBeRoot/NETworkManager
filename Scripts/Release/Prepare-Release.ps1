@@ -8,10 +8,12 @@
     The version is taken from the file names. The script can be run again at any time, with the same files the result is
     the same.
 
-    Afterwards: check the changes (git diff), then "choco pack" and "choco push" in the folder Chocolatey.
+    Afterwards: check the changes (git diff) and publish the Chocolatey package with the printed commands, once the release
+    is public.
 
     Examples:
         .\Prepare-Release.ps1 -Path ~\Downloads\Artifacts
+        .\Prepare-Release.ps1 -Path ~\Downloads\Artifacts -PreRelease
         .\Prepare-Release.ps1 -Path ~\Downloads\Artifacts | Set-Clipboard     (copies only the table)
 #>
 
@@ -19,7 +21,10 @@
 param (
     # Folder with the files of one release
     [Parameter(Mandatory = $true)]
-    [string]$Path
+    [string]$Path,
+
+    # Don't update the Chocolatey package, it only contains stable releases
+    [switch]$PreRelease
 )
 
 $ErrorActionPreference = "Stop"
@@ -31,10 +36,8 @@ $DownloadUrl = "https://github.com/BornToBeRoot/NETworkManager/releases/download
 $Path = Convert-Path -Path $Path
 
 # Get the version from the file names (NETworkManager_<version>_...), it is the version of the tag
-$Versions = @(Get-ChildItem -Path $Path -File |
-    Where-Object { $_.Name -match "^NETworkManager_.*\.(zip|msi)$" } |
-    ForEach-Object { ($_.Name -split "_")[1] } |
-    Select-Object -Unique)
+$FoundNames = @(Get-ChildItem -Path $Path -File | Where-Object { $_.Name -match "^NETworkManager_.*\.(zip|msi)$" } | ForEach-Object { $_.Name })
+$Versions = @($FoundNames | ForEach-Object { ($_ -split "_")[1] } | Select-Object -Unique)
 
 if ($Versions.Count -ne 1) {
     throw "Expected the files of one version in $Path, found: $(if ($Versions.Count -eq 0) { "none" } else { $Versions -join ", " })"
@@ -49,6 +52,13 @@ $Missing = $Names | Where-Object { -not (Test-Path -Path (Join-Path $Path "NETwo
 
 if ($Missing) {
     throw "Files of $Version are missing in $($Path): $($Missing -join ", ")"
+}
+
+# E.g. a new package type that is not in the list yet, it would have no checksum
+$Unexpected = $FoundNames | Where-Object { $_ -notin ($Names | ForEach-Object { "NETworkManager_$($Version)_$_" }) }
+
+if ($Unexpected) {
+    throw "Unexpected files in $($Path): $($Unexpected -join ", ")"
 }
 
 $Files = foreach ($Name in $Names) {
@@ -74,12 +84,6 @@ Write-Host "Created $SumFile"
 
 ### 2. Chocolatey package ###
 
-$ChangelogName = $Version -replace "\.", "-"
-
-if (-not (Test-Path -Path (Join-Path $RepositoryRoot "Website/docs/changelog/$ChangelogName.md"))) {
-    Write-Warning "The changelog $ChangelogName.md doesn't exist, the release notes link of the Chocolatey package won't work."
-}
-
 # Replace the value between the two groups of each pattern, which must match exactly once
 function Update-File {
     param([string]$FilePath, [System.Collections.IDictionary]$Values)
@@ -98,20 +102,33 @@ function Update-File {
     [System.IO.File]::WriteAllText($FilePath, $Content, [System.Text.UTF8Encoding]::new($true))
 }
 
-# x64 setup only, see chocolateyinstall.ps1
-$Setup = $Files[0]
+if (-not $PreRelease) {
+    $ChangelogName = $Version -replace "\.", "-"
 
-Update-File -FilePath (Join-Path $RepositoryRoot "Chocolatey/networkmanager.nuspec") -Values @{
-    "(<version>).*(</version>)"                        = $Version
-    "(<releaseNotes>.*/changelog/).*(</releaseNotes>)" = $ChangelogName
+    if (-not (Test-Path -Path (Join-Path $RepositoryRoot "Website/docs/changelog/$ChangelogName.md"))) {
+        Write-Warning "The changelog $ChangelogName.md doesn't exist, the release notes link of the Chocolatey package won't work."
+    }
+
+    # x64 setup only, see chocolateyinstall.ps1
+    $Setup = $Files[0]
+
+    Update-File -FilePath (Join-Path $RepositoryRoot "Chocolatey/networkmanager.nuspec") -Values @{
+        "(<version>).*(</version>)"                        = $Version
+        "(<releaseNotes>.*/changelog/).*(</releaseNotes>)" = $ChangelogName
+    }
+
+    Update-File -FilePath (Join-Path $RepositoryRoot "Chocolatey/tools/chocolateyinstall.ps1") -Values @{
+        "(url64bit\s*= ').*(')"   = $Setup.Url
+        "(checksum64\s*= ').*(')" = $Setup.Hash
+    }
+
+    # choco pack omits a fourth part of 0 in the file name
+    $PackageFileName = "NETworkManager.$($Version -replace "^(\d+\.\d+\.\d+)\.0$", '$1').nupkg"
+
+    Write-Host "Updated the Chocolatey package to $Version. Publish it in the folder Chocolatey, once the release is public:`n"
+    Write-Host "choco pack"
+    Write-Host "choco push $PackageFileName --source https://push.chocolatey.org/ --api-key <key>`n"
 }
-
-Update-File -FilePath (Join-Path $RepositoryRoot "Chocolatey/tools/chocolateyinstall.ps1") -Values @{
-    "(url64bit\s*= ').*(')"   = $Setup.Url
-    "(checksum64\s*= ').*(')" = $Setup.Hash
-}
-
-Write-Host "Updated the Chocolatey package to $Version"
 
 ### 3. Table for the release notes ###
 
