@@ -54,7 +54,7 @@ Discovery stops when its duration expires or when **Stop** is pressed. With a du
 
 ### Result
 
-The results show one row per advertised service instance and are updated live while browsing. One printer can advertise several services and therefore appear in several rows. The header shows the time of the last browse (**Last scan at**), **Raw DNS records** and the search box; below it the number of services and records.
+The results show one row per advertised service instance and are updated live while browsing. One printer can advertise several services and therefore appear in several rows. The header shows the number of services and records, the time of the last browse (**Last scan at**), **Raw DNS records**, the search box and the actions menu (**⋮**): **Expand all** / **Collapse all** shows or hides the [details](#row-details) of all services, **Export...** exports the results shown (disabled without results).
 
 | Column       | Description                                                                          |
 | ------------ | ------------------------------------------------------------------------------------ |
@@ -73,7 +73,7 @@ Control characters and binary TXT values are escaped for display and export. Nam
 
 ### Row details
 
-Expand a row with the button in front of it to see the details of the service:
+Expand a row with the chevron in front of it to see the details of the service, or all rows with **Expand all** in the **⋮** menu:
 
 | Section         | Content                                                                                                       |
 | --------------- | ------------------------------------------------------------------------------------------------------------- |

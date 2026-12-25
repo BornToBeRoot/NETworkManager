@@ -18,6 +18,23 @@ public sealed class MDNSServiceInfo : PropertyChangedBase
     public string TXTRecords { get; private set; }
     public uint TTL { get; private set; }
 
+    /// <summary>
+    ///     Gets or sets whether the details of the service are shown in the list (state of the view, not changed by
+    ///     <see cref="UpdateFrom" />).
+    /// </summary>
+    public bool IsExpanded
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
     public MDNSServiceInfo(string fullName, string name, string serviceType, string networkInterface,
         string hostname, ushort? port, ushort? priority, ushort? weight, string addresses, string txtRecords, uint ttl)
     {

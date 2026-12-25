@@ -893,6 +893,16 @@ public class MDNSDiscoveryTests
     }
 
     [Fact]
+    public void ServiceUpdateKeepsTheDetailsExpanded()
+    {
+        var row = new MDNSServiceInfo(Instance, "Office Printer", Type, "Ethernet", Host, 631, 0, 0, "192.168.1.20", "a=1", 120) { IsExpanded = true };
+
+        row.UpdateFrom(new MDNSServiceInfo(Instance, "Office Printer", Type, "Ethernet", Host, 631, 0, 0, "192.168.1.20", "a=1", 119));
+
+        Assert.True(row.IsExpanded);
+    }
+
+    [Fact]
     public void RecordUpdateRaisesTTLAndCacheFlush()
     {
         var row = new MDNSRecordInfo("id", Host, "A", "192.168.1.20", "Ethernet", false, 120);

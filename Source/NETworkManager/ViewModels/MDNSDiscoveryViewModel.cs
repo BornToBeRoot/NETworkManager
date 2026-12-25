@@ -571,6 +571,22 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
     public ICommand ApplySearchCommand => _searchDelay.ApplyCommand;
 
     /// <summary>
+    ///     Gets the command to show the details of all services.
+    /// </summary>
+    public ICommand ExpandAllCommand => new RelayCommand(_ => SetIsExpanded(true));
+
+    /// <summary>
+    ///     Gets the command to hide the details of all services.
+    /// </summary>
+    public ICommand CollapseAllCommand => new RelayCommand(_ => SetIsExpanded(false));
+
+    private void SetIsExpanded(bool isExpanded)
+    {
+        foreach (var service in Results)
+            service.IsExpanded = isExpanded;
+    }
+
+    /// <summary>
     ///     Gets the command to copy a value of all selected services (one per line, in the order shown in the grid).
     ///     Parameter: <c>Name</c>, <c>ServiceType</c>, <c>Hostname</c>, <c>Port</c>, <c>Addresses</c>,
     ///     <c>TXTRecords</c> or <c>Details</c> (all values of a service).
@@ -632,7 +648,13 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
     /// <summary>
     ///     Gets the command to export the services or the records (what is shown, see <see cref="ShowRecords" />).
     /// </summary>
-    public ICommand ExportCommand => new RelayCommand(_ => ExportAction(), _ => !DialogHelper.IsAnyDialogOpen());
+    public ICommand ExportCommand => new RelayCommand(_ => ExportAction(), Export_CanExecute);
+
+    /// <summary>
+    ///     Checks if the export command can be executed (only with services / records in the list shown).
+    /// </summary>
+    private bool Export_CanExecute(object parameter) =>
+        !DialogHelper.IsAnyDialogOpen() && !(ShowRecords ? RecordsView : ResultsView).IsEmpty;
 
     private void ExportAction()
     {
