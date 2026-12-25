@@ -95,12 +95,17 @@ public class RDAPBootstrapService : SingletonBase<RDAPBootstrapService>
 
     #region Constructor
 
-    public RDAPBootstrapService()
+    public RDAPBootstrapService() : this(new HttpClientHandler { AutomaticDecompression = DecompressionMethods.All })
     {
-        _client = new HttpClient(new HttpClientHandler { AutomaticDecompression = DecompressionMethods.All })
-        {
-            Timeout = TimeSpan.FromSeconds(30)
-        };
+    }
+
+    /// <summary>
+    ///     Creates a service with an own message handler (e.g. for tests).
+    /// </summary>
+    /// <param name="handler">Handler for the downloads.</param>
+    public RDAPBootstrapService(HttpMessageHandler handler)
+    {
+        _client = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(30) };
 
         _client.MaxResponseContentBufferSize = RDAPClient.MaxResponseSize;
         _client.DefaultRequestHeaders.UserAgent.ParseAdd(HttpClientHelper.UserAgent);
@@ -344,51 +349,57 @@ public class RDAPBootstrapService : SingletonBase<RDAPBootstrapService>
             var contentChanged = false;
             Exception networkError = null;
 
-            foreach (var info in _cacheInfos)
+            try
             {
-                var path = Path.Combine(_cacheDirectory, info.FileName);
-
-                // "Expires" is the time of the next check, after a successful update as well as after a failure.
-                if (!force && info.Expires > DateTime.Now)
-                    continue;
-
-                attempted = true;
-
-                // All files are on the same server. After a network error (DNS, connection, timeout), the other files
-                // are not tried, so a blocked server costs at most one timeout per update.
-                if (networkError != null)
+                foreach (var info in _cacheInfos)
                 {
-                    RecordFailure(info, networkError);
-                    errors.Add($"{info.FileName}: {networkError.Message}");
-                    continue;
-                }
+                    var path = Path.Combine(_cacheDirectory, info.FileName);
 
-                try
-                {
-                    contentChanged |= await DownloadAsync(info, path, File.Exists(path), cancellationToken)
-                        .ConfigureAwait(false);
-                }
-                catch (Exception ex) when (ex is not OperationCanceledException ||
-                                           !cancellationToken.IsCancellationRequested)
-                {
-                    Log.Warn($"Could not update RDAP bootstrap file {info.FileName}.", ex);
+                    // "Expires" is the time of the next check, after a successful update as well as after a failure.
+                    if (!force && info.Expires > DateTime.Now)
+                        continue;
 
-                    if (IsNetworkError(ex))
-                        networkError = ex;
+                    attempted = true;
 
-                    RecordFailure(info, ex);
-                    errors.Add($"{info.FileName}: {ex.Message}");
+                    // All files are on the same server. After a network error (DNS, connection, timeout), the other files
+                    // are not tried, so a blocked server costs at most one timeout per update.
+                    if (networkError != null)
+                    {
+                        RecordFailure(info, networkError);
+                        errors.Add($"{info.FileName}: {networkError.Message}");
+                        continue;
+                    }
+
+                    try
+                    {
+                        contentChanged |= await DownloadAsync(info, path, File.Exists(path), cancellationToken)
+                            .ConfigureAwait(false);
+                    }
+                    catch (Exception ex) when (ex is not OperationCanceledException ||
+                                               !cancellationToken.IsCancellationRequested)
+                    {
+                        Log.Warn($"Could not update RDAP bootstrap file {info.FileName}.", ex);
+
+                        if (IsNetworkError(ex))
+                            networkError = ex;
+
+                        RecordFailure(info, ex);
+                        errors.Add($"{info.FileName}: {ex.Message}");
+                    }
                 }
             }
-
-            // The cached copy is kept and used, if an update fails.
-            if (contentChanged)
-                LoadRegistries();
-
-            if (attempted)
+            finally
             {
-                SaveCacheInfos();
-                CacheInfoChanged?.Invoke(this, EventArgs.Empty);
+                // Also after a cancel, so the files that were already downloaded are used. The cached copy is kept and
+                // used, if an update fails.
+                if (contentChanged)
+                    LoadRegistries();
+
+                if (attempted)
+                {
+                    SaveCacheInfos();
+                    CacheInfoChanged?.Invoke(this, EventArgs.Empty);
+                }
             }
         }
         finally
@@ -398,6 +409,20 @@ public class RDAPBootstrapService : SingletonBase<RDAPBootstrapService>
 
         if (force && errors.Count > 0)
             throw new RDAPException(RDAPErrorKind.BootstrapUnavailable, string.Join(Environment.NewLine, errors));
+    }
+
+    /// <summary>
+    ///     Records a successful check. Only call it after the file was written, otherwise a canceled update would count
+    ///     as current.
+    /// </summary>
+    private static void RecordSuccess(RDAPBootstrapCacheInfo info, HttpResponseMessage response)
+    {
+        var maxAge = GetMaxAge(response);
+
+        info.LastChecked = DateTime.Now;
+        info.Expires = DateTime.Now + (maxAge > RefreshInterval ? maxAge.Value : RefreshInterval);
+        info.LastError = null;
+        info.FailedAttempts = 0;
     }
 
     /// <summary>
@@ -450,15 +475,9 @@ public class RDAPBootstrapService : SingletonBase<RDAPBootstrapService>
 
         using var response = await _client.SendAsync(request, cancellationToken).ConfigureAwait(false);
 
-        info.LastChecked = DateTime.Now;
-        var maxAge = GetMaxAge(response);
-
-        info.Expires = DateTime.Now + (maxAge > RefreshInterval ? maxAge.Value : RefreshInterval);
-
         if (response.StatusCode == HttpStatusCode.NotModified && exists)
         {
-            info.LastError = null;
-            info.FailedAttempts = 0;
+            RecordSuccess(info, response);
 
             return false;
         }
@@ -482,11 +501,10 @@ public class RDAPBootstrapService : SingletonBase<RDAPBootstrapService>
 
         info.Publication = ParsePublication(json);
         info.Downloaded = DateTime.Now;
-        info.LastError = null;
-        info.FailedAttempts = 0;
         info.Size = content.LongLength;
         info.ETag = response.Headers.ETag?.ToString();
         info.LastModified = response.Content.Headers.LastModified;
+        RecordSuccess(info, response);
 
         return true;
     }
