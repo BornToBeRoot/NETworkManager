@@ -42,7 +42,7 @@ public class RDAPClient : SingletonBase<RDAPClient>
         // Keep dates as strings. Newtonsoft would otherwise convert them to DateTime and lose the offset.
         DateParseHandling = DateParseHandling.None,
         MissingMemberHandling = MissingMemberHandling.Ignore,
-        Converters = [new RDAPStringListConverter()],
+        Converters = [new RDAPValueConverter(), new RDAPStringListConverter()],
         // Ignore members with an unexpected type (e.g. a number sent as string) instead of failing the whole response.
         Error = (_, args) => args.ErrorContext.Handled = true
     };
@@ -420,7 +420,15 @@ public class RDAPClient : SingletonBase<RDAPClient>
             or HttpStatusCode.TemporaryRedirect or HttpStatusCode.PermanentRedirect;
     }
 
-    private static RDAPResult CreateResult(RDAPQuery query, string url, string body)
+    /// <summary>
+    ///     Parses the response of a server.
+    /// </summary>
+    /// <param name="query">Query.</param>
+    /// <param name="url">URL that returned the response.</param>
+    /// <param name="body">Response body.</param>
+    /// <returns>Result of the query.</returns>
+    /// <exception cref="RDAPException">If the response is not a valid RDAP response.</exception>
+    public static RDAPResult CreateResult(RDAPQuery query, string url, string body)
     {
         RDAPResponse response;
         string formattedJson;
@@ -439,7 +447,8 @@ public class RDAPClient : SingletonBase<RDAPClient>
                 throw new JsonException("The response is not a JSON object.");
 
             formattedJson = token.ToString(Formatting.Indented);
-            response = JsonConvert.DeserializeObject<RDAPResponse>(body, SerializerSettings);
+            response = JsonConvert.DeserializeObject<RDAPResponse>(body, SerializerSettings) ??
+                       throw new JsonException("The response could not be parsed.");
         }
         catch (JsonException ex)
         {

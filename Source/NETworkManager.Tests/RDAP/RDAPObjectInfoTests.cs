@@ -1,6 +1,5 @@
 using System;
 using NETworkManager.Models.RDAP;
-using Newtonsoft.Json;
 using Xunit;
 
 namespace NETworkManager.Tests.RDAP;
@@ -9,12 +8,7 @@ public class RDAPObjectInfoTests
 {
     private static RDAPObjectInfo Create(string json, string title = null)
     {
-        return new RDAPObjectInfo(new RDAPResult
-        {
-            RequestUrl = "https://rdap.example/x",
-            Response = JsonConvert.DeserializeObject<RDAPResponse>(json,
-                new JsonSerializerSettings { Converters = [new RDAPStringListConverter()] })
-        }, title);
+        return new RDAPObjectInfo(RDAPClient.CreateResult(null, "https://rdap.example/x", json), title);
     }
 
     private static string[] Lines(string text) =>
