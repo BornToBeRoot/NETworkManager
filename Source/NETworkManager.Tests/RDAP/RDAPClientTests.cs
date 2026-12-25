@@ -1,3 +1,10 @@
+using System;
+using System.Collections.Generic;
+using System.Net;
+using System.Net.Http;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
 using NETworkManager.Models.RDAP;
 using Xunit;
 
@@ -5,6 +12,49 @@ namespace NETworkManager.Tests.RDAP;
 
 public class RDAPClientTests
 {
+    // Public addresses, so the check of the referral target doesn't need DNS.
+    private const string Registry = "https://192.0.2.1/";
+    private const string Registrar = "https://192.0.2.2/";
+    private const string Domain = """{ "objectClassName": "domain", "ldhName": "example.com" }""";
+
+    private const string DomainWithReferral = """
+        { "objectClassName": "domain", "ldhName": "example.com",
+          "links": [{ "rel": "related", "type": "application/rdap+json", "href": "https://192.0.2.2/domain/example.com" }] }
+        """;
+
+    private sealed class Handler(Func<string, CancellationToken, Task<HttpResponseMessage>> send) : HttpMessageHandler
+    {
+        public List<string> Requests { get; } = [];
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            Requests.Add(request.RequestUri!.AbsoluteUri);
+
+            return send(request.RequestUri.AbsoluteUri, cancellationToken);
+        }
+    }
+
+    private static HttpResponseMessage Json(string body, HttpStatusCode status = HttpStatusCode.OK) =>
+        new(status) { Content = new StringContent(body, Encoding.UTF8, "application/rdap+json") };
+
+    private static HttpResponseMessage Redirect(string url) =>
+        new(HttpStatusCode.Redirect) { Headers = { Location = new Uri(url, UriKind.RelativeOrAbsolute) } };
+
+    private static async Task<(RDAPResult Result, Handler Handler)> Query(
+        Func<string, CancellationToken, Task<HttpResponseMessage>> send, string[] baseUrls = null,
+        CancellationToken cancellationToken = default, double timeout = 10)
+    {
+        var handler = new Handler(send);
+
+        RDAPQueryParser.TryParse(RDAPQueryType.Domain, "example.com", out var query);
+
+        return (await new RDAPClient(handler, handler).QueryServersAsync(query, [.. baseUrls ?? [Registry]],
+            TimeSpan.FromSeconds(timeout), true, cancellationToken), handler);
+    }
+
+    private static Task<(RDAPResult Result, Handler Handler)> Query(Func<string, HttpResponseMessage> send,
+        string[] baseUrls = null) => Query((url, _) => Task.FromResult(send(url)), baseUrls);
+
     private static RDAPResponse Parse(string json) => RDAPClient.CreateResult(null, "https://rdap.example/x", json).Response;
 
     [Theory]
@@ -50,5 +100,44 @@ public class RDAPClientTests
     public void CreateResult_ThrowsForErrorsAndEmptyResponses(string json, RDAPErrorKind expected)
     {
         Assert.Equal(expected, Assert.Throws<RDAPException>(() => Parse(json)).Kind);
+    }
+
+    [Fact]
+    public async Task Query_ReadsUTF8WithAnUnknownCharset()
+    {
+        var content = new ByteArrayContent(Encoding.UTF8.GetBytes("\uFEFF{ \"handle\": \"Bücher\" }"));
+        content.Headers.TryAddWithoutValidation("Content-Type", "application/rdap+json; charset=utf8");
+
+        var (result, _) = await Query(_ => new HttpResponseMessage(HttpStatusCode.OK) { Content = content });
+
+        Assert.Equal("Bücher", result.Response.Handle);
+    }
+
+    [Fact]
+    public async Task Query_FollowsTheReferral()
+    {
+        var (result, _) = await Query(url => Json(url.StartsWith(Registry) ? DomainWithReferral : Domain));
+
+        Assert.Equal(Registrar + "domain/example.com", result.Referral.RequestUrl);
+        Assert.Null(result.ReferralError);
+    }
+
+    [Fact]
+    public async Task Query_KeepsTheRegistryResultIfTheRegistrarFails()
+    {
+        var (result, _) = await Query(url =>
+            url.StartsWith(Registry) ? Json(DomainWithReferral) : throw new InvalidOperationException("x"));
+
+        Assert.Equal("example.com", result.Response.LdhName);
+        Assert.Null(result.Referral);
+        Assert.Equal(RDAPErrorKind.InvalidResponse, result.ReferralError.Kind);
+    }
+
+    [Fact]
+    public async Task Query_MapsUnexpectedErrors()
+    {
+        var ex = await Assert.ThrowsAsync<RDAPException>(() => Query(_ => throw new NotSupportedException("x")));
+
+        Assert.Equal(RDAPErrorKind.InvalidResponse, ex.Kind);
     }
 }
