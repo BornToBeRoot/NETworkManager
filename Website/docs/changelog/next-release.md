@@ -161,7 +161,7 @@ Release date: **xx.xx.2026**
 - Changing the type no longer clears the query.
 - Dates without a time are no longer shown a day too early, and nested contacts show who they belong to (e.g. the abuse contact of the registrar).
 - Queries work again after the first download of the bootstrap files was canceled or a file was damaged.
-- The registrar is also queried through a local SOCKS proxy.
+- The registrar is also queried through a local SOCKS proxy, or if the registry sends several links.
 
 **mDNS Discovery**
 
