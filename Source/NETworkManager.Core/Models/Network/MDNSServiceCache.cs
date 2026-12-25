@@ -455,17 +455,30 @@ public sealed class MDNSServiceCache
 
     /// <summary>
     ///     Continues after a pause: announcements and goodbyes were missed, so all questions are asked again from the
-    ///     start. The services are kept for 10 seconds (like RFC 6762 10.5) and removed if they don't answer. They are
-    ///     no known answers of the questions, otherwise the devices would not answer (see
-    ///     <see cref="GetKnownAnswers" />).
+    ///     start. Their records are kept for 10 seconds (like RFC 6762 10.5) and removed if they are not answered. They
+    ///     are no known answers of the questions, otherwise the devices would not answer (see
+    ///     <see cref="GetKnownAnswers" />). Other records (e.g. reverse names) are not asked for and keep their TTL.
     /// </summary>
-    /// <param name="now">Current time.</param>
+    /// <param name="now">Current time, right before the questions are sent.</param>
     public void Restart(DateTimeOffset now)
     {
+        Expire(now);
+        UpdateDerived();
+
         _questions.Clear();
 
-        foreach (var (key, entry) in _records.Where(x => x.Value.Record.Type == MDNSMessage.PTR).ToArray())
-            _records[key] = entry with { Expires = Min(entry.Expires, now.AddSeconds(10)) };
+        foreach (var key in _wanted.Keys.Where(_rrsets.ContainsKey).SelectMany(x => _rrsets[x]).ToArray())
+        {
+            var entry = _records[key];
+
+            // Received 40 seconds ago at the latest: with 10 seconds left, 80 % of the TTL are over and the record is
+            // refreshed right away (see GetQuestions)
+            _records[key] = entry with
+            {
+                Received = Min(entry.Received, now.AddSeconds(-40)),
+                Expires = Min(entry.Expires, now.AddSeconds(10))
+            };
+        }
     }
 
     /// <summary>

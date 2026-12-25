@@ -886,7 +886,8 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
     ///     <see cref="_browseCache" /> (new browse or resumed after a pause, the rows are kept).
     /// </summary>
     /// <param name="duration">Duration in seconds, 0 = until stopped.</param>
-    private async Task Run(int duration)
+    /// <param name="isResumed">Continues a paused browse.</param>
+    private async Task Run(int duration, bool isResumed = false)
     {
         _cancellationTokenSource?.Dispose();
         _cancellationTokenSource = new CancellationTokenSource();
@@ -928,6 +929,10 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
             var networkInterface = _browseInterface;
             var serviceTypes = _browseServiceTypes;
             var cache = _browseCache;
+
+            // Right before the browse, reading the interfaces can take a while
+            if (isResumed)
+                cache.Restart(DateTimeOffset.UtcNow);
 
             await Task.Run(() => MDNSBrowser.BrowseAsync(networkInterface, serviceTypes,
                 snapshot => Interlocked.Exchange(ref _pendingSnapshot, snapshot), linked.Token, cache));
@@ -1124,9 +1129,7 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
 
         _isPaused = false;
 
-        _browseCache.Restart(DateTimeOffset.UtcNow);
-
-        await (_browseTask = Run(0));
+        await (_browseTask = Run(0, true));
     }
 
     private Task Export()

@@ -927,6 +927,40 @@ public class MDNSDiscoveryTests
             .OpenInTarget);
 
     [Fact]
+    public void RestartAsksAgainForTheDetailsOfTheServices()
+    {
+        var cache = new MDNSServiceCache(Type, "Ethernet");
+        cache.GetQuestions(Now);
+        cache.ProcessResponse(Packet(Ptr(4500), Srv() with { TTL = 4500 }, Address() with { TTL = 4500 }), Now);
+        cache.GetQuestions(Now);
+
+        // Also right after the records were received
+        var resumed = Now.AddSeconds(5);
+        cache.Restart(resumed);
+
+        var questions = cache.GetQuestions(resumed);
+        Assert.Contains((Instance, (ushort)33), questions);
+        Assert.Contains((Host, (ushort)1), questions);
+        Assert.Equal("192.168.1.20", Assert.Single(cache.GetServices(resumed)).Addresses);
+    }
+
+    [Fact]
+    public void RestartKeepsRecordsThatAreNotAskedFor()
+    {
+        const string reverseName = "20.1.168.192.in-addr.arpa.";
+        const string otherType = "_airplay._tcp.local.";
+
+        var cache = new MDNSServiceCache(Type, "Ethernet");
+        cache.ProcessResponse(Packet(Ptr(4500), new Record(reverseName, 12, Name(Host), 4500),
+            new Record(otherType, 12, Name("TV." + otherType), 4500)), Now);
+
+        cache.Restart(Now.AddSeconds(60));
+
+        Assert.Equal(new[] { reverseName, otherType }.Order(),
+            cache.GetRecords(Now.AddSeconds(75)).Select(x => x.Name).Order());
+    }
+
+    [Fact]
     public void NoAddressQuestionsForHostsOutsideTheLocalDomain()
     {
         var cache = new MDNSServiceCache(Type, "Ethernet");
