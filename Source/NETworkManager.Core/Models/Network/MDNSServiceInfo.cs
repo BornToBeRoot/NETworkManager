@@ -58,6 +58,38 @@ public sealed class MDNSServiceInfo : PropertyChangedBase
     private string FirstAddress => string.IsNullOrEmpty(Addresses) ? null : Addresses.Split("; ")[0];
 
     /// <summary>
+    ///     Host for the "Open in" menu: the IP address (IPv4 first), not the hostname - ".local" names may not be
+    ///     resolvable via DNS in the other tool. The port only of a TCP service (Port Scanner), the URL (Web Console)
+    ///     only of a web service. Null without an address.
+    /// </summary>
+    public OpenInTarget OpenInTarget
+    {
+        get
+        {
+            if (FirstAddress == null)
+                return null;
+
+            var port = Port is > 0 && ServiceType.EndsWith("._tcp.local.", StringComparison.Ordinal) ? Port : null;
+
+            var scheme = ServiceType switch
+            {
+                "_http._tcp.local." => "http",
+                "_https._tcp.local." => "https",
+                _ => null
+            };
+
+            return new OpenInTarget
+            {
+                IPAddress = FirstAddress,
+                Port = port,
+                Url = port == null || scheme == null
+                    ? null
+                    : WebConsoleUrlHelper.CreateUrl(FirstAddress, port.Value, scheme)
+            };
+        }
+    }
+
+    /// <summary>
     ///     Compares two services by their first address (by value, not as text), e.g. to sort them. Services without an
     ///     address are first.
     /// </summary>

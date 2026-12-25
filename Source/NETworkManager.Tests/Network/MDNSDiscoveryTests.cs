@@ -903,6 +903,29 @@ public class MDNSDiscoveryTests
         Assert.Equal(0, MDNSServiceInfo.CompareAddresses(Service(""), Service("")));
     }
 
+    [Theory]
+    [InlineData("_http._tcp.local.", 8080, "10.0.0.5; fe80::1%7", "10.0.0.5", 8080, "http://10.0.0.5:8080/")]
+    [InlineData("_https._tcp.local.", 443, "2001:db8::1", "2001:db8::1", 443, "https://[2001:db8::1]/")]
+    [InlineData("_ipp._tcp.local.", 631, "10.0.0.5", "10.0.0.5", 631, null)]
+    [InlineData("_hap._udp.local.", 5000, "10.0.0.5", "10.0.0.5", null, null)] // The Port Scanner scans TCP ports
+    [InlineData("_http._tcp.local.", 0, "10.0.0.5", "10.0.0.5", null, null)]
+    public void OpenInTargetHasTheAddressPortAndUrl(string type, int port, string addresses, string address,
+        int? expectedPort, string url)
+    {
+        var target = new MDNSServiceInfo("Device." + type, "Device", type, "Ethernet", Host, (ushort)port, 0, 0,
+            addresses, "", 120).OpenInTarget;
+
+        Assert.Equal(address, target.IPAddress);
+        Assert.Null(target.Hostname);
+        Assert.Equal(expectedPort, target.Port);
+        Assert.Equal(url, target.Url);
+    }
+
+    [Fact]
+    public void NoOpenInTargetWithoutAnAddress() =>
+        Assert.Null(new MDNSServiceInfo(Instance, "Office Printer", Type, "Ethernet", "", null, null, null, "", "", 120)
+            .OpenInTarget);
+
     [Fact]
     public void NoAddressQuestionsForHostsOutsideTheLocalDomain()
     {

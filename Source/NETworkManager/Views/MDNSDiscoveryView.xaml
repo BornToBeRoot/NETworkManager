@@ -27,6 +27,8 @@
         </Style>
         <ContextMenu x:Key="ServiceContextMenu" DataContext="{Binding Data, Source={StaticResource BindingProxy}}"
                      MinWidth="150">
+            <internalControls:OpenInMenuItem Source="MDNSDiscovery" Target="{Binding SelectedResult.OpenInTarget}" />
+            <Separator />
             <MenuItem Header="{x:Static localization:Strings.CopyDots}">
                 <MenuItem.Icon>
                     <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
