@@ -130,9 +130,30 @@ public static partial class RDAPQueryParser
         return domain[(domain.LastIndexOf('.') + 1)..].All(char.IsAsciiDigit);
     }
 
+    /// <summary>
+    ///     Hosts and service names below a registered domain may contain underscores (e.g. "_dmarc.example.com"), the
+    ///     registered domain itself may not.
+    /// </summary>
+    private static string ToALabelWithUnderscores(string domain)
+    {
+        // Same length and separators, so the domain is only invalid because of something else.
+        if (ToALabel(domain.Replace('_', 'a')) == null)
+            return null;
+
+        var labels = domain.Split('.').Select(x => x.Contains('_') ? x.ToLowerInvariant() : ToALabel(x)).ToList();
+
+        if (labels.Any(x => x == null || x.Any(c => !char.IsAscii(c))))
+            return null;
+
+        var name = string.Join('.', labels);
+
+        return PublicSuffixList.GetRegisteredDomain(name)?.Contains('_') == false ? name : null;
+    }
+
     private static RDAPQuery ParseDomain(string input)
     {
-        var domain = ToALabel(input.Trim('.'));
+        var name = input.Trim('.');
+        var domain = name.Contains('_') ? ToALabelWithUnderscores(name) : ToALabel(name);
 
         if (string.IsNullOrEmpty(domain) || HasNumericTLD(domain))
             return null;

@@ -61,4 +61,19 @@ public class RDAPQueryParserTests
         Assert.Equal("example.com", Parse(input).Value);
         Assert.Equal("example.com", Parse(input, RDAPQueryType.Domain).Value);
     }
+
+    [Theory]
+    [InlineData("_dmarc.Example.com", "_dmarc.example.com", "example.com")]
+    [InlineData("my_host.bücher.co.uk", "my_host.xn--bcher-kva.co.uk", "xn--bcher-kva.co.uk")]
+    [InlineData("my_domain.com", null, null)]
+    [InlineData("_tcp", null, null)]
+    [InlineData("my_host..com", null, null)]
+    [InlineData("my_host.exa mple.com", null, null)]
+    public void TryParse_AcceptsUnderscoresBelowTheRegisteredDomain(string input, string expected, string registered)
+    {
+        var query = Parse(input, RDAPQueryType.Domain);
+
+        Assert.Equal(expected, query?.Value);
+        Assert.Equal(registered, query == null ? null : RDAPQueryParser.GetRegisteredDomain(query)?.Value);
+    }
 }
