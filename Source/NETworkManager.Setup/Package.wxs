@@ -1,13 +1,26 @@
 ﻿<Wix xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui"
      xmlns="http://wixtoolset.org/schemas/v4/wxs">
+    <!-- Set by appveyor.yml: MSI version (three parts) and version of the application -->
     <?define ProductVersion="0.0.0" ?>
+    <?define DisplayVersion="0.0.0.0" ?>
+    <?include Variables.wxi ?>
 
-    <Package Name="NETworkManager 20$(var.ProductVersion).0"
+    <Package Name="NETworkManager $(var.DisplayVersion)"
              Manufacturer="BornToBeRoot"
              Version="$(var.ProductVersion)"
 
              UpgradeCode="e343d8ab-ed71-41d1-9784-6f6860bda078">
-        <MajorUpgrade DowngradeErrorMessage="!(loc.DowngradeError)"/>
+        <!-- afterInstallInitialize: the old version is removed inside the transaction and restored if the setup fails.
+             AllowSameVersionUpgrades: x64 and ARM64 of a release (or two builds of a day) have the same version, without
+             it both would be installed side by side in the same folder. -->
+        <MajorUpgrade Schedule="afterInstallInitialize"
+                      AllowSameVersionUpgrades="yes"
+                      DowngradeErrorMessage="!(loc.DowngradeError)"/>
+
+        <!-- a = install all files regardless of their version. By default a file with a lower version than the installed
+             one is skipped and then removed with the old version, so it is missing after the upgrade (#3571: a library
+             can have a lower file version in a newer NuGet package). -->
+        <Property Id="REINSTALLMODE" Value="amus"/>
 
         <!-- Include CAB file in MSI -->
         <MediaTemplate EmbedCab="true"/>
@@ -15,6 +28,39 @@
         <!-- Icon -->
         <Icon Id="icon.ico" SourceFile="$(var.NETworkManager.ProjectDir)NETworkManager.ico"/>
         <Property Id="ARPPRODUCTICON" Value="icon.ico"/>
+        <Property Id="ARPURLINFOABOUT" Value="https://borntoberoot.net/NETworkManager"/>
+        <Property Id="ARPHELPLINK" Value="https://github.com/BornToBeRoot/NETworkManager/issues"/>
+        <Property Id="ARPURLUPDATEINFO" Value="https://borntoberoot.net/NETworkManager/download"/>
+
+        <!-- Keep the folder of the installed version on an upgrade (found by the component of NETworkManager.exe), unless
+             INSTALLFOLDER is set on the command line. "file" is the type of the key path, the search returns its folder.
+             Secure: otherwise the values of the wizard are not passed to the elevated installation if a user without admin
+             rights starts the setup. -->
+        <Property Id="INSTALLFOLDER" Secure="yes"/>
+        <Property Id="EXISTINGINSTALLFOLDER" Secure="yes">
+            <ComponentSearch Id="ExistingInstallFolder"
+                             Guid="$(var.ExecutableComponentGuid)"
+                             Type="file"/>
+        </Property>
+        <SetProperty Id="INSTALLFOLDER"
+                     Value="[EXISTINGINSTALLFOLDER]"
+                     After="AppSearch"
+                     Condition="EXISTINGINSTALLFOLDER AND NOT INSTALLFOLDER"/>
+
+        <!-- Desktop shortcut: DESKTOPSHORTCUT=0 on the command line disables it (saved in the registry for upgrades),
+             DESKTOPSHORTCUT=1 enables it again -->
+        <Property Id="DESKTOPSHORTCUT" Secure="yes"/>
+        <Property Id="SAVEDDESKTOPSHORTCUT" Secure="yes">
+            <RegistrySearch Id="SavedDesktopShortcut"
+                            Root="HKLM"
+                            Key="SOFTWARE\NETworkManager"
+                            Name="DesktopShortcut"
+                            Type="raw"/>
+        </Property>
+        <SetProperty Id="DESKTOPSHORTCUT"
+                     Value="[SAVEDDESKTOPSHORTCUT]"
+                     After="AppSearch"
+                     Condition="SAVEDDESKTOPSHORTCUT AND NOT DESKTOPSHORTCUT"/>
 
         <!-- UI -->
         <WixVariable Id="WixUILicenseRtf" Value="$(var.ProjectDir)Resources\LICENSE.rtf"/>

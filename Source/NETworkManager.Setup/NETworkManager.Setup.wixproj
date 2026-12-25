@@ -1,9 +1,11 @@
 ﻿<Project Sdk="WixToolset.Sdk/6.0.2">
     <PropertyGroup>
-        <!-- ICE69: the desktop shortcut's component is keyed on a registry value (so it can be toggled
-             independently) but its Shortcut targets the exe file, which lives in another component.
-             Both components are in the same feature and always install/remove together - safe to ignore. -->
-        <SuppressIces>ICE69</SuppressIces>
+        <!-- Desktop shortcut:
+             ICE69: its component has a registry value as key path (so it can be disabled with DESKTOPSHORTCUT=0), but the
+             shortcut targets the exe file of another component. Both are in the same feature - safe to ignore.
+             ICE38, ICE43, ICE57: expect a key path in HKCU for a folder of the user, but the setup is always per-machine
+             (the shortcut is created on the public desktop) and HKCU starts a repair for every other user. -->
+        <SuppressIces>ICE38;ICE43;ICE57;ICE69</SuppressIces>
     </PropertyGroup>
     <ItemGroup>
         <Content Include="Resources\WixUIBanner.png"/>

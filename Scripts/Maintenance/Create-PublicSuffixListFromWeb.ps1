@@ -1,5 +1,5 @@
 # Filepath in the resources
-[string]$OutFilePath = Join-Path -Path (Split-Path $PSScriptRoot -Parent) -ChildPath "Source\NETworkManager.Core\Models\Resources\PublicSuffixList.dat"
+[string]$OutFilePath = Join-Path -Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) -ChildPath "Source\NETworkManager.Core\Models\Resources\PublicSuffixList.dat"
 
 # Download the public suffix list (MPL 2.0) from publicsuffix.org
 $List = (Invoke-WebRequest -Uri "https://publicsuffix.org/list/public_suffix_list.dat").Content -split "[`r`n]+"
@@ -38,7 +38,7 @@ $($Header -join "`n")
 //
 // ICANN section of the public suffix list from https://publicsuffix.org/list/public_suffix_list.dat, with the
 // rules converted to A-labels (punycode).
-// Generated $(Get-Date) by Scripts/Create-PublicSuffixListFromWeb.ps1
+// Generated $(Get-Date) by Scripts/Maintenance/Create-PublicSuffixListFromWeb.ps1
 "@
 
 Set-Content -Path $OutFilePath -Value (@($Description) + $Rules) -Encoding utf8NoBOM

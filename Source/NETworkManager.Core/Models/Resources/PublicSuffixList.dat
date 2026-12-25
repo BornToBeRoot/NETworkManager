@@ -6,7 +6,7 @@
 //
 // ICANN section of the public suffix list from https://publicsuffix.org/list/public_suffix_list.dat, with the
 // rules converted to A-labels (punycode).
-// Generated 10/21/2026 14:07:34 by Scripts/Create-PublicSuffixListFromWeb.ps1
+// Generated 10/21/2026 14:07:34 by Scripts/Maintenance/Create-PublicSuffixListFromWeb.ps1
 ac
 com.ac
 edu.ac

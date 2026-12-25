@@ -535,6 +535,9 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         NavigationManager.ApplicationRequested += NavigationManager_ApplicationRequested;
         NavigationManager.SettingsRequested += NavigationManager_SettingsRequested;
 
+        // Log off, shutdown or a setup closes the application: don't ask or minimize the window instead
+        Application.Current.SessionEnding += (_, _) => _isClosing = true;
+
         _isLoading = false;
     }
 

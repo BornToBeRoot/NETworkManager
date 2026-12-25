@@ -38,7 +38,9 @@ public partial class App
     private DispatcherTimer _dispatcherTimer;
     private Mutex _mutex;
 
-    private bool _closeWithoutSaving;
+    // The settings are loaded, upgraded and the main window is opened. Before (e.g. while a message is shown), as second
+    // instance or with the help window nothing is saved, otherwise the settings of the user can be overwritten.
+    private bool _isStartupCompleted;
 
     public App()
     {
@@ -136,7 +138,6 @@ public partial class App
                 IntPtr.Zero);
 
             // Close the application                
-            _closeWithoutSaving = true;
             Shutdown();
 
             return;
@@ -153,7 +154,6 @@ public partial class App
                         SettingsManager.MinimumVersion), Strings.SettingsCannotBeUpgraded, MessageBoxButton.YesNo,
                     MessageBoxImage.Warning) != MessageBoxResult.Yes)
             {
-                _closeWithoutSaving = true;
                 Shutdown();
 
                 return;
@@ -209,6 +209,7 @@ public partial class App
 
         // Show main window
         Log.Info("Set StartupUri to MainWindow.xaml...");
+        _isStartupCompleted = true;
         StartupUri = new Uri("MainWindow.xaml", UriKind.Relative);
     }
 
@@ -225,20 +226,19 @@ public partial class App
     }
 
     /// <summary>
-    /// Handles the session ending event by canceling the session termination and initiating application shutdown.
+    /// Handles the session ending event (log off, shutdown or a setup that closes the application to update it) by
+    /// saving the settings and profiles.
     /// </summary>
-    /// <remarks>This method overrides the default session ending behavior to prevent the session from ending
-    /// automatically. Instead, it cancels the session termination and shuts down the application gracefully. Use this
-    /// override to implement custom shutdown logic when the user logs off or shuts down the system.</remarks>
-    /// <param name="e">The event data for the session ending event. Provides information about the session ending request and allows
-    /// cancellation of the event.</param>
+    /// <remarks>The session ending is not canceled: a setup would treat it as a refusal to close and require a restart
+    /// of Windows. WPF shuts down the application afterwards, but Windows may end the process before
+    /// <see cref="Application_Exit" /> is called, so everything is saved here.</remarks>
+    /// <param name="e">The event data for the session ending event.</param>
     protected override void OnSessionEnding(SessionEndingCancelEventArgs e)
     {
         base.OnSessionEnding(e);
 
-        e.Cancel = true;
-
-        Shutdown();
+        if (_isStartupCompleted)
+            Save();
     }
 
     /// <summary>
@@ -255,8 +255,8 @@ public partial class App
         Log.Info("Exiting NETworkManager...");
 
         // Save settings, when the application is normally closed (not as second instance, after the help or when the
-        // settings can't be loaded / upgraded)
-        if (_closeWithoutSaving || CommandLineManager.Current.Help)
+        // startup was not completed, e.g. the settings can't be loaded / upgraded)
+        if (!_isStartupCompleted)
             return;
 
         Log.Info("Stop background job, if it exists...");
@@ -321,7 +321,6 @@ public partial class App
                 string.Format(Strings.SettingsCouldNotBeLoadedOrSavedMessage, SettingsManager.GetSettingsFilePath(),
                     ex.Message), Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
 
-            _closeWithoutSaving = true;
             Shutdown();
 
             return false;

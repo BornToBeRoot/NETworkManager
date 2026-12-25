@@ -11,7 +11,7 @@ namespace NETworkManager.Controls;
 /// <summary>
 ///     Lucide icon (https://lucide.dev): the lines of the icon drawn with a pen (round caps and joins) in the
 ///     <see cref="Foreground" />, scaled from 24 x 24 units to the size of the element (default 24 x 24). Icons are
-///     created by Scripts/Create-LucideIcons.ps1 (<see cref="LucideIconKind" />).
+///     created by Scripts/Maintenance/Create-LucideIcons.ps1 (<see cref="LucideIconKind" />).
 ///
 ///     The whole 24 x 24 box is part of the drawing (transparent), so a <see cref="VisualBrush" /> with the icon (e.g. as
 ///     opacity mask of a rectangle, see <see cref="LucideExtension" />) shows every icon in the same size and position.

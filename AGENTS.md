@@ -33,13 +33,15 @@ Source/                           # Solution NETworkManager.sln (6 projects; ref
 ├── NETworkManager.Tests/         # xUnit tests (run by AppVeyor)
 └── 3rdparty/Dragablz/            # Dragablz (MIT), stripped to what we use, modified (README.md / CHANGELOG.md)
 Website/                          # Docusaurus website: docs/application (tools), docs/settings, docs/faq, docs/changelog, docs/img
-Scripts/                          # PowerShell scripts: update lists (OUI, ports, WHOIS servers, public suffixes, world map),
-                                  # Lucide icons, release table / SHA256SUMS, PNG optimization, pre-build
+Scripts/                          # PowerShell scripts (PreBuildEventCommandLine.ps1: pre-build event of the application)
+├── Maintenance/                  #   update lists (OUI, ports, WHOIS servers, public suffixes, world map), Lucide icons,
+│                                 #   flags, PNG optimization
+└── Release/                      #   Prepare-Release.ps1: SHA256SUMS, update of the Chocolatey package, table for the release notes
 Tests/Environments/               # Test environments for manual testing (SNMP, Active Directory)
 .claude/skills/feature-review/    # Review skill + the app's conventions (references/conventions.md, dashboard.md)
 ```
 
-Also: `Chocolatey/`, `WinGet/` (package definitions), `Images/`.
+Also: `Chocolatey/` (package definition; the WinGet manifests are in `microsoft/winget-pkgs`), `Images/`.
 
 **Key libraries**: MahApps.Metro 3 (incl. the child windows), Dragablz (tabs), gong-wpf-dragdrop, LiveChartsCore (charts),
 DnsClient, IPNetwork2, Lextm.SharpSnmpLib, Microsoft.PowerShell.SDK, Microsoft.Windows.CsWinRT (e.g. WiFi), WebView2,
@@ -68,8 +70,9 @@ cd Website; yarn install; yarn start     # docs preview (Node.js LTS); yarn buil
 **AppVeyor** (`appveyor.yml`, Visual Studio 2022 image): restores, builds Release and runs the unit tests. PRs build
 x64 and only `NETworkManager.csproj` (the setup only if `Source/NETworkManager.Setup/` changed); branch builds only
 for `main` and tags; tags build x64 + ARM64 (setup, portable, archive), signed via SignPath.io. Builds that only change
-`Website/`, `.github/`, `.claude/`, `Images/`, `Chocolatey/`, `WinGet/`, `Tests/Environments/`, `*.md` or `LICENSE` end
-green without building (branch builds only for squash merges, subject ends with `(#1234)`). Version: `yyyy.M.d.0`.
+`Website/`, `.github/`, `.claude/`, `Images/`, `Chocolatey/`, `Tests/Environments/`, `*.md` or `LICENSE` end
+green without building (branch builds only for squash merges, subject ends with `(#1234)`). Version: the tag (release) or
+`yyyy.M.d.0` (build date).
 
 **GitHub Actions**: CodeQL (`codeql.yml`, weekly / on demand), website (`deploy_website.yml`: Node.js 22 + yarn,
 Docusaurus Faster; all `@docusaurus/*` packages must have the same version; build on PRs, deploy only from `main` /
@@ -94,7 +97,7 @@ website changes also need `Build Website`), Transifex (`transifex.yml`: syncs th
   reuse existing strings. Translations come from [Transifex](https://app.transifex.com/BornToBeRoot/NETworkManager/dashboard/).
 - **Icons**: Lucide only - `{icons:Lucide Kind=Router}` (`xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"`),
   usually as `Visual` of a `VisualBrush` (opacity mask of a 16 × 16 `Rectangle`, fill `MahApps.Brushes.Gray3`), in C#
-  `new LucideIcon { Kind = LucideIconKind.Router }`. A new icon: add it to `$Icons` in `Scripts/Create-LucideIcons.ps1` and
+  `new LucideIcon { Kind = LucideIconKind.Router }`. A new icon: add it to `$Icons` in `Scripts/Maintenance/Create-LucideIcons.ps1` and
   run the script (don't edit `LucideIcons.cs`).
 - **XAML prefixes**: one prefix per namespace - `icons` (`NETworkManager.Controls` of `NETworkManager.UI`: Lucide and
   the shared controls), `internalControls` (controls of the application), `profileViews` (`NETworkManager.Profiles` of
@@ -103,7 +106,7 @@ website changes also need `Build Website`), Transifex (`transifex.yml`: syncs th
   entry in `LibraryManager` and in the README; embedded single files keep their license header (e.g. `AirspacePanel.cs`).
   `Source/3rdparty/Dragablz`: change only when needed, keep changes small, don't reformat, add an entry to its `CHANGELOG.md`.
 - **Generated lists** (OUI, ports, WHOIS servers, public suffixes, world map, Lucide icons) are updated with the scripts
-  in `Scripts/`, not by hand.
+  in `Scripts/Maintenance/`, not by hand.
 - **Tests**: xUnit in `Source/NETworkManager.Tests/<Area>/<Class>Tests.cs`. Put testable logic (parsing, mapping,
   decisions) in small public static methods in `NETworkManager.Core` (no `InternalsVisibleTo`), also the logic of the
   controls in `NETworkManager.UI` (e.g. `InputConverter`).
@@ -210,6 +213,10 @@ Desktop, PuTTY, PowerShell, TigerVNC, WebView2) can't be animated, clipped or pu
   tool's input field and profile dialog.
 - **Large lists**: `ObservableRangeCollection<T>.ReplaceAll(items)` for lists that are reloaded completely (one
   `Reset`); results appended while a scan runs are buffered and flushed by a timer (`IPScannerViewModel`).
+- **Setup** (`NETworkManager.Setup`, WiX, per-machine): an update removes the old version and installs all files regardless
+  of their file version (`REINSTALLMODE=amus`, otherwise a library with a lower file version is missing afterwards). The
+  installation folder is found by the component GUID of `NETworkManager.exe` - never change it. `DESKTOPSHORTCUT=0` is saved in
+  `HKLM\SOFTWARE\NETworkManager`.
 - **Embedded tools**: Remote Desktop (`AxMSTSCLib`, `WindowsFormsHost`), PuTTY, PowerShell and TigerVNC (process
   window embedding with `WindowsFormsHost`), Web Console (WebView2).
 - **Dashboard**: widgets `<Name>WidgetView` + `<Name>WidgetViewModel` in `Views/DashboardView.xaml(.cs)`. Privacy:

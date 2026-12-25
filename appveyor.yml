@@ -32,7 +32,7 @@ install:
         $ChangedFiles = git diff --name-only --no-renames HEAD~1 HEAD 2>$null
 
         if ($LASTEXITCODE -eq 0 -and $ChangedFiles) {
-          $BuildRelevantFiles = $ChangedFiles | Where-Object { $_ -notmatch '^(Website/|\.github/|\.claude/|Images/|Chocolatey/|WinGet/|Tests/Environments/|LICENSE$)|\.md$' }
+          $BuildRelevantFiles = $ChangedFiles | Where-Object { $_ -notmatch '^(Website/|\.github/|\.claude/|Images/|Chocolatey/|Tests/Environments/|LICENSE$)|\.md$' }
 
           if (-not $BuildRelevantFiles) {
             Write-Host "Only docs / website / repository files changed - skipping build."
@@ -62,9 +62,18 @@ install:
 before_build:
   - dotnet restore %APPVEYOR_BUILD_FOLDER%\Source\NETworkManager.sln
   - ps: |
-      # Set the version based on the current date (e.g. 2024.4.27.0)
-      $Date = Get-Date
-      $VersionString = $Date.ToString("yyyy.M.d.0")
+      # Release: version of the tag (e.g. 2024.4.27.0), so it doesn't depend on the time of the build. Otherwise the
+      # current date.
+      if ($env:APPVEYOR_REPO_TAG -eq "true") {
+        $VersionString = $env:APPVEYOR_REPO_TAG_NAME
+
+        if ($VersionString -notmatch '^20\d{2}\.\d{1,2}\.\d{1,2}\.\d+$') {
+          throw "Tag ""$VersionString"" is not a valid version (e.g. 2024.4.27.0)"
+        }
+      }
+      else {
+        $VersionString = (Get-Date).ToString("yyyy.M.d.0")
+      }
       
       Write-Host "Set NETworkManager version set to $VersionString"
       
@@ -79,8 +88,9 @@ before_build:
       $AssemlbyContent = $AssemlbyContent -replace $AssemblyFileVersionPattern, "[assembly: AssemblyFileVersion(""$($VersionString)"")]"
       $AssemlbyContent | Set-Content -Path $AssemblyFile -Encoding utf8
 
-      # Update the file version of Dragablz (Source/3rdparty, own AssemblyInfo.cs). The MSI only replaces versioned files on
-      # an upgrade if their file version changed - with a fixed version the old Dragablz.dll stays installed.
+      # Update the file version of Dragablz (Source/3rdparty, own AssemblyInfo.cs). With a fixed version the old Dragablz.dll
+      # stayed installed on an upgrade. The setup now installs all files regardless of their version (REINSTALLMODE in
+      # Package.wxs), so this can be removed once that is confirmed on Windows (#3571).
       # The assembly version stays unchanged (only patched in the CI checkout, not committed).
       $DragablzAssemblyFile = "$($env:APPVEYOR_BUILD_FOLDER)\Source\3rdparty\Dragablz\Properties\AssemblyInfo.cs"
 
@@ -89,16 +99,19 @@ before_build:
       $DragablzContent | Set-Content -Path $DragablzAssemblyFile -Encoding utf8
 
       # Set setup version information
-      $SetupVersionString = $Date.ToString("yy.M.d") # MSI only supports major.minor.build and 255 as highest value
+      $Version = [Version]$VersionString
+      $SetupVersionString = "$($Version.Major - 2000).$($Version.Minor).$($Version.Build)" # MSI only supports major.minor.build and 255 as highest value
       
       Write-Host "Set NETworkManager setup version set to $SetupVersionString"
 
       $SetupVersionPattern = '<\?define ProductVersion="(.*)" \?>'
+      $SetupDisplayVersionPattern = '<\?define DisplayVersion="(.*)" \?>'
 
       $SetupFile = ".\Source\NETworkManager.Setup\Package.wxs"
 
       $SetupContent = Get-Content -Path "$SetupFile" -Encoding utf8
       $SetupContent = $SetupContent -replace $SetupVersionPattern, "<?define ProductVersion=""$SetupVersionString"" ?>"
+      $SetupContent = $SetupContent -replace $SetupDisplayVersionPattern, "<?define DisplayVersion=""$VersionString"" ?>"
       $SetupContent | Set-Content -Path "$SetupFile" -Encoding utf8
 
 build_script:

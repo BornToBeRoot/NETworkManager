@@ -7,7 +7,7 @@ using log4net;
 namespace NETworkManager.Models.RDAP;
 
 /// <summary>
-///     Public suffix list (ICANN section, see Scripts/Create-PublicSuffixListFromWeb.ps1) to get the registered domain of
+///     Public suffix list (ICANN section, see Scripts/Maintenance/Create-PublicSuffixListFromWeb.ps1) to get the registered domain of
 ///     a hostname (e.g. "bbc.co.uk" for "www.bbc.co.uk"). Registries only know registered domains, not their
 ///     subdomains or public suffixes like "co.uk".
 /// </summary>

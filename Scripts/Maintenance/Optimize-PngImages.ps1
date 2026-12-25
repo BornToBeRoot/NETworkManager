@@ -10,7 +10,7 @@
 
     Examples:
         .\Optimize-PngImages.ps1
-        .\Optimize-PngImages.ps1 -Path ..\Website\docs\img\dashboard.png
+        .\Optimize-PngImages.ps1 -Path ..\..\Website\docs\img\dashboard.png
         .\Optimize-PngImages.ps1 -Colors 256 -WhatIf
 #>
 
@@ -18,9 +18,9 @@
 param(
     # Files or folders (with subfolders) to optimize
     [string[]]$Path = @(
-        "$PSScriptRoot\..\Website\docs\img",
-        "$PSScriptRoot\..\Website\static\img",
-        "$PSScriptRoot\..\Website\blog"
+        "$PSScriptRoot\..\..\Website\docs\img",
+        "$PSScriptRoot\..\..\Website\static\img",
+        "$PSScriptRoot\..\..\Website\blog"
     ),
 
     # Path to magick.exe of ImageMagick 7 (if not found, magick from the PATH is used)
