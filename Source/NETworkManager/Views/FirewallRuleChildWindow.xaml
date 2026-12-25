@@ -76,7 +76,7 @@
                     <TextBox.Text>
                         <Binding Path="Name" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                             <Binding.ValidationRules>
-                                <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
+                                <validators:FirewallRuleTextValidator ValidatesOnTargetUpdated="True" />
                             </Binding.ValidationRules>
                         </Binding>
                     </TextBox.Text>
@@ -91,8 +91,16 @@
                 <!-- Description -->
                 <TextBlock Grid.Column="0" Grid.Row="4"
                            Text="{x:Static localization:Strings.Description}" />
-                <TextBox Grid.Column="2" Grid.Row="4"
-                         Text="{Binding Description, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBox x:Name="TextBoxDescription"
+                         Grid.Column="2" Grid.Row="4">
+                    <TextBox.Text>
+                        <Binding Path="Description" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                            <Binding.ValidationRules>
+                                <validators:FirewallRuleTextValidator ValidatesOnTargetUpdated="True" AllowEmpty="True" />
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </TextBox.Text>
+                </TextBox>
 
                 <!-- Direction -->
                 <TextBlock Grid.Column="0" Grid.Row="6"
@@ -144,7 +152,7 @@
                     <TextBox.Text>
                         <Binding Path="LocalPorts" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                             <Binding.ValidationRules>
-                                <validators:EmptyOrPortRangeValidator ValidatesOnTargetUpdated="True" />
+                                <validators:EmptyOrFirewallPortValidator ValidatesOnTargetUpdated="True" />
                             </Binding.ValidationRules>
                         </Binding>
                     </TextBox.Text>
@@ -161,7 +169,7 @@
                     <TextBox.Text>
                         <Binding Path="RemotePorts" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                             <Binding.ValidationRules>
-                                <validators:EmptyOrPortRangeValidator ValidatesOnTargetUpdated="True" />
+                                <validators:EmptyOrFirewallPortValidator ValidatesOnTargetUpdated="True" />
                             </Binding.ValidationRules>
                         </Binding>
                     </TextBox.Text>
@@ -255,6 +263,8 @@
                             <MultiDataTrigger>
                                 <MultiDataTrigger.Conditions>
                                     <Condition Binding="{Binding Path=(Validation.HasError), ElementName=TextBoxName}"
+                                               Value="False" />
+                                    <Condition Binding="{Binding Path=(Validation.HasError), ElementName=TextBoxDescription}"
                                                Value="False" />
                                     <Condition Binding="{Binding Path=(Validation.HasError), ElementName=TextBoxLocalPorts}"
                                                Value="False" />

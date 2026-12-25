@@ -66,6 +66,15 @@ public sealed class FirewallRuleHiddenPropertiesToStringConverter : IValueConver
         if (properties.HasFlag(FirewallRuleHiddenProperties.Security))
             names.Add(Strings.UsersAndAuthentication);
 
+        if (properties.HasFlag(FirewallRuleHiddenProperties.DynamicKeywordAddresses))
+            names.Add(Strings.DynamicKeywordAddresses);
+
+        if (properties.HasFlag(FirewallRuleHiddenProperties.DynamicTarget))
+            names.Add(Strings.DynamicTarget);
+
+        if (properties.HasFlag(FirewallRuleHiddenProperties.Platform))
+            names.Add(Strings.Platform);
+
         return names;
     }
 }

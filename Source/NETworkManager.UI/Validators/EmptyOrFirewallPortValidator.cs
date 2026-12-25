@@ -1,49 +1,19 @@
 ﻿using System.Globalization;
 using System.Windows.Controls;
 using NETworkManager.Localization.Resources;
-using NETworkManager.Utilities;
+using NETworkManager.Models.Firewall;
 
 namespace NETworkManager.Validators;
 
-public class EmptyOrPortRangeValidator : ValidationRule
+/// <summary>
+/// Validates that the input is empty (meaning all ports) or contains ports and port ranges of a firewall rule, see
+/// <see cref="FirewallRuleParser.AreValidPorts"/>.
+/// </summary>
+public class EmptyOrFirewallPortValidator : ValidationRule
 {
-    public override ValidationResult Validate(object value, CultureInfo cultureInfo)
-    {
-        if (string.IsNullOrEmpty(value as string))
-            return ValidationResult.ValidResult;
-
-        var isValid = true;
-
-        foreach (var portOrRange in ((string)value).Replace(" ", "").Split(';'))
-            if (portOrRange.Contains('-'))
-            {
-                var portRange = portOrRange.Split('-');
-
-                if (int.TryParse(portRange[0], out var startPort) && int.TryParse(portRange[1], out var endPort))
-                {
-                    if (!PortRangeHelper.IsValidPortRange(startPort, endPort))
-                        isValid = false;
-                }
-                else
-                {
-                    isValid = false;
-                }
-            }
-            else
-            {
-                if (int.TryParse(portOrRange, out var portNumber))
-                {
-                    if (!PortRangeHelper.IsValidPort(portNumber))
-                        isValid = false;
-                }
-                else
-                {
-                    isValid = false;
-                }
-            }
-
-        return isValid
+    /// <inheritdoc />
+    public override ValidationResult Validate(object value, CultureInfo cultureInfo) =>
+        FirewallRuleParser.AreValidPorts(value as string)
             ? ValidationResult.ValidResult
             : new ValidationResult(false, Strings.EnterValidPortOrPortRange);
-    }
 }

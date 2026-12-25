@@ -36,7 +36,22 @@ public enum FirewallRuleHiddenProperties
     InterfaceAlias = 8,
 
     /// <summary>
-    /// Security conditions (local / remote users or computers, required authentication or encryption).
+    /// Security conditions (owner, local / remote users or computers, required authentication or encryption).
     /// </summary>
-    Security = 16
+    Security = 16,
+
+    /// <summary>
+    /// Dynamic keyword addresses (e.g. only a domain name).
+    /// </summary>
+    DynamicKeywordAddresses = 32,
+
+    /// <summary>
+    /// Dynamic target (e.g. only Wi-Fi Direct).
+    /// </summary>
+    DynamicTarget = 64,
+
+    /// <summary>
+    /// Windows versions the rule applies to.
+    /// </summary>
+    Platform = 128
 }
