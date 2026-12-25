@@ -46,6 +46,9 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
     private CancellationTokenSource _cancellationTokenSource;
     private Task _browseTask = Task.CompletedTask;
 
+    // Running reload of the interfaces (refresh button or view shown again): a run command waits for it (see OpenAsync)
+    private Task _interfacesTask = Task.CompletedTask;
+
     // A browse until stopped is paused while the view is hidden (like the auto refresh of other tools) and resumed
     // with the same interface, service type and cache when it is shown again
     private MDNSInterfaceInfo _browseInterface;
@@ -561,7 +564,7 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
 
     private void RefreshInterfacesAction()
     {
-        _ = RefreshInterfaces();
+        _interfacesTask = RefreshInterfaces();
     }
 
     /// <summary>
@@ -998,11 +1001,14 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
         // browse to end - it would win and this request would be ignored (IsRunning)
         _isPaused = false;
 
+        // Browse on the current interfaces (e.g. the network was connected since the view was last shown)
+        await _interfacesTask;
+
         Stop();
 
         await _browseTask;
 
-        // A newer request arrived while the browse was ending (e.g. two run commands right after each other): it is
+        // A newer request arrived while the interfaces were loaded or the browse was ending (e.g. two run commands right after each other): it is
         // used instead - otherwise this one would change the input of the newer browse and lose track of it
         if (requestId != _openRequestId)
             return;
@@ -1053,7 +1059,7 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
         }
 
         if (!IsRunning && !IsInterfacesLoading)
-            _ = ReloadInterfacesInBackground();
+            _interfacesTask = ReloadInterfacesInBackground();
     }
 
     /// <summary>
