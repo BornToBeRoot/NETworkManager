@@ -530,7 +530,7 @@
                            VerticalAlignment="Center" />
                 <ComboBox Grid.Column="6" ItemsSource="{Binding QueryTypes}"
                           SelectedItem="{Binding QueryType}"
-                          IsEnabled="{Binding IsRunning, Converter={StaticResource BooleanReverseConverter}}"
+                          IsReadOnly="{Binding IsRunning}"
                           Width="120">
                     <ComboBox.ItemTemplate>
                         <DataTemplate>
