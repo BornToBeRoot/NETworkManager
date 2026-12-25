@@ -13,6 +13,12 @@ public class WhoisTests
     [InlineData(" WWW.BornToBeRoot.net. ", "borntoberoot.net")]
     // A public suffix itself is queried as it is.
     [InlineData("co.uk", "co.uk")]
+    // .name domains are also registered at the third level, reverse zones at any level.
+    [InlineData("john.smith.name", "john.smith.name")]
+    [InlineData("mail.john.smith.name", "john.smith.name")]
+    [InlineData("www.example.name", "example.name")]
+    [InlineData("example.name", "example.name")]
+    [InlineData("2.0.192.in-addr.arpa", "2.0.192.in-addr.arpa")]
     // An IP address is not a domain.
     [InlineData("10.0.0.1", "10.0.0.1")]
     [InlineData("2001:db8::1", "2001:db8::1")]

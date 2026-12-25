@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using log4net;
 
@@ -19,6 +20,24 @@ public static class PublicSuffixList
 
     private static readonly Lazy<(HashSet<string> Rules, HashSet<string> Wildcards, HashSet<string> Exceptions)>
         List = new(Load);
+
+    /// <summary>
+    ///     Gets the domain to query at a registry (RDAP, Whois): the registered domain of a subdomain, see
+    ///     <see cref="GetRegisteredDomain" />. Exceptions are reverse zones, which are registered at any level, and .name
+    ///     domains, which are also registered at the third level (e.g. "john.smith.name").
+    /// </summary>
+    /// <param name="domain">Domain in lowercase (e.g. "www.bbc.co.uk").</param>
+    /// <returns>Domain to query (e.g. "bbc.co.uk"), or the domain itself if it is not a subdomain.</returns>
+    public static string GetQueryDomain(string domain)
+    {
+        if (domain.EndsWith(".arpa", StringComparison.Ordinal))
+            return domain;
+
+        if (domain.EndsWith(".name", StringComparison.Ordinal))
+            return string.Join('.', domain.Split('.').TakeLast(3));
+
+        return GetRegisteredDomain(domain) ?? domain;
+    }
 
     /// <summary>
     ///     Gets the registered domain (public suffix plus one label) of a domain name, following the algorithm of

@@ -77,7 +77,11 @@ public static class Whois
         if (RegexHelper.IPv4AddressRegex().IsMatch(name) || name.Contains(':') && IPAddress.TryParse(name, out _))
             return name;
 
-        return PublicSuffixList.GetRegisteredDomain(name) ?? name;
+        // A .name domain can be registered at the second or third level. "www" is a host, not a registered name.
+        if (name.Split('.') is ["www", var label, "name"])
+            return $"{label}.name";
+
+        return PublicSuffixList.GetQueryDomain(name);
     }
 
     private static ILookup<string, WhoisServerInfo> LoadWhoisServers()

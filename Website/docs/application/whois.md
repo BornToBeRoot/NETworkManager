@@ -77,7 +77,6 @@ Domain to query for Whois information.
 
 - The query is sent to the Whois server of the top-level domain, from a list included in NETworkManager (updated with each release). If the list has no server for the top-level domain, a message is shown. Use [RDAP](./rdap.md) instead, the standardized successor of Whois.
 - The firewall must allow outgoing TCP connections on port `43` to the Whois server of the top-level domain. For example, querying `borntoberoot.net` requires access to `whois.verisign-grs.com:43`.
-- The domain is queried as entered: enter the registered domain (e.g. `borntoberoot.net`, not `www.borntoberoot.net`).
 - Only the server of the registry is queried, a referral to the Whois server of the registrar (e.g. for `.com` / `.net`) is not followed. The registry may only return the registrar and the name servers.
 - For `.de` domains, DENIC no longer provides information via the Whois protocol. Personal data is usually redacted (GDPR).
 - Whois servers limit the number of queries per IP address; too many queries are answered with an error text or not at all.

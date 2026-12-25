@@ -183,21 +183,9 @@ public static partial class RDAPQueryParser
         if (query.Type != RDAPQueryType.Domain)
             return null;
 
-        // Reverse zones are registered at any level.
-        if (query.DomainName.EndsWith(".arpa", StringComparison.Ordinal))
-            return null;
+        var domain = PublicSuffixList.GetQueryDomain(query.DomainName);
 
-        // .name domains are also registered at the third level (e.g. "john.smith.name"), see GetSecondLevelNameDomain.
-        if (query.DomainName.EndsWith(".name", StringComparison.Ordinal))
-        {
-            var labels = query.DomainName.Split('.');
-
-            return labels.Length > 3 ? ParseDomain(string.Join('.', labels[^3..])) : null;
-        }
-
-        var registeredDomain = PublicSuffixList.GetRegisteredDomain(query.DomainName);
-
-        return registeredDomain == null || registeredDomain == query.DomainName ? null : ParseDomain(registeredDomain);
+        return domain == query.DomainName ? null : ParseDomain(domain);
     }
 
     /// <summary>
