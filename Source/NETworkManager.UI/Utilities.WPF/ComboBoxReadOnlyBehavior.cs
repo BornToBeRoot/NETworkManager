@@ -51,11 +51,13 @@ public static class ComboBoxReadOnlyBehavior
         if ((bool)e.NewValue)
         {
             comboBox.PreviewTextInput += ComboBox_PreviewTextInput;
+            comboBox.PreviewMouseWheel += ComboBox_PreviewMouseWheel;
             comboBox.DropDownOpened += ComboBox_DropDownOpened;
         }
         else
         {
             comboBox.PreviewTextInput -= ComboBox_PreviewTextInput;
+            comboBox.PreviewMouseWheel -= ComboBox_PreviewMouseWheel;
             comboBox.DropDownOpened -= ComboBox_DropDownOpened;
         }
     }
@@ -93,6 +95,13 @@ public static class ComboBoxReadOnlyBehavior
     {
         // Not editable: typing selects the entry that starts with the text (editable: the text box is read-only)
         if (sender is ComboBox { IsReadOnly: true, IsEditable: false })
+            e.Handled = true;
+    }
+
+    private static void ComboBox_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
+    {
+        // The wheel selects another entry if the ComboBox has the focus (otherwise it scrolls the view)
+        if (sender is ComboBox { IsReadOnly: true, IsKeyboardFocusWithin: true })
             e.Handled = true;
     }
 
