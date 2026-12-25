@@ -206,7 +206,7 @@
                 </Style>
             </icons:EmptyStateMessage.Style>
         </icons:EmptyStateMessage>
-        <!-- No Whois server known for the domain: offer to query it with RDAP -->
+        <!-- No Whois server known for the domain or it can't be queried: offer to query it with RDAP -->
         <StackPanel Grid.Row="3" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="10"
                     Visibility="{Binding IsOpenInRDAPVisible, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
             <TextBlock Foreground="{DynamicResource MahApps.Brushes.Gray3}"

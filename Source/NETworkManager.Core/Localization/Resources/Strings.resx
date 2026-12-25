@@ -5885,4 +5885,7 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
   <data name="WhoisTimeoutAfterXSeconds" xml:space="preserve">
     <value>The Whois server "{0}" did not respond within {1} seconds.</value>
   </data>
+  <data name="WhoisResponseMayBeIncomplete" xml:space="preserve">
+    <value>The response of the Whois server may be incomplete.</value>
+  </data>
 </root>

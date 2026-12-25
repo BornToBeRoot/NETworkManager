@@ -19,6 +19,9 @@ public static class Whois
 {
     #region Variables
 
+    // Limit of a response, so a faulty server can't fill the memory.
+    private const int MaxResponseSize = 10 * 1024 * 1024;
+
     private static readonly string WhoisServerFilePath =
         Path.Combine(Path.GetDirectoryName(Assembly.GetEntryAssembly()?.Location)!, "Resources", "WhoisServers.xml");
 
@@ -40,9 +43,12 @@ public static class Whois
     /// <param name="timeout">Timeout for the whole query (connect and response).</param>
     /// <param name="cancellationToken">Token to cancel the query.</param>
     /// <param name="port">TCP port of the server.</param>
-    /// <returns>Response of the server.</returns>
-    /// <exception cref="TimeoutException">The server did not respond completely within the timeout.</exception>
-    public static async Task<string> QueryAsync(string domain, string whoisServer, TimeSpan timeout,
+    /// <returns>
+    ///     Response of the server. It may be incomplete, if the server didn't close the connection within the timeout,
+    ///     reset it, or sent too much.
+    /// </returns>
+    /// <exception cref="TimeoutException">The server did not respond within the timeout.</exception>
+    public static async Task<(string Text, bool IsComplete)> QueryAsync(string domain, string whoisServer, TimeSpan timeout,
         CancellationToken cancellationToken, int port = 43)
     {
         using var timeoutTokenSource = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
@@ -50,23 +56,83 @@ public static class Whois
 
         try
         {
-            using var tcpClient = new TcpClient();
-            await tcpClient.ConnectAsync(whoisServer, port, timeoutTokenSource.Token);
+            var addresses = await Dns.GetHostAddressesAsync(whoisServer, timeoutTokenSource.Token);
 
+            using var tcpClient = await ConnectAsync(addresses, port, timeout, timeoutTokenSource.Token);
             await using var networkStream = tcpClient.GetStream();
             await networkStream.WriteAsync(Encoding.ASCII.GetBytes($"{GetQueryText(domain, whoisServer)}\r\n"),
                 timeoutTokenSource.Token);
 
-            // The server closes the connection after the response.
             using var response = new MemoryStream();
-            await networkStream.CopyToAsync(response, timeoutTokenSource.Token);
+            var isComplete = false;
 
-            return DecodeResponse(response.ToArray());
+            try
+            {
+                var buffer = new byte[8192];
+
+                while (response.Length < MaxResponseSize)
+                {
+                    var length = await networkStream.ReadAsync(buffer, timeoutTokenSource.Token);
+
+                    // The server closes the connection after the response.
+                    if (length == 0)
+                    {
+                        isComplete = true;
+                        break;
+                    }
+
+                    response.Write(buffer, 0, length);
+                }
+            }
+            catch (Exception ex) when (ex is IOException or OperationCanceledException && response.Length > 0 &&
+                                       !cancellationToken.IsCancellationRequested)
+            {
+                // Keep what was received, some servers don't close the connection properly.
+            }
+
+            return (DecodeResponse(response.ToArray(), isComplete), isComplete);
         }
         catch (OperationCanceledException ex) when (!cancellationToken.IsCancellationRequested)
         {
-            throw new TimeoutException($"No complete response from {whoisServer} within {timeout.TotalSeconds} s.", ex);
+            throw new TimeoutException($"No response from {whoisServer} within {timeout.TotalSeconds} s.", ex);
         }
+    }
+
+    /// <summary>
+    ///     Connects to the first reachable address. The timeout is shared between the addresses, so an address that
+    ///     doesn't respond (e.g. IPv6 without a working route) doesn't prevent the connection to the next one.
+    /// </summary>
+    public static async Task<TcpClient> ConnectAsync(IPAddress[] addresses, int port, TimeSpan timeout,
+        CancellationToken cancellationToken)
+    {
+        for (var i = 0; i < addresses.Length; i++)
+        {
+            using var attemptTokenSource = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            attemptTokenSource.CancelAfter(timeout / addresses.Length);
+
+            TcpClient tcpClient = null;
+
+            try
+            {
+                tcpClient = new TcpClient(addresses[i].AddressFamily);
+
+                // The last address can use the time that is left.
+                await tcpClient.ConnectAsync(addresses[i], port,
+                    i < addresses.Length - 1 ? attemptTokenSource.Token : cancellationToken);
+
+                return tcpClient;
+            }
+            catch (Exception ex)
+            {
+                tcpClient?.Dispose();
+
+                if (i == addresses.Length - 1 || cancellationToken.IsCancellationRequested ||
+                    ex is not (SocketException or OperationCanceledException))
+                    throw;
+            }
+        }
+
+        throw new SocketException((int)SocketError.HostNotFound);
     }
 
     /// <summary>
@@ -81,13 +147,19 @@ public static class Whois
     /// <summary>
     ///     Decodes a response. The encoding isn't defined by the protocol: most servers use UTF-8, some Latin-1.
     /// </summary>
-    public static string DecodeResponse(byte[] response)
+    /// <param name="response">Response of the server.</param>
+    /// <param name="isComplete">False, if the response may end in the middle of a character.</param>
+    public static string DecodeResponse(byte[] response, bool isComplete = true)
     {
         string text;
 
         try
         {
-            text = StrictUTF8.GetString(response);
+            var decoder = StrictUTF8.GetDecoder();
+            var chars = new char[StrictUTF8.GetMaxCharCount(response.Length)];
+
+            // Without flush, a cut character at the end is ignored.
+            text = new string(chars, 0, decoder.GetChars(response, 0, response.Length, chars, 0, isComplete));
         }
         catch (DecoderFallbackException)
         {

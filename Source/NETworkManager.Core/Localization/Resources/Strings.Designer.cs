@@ -16549,6 +16549,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The response of the Whois server may be incomplete..
+        /// </summary>
+        public static string WhoisResponseMayBeIncomplete {
+            get {
+                return ResourceManager.GetString("WhoisResponseMayBeIncomplete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Whois server not found for the domain: &quot;{0}&quot;.
         /// </summary>
         public static string WhoisServerNotFoundForTheDomain {

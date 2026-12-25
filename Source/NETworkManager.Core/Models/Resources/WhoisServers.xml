@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <!--Whois servers by domain from IANA
-Generated 11/15/2026 03:30:52-->
+Generated 12/25/2026 23:57:01-->
 <WhoisServers>
   <WhoisServer>
     <TLD>AAA</TLD>
@@ -501,8 +501,7 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>BD</TLD>
-    <Server>
-    </Server>
+    <Server>whois.btcl.net.bd</Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>BE</TLD>
@@ -715,7 +714,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>BRIDGESTONE</TLD>
-    <Server>whois.nic.bridgestone</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>BROADWAY</TLD>
@@ -729,7 +729,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>BROTHER</TLD>
-    <Server>whois.nic.brother</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>BRUSSELS</TLD>
@@ -836,7 +837,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>CANON</TLD>
-    <Server>whois.nic.canon</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>CAPETOWN</TLD>
@@ -1337,7 +1339,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>DATSUN</TLD>
-    <Server>whois.nic.gmo</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>DAY</TLD>
@@ -1484,7 +1487,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>DNP</TLD>
-    <Server>whois.nic.dnp</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>DO</TLD>
@@ -1622,7 +1626,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>EPSON</TLD>
-    <Server>whois.nic.epson</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>EQUIPMENT</TLD>
@@ -1808,7 +1813,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>FIRESTONE</TLD>
-    <Server>whois.nic.firestone</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>FIRMDALE</TLD>
@@ -1952,7 +1958,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>FUJITSU</TLD>
-    <Server>whois.nic.gmo</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>FUN</TLD>
@@ -2062,7 +2069,7 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>GF</TLD>
-    <Server>whois.mediaserv.net</Server>
+    <Server>whois.nic.gf</Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>GG</TLD>
@@ -2070,7 +2077,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>GGEE</TLD>
-    <Server>whois.nic.ggee</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>GH</TLD>
@@ -2138,7 +2146,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>GMO</TLD>
-    <Server>whois.nic.gmo</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>GMX</TLD>
@@ -2159,7 +2168,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>GOLDPOINT</TLD>
-    <Server>whois.nic.goldpoint</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>GOLF</TLD>
@@ -2347,11 +2357,13 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>HISAMITSU</TLD>
-    <Server>whois.nic.gmo</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>HITACHI</TLD>
-    <Server>whois.nic.gmo</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>HIV</TLD>
@@ -2408,7 +2420,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>HONDA</TLD>
-    <Server>whois.nic.honda</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>HORSE</TLD>
@@ -2479,7 +2492,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>HYUNDAI</TLD>
-    <Server>whois.nic.hyundai</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>IBM</TLD>
@@ -2560,7 +2574,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>INFINITI</TLD>
-    <Server>whois.nic.gmo</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>INFO</TLD>
@@ -2670,7 +2685,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>JCB</TLD>
-    <Server>whois.nic.gmo</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>JE</TLD>
@@ -2761,7 +2777,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>KDDI</TLD>
-    <Server>whois.nic.kddi</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>KE</TLD>
@@ -2794,7 +2811,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>KIA</TLD>
-    <Server>whois.nic.kia</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>KIDS</TLD>
@@ -2834,7 +2852,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>KOMATSU</TLD>
-    <Server>whois.nic.komatsu</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>KOSHER</TLD>
@@ -2883,7 +2902,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>KYOTO</TLD>
-    <Server>whois.nic.kyoto</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>KZ</TLD>
@@ -2981,7 +3001,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>LEXUS</TLD>
-    <Server>whois.nic.lexus</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>LGBT</TLD>
@@ -3094,7 +3115,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>LOTTE</TLD>
-    <Server>whois.nic.lotte</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>LOTTO</TLD>
@@ -3331,7 +3353,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>MITSUBISHI</TLD>
-    <Server>whois.nic.gmo</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>MK</TLD>
@@ -3444,7 +3467,7 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>MQ</TLD>
-    <Server>whois.mediaserv.net</Server>
+    <Server>whois.nic.mq</Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>MR</TLD>
@@ -3516,7 +3539,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>NAGOYA</TLD>
-    <Server>whois.nic.nagoya</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>NAME</TLD>
@@ -3543,7 +3567,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>NEC</TLD>
-    <Server>whois.nic.nec</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>NET</TLD>
@@ -3610,7 +3635,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>NHK</TLD>
-    <Server>whois.nic.nhk</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>NI</TLD>
@@ -3619,7 +3645,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>NICO</TLD>
-    <Server>whois.nic.nico</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>NIKE</TLD>
@@ -3637,7 +3664,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>NISSAN</TLD>
-    <Server>whois.nic.gmo</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>NISSAY</TLD>
@@ -3722,7 +3750,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>OKINAWA</TLD>
-    <Server>whois.nic.okinawa</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>OLAYAN</TLD>
@@ -3797,7 +3826,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>OTSUKA</TLD>
-    <Server>whois.nic.otsuka</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>OTT</TLD>
@@ -3819,7 +3849,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>PANASONIC</TLD>
-    <Server>whois.nic.gmo</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>PARIS</TLD>
@@ -3977,7 +4008,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>PLAYSTATION</TLD>
-    <Server>whois.nic.playstation</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>PLUMBING</TLD>
@@ -4025,7 +4057,7 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>PR</TLD>
-    <Server>whois.afilias-srs.net</Server>
+    <Server>whois.identitydigital.services</Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>PRAXI</TLD>
@@ -4264,7 +4296,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>RICOH</TLD>
-    <Server>whois.nic.ricoh</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>RIL</TLD>
@@ -4338,7 +4371,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>RYUKYU</TLD>
-    <Server>whois.nic.ryukyu</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>SA</TLD>
@@ -4546,7 +4580,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>SHARP</TLD>
-    <Server>whois.nic.gmo</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>SHELL</TLD>
@@ -4570,7 +4605,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>SHOP</TLD>
-    <Server>whois.nic.shop</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>SHOPPING</TLD>
@@ -4682,7 +4718,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>SOFTBANK</TLD>
-    <Server>whois.nic.softbank</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>SOFTWARE</TLD>
@@ -4710,7 +4747,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>SONY</TLD>
-    <Server>whois.nic.sony</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>SOY</TLD>
@@ -4844,7 +4882,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>SUZUKI</TLD>
-    <Server>whois.nic.suzuki</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>SV</TLD>
@@ -5077,7 +5116,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>TOKYO</TLD>
-    <Server>whois.nic.tokyo</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>TOOLS</TLD>
@@ -5090,11 +5130,13 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>TORAY</TLD>
-    <Server>whois.nic.toray</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>TOSHIBA</TLD>
-    <Server>whois.nic.toshiba</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>TOTAL</TLD>
@@ -5112,7 +5154,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>TOYOTA</TLD>
-    <Server>whois.nic.toyota</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>TOYS</TLD>
@@ -5569,10 +5612,6 @@ Generated 11/15/2026 03:30:52-->
   <WhoisServer>
     <TLD>XEROX</TLD>
     <Server>whois.nic.xerox</Server>
-  </WhoisServer>
-  <WhoisServer>
-    <TLD>XIHUAN</TLD>
-    <Server>whois.teleinfo.cn</Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>XIN</TLD>
@@ -6242,7 +6281,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>YODOBASHI</TLD>
-    <Server>whois.nic.gmo</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>YOGA</TLD>
@@ -6250,7 +6290,8 @@ Generated 11/15/2026 03:30:52-->
   </WhoisServer>
   <WhoisServer>
     <TLD>YOKOHAMA</TLD>
-    <Server>whois.nic.yokohama</Server>
+    <Server>
+    </Server>
   </WhoisServer>
   <WhoisServer>
     <TLD>YOU</TLD>

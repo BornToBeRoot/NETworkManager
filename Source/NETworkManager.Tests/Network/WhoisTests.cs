@@ -125,26 +125,61 @@ public class WhoisTests
     }
 
     [Fact]
+    public void DecodeResponse_CutCharacter()
+    {
+        var response = Encoding.UTF8.GetBytes("São Paulo ã")[..^1];
+
+        Assert.Equal("São Paulo ", Whois.DecodeResponse(response, false));
+    }
+
+    [Fact]
     public async Task QueryAsync_ReturnsResponse()
     {
-        using var server = new TcpListener(IPAddress.Loopback, 0);
-        server.Start();
+        var query = string.Empty;
 
-        var query = Whois.QueryAsync("example.com", "127.0.0.1", TimeSpan.FromSeconds(10), CancellationToken.None,
-            ((IPEndPoint)server.LocalEndpoint).Port);
-
-        var buffer = new byte[100];
-        int length;
-
-        using (var client = await server.AcceptTcpClientAsync(TestContext.Current.CancellationToken))
+        var response = await QueryTestServer(async (socket, text) =>
         {
-            length = await client.GetStream().ReadAsync(buffer, TestContext.Current.CancellationToken);
-            await client.GetStream().WriteAsync("Domain Name: EXAMPLE.COM"u8.ToArray(),
-                TestContext.Current.CancellationToken);
-        }
+            query = text;
+            await socket.SendAsync("Domain Name: EXAMPLE.COM"u8.ToArray());
+        });
 
-        Assert.Equal("Domain Name: EXAMPLE.COM", await query);
-        Assert.Equal("example.com\r\n", Encoding.ASCII.GetString(buffer, 0, length));
+        Assert.Equal(("Domain Name: EXAMPLE.COM", true), response);
+        Assert.Equal("example.com\r\n", query);
+    }
+
+    [Fact]
+    public async Task QueryAsync_ConnectionStaysOpen()
+    {
+        var response = await QueryTestServer(async (socket, _) =>
+        {
+            await socket.SendAsync("Domain Name: EXAMPLE.COM"u8.ToArray());
+            await Task.Delay(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken);
+        }, 1);
+
+        Assert.Equal(("Domain Name: EXAMPLE.COM", false), response);
+    }
+
+    [Fact]
+    public async Task QueryAsync_TooLargeResponseIsCut()
+    {
+        var response = await QueryTestServer(async (socket, _) =>
+        {
+            var data = new byte[1024 * 1024];
+            Array.Fill(data, (byte)'a');
+
+            try
+            {
+                while (true)
+                    await socket.SendAsync(data);
+            }
+            catch (SocketException)
+            {
+                // Closed by the client
+            }
+        }, 30);
+
+        Assert.False(response.IsComplete);
+        Assert.InRange(response.Text.Length, 10 * 1024 * 1024, 11 * 1024 * 1024);
     }
 
     [Fact]
@@ -163,5 +198,42 @@ public class WhoisTests
 
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => Whois.QueryAsync("example.com", "127.0.0.1",
             TimeSpan.FromSeconds(30), cancellationTokenSource.Token, port));
+    }
+
+    [Fact]
+    public async Task ConnectAsync_UsesNextAddress()
+    {
+        using var server = new TcpListener(IPAddress.Loopback, 0);
+        server.Start();
+
+        // Nothing listens on the IPv6 address.
+        using var client = await Whois.ConnectAsync([IPAddress.IPv6Loopback, IPAddress.Loopback],
+            ((IPEndPoint)server.LocalEndpoint).Port, TimeSpan.FromSeconds(20), TestContext.Current.CancellationToken);
+
+        Assert.True(client.Connected);
+    }
+
+    /// <summary>
+    ///     Queries "example.com" at a local server, which handles the connection with <paramref name="respond" />
+    ///     (socket and received query) and closes it afterwards.
+    /// </summary>
+    private static async Task<(string Text, bool IsComplete)> QueryTestServer(Func<Socket, string, Task> respond,
+        int timeout = 10)
+    {
+        using var server = new TcpListener(IPAddress.Loopback, 0);
+        server.Start();
+
+        _ = Task.Run(async () =>
+        {
+            using var socket = await server.AcceptSocketAsync();
+
+            var buffer = new byte[100];
+            var length = await socket.ReceiveAsync(buffer);
+
+            await respond(socket, Encoding.ASCII.GetString(buffer, 0, length));
+        }, TestContext.Current.CancellationToken);
+
+        return await Whois.QueryAsync("example.com", "127.0.0.1", TimeSpan.FromSeconds(timeout),
+            CancellationToken.None, ((IPEndPoint)server.LocalEndpoint).Port);
     }
 }
