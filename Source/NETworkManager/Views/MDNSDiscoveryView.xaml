@@ -412,6 +412,7 @@
                 <Grid Grid.Row="3"
                       Visibility="{Binding ShowRecords, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}">
                     <icons:MultiSelectDataGrid ItemsSource="{Binding ResultsView}"
+                                                  Sorting="DataGrid_OnSorting"
                                                   SelectedItem="{Binding SelectedResult}"
                                                   SelectedItemsList="{Binding SelectedResults, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                                   Style="{StaticResource ListDataGrid}"
@@ -462,6 +463,7 @@
                             <!-- Fills the remaining width (last column) -->
                             <DataGridTextColumn Header="{x:Static localization:Strings.IPAddresses}"
                                                 Binding="{Binding Addresses}"
+                                                SortMemberPath="Addresses"
                                                 FontFamily="{StaticResource Fonts.Family.Mono}"
                                                 MinWidth="200" />
                         </DataGrid.Columns>

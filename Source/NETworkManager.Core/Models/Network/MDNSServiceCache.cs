@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
+using System.Net.Sockets;
 using log4net;
 using NETworkManager.Utilities;
 
@@ -500,12 +502,14 @@ public sealed class MDNSServiceCache
                 : GetEntries(srv.Record.Target, MDNSMessage.A).Concat(GetEntries(srv.Record.Target, MDNSMessage.AAAA))
                     // Not an A / AAAA record with another length (kept as raw data, see MDNSMessage.ReadResponse)
                     .Where(x => x.Record.Address != null)
-                    .Select(x => x.Record.Address.ToString()).Distinct().Order().ToArray();
+                    // IPv4 first, by value (10.0.0.9 before 10.0.0.10)
+                    .Select(x => x.Record.Address).Distinct().OrderBy(x => x.AddressFamily == AddressFamily.InterNetworkV6)
+                    .ThenBy(x => x, Comparer<IPAddress>.Create(IPAddressHelper.CompareIPAddresses)).ToArray();
             // Without the type (its normalized length, matched by Instances), as text (escapes decoded)
             var name = MDNSMessage.ToDisplayText(fullName[..^(type.Length + 1)]);
             result.Add(new MDNSServiceInfo(fullName, name, type, _networkInterface,
                 srv?.Record.Target ?? string.Empty, srv?.Record.Port, srv?.Record.Priority, srv?.Record.Weight,
-                string.Join("; ", addresses), string.Join(Environment.NewLine, txt?.Record.Text ?? []),
+                string.Join("; ", addresses.Select(x => x.ToString())), string.Join(Environment.NewLine, txt?.Record.Text ?? []),
                 (uint)Math.Max(0, Math.Ceiling((instance.Expires - now).TotalSeconds))));
         }
         return result;

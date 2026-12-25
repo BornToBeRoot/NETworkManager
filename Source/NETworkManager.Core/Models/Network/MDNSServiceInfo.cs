@@ -1,4 +1,5 @@
 using System;
+using System.Net;
 using NETworkManager.Utilities;
 
 namespace NETworkManager.Models.Network;
@@ -49,6 +50,25 @@ public sealed class MDNSServiceInfo : PropertyChangedBase
         Addresses = addresses;
         TXTRecords = txtRecords;
         TTL = ttl;
+    }
+
+    /// <summary>
+    ///     First address (IPv4 first, see <see cref="MDNSServiceCache.GetServices" />), null if there is none.
+    /// </summary>
+    private string FirstAddress => string.IsNullOrEmpty(Addresses) ? null : Addresses.Split("; ")[0];
+
+    /// <summary>
+    ///     Compares two services by their first address (by value, not as text), e.g. to sort them. Services without an
+    ///     address are first.
+    /// </summary>
+    public static int CompareAddresses(MDNSServiceInfo x, MDNSServiceInfo y)
+    {
+        var hasXAddress = IPAddress.TryParse(x.FirstAddress, out var xAddress);
+        var hasYAddress = IPAddress.TryParse(y.FirstAddress, out var yAddress);
+
+        return hasXAddress && hasYAddress
+            ? IPAddressHelper.CompareIPAddresses(xAddress, yAddress)
+            : hasXAddress.CompareTo(hasYAddress);
     }
 
     /// <summary>

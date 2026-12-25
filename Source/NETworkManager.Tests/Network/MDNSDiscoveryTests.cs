@@ -881,6 +881,29 @@ public class MDNSDiscoveryTests
     }
 
     [Fact]
+    public void AddressesAreSortedByValueWithIPv4First()
+    {
+        var cache = new MDNSServiceCache(Type, "Ethernet");
+        cache.ProcessResponse(Packet(Ptr(), Srv(), Address("2001:db8::1"), Address("192.168.1.20"),
+            Address("192.168.1.3"), Address("10.0.0.5")), Now);
+
+        Assert.Equal("10.0.0.5; 192.168.1.3; 192.168.1.20; 2001:db8::1",
+            Assert.Single(cache.GetServices(Now)).Addresses);
+    }
+
+    [Fact]
+    public void ServicesAreComparedByTheirFirstAddress()
+    {
+        static MDNSServiceInfo Service(string addresses) =>
+            new(Instance, "Office Printer", Type, "Ethernet", Host, 631, 0, 0, addresses, "", 120);
+
+        Assert.True(MDNSServiceInfo.CompareAddresses(Service("10.0.0.9; fe80::1%7"), Service("10.0.0.10")) < 0);
+        Assert.True(MDNSServiceInfo.CompareAddresses(Service("fe80::1%7"), Service("10.0.0.10")) > 0);
+        Assert.True(MDNSServiceInfo.CompareAddresses(Service(""), Service("10.0.0.10")) < 0);
+        Assert.Equal(0, MDNSServiceInfo.CompareAddresses(Service(""), Service("")));
+    }
+
+    [Fact]
     public void NoAddressQuestionsForHostsOutsideTheLocalDomain()
     {
         var cache = new MDNSServiceCache(Type, "Ethernet");
