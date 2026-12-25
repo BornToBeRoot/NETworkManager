@@ -136,9 +136,11 @@ public class RDAPClient : SingletonBase<RDAPClient>
     public async Task<RDAPResult> QueryServersAsync(RDAPQuery query, List<string> baseUrls, TimeSpan timeout,
         bool followReferral, CancellationToken cancellationToken)
     {
-        RDAPException lastNetworkError = null;
+        RDAPException lastError = null;
 
-        // Try the next server only on network errors and timeouts. Any HTTP answer is authoritative for the query.
+        // Try the next server only on network errors and timeouts. Any HTTP answer is authoritative for the query,
+        // except from an HTTPS address that isn't listed by the registry, but derived from its HTTP address (see
+        // RDAPBootstrapService): something else can answer there.
         foreach (var baseUrl in baseUrls)
         {
             try
@@ -151,14 +153,15 @@ public class RDAPClient : SingletonBase<RDAPClient>
 
                 return result;
             }
-            catch (RDAPException ex) when (ex.Kind is RDAPErrorKind.Network or RDAPErrorKind.Timeout)
+            catch (RDAPException ex) when (ex.Kind is RDAPErrorKind.Network or RDAPErrorKind.Timeout ||
+                                           IsDerivedFromHttp(baseUrl, baseUrls))
             {
                 Log.Warn($"RDAP request to {ex.RequestUrl} failed: {ex.Message}");
-                lastNetworkError = ex;
+                lastError = ex;
             }
         }
 
-        throw lastNetworkError ?? new RDAPException(RDAPErrorKind.NoServer);
+        throw lastError ?? new RDAPException(RDAPErrorKind.NoServer);
     }
 
     /// <summary>
@@ -192,6 +195,12 @@ public class RDAPClient : SingletonBase<RDAPClient>
     #endregion
 
     #region Methods
+
+    private static bool IsDerivedFromHttp(string baseUrl, List<string> baseUrls)
+    {
+        return baseUrl.StartsWith("https:", StringComparison.OrdinalIgnoreCase) &&
+               baseUrls.Any(x => x.StartsWith("http:", StringComparison.OrdinalIgnoreCase));
+    }
 
     private async Task FollowReferralAsync(RDAPResult result, TimeSpan timeout, CancellationToken cancellationToken)
     {

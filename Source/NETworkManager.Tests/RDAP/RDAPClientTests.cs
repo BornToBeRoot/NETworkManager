@@ -214,4 +214,37 @@ public class RDAPClientTests
 
         Assert.Equal(expected, RDAPClient.GetReferralUrl(response, "https://rdap.example/x"));
     }
+
+    [Fact]
+    public async Task Query_FallsBackToTheListedHttpAddress()
+    {
+        var (result, _) = await Query(url => url.StartsWith("https:") ? Json("<html>") : Json(Domain),
+            ["https://192.0.2.1/", "http://192.0.2.1/"]);
+
+        Assert.Equal("http://192.0.2.1/domain/example.com", result.RequestUrl);
+    }
+
+    [Fact]
+    public async Task Query_DoesNotTryTheNextServerAfterAnAnswer()
+    {
+        var requests = 0;
+
+        var ex = await Assert.ThrowsAsync<RDAPException>(() => Query(_ =>
+        {
+            requests++;
+            return Json("{}", HttpStatusCode.NotFound);
+        }, ["https://192.0.2.1/", "https://192.0.2.3/"]));
+
+        Assert.Equal(RDAPErrorKind.NotFound, ex.Kind);
+        Assert.Equal(1, requests);
+    }
+
+    [Fact]
+    public async Task Query_TriesTheNextServerAfterANetworkError()
+    {
+        var (result, _) = await Query(url =>
+            url.StartsWith(Registry) ? throw new HttpRequestException("x") : Json(Domain), [Registry, "https://192.0.2.3/"]);
+
+        Assert.StartsWith("https://192.0.2.3/", result.RequestUrl);
+    }
 }
