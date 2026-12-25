@@ -47,7 +47,8 @@ Release date: **xx.xx.2026**
 
 **Firewall**
 
-- New design of the list, the details of a rule stay open when the list is reloaded. **Expand all**, **Collapse all** and **Export...** are available in the actions menu (⋮) above the list. [ed4e2d34a](https://github.com/BornToBeRoot/NETworkManager/commit/ed4e2d34afa5650f6f8bffd4d3a83b8016958a82)
+- New design of the list, the details of a rule stay open when the list is reloaded. **Expand all**, **Collapse all** and **Export...** are available in the actions menu (⋮) above the list. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
+- After a change, the next action is possible right away and all selected rules stay selected. **Copy** works for several rules. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
 
 **Hosts File Editor**
 
@@ -115,6 +116,20 @@ Release date: **xx.xx.2026**
 - A query no longer runs forever if the address of a server is invalid, and no error is lost if several servers fail. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 - Editing or deleting an SNTP server in the settings while the tool is open no longer crashes the application. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 - The IP endpoint is sorted by IP address. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
+
+**Firewall**
+
+- Invalid ports (e.g. `80 81`) are no longer accepted. Before, they were ignored and the rule applied to all ports. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
+- Names and descriptions with typographic quotes (e.g. `Bob’s server`) no longer cause an error or run as PowerShell code. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
+- Port ranges that start with `0` (e.g. `0-1023`) are shown and copied correctly. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
+- ICMP rules limited to certain types can be edited and copied. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
+- **Copy as...** also warns if a rule is limited to dynamic addresses, an owner, a dynamic target or a platform. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
+- Incomplete addresses (e.g. `192.168.1`), reversed ranges and the character `|` in the name or description are shown as invalid in the dialog, so the input is no longer lost. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
+- An invalid port no longer blocks the dialog after the protocol was changed. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
+
+**Network Interface**
+
+- Network adapters with a typographic quote in the name can be configured. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
 
 **Hosts File Editor**
 
