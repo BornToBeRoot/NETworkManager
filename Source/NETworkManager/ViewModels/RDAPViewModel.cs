@@ -209,6 +209,7 @@ public class RDAPViewModel : ViewModelBase
     }
 
     private RDAPResult _result;
+    private List<string> _resultWarnings = [];
     private string _whoisDomain;
 
     #endregion
@@ -361,6 +362,8 @@ public class RDAPViewModel : ViewModelBase
             if (_result.ReferralError != null)
                 messages.Add(GetReferralErrorMessage(_result.ReferralError, query));
 
+            _resultWarnings = messages;
+
             if (messages.Count > 0)
                 ShowStatusMessage(string.Join(Environment.NewLine, messages), StatusLevel.Warning);
 
@@ -475,7 +478,10 @@ public class RDAPViewModel : ViewModelBase
                 ? _result.RawJson
                 : $"[{Environment.NewLine}{_result.RawJson},{Environment.NewLine}{_result.Referral.RawJson}{Environment.NewLine}]";
 
-        return string.Join(Environment.NewLine, Results.Select(x => x.ToText()));
+        List<string> header = [$"{Strings.Query}: {_result.Query.Value}", .. _resultWarnings];
+
+        return string.Join(Environment.NewLine,
+            [.. header, string.Empty, .. Results.Select(x => x.ToText())]);
     }
 
     private Task Export()
