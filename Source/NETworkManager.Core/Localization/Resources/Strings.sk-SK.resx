@@ -5834,4 +5834,7 @@ Skontrolujte, či sú súbor a jeho priečinok prístupné (napr. nie sú otvore
   <data name="ShowTimesInLocalTime" xml:space="preserve">
     <value>Show times in local time (instead of UTC)</value>
   </data>
+  <data name="NoHostsFileEntriesFoundMessage" xml:space="preserve">
+    <value>No entries found. Use "Add entry..." to add an entry.</value>
+  </data>
 </root>
