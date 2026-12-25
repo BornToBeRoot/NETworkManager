@@ -209,7 +209,12 @@ public class WhoisViewModel : ViewModelBase
             }
             else
             {
-                Result = await Whois.QueryAsync(domain, whoisServer);
+                var result = await Whois.QueryAsync(domain, whoisServer);
+
+                if (Whois.GetFallbackDomain(domain, result) is { } fallbackDomain)
+                    result = await Whois.QueryAsync(fallbackDomain, whoisServer);
+
+                Result = result;
                 IsResultVisible = true;
 
                 ListHelper.Modify(SettingsManager.Current.Whois_DomainHistory, Domain,

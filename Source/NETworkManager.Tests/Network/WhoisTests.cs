@@ -16,7 +16,7 @@ public class WhoisTests
     // .name domains are also registered at the third level, reverse zones at any level.
     [InlineData("john.smith.name", "john.smith.name")]
     [InlineData("mail.john.smith.name", "john.smith.name")]
-    [InlineData("www.example.name", "example.name")]
+    [InlineData("www.example.name", "www.example.name")]
     [InlineData("example.name", "example.name")]
     [InlineData("2.0.192.in-addr.arpa", "2.0.192.in-addr.arpa")]
     // An IP address is not a domain.
@@ -28,5 +28,17 @@ public class WhoisTests
     public void GetQueryDomain(string domain, string expected)
     {
         Assert.Equal(expected, Whois.GetQueryDomain(domain));
+    }
+
+    [Theory]
+    [InlineData("mail.example.name", "No match for domain \"MAIL.EXAMPLE.NAME\".\r\n", "example.name")]
+    [InlineData("john.smith.name", "Domain Name: JOHN.SMITH.NAME\r\nRegistrar: x\r\n", null)]
+    [InlineData("john.smith.name", "x\r\n   Domain Name: john.smith.name\r\n", null)]
+    [InlineData("example.name", "No match", null)]
+    [InlineData("example.net", "No match", null)]
+    [InlineData("a.example.net", "No match", null)]
+    public void GetFallbackDomain(string domain, string response, string expected)
+    {
+        Assert.Equal(expected, Whois.GetFallbackDomain(domain, response));
     }
 }
