@@ -5834,4 +5834,7 @@ Windows 설정 &gt; 개인 정보 및 보안 &gt; 위치를 열고 데스크톱 
   <data name="ShowTimesInLocalTime" xml:space="preserve">
     <value>Show times in local time (instead of UTC)</value>
   </data>
+  <data name="NoHostsFileEntriesFoundMessage" xml:space="preserve">
+    <value>No entries found. Use "Add entry..." to add an entry.</value>
+  </data>
 </root>
