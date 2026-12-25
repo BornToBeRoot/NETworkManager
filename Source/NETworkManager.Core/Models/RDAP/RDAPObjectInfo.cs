@@ -44,6 +44,12 @@ public class RDAPObjectInfo
                 x.DigestType?.ToString(CultureInfo.InvariantCulture), x.Digest))
             .ToList() ?? [];
 
+        KeyData = response.SecureDNS?.KeyData?.OfType<RDAPKeyData>()
+            .Select(x => new RDAPKeyDataItem(x.Flags?.ToString(CultureInfo.InvariantCulture),
+                x.Protocol?.ToString(CultureInfo.InvariantCulture),
+                x.Algorithm?.ToString(CultureInfo.InvariantCulture), x.PublicKey))
+            .ToList() ?? [];
+
         Networks = response.Networks?.OfType<RDAPObject>()
             .Select(x => new RDAPNetworkItem(x.Handle, x.Name, FormatAddressRange(x), x.Country))
             .ToList() ?? [];
@@ -81,6 +87,8 @@ public class RDAPObjectInfo
     public List<RDAPNameserverItem> Nameservers { get; }
 
     public List<RDAPDSDataItem> DSData { get; }
+
+    public List<RDAPKeyDataItem> KeyData { get; }
 
     public List<RDAPNetworkItem> Networks { get; }
 
@@ -298,13 +306,17 @@ public class RDAPObjectInfo
                 text.AppendLine(string.IsNullOrEmpty(ns.IPAddresses) ? ns.Name : $"{ns.Name} ({ns.IPAddresses})");
         }
 
-        if (DSData.Count > 0)
+        if (DSData.Count > 0 || KeyData.Count > 0)
         {
             text.AppendLine().AppendLine($"## {Strings.DNSSEC}");
 
             foreach (var ds in DSData)
                 text.AppendLine(
                     $"{Strings.KeyTag}: {ds.KeyTag}, {Strings.Algorithm}: {ds.Algorithm}, {Strings.DigestType}: {ds.DigestType}, {Strings.Digest}: {ds.Digest}");
+
+            foreach (var key in KeyData)
+                text.AppendLine(
+                    $"{Strings.Flags}: {key.Flags}, {Strings.Protocol}: {key.Protocol}, {Strings.Algorithm}: {key.Algorithm}, {Strings.PublicKey}: {key.PublicKey}");
         }
 
         if (Networks.Count > 0)
@@ -397,6 +409,8 @@ public record RDAPEventItem(string Action, string Date, string Actor);
 public record RDAPNameserverItem(string Name, string IPAddresses);
 
 public record RDAPDSDataItem(string KeyTag, string Algorithm, string DigestType, string Digest);
+
+public record RDAPKeyDataItem(string Flags, string Protocol, string Algorithm, string PublicKey);
 
 public record RDAPNetworkItem(string Handle, string Name, string Range, string Country);
 

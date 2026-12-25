@@ -5864,4 +5864,10 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
   <data name="Website" xml:space="preserve">
     <value>Website</value>
   </data>
+  <data name="Flags" xml:space="preserve">
+    <value>Flags</value>
+  </data>
+  <data name="PublicKey" xml:space="preserve">
+    <value>Public key</value>
+  </data>
 </root>

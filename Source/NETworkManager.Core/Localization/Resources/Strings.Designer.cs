@@ -5771,6 +5771,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Flags.
+        /// </summary>
+        public static string Flags {
+            get {
+                return ResourceManager.GetString("Flags", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Flush DNS cache.
         /// </summary>
         public static string FlushDNSCache {
@@ -11215,6 +11224,15 @@ namespace NETworkManager.Localization.Resources {
         public static string PublicIPv6Address {
             get {
                 return ResourceManager.GetString("PublicIPv6Address", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Public key.
+        /// </summary>
+        public static string PublicKey {
+            get {
+                return ResourceManager.GetString("PublicKey", resourceCulture);
             }
         }
         

@@ -102,4 +102,15 @@ public class RDAPObjectInfoTests
         Assert.Contains("Public IDs: IANA Registrar ID: 292", Lines(info.ToText()));
         Assert.Contains("Remarks: REDACTED FOR PRIVACY; Some data was removed.", Lines(info.ToText()));
     }
+
+    [Fact]
+    public void ToText_ContainsTheDNSSECKeyData()
+    {
+        var text = Create("""
+            { "objectClassName": "domain", "secureDNS": { "keyData": [{ "flags": 257, "protocol": 3, "algorithm": 13, "publicKey": "AB" }] } }
+            """).ToText();
+
+        Assert.Contains("## DNSSEC", Lines(text));
+        Assert.Contains("Flags: 257, Protocol: 3, Algorithm: 13, Public key: AB", Lines(text));
+    }
 }
