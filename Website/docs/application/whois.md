@@ -91,5 +91,5 @@ Timeout in seconds for each query to a Whois server. If a part of the response w
 - The query is sent to the Whois server of the top-level domain, from a list included in NETworkManager (updated with each release). Many registries (e.g. of `.app`, `.dev`, `.info` and `.uk`) no longer have a Whois server. Use [RDAP](./rdap.md) instead, the standardized successor of Whois.
 - The firewall must allow outgoing TCP connections on port `43` to the Whois server of the top-level domain. For example, querying `borntoberoot.net` requires access to `whois.verisign-grs.com:43`.
 - Only the server of the registry is queried, a referral to the Whois server of the registrar (e.g. for `.com` / `.net`) is not followed. The registry may only return the registrar and the name servers.
-- For `.de` domains, DENIC no longer provides information via the Whois protocol. Personal data is usually redacted (GDPR).
+- For `.de` domains, DENIC only provides the name servers, the status and the date of the last change via the Whois protocol. Personal data is usually redacted (GDPR).
 - Whois servers limit the number of queries per IP address; too many queries are answered with an error text, an empty response or not at all.

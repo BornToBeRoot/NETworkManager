@@ -84,7 +84,7 @@ Release date: **xx.xx.2026**
 **Whois**
 
 - New design of the result, with the queried domain and the Whois server. **Export...** is available in the actions menu (⋮) above the result.
-- A running query can be canceled. If there is no Whois server for a domain or it can't be queried, the domain can be opened in RDAP.
+- A running query can be canceled. `.de` domains also show the name servers and the date of the last change. If there is no Whois server for a domain or it can't be queried, the domain can be opened in RDAP.
 
 ## Bug Fixes
 
