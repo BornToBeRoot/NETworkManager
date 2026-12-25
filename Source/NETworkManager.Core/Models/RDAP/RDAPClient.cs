@@ -222,7 +222,12 @@ public class RDAPClient : SingletonBase<RDAPClient>
             // The registry response is still valid if the registrar fails.
             result.ReferralError = ex;
         }
-        catch (Exception ex) when (ex is not OperationCanceledException)
+        catch (OperationCanceledException ex)
+        {
+            result.ReferralError = new RDAPException(RDAPErrorKind.ReferralCanceled, ex.Message, ex)
+                { RequestUrl = referralUrl };
+        }
+        catch (Exception ex)
         {
             Log.Error($"Referral to {referralUrl} failed.", ex);
             result.ReferralError = new RDAPException(RDAPErrorKind.InvalidResponse, ex.Message, ex)

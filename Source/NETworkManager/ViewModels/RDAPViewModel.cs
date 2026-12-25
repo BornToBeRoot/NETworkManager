@@ -413,6 +413,7 @@ public class RDAPViewModel : ViewModelBase
     {
         return ex.Kind switch
         {
+            RDAPErrorKind.ReferralCanceled => Strings.RDAPReferralCanceled,
             RDAPErrorKind.InsecureReferral => string.Format(Strings.RDAPReferralInsecureX, ex.RequestUrl),
             RDAPErrorKind.PrivateAddress => string.Format(Strings.RDAPReferralPrivateAddressX, ex.RequestUrl),
             _ => string.Format(Strings.RDAPReferralFailedX, GetErrorMessage(ex, query))

@@ -247,4 +247,36 @@ public class RDAPClientTests
 
         Assert.StartsWith("https://192.0.2.3/", result.RequestUrl);
     }
+
+    [Fact]
+    public async Task Query_KeepsTheRegistryResultIfTheReferralIsCanceled()
+    {
+        using var source = new CancellationTokenSource();
+
+        var (result, _) = await Query(async (url, token) =>
+        {
+            if (url.StartsWith(Registry))
+                return Json(DomainWithReferral);
+
+            await source.CancelAsync();
+            await Task.Delay(Timeout.Infinite, token);
+            return null;
+        }, cancellationToken: source.Token);
+
+        Assert.Equal("example.com", result.Response.LdhName);
+        Assert.Equal(RDAPErrorKind.ReferralCanceled, result.ReferralError.Kind);
+    }
+
+    [Fact]
+    public async Task Query_ThrowsIfTheRegistryQueryIsCanceled()
+    {
+        using var source = new CancellationTokenSource();
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => Query(async (_, token) =>
+        {
+            await source.CancelAsync();
+            await Task.Delay(Timeout.Infinite, token);
+            return null;
+        }, cancellationToken: source.Token));
+    }
 }

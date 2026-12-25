@@ -5852,4 +5852,7 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
   <data name="Platform" xml:space="preserve">
     <value>Platform</value>
   </data>
+  <data name="RDAPReferralCanceled" xml:space="preserve">
+    <value>The query of the RDAP server of the registrar was canceled.</value>
+  </data>
 </root>

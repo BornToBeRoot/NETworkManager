@@ -58,6 +58,11 @@ public enum RDAPErrorKind
     PrivateAddress,
 
     /// <summary>
+    ///     The referral to the registrar was canceled by the user.
+    /// </summary>
+    ReferralCanceled,
+
+    /// <summary>
     ///     Too many redirects or a redirect loop.
     /// </summary>
     TooManyRedirects,
