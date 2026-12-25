@@ -38,6 +38,9 @@
                 <MenuItem Header="{x:Static localization:Strings.Name}"
                           Command="{Binding CopySelectedResultsCommand}" CommandParameter="Name"
                           Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.MDNSDiscovery_FullName}"
+                          Command="{Binding CopySelectedResultsCommand}" CommandParameter="FullName"
+                          Style="{StaticResource CopyMenuItem}" />
                 <MenuItem Header="{x:Static localization:Strings.MDNSDiscovery_ServiceType}"
                           Command="{Binding CopySelectedResultsCommand}" CommandParameter="ServiceType"
                           Style="{StaticResource CopyMenuItem}" />
@@ -492,7 +495,7 @@
                                             <TextBlock Text="{x:Static localization:Strings.Service}" Style="{StaticResource ListDataGridDetailsSectionTextBlock}" />
                                             <ListView Style="{StaticResource ListDataGridDetailsListView}">
                                                 <ListViewItem>
-                                                    <HeaderedContentControl Header="{x:Static localization:Strings.Name}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                    <HeaderedContentControl Header="{x:Static localization:Strings.MDNSDiscovery_FullName}" Style="{StaticResource ListDataGridDetailsRow}">
                                                         <TextBox Style="{StaticResource DetailsValue}" Text="{Binding FullName, Mode=OneWay}" />
                                                     </HeaderedContentControl>
                                                 </ListViewItem>

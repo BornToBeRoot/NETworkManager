@@ -595,7 +595,7 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
 
     /// <summary>
     ///     Gets the command to copy a value of all selected services (one per line, in the order shown in the grid).
-    ///     Parameter: <c>Name</c>, <c>ServiceType</c>, <c>Hostname</c>, <c>Port</c>, <c>Addresses</c>,
+    ///     Parameter: <c>Name</c>, <c>FullName</c>, <c>ServiceType</c>, <c>Hostname</c>, <c>Port</c>, <c>Addresses</c>,
     ///     <c>TXTRecords</c> or <c>Details</c> (all values of a service).
     /// </summary>
     public ICommand CopySelectedResultsCommand => new RelayCommand(CopySelectedResultsAction);
@@ -604,7 +604,8 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
     {
         Func<MDNSServiceInfo, string> selector = parameter switch
         {
-            "Name" => x => x.FullName,
+            "Name" => x => x.Name,
+            "FullName" => x => x.FullName,
             "ServiceType" => x => x.ServiceType,
             "Hostname" => x => x.Hostname,
             "Port" => x => x.Port?.ToString(CultureInfo.InvariantCulture),
