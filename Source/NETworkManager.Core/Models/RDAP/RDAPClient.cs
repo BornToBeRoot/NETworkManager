@@ -233,7 +233,7 @@ public class RDAPClient : SingletonBase<RDAPClient>
     private async Task<RDAPResult> GetAsync(RDAPQuery query, string url, TimeSpan timeout,
         CancellationToken cancellationToken, bool isReferral = false)
     {
-        var visited = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var visited = new HashSet<string>(StringComparer.Ordinal);
         var currentUrl = new Uri(url);
 
         for (var redirects = 0; ; redirects++)

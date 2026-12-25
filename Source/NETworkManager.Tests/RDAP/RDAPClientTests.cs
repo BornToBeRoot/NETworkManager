@@ -140,4 +140,20 @@ public class RDAPClientTests
 
         Assert.Equal(RDAPErrorKind.InvalidResponse, ex.Kind);
     }
+
+    [Fact]
+    public async Task Query_FollowsRedirectsThatOnlyChangeTheCase()
+    {
+        var (result, _) = await Query(url => url.EndsWith("EXAMPLE.COM") ? Json(Domain) : Redirect("/domain/EXAMPLE.COM"));
+
+        Assert.Equal(Registry + "domain/EXAMPLE.COM", result.RequestUrl);
+    }
+
+    [Fact]
+    public async Task Query_StopsAtARedirectLoop()
+    {
+        var ex = await Assert.ThrowsAsync<RDAPException>(() => Query(url => Redirect(url)));
+
+        Assert.Equal(RDAPErrorKind.TooManyRedirects, ex.Kind);
+    }
 }
