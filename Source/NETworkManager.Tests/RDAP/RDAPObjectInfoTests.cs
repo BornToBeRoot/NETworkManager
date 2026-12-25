@@ -113,4 +113,28 @@ public class RDAPObjectInfoTests
         Assert.Contains("## DNSSEC", Lines(text));
         Assert.Contains("Flags: 257, Protocol: 3, Algorithm: 13, Public key: AB", Lines(text));
     }
+
+    [Theory]
+    [InlineData("\"startAutnum\": 5", "Range: AS5")]
+    [InlineData("\"startAutnum\": 5, \"endAutnum\": 6", "Range: AS5 - AS6")]
+    [InlineData("\"startAddress\": \"192.0.2.0\"", "Range: 192.0.2.0")]
+    [InlineData("\"startAddress\": \"192.0.2.0\", \"endAddress\": \"192.0.2.255\"", "Range: 192.0.2.0 - 192.0.2.255")]
+    [InlineData("\"publicIds\": [{ \"identifier\": \"1\" }, {}]", "Public IDs: 1")]
+    [InlineData("\"cidr0_cidrs\": [{ \"v4prefix\": \"192.0.2.0\" }, { \"length\": 24 }]", "CIDR: 192.0.2.0")]
+    [InlineData("\"events\": [{ \"eventAction\": \"expiration\" }]", "expiration")]
+    public void ToText_ContainsOnlyAvailableParts(string member, string expected)
+    {
+        Assert.Contains(expected, Lines(Create($$"""{ "objectClassName": "x", {{member}} }""").ToText()));
+    }
+
+    [Fact]
+    public void ToText_SeparatesAddressesWithoutEmptyLines()
+    {
+        var text = Create("""
+            { "objectClassName": "entity", "vcardArray": ["vcard", [
+              ["adr", { "label": "Street 1\nCity" }, "text", ""], ["adr", { "label": "Street 2" }, "text", ""]]] }
+            """).ToText();
+
+        Assert.Contains("Address: Street 1; City; Street 2", Lines(text));
+    }
 }

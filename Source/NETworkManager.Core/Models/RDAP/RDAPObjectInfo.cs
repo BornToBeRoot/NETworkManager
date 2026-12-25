@@ -113,8 +113,7 @@ public class RDAPObjectInfo
         AddDetail(Strings.Name, response.Name);
         AddDetail(Strings.Type, response.Type);
 
-        if (response.StartAddress != null || response.EndAddress != null)
-            AddDetail(Strings.Range, $"{response.StartAddress} - {response.EndAddress}");
+        AddDetail(Strings.Range, JoinValues(" - ", response.StartAddress, response.EndAddress));
 
         if (response.Cidrs is { Count: > 0 })
             AddDetail(Strings.CIDR, FormatCidrs(response.Cidrs));
@@ -207,7 +206,8 @@ public class RDAPObjectInfo
 
     private static string FormatPublicIds(List<RDAPPublicId> publicIds)
     {
-        return string.Join(", ", (publicIds ?? []).OfType<RDAPPublicId>().Select(x => $"{x.Type}: {x.Identifier}"));
+        return string.Join(", ", (publicIds ?? []).OfType<RDAPPublicId>()
+            .Select(x => JoinValues(": ", x.Type, x.Identifier)).Where(x => x.Length > 0));
     }
 
     /// <summary>
@@ -235,7 +235,9 @@ public class RDAPObjectInfo
 
     private static string FormatCidrs(List<RDAPCidr> cidrs)
     {
-        return string.Join(", ", cidrs.OfType<RDAPCidr>().Select(x => $"{x.V4Prefix ?? x.V6Prefix}/{x.Length}"));
+        return string.Join(", ", cidrs.OfType<RDAPCidr>()
+            .Where(x => !string.IsNullOrWhiteSpace(x.V4Prefix ?? x.V6Prefix))
+            .Select(x => JoinValues("/", x.V4Prefix ?? x.V6Prefix, x.Length?.ToString(CultureInfo.InvariantCulture))));
     }
 
     /// <summary>
@@ -243,22 +245,23 @@ public class RDAPObjectInfo
     /// </summary>
     private static string FormatAddressRange(RDAPObject network)
     {
-        if (network.Cidrs is { Count: > 0 })
-            return FormatCidrs(network.Cidrs);
+        var cidrs = FormatCidrs(network.Cidrs ?? []);
 
-        return network.StartAddress == null && network.EndAddress == null
-            ? null
-            : $"{network.StartAddress} - {network.EndAddress}";
+        return cidrs.Length > 0 ? cidrs : JoinValues(" - ", network.StartAddress, network.EndAddress);
     }
 
     private static string FormatAutnumRange(RDAPObject autnum)
     {
-        if (autnum.StartAutnum == null && autnum.EndAutnum == null)
-            return null;
+        return string.Join(" - ", new[] { autnum.StartAutnum, autnum.EndAutnum }.Where(x => x != null).Distinct()
+            .Select(x => FormattableString.Invariant($"AS{x}")));
+    }
 
-        return autnum.StartAutnum == autnum.EndAutnum
-            ? $"AS{autnum.StartAutnum}"
-            : $"AS{autnum.StartAutnum} - AS{autnum.EndAutnum}";
+    /// <summary>
+    ///     Joins the values that are available.
+    /// </summary>
+    private static string JoinValues(string separator, params string[] values)
+    {
+        return string.Join(separator, values.Where(x => !string.IsNullOrWhiteSpace(x)));
     }
 
     /// <summary>
@@ -295,7 +298,8 @@ public class RDAPObjectInfo
             text.AppendLine().AppendLine($"## {Strings.Events}");
 
             foreach (var e in Events)
-                text.AppendLine($"{e.Action}: {e.Date}{(string.IsNullOrEmpty(e.Actor) ? "" : $" ({e.Actor})")}");
+                text.AppendLine(
+                    $"{JoinValues(": ", e.Action, e.Date)}{(string.IsNullOrEmpty(e.Actor) ? "" : $" ({e.Actor})")}");
         }
 
         if (Nameservers.Count > 0)
@@ -387,16 +391,15 @@ public class RDAPObjectInfo
         if (string.Equals(handle, range, StringComparison.OrdinalIgnoreCase))
             handle = null;
 
-        var details = string.Join(", ", new[] { handle, country }.Where(x => !string.IsNullOrWhiteSpace(x)));
+        var details = JoinValues(", ", handle, country);
 
-        return string.Join(" ", new[] { range, name, details.Length > 0 ? $"({details})" : null }
-            .Where(x => !string.IsNullOrWhiteSpace(x)));
+        return JoinValues(" ", range, name, details.Length > 0 ? $"({details})" : null);
     }
 
     private static void AppendValue(StringBuilder text, string name, string value)
     {
         if (!string.IsNullOrWhiteSpace(value))
-            text.AppendLine($"{name}: {value.Replace(Environment.NewLine, "; ")}");
+            text.AppendLine($"{name}: {JoinValues("; ", value.Split(Environment.NewLine))}");
     }
 
     #endregion
