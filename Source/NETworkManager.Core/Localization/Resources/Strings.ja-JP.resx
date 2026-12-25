@@ -5834,4 +5834,7 @@ Windows の設定 &gt; プライバシーとセキュリティ &gt; 位置情報
   <data name="ShowTimesInLocalTime" xml:space="preserve">
     <value>時刻を (UTC ではなく) 現地時間で表示する</value>
   </data>
+  <data name="NoHostsFileEntriesFoundMessage" xml:space="preserve">
+    <value>No entries found. Use "Add entry..." to add an entry.</value>
+  </data>
 </root>
