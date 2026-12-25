@@ -56,6 +56,10 @@ Release date: **xx.xx.2026**
 - **Open in** opens an entry in another tool, and **Copy** works for several entries. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
 - The entry stays selected after a change, and the next change is possible right away. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
 
+**mDNS Discovery**
+
+- New design of the services and raw DNS records. **Expand all**, **Collapse all** and **Export...** are available in the actions menu (⋮) above the list. [f51e986](https://github.com/BornToBeRoot/NETworkManager/commit/f51e986e049dfeced7c53836052749544a137093)
+
 **SNTP Lookup**
 
 - New design of the results with the number of answers and errors, **Open in** and **Copy** for several servers. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
