@@ -427,21 +427,34 @@ public class RDAPBootstrapService : SingletonBase<RDAPBootstrapService>
 
     /// <summary>
     ///     Records a failed update. A cached file is retried after <see cref="RetryInterval" />, at most
-    ///     <see cref="MaxFailedAttempts" /> times, then after the regular <see cref="RefreshInterval" />. A missing file
-    ///     is retried after <see cref="MissingFileRetryInterval" />.
+    ///     <see cref="MaxFailedAttempts" /> times, then after the regular <see cref="RefreshInterval" />. A missing or
+    ///     damaged file is retried after <see cref="MissingFileRetryInterval" />.
     /// </summary>
     private void RecordFailure(RDAPBootstrapCacheInfo info, Exception ex)
     {
         info.LastError = ex.Message;
         info.FailedAttempts++;
 
-        var exists = File.Exists(Path.Combine(_cacheDirectory, info.FileName));
-
-        info.Expires = DateTime.Now + (!exists
+        info.Expires = DateTime.Now + (!IsLoaded(info.Type)
             ? MissingFileRetryInterval
             : info.FailedAttempts >= MaxFailedAttempts
                 ? RefreshInterval
                 : RetryInterval);
+    }
+
+    /// <summary>
+    ///     Whether a cached copy of the file could be read, so queries work without the update.
+    /// </summary>
+    private bool IsLoaded(RDAPBootstrapFileType type)
+    {
+        return type switch
+        {
+            RDAPBootstrapFileType.DNS => _dns != null,
+            RDAPBootstrapFileType.IPv4 => _ipv4 != null,
+            RDAPBootstrapFileType.IPv6 => _ipv6 != null,
+            RDAPBootstrapFileType.ASN => _asn != null,
+            _ => _objectTags != null
+        };
     }
 
     /// <summary>

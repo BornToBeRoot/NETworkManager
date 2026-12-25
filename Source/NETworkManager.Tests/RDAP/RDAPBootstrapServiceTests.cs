@@ -116,4 +116,22 @@ public sealed class RDAPBootstrapServiceTests : IDisposable
 
         Assert.Equal(["ipv6.json", "asn.json", "object-tags.json"], handler.Requests);
     }
+
+    [Fact]
+    public async Task EnsureUpToDate_RetriesADamagedFileSoon()
+    {
+        var handler = new Handler();
+        await new RDAPBootstrapService(handler).EnsureUpToDateAsync(_directory, TestContext.Current.CancellationToken);
+
+        await System.IO.File.WriteAllTextAsync(Path.Combine(_directory, "dns.json"), "damaged", TestContext.Current.CancellationToken);
+        handler.Respond = (_, _) => throw new HttpRequestException("x");
+
+        var service = new RDAPBootstrapService(handler);
+        await service.EnsureUpToDateAsync(_directory, TestContext.Current.CancellationToken);
+
+        Assert.True((await GetInfo(service, RDAPBootstrapFileType.DNS)).Expires < DateTime.Now.AddMinutes(2));
+        Assert.True((await GetInfo(service, RDAPBootstrapFileType.IPv4)).Expires > DateTime.Now.AddDays(6));
+        Assert.Equal(RDAPErrorKind.BootstrapUnavailable,
+            Assert.Throws<RDAPException>(() => service.GetBaseUrls(Parse("example.com"))).Kind);
+    }
 }
