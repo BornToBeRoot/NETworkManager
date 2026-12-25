@@ -123,7 +123,7 @@ Release date: **xx.xx.2026**
 - Names and descriptions with typographic quotes (e.g. `Bob’s server`) no longer cause an error or run as PowerShell code. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
 - Port ranges that start with `0` (e.g. `0-1023`) are shown and copied correctly. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
 - ICMP rules limited to certain types can be edited and copied. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
-- **Copy as...** also warns if a rule is limited to dynamic addresses, an owner, a dynamic target or a platform. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
+- **Copy as...** also warns if a rule is limited to dynamic addresses, an owner, a dynamic target or a platform, and is not possible if the rule could not be loaded completely. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
 - Incomplete addresses (e.g. `192.168.1`), reversed ranges and the character `|` in the name or description are shown as invalid in the dialog, so the input is no longer lost. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
 - An invalid port no longer blocks the dialog after the protocol was changed. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
 

@@ -63,6 +63,7 @@ public static class FirewallRuleParser
             InterfaceType = ParseInterfaceType(get("InterfaceType"), out var interfaceTypeRaw),
             InterfaceTypeRaw = interfaceTypeRaw,
             HiddenProperties = ParseHiddenProperties(get),
+            IsIncomplete = !string.Equals(get("HasAllFilters"), "True", StringComparison.OrdinalIgnoreCase),
             Program = string.IsNullOrWhiteSpace(program) || program.Equals("Any", StringComparison.OrdinalIgnoreCase)
                 ? null
                 : new FirewallRuleProgram(program)

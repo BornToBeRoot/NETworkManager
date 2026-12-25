@@ -208,6 +208,12 @@ public class FirewallRule : PropertyChangedBase
     public bool HasHiddenProperties => HiddenProperties != FirewallRuleHiddenProperties.None;
 
     /// <summary>
+    /// Indicates whether a part of the rule (e.g. ports or addresses) could not be loaded. It is shown as "Any" then,
+    /// although the rule may be restricted.
+    /// </summary>
+    public bool IsIncomplete { get; set; }
+
+    /// <summary>
     /// Protocols supported by NETworkManager (e.g. available in the add / edit rule dialog).
     /// Other protocols (e.g. IPv6 = 41 or IGMP = 2) are only shown.
     /// </summary>
@@ -231,10 +237,11 @@ public class FirewallRule : PropertyChangedBase
     /// <summary>
     /// Indicates whether the rule uses values that are not supported by NETworkManager
     /// (port keywords, a combination of interface types, a protocol that is not in <see cref="SupportedProtocols"/>
-    /// or the program keyword <c>System</c>). Such rules can't be edited or copied, because these values
+    /// or the program keyword <c>System</c>) or could not be loaded completely (see <see cref="IsIncomplete"/>). Such rules can't be edited or copied, because these values
     /// would be lost and the new rule could apply to more traffic.
     /// </summary>
-    public bool HasUnsupportedValues => LocalPortKeywords.Count > 0 ||
+    public bool HasUnsupportedValues => IsIncomplete ||
+                                        LocalPortKeywords.Count > 0 ||
                                         RemotePortKeywords.Count > 0 ||
                                         InterfaceTypeRaw != null ||
                                         !SupportedProtocols.Contains(Protocol) ||

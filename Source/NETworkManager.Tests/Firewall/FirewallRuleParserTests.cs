@@ -19,7 +19,7 @@ public class FirewallRuleParserTests
             ["Direction"] = "Inbound", ["Action"] = "Allow", ["Protocol"] = "TCP", ["LocalPort"] = "Any",
             ["RemotePort"] = "Any", ["LocalAddress"] = "Any", ["RemoteAddress"] = "Any", ["Profile"] = "Any",
             ["InterfaceType"] = "Any", ["Program"] = "Any", ["Authentication"] = "NotRequired",
-            ["Encryption"] = "NotRequired", ["DynamicTarget"] = "Any", ["Platform"] = ""
+            ["Encryption"] = "NotRequired", ["DynamicTarget"] = "Any", ["Platform"] = "", ["HasAllFilters"] = "True"
         };
 
         foreach (var (name, value) in values)
@@ -70,6 +70,7 @@ public class FirewallRuleParserTests
     [InlineData("InterfaceType", "Wired, Wireless")]
     [InlineData("Protocol", "2")]
     [InlineData("Program", "System")]
+    [InlineData("HasAllFilters", "False")]
     public void UnsupportedValues(string name, string value)
     {
         Assert.True(Parse((name, value)).HasUnsupportedValues);

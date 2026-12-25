@@ -120,6 +120,7 @@ Import-Module NetSecurity -ErrorAction Stop").Invoke();
         PackageFamilyName = [string]$rule.PackageFamilyName
         PolicyAppId       = [string]$rule.PolicyAppId
         Platform          = ($rule.Platform -join ',')
+        HasAllFilters     = ($null -notin @($portFilter, $addressFilter, $appFilter, $ifTypeFilter, $svcFilter, $ifFilter, $secFilter))
         RemoteDynamicKeywordAddresses = ($rule.RemoteDynamicKeywordAddresses -join ',')
     }";
 
