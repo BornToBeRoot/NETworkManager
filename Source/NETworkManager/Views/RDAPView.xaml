@@ -508,6 +508,7 @@
                           x:Name="ComboBoxQuery" ItemsSource="{Binding QueryHistoryView}"
                           mah:TextBoxHelper.Watermark="{Binding QueryType, Converter={StaticResource RDAPQueryTypeToWatermarkConverter}}" FontFamily="{StaticResource Fonts.Family.Mono}"
                           IsReadOnly="{Binding IsRunning}"
+                          wpfHelpers:RevalidateBehavior.Trigger="{Binding QueryType}"
                           Style="{StaticResource HistoryComboBox}">
                     <ComboBox.Text>
                         <Binding Path="Query" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
