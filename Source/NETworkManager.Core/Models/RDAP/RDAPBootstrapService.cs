@@ -185,6 +185,9 @@ public class RDAPBootstrapService : SingletonBase<RDAPBootstrapService>
         var urls = query.Type switch
         {
             RDAPQueryType.TLD => [IANARootZoneUrl],
+            // A reverse zone is served by the registry of its network.
+            RDAPQueryType.Domain when RDAPQueryParser.TryParseReverseZone(query.DomainName, out var address,
+                out var prefixLength) => FindIPAddress(address, prefixLength),
             // A nameserver is served by the registry of its TLD (RFC 9224 4).
             RDAPQueryType.Domain or RDAPQueryType.Nameserver => FindDomain(query.DomainName),
             RDAPQueryType.IPAddress => FindIPAddress(query.IPAddress, query.PrefixLength),

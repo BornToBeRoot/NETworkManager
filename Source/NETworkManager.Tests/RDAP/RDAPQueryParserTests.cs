@@ -76,4 +76,30 @@ public class RDAPQueryParserTests
         Assert.Equal(expected, query?.Value);
         Assert.Equal(registered, query == null ? null : RDAPQueryParser.GetRegisteredDomain(query)?.Value);
     }
+
+    [Theory]
+    [InlineData("www.bbc.co.uk", "bbc.co.uk")]
+    [InlineData("example.com", null)]
+    [InlineData("john.smith.name", null)]
+    [InlineData("2.0.192.in-addr.arpa", null)]
+    [InlineData("8.b.d.0.1.0.0.2.ip6.arpa", null)]
+    public void GetRegisteredDomain_ShortensOnlySubdomains(string input, string expected)
+    {
+        Assert.Equal(expected, RDAPQueryParser.GetRegisteredDomain(Parse(input))?.Value);
+    }
+
+    [Theory]
+    [InlineData("2.0.192.in-addr.arpa", "192.0.2.0/24")]
+    [InlineData("192.in-addr.arpa", "192.0.0.0/8")]
+    [InlineData("0-127.2.0.192.in-addr.arpa", "192.0.2.0/24")]
+    [InlineData("8.b.d.0.1.0.0.2.ip6.arpa", "2001:db8::/32")]
+    [InlineData("b.d.0.1.0.0.2.ip6.arpa", "2001:db0::/28")]
+    [InlineData("in-addr.arpa", null)]
+    [InlineData("example.com", null)]
+    public void TryParseReverseZone_GetsTheNetwork(string domain, string expected)
+    {
+        var isZone = RDAPQueryParser.TryParseReverseZone(domain, out var address, out var prefixLength);
+
+        Assert.Equal(expected, isZone ? $"{address}/{prefixLength}" : null);
+    }
 }

@@ -183,9 +183,56 @@ public static partial class RDAPQueryParser
         if (query.Type != RDAPQueryType.Domain)
             return null;
 
+        // Reverse zones are registered at any level, .name also at the third level (e.g. "john.smith.name").
+        if (query.DomainName.EndsWith(".arpa", StringComparison.Ordinal) ||
+            query.DomainName.EndsWith(".name", StringComparison.Ordinal))
+            return null;
+
         var registeredDomain = PublicSuffixList.GetRegisteredDomain(query.DomainName);
 
         return registeredDomain == null || registeredDomain == query.DomainName ? null : ParseDomain(registeredDomain);
+    }
+
+    /// <summary>
+    ///     Gets the network of a reverse zone, e.g. 192.0.2.0/24 for "2.0.192.in-addr.arpa".
+    /// </summary>
+    /// <param name="domain">Domain name in lowercase A-label form.</param>
+    /// <param name="address">Network address.</param>
+    /// <param name="prefixLength">Prefix length.</param>
+    /// <returns>True if the domain is a reverse zone of a network.</returns>
+    public static bool TryParseReverseZone(string domain, out IPAddress address, out int prefixLength)
+    {
+        address = null;
+        prefixLength = 0;
+
+        var labels = domain.Split('.');
+
+        if (labels.Length < 3 || labels[^1] != "arpa" || labels[^2] is not ("in-addr" or "ip6"))
+            return false;
+
+        var isIPv4 = labels[^2] == "in-addr";
+        var bytes = new byte[isIPv4 ? 4 : 16];
+        var bitsPerLabel = isIPv4 ? 8 : 4;
+
+        // The labels are in reverse order. Labels below the address (e.g. "0-127" of a delegated part) are ignored.
+        foreach (var label in labels[..^2].Reverse())
+        {
+            if (prefixLength == bytes.Length * 8 ||
+                !byte.TryParse(label, isIPv4 ? NumberStyles.None : NumberStyles.AllowHexSpecifier,
+                    CultureInfo.InvariantCulture, out var value) ||
+                !isIPv4 && label.Length != 1)
+                break;
+
+            bytes[prefixLength / 8] |= (byte)(isIPv4 || prefixLength % 8 != 0 ? value : value << 4);
+            prefixLength += bitsPerLabel;
+        }
+
+        if (prefixLength == 0)
+            return false;
+
+        address = new IPAddress(bytes);
+
+        return true;
     }
 
     /// <summary>
