@@ -38,7 +38,9 @@ public partial class App
     private DispatcherTimer _dispatcherTimer;
     private Mutex _mutex;
 
-    private bool _closeWithoutSaving;
+    // The settings are loaded, upgraded and the main window is opened. Before (e.g. while a message is shown), as second
+    // instance or with the help window nothing is saved, otherwise the settings of the user can be overwritten.
+    private bool _isStartupCompleted;
 
     public App()
     {
@@ -136,7 +138,6 @@ public partial class App
                 IntPtr.Zero);
 
             // Close the application                
-            _closeWithoutSaving = true;
             Shutdown();
 
             return;
@@ -153,7 +154,6 @@ public partial class App
                         SettingsManager.MinimumVersion), Strings.SettingsCannotBeUpgraded, MessageBoxButton.YesNo,
                     MessageBoxImage.Warning) != MessageBoxResult.Yes)
             {
-                _closeWithoutSaving = true;
                 Shutdown();
 
                 return;
@@ -209,6 +209,7 @@ public partial class App
 
         // Show main window
         Log.Info("Set StartupUri to MainWindow.xaml...");
+        _isStartupCompleted = true;
         StartupUri = new Uri("MainWindow.xaml", UriKind.Relative);
     }
 
@@ -236,10 +237,8 @@ public partial class App
     {
         base.OnSessionEnding(e);
 
-        if (_closeWithoutSaving || CommandLineManager.Current.Help)
-            return;
-
-        Save();
+        if (_isStartupCompleted)
+            Save();
     }
 
     /// <summary>
@@ -256,8 +255,8 @@ public partial class App
         Log.Info("Exiting NETworkManager...");
 
         // Save settings, when the application is normally closed (not as second instance, after the help or when the
-        // settings can't be loaded / upgraded)
-        if (_closeWithoutSaving || CommandLineManager.Current.Help)
+        // startup was not completed, e.g. the settings can't be loaded / upgraded)
+        if (!_isStartupCompleted)
             return;
 
         Log.Info("Stop background job, if it exists...");
@@ -322,7 +321,6 @@ public partial class App
                 string.Format(Strings.SettingsCouldNotBeLoadedOrSavedMessage, SettingsManager.GetSettingsFilePath(),
                     ex.Message), Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
 
-            _closeWithoutSaving = true;
             Shutdown();
 
             return false;
