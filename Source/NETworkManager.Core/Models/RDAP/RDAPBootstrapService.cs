@@ -436,7 +436,8 @@ public class RDAPBootstrapService : SingletonBase<RDAPBootstrapService>
         if (!force)
             info.FailedAttempts++;
 
-        info.Expires = DateTime.Now + (!IsLoaded(info.Type)
+        // The copy in memory of a deleted file is lost when the files are loaded again.
+        info.Expires = DateTime.Now + (!IsLoaded(info.Type) || !File.Exists(Path.Combine(_cacheDirectory, info.FileName))
             ? MissingFileRetryInterval
             : info.FailedAttempts >= MaxFailedAttempts
                 ? RefreshInterval

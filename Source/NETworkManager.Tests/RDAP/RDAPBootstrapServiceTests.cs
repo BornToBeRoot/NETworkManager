@@ -136,6 +136,25 @@ public sealed class RDAPBootstrapServiceTests : IDisposable
     }
 
     [Fact]
+    public async Task UpdateNow_RetriesADeletedFileSoon()
+    {
+        var handler = new Handler();
+        var service = new RDAPBootstrapService(handler);
+        await service.EnsureUpToDateAsync(_directory, TestContext.Current.CancellationToken);
+
+        foreach (var file in Directory.GetFiles(_directory))
+            System.IO.File.Delete(file);
+
+        handler.Respond = (file, _) => Task.FromResult(file == "dns.json"
+            ? new HttpResponseMessage(HttpStatusCode.ServiceUnavailable)
+            : File(file));
+
+        await Assert.ThrowsAsync<RDAPException>(() => service.UpdateNowAsync(_directory, TestContext.Current.CancellationToken));
+
+        Assert.True((await GetInfo(service, RDAPBootstrapFileType.DNS)).Expires < DateTime.Now.AddMinutes(2));
+    }
+
+    [Fact]
     public async Task UpdateNow_DoesNotCountAsAutomaticAttempt()
     {
         var handler = new Handler();
