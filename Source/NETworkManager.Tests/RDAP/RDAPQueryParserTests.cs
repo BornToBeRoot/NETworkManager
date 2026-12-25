@@ -1,0 +1,42 @@
+using NETworkManager.Models.RDAP;
+using Xunit;
+
+namespace NETworkManager.Tests.RDAP;
+
+public class RDAPQueryParserTests
+{
+    private static RDAPQuery Parse(string input, RDAPQueryType type = RDAPQueryType.Auto)
+    {
+        RDAPQueryParser.TryParse(type, input, out var query);
+
+        return query;
+    }
+
+    [Theory]
+    [InlineData("8.8.8.8", RDAPQueryType.IPAddress, "ip/8.8.8.8")]
+    [InlineData("192.0.2.77/24", RDAPQueryType.IPAddress, "ip/192.0.2.0/24")]
+    [InlineData("fe80::1%eth0", RDAPQueryType.IPAddress, "ip/fe80::1")]
+    [InlineData("AS15169", RDAPQueryType.ASN, "autnum/15169")]
+    [InlineData("1.10", RDAPQueryType.ASN, "autnum/65546")]
+    [InlineData(".de", RDAPQueryType.TLD, "domain/de")]
+    [InlineData("ORG-RIEN1-RIPE", RDAPQueryType.Entity, "entity/ORG-RIEN1-RIPE")]
+    [InlineData("Bücher.example", RDAPQueryType.Domain, "domain/xn--bcher-kva.example")]
+    public void TryParse_DetectsTheType(string input, RDAPQueryType type, string path)
+    {
+        var query = Parse(input);
+
+        Assert.Equal(type, query.Type);
+        Assert.Equal(path, query.PathSegment);
+    }
+
+    [Theory]
+    [InlineData("010.0.0.1")]
+    [InlineData("8.8.8.08")]
+    [InlineData("256.0.0.1")]
+    [InlineData("1.2.3")]
+    public void TryParse_RejectsInvalidIPv4Addresses(string input)
+    {
+        Assert.Null(Parse(input, RDAPQueryType.IPAddress));
+        Assert.Null(Parse(input));
+    }
+}

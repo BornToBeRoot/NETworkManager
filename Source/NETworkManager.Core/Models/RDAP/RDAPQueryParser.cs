@@ -12,7 +12,8 @@ namespace NETworkManager.Models.RDAP;
 /// </summary>
 public static partial class RDAPQueryParser
 {
-    [GeneratedRegex(@"^\d{1,3}(\.\d{1,3}){3}$")]
+    // Without leading zeros, IPAddress.TryParse would read such octets as octal numbers ("010" = 8).
+    [GeneratedRegex(@"^(0|[1-9]\d{0,2})(\.(0|[1-9]\d{0,2})){3}$")]
     private static partial Regex IPv4AddressRegex();
 
     [GeneratedRegex(@"^(?:as)?\s*(\d+)(?:\.(\d+))?$", RegexOptions.IgnoreCase)]
