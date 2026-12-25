@@ -894,9 +894,6 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
 
         using var timeout = new CancellationTokenSource();
 
-        if (duration > 0)
-            timeout.CancelAfter(TimeSpan.FromSeconds(duration));
-
         using var linked =
             CancellationTokenSource.CreateLinkedTokenSource(_cancellationTokenSource.Token, timeout.Token);
 
@@ -906,17 +903,16 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
         IsCanceling = false;
         IsRunning = true;
 
-        _browseStopwatch.Restart();
+        _browseStopwatch.Reset();
         _flushTimer.Start();
 
         try
         {
             // The IP address can have changed since the interfaces were loaded or the browse was paused (e.g. another
             // WLAN): the services of the previous network are dropped
-            var currentInterface =
-                (await Task.Run(GetInterfaces)).FirstOrDefault(x => x.Id == _browseInterface.Id);
+            var currentInterface = await GetCurrentInterface(_browseInterface);
 
-            if (currentInterface != null && currentInterface != _browseInterface)
+            if (currentInterface != _browseInterface)
             {
                 Log.Info($"Network interface \"{currentInterface.Name}\" has changed, a new browse is started.");
 
@@ -930,9 +926,14 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
             var serviceTypes = _browseServiceTypes;
             var cache = _browseCache;
 
-            // Right before the browse, reading the interfaces can take a while
+            // The time starts right before the browse, reading the interfaces can take a while
             if (isResumed)
                 cache.Restart(DateTimeOffset.UtcNow);
+
+            if (duration > 0)
+                timeout.CancelAfter(TimeSpan.FromSeconds(duration));
+
+            _browseStopwatch.Start();
 
             await Task.Run(() => MDNSBrowser.BrowseAsync(networkInterface, serviceTypes,
                 snapshot => Interlocked.Exchange(ref _pendingSnapshot, snapshot), linked.Token, cache));
@@ -964,6 +965,24 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
             // Not if paused: the browse continues when the view is shown
             if (!_isPaused)
                 FillInPendingRequest();
+        }
+    }
+
+    /// <summary>
+    ///     Gets the current data (e.g. IP address) of an interface. The known data is used if the interfaces can't be
+    ///     read or the interface is not found.
+    /// </summary>
+    private static async Task<MDNSInterfaceInfo> GetCurrentInterface(MDNSInterfaceInfo networkInterface)
+    {
+        try
+        {
+            return (await Task.Run(GetInterfaces)).FirstOrDefault(x => x.Id == networkInterface.Id) ?? networkInterface;
+        }
+        catch (Exception ex)
+        {
+            Log.Warn($"Cannot read the current IP address of the network interface \"{networkInterface.Name}\".", ex);
+
+            return networkInterface;
         }
     }
 
