@@ -94,8 +94,15 @@ public sealed class MDNSServiceCache
     // addresses of these hosts are cached when the cache is full)
     private readonly Dictionary<string, int> _browsedSrvTargets = new(DNSNameComparer.Instance);
 
+    /// <summary>
+    ///     Adds or renews a record. Its question is due at 80 % of the TTL of the record at the latest: a record of an
+    ///     announcement can expire long before the next question of a long browse (see <see cref="GetQuestions" />).
+    /// </summary>
     private void Set(string key, Entry entry)
     {
+        if (_questions.TryGetValue(RRset(entry.Record), out var question))
+            _questions[RRset(entry.Record)] = question with { Next = Min(question.Next, RefreshTime(entry)) };
+
         if (_records.TryAdd(key, entry))
         {
             var rrset = RRset(entry.Record);
@@ -119,6 +126,11 @@ public sealed class MDNSServiceCache
 
         _records[key] = entry;
     }
+
+    /// <summary>
+    ///     Gets the time a record is refreshed: at 80 % of its TTL (RFC 6762 5.2).
+    /// </summary>
+    private static DateTimeOffset RefreshTime(Entry entry) => entry.Received + (entry.Expires - entry.Received) * 0.8;
 
     private void Remove(string key)
     {
@@ -415,7 +427,7 @@ public sealed class MDNSServiceCache
             // An answered SRV / TXT / A / AAAA question only from 80 % of the TTL of its records (also if it was
             // scheduled earlier, before the answer arrived)
             if (key.Type != MDNSMessage.PTR && cached.Length > 0 &&
-                cached.Min(x => x.Received + (x.Expires - x.Received) * 0.8) > now)
+                cached.Min(RefreshTime) > now)
                 continue;
             if (due.Count == 256)
                 break;

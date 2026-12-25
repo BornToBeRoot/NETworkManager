@@ -820,6 +820,21 @@ public class MDNSDiscoveryTests
     }
 
     [Fact]
+    public void AnnouncedShortLivedRecordsAreRefreshedInALongBrowse()
+    {
+        var cache = new MDNSServiceCache(Type, "Ethernet");
+        cache.GetQuestions(Now);
+        for (var second = 1; second < 1200; second++)
+            cache.GetQuestions(Now.AddSeconds(second)); // interval of the question: 512 s and more
+
+        var announced = Now.AddSeconds(1200);
+        cache.ProcessResponse(Packet(Ptr(120)), announced);
+
+        Assert.DoesNotContain((Type, (ushort)12), cache.GetQuestions(announced.AddSeconds(95)));
+        Assert.Contains((Type, (ushort)12), cache.GetQuestions(announced.AddSeconds(96)));
+    }
+
+    [Fact]
     public void NoAddressQuestionsForHostsOutsideTheLocalDomain()
     {
         var cache = new MDNSServiceCache(Type, "Ethernet");
