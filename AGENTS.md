@@ -36,7 +36,7 @@ Website/                          # Docusaurus website: docs/application (tools)
 Scripts/                          # PowerShell scripts (PreBuildEventCommandLine.ps1: pre-build event of the application)
 ├── Maintenance/                  #   update lists (OUI, ports, WHOIS servers, public suffixes, world map), Lucide icons,
 │                                 #   flags, PNG optimization
-└── Release/                      #   steps of a release in this order: SHA256SUMS, release table, Chocolatey package
+└── Release/                      #   Prepare-Release.ps1: SHA256SUMS, update of the Chocolatey package, table for the release notes
 Tests/Environments/               # Test environments for manual testing (SNMP, Active Directory)
 .claude/skills/feature-review/    # Review skill + the app's conventions (references/conventions.md, dashboard.md)
 ```
