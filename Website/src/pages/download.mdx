@@ -126,6 +126,12 @@ The following properties can be added to the arguments. They are kept when NETwo
 | `INSTALLFOLDER="D:\Tools\NETworkManager"` | Installation folder | `%ProgramFiles%\NETworkManager` |
 | `DESKTOPSHORTCUT=0` | Don't create a desktop shortcut (`1` creates it again) | `1` |
 
+:::warning
+
+Only administrators should have write access to a custom installation folder. Outside of `Program Files`, regular users can often change the files in it, e.g. the [system-wide policies](/docs/system-wide-policies).
+
+:::
+
 :::note
 
 The setup doesn't install the .NET Desktop Runtime, see [System requirements](#system-requirements). If it is missing, a message with a download link is shown when NETworkManager is started.
