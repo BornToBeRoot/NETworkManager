@@ -113,11 +113,24 @@ The computed hash must match the copied checksum. The full list of checksums is 
 
 ## Silent install
 
-Install the Setup (MSI) silently using the following command:
+Install or update the Setup (MSI) silently using the following command in an elevated PowerShell (Run as administrator):
 
 ```powershell
-.\NETworkManager_{VERSION}_Setup_win-x64.msi /quiet /norestart
+Start-Process msiexec.exe -Wait -ArgumentList '/i "NETworkManager_{VERSION}_Setup_win-x64.msi" /qn /norestart /l*v "NETworkManager_Setup.log"'
 ```
+
+The following properties can be added to the arguments. They are kept when NETworkManager is updated:
+
+| Property | Description | Default |
+| --- | --- | --- |
+| `INSTALLFOLDER="D:\Tools\NETworkManager"` | Installation folder | `%ProgramFiles%\NETworkManager` |
+| `DESKTOPSHORTCUT=0` | Don't create a desktop shortcut (`1` creates it again) | `1` |
+
+:::note
+
+The setup doesn't install the .NET Desktop Runtime, see [System requirements](#system-requirements). If it is missing, a message with a download link is shown when NETworkManager is started.
+
+:::
 
 ## Enterprise Deployment / Policies
 

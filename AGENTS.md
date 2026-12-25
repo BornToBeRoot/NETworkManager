@@ -39,7 +39,7 @@ Tests/Environments/               # Test environments for manual testing (SNMP, 
 .claude/skills/feature-review/    # Review skill + the app's conventions (references/conventions.md, dashboard.md)
 ```
 
-Also: `Chocolatey/`, `WinGet/` (package definitions), `Images/`.
+Also: `Chocolatey/` (package definition; the WinGet manifests are in `microsoft/winget-pkgs`), `Images/`.
 
 **Key libraries**: MahApps.Metro 3 (incl. the child windows), Dragablz (tabs), gong-wpf-dragdrop, LiveChartsCore (charts),
 DnsClient, IPNetwork2, Lextm.SharpSnmpLib, Microsoft.PowerShell.SDK, Microsoft.Windows.CsWinRT (e.g. WiFi), WebView2,
@@ -68,8 +68,9 @@ cd Website; yarn install; yarn start     # docs preview (Node.js LTS); yarn buil
 **AppVeyor** (`appveyor.yml`, Visual Studio 2022 image): restores, builds Release and runs the unit tests. PRs build
 x64 and only `NETworkManager.csproj` (the setup only if `Source/NETworkManager.Setup/` changed); branch builds only
 for `main` and tags; tags build x64 + ARM64 (setup, portable, archive), signed via SignPath.io. Builds that only change
-`Website/`, `.github/`, `.claude/`, `Images/`, `Chocolatey/`, `WinGet/`, `Tests/Environments/`, `*.md` or `LICENSE` end
-green without building (branch builds only for squash merges, subject ends with `(#1234)`). Version: `yyyy.M.d.0`.
+`Website/`, `.github/`, `.claude/`, `Images/`, `Chocolatey/`, `Tests/Environments/`, `*.md` or `LICENSE` end
+green without building (branch builds only for squash merges, subject ends with `(#1234)`). Version: the tag (release) or
+`yyyy.M.d.0` (build date).
 
 **GitHub Actions**: CodeQL (`codeql.yml`, weekly / on demand), website (`deploy_website.yml`: Node.js 22 + yarn,
 Docusaurus Faster; all `@docusaurus/*` packages must have the same version; build on PRs, deploy only from `main` /
@@ -210,6 +211,10 @@ Desktop, PuTTY, PowerShell, TigerVNC, WebView2) can't be animated, clipped or pu
   tool's input field and profile dialog.
 - **Large lists**: `ObservableRangeCollection<T>.ReplaceAll(items)` for lists that are reloaded completely (one
   `Reset`); results appended while a scan runs are buffered and flushed by a timer (`IPScannerViewModel`).
+- **Setup** (`NETworkManager.Setup`, WiX, per-machine): an update removes the old version and installs all files regardless
+  of their file version (`REINSTALLMODE=amus`, otherwise a library with a lower file version is missing afterwards). The
+  installation folder is found by the component GUID of `NETworkManager.exe` - never change it. `DESKTOPSHORTCUT=0` is saved in
+  `HKLM\SOFTWARE\NETworkManager`.
 - **Embedded tools**: Remote Desktop (`AxMSTSCLib`, `WindowsFormsHost`), PuTTY, PowerShell and TigerVNC (process
   window embedding with `WindowsFormsHost`), Web Console (WebView2).
 - **Dashboard**: widgets `<Name>WidgetView` + `<Name>WidgetViewModel` in `Views/DashboardView.xaml(.cs)`. Privacy:
