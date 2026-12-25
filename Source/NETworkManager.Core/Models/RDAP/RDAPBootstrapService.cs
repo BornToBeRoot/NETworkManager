@@ -365,7 +365,7 @@ public class RDAPBootstrapService : SingletonBase<RDAPBootstrapService>
                     // are not tried, so a blocked server costs at most one timeout per update.
                     if (networkError != null)
                     {
-                        RecordFailure(info, networkError);
+                        RecordFailure(info, networkError, force);
                         errors.Add($"{info.FileName}: {networkError.Message}");
                         continue;
                     }
@@ -383,7 +383,7 @@ public class RDAPBootstrapService : SingletonBase<RDAPBootstrapService>
                         if (IsNetworkError(ex))
                             networkError = ex;
 
-                        RecordFailure(info, ex);
+                        RecordFailure(info, ex, force);
                         errors.Add($"{info.FileName}: {ex.Message}");
                     }
                 }
@@ -430,10 +430,13 @@ public class RDAPBootstrapService : SingletonBase<RDAPBootstrapService>
     ///     <see cref="MaxFailedAttempts" /> times, then after the regular <see cref="RefreshInterval" />. A missing or
     ///     damaged file is retried after <see cref="MissingFileRetryInterval" />.
     /// </summary>
-    private void RecordFailure(RDAPBootstrapCacheInfo info, Exception ex)
+    private void RecordFailure(RDAPBootstrapCacheInfo info, Exception ex, bool force)
     {
         info.LastError = ex.Message;
-        info.FailedAttempts++;
+
+        // "Update now" doesn't use up the automatic attempts.
+        if (!force)
+            info.FailedAttempts++;
 
         info.Expires = DateTime.Now + (!IsLoaded(info.Type)
             ? MissingFileRetryInterval

@@ -134,4 +134,23 @@ public sealed class RDAPBootstrapServiceTests : IDisposable
         Assert.Equal(RDAPErrorKind.BootstrapUnavailable,
             Assert.Throws<RDAPException>(() => service.GetBaseUrls(Parse("example.com"))).Kind);
     }
+
+    [Fact]
+    public async Task UpdateNow_DoesNotCountAsAutomaticAttempt()
+    {
+        var handler = new Handler();
+        var service = new RDAPBootstrapService(handler);
+        await service.EnsureUpToDateAsync(_directory, TestContext.Current.CancellationToken);
+
+        handler.Respond = (_, _) => throw new HttpRequestException("x");
+
+        for (var i = 0; i < 4; i++)
+            await Assert.ThrowsAsync<RDAPException>(() => service.UpdateNowAsync(_directory, TestContext.Current.CancellationToken));
+
+        var info = await GetInfo(service, RDAPBootstrapFileType.DNS);
+
+        Assert.Equal(0, info.FailedAttempts);
+        Assert.True(info.Expires < DateTime.Now.AddHours(2));
+        Assert.Equal(["https://dns.example/"], service.GetBaseUrls(Parse("example.com")));
+    }
 }
