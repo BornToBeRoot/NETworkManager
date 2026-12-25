@@ -218,17 +218,23 @@ public static partial class RDAPQueryParser
         if (!IPAddress.TryParse(addressPart, out var ipAddress))
             return null;
 
-        if (ipAddress.IsIPv4MappedToIPv6)
+        var isMapped = ipAddress.IsIPv4MappedToIPv6;
+
+        if (isMapped)
             ipAddress = ipAddress.MapToIPv4();
 
         int? prefixLength = null;
 
         if (parts.Length == 2)
         {
-            var maxPrefixLength = ipAddress.AddressFamily == AddressFamily.InterNetwork ? 32 : 128;
+            if (!int.TryParse(parts[1], NumberStyles.None, CultureInfo.InvariantCulture, out var length))
+                return null;
 
-            if (!int.TryParse(parts[1], NumberStyles.None, CultureInfo.InvariantCulture, out var length) ||
-                length > maxPrefixLength)
+            // The first 96 bits of an IPv4-mapped address (::ffff:0:0/96) are not part of the IPv4 address.
+            if (isMapped)
+                length -= 96;
+
+            if (length < 0 || length > (ipAddress.AddressFamily == AddressFamily.InterNetwork ? 32 : 128))
                 return null;
 
             prefixLength = length;

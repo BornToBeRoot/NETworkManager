@@ -39,4 +39,15 @@ public class RDAPQueryParserTests
         Assert.Null(Parse(input, RDAPQueryType.IPAddress));
         Assert.Null(Parse(input));
     }
+
+    [Theory]
+    [InlineData("::ffff:192.0.2.1", "192.0.2.1")]
+    [InlineData("::ffff:192.0.2.1/120", "192.0.2.0/24")]
+    [InlineData("::ffff:192.0.2.1/128", "192.0.2.1/32")]
+    [InlineData("::ffff:192.0.2.1/24", null)]
+    [InlineData("::ffff:192.0.2.1/129", null)]
+    public void TryParse_ConvertsIPv4MappedNetworks(string input, string expected)
+    {
+        Assert.Equal(expected, Parse(input, RDAPQueryType.IPAddress)?.Value);
+    }
 }
