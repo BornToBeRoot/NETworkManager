@@ -20,13 +20,9 @@ public sealed record MDNSInterfaceInfo(string Id, string Name, IPAddress IPv4Add
     /// </summary>
     public bool HasAddressFamiliesOf(MDNSInterfaceInfo other) =>
         (other.IPv4Address == null || (IPv4Address != null &&
-                                       (!IsAutomatic(IPv4Address) || IsAutomatic(other.IPv4Address)))) &&
+                                       (!NetworkInterface.IsLinkLocal(IPv4Address) ||
+                                        NetworkInterface.IsLinkLocal(other.IPv4Address)))) &&
         (IPv6Index != 0 || other.IPv6Index == 0);
-
-    /// <summary>
-    ///     Checks if an IPv4 address was assigned without DHCP (link-local, 169.254.0.0/16).
-    /// </summary>
-    private static bool IsAutomatic(IPAddress ipv4Address) => ipv4Address.GetAddressBytes() is [169, 254, ..];
 
     public override string ToString() => Name;
 }
