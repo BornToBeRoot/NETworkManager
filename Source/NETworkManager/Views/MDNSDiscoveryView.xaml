@@ -238,10 +238,14 @@
                                 <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageWithTextButton}">
                                     <Setter Property="IsEnabled" Value="True" />
                                     <Style.Triggers>
-                                        <DataTrigger Binding="{Binding ElementName=ComboBoxServiceType, Path=(Validation.HasError)}"
-                                                     Value="True">
+                                        <!-- Not while browsing: Stop is always possible -->
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding ElementName=ComboBoxServiceType, Path=(Validation.HasError)}" Value="True" />
+                                                <Condition Binding="{Binding IsRunning}" Value="False" />
+                                            </MultiDataTrigger.Conditions>
                                             <Setter Property="IsEnabled" Value="False" />
-                                        </DataTrigger>
+                                        </MultiDataTrigger>
                                         <DataTrigger Binding="{Binding IsCanceling}" Value="True">
                                             <Setter Property="IsEnabled" Value="False" />
                                         </DataTrigger>

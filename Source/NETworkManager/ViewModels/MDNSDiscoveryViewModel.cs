@@ -1039,6 +1039,9 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
     {
         ServiceType = request.Target;
 
+        // Also replaces an invalid text in the input (not set in ServiceType) if the value is the same as before
+        OnPropertyChanged(nameof(ServiceType));
+
         if (request is MDNSDiscoveryRequest { Duration: { } duration } && Durations.Contains(duration))
             SelectedDuration = duration;
     }
