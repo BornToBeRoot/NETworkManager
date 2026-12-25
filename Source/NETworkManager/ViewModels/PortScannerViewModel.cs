@@ -1541,7 +1541,7 @@ public class PortScannerViewModel : ViewModelBase, IProfileManagerMinimal
             childWindow.IsOpen = false;
         }, [
             ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
-        ], true, SettingsManager.Current.PortScanner_ExportFileType,
+        ], SelectedResults is { Count: > 0 }, SettingsManager.Current.PortScanner_ExportFileType,
         SettingsManager.Current.PortScanner_ExportFilePath);
 
         childWindow.Title = Strings.Export;

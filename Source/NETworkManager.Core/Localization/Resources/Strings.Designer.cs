@@ -9685,6 +9685,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No entries found. Use &quot;Add entry...&quot; to add an entry..
+        /// </summary>
+        public static string NoHostsFileEntriesFoundMessage {
+            get {
+                return ResourceManager.GetString("NoHostsFileEntriesFoundMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No targets configured..
         /// </summary>
         public static string NoLatencyTargetsConfiguredMessage {

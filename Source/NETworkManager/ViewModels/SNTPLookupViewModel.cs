@@ -518,7 +518,7 @@ public class SNTPLookupViewModel : ViewModelBase
             childWindow.IsOpen = false;
         }, [
             ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
-        ], true, SettingsManager.Current.SNTPLookup_ExportFileType, SettingsManager.Current.SNTPLookup_ExportFilePath);
+        ], SelectedResults is { Count: > 0 }, SettingsManager.Current.SNTPLookup_ExportFileType, SettingsManager.Current.SNTPLookup_ExportFilePath);
 
         childWindow.Title = Strings.Export;
 

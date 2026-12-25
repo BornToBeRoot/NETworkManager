@@ -1672,7 +1672,7 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
             childWindow.IsOpen = false;
         }, [
             ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
-        ], true, SettingsManager.Current.IPScanner_ExportFileType, SettingsManager.Current.IPScanner_ExportFilePath);
+        ], SelectedResults is { Count: > 0 }, SettingsManager.Current.IPScanner_ExportFileType, SettingsManager.Current.IPScanner_ExportFilePath);
 
         childWindow.Title = Strings.Export;
 

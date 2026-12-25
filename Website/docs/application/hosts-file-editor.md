@@ -40,6 +40,9 @@ The application automatically creates a daily backup of the `hosts` file, retain
 
 | Button | Description |
 |--------|-------------|
+| **Refresh** | Reloads the entries from the hosts file |
+| **Actions** (⋮) | **Export...** exports the entries shown to a file (disabled without entries), see [Export format](../faq/export-format.md) |
+| **Open hosts file** | Opens the hosts file in the default editor |
 | **Add entry...** | Opens a dialog to add an entry to the hosts file |
 
 ### Context menu
@@ -53,7 +56,8 @@ Multiple entries can be selected (`Ctrl` / `Shift` + click) to enable, disable, 
 | **Edit** | Opens the edit dialog for the selected entry. If multiple entries are selected, see [Edit multiple entries](#edit-multiple-entries) |
 | **Copy as** | Opens the dialog pre-filled with the selected entry to create a new entry based on it (single entry only) |
 | **Delete** | Removes the selected entry or entries (after confirmation) |
-| **Copy** | Copies the entry information to the clipboard (single entry only) |
+| **Open in** | Opens another tool with the IP address or the first hostname of the entry (single entry only) |
+| **Copy** | Copies the entry information to the clipboard, one line per entry if multiple entries are selected |
 | **Export** | Exports the entries shown (all or the selected ones) to a file in the order shown, see [Export format](../faq/export-format.md) |
 
 ### Keyboard shortcuts
@@ -118,7 +122,7 @@ One or more hostnames that should resolve to the [IP address](#ip-address). Mult
 
 :::note
 
-Each hostname must conform to the standard hostname / domain syntax. The field is required.
+Each hostname must conform to the standard hostname / domain syntax, `_` is also allowed. The field is required.
 
 :::
 
@@ -148,4 +152,6 @@ Open the tool with `hostsfileeditor`. The command accepts no target and no profi
 - Windows reads the changed `hosts` file right away, but applications and browsers may still use a cached name for a while. Restart the application, or flush the DNS cache of Windows with [Network Interface](./network-interface.md#configure) > **Flush DNS cache**.
 - Antivirus software (e.g. Microsoft Defender) may block or revert entries that redirect well-known domains.
 - If an entry was changed in the `hosts` file by another program in the meantime, the action is not applied and the list is refreshed - repeat the action.
+- A comment that looks like an entry (e.g. `# 10.0.0.1 is the gateway`) is listed as a disabled entry.
+- If a new comment has characters that an ANSI encoded `hosts` file can't store (e.g. `€` or Cyrillic), the file is saved as UTF-8.
 - A daily backup is kept in the same directory (up to 5, `hosts_backup_NETworkManager_YYYYMMDD`) to restore the file.

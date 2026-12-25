@@ -937,7 +937,7 @@ public class TracerouteViewModel : ViewModelBase
             childWindow.IsOpen = false;
         }, [
             ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
-        ], true, SettingsManager.Current.Traceroute_ExportFileType,
+        ], SelectedResults is { Count: > 0 }, SettingsManager.Current.Traceroute_ExportFileType,
         SettingsManager.Current.Traceroute_ExportFilePath);
 
         childWindow.Title = Strings.Export;

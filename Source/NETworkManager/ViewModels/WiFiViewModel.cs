@@ -1559,6 +1559,9 @@ public class WiFiViewModel : ViewModelBase
     {
         var childWindow = new ExportChildWindow();
 
+        // The list can be reloaded while the dialog is open (auto refresh), which replaces the networks
+        var selectedNetworks = NetworksView.GetSelectedItemsInViewOrder<WiFiNetworkInfo>(SelectedNetworks);
+
         var childWindowViewModel = new ExportViewModel(async instance =>
         {
             childWindow.IsOpen = false;
@@ -1567,7 +1570,9 @@ public class WiFiViewModel : ViewModelBase
             {
                 // The networks shown in the grid (band filter, search) in their order. Copied on the UI thread, exported
                 // in the background
-                var networks = NetworksView.GetItemsInViewOrder<WiFiNetworkInfo>(instance.ExportAll, SelectedNetworks);
+                var networks = instance.ExportAll
+                    ? NetworksView.GetItemsInViewOrder<WiFiNetworkInfo>()
+                    : selectedNetworks;
 
                 await Task.Run(() => ExportManager.Export(instance.FilePath, instance.FileType, networks));
             }
@@ -1587,7 +1592,7 @@ public class WiFiViewModel : ViewModelBase
             childWindow.IsOpen = false;
         }, [
             ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
-        ], true, SettingsManager.Current.WiFi_ExportFileType,
+        ], selectedNetworks.Count > 0, SettingsManager.Current.WiFi_ExportFileType,
         SettingsManager.Current.WiFi_ExportFilePath);
 
         childWindow.Title = Strings.Export;

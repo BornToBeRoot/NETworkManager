@@ -295,19 +295,27 @@ public static partial class RegexHelper
         RegexOptions.CultureInvariant)]
     public static partial Regex MDNSServiceTypeRegex();
 
-    // Match a hosts file entry with optional comments, supporting IPv4, IPv6, and hostnames
-    // ^*                                    : Matches the beginning of the line
-    // (#)?                                  : Optionally matches a comment (#) at the start of the line
-    // \s*                                   : Matches any whitespace after the comment (or before the IP)
-    // ((?:(?:\d{1,3}\.){3}\d{1,3})          : Matches an IPv4 address (e.g., 192.168.1.1)
-    // |                                     : OR (alternation between IPv4 and IPv6)
-    // (?:(?:[A-Fa-f0-9:]+:+)+[A-Fa-f0-9]+)  : Matches an IPv6 address (e.g., 2001:db8::1)
-    // \s+                                   : Matches one or more spaces between the IP and the hostnames
-    // ([\w.-]+(?:\s+[\w.-]+)*)              : Matches one or more hostnames, separated by spaces
-    // \s*                                   : Matches optional whitespace after hostnames
-    // (#.*)?                                : Optionally matches a comment after hostnames
-    // $                                     : Anchors the match to the end of the line
-    public static string HostsEntryRegex =>
-        @"^(#)?\s*((?:(?:\d{1,3}\.){3}\d{1,3})|(?:(?:[A-Fa-f0-9:]+:+)+[A-Fa-f0-9]+))\s+([\w.-]+(?:\s+[\w.-]+)*)\s*(#.*)?$";
+    /// <summary>
+    ///     Provides a compiled regular expression that matches a line of the hosts file: "#" if it is disabled (group 1),
+    ///     characters of an IP address (group 2, not validated), one or more hostnames (group 3) and a comment with "#"
+    ///     (group 4). Without nested quantifiers for the IP address, which backtrack exponentially.
+    /// </summary>
+    /// <returns>A <see cref="Regex"/> instance that matches hosts file entries.</returns>
+    [GeneratedRegex(@"^(#)?\s*([0-9A-Fa-f:.]+(?:%\w+)?)\s+([\w.-]+(?:\s+[\w.-]+)*)\s*(#.*)?$")]
+    public static partial Regex HostsFileEntryRegex();
 
+    /// <summary>
+    ///     Provides a compiled regular expression that matches the characters of an IP address in the hosts file.
+    /// </summary>
+    /// <returns>A <see cref="Regex"/> instance that matches the characters of an IP address.</returns>
+    [GeneratedRegex(@"^[0-9A-Fa-f:.]+(?:%\w+)?$")]
+    public static partial Regex HostsFileIPAddressRegex();
+
+    /// <summary>
+    ///     Provides a compiled regular expression that matches a hostname in the hosts file: like a DNS hostname, but also
+    ///     with "_" and non-ASCII letters. The last label must contain a letter or "_".
+    /// </summary>
+    /// <returns>A <see cref="Regex"/> instance that matches hostnames in the hosts file.</returns>
+    [GeneratedRegex(@"^(?=.{1,255}$)(?:\w(?:[\w-]{0,61}\w)?\.)*(?=[\w-]*[^\W\d])\w(?:[\w-]{0,61}\w)?\.?$")]
+    public static partial Regex HostsFileHostnameRegex();
 }
