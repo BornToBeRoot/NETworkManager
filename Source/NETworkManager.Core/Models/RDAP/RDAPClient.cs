@@ -241,9 +241,6 @@ public class RDAPClient : SingletonBase<RDAPClient>
             if (!visited.Add(currentUrl.AbsoluteUri) || redirects > MaxRedirects)
                 throw new RDAPException(RDAPErrorKind.TooManyRedirects) { RequestUrl = currentUrl.AbsoluteUri };
 
-            if (isReferral)
-                await ValidateReferralTargetAsync(currentUrl, cancellationToken).ConfigureAwait(false);
-
             using var timeoutSource = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             timeoutSource.CancelAfter(timeout);
 
@@ -252,6 +249,9 @@ public class RDAPClient : SingletonBase<RDAPClient>
 
             try
             {
+                if (isReferral)
+                    await ValidateReferralTargetAsync(currentUrl, timeoutSource.Token).ConfigureAwait(false);
+
                 response = await (isReferral ? _referralClient : _client).GetAsync(currentUrl, timeoutSource.Token)
                     .ConfigureAwait(false);
 

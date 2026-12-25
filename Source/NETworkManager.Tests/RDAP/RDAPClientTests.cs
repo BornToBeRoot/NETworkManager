@@ -156,4 +156,29 @@ public class RDAPClientTests
 
         Assert.Equal(RDAPErrorKind.TooManyRedirects, ex.Kind);
     }
+
+    [Fact]
+    public async Task Query_ReportsATimeout()
+    {
+        var ex = await Assert.ThrowsAsync<RDAPException>(() => Query(async (_, token) =>
+        {
+            await Task.Delay(Timeout.Infinite, token);
+            return null;
+        }, timeout: 0.05));
+
+        Assert.Equal(RDAPErrorKind.Timeout, ex.Kind);
+    }
+
+    [Theory]
+    [InlineData("http://192.0.2.2/domain/x", RDAPErrorKind.InsecureReferral)]
+    [InlineData("https://10.0.0.1/domain/x", RDAPErrorKind.PrivateAddress)]
+    [InlineData("https://localhost/domain/x", RDAPErrorKind.PrivateAddress)]
+    [InlineData("https://[::ffff:192.168.0.1]/domain/x", RDAPErrorKind.PrivateAddress)]
+    public async Task Query_DoesNotFollowUnsafeReferrals(string url, RDAPErrorKind expected)
+    {
+        var (result, handler) = await Query(_ => Json(DomainWithReferral.Replace(Registrar + "domain/example.com", url)));
+
+        Assert.Equal(expected, result.ReferralError.Kind);
+        Assert.Single(handler.Requests);
+    }
 }
