@@ -25,7 +25,7 @@ Whois data for a domain is publicly available and provided by the domain registr
 
 A pasted URL (e.g. `https://www.borntoberoot.net/docs`) is converted to its host. Whois servers only know registered domains, so for a subdomain like `www.borntoberoot.net` or `www.bbc.co.uk` the registered domain (`borntoberoot.net`, `bbc.co.uk`) is queried, determined with the [Public Suffix List](https://publicsuffix.org/) like in [RDAP](./rdap.md). The header of the result shows the queried domain and the Whois server.
 
-A running query can be stopped with **Cancel**. If there is no Whois server for the top-level domain, **Open in RDAP** queries the domain with [RDAP](./rdap.md) instead.
+A running query can be stopped with **Cancel** or `Esc`. If there is no Whois server for the top-level domain or it can't be queried, **Open in RDAP** queries the domain with [RDAP](./rdap.md) instead.
 
 ### Export
 
@@ -80,7 +80,7 @@ Domain to query for Whois information.
 
 ### Timeout (s)
 
-Timeout in seconds for a query, after which the Whois server is considered not reachable.
+Timeout in seconds for each query to a Whois server. If a part of the response was received until then, it is shown with a note. A `.name` domain with three parts may need two queries.
 
 **Type:** `Integer` [Min `1`, Max `60`]
 

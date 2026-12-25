@@ -84,7 +84,7 @@ Release date: **xx.xx.2026**
 **Whois**
 
 - New design of the result, with the queried domain and the Whois server. **Export...** is available in the actions menu (⋮) above the result.
-- A running query can be canceled. If there is no Whois server for a domain, it can be opened in RDAP.
+- A running query can be canceled. If there is no Whois server for a domain or it can't be queried, the domain can be opened in RDAP.
 
 ## Bug Fixes
 
@@ -224,7 +224,7 @@ Release date: **xx.xx.2026**
 
 - `.name` domains with three parts (e.g. `john.smith.name`) and reverse zones (e.g. `2.0.192.in-addr.arpa`) are queried completely. Before, another domain was queried.
 - Internationalized domains (e.g. `münchen.de`) can be queried, also those with an internationalized top-level domain.
-- A server that doesn't respond no longer blocks the tab, and an empty response shows an error.
+- A server that doesn't respond no longer blocks the tab, an incomplete response is shown with a note, and an empty response shows an error.
 - The Whois server is found with Turkish regional settings (e.g. for `.io`), and special characters in the response are shown correctly.
 
 **WiFi**
