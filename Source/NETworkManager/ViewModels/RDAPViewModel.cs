@@ -334,14 +334,24 @@ public class RDAPViewModel : ViewModelBase
         {
             field = value;
             OnPropertyChanged();
-            OnPropertyChanged(nameof(SelectedNameserver));
         }
     } = [];
 
     /// <summary>
-    ///     First selected nameserver ("Open in" menu), null for the other tables.
+    ///     Nameserver whose context menu is open ("Open in", set by the view), null for the other tables.
     /// </summary>
-    public RDAPNameserverItem SelectedNameserver => SelectedRows.FirstOrDefault() as RDAPNameserverItem;
+    public RDAPNameserverItem SelectedNameserver
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
 
     /// <summary>
     ///     Gets the command to copy a value of all selected rows (one per line). Parameter: name of the value.

@@ -51,13 +51,14 @@ public partial class RDAPView : IDragablzTabItem
     {
         var dataGrid = (DataGrid)sender;
 
+        var row = ItemsControl.ContainerFromElement(dataGrid, (DependencyObject)e.OriginalSource) as DataGridRow;
+
         // A right-click in the details of a contact doesn't select its row.
-        if (ItemsControl.ContainerFromElement(dataGrid, (DependencyObject)e.OriginalSource) is DataGridRow
-            {
-                IsSelected: false
-            } row)
+        if (row is { IsSelected: false })
             dataGrid.SelectedItem = row.Item;
 
+        // "Open in" opens the clicked nameserver, also if several are selected.
+        _viewModel.SelectedNameserver = row?.Item as RDAPNameserverItem;
         _viewModel.SelectedRows = dataGrid.Items.GetSelectedItemsInViewOrder<object>(dataGrid.SelectedItems);
     }
 
