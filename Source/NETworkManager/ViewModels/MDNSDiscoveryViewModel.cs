@@ -910,7 +910,7 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
         {
             // The IP address can have changed since the interfaces were loaded or the browse was paused (e.g. another
             // WLAN): the services of the previous network are dropped
-            var currentInterface = await GetCurrentInterface(_browseInterface, linked.Token);
+            var currentInterface = await GetCurrentInterface(_browseInterface, isResumed, linked.Token);
 
             if (currentInterface != _browseInterface)
             {
@@ -969,12 +969,17 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
     }
 
     /// <summary>
-    ///     Gets the current data (e.g. IP address) of an interface. Waits up to 10 seconds if the interface or its IPv4 /
-    ///     IPv6 address is missing (e.g. DHCP after a reconnect). The known data is used if the interfaces can't be read
-    ///     or the interface is not found.
+    ///     Gets the current data (e.g. IP address) of an interface. The known data is used if the interfaces can't be
+    ///     read or the interface is not found.
     /// </summary>
+    /// <param name="networkInterface">Known data of the interface.</param>
+    /// <param name="waitForAddresses">
+    ///     Waits up to 10 seconds if the interface or its IPv4 / IPv6 address is missing (paused browse: e.g. DHCP after
+    ///     a reconnect). A new browse starts right away.
+    /// </param>
+    /// <param name="cancellationToken">Ends the wait.</param>
     private static async Task<MDNSInterfaceInfo> GetCurrentInterface(MDNSInterfaceInfo networkInterface,
-        CancellationToken cancellationToken)
+        bool waitForAddresses, CancellationToken cancellationToken)
     {
         try
         {
@@ -983,7 +988,8 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
                 var currentInterface =
                     (await Task.Run(GetInterfaces)).FirstOrDefault(x => x.Id == networkInterface.Id);
 
-                if (retry == 10 || currentInterface?.HasAddressFamiliesOf(networkInterface) == true)
+                if (!waitForAddresses || retry == 10 ||
+                    currentInterface?.HasAddressFamiliesOf(networkInterface) == true)
                     return currentInterface ?? networkInterface;
 
                 await Task.Delay(TimeSpan.FromSeconds(1), cancellationToken);

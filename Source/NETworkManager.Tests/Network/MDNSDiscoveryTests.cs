@@ -998,6 +998,7 @@ public class MDNSDiscoveryTests
     [InlineData("10.0.0.6", 7, true)]
     [InlineData(null, 7, false)]
     [InlineData("10.0.0.6", 0, false)]
+    [InlineData("169.254.10.5", 7, false)] // Temporary address until DHCP is finished
     public void InterfaceHasTheAddressFamiliesOfTheKnownOne(string ipv4Address, int ipv6Index, bool expected)
     {
         static MDNSInterfaceInfo Create(string ipv4, int ipv6) =>
@@ -1006,6 +1007,8 @@ public class MDNSDiscoveryTests
         Assert.Equal(expected, Create(ipv4Address, ipv6Index).HasAddressFamiliesOf(Create("10.0.0.5", 7)));
         // Not missing if the known one doesn't have it either
         Assert.True(Create(ipv4Address, ipv6Index).HasAddressFamiliesOf(Create(null, 0)));
+        // Network without DHCP
+        Assert.True(Create("169.254.10.6", 7).HasAddressFamiliesOf(Create("169.254.10.5", 7)));
     }
 
     [Fact]

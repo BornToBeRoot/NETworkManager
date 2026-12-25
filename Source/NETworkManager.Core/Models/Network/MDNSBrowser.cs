@@ -15,11 +15,18 @@ namespace NETworkManager.Models.Network;
 public sealed record MDNSInterfaceInfo(string Id, string Name, IPAddress IPv4Address, int IPv4Index, int IPv6Index)
 {
     /// <summary>
-    ///     Checks if the interface has IPv4 and IPv6 if the other one has it (after a reconnect they can be missing for
-    ///     some seconds).
+    ///     Checks if the interface has IPv4 and IPv6 if the other one has it. After a reconnect they can be missing for
+    ///     some seconds, or Windows uses a temporary IPv4 address (169.254.x.x) until DHCP is finished.
     /// </summary>
     public bool HasAddressFamiliesOf(MDNSInterfaceInfo other) =>
-        (IPv4Address != null || other.IPv4Address == null) && (IPv6Index != 0 || other.IPv6Index == 0);
+        (other.IPv4Address == null || (IPv4Address != null &&
+                                       (!IsAutomatic(IPv4Address) || IsAutomatic(other.IPv4Address)))) &&
+        (IPv6Index != 0 || other.IPv6Index == 0);
+
+    /// <summary>
+    ///     Checks if an IPv4 address was assigned without DHCP (link-local, 169.254.0.0/16).
+    /// </summary>
+    private static bool IsAutomatic(IPAddress ipv4Address) => ipv4Address.GetAddressBytes() is [169, 254, ..];
 
     public override string ToString() => Name;
 }
