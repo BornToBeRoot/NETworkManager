@@ -181,6 +181,8 @@ public class RDAPClient : SingletonBase<RDAPClient>
         var candidates = links
             .Where(x => HasRel(x, "related") && IsHttpUrl(x.Href) &&
                         !selfUrls.Any(self => UrlEquals(self, x.Href)))
+            // A referral is only followed over HTTPS.
+            .OrderByDescending(x => x.Href.StartsWith("https:", StringComparison.OrdinalIgnoreCase))
             .ToList();
 
         return (candidates.FirstOrDefault(x => IsRDAPMediaType(x.Type)) ??

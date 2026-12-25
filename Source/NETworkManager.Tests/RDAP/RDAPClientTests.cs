@@ -200,4 +200,18 @@ public class RDAPClientTests
 
         Assert.False(RDAPClient.IsProxyEndPoint(proxy, new Uri("https://rdap.example/"), new DnsEndPoint("127.0.0.1", 1080)));
     }
+
+    [Theory]
+    [InlineData("""{ "rel": "related", "type": "application/rdap+json", "href": "http://a/domain/x" }, { "rel": "related", "type": "application/rdap+json", "href": "https://b/domain/x" }""", "https://b/domain/x")]
+    [InlineData("""{ "rel": "related", "href": "https://a/domain/x" }, { "rel": "related", "type": "application/rdap+json", "href": "https://b/domain/x" }""", "https://b/domain/x")]
+    [InlineData("""{ "rel": "related", "type": "application/rdap+json", "href": "https://RDAP.example/x/" }""", null)]
+    [InlineData("""{ "rel": "related", "type": "text/html", "href": "https://a/domain/x" }""", null)]
+    [InlineData("""{ "rel": "self", "type": "application/rdap+json", "href": "https://a/domain/x" }""", null)]
+    [InlineData("null", null)]
+    public void GetReferralUrl_SelectsTheRegistrarLink(string links, string expected)
+    {
+        var response = Parse($$"""{ "handle": "H", "links": [{{links}}] }""");
+
+        Assert.Equal(expected, RDAPClient.GetReferralUrl(response, "https://rdap.example/x"));
+    }
 }
