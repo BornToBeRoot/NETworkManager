@@ -50,4 +50,15 @@ public class RDAPQueryParserTests
     {
         Assert.Equal(expected, Parse(input, RDAPQueryType.IPAddress)?.Value);
     }
+
+    [Theory]
+    [InlineData("example\u3002com")]
+    [InlineData("example\uFF0Ecom")]
+    [InlineData("example\uFF61com")]
+    public void TryParse_AcceptsIDNSeparators(string input)
+    {
+        Assert.Equal(RDAPQueryType.Domain, RDAPQueryParser.DetectType(input));
+        Assert.Equal("example.com", Parse(input).Value);
+        Assert.Equal("example.com", Parse(input, RDAPQueryType.Domain).Value);
+    }
 }
