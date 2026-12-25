@@ -350,8 +350,12 @@ public class RDAPViewModel : ViewModelBase
 
     private void CopySelectedRowsAction(object parameter)
     {
-        ClipboardHelper.SetClipboard(string.Join(Environment.NewLine,
-            SelectedRows.Select(x => GetRowValue(x, (string)parameter))));
+        var values = SelectedRows.Select(x => GetRowValue(x, (string)parameter)).Where(x => !string.IsNullOrEmpty(x))
+            .ToList();
+
+        // Keep the clipboard if no selected row has the value (e.g. the phone number of a redacted contact).
+        if (values.Count > 0)
+            ClipboardHelper.SetClipboard(string.Join(Environment.NewLine, values));
     }
 
     private static string GetRowValue(object row, string name)
