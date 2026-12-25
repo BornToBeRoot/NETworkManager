@@ -66,7 +66,7 @@ For enterprise deployments:
 
 2. **Deploy to installation directory**:
    - Place the `config.json` file in the same directory as `NETworkManager.exe`
-   - For MSI installations, this is typically `C:\Program Files\NETworkManager\` (the folder and the file are kept on an update)
+   - For MSI installations, this is typically `C:\Program Files\NETworkManager\`
    - For portable installations, place it next to the executable
 
 3. **Deploy methods**:
