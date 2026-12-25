@@ -23,7 +23,7 @@ Whois data for a domain is publicly available and provided by the domain registr
 | `borntoberoot.net` | Query Whois information for a .net domain |
 | `münchen.de` | Query an internationalized domain |
 
-A pasted URL (e.g. `https://www.borntoberoot.net/docs`) is converted to its host. Whois servers only know registered domains, so for a subdomain like `www.borntoberoot.net` or `www.bbc.co.uk` the registered domain (`borntoberoot.net`, `bbc.co.uk`) is queried, determined with the [Public Suffix List](https://publicsuffix.org/) like in [RDAP](./rdap.md). The header of the result shows the queried domain and the Whois server.
+A pasted URL (e.g. `https://www.borntoberoot.net/docs`) is converted to its host. Whois servers only know registered domains, so for a subdomain like `www.borntoberoot.net` or `www.example.co.jp` the registered domain (`borntoberoot.net`, `example.co.jp`) is queried, determined with the [Public Suffix List](https://publicsuffix.org/) like in [RDAP](./rdap.md). The header of the result shows the queried domain and the Whois server.
 
 A running query can be stopped with **Cancel** or `Esc`. If there is no Whois server for the top-level domain or it can't be queried, **Open in RDAP** queries the domain with [RDAP](./rdap.md) instead.
 
