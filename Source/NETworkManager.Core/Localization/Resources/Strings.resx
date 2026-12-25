@@ -5870,4 +5870,19 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
   <data name="PublicKey" xml:space="preserve">
     <value>Public key</value>
   </data>
+  <data name="OpenInRDAP" xml:space="preserve">
+    <value>Open in RDAP</value>
+  </data>
+  <data name="NotAvailableViaWhoisTryRDAP" xml:space="preserve">
+    <value>Not available via Whois. Try RDAP instead.</value>
+  </data>
+  <data name="WhoisEmptyResponseX" xml:space="preserve">
+    <value>The Whois server "{0}" sent an empty response. The number of queries may be limited, try again later.</value>
+  </data>
+  <data name="WhoisNetworkErrorX" xml:space="preserve">
+    <value>Could not query the Whois server "{0}".</value>
+  </data>
+  <data name="WhoisTimeoutAfterXSeconds" xml:space="preserve">
+    <value>The Whois server "{0}" did not respond within {1} seconds.</value>
+  </data>
 </root>

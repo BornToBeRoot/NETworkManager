@@ -32,5 +32,6 @@ public enum SettingsName
     MDNSDiscovery,
     WakeOnLAN,
     RDAP,
+    Whois,
     BitCalculator,
 }

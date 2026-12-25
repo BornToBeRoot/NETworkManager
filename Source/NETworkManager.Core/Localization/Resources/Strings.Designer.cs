@@ -9821,6 +9821,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Not available via Whois. Try RDAP instead..
+        /// </summary>
+        public static string NotAvailableViaWhoisTryRDAP {
+            get {
+                return ResourceManager.GetString("NotAvailableViaWhoisTryRDAP", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to (not changed).
         /// </summary>
         public static string NotChanged {
@@ -10150,6 +10159,15 @@ namespace NETworkManager.Localization.Resources {
         public static string OpenIn {
             get {
                 return ResourceManager.GetString("OpenIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open in RDAP.
+        /// </summary>
+        public static string OpenInRDAP {
+            get {
+                return ResourceManager.GetString("OpenInRDAP", resourceCulture);
             }
         }
         
@@ -16513,11 +16531,38 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The Whois server &quot;{0}&quot; sent an empty response. The number of queries may be limited, try again later..
+        /// </summary>
+        public static string WhoisEmptyResponseX {
+            get {
+                return ResourceManager.GetString("WhoisEmptyResponseX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Could not query the Whois server &quot;{0}&quot;..
+        /// </summary>
+        public static string WhoisNetworkErrorX {
+            get {
+                return ResourceManager.GetString("WhoisNetworkErrorX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Whois server not found for the domain: &quot;{0}&quot;.
         /// </summary>
         public static string WhoisServerNotFoundForTheDomain {
             get {
                 return ResourceManager.GetString("WhoisServerNotFoundForTheDomain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Whois server &quot;{0}&quot; did not respond within {1} seconds..
+        /// </summary>
+        public static string WhoisTimeoutAfterXSeconds {
+            get {
+                return ResourceManager.GetString("WhoisTimeoutAfterXSeconds", resourceCulture);
             }
         }
         

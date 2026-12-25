@@ -281,6 +281,7 @@ public static class DocumentationManager
             SettingsName.MDNSDiscovery => GetIdentifierByApplicationName(ApplicationName.MDNSDiscovery),
             SettingsName.WakeOnLAN => GetIdentifierByApplicationName(ApplicationName.WakeOnLAN),
             SettingsName.RDAP => GetIdentifierByApplicationName(ApplicationName.RDAP),
+            SettingsName.Whois => GetIdentifierByApplicationName(ApplicationName.Whois),
             SettingsName.BitCalculator => GetIdentifierByApplicationName(ApplicationName.BitCalculator),
             _ => DocumentationIdentifier.Default
         };

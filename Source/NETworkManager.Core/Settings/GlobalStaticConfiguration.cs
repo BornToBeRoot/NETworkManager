@@ -520,6 +520,7 @@ public static class GlobalStaticConfiguration
             AssemblyManager.Current.Name, "RDAP_Cache");
 
     // Whois
+    public static int Whois_Timeout => 10; // s
     public static ExportFileType Whois_ExportFileType => ExportFileType.Txt;
 
     // IP Geolocation

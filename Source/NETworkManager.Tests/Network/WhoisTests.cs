@@ -1,3 +1,10 @@
+using System;
+using System.Globalization;
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
 using NETworkManager.Models.Network;
 using Xunit;
 
@@ -25,6 +32,9 @@ public class WhoisTests
     // Short numeric forms are not treated as IP addresses (IPAddress.TryParse accepts them).
     [InlineData("1.2", "1.2")]
     [InlineData("www.1.2", "1.2")]
+    // Internationalized domains are queried in their ASCII form.
+    [InlineData("www.München.de", "xn--mnchen-3ya.de")]
+    [InlineData("www.пример.рф", "xn--e1afmkfd.xn--p1ai")]
     public void GetQueryDomain(string domain, string expected)
     {
         Assert.Equal(expected, Whois.GetQueryDomain(domain));
@@ -40,5 +50,117 @@ public class WhoisTests
     public void GetFallbackDomain(string domain, string response, string expected)
     {
         Assert.Equal(expected, Whois.GetFallbackDomain(domain, response));
+    }
+
+    [Theory]
+    [InlineData("example.com", true)]
+    [InlineData("example.com.", true)]
+    [InlineData("münchen.de", true)]
+    [InlineData("пример.рф", true)]
+    [InlineData("example.xn--p1ai", true)]
+    [InlineData("", false)]
+    [InlineData("example", false)]
+    [InlineData("10.0.0.1", false)]
+    [InlineData("exa mple.com", false)]
+    [InlineData("-example.com", false)]
+    [InlineData("example..com", false)]
+    public void IsValidDomain(string input, bool isValid)
+    {
+        Assert.Equal(isValid, Whois.IsValidDomain(input));
+    }
+
+    [Theory]
+    [InlineData("en-US")]
+    [InlineData("tr-TR")] // The upper case of "i" is "İ"
+    public void CultureIsIgnored(string culture)
+    {
+        var currentCulture = CultureInfo.CurrentCulture;
+
+        try
+        {
+            CultureInfo.CurrentCulture = new CultureInfo(culture);
+
+            Assert.Equal("whois.nic.io", Whois.GetWhoisServer("example.io"));
+            Assert.Null(Whois.GetFallbackDomain("john.smith.name", "Domain Name: JOHN.SMITH.NAME\r\n"));
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = currentCulture;
+        }
+    }
+
+    [Theory]
+    [InlineData("example.com", "whois.verisign-grs.com")]
+    [InlineData("example.COM.", "whois.verisign-grs.com")]
+    [InlineData("xn--e1afmkfd.xn--p1ai", "whois.tcinet.ru")]
+    public void GetWhoisServer(string domain, string expected)
+    {
+        Assert.Equal(expected, Whois.GetWhoisServer(domain));
+    }
+
+    [Theory]
+    [InlineData("example.app")] // In the list, but without a server
+    [InlineData("10.0.0.1")]
+    public void GetWhoisServer_NotFound(string domain)
+    {
+        Assert.True(string.IsNullOrEmpty(Whois.GetWhoisServer(domain)));
+    }
+
+    [Theory]
+    [InlineData("example.jp", "whois.jprs.jp", "example.jp/e")]
+    [InlineData("example.com", "whois.verisign-grs.com", "example.com")]
+    public void GetQueryText(string domain, string whoisServer, string expected)
+    {
+        Assert.Equal(expected, Whois.GetQueryText(domain, whoisServer));
+    }
+
+    [Fact]
+    public void DecodeResponse()
+    {
+        Assert.Equal("São Paulo", Whois.DecodeResponse(Encoding.UTF8.GetBytes("São Paulo")));
+        Assert.Equal("São Paulo", Whois.DecodeResponse(Encoding.Latin1.GetBytes("São Paulo")));
+        Assert.Equal($"a{Environment.NewLine}b{Environment.NewLine}c", Whois.DecodeResponse("a\nb\r\nc"u8.ToArray()));
+        Assert.Equal(string.Empty, Whois.DecodeResponse([]));
+    }
+
+    [Fact]
+    public async Task QueryAsync_ReturnsResponse()
+    {
+        using var server = new TcpListener(IPAddress.Loopback, 0);
+        server.Start();
+
+        var query = Whois.QueryAsync("example.com", "127.0.0.1", TimeSpan.FromSeconds(10), CancellationToken.None,
+            ((IPEndPoint)server.LocalEndpoint).Port);
+
+        var buffer = new byte[100];
+        int length;
+
+        using (var client = await server.AcceptTcpClientAsync(TestContext.Current.CancellationToken))
+        {
+            length = await client.GetStream().ReadAsync(buffer, TestContext.Current.CancellationToken);
+            await client.GetStream().WriteAsync("Domain Name: EXAMPLE.COM"u8.ToArray(),
+                TestContext.Current.CancellationToken);
+        }
+
+        Assert.Equal("Domain Name: EXAMPLE.COM", await query);
+        Assert.Equal("example.com\r\n", Encoding.ASCII.GetString(buffer, 0, length));
+    }
+
+    [Fact]
+    public async Task QueryAsync_ServerDoesNotRespond()
+    {
+        // Connections are accepted by the system, but never answered.
+        using var server = new TcpListener(IPAddress.Loopback, 0);
+        server.Start();
+
+        var port = ((IPEndPoint)server.LocalEndpoint).Port;
+
+        await Assert.ThrowsAsync<TimeoutException>(() => Whois.QueryAsync("example.com", "127.0.0.1",
+            TimeSpan.FromMilliseconds(200), CancellationToken.None, port));
+
+        using var cancellationTokenSource = new CancellationTokenSource(200);
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => Whois.QueryAsync("example.com", "127.0.0.1",
+            TimeSpan.FromSeconds(30), cancellationTokenSource.Token, port));
     }
 }

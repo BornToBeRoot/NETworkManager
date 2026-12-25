@@ -1,8 +1,7 @@
 ﻿using System.Globalization;
-using System.Text.RegularExpressions;
 using System.Windows.Controls;
 using NETworkManager.Localization.Resources;
-using NETworkManager.Utilities;
+using NETworkManager.Models.Network;
 
 namespace NETworkManager.Validators;
 
@@ -13,7 +12,7 @@ public class DomainValidator : ValidationRule
         if (value is not string domain)
             return new ValidationResult(false, Strings.EnterValidDomain);
 
-        return Regex.IsMatch(domain, RegexHelper.DomainRegex)
+        return Whois.IsValidDomain(domain)
             ? ValidationResult.ValidResult
             : new ValidationResult(false, Strings.EnterValidDomain);
     }

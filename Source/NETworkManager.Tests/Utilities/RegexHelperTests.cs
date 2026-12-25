@@ -82,6 +82,10 @@ public class RegexHelperTests
     [InlineData("local.example.com", true)]
     [InlineData("server-01.example.com", true)]
     [InlineData("example.com.", true)]
+    // Internationalized top-level domain
+    [InlineData("example.xn--p1ai", true)]
+    [InlineData("example.xn--", false)]
+    [InlineData("example.xn--p1ai-", false)]
     [InlineData("example", false)]
     [InlineData("example.c", false)]
     // A hyphen at the start or end of a label, like hostnames

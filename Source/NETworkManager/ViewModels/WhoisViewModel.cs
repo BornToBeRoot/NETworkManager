@@ -3,15 +3,19 @@ using MahApps.Metro.Controls;
 using NETworkManager.Controls;
 using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;
+using NETworkManager.Models;
 using NETworkManager.Models.Export;
 using NETworkManager.Models.Network;
+using NETworkManager.Navigation;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
 using NETworkManager.Utilities.WPF;
 using NETworkManager.Views;
 using System;
 using System.ComponentModel;
-using System.Linq;
+using System.IO;
+using System.Net.Sockets;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Data;
@@ -27,6 +31,8 @@ public class WhoisViewModel : ViewModelBase
     private readonly Guid _tabId;
     private bool _firstLoad = true;
     private bool _closed;
+    private CancellationTokenSource _cancellationTokenSource;
+    private string _rdapQuery;
 
     public string Domain
     {
@@ -56,6 +62,35 @@ public class WhoisViewModel : ViewModelBase
         }
     }
 
+    public bool IsCanceling
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    ///     Time of the last query, shown in the header of the result.
+    /// </summary>
+    public DateTime? LastQueryTime
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
     public bool IsResultVisible
     {
         get;
@@ -73,6 +108,54 @@ public class WhoisViewModel : ViewModelBase
     {
         get;
         set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    ///     Domain of the result (e.g. the registered domain of a subdomain).
+    /// </summary>
+    public string ResultDomain
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    ///     Whois server that sent the result.
+    /// </summary>
+    public string ResultServer
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    ///     Offer to open the domain in RDAP, if there is no Whois server for it.
+    /// </summary>
+    public bool IsOpenInRDAPVisible
+    {
+        get;
+        private set
         {
             if (value == field)
                 return;
@@ -139,8 +222,6 @@ public class WhoisViewModel : ViewModelBase
 
         // Set collection view
         WebsiteUriHistoryView = CollectionViewSource.GetDefaultView(SettingsManager.Current.Whois_DomainHistory);
-
-        LoadSettings();
     }
 
     public void OnLoaded()
@@ -152,10 +233,6 @@ public class WhoisViewModel : ViewModelBase
             _ = Query();
 
         _firstLoad = false;
-    }
-
-    private void LoadSettings()
-    {
     }
 
     #endregion
@@ -171,10 +248,25 @@ public class WhoisViewModel : ViewModelBase
 
     private void QueryAction()
     {
-        _ = Query();
+        if (IsRunning)
+            Stop();
+        else
+            _ = Query();
     }
 
-    public ICommand ExportCommand => new RelayCommand(_ => ExportAction(), _ => !DialogHelper.IsAnyDialogOpen());
+    public ICommand OpenInRDAPCommand => new RelayCommand(_ => OpenInRDAPAction());
+
+    private void OpenInRDAPAction()
+    {
+        NavigationManager.Open(new ApplicationRequest(ApplicationName.RDAP) { Target = _rdapQuery });
+    }
+
+    public ICommand ExportCommand => new RelayCommand(_ => ExportAction(), _ => Export_CanExecute());
+
+    private bool Export_CanExecute()
+    {
+        return !DialogHelper.IsAnyDialogOpen() && !string.IsNullOrEmpty(Result);
+    }
 
     private void ExportAction()
     {
@@ -188,6 +280,7 @@ public class WhoisViewModel : ViewModelBase
     private async Task Query()
     {
         IsStatusMessageDisplayed = false;
+        IsOpenInRDAPVisible = false;
         IsResultVisible = false;
         IsRunning = true;
 
@@ -195,40 +288,116 @@ public class WhoisViewModel : ViewModelBase
 
         DragablzTabItem.SetTabHeader(_tabId, Domain);
 
+        _cancellationTokenSource?.Dispose();
+        _cancellationTokenSource = new CancellationTokenSource();
+
+        string whoisServer = null;
+
         try
         {
-            var domain = Whois.GetQueryDomain(Domain);
+            var input = Whois.NormalizeDomain(Domain);
 
-            var whoisServer = Whois.GetWhoisServer(domain);
+            // A subdomain (e.g. a hostname) is queried as its registered domain.
+            var domain = Whois.GetQueryDomain(input);
+
+            whoisServer = Whois.GetWhoisServer(domain);
 
             if (string.IsNullOrEmpty(whoisServer))
             {
-                StatusMessage = string.Format(Strings.WhoisServerNotFoundForTheDomain, domain);
-                StatusMessageLevel = StatusLevel.Error;
-                IsStatusMessageDisplayed = true;
+                ShowStatusMessage(string.Format(Strings.WhoisServerNotFoundForTheDomain, domain), StatusLevel.Error);
+
+                _rdapQuery = domain;
+                IsOpenInRDAPVisible = true;
+
+                return;
             }
-            else
+
+            var result = await QueryServer(domain, whoisServer);
+
+            if (Whois.GetFallbackDomain(domain, result) is { } fallbackDomain)
             {
-                var result = await Whois.QueryAsync(domain, whoisServer);
+                try
+                {
+                    var fallbackResult = await QueryServer(fallbackDomain, whoisServer);
 
-                if (Whois.GetFallbackDomain(domain, result) is { } fallbackDomain)
-                    result = await Whois.QueryAsync(fallbackDomain, whoisServer);
-
-                Result = result;
-                IsResultVisible = true;
-
-                ListHelper.Modify(SettingsManager.Current.Whois_DomainHistory, Domain,
-                    SettingsManager.Current.General_HistoryListEntries);
+                    if (!string.IsNullOrWhiteSpace(fallbackResult))
+                    {
+                        result = fallbackResult;
+                        domain = fallbackDomain;
+                    }
+                }
+                catch (Exception ex) when (ex is not OperationCanceledException)
+                {
+                    // Keep the first response, it may contain the reason (e.g. too many queries).
+                    Log.Warn($"Whois query for {fallbackDomain} at {whoisServer} failed.", ex);
+                }
             }
+
+            if (string.IsNullOrWhiteSpace(result))
+            {
+                ShowStatusMessage(string.Format(Strings.WhoisEmptyResponseX, whoisServer), StatusLevel.Error);
+
+                return;
+            }
+
+            Result = result;
+            ResultDomain = domain;
+            ResultServer = whoisServer;
+            IsResultVisible = true;
+
+            if (domain != input)
+                ShowStatusMessage(string.Format(Strings.RDAPXIsNotARegisteredDomainShowingY, input, domain),
+                    StatusLevel.Warning);
+
+            ListHelper.Modify(SettingsManager.Current.Whois_DomainHistory, Domain,
+                SettingsManager.Current.General_HistoryListEntries);
+        }
+        catch (OperationCanceledException)
+        {
+            ShowStatusMessage(Strings.CanceledByUserMessage, StatusLevel.None);
+        }
+        catch (TimeoutException ex)
+        {
+            Log.Warn("Whois query timed out.", ex);
+            ShowStatusMessage(string.Format(Strings.WhoisTimeoutAfterXSeconds, whoisServer,
+                SettingsManager.Current.Whois_Timeout), StatusLevel.Error);
+        }
+        catch (Exception ex) when (ex is SocketException or IOException && whoisServer != null)
+        {
+            // Messages of .NET are not translated, so they are only logged.
+            Log.Warn($"Whois query at {whoisServer} failed.", ex);
+            ShowStatusMessage(string.Format(Strings.WhoisNetworkErrorX, whoisServer), StatusLevel.Error);
         }
         catch (Exception ex)
         {
-            StatusMessage = ex.Message;
-            StatusMessageLevel = StatusLevel.Error;
-            IsStatusMessageDisplayed = true;
+            Log.Error("Error while querying Whois.", ex);
+            ShowStatusMessage(ex.Message, StatusLevel.Error);
         }
+        finally
+        {
+            LastQueryTime = DateTime.Now;
+            IsRunning = false;
+            IsCanceling = false;
+        }
+    }
 
-        IsRunning = false;
+    private Task<string> QueryServer(string domain, string whoisServer)
+    {
+        return Whois.QueryAsync(domain, whoisServer, TimeSpan.FromSeconds(SettingsManager.Current.Whois_Timeout),
+            _cancellationTokenSource.Token);
+    }
+
+    private void Stop()
+    {
+        IsCanceling = true;
+        _cancellationTokenSource?.Cancel();
+    }
+
+    private void ShowStatusMessage(string message, StatusLevel level)
+    {
+        StatusMessage = message;
+        StatusMessageLevel = level;
+        IsStatusMessageDisplayed = true;
     }
 
     public void OnClose()
@@ -238,6 +407,10 @@ public class WhoisViewModel : ViewModelBase
             return;
 
         _closed = true;
+
+        // Stop the query
+        if (IsRunning)
+            Stop();
 
         ConfigurationManager.Current.WhoisTabCount--;
     }

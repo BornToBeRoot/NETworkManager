@@ -109,7 +109,8 @@ public static partial class RDAPQueryParser
     ///     Converts a domain name (A-labels or U-labels) to its lowercase A-label form.
     ///     The whole name is converted, since RFC 9082 3.1.3 discourages mixing A-labels and U-labels.
     /// </summary>
-    private static string ToALabel(string domain)
+    /// <returns>Domain name in A-label form, or null if it is invalid.</returns>
+    public static string ToALabel(string domain)
     {
         try
         {
