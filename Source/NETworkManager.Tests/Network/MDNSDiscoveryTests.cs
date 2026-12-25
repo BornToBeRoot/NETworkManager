@@ -835,6 +835,30 @@ public class MDNSDiscoveryTests
     }
 
     [Fact]
+    public void ExpiredRecordsAreAskedAgainRightAwayAfterManyRefreshes()
+    {
+        var cache = new MDNSServiceCache(Type, "Ethernet");
+        var srvQuestions = new List<int>();
+
+        for (var second = 0; second < 2500; second++)
+        {
+            cache.ProcessResponse(Packet(Ptr(4500)), Now.AddSeconds(second));
+
+            if (!cache.GetQuestions(Now.AddSeconds(second)).Contains((Instance, (ushort)33)))
+                continue;
+
+            if (second < 2000)
+                cache.ProcessResponse(Packet(Srv()), Now.AddSeconds(second)); // TTL 120, refreshed about 20 times
+            else
+                srvQuestions.Add(second); // Outage: not answered
+        }
+
+        // Expired after 120 s, asked with a growing interval from 1 s on (not only after up to 60 minutes)
+        Assert.True(srvQuestions.Count >= 8, string.Join(" ", srvQuestions));
+        Assert.True(srvQuestions.Zip(srvQuestions.Skip(1), (x, y) => y - x).Max() <= 256, string.Join(" ", srvQuestions));
+    }
+
+    [Fact]
     public void NoAddressQuestionsForHostsOutsideTheLocalDomain()
     {
         var cache = new MDNSServiceCache(Type, "Ethernet");

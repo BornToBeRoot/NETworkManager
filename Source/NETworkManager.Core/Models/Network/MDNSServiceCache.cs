@@ -97,11 +97,14 @@ public sealed class MDNSServiceCache
     /// <summary>
     ///     Adds or renews a record. Its question is due at 80 % of the TTL of the record at the latest: a record of an
     ///     announcement can expire long before the next question of a long browse (see <see cref="GetQuestions" />).
+    ///     The interval of an answered SRV / TXT / A / AAAA question starts again, otherwise it is not asked for up to
+    ///     60 minutes if the record expires after many refreshes (e.g. a short outage).
     /// </summary>
     private void Set(string key, Entry entry)
     {
         if (_questions.TryGetValue(RRset(entry.Record), out var question))
-            _questions[RRset(entry.Record)] = question with { Next = Min(question.Next, RefreshTime(entry)) };
+            _questions[RRset(entry.Record)] = new Question(Min(question.Next, RefreshTime(entry)),
+                entry.Record.Type == MDNSMessage.PTR ? question.Interval : 0);
 
         if (_records.TryAdd(key, entry))
         {
@@ -432,7 +435,7 @@ public sealed class MDNSServiceCache
             if (due.Count == 256)
                 break;
             due.Add((name, key.Type));
-            var interval = Math.Min(MaxQuestionInterval, question == null ? 1 : question.Interval * 2);
+            var interval = Math.Min(MaxQuestionInterval, question == null ? 1 : Math.Max(1, question.Interval * 2));
             double next = interval;
 
             if (cached.Length > 0)
