@@ -181,4 +181,23 @@ public class RDAPClientTests
         Assert.Equal(expected, result.ReferralError.Kind);
         Assert.Single(handler.Requests);
     }
+
+    [Theory]
+    [InlineData("socks5://127.0.0.1:1080", "127.0.0.1", 1080, true)]
+    [InlineData("socks5://localhost:1080", "LOCALHOST", 1080, true)]
+    [InlineData("socks5://127.0.0.1:1080", "127.0.0.1", 443, false)]
+    [InlineData("socks5://127.0.0.1:1080", "rdap.example", 443, false)]
+    public void IsProxyEndPoint_ComparesTheEndPointWithTheProxy(string proxy, string host, int port, bool expected)
+    {
+        Assert.Equal(expected, RDAPClient.IsProxyEndPoint(new WebProxy(proxy), new Uri("https://rdap.example/"),
+            new DnsEndPoint(host, port)));
+    }
+
+    [Fact]
+    public void IsProxyEndPoint_IsFalseIfTheProxyIsBypassed()
+    {
+        var proxy = new WebProxy("socks5://127.0.0.1:1080", false, ["rdap\\.example"]);
+
+        Assert.False(RDAPClient.IsProxyEndPoint(proxy, new Uri("https://rdap.example/"), new DnsEndPoint("127.0.0.1", 1080)));
+    }
 }

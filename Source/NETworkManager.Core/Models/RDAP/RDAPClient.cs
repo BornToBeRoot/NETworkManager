@@ -366,6 +366,22 @@ public class RDAPClient : SingletonBase<RDAPClient>
     }
 
     /// <summary>
+    ///     Whether the connection for a request goes to the proxy instead of the host of the URL.
+    /// </summary>
+    /// <param name="proxy">Configured proxy.</param>
+    /// <param name="url">URL of the request.</param>
+    /// <param name="endPoint">Endpoint of the connection.</param>
+    /// <returns>True if the endpoint is the proxy that is used for the URL.</returns>
+    public static bool IsProxyEndPoint(IWebProxy proxy, Uri url, DnsEndPoint endPoint)
+    {
+        if (url == null || proxy.IsBypassed(url) || proxy.GetProxy(url) is not { } proxyUrl)
+            return false;
+
+        return proxyUrl.Port == endPoint.Port &&
+               proxyUrl.IdnHost.Equals(endPoint.Host, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
     ///     Connect callback of the referral client: resolves the host once, checks all addresses and connects to exactly
     ///     these addresses, so a second DNS answer (DNS rebinding) cannot redirect the connection to a local or private
     ///     address. TLS still validates the certificate against the host name. If a proxy is used, the connection goes to
@@ -377,9 +393,9 @@ public class RDAPClient : SingletonBase<RDAPClient>
     {
         var endPoint = context.DnsEndPoint;
 
-        // A tunnel (CONNECT) to the configured proxy. Referrals only use HTTPS, so a proxied connection is always a
-        // tunnel.
-        var isProxy = context.InitialRequestMessage.Method == HttpMethod.Connect;
+        // A tunnel (CONNECT) to an HTTP proxy or a connection to a SOCKS proxy (the request is the one to the target).
+        var isProxy = context.InitialRequestMessage.Method == HttpMethod.Connect ||
+                      IsProxyEndPoint(HttpClient.DefaultProxy, context.InitialRequestMessage.RequestUri, endPoint);
 
         var addresses = IPAddress.TryParse(endPoint.Host, out var ipAddress)
             ? [ipAddress]
