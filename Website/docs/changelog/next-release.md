@@ -39,6 +39,10 @@ Release date: **xx.xx.2026**
 - `[Windows NTP]` queries the time source of Windows (the configured NTP servers or a domain controller). [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 - New setting to show the times in local time instead of UTC. See [Show times in local time](../application/sntp-lookup.md#show-times-in-local-time-instead-of-utc). [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 
+**Whois**
+
+- New settings page with the timeout of a query (10 seconds by default). See [Timeout](../application/whois.md#timeout-s).
+
 ## Improvements
 
 - The position and size of the main window are saved per device in the local settings (`%LocalAppData%\NETworkManager`), also with the portable version or settings shared between devices (after the update the window opens centered once and the old `user.config` file of the window position is deleted). If its title bar isn't on a screen any more (e.g. a monitor was removed), the window opens centered with the default size. [#1623](https://github.com/BornToBeRoot/NETworkManager/issues/1623) [#3800](https://github.com/BornToBeRoot/NETworkManager/pull/3800)
@@ -76,6 +80,11 @@ Release date: **xx.xx.2026**
 
 - New design of the results with the number of answers and errors, **Open in** and **Copy** for several servers. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 - A running query can be canceled (`Esc`), and errors are shown in the language of the application. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
+
+**Whois**
+
+- New design of the result, with the queried domain and the Whois server. **Export...** is available in the actions menu (⋮) above the result.
+- A running query can be canceled. If there is no Whois server for a domain, it can be opened in RDAP.
 
 ## Bug Fixes
 
@@ -214,6 +223,9 @@ Release date: **xx.xx.2026**
 **Whois**
 
 - `.name` domains with three parts (e.g. `john.smith.name`) and reverse zones (e.g. `2.0.192.in-addr.arpa`) are queried completely. Before, another domain was queried.
+- Internationalized domains (e.g. `münchen.de`) can be queried, also those with an internationalized top-level domain.
+- A server that doesn't respond no longer blocks the tab, and an empty response shows an error.
+- The Whois server is found with Turkish regional settings (e.g. for `.io`), and special characters in the response are shown correctly.
 
 **WiFi**
 
