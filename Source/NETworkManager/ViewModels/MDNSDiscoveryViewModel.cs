@@ -859,13 +859,18 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
             SetStatusMessage(_interfaceNotAvailableMessage, StatusLevel.Warning);
         }
 
+        ClearResults();
+
+        await Run(SelectedDuration);
+    }
+
+    private void ClearResults()
+    {
         Results.Clear();
         Records.Clear();
         _serviceRows.Clear();
         _recordRows.Clear();
         Interlocked.Exchange(ref _pendingSnapshot, null);
-
-        await Run(SelectedDuration);
     }
 
     /// <summary>
@@ -875,10 +880,6 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
     /// <param name="duration">Duration in seconds, 0 = until stopped.</param>
     private async Task Run(int duration)
     {
-        var networkInterface = _browseInterface;
-        var serviceTypes = _browseServiceTypes;
-        var cache = _browseCache;
-
         _cancellationTokenSource?.Dispose();
         _cancellationTokenSource = new CancellationTokenSource();
 
@@ -901,6 +902,25 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
 
         try
         {
+            // The IP address can have changed since the interfaces were loaded or the browse was paused (e.g. another
+            // WLAN): the services of the previous network are dropped
+            var currentInterface =
+                (await Task.Run(GetInterfaces)).FirstOrDefault(x => x.Id == _browseInterface.Id);
+
+            if (currentInterface != null && currentInterface != _browseInterface)
+            {
+                Log.Info($"Network interface \"{currentInterface.Name}\" has changed, a new browse is started.");
+
+                _browseInterface = currentInterface;
+                _browseCache = new MDNSServiceCache(_browseServiceTypes, currentInterface.Name);
+
+                ClearResults();
+            }
+
+            var networkInterface = _browseInterface;
+            var serviceTypes = _browseServiceTypes;
+            var cache = _browseCache;
+
             await Task.Run(() => MDNSBrowser.BrowseAsync(networkInterface, serviceTypes,
                 snapshot => Interlocked.Exchange(ref _pendingSnapshot, snapshot), linked.Token, cache));
         }
