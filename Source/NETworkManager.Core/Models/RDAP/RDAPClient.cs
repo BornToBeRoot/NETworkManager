@@ -455,6 +455,17 @@ public class RDAPClient : SingletonBase<RDAPClient>
             throw new RDAPException(RDAPErrorKind.InvalidResponse, ex.Message, ex) { RequestUrl = url };
         }
 
+        // Some servers send an error object with HTTP 200.
+        if (response.ErrorCode is >= 400)
+            throw CreateErrorException(response.ErrorCode.Value, response.Title, response, null, url);
+
+        // Every member is optional, but an object without any of these contains no registration data (e.g. "{}").
+        if (response.ObjectClassName == null && response.Handle == null && response.LdhName == null &&
+            response.UnicodeName == null && response.Name == null && response.StartAddress == null &&
+            response.StartAutnum == null && response.Entities == null)
+            throw new RDAPException(RDAPErrorKind.InvalidResponse, "The response does not contain an RDAP object.")
+                { RequestUrl = url };
+
         return new RDAPResult
         {
             Query = query,
@@ -467,15 +478,6 @@ public class RDAPClient : SingletonBase<RDAPClient>
 
     private static RDAPException CreateHttpException(HttpResponseMessage response, string body, string url)
     {
-        var kind = response.StatusCode switch
-        {
-            HttpStatusCode.NotFound => RDAPErrorKind.NotFound,
-            HttpStatusCode.BadRequest => RDAPErrorKind.BadRequest,
-            HttpStatusCode.TooManyRequests => RDAPErrorKind.RateLimited,
-            HttpStatusCode.NotImplemented => RDAPErrorKind.NotImplemented,
-            _ => RDAPErrorKind.HttpError
-        };
-
         // Use the RDAP error response (RFC 9083 6), if the server sent one.
         RDAPResponse error = null;
 
@@ -489,14 +491,30 @@ public class RDAPClient : SingletonBase<RDAPClient>
             // Not an RDAP error response (e.g. an HTML error page).
         }
 
+        return CreateErrorException((int)response.StatusCode, response.ReasonPhrase, error,
+            GetRetryAfter(response.Headers.RetryAfter), url);
+    }
+
+    private static RDAPException CreateErrorException(int statusCode, string reason, RDAPResponse error,
+        TimeSpan? retryAfter, string url)
+    {
+        var kind = (HttpStatusCode)statusCode switch
+        {
+            HttpStatusCode.NotFound => RDAPErrorKind.NotFound,
+            HttpStatusCode.BadRequest => RDAPErrorKind.BadRequest,
+            HttpStatusCode.TooManyRequests => RDAPErrorKind.RateLimited,
+            HttpStatusCode.NotImplemented => RDAPErrorKind.NotImplemented,
+            _ => RDAPErrorKind.HttpError
+        };
+
         var description = error?.Description?.Where(x => !string.IsNullOrWhiteSpace(x)).ToList();
 
-        return new RDAPException(kind, $"{(int)response.StatusCode} {response.ReasonPhrase}")
+        return new RDAPException(kind, $"{statusCode} {reason}")
         {
-            StatusCode = (int)response.StatusCode,
+            StatusCode = statusCode,
             ErrorTitle = error?.Title,
             ErrorDescription = description is { Count: > 0 } ? string.Join(" ", description) : null,
-            RetryAfter = GetRetryAfter(response.Headers.RetryAfter),
+            RetryAfter = retryAfter,
             RequestUrl = url
         };
     }

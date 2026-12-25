@@ -38,4 +38,17 @@ public class RDAPClientTests
         Assert.Equal("H", response.Handle);
         Assert.Equal("example.com", response.LdhName);
     }
+
+    [Theory]
+    [InlineData("{}", RDAPErrorKind.InvalidResponse)]
+    [InlineData("""{ "rdapConformance": ["rdap_level_0"], "notices": [] }""", RDAPErrorKind.InvalidResponse)]
+    [InlineData("[]", RDAPErrorKind.InvalidResponse)]
+    [InlineData("null", RDAPErrorKind.InvalidResponse)]
+    [InlineData("<html>", RDAPErrorKind.InvalidResponse)]
+    [InlineData("""{ "errorCode": 404, "title": "Not found" }""", RDAPErrorKind.NotFound)]
+    [InlineData("""{ "errorCode": "500", "title": "Failed", "description": ["Text"] }""", RDAPErrorKind.HttpError)]
+    public void CreateResult_ThrowsForErrorsAndEmptyResponses(string json, RDAPErrorKind expected)
+    {
+        Assert.Equal(expected, Assert.Throws<RDAPException>(() => Parse(json)).Kind);
+    }
 }
