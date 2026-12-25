@@ -970,13 +970,18 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
 
     /// <summary>
     ///     Gets the current data (e.g. IP address) of an interface. The known data is used if the interfaces can't be
-    ///     read or the interface is not found.
+    ///     read, the interface is not found or it has no IPv4 address at the moment (e.g. DHCP after a reconnect).
     /// </summary>
     private static async Task<MDNSInterfaceInfo> GetCurrentInterface(MDNSInterfaceInfo networkInterface)
     {
         try
         {
-            return (await Task.Run(GetInterfaces)).FirstOrDefault(x => x.Id == networkInterface.Id) ?? networkInterface;
+            var currentInterface = (await Task.Run(GetInterfaces)).FirstOrDefault(x => x.Id == networkInterface.Id);
+
+            return currentInterface == null ||
+                   (currentInterface.IPv4Address == null && networkInterface.IPv4Address != null)
+                ? networkInterface
+                : currentInterface;
         }
         catch (Exception ex)
         {
