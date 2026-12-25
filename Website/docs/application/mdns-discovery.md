@@ -32,7 +32,7 @@ DNS-Based Service Discovery (DNS-SD, RFC 6763) describes services with standard 
 
 :::note
 
-Multiple inputs can be combined with a semicolon (`;`). The `.local.` suffix is optional; other domains are not accepted.
+Multiple inputs can be combined with a semicolon (`;`). The `.local.` suffix is optional; other domains are not accepted. The name of a service type can have up to 62 letters, digits, hyphens and underscores.
 
 With `*`, the tool queries `_services._dns-sd._udp.local.` and browses the returned types. It also probes common printer, scanner, web, file sharing and media types because some devices do not answer service type enumeration.
 
@@ -50,7 +50,7 @@ Discovery uses IPv4 (`224.0.0.251`) and IPv6 (`ff02::fb`) multicast on UDP port 
 
 A progress bar shows the elapsed duration while browsing (with **Until stopped** it runs until **Stop** is pressed). Errors (e.g. UDP port `5353` can't be used) and "canceled by user" (stopped before the duration expired) are shown below the input.
 
-Discovery stops when its duration expires or when **Stop** is pressed. With a duration it continues in the background when you switch to another tool. With **Until stopped** it is paused while another tool is shown and continues when you return; the results are kept (records that expired meanwhile are removed). The last results remain available for inspection and export. Starting again clears the previous results.
+Discovery stops when its duration expires or when **Stop** is pressed. With a duration it continues in the background when you switch to another tool. With **Until stopped** it is paused while another tool is shown and continues when you return; the results are kept, and services that no longer answer are removed. If the interface has another IP address when you return (e.g. another Wi-Fi), the results are cleared and a new browse is started. The last results remain available for inspection and export. Starting again clears the previous results.
 
 ### Result
 
@@ -98,8 +98,9 @@ The search box filters the records by name, type and value.
 
 | Action        | Description                                                                                                    |
 | ------------- | -------------------------------------------------------------------------------------------------------------- |
-| **Copy...**   | Copies the name, service type, hostname, port, IP addresses, TXT records or all details of the selected services (one per line, in the order shown). With **Raw DNS records**: the name, value or the whole record (name, type, class, TTL and value) |
-| **Export...** | Exports the results shown (all or the selected ones) to a file in the order shown, see [Export format](../faq/export-format.md). Services include the interface, full service name, SRV fields, addresses, TXT records and remaining PTR TTL; raw DNS records include the cache-flush flag and interface |
+| **Open in**   | Opens the service in another tool with its IP address (IPv4 if available), because `.local` names may not be resolvable via DNS there. The **Port Scanner** scans the port of a TCP service, the **Web Console** opens web services (`_http._tcp`, `_https._tcp`). Disabled until the IP address is known |
+| **Copy...**   | Copies the name, full name, service type, hostname, port, IP addresses, TXT records or all details of the selected services (one per line, in the order shown). With **Raw DNS records**: the name, value or the whole record (name, type, class, TTL and value) |
+| **Export...** | Exports the results shown (all, or the ones selected when the dialog was opened) to a file in the order shown, see [Export format](../faq/export-format.md). Services include the interface, full service name, SRV fields, addresses, TXT records and remaining PTR TTL; raw DNS records include the cache-flush flag and interface |
 
 ### Keyboard shortcuts
 
@@ -127,7 +128,7 @@ The selected interface is used, and the selected duration if none is entered. A 
 
 ### Service type profiles
 
-List of common service types to browse for. A service type profile can be entered by its name in the service type input (case-insensitive, also several and together with service types, e.g. `Printers; Scanners; _ssh._tcp`), so the name must be unique, must not contain `;` and must not be `*` or a service type (e.g. `_ipp._tcp`). The service types of a profile are separated by `;` (`*` and other profiles are not allowed). Several service type profiles can be selected and deleted at once (context menu or `Del`). Missing default profiles are added again on an update.
+List of common service types to browse for. A service type profile can be entered by its name in the service type input (case-insensitive, also several and together with service types, e.g. `Printers; Scanners; _ssh._tcp`), so the name must be unique, must not contain `;` and must not be `*` or a service type (e.g. `_ipp._tcp`). If a profile is renamed or deleted, its name is also changed in the input and history. The service types of a profile are separated by `;` (`*` and other profiles are not allowed). Several service type profiles can be selected and deleted at once (context menu or `Del`). Missing default profiles are added again on an update.
 
 **Type:** `List<NETworkManager.Models.Network.MDNSServiceTypeProfileInfo>`
 
@@ -157,7 +158,7 @@ You can also use the Hotkeys `F2` (`edit`) or `Del` (`delete`) on a selected ser
 - Devices must advertise the services themselves. This tool does not probe arbitrary ports or configure printers.
 - Discovery is limited to the selected local link and the `.local.` domain. VLANs, routed networks, VPNs, firewalls and Wi-Fi client isolation can prevent replies. A multicast reflector may make services from another link visible.
 - On the first browse, Windows Defender Firewall asks whether NETworkManager may receive traffic (the answers arrive on UDP port `5353`). Allow it for the network type of the interface (usually **Private networks**). If the prompt was canceled or the network type was not allowed, Windows adds a rule that blocks the answers: the browse sends its questions, but no services are found. Allow NETworkManager in **Windows Security > Firewall & network protection > Allow an app through firewall** (or remove the blocking inbound rule of NETworkManager in **Windows Defender Firewall with Advanced Security**, administrator rights required). Another application that exclusively owns UDP port `5353` can prevent the browser from starting.
-- If the interface disconnects, stop discovery, refresh the interface list and browse again.
+- If the interface disconnects or gets another IP address while browsing, stop discovery, refresh the interface list and browse again.
 - The browser caches up to 4096 records to remain responsive on busy networks; above, only the records of the browsed services are cached (up to 8192), so other traffic of the network can't hide them. The raw DNS records show up to 8192 rows (each TXT string is a row); above, the records of the browsed services are shown first. Packets larger than 9000 bytes (not allowed for mDNS) are ignored.
 - Questions are repeated with a growing interval (1 second, doubled up to 60 minutes), and cached records are refreshed before their TTL expires. Several questions are sent in one packet together with the services already found (known-answer suppression, RFC 6762; a long list continues in the next packets), so devices only answer with what is new and the load on the network stays low, also with `*`.
 - Advertised names and metadata are supplied by other devices and do not establish their identity. The tool displays metadata without executing TXT values or opening advertised URLs.

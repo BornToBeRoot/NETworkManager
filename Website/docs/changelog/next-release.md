@@ -59,6 +59,7 @@ Release date: **xx.xx.2026**
 **mDNS Discovery**
 
 - New design of the services and raw DNS records. **Expand all**, **Collapse all** and **Export...** are available in the actions menu (⋮) above the list. [f51e986](https://github.com/BornToBeRoot/NETworkManager/commit/f51e986e049dfeced7c53836052749544a137093)
+- **Open in** opens a service in another tool, e.g. a web server in the Web Console. **Copy** has the name as shown and the full name. [e0eaf7e](https://github.com/BornToBeRoot/NETworkManager/commit/e0eaf7edca47a5ab6b7da7f8dfeef8a997dc19a0) [8f300bd](https://github.com/BornToBeRoot/NETworkManager/commit/8f300bd9768b2e442da2090eba0121d294feb961)
 
 **SNTP Lookup**
 
@@ -144,6 +145,17 @@ Release date: **xx.xx.2026**
 - The list is sorted correctly by comment and IP address. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
 - If the `hosts` file has identical lines, the selected one is changed. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
 - Only 5 backups are kept (instead of 6), and other files with a similar name no longer prevent changes. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
+
+**mDNS Discovery**
+
+- Devices whose service type has more than 15 characters or an underscore are found, e.g. Android TVs (`_androidtvremote2._tcp`). [c0481a9](https://github.com/BornToBeRoot/NETworkManager/commit/c0481a94906afbc333ab0abac436f29e7a345c6a)
+- In a long browse, devices no longer disappear although they are online, and their hostname, port and IP addresses are back soon after an outage. [d3c6ab7](https://github.com/BornToBeRoot/NETworkManager/commit/d3c6ab74ba23c088569dca9f76f766417ee1121e) [183ff17](https://github.com/BornToBeRoot/NETworkManager/commit/183ff1749bd663cc2a785a10cb9e560a20320ae4)
+- A paused browse finds new devices and removes missing ones when it continues. [86bd939](https://github.com/BornToBeRoot/NETworkManager/commit/86bd93943276a0432324443703d3b0f2db1716a8)
+- The current IP address of the interface is used (e.g. after changing the Wi-Fi), also with the run command, which did nothing if the network was connected later. [08f1a3c](https://github.com/BornToBeRoot/NETworkManager/commit/08f1a3cbff416e23f844172530b63ae3e2f9e66b) [3c202ed](https://github.com/BornToBeRoot/NETworkManager/commit/3c202edb7f5d2638dbf372d0b4d38be32c333756)
+- **Stop** is no longer disabled by an invalid input. [302d930](https://github.com/BornToBeRoot/NETworkManager/commit/302d93075d401c870b92dc3548b93c7b052aa7b0)
+- Renamed and deleted service type profiles are updated in the input and the history. [240d92f](https://github.com/BornToBeRoot/NETworkManager/commit/240d92f5ccab0178850535c3f2add8007da92daf)
+- Selected services are exported even if they expire while the dialog is open. [9062285](https://github.com/BornToBeRoot/NETworkManager/commit/9062285b109ee21b735802ede508df301d19e3d6)
+- IP addresses are sorted by value. [26e0756](https://github.com/BornToBeRoot/NETworkManager/commit/26e0756af3237a693b582be2ba99cffcfd4e48ce)
 
 **IP Scanner**
 
