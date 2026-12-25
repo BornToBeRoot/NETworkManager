@@ -156,7 +156,7 @@ public class RDAPClient : SingletonBase<RDAPClient>
 
         // Try the next server only on network errors and timeouts. Any HTTP answer is authoritative for the query,
         // except from an HTTPS address that isn't listed by the registry, but derived from its HTTP address (see
-        // RDAPBootstrapService): something else can answer there.
+        // RDAPBootstrapService): another web server can answer there.
         foreach (var baseUrl in baseUrls)
         {
             try
@@ -170,7 +170,7 @@ public class RDAPClient : SingletonBase<RDAPClient>
                 return result;
             }
             catch (RDAPException ex) when (ex.Kind is RDAPErrorKind.Network or RDAPErrorKind.Timeout ||
-                                           IsDerivedFromHttp(baseUrl, baseUrls))
+                                           (IsDerivedFromHttp(baseUrl, baseUrls) && !ex.IsRDAPAnswer))
             {
                 Log.Warn($"RDAP request to {ex.RequestUrl} failed: {ex.Message}");
 
@@ -535,7 +535,7 @@ public class RDAPClient : SingletonBase<RDAPClient>
 
         // Some servers send an error object with HTTP 200.
         if (response.ErrorCode is >= 400)
-            throw CreateErrorException(response.ErrorCode.Value, response.Title, response, null, url);
+            throw CreateErrorException(response.ErrorCode.Value, response.Title, response, null, true, url);
 
         // Every member is optional, but an object without any of these contains no registration data (e.g. "{}").
         if (response.ObjectClassName == null && response.Handle == null && response.LdhName == null &&
@@ -570,11 +570,12 @@ public class RDAPClient : SingletonBase<RDAPClient>
         }
 
         return CreateErrorException((int)response.StatusCode, response.ReasonPhrase, error,
-            GetRetryAfter(response.Headers.RetryAfter), url);
+            GetRetryAfter(response.Headers.RetryAfter),
+            error?.ErrorCode != null || IsRDAPMediaType(response.Content.Headers.ContentType?.MediaType), url);
     }
 
     private static RDAPException CreateErrorException(int statusCode, string reason, RDAPResponse error,
-        TimeSpan? retryAfter, string url)
+        TimeSpan? retryAfter, bool isRDAPAnswer, string url)
     {
         var kind = (HttpStatusCode)statusCode switch
         {
@@ -590,6 +591,7 @@ public class RDAPClient : SingletonBase<RDAPClient>
         return new RDAPException(kind, $"{statusCode} {reason}")
         {
             StatusCode = statusCode,
+            IsRDAPAnswer = isRDAPAnswer,
             ErrorTitle = error?.Title,
             ErrorDescription = description is { Count: > 0 } ? string.Join(" ", description) : null,
             RetryAfter = retryAfter,

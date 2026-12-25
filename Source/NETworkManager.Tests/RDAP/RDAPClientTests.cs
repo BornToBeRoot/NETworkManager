@@ -280,11 +280,43 @@ public class RDAPClientTests
         }, cancellationToken: source.Token));
     }
 
+    [Theory]
+    [InlineData("""{ "errorCode": 404 }""", "application/json", 404, 404)]
+    [InlineData("", "application/rdap+json", 404, 404)]
+    [InlineData("""{ "errorCode": 429 }""", "application/rdap+json", 429, 429)]
+    [InlineData("""{ "errorCode": 404 }""", "application/rdap+json", 200, 404)]
+    public async Task Query_DoesNotRepeatAnAnsweredQueryOverHttp(string body, string mediaType, int status, int expected)
+    {
+        var requests = new List<string>();
+
+        var ex = await Assert.ThrowsAsync<RDAPException>(() => Query(url =>
+        {
+            requests.Add(url);
+
+            return url.StartsWith("https:")
+                ? new HttpResponseMessage((HttpStatusCode)status) { Content = new StringContent(body, Encoding.UTF8, mediaType) }
+                : new HttpResponseMessage { Content = new StringContent("<html>") };
+        }, ["https://192.0.2.1/", "http://192.0.2.1/"]));
+
+        Assert.Equal(expected, ex.StatusCode);
+        Assert.Equal(["https://192.0.2.1/domain/example.com"], requests);
+    }
+
+    [Fact]
+    public async Task Query_FallsBackToTheListedHttpAddressIfAnotherWebServerAnswers()
+    {
+        var (result, _) = await Query(url => url.StartsWith("https:")
+            ? new HttpResponseMessage(HttpStatusCode.NotFound) { Content = new StringContent("<html>", Encoding.UTF8, "text/html") }
+            : Json(Domain), ["https://192.0.2.1/", "http://192.0.2.1/"]);
+
+        Assert.Equal("http://192.0.2.1/domain/example.com", result.RequestUrl);
+    }
+
     [Fact]
     public async Task Query_KeepsTheAnswerIfTheListedHttpAddressIsNotReachable()
     {
         var ex = await Assert.ThrowsAsync<RDAPException>(() => Query(url => url.StartsWith("https:")
-            ? Json("{}", HttpStatusCode.NotFound)
+            ? new HttpResponseMessage(HttpStatusCode.NotFound)
             : throw new HttpRequestException("x"), ["https://192.0.2.1/", "http://192.0.2.1/"]));
 
         Assert.Equal(RDAPErrorKind.NotFound, ex.Kind);

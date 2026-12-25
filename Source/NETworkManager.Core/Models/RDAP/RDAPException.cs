@@ -105,6 +105,11 @@ public class RDAPException : Exception
     public int? StatusCode { get; init; }
 
     /// <summary>
+    ///     True if the error was sent by an RDAP server, false if another web server may have answered.
+    /// </summary>
+    public bool IsRDAPAnswer { get; init; }
+
+    /// <summary>
     ///     Title of the RDAP error response, if the server sent one.
     /// </summary>
     public string ErrorTitle { get; init; }
