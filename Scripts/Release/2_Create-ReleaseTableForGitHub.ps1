@@ -17,7 +17,7 @@ $RepoUrl = "https://github.com/BornToBeRoot/NETworkManager"
 $SumFiles = @(Get-ChildItem -Path $Path -File -Filter "NETworkManager_*_SHA256SUMS")
 
 if ($SumFiles.Count -ne 1) {
-    Write-Error "Expected one SHA256SUMS file in $Path, found: $($SumFiles.Count) (run Create-SHA256SUMS.ps1 first)"
+    Write-Error "Expected one SHA256SUMS file in $Path, found: $($SumFiles.Count) (run 1_Create-SHA256SUMS.ps1 first)"
     return
 }
 

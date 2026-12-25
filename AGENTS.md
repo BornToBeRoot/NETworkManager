@@ -33,8 +33,10 @@ Source/                           # Solution NETworkManager.sln (6 projects; ref
 ├── NETworkManager.Tests/         # xUnit tests (run by AppVeyor)
 └── 3rdparty/Dragablz/            # Dragablz (MIT), stripped to what we use, modified (README.md / CHANGELOG.md)
 Website/                          # Docusaurus website: docs/application (tools), docs/settings, docs/faq, docs/changelog, docs/img
-Scripts/                          # PowerShell scripts: update lists (OUI, ports, WHOIS servers, public suffixes, world map),
-                                  # Lucide icons, release table / SHA256SUMS, PNG optimization, pre-build
+Scripts/                          # PowerShell scripts (PreBuildEventCommandLine.ps1: pre-build event of the application)
+├── Maintenance/                  #   update lists (OUI, ports, WHOIS servers, public suffixes, world map), Lucide icons,
+│                                 #   flags, PNG optimization
+└── Release/                      #   steps of a release in this order: SHA256SUMS, release table, Chocolatey package
 Tests/Environments/               # Test environments for manual testing (SNMP, Active Directory)
 .claude/skills/feature-review/    # Review skill + the app's conventions (references/conventions.md, dashboard.md)
 ```
@@ -95,7 +97,7 @@ website changes also need `Build Website`), Transifex (`transifex.yml`: syncs th
   reuse existing strings. Translations come from [Transifex](https://app.transifex.com/BornToBeRoot/NETworkManager/dashboard/).
 - **Icons**: Lucide only - `{icons:Lucide Kind=Router}` (`xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"`),
   usually as `Visual` of a `VisualBrush` (opacity mask of a 16 × 16 `Rectangle`, fill `MahApps.Brushes.Gray3`), in C#
-  `new LucideIcon { Kind = LucideIconKind.Router }`. A new icon: add it to `$Icons` in `Scripts/Create-LucideIcons.ps1` and
+  `new LucideIcon { Kind = LucideIconKind.Router }`. A new icon: add it to `$Icons` in `Scripts/Maintenance/Create-LucideIcons.ps1` and
   run the script (don't edit `LucideIcons.cs`).
 - **XAML prefixes**: one prefix per namespace - `icons` (`NETworkManager.Controls` of `NETworkManager.UI`: Lucide and
   the shared controls), `internalControls` (controls of the application), `profileViews` (`NETworkManager.Profiles` of
@@ -104,7 +106,7 @@ website changes also need `Build Website`), Transifex (`transifex.yml`: syncs th
   entry in `LibraryManager` and in the README; embedded single files keep their license header (e.g. `AirspacePanel.cs`).
   `Source/3rdparty/Dragablz`: change only when needed, keep changes small, don't reformat, add an entry to its `CHANGELOG.md`.
 - **Generated lists** (OUI, ports, WHOIS servers, public suffixes, world map, Lucide icons) are updated with the scripts
-  in `Scripts/`, not by hand.
+  in `Scripts/Maintenance/`, not by hand.
 - **Tests**: xUnit in `Source/NETworkManager.Tests/<Area>/<Class>Tests.cs`. Put testable logic (parsing, mapping,
   decisions) in small public static methods in `NETworkManager.Core` (no `InternalsVisibleTo`), also the logic of the
   controls in `NETworkManager.UI` (e.g. `InputConverter`).
