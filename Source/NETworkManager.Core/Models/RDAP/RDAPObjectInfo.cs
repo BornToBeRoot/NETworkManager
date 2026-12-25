@@ -4,21 +4,20 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 using NETworkManager.Localization.Resources;
-using NETworkManager.Models.RDAP;
 
-namespace NETworkManager.ViewModels;
+namespace NETworkManager.Models.RDAP;
 
 /// <summary>
-///     Display model of an RDAP response (registry or registrar) for the RDAP view and the text export.
+///     Values of an RDAP response (registry or registrar) as shown in the RDAP view and in the text export.
 /// </summary>
-public class RDAPObjectViewModel
+public class RDAPObjectInfo
 {
     /// <summary>
-    ///     Creates the display model of an RDAP result.
+    ///     Creates the values of an RDAP result.
     /// </summary>
     /// <param name="result">RDAP result.</param>
     /// <param name="title">Title of the result (e.g. "Registry").</param>
-    public RDAPObjectViewModel(RDAPResult result, string title)
+    public RDAPObjectInfo(RDAPResult result, string title)
     {
         Title = title;
         RequestUrl = result.RequestUrl;

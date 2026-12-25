@@ -1,0 +1,67 @@
+using System;
+using NETworkManager.Models.RDAP;
+using Newtonsoft.Json;
+using Xunit;
+
+namespace NETworkManager.Tests.RDAP;
+
+public class RDAPObjectInfoTests
+{
+    private static RDAPObjectInfo Create(string json, string title = null)
+    {
+        return new RDAPObjectInfo(new RDAPResult
+        {
+            RequestUrl = "https://rdap.example/x",
+            Response = JsonConvert.DeserializeObject<RDAPResponse>(json,
+                new JsonSerializerSettings { Converters = [new RDAPStringListConverter()] })
+        }, title);
+    }
+
+    private static string[] Lines(string text) =>
+        text.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
+
+    [Fact]
+    public void ToText_ContainsAllSections()
+    {
+        var text = Create("""
+            {
+              "objectClassName": "domain", "handle": "H-1", "ldhName": "EXAMPLE.COM.", "status": ["active", "locked"],
+              "secureDNS": { "delegationSigned": true, "dsData": [{ "keyTag": 1, "algorithm": 13, "digestType": 2, "digest": "AB" }] },
+              "events": [{ "eventAction": "registration", "eventDate": "not a date", "eventActor": "X" }],
+              "nameservers": [{ "ldhName": "ns1.example.com", "ipAddresses": { "v4": ["192.0.2.1"], "v6": ["2001:db8::1"] } }],
+              "entities": [{ "handle": "C-1", "roles": ["registrant"], "vcardArray": ["vcard", [
+                ["fn", {}, "text", "Jane"], ["org", {}, "text", "Example Inc."], ["email", {}, "text", "jane@example.com"],
+                ["tel", { "type": "fax" }, "uri", "tel:+1.2"], ["adr", { "label": "Street 1\nCity" }, "text", ""]]] }],
+              "notices": [{ "title": "Terms", "description": ["Text"], "links": [{ "href": "https://example.com/tos" }] }]
+            }
+            """, "Registry").ToText();
+
+        Assert.Equal(
+        [
+            "# Registry", "Server: https://rdap.example/x", "Object class: domain", "Handle: H-1", "Domain: EXAMPLE.COM",
+            "Status: active, locked", "Delegation signed: Yes",
+            "## Events", "registration: not a date (X)",
+            "## Nameservers", "ns1.example.com (192.0.2.1, 2001:db8::1)",
+            "## DNSSEC", "Key tag: 1, Algorithm: 13, Digest type: 2, Digest: AB",
+            "## Contacts", "Roles: registrant", "Handle: C-1", "Name: Jane", "Organization: Example Inc.",
+            "Email: jane@example.com", "Phone: +1.2 (Fax)", "Address: Street 1; City",
+            "## Notices", "Terms", "Text", "https://example.com/tos"
+        ], Lines(text));
+    }
+
+    [Fact]
+    public void ToText_ContainsNetworksAndASNumbersOfAnEntity()
+    {
+        var text = Create("""
+            {
+              "objectClassName": "entity", "handle": "ORG-1",
+              "networks": [{ "handle": "NET-1", "name": "EXAMPLE", "country": "US", "startAddress": "192.0.2.0", "endAddress": "192.0.2.255",
+                             "cidr0_cidrs": [{ "v4prefix": "192.0.2.0", "length": 24 }] }],
+              "autnums": [{ "handle": "AS64496", "name": "EX", "startAutnum": 64496, "endAutnum": 64496 }]
+            }
+            """).ToText();
+
+        Assert.Contains("192.0.2.0/24 EXAMPLE (NET-1, US)", Lines(text));
+        Assert.Contains("AS64496 EX", Lines(text));
+    }
+}

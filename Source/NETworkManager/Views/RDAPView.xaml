@@ -8,6 +8,7 @@
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
+             xmlns:rdap="clr-namespace:NETworkManager.Models.RDAP;assembly=NETworkManager.Core"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
              xmlns:system="clr-namespace:System;assembly=mscorlib"
@@ -217,14 +218,14 @@
         <Style x:Key="RDAPWrapColumnStyle" TargetType="{x:Type TextBlock}">
             <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
-        <DataTemplate x:Key="RDAPObjectTemplate" DataType="{x:Type viewModels:RDAPObjectViewModel}">
+        <DataTemplate x:Key="RDAPObjectTemplate" DataType="{x:Type rdap:RDAPObjectInfo}">
             <StackPanel Margin="0,0,0,20">
                 <TextBlock Text="{Binding Title}" Style="{StaticResource HeaderTextBlock}"
                            Visibility="{Binding Title, Converter={StaticResource StringIsNotNullOrEmptyToVisibilityCollapsedConverter}}" />
                 <!-- Details -->
                 <ItemsControl ItemsSource="{Binding Details}" Grid.IsSharedSizeScope="True">
                     <ItemsControl.ItemTemplate>
-                        <DataTemplate DataType="{x:Type viewModels:RDAPDetailItem}">
+                        <DataTemplate DataType="{x:Type rdap:RDAPDetailItem}">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" SharedSizeGroup="RDAPDetailName" />
@@ -440,7 +441,7 @@
                     <TextBlock Text="{x:Static localization:Strings.Notices}" Style="{StaticResource RDAPSectionTextBlock}" />
                     <ItemsControl ItemsSource="{Binding Notices}">
                         <ItemsControl.ItemTemplate>
-                            <DataTemplate DataType="{x:Type viewModels:RDAPNoticeItem}">
+                            <DataTemplate DataType="{x:Type rdap:RDAPNoticeItem}">
                                 <StackPanel Margin="0,0,0,10">
                                     <TextBlock Text="{Binding Title}" Style="{StaticResource BoldTextBlock}"
                                                TextWrapping="Wrap" />
@@ -450,7 +451,7 @@
                                              ContextMenu="{StaticResource CopyContextMenu}" />
                                     <ItemsControl ItemsSource="{Binding Links}">
                                         <ItemsControl.ItemTemplate>
-                                            <DataTemplate DataType="{x:Type viewModels:RDAPLinkItem}">
+                                            <DataTemplate DataType="{x:Type rdap:RDAPLinkItem}">
                                                 <TextBlock Style="{StaticResource DefaultTextBlock}"
                                                            HorizontalAlignment="Left" TextWrapping="Wrap">
                                                     <Hyperlink

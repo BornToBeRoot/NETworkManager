@@ -111,7 +111,7 @@ public class RDAPViewModel : ViewModelBase
         }
     }
 
-    public List<RDAPObjectViewModel> Results
+    public List<RDAPObjectInfo> Results
     {
         get;
         private set
@@ -284,7 +284,7 @@ public class RDAPViewModel : ViewModelBase
     }
 
     /// <summary>
-    ///     Opens a link of a notice (e.g. terms of service). Only URLs validated by <see cref="RDAPObjectViewModel" />
+    ///     Opens a link of a notice (e.g. terms of service). Only URLs validated by <see cref="RDAPObjectInfo" />
     ///     are passed to this command.
     /// </summary>
     public ICommand OpenUrlCommand => new RelayCommand(OpenUrlAction);
@@ -341,14 +341,14 @@ public class RDAPViewModel : ViewModelBase
                 TimeSpan.FromSeconds(SettingsManager.Current.RDAP_Timeout),
                 SettingsManager.Current.RDAP_FollowReferral, _cancellationTokenSource.Token);
 
-            List<RDAPObjectViewModel> results =
+            List<RDAPObjectInfo> results =
             [
                 // The "Result" header is already shown. Titles are only needed to tell registry and registrar apart.
                 new(_result, _result.Referral == null ? null : Strings.Registry)
             ];
 
             if (_result.Referral != null)
-                results.Add(new RDAPObjectViewModel(_result.Referral, Strings.Registrar));
+                results.Add(new RDAPObjectInfo(_result.Referral, Strings.Registrar));
 
             Results = results;
             RawJSON = string.Join(Environment.NewLine + Environment.NewLine,
