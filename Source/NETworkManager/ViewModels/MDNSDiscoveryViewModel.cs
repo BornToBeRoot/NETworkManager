@@ -1045,7 +1045,13 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
 
         FillIn(request);
 
-        await (_browseTask = Browse());
+        _browseTask = Browse();
+
+        // Another tool was selected while the interfaces were loaded: a browse until stopped is paused right away
+        if (!_isViewVisible)
+            OnViewHide();
+
+        await _browseTask;
     }
 
     /// <summary>
