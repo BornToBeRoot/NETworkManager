@@ -225,20 +225,21 @@ public partial class App
     }
 
     /// <summary>
-    /// Handles the session ending event by canceling the session termination and initiating application shutdown.
+    /// Handles the session ending event (log off, shutdown or a setup that closes the application to update it) by
+    /// saving the settings and profiles.
     /// </summary>
-    /// <remarks>This method overrides the default session ending behavior to prevent the session from ending
-    /// automatically. Instead, it cancels the session termination and shuts down the application gracefully. Use this
-    /// override to implement custom shutdown logic when the user logs off or shuts down the system.</remarks>
-    /// <param name="e">The event data for the session ending event. Provides information about the session ending request and allows
-    /// cancellation of the event.</param>
+    /// <remarks>The session ending is not canceled: a setup would treat it as a refusal to close and require a restart
+    /// of Windows. WPF shuts down the application afterwards, but Windows may end the process before
+    /// <see cref="Application_Exit" /> is called, so everything is saved here.</remarks>
+    /// <param name="e">The event data for the session ending event.</param>
     protected override void OnSessionEnding(SessionEndingCancelEventArgs e)
     {
         base.OnSessionEnding(e);
 
-        e.Cancel = true;
+        if (_closeWithoutSaving || CommandLineManager.Current.Help)
+            return;
 
-        Shutdown();
+        Save();
     }
 
     /// <summary>
