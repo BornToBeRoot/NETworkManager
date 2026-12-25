@@ -49,6 +49,9 @@ public class MDNSDiscoveryTests
     [InlineData("_foo1._udp.local", "_foo1._udp.local.")]
     [InlineData("_1a-2._tcp", "_1a-2._tcp.local.")]
     [InlineData("_a._udp", "_a._udp.local.")]
+    // Not allowed by RFC 6335 (more than 15 characters, underscore), but advertised by devices
+    [InlineData("_androidtvremote2._tcp", "_androidtvremote2._tcp.local.")]
+    [InlineData("_nvstream_dbd._tcp", "_nvstream_dbd._tcp.local.")]
     public void NormalizesLocalServiceTypes(string input, string expected)
     {
         Assert.True(MDNSServiceType.TryNormalize(input, out var type));
@@ -61,13 +64,10 @@ public class MDNSDiscoveryTests
     [InlineData("_ipp._tcp.example.com")]
     [InlineData("ipp._tcp")]
     [InlineData("_ipp._sctp")]
-    [InlineData("_123._tcp")]
-    [InlineData("_-ipp._tcp")]
-    [InlineData("_ip--p._tcp")]
-    [InlineData("_ipp-._tcp")]
-    [InlineData("_1-2._tcp")]
+    [InlineData("_._tcp")]
+    [InlineData("_i pp._tcp")]
     [InlineData("_ipp._tcp.local.local")]
-    [InlineData("_1234567890123456._tcp")]
+    [InlineData("_123456789012345678901234567890123456789012345678901234567890123._tcp")] // Label of 64 bytes
     [InlineData("_http._tcp;_ipp._tcp")]
     [InlineData("_Kerberos._tcp")] // Kelvin sign, not "k"
     public void RejectsInvalidAndNonLocalServiceTypes(string input) =>
@@ -762,6 +762,19 @@ public class MDNSDiscoveryTests
         Assert.Equal(owners.OrderBy(DNSNameComparer.ToLower, StringComparer.Ordinal), owners); // key: lowercase name
         Assert.Equal(Enumerable.Range(0, 3000).Select(i => i.ToString()),
             rows.Where(x => x.Name == "A._airplay._tcp.local.").Select(x => x.Id.Split('|')[^1]));
+    }
+
+    [Fact]
+    public void AllServiceTypesIncludeNamesNotAllowedByRFC6335()
+    {
+        const string type = "_androidtvremote2._tcp.local.";
+
+        var cache = new MDNSServiceCache("*", "Ethernet");
+        cache.ProcessResponse(Packet(new Record(MDNSServiceType.Enumeration, 12, Name(type)),
+            new Record(type, 12, Name("TV." + type))), Now);
+
+        Assert.Contains((type, (ushort)12), cache.GetQuestions(Now));
+        Assert.Equal("TV", Assert.Single(cache.GetServices(Now)).Name);
     }
 
     [Fact]

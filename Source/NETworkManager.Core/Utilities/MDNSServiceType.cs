@@ -21,7 +21,7 @@ public static class MDNSServiceType
         if (value == null || value.Length > 90)
             return false;
 
-        // RFC 6335 service name: 1–15 letters/digits/hyphens, at least one letter, no consecutive hyphens.
+        // Not only RFC 6335 service names (at most 15 characters, no underscore), devices also advertise others
         if (!RegexHelper.MDNSServiceTypeRegex().IsMatch(value))
             return false;
 

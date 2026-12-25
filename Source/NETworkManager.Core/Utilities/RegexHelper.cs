@@ -286,12 +286,12 @@ public static partial class RegexHelper
 
     /// <summary>
     ///     Provides a compiled regular expression that matches a DNS-SD service type in lowercase, with an optional
-    ///     ".local" (without the final dot), e.g. "_ipp._tcp" or "_pdl-datastream._tcp.local". The service name is an
-    ///     RFC 6335 service name: 1 - 15 letters, digits and hyphens, at least one letter, no hyphen at the start / end
-    ///     and no consecutive hyphens.
+    ///     ".local" (without the final dot), e.g. "_ipp._tcp" or "_androidtvremote2._tcp.local". The service name can have
+    ///     up to 62 letters, digits, hyphens and underscores (one DNS label with the leading underscore): devices also
+    ///     use names that are not allowed by RFC 6335 (at most 15 characters, no underscore).
     /// </summary>
     /// <returns>A <see cref="Regex"/> instance that matches local DNS-SD service types.</returns>
-    [GeneratedRegex(@"^_(?=[a-z0-9-]*[a-z])(?![a-z0-9-]*--)[a-z0-9](?:[a-z0-9-]{0,13}[a-z0-9])?\._(?:tcp|udp)(?:\.local)?$",
+    [GeneratedRegex(@"^_[a-z0-9_-]{1,62}\._(?:tcp|udp)(?:\.local)?$",
         RegexOptions.CultureInvariant)]
     public static partial Regex MDNSServiceTypeRegex();
 
