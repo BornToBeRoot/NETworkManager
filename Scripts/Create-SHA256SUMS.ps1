@@ -12,24 +12,25 @@ if (-not (Test-Path -Path $Path -PathType Container)) {
     return
 }
 
-# Get current date as version
-$Now = Get-Date
-$Version = "$($Now.Year).$($Now.Month).$($Now.Day).0"
-
-# Create SHA256 file hashes
-foreach ($Hash in Get-ChildItem -Path $Path | Where-Object { $_.Name.StartsWith("NETworkManager_") -and ($_.Name.EndsWith(".zip") -or $_.Name.EndsWith(".msi")) } | Sort-Object -Descending | Get-FileHash) {
-    "$($Hash.Hash)  $([System.IO.Path]::GetFileName($Hash.Path))" | Out-File -FilePath "$Path\NETworkManager_$($Version)_SHA256SUMS" -Encoding utf8 -Append
-}
-
-$SumFile = Join-Path $Path "NETworkManager_$($Version)_SHA256SUMS"
-
-if (Test-Path $SumFile) { 
-    Remove-Item $SumFile 
-}
-
-Get-ChildItem -Path $Path | 
+$Files = Get-ChildItem -Path $Path -File |
 Where-Object { $_.Name.StartsWith("NETworkManager_") -and ($_.Name.EndsWith(".zip") -or $_.Name.EndsWith(".msi")) } |
-Sort-Object -Descending |
+Sort-Object -Descending
+
+# Get the version from the file names (NETworkManager_<version>_...), it is the version of the tag
+$Versions = @($Files | ForEach-Object { ($_.Name -split "_")[1] } | Select-Object -Unique)
+
+if ($Versions.Count -ne 1) {
+    Write-Error "Expected the files of one version in $Path, found: $(if ($Versions.Count -eq 0) { "none" } else { $Versions -join ", " })"
+    return
+}
+
+$SumFile = Join-Path $Path "NETworkManager_$($Versions[0])_SHA256SUMS"
+
+if (Test-Path $SumFile) {
+    Remove-Item $SumFile
+}
+
+$Files |
 Get-FileHash -Algorithm SHA256 |
 ForEach-Object {
     # Format: <hash><two spaces><filename> + LF ending

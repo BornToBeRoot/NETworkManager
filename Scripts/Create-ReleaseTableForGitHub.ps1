@@ -14,16 +14,17 @@ if (-not (Test-Path -Path $Path -PathType Container)) {
 
 $RepoUrl = "https://github.com/BornToBeRoot/NETworkManager"
 
-# Get current date as version
-$Now = Get-Date
-$Version = "$($Now.Year).$($Now.Month).$($Now.Day).0"
+$SumFiles = @(Get-ChildItem -Path $Path -File -Filter "NETworkManager_*_SHA256SUMS")
 
-$SumFile = Join-Path $Path "NETworkManager_$($Version)_SHA256SUMS"
-
-if (-not (Test-Path $SumFile)) {
-    Write-Error "SHA256SUMS file not found: $SumFile (run Create-SHA256SUMS.ps1 first)"
+if ($SumFiles.Count -ne 1) {
+    Write-Error "Expected one SHA256SUMS file in $Path, found: $($SumFiles.Count) (run Create-SHA256SUMS.ps1 first)"
     return
 }
+
+$SumFile = $SumFiles[0].FullName
+
+# Get the version from the file name (NETworkManager_<version>_SHA256SUMS), it is the version of the tag
+$Version = ($SumFiles[0].Name -split "_")[1]
 
 Write-Output "| File | Checksum [SHA256] |"
 Write-Output "|---|---|"
