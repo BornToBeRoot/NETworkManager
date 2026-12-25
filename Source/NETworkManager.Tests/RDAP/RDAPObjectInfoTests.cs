@@ -181,12 +181,13 @@ public class RDAPObjectInfoTests
         var nameservers = Create("""
             { "objectClassName": "domain", "nameservers": [
               { "ldhName": "ns1.xn--bcher-kva.example.", "unicodeName": "ns1.bücher.example", "ipAddresses": { "v6": ["2001:db8::1"] } },
-              { "ipAddresses": { "v4": ["192.0.2.1"] } }, {}] }
+              { "ipAddresses": { "v4": ["192.0.2.1"] } }, {}, { "ldhName": " " }] }
             """).Nameservers;
 
         Assert.Equal("ns1.xn--bcher-kva.example", nameservers[0].OpenInTarget.Hostname);
         Assert.Equal("2001:db8::1", nameservers[0].OpenInTarget.IPAddress);
         Assert.Equal("192.0.2.1", nameservers[1].OpenInTarget.IPAddress);
         Assert.Null(nameservers[2].OpenInTarget);
+        Assert.Null(nameservers[3].OpenInTarget);
     }
 }

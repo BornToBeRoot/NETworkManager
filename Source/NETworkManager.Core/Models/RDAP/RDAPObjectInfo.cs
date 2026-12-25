@@ -250,7 +250,7 @@ public class RDAPObjectInfo
         var ipAddress = (nameserver.IPAddresses?.V4 ?? []).Concat(nameserver.IPAddresses?.V6 ?? []).FirstOrDefault();
         var hostname = (nameserver.LdhName ?? nameserver.UnicodeName)?.TrimEnd('.');
 
-        return string.IsNullOrEmpty(hostname)
+        return string.IsNullOrWhiteSpace(hostname)
             ? OpenInTarget.FromHost(ipAddress)
             : OpenInTarget.FromHost(hostname) with { IPAddress = ipAddress };
     }
