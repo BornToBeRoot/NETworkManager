@@ -629,22 +629,12 @@
                        Style="{StaticResource HeaderTextBlock}"
                        Text="{x:Static localization:Strings.Result}"
                        Margin="0" />
-            <StackPanel icons:ResultHeaderPanel.Slot="Summary"
-                        Orientation="Horizontal"
-                        VerticalAlignment="Center"
-                        Visibility="{Binding IsResultVisible, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
-                <TextBlock Style="{StaticResource DefaultTextBlock}"
-                           FontFamily="{StaticResource Fonts.Family.Mono}"
-                           Foreground="{DynamicResource MahApps.Brushes.Gray5}"
-                           Text="{Binding ResultQuery.Value}" />
-                <TextBlock Text="·"
-                           Style="{StaticResource DefaultTextBlock}"
-                           Foreground="{DynamicResource MahApps.Brushes.Gray5}"
-                           Margin="6,0,6,0" />
-                <TextBlock Style="{StaticResource DefaultTextBlock}"
-                           Foreground="{DynamicResource MahApps.Brushes.Gray5}"
-                           Text="{Binding ResultQuery.Type, Converter={StaticResource RDAPQueryTypeToStringConverter}}" />
-            </StackPanel>
+            <!-- One text block: the fonts have different line heights, runs share the baseline -->
+            <TextBlock icons:ResultHeaderPanel.Slot="Summary"
+                       Style="{StaticResource DefaultTextBlock}"
+                       Foreground="{DynamicResource MahApps.Brushes.Gray5}"
+                       VerticalAlignment="Center"
+                       Visibility="{Binding IsResultVisible, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"><Run FontFamily="{StaticResource Fonts.Family.Mono}" Text="{Binding ResultQuery.Value, Mode=OneWay}" /><Run Text="  ·  " /><Run Text="{Binding ResultQuery.Type, Mode=OneWay, Converter={StaticResource RDAPQueryTypeToStringConverter}}" /></TextBlock>
             <internalControls:RefreshStatusControl icons:ResultHeaderPanel.Slot="Fill"
                                                    HorizontalAlignment="Right"
                                                    LastRefreshTime="{Binding LastQueryTime}"
