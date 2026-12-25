@@ -37,6 +37,8 @@ public class PortRangeHelperTests
     [InlineData("0", false)]
     [InlineData("1024-1", false)]
     [InlineData("1-2-3", false)]
+    [InlineData("80 81", false)]
+    [InlineData("1-10 24", false)]
     [InlineData("", false)]
     [InlineData("Webserver", false)]
     public void IsValidPortOrPortRange(string value, bool isValid)

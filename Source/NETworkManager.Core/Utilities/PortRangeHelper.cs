@@ -28,13 +28,13 @@ public static class PortRangeHelper
     }
 
     /// <summary>
-    ///     Checks if the value is a port (e.g. "80") or a port range (e.g. "1-1024"), spaces are ignored.
+    ///     Checks if the value is a port (e.g. "80") or a port range (e.g. "1-1024"). Spaces around a port are ignored, but not in it (e.g. "80 81").
     /// </summary>
     /// <param name="value">Value to check.</param>
     /// <returns>True if it is a valid port or port range.</returns>
     public static bool IsValidPortOrPortRange(string value)
     {
-        var parts = value.Replace(" ", "").Split('-');
+        var parts = value.Split('-');
 
         return parts.Length switch
         {
