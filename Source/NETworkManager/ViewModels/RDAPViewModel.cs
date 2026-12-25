@@ -325,6 +325,95 @@ public class RDAPViewModel : ViewModelBase
     }
 
     /// <summary>
+    ///     Selected rows of the table whose context menu is open, in the order shown (set by the view).
+    /// </summary>
+    public IReadOnlyList<object> SelectedRows
+    {
+        get;
+        set
+        {
+            field = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(SelectedNameserver));
+        }
+    } = [];
+
+    /// <summary>
+    ///     First selected nameserver ("Open in" menu), null for the other tables.
+    /// </summary>
+    public RDAPNameserverItem SelectedNameserver => SelectedRows.FirstOrDefault() as RDAPNameserverItem;
+
+    /// <summary>
+    ///     Gets the command to copy a value of all selected rows (one per line). Parameter: name of the value.
+    /// </summary>
+    public ICommand CopySelectedRowsCommand => new RelayCommand(CopySelectedRowsAction);
+
+    private void CopySelectedRowsAction(object parameter)
+    {
+        ClipboardHelper.SetClipboard(string.Join(Environment.NewLine,
+            SelectedRows.Select(x => GetRowValue(x, (string)parameter))));
+    }
+
+    private static string GetRowValue(object row, string name)
+    {
+        object value = row switch
+        {
+            RDAPEventItem x => name switch
+            {
+                nameof(x.Action) => x.Action,
+                nameof(x.Date) => x.Date,
+                _ => x.Actor
+            },
+            RDAPNameserverItem x => name == nameof(x.Name) ? x.Name : x.IPAddresses,
+            RDAPDSDataItem x => name switch
+            {
+                nameof(x.KeyTag) => x.KeyTag,
+                nameof(x.Algorithm) => x.Algorithm,
+                nameof(x.DigestType) => x.DigestType,
+                _ => x.Digest
+            },
+            RDAPKeyDataItem x => name switch
+            {
+                nameof(x.Flags) => x.Flags,
+                nameof(x.Protocol) => x.Protocol,
+                nameof(x.Algorithm) => x.Algorithm,
+                _ => x.PublicKey
+            },
+            RDAPNetworkItem x => GetRangeValue(name, x.Handle, x.Name, x.Range, x.Country),
+            RDAPAutnumItem x => GetRangeValue(name, x.Handle, x.Name, x.Range, x.Country),
+            RDAPContactItem x => name switch
+            {
+                nameof(x.Roles) => x.Roles,
+                nameof(x.Name) => x.Name,
+                nameof(x.Organization) => x.Organization,
+                nameof(x.Email) => x.Email,
+                nameof(x.Handle) => x.Handle,
+                nameof(x.JobTitle) => x.JobTitle,
+                nameof(x.Phone) => x.Phone,
+                nameof(x.Address) => x.Address,
+                nameof(x.Website) => x.Website,
+                nameof(x.PublicIds) => x.PublicIds,
+                nameof(x.Status) => x.Status,
+                _ => x.Remarks
+            },
+            _ => null
+        };
+
+        return value?.ToString();
+    }
+
+    private static string GetRangeValue(string name, string handle, string rangeName, string range, string country)
+    {
+        return name switch
+        {
+            nameof(RDAPNetworkItem.Handle) => handle,
+            nameof(RDAPNetworkItem.Name) => rangeName,
+            nameof(RDAPNetworkItem.Range) => range,
+            _ => country
+        };
+    }
+
+    /// <summary>
     ///     Gets the command to show the details of all contacts.
     /// </summary>
     public ICommand ExpandAllCommand => new RelayCommand(_ => SetIsExpanded(true), _ => HasContacts);

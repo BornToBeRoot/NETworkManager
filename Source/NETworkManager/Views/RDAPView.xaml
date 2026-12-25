@@ -12,7 +12,6 @@
              xmlns:rdap="clr-namespace:NETworkManager.Models.RDAP;assembly=NETworkManager.Core"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
-             xmlns:system="clr-namespace:System;assembly=mscorlib"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:RDAPViewModel}"
              Loaded="UserControl_OnLoaded">
     <UserControl.Resources>
@@ -23,423 +22,431 @@
         <converters:RDAPQueryTypeToStringConverter x:Key="RDAPQueryTypeToStringConverter" />
         <converters:RDAPQueryTypeToWatermarkConverter x:Key="RDAPQueryTypeToWatermarkConverter" />
         <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />
-        <!-- Bound via the proxy, since the data context of a grid row is the item -->
-        <ContextMenu x:Key="RDAPExportContextMenu" MinWidth="150">
-            <MenuItem Header="{x:Static localization:Strings.ExportDots}"
-                      Command="{Binding Data.ExportCommand, Source={StaticResource BindingProxy}}">
-                <MenuItem.Icon>
-                    <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
-                        <Rectangle.OpacityMask>
-                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=FileOutput}" />
-                        </Rectangle.OpacityMask>
-                    </Rectangle>
-                </MenuItem.Icon>
-            </MenuItem>
-        </ContextMenu>
-        <!-- Copy of a single value, hidden if the value is empty -->
-        <Style x:Key="RDAPCopyMenuItem" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource CopyMenuItem}"
-               x:Shared="False">
-            <Style.Triggers>
-                <Trigger Property="CommandParameter" Value="{x:Null}">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                </Trigger>
-                <Trigger Property="CommandParameter" Value="{x:Static system:String.Empty}">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-        <ContextMenu x:Key="RDAPEventsContextMenu" MinWidth="150">
-            <MenuItem Header="{x:Static localization:Strings.CopyDots}" Style="{StaticResource CopyMenuItem}">
-                <MenuItem Header="{x:Static localization:Strings.Action}"
-                          Command="{Binding Data.CopyDataToClipboardCommand, Source={StaticResource BindingProxy}}"
-                          CommandParameter="{Binding Action}" Style="{StaticResource RDAPCopyMenuItem}" />
-                <MenuItem Header="{x:Static localization:Strings.Date}"
-                          Command="{Binding Data.CopyDataToClipboardCommand, Source={StaticResource BindingProxy}}"
-                          CommandParameter="{Binding Date}" Style="{StaticResource RDAPCopyMenuItem}" />
-                <MenuItem Header="{x:Static localization:Strings.Actor}"
-                          Command="{Binding Data.CopyDataToClipboardCommand, Source={StaticResource BindingProxy}}"
-                          CommandParameter="{Binding Actor}" Style="{StaticResource RDAPCopyMenuItem}" />
-            </MenuItem>
-            <MenuItem Header="{x:Static localization:Strings.ExportDots}"
-                      Command="{Binding Data.ExportCommand, Source={StaticResource BindingProxy}}">
-                <MenuItem.Icon>
-                    <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
-                        <Rectangle.OpacityMask>
-                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=FileOutput}" />
-                        </Rectangle.OpacityMask>
-                    </Rectangle>
-                </MenuItem.Icon>
-            </MenuItem>
-        </ContextMenu>
-        <ContextMenu x:Key="RDAPNameserversContextMenu" MinWidth="150">
-            <MenuItem Header="{x:Static localization:Strings.CopyDots}" Style="{StaticResource CopyMenuItem}">
-                <MenuItem Header="{x:Static localization:Strings.Name}"
-                          Command="{Binding Data.CopyDataToClipboardCommand, Source={StaticResource BindingProxy}}"
-                          CommandParameter="{Binding Name}" Style="{StaticResource RDAPCopyMenuItem}" />
-                <MenuItem Header="{x:Static localization:Strings.IPAddresses}"
-                          Command="{Binding Data.CopyDataToClipboardCommand, Source={StaticResource BindingProxy}}"
-                          CommandParameter="{Binding IPAddresses}" Style="{StaticResource RDAPCopyMenuItem}" />
-            </MenuItem>
-            <MenuItem Header="{x:Static localization:Strings.ExportDots}"
-                      Command="{Binding Data.ExportCommand, Source={StaticResource BindingProxy}}">
-                <MenuItem.Icon>
-                    <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
-                        <Rectangle.OpacityMask>
-                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=FileOutput}" />
-                        </Rectangle.OpacityMask>
-                    </Rectangle>
-                </MenuItem.Icon>
-            </MenuItem>
-        </ContextMenu>
-        <ContextMenu x:Key="RDAPDSDataContextMenu" MinWidth="150">
-            <MenuItem Header="{x:Static localization:Strings.CopyDots}" Style="{StaticResource CopyMenuItem}">
-                <MenuItem Header="{x:Static localization:Strings.KeyTag}"
-                          Command="{Binding Data.CopyDataToClipboardCommand, Source={StaticResource BindingProxy}}"
-                          CommandParameter="{Binding KeyTag}" Style="{StaticResource RDAPCopyMenuItem}" />
-                <MenuItem Header="{x:Static localization:Strings.Algorithm}"
-                          Command="{Binding Data.CopyDataToClipboardCommand, Source={StaticResource BindingProxy}}"
-                          CommandParameter="{Binding Algorithm}" Style="{StaticResource RDAPCopyMenuItem}" />
-                <MenuItem Header="{x:Static localization:Strings.DigestType}"
-                          Command="{Binding Data.CopyDataToClipboardCommand, Source={StaticResource BindingProxy}}"
-                          CommandParameter="{Binding DigestType}" Style="{StaticResource RDAPCopyMenuItem}" />
-                <MenuItem Header="{x:Static localization:Strings.Digest}"
-                          Command="{Binding Data.CopyDataToClipboardCommand, Source={StaticResource BindingProxy}}"
-                          CommandParameter="{Binding Digest}" Style="{StaticResource RDAPCopyMenuItem}" />
-            </MenuItem>
-            <MenuItem Header="{x:Static localization:Strings.ExportDots}"
-                      Command="{Binding Data.ExportCommand, Source={StaticResource BindingProxy}}">
-                <MenuItem.Icon>
-                    <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
-                        <Rectangle.OpacityMask>
-                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=FileOutput}" />
-                        </Rectangle.OpacityMask>
-                    </Rectangle>
-                </MenuItem.Icon>
-            </MenuItem>
-        </ContextMenu>
-        <ContextMenu x:Key="RDAPNetworksContextMenu" MinWidth="150">
-            <MenuItem Header="{x:Static localization:Strings.CopyDots}" Style="{StaticResource CopyMenuItem}">
-                <MenuItem Header="{x:Static localization:Strings.Handle}"
-                          Command="{Binding Data.CopyDataToClipboardCommand, Source={StaticResource BindingProxy}}"
-                          CommandParameter="{Binding Handle}" Style="{StaticResource RDAPCopyMenuItem}" />
-                <MenuItem Header="{x:Static localization:Strings.Name}"
-                          Command="{Binding Data.CopyDataToClipboardCommand, Source={StaticResource BindingProxy}}"
-                          CommandParameter="{Binding Name}" Style="{StaticResource RDAPCopyMenuItem}" />
-                <MenuItem Header="{x:Static localization:Strings.Range}"
-                          Command="{Binding Data.CopyDataToClipboardCommand, Source={StaticResource BindingProxy}}"
-                          CommandParameter="{Binding Range}" Style="{StaticResource RDAPCopyMenuItem}" />
-                <MenuItem Header="{x:Static localization:Strings.Country}"
-                          Command="{Binding Data.CopyDataToClipboardCommand, Source={StaticResource BindingProxy}}"
-                          CommandParameter="{Binding Country}" Style="{StaticResource RDAPCopyMenuItem}" />
-            </MenuItem>
-            <MenuItem Header="{x:Static localization:Strings.ExportDots}"
-                      Command="{Binding Data.ExportCommand, Source={StaticResource BindingProxy}}">
-                <MenuItem.Icon>
-                    <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
-                        <Rectangle.OpacityMask>
-                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=FileOutput}" />
-                        </Rectangle.OpacityMask>
-                    </Rectangle>
-                </MenuItem.Icon>
-            </MenuItem>
-        </ContextMenu>
-        <ContextMenu x:Key="RDAPAutnumsContextMenu" MinWidth="150">
-            <MenuItem Header="{x:Static localization:Strings.CopyDots}" Style="{StaticResource CopyMenuItem}">
-                <MenuItem Header="{x:Static localization:Strings.Handle}"
-                          Command="{Binding Data.CopyDataToClipboardCommand, Source={StaticResource BindingProxy}}"
-                          CommandParameter="{Binding Handle}" Style="{StaticResource RDAPCopyMenuItem}" />
-                <MenuItem Header="{x:Static localization:Strings.Name}"
-                          Command="{Binding Data.CopyDataToClipboardCommand, Source={StaticResource BindingProxy}}"
-                          CommandParameter="{Binding Name}" Style="{StaticResource RDAPCopyMenuItem}" />
-                <MenuItem Header="{x:Static localization:Strings.Range}"
-                          Command="{Binding Data.CopyDataToClipboardCommand, Source={StaticResource BindingProxy}}"
-                          CommandParameter="{Binding Range}" Style="{StaticResource RDAPCopyMenuItem}" />
-                <MenuItem Header="{x:Static localization:Strings.Country}"
-                          Command="{Binding Data.CopyDataToClipboardCommand, Source={StaticResource BindingProxy}}"
-                          CommandParameter="{Binding Country}" Style="{StaticResource RDAPCopyMenuItem}" />
-            </MenuItem>
-            <MenuItem Header="{x:Static localization:Strings.ExportDots}"
-                      Command="{Binding Data.ExportCommand, Source={StaticResource BindingProxy}}">
-                <MenuItem.Icon>
-                    <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
-                        <Rectangle.OpacityMask>
-                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=FileOutput}" />
-                        </Rectangle.OpacityMask>
-                    </Rectangle>
-                </MenuItem.Icon>
-            </MenuItem>
-        </ContextMenu>
-        <ContextMenu x:Key="RDAPContactsContextMenu" MinWidth="150">
-            <MenuItem Header="{x:Static localization:Strings.CopyDots}" Style="{StaticResource CopyMenuItem}">
-                <MenuItem Header="{x:Static localization:Strings.Roles}"
-                          Command="{Binding Data.CopyDataToClipboardCommand, Source={StaticResource BindingProxy}}"
-                          CommandParameter="{Binding Roles}" Style="{StaticResource RDAPCopyMenuItem}" />
-                <MenuItem Header="{x:Static localization:Strings.Handle}"
-                          Command="{Binding Data.CopyDataToClipboardCommand, Source={StaticResource BindingProxy}}"
-                          CommandParameter="{Binding Handle}" Style="{StaticResource RDAPCopyMenuItem}" />
-                <MenuItem Header="{x:Static localization:Strings.Name}"
-                          Command="{Binding Data.CopyDataToClipboardCommand, Source={StaticResource BindingProxy}}"
-                          CommandParameter="{Binding Name}" Style="{StaticResource RDAPCopyMenuItem}" />
-                <MenuItem Header="{x:Static localization:Strings.Organization}"
-                          Command="{Binding Data.CopyDataToClipboardCommand, Source={StaticResource BindingProxy}}"
-                          CommandParameter="{Binding Organization}" Style="{StaticResource RDAPCopyMenuItem}" />
-                <MenuItem Header="{x:Static localization:Strings.Email}"
-                          Command="{Binding Data.CopyDataToClipboardCommand, Source={StaticResource BindingProxy}}"
-                          CommandParameter="{Binding Email}" Style="{StaticResource RDAPCopyMenuItem}" />
-                <MenuItem Header="{x:Static localization:Strings.Phone}"
-                          Command="{Binding Data.CopyDataToClipboardCommand, Source={StaticResource BindingProxy}}"
-                          CommandParameter="{Binding Phone}" Style="{StaticResource RDAPCopyMenuItem}" />
-                <MenuItem Header="{x:Static localization:Strings.Address}"
-                          Command="{Binding Data.CopyDataToClipboardCommand, Source={StaticResource BindingProxy}}"
-                          CommandParameter="{Binding Address}" Style="{StaticResource RDAPCopyMenuItem}" />
-            </MenuItem>
-            <MenuItem Header="{x:Static localization:Strings.ExportDots}"
-                      Command="{Binding Data.ExportCommand, Source={StaticResource BindingProxy}}">
-                <MenuItem.Icon>
-                    <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
-                        <Rectangle.OpacityMask>
-                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=FileOutput}" />
-                        </Rectangle.OpacityMask>
-                    </Rectangle>
-                </MenuItem.Icon>
-            </MenuItem>
-        </ContextMenu>
         <converters:StringIsNotNullOrEmptyToVisibilityCollapsedConverter
             x:Key="StringIsNotNullOrEmptyToVisibilityCollapsedConverter" />
-        <Style x:Key="RDAPSectionTextBlock" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource DefaultTextBlock}">
-            <Setter Property="Foreground" Value="{DynamicResource MahApps.Brushes.Gray3}" />
+        <!-- Bound via the proxy, since the data context of a grid row is the item -->
+        <Style x:Key="ExportMenuItem" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource DefaultMenuItem}"
+               x:Shared="False">
+            <Setter Property="Header" Value="{x:Static localization:Strings.ExportDots}" />
+            <Setter Property="Command" Value="{Binding Data.ExportCommand, Source={StaticResource BindingProxy}}" />
+            <Setter Property="Icon">
+                <Setter.Value>
+                    <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                        <Rectangle.OpacityMask>
+                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=FileOutput}" />
+                        </Rectangle.OpacityMask>
+                    </Rectangle>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <ContextMenu x:Key="RDAPExportContextMenu" MinWidth="150">
+            <MenuItem Style="{StaticResource ExportMenuItem}" />
+        </ContextMenu>
+        <!-- Menus of the tables: actions on the selected rows of the table that opened the menu -->
+        <ContextMenu x:Key="EventsContextMenu" MinWidth="150" DataContext="{Binding Data, Source={StaticResource BindingProxy}}">
+            <MenuItem Header="{x:Static localization:Strings.CopyDots}" Style="{StaticResource CopyMenuItem}">
+                <MenuItem Header="{x:Static localization:Strings.Action}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="Action"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.Date}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="Date"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.Actor}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="Actor"
+                          Style="{StaticResource CopyMenuItem}" />
+            </MenuItem>
+            <MenuItem Style="{StaticResource ExportMenuItem}" />
+        </ContextMenu>
+        <ContextMenu x:Key="NameserversContextMenu" MinWidth="150" DataContext="{Binding Data, Source={StaticResource BindingProxy}}">
+            <internalControls:OpenInMenuItem Source="RDAP" Target="{Binding SelectedNameserver.OpenInTarget}" />
+            <Separator />
+            <MenuItem Header="{x:Static localization:Strings.CopyDots}" Style="{StaticResource CopyMenuItem}">
+                <MenuItem Header="{x:Static localization:Strings.Name}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="Name"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.IPAddresses}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="IPAddresses"
+                          Style="{StaticResource CopyMenuItem}" />
+            </MenuItem>
+            <MenuItem Style="{StaticResource ExportMenuItem}" />
+        </ContextMenu>
+        <ContextMenu x:Key="DSDataContextMenu" MinWidth="150" DataContext="{Binding Data, Source={StaticResource BindingProxy}}">
+            <MenuItem Header="{x:Static localization:Strings.CopyDots}" Style="{StaticResource CopyMenuItem}">
+                <MenuItem Header="{x:Static localization:Strings.KeyTag}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="KeyTag"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.Algorithm}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="Algorithm"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.DigestType}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="DigestType"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.Digest}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="Digest"
+                          Style="{StaticResource CopyMenuItem}" />
+            </MenuItem>
+            <MenuItem Style="{StaticResource ExportMenuItem}" />
+        </ContextMenu>
+        <ContextMenu x:Key="KeyDataContextMenu" MinWidth="150" DataContext="{Binding Data, Source={StaticResource BindingProxy}}">
+            <MenuItem Header="{x:Static localization:Strings.CopyDots}" Style="{StaticResource CopyMenuItem}">
+                <MenuItem Header="{x:Static localization:Strings.Flags}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="Flags"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.Protocol}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="Protocol"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.Algorithm}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="Algorithm"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.PublicKey}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="PublicKey"
+                          Style="{StaticResource CopyMenuItem}" />
+            </MenuItem>
+            <MenuItem Style="{StaticResource ExportMenuItem}" />
+        </ContextMenu>
+        <ContextMenu x:Key="RangesContextMenu" MinWidth="150" DataContext="{Binding Data, Source={StaticResource BindingProxy}}">
+            <MenuItem Header="{x:Static localization:Strings.CopyDots}" Style="{StaticResource CopyMenuItem}">
+                <MenuItem Header="{x:Static localization:Strings.Handle}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="Handle"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.Name}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="Name"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.Range}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="Range"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.Country}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="Country"
+                          Style="{StaticResource CopyMenuItem}" />
+            </MenuItem>
+            <MenuItem Style="{StaticResource ExportMenuItem}" />
+        </ContextMenu>
+        <ContextMenu x:Key="ContactsContextMenu" MinWidth="150" DataContext="{Binding Data, Source={StaticResource BindingProxy}}">
+            <MenuItem Header="{x:Static localization:Strings.CopyDots}" Style="{StaticResource CopyMenuItem}">
+                <MenuItem Header="{x:Static localization:Strings.Roles}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="Roles"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.Name}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="Name"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.Organization}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="Organization"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.Email}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="Email"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.Handle}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="Handle"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.JobTitle}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="JobTitle"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.Phone}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="Phone"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.Address}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="Address"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.Website}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="Website"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.PublicIDs}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="PublicIds"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.Status}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="Status"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.Remarks}"
+                          Command="{Binding CopySelectedRowsCommand}" CommandParameter="Remarks"
+                          Style="{StaticResource CopyMenuItem}" />
+            </MenuItem>
+            <MenuItem Style="{StaticResource ExportMenuItem}" />
+        </ContextMenu>
+        <Style x:Key="SectionTextBlock" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource ListDataGridDetailsSectionTextBlock}">
             <Setter Property="Margin" Value="0,20,0,10" />
         </Style>
-        <Style x:Key="RDAPDataGrid" TargetType="{x:Type DataGrid}" BasedOn="{StaticResource DefaultDataGrid}">
+        <Style x:Key="WrapTextBlockCell" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource MahApps.Styles.TextBlock.DataGrid}">
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <!-- Table of a result, the context menu of its rows is the Tag -->
+        <Style x:Key="ResultDataGrid" TargetType="{x:Type DataGrid}" BasedOn="{StaticResource ListDataGrid}">
             <Setter Property="AutoGenerateColumns" Value="False" />
             <Setter Property="IsReadOnly" Value="True" />
-            <Setter Property="CanUserAddRows" Value="False" />
-            <Setter Property="SelectionMode" Value="Extended" />
-        </Style>
-        <Style x:Key="RDAPWrapColumnStyle" TargetType="{x:Type TextBlock}">
-            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="RowStyle">
+                <Setter.Value>
+                    <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource ListDataGridRow}">
+                        <Setter Property="ContextMenu"
+                                Value="{Binding Tag, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}}" />
+                    </Style>
+                </Setter.Value>
+            </Setter>
         </Style>
         <DataTemplate x:Key="RDAPObjectTemplate" DataType="{x:Type rdap:RDAPObjectInfo}">
             <StackPanel Margin="0,0,0,20">
                 <TextBlock Text="{Binding Title}" Style="{StaticResource HeaderTextBlock}"
                            Visibility="{Binding Title, Converter={StaticResource StringIsNotNullOrEmptyToVisibilityCollapsedConverter}}" />
                 <!-- Details -->
-                <ItemsControl ItemsSource="{Binding Details}" Grid.IsSharedSizeScope="True">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate DataType="{x:Type rdap:RDAPDetailItem}">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto" SharedSizeGroup="RDAPDetailName" />
-                                    <ColumnDefinition Width="10" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-                                <TextBlock Grid.Column="0" Text="{Binding Name}"
-                                           Style="{StaticResource CenterTextBlock}" />
-                                <TextBox Grid.Column="2" Text="{Binding Value, Mode=OneWay}"
-                                         Style="{StaticResource TextBlockAsTextBox}" TextWrapping="Wrap"
-                                         ContextMenu="{StaticResource CopyContextMenu}" />
-                            </Grid>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+                <Border Style="{StaticResource CardBorder}" Padding="14,12">
+                    <ItemsControl ItemsSource="{Binding Details}" Focusable="False" Grid.IsSharedSizeScope="True">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type rdap:RDAPDetailItem}">
+                                <HeaderedContentControl Header="{Binding Name}" Style="{StaticResource ListDataGridDetailsRow}">
+                                    <TextBox Text="{Binding Value, Mode=OneWay}">
+                                        <TextBox.Style>
+                                            <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource ListDataGridDetailsValueTextBox}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsTechnical}" Value="True">
+                                                        <Setter Property="FontFamily" Value="{StaticResource Fonts.Family.Mono}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBox.Style>
+                                    </TextBox>
+                                </HeaderedContentControl>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Border>
                 <!-- Events -->
-                <StackPanel
-                    Visibility="{Binding Events.Count, Converter={StaticResource IntNotZeroToVisibilityCollapsedConverter}}">
-                    <TextBlock Text="{x:Static localization:Strings.Events}" Style="{StaticResource RDAPSectionTextBlock}" />
-                    <DataGrid ItemsSource="{Binding Events}" Style="{StaticResource RDAPDataGrid}"
+                <StackPanel Visibility="{Binding Events.Count, Converter={StaticResource IntNotZeroToVisibilityCollapsedConverter}}">
+                    <TextBlock Text="{x:Static localization:Strings.Events}" Style="{StaticResource SectionTextBlock}" />
+                    <DataGrid ItemsSource="{Binding Events}" Style="{StaticResource ResultDataGrid}"
+                              Tag="{StaticResource EventsContextMenu}"
+                              ContextMenuOpening="DataGrid_OnContextMenuOpening"
                               wpfHelpers:DataGridHelper.FillRemainingWidth="True">
-                        <DataGrid.RowStyle>
-                            <Style TargetType="{x:Type DataGridRow}"
-                                   BasedOn="{StaticResource MahApps.Styles.DataGridRow}">
-                                <Setter Property="ContextMenu" Value="{StaticResource RDAPExportContextMenu}" />
-                                <Style.Triggers>
-                                    <DataTrigger
-                                        Binding="{Binding SelectedItems.Count, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}}"
-                                        Value="1">
-                                        <Setter Property="ContextMenu" Value="{StaticResource RDAPEventsContextMenu}" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </DataGrid.RowStyle>
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="{x:Static localization:Strings.Action}"
-                                                Binding="{Binding Action}" MinWidth="200" />
+                                                Binding="{Binding Action}"
+                                                MinWidth="200" />
                             <DataGridTextColumn Header="{x:Static localization:Strings.Date}"
-                                                Binding="{Binding Date}" MinWidth="200" />
+                                                Binding="{Binding Date}"
+                                                SortMemberPath="SortDate"
+                                                MinWidth="200" />
                             <DataGridTextColumn Header="{x:Static localization:Strings.Actor}"
-                                                Binding="{Binding Actor}" MinWidth="150" />
+                                                Binding="{Binding Actor}"
+                                                MinWidth="150" />
                         </DataGrid.Columns>
                     </DataGrid>
                 </StackPanel>
                 <!-- Nameservers -->
-                <StackPanel
-                    Visibility="{Binding Nameservers.Count, Converter={StaticResource IntNotZeroToVisibilityCollapsedConverter}}">
-                    <TextBlock Text="{x:Static localization:Strings.Nameservers}"
-                               Style="{StaticResource RDAPSectionTextBlock}" />
-                    <DataGrid ItemsSource="{Binding Nameservers}" Style="{StaticResource RDAPDataGrid}"
+                <StackPanel Visibility="{Binding Nameservers.Count, Converter={StaticResource IntNotZeroToVisibilityCollapsedConverter}}">
+                    <TextBlock Text="{x:Static localization:Strings.Nameservers}" Style="{StaticResource SectionTextBlock}" />
+                    <DataGrid ItemsSource="{Binding Nameservers}" Style="{StaticResource ResultDataGrid}"
+                              Tag="{StaticResource NameserversContextMenu}"
+                              ContextMenuOpening="DataGrid_OnContextMenuOpening"
                               wpfHelpers:DataGridHelper.FillRemainingWidth="True">
-                        <DataGrid.RowStyle>
-                            <Style TargetType="{x:Type DataGridRow}"
-                                   BasedOn="{StaticResource MahApps.Styles.DataGridRow}">
-                                <Setter Property="ContextMenu" Value="{StaticResource RDAPExportContextMenu}" />
-                                <Style.Triggers>
-                                    <DataTrigger
-                                        Binding="{Binding SelectedItems.Count, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}}"
-                                        Value="1">
-                                        <Setter Property="ContextMenu" Value="{StaticResource RDAPNameserversContextMenu}" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </DataGrid.RowStyle>
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="{x:Static localization:Strings.Name}"
-                                                Binding="{Binding Name}" MinWidth="250" />
-                            <DataGridTextColumn Header="{x:Static localization:Strings.IPAddresses}" FontFamily="{StaticResource Fonts.Family.Mono}"
-                                                Binding="{Binding IPAddresses}" MinWidth="200"
-                                                ElementStyle="{StaticResource RDAPWrapColumnStyle}" />
+                                                Binding="{Binding Name}"
+                                                FontFamily="{StaticResource Fonts.Family.Mono}"
+                                                MinWidth="250" />
+                            <DataGridTextColumn Header="{x:Static localization:Strings.IPAddresses}"
+                                                Binding="{Binding IPAddresses}"
+                                                FontFamily="{StaticResource Fonts.Family.Mono}"
+                                                ElementStyle="{StaticResource WrapTextBlockCell}"
+                                                MinWidth="200" />
                         </DataGrid.Columns>
                     </DataGrid>
                 </StackPanel>
                 <!-- DNSSEC -->
-                <StackPanel
-                    Visibility="{Binding DSData.Count, Converter={StaticResource IntNotZeroToVisibilityCollapsedConverter}}">
-                    <TextBlock Text="{x:Static localization:Strings.DNSSEC}" Style="{StaticResource RDAPSectionTextBlock}" />
-                    <DataGrid ItemsSource="{Binding DSData}" Style="{StaticResource RDAPDataGrid}"
+                <StackPanel Visibility="{Binding HasDNSSECData, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                    <TextBlock Text="{x:Static localization:Strings.DNSSEC}" Style="{StaticResource SectionTextBlock}" />
+                    <DataGrid ItemsSource="{Binding DSData}" Style="{StaticResource ResultDataGrid}"
+                              Tag="{StaticResource DSDataContextMenu}"
+                              Visibility="{Binding DSData.Count, Converter={StaticResource IntNotZeroToVisibilityCollapsedConverter}}"
+                              ContextMenuOpening="DataGrid_OnContextMenuOpening"
                               wpfHelpers:DataGridHelper.FillRemainingWidth="True">
-                        <DataGrid.RowStyle>
-                            <Style TargetType="{x:Type DataGridRow}"
-                                   BasedOn="{StaticResource MahApps.Styles.DataGridRow}">
-                                <Setter Property="ContextMenu" Value="{StaticResource RDAPExportContextMenu}" />
-                                <Style.Triggers>
-                                    <DataTrigger
-                                        Binding="{Binding SelectedItems.Count, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}}"
-                                        Value="1">
-                                        <Setter Property="ContextMenu" Value="{StaticResource RDAPDSDataContextMenu}" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </DataGrid.RowStyle>
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="{x:Static localization:Strings.KeyTag}"
-                                                Binding="{Binding KeyTag}" MinWidth="80" />
+                                                Binding="{Binding KeyTag}"
+                                                MinWidth="80" />
                             <DataGridTextColumn Header="{x:Static localization:Strings.Algorithm}"
-                                                Binding="{Binding Algorithm}" MinWidth="80" />
+                                                Binding="{Binding Algorithm}"
+                                                MinWidth="80" />
                             <DataGridTextColumn Header="{x:Static localization:Strings.DigestType}"
-                                                Binding="{Binding DigestType}" MinWidth="80" />
-                            <DataGridTextColumn Header="{x:Static localization:Strings.Digest}" FontFamily="{StaticResource Fonts.Family.Mono}"
-                                                Binding="{Binding Digest}" MinWidth="200"
-                                                ElementStyle="{StaticResource RDAPWrapColumnStyle}" />
+                                                Binding="{Binding DigestType}"
+                                                MinWidth="80" />
+                            <DataGridTextColumn Header="{x:Static localization:Strings.Digest}"
+                                                Binding="{Binding Digest}"
+                                                FontFamily="{StaticResource Fonts.Family.Mono}"
+                                                ElementStyle="{StaticResource WrapTextBlockCell}"
+                                                MinWidth="200" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <DataGrid ItemsSource="{Binding KeyData}" Style="{StaticResource ResultDataGrid}"
+                              Tag="{StaticResource KeyDataContextMenu}"
+                              Visibility="{Binding KeyData.Count, Converter={StaticResource IntNotZeroToVisibilityCollapsedConverter}}"
+                              ContextMenuOpening="DataGrid_OnContextMenuOpening"
+                              wpfHelpers:DataGridHelper.FillRemainingWidth="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="{x:Static localization:Strings.Flags}"
+                                                Binding="{Binding Flags}"
+                                                MinWidth="80" />
+                            <DataGridTextColumn Header="{x:Static localization:Strings.Protocol}"
+                                                Binding="{Binding Protocol}"
+                                                MinWidth="80" />
+                            <DataGridTextColumn Header="{x:Static localization:Strings.Algorithm}"
+                                                Binding="{Binding Algorithm}"
+                                                MinWidth="80" />
+                            <DataGridTextColumn Header="{x:Static localization:Strings.PublicKey}"
+                                                Binding="{Binding PublicKey}"
+                                                FontFamily="{StaticResource Fonts.Family.Mono}"
+                                                ElementStyle="{StaticResource WrapTextBlockCell}"
+                                                MinWidth="200" />
                         </DataGrid.Columns>
                     </DataGrid>
                 </StackPanel>
-                <!-- Networks -->
-                <StackPanel
-                    Visibility="{Binding Networks.Count, Converter={StaticResource IntNotZeroToVisibilityCollapsedConverter}}">
-                    <TextBlock Text="{x:Static localization:Strings.Networks}" Style="{StaticResource RDAPSectionTextBlock}" />
-                    <DataGrid ItemsSource="{Binding Networks}" Style="{StaticResource RDAPDataGrid}"
+                <!-- Networks (limited height: large organizations have thousands) -->
+                <StackPanel Visibility="{Binding Networks.Count, Converter={StaticResource IntNotZeroToVisibilityCollapsedConverter}}">
+                    <TextBlock Text="{x:Static localization:Strings.Networks}" Style="{StaticResource SectionTextBlock}" />
+                    <DataGrid ItemsSource="{Binding Networks}" Style="{StaticResource ResultDataGrid}"
+                              Tag="{StaticResource RangesContextMenu}"
+                              MaxHeight="400"
+                              EnableRowVirtualization="True"
+                              ScrollViewer.CanContentScroll="True"
+                              VirtualizingPanel.IsVirtualizing="True"
+                              VirtualizingPanel.VirtualizationMode="Recycling"
+                              VirtualizingPanel.ScrollUnit="Pixel"
+                              ContextMenuOpening="DataGrid_OnContextMenuOpening"
                               wpfHelpers:DataGridHelper.FillRemainingWidth="True">
-                        <DataGrid.RowStyle>
-                            <Style TargetType="{x:Type DataGridRow}"
-                                   BasedOn="{StaticResource MahApps.Styles.DataGridRow}">
-                                <Setter Property="ContextMenu" Value="{StaticResource RDAPExportContextMenu}" />
-                                <Style.Triggers>
-                                    <DataTrigger
-                                        Binding="{Binding SelectedItems.Count, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}}"
-                                        Value="1">
-                                        <Setter Property="ContextMenu" Value="{StaticResource RDAPNetworksContextMenu}" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </DataGrid.RowStyle>
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="{x:Static localization:Strings.Handle}"
-                                                Binding="{Binding Handle}" MinWidth="150" />
+                                                Binding="{Binding Handle}"
+                                                FontFamily="{StaticResource Fonts.Family.Mono}"
+                                                MinWidth="150" />
                             <DataGridTextColumn Header="{x:Static localization:Strings.Name}"
-                                                Binding="{Binding Name}" MinWidth="150" />
-                            <DataGridTextColumn Header="{x:Static localization:Strings.Range}" FontFamily="{StaticResource Fonts.Family.Mono}"
-                                                Binding="{Binding Range}" MinWidth="200"
-                                                ElementStyle="{StaticResource RDAPWrapColumnStyle}"
-                                                wpfHelpers:DataGridHelper.IsFillColumn="True" />
+                                                Binding="{Binding Name}"
+                                                MinWidth="150" />
+                            <DataGridTextColumn Header="{x:Static localization:Strings.Range}"
+                                                Binding="{Binding Range}"
+                                                SortMemberPath="SortRange"
+                                                FontFamily="{StaticResource Fonts.Family.Mono}"
+                                                ElementStyle="{StaticResource WrapTextBlockCell}"
+                                                wpfHelpers:DataGridHelper.IsFillColumn="True"
+                                                MinWidth="200" />
                             <DataGridTextColumn Header="{x:Static localization:Strings.Country}"
-                                                Binding="{Binding Country}" MinWidth="80" />
+                                                Binding="{Binding Country}"
+                                                MinWidth="80" />
                         </DataGrid.Columns>
                     </DataGrid>
                 </StackPanel>
-                <!-- ASNumbers -->
-                <StackPanel
-                    Visibility="{Binding Autnums.Count, Converter={StaticResource IntNotZeroToVisibilityCollapsedConverter}}">
-                    <TextBlock Text="{x:Static localization:Strings.ASNumbers}" Style="{StaticResource RDAPSectionTextBlock}" />
-                    <DataGrid ItemsSource="{Binding Autnums}" Style="{StaticResource RDAPDataGrid}"
+                <!-- AS numbers -->
+                <StackPanel Visibility="{Binding Autnums.Count, Converter={StaticResource IntNotZeroToVisibilityCollapsedConverter}}">
+                    <TextBlock Text="{x:Static localization:Strings.ASNumbers}" Style="{StaticResource SectionTextBlock}" />
+                    <DataGrid ItemsSource="{Binding Autnums}" Style="{StaticResource ResultDataGrid}"
+                              Tag="{StaticResource RangesContextMenu}"
+                              MaxHeight="400"
+                              EnableRowVirtualization="True"
+                              ScrollViewer.CanContentScroll="True"
+                              VirtualizingPanel.IsVirtualizing="True"
+                              VirtualizingPanel.VirtualizationMode="Recycling"
+                              VirtualizingPanel.ScrollUnit="Pixel"
+                              ContextMenuOpening="DataGrid_OnContextMenuOpening"
                               wpfHelpers:DataGridHelper.FillRemainingWidth="True">
-                        <DataGrid.RowStyle>
-                            <Style TargetType="{x:Type DataGridRow}"
-                                   BasedOn="{StaticResource MahApps.Styles.DataGridRow}">
-                                <Setter Property="ContextMenu" Value="{StaticResource RDAPExportContextMenu}" />
-                                <Style.Triggers>
-                                    <DataTrigger
-                                        Binding="{Binding SelectedItems.Count, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}}"
-                                        Value="1">
-                                        <Setter Property="ContextMenu" Value="{StaticResource RDAPAutnumsContextMenu}" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </DataGrid.RowStyle>
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="{x:Static localization:Strings.Handle}"
-                                                Binding="{Binding Handle}" MinWidth="150" />
+                                                Binding="{Binding Handle}"
+                                                FontFamily="{StaticResource Fonts.Family.Mono}"
+                                                MinWidth="150" />
                             <DataGridTextColumn Header="{x:Static localization:Strings.Name}"
-                                                Binding="{Binding Name}" MinWidth="150" />
-                            <DataGridTextColumn Header="{x:Static localization:Strings.Range}" FontFamily="{StaticResource Fonts.Family.Mono}"
-                                                Binding="{Binding Range}" MinWidth="200"
-                                                ElementStyle="{StaticResource RDAPWrapColumnStyle}"
-                                                wpfHelpers:DataGridHelper.IsFillColumn="True" />
+                                                Binding="{Binding Name}"
+                                                MinWidth="150" />
+                            <DataGridTextColumn Header="{x:Static localization:Strings.Range}"
+                                                Binding="{Binding Range}"
+                                                SortMemberPath="SortRange"
+                                                FontFamily="{StaticResource Fonts.Family.Mono}"
+                                                ElementStyle="{StaticResource WrapTextBlockCell}"
+                                                wpfHelpers:DataGridHelper.IsFillColumn="True"
+                                                MinWidth="200" />
                             <DataGridTextColumn Header="{x:Static localization:Strings.Country}"
-                                                Binding="{Binding Country}" MinWidth="80" />
+                                                Binding="{Binding Country}"
+                                                MinWidth="80" />
                         </DataGrid.Columns>
                     </DataGrid>
                 </StackPanel>
                 <!-- Contacts -->
-                <StackPanel
-                    Visibility="{Binding Contacts.Count, Converter={StaticResource IntNotZeroToVisibilityCollapsedConverter}}">
-                    <TextBlock Text="{x:Static localization:Strings.Contacts}" Style="{StaticResource RDAPSectionTextBlock}" />
-                    <DataGrid ItemsSource="{Binding Contacts}" Style="{StaticResource RDAPDataGrid}"
+                <StackPanel Visibility="{Binding Contacts.Count, Converter={StaticResource IntNotZeroToVisibilityCollapsedConverter}}">
+                    <TextBlock Text="{x:Static localization:Strings.Contacts}" Style="{StaticResource SectionTextBlock}" />
+                    <DataGrid ItemsSource="{Binding Contacts}" Style="{StaticResource ResultDataGrid}"
+                              Tag="{StaticResource ContactsContextMenu}"
+                              ContextMenuOpening="DataGrid_OnContextMenuOpening"
                               wpfHelpers:DataGridHelper.FillRemainingWidth="True">
-                        <DataGrid.RowStyle>
-                            <Style TargetType="{x:Type DataGridRow}"
-                                   BasedOn="{StaticResource MahApps.Styles.DataGridRow}">
-                                <Setter Property="ContextMenu" Value="{StaticResource RDAPExportContextMenu}" />
-                                <Style.Triggers>
-                                    <DataTrigger
-                                        Binding="{Binding SelectedItems.Count, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}}"
-                                        Value="1">
-                                        <Setter Property="ContextMenu" Value="{StaticResource RDAPContactsContextMenu}" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </DataGrid.RowStyle>
                         <DataGrid.Columns>
+                            <!-- Details -->
+                            <DataGridTemplateColumn Width="32" CanUserResize="False" CanUserSort="False">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <!-- UpdateSourceTrigger: a binding in a cell is part of the row's binding group and would only
+                                             update the contact when the row is committed (another row selected) -->
+                                        <ToggleButton IsChecked="{Binding IsExpanded, UpdateSourceTrigger=PropertyChanged}"
+                                                      Style="{StaticResource ListDataGridDetailsToggleButton}"
+                                                      Visibility="{Binding HasDetails, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
+                                                      ToolTip="{x:Static localization:Strings.Details}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
                             <DataGridTextColumn Header="{x:Static localization:Strings.Roles}"
-                                                Binding="{Binding Roles}" MinWidth="120" />
-                            <DataGridTextColumn Header="{x:Static localization:Strings.Handle}"
-                                                Binding="{Binding Handle}" MinWidth="100" />
+                                                Binding="{Binding Roles}"
+                                                MinWidth="150" />
                             <DataGridTextColumn Header="{x:Static localization:Strings.Name}"
-                                                Binding="{Binding Name}" MinWidth="150" />
+                                                Binding="{Binding Name}"
+                                                MinWidth="150" />
                             <DataGridTextColumn Header="{x:Static localization:Strings.Organization}"
-                                                Binding="{Binding Organization}" MinWidth="150" />
+                                                Binding="{Binding Organization}"
+                                                MinWidth="150" />
                             <DataGridTextColumn Header="{x:Static localization:Strings.Email}"
-                                                Binding="{Binding Email}" MinWidth="150" />
-                            <DataGridTextColumn Header="{x:Static localization:Strings.Phone}"
-                                                Binding="{Binding Phone}" MinWidth="120" />
-                            <DataGridTextColumn Header="{x:Static localization:Strings.Address}"
-                                                Binding="{Binding Address}" MinWidth="200"
-                                                ElementStyle="{StaticResource RDAPWrapColumnStyle}" />
+                                                Binding="{Binding Email}"
+                                                ElementStyle="{StaticResource WrapTextBlockCell}"
+                                                MinWidth="200" />
                         </DataGrid.Columns>
+                        <DataGrid.RowDetailsTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource ListDataGridDetailsBorder}"
+                                        Visibility="{Binding IsDetailsVisible, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                                    <!-- Own scope: the labels have the same width in the details of this contact only -->
+                                    <StackPanel Margin="14,12" Grid.IsSharedSizeScope="True">
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.Handle}" Style="{StaticResource ListDataGridDetailsRow}"
+                                                                Visibility="{Binding Handle, Converter={StaticResource StringIsNotNullOrEmptyToVisibilityCollapsedConverter}}">
+                                            <TextBox Text="{Binding Handle, Mode=OneWay}" Style="{StaticResource ListDataGridDetailsValueTextBox}" FontFamily="{StaticResource Fonts.Family.Mono}" />
+                                        </HeaderedContentControl>
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.JobTitle}" Style="{StaticResource ListDataGridDetailsRow}"
+                                                                Visibility="{Binding JobTitle, Converter={StaticResource StringIsNotNullOrEmptyToVisibilityCollapsedConverter}}">
+                                            <TextBox Text="{Binding JobTitle, Mode=OneWay}" Style="{StaticResource ListDataGridDetailsValueTextBox}" />
+                                        </HeaderedContentControl>
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.Phone}" Style="{StaticResource ListDataGridDetailsRow}"
+                                                                Visibility="{Binding Phone, Converter={StaticResource StringIsNotNullOrEmptyToVisibilityCollapsedConverter}}">
+                                            <TextBox Text="{Binding Phone, Mode=OneWay}" Style="{StaticResource ListDataGridDetailsValueTextBox}" />
+                                        </HeaderedContentControl>
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.Address}" Style="{StaticResource ListDataGridDetailsRow}"
+                                                                Visibility="{Binding Address, Converter={StaticResource StringIsNotNullOrEmptyToVisibilityCollapsedConverter}}">
+                                            <TextBox Text="{Binding Address, Mode=OneWay}" Style="{StaticResource ListDataGridDetailsValueTextBox}" />
+                                        </HeaderedContentControl>
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.Website}" Style="{StaticResource ListDataGridDetailsRow}"
+                                                                Visibility="{Binding Website, Converter={StaticResource StringIsNotNullOrEmptyToVisibilityCollapsedConverter}}">
+                                            <TextBox Text="{Binding Website, Mode=OneWay}" Style="{StaticResource ListDataGridDetailsValueTextBox}" FontFamily="{StaticResource Fonts.Family.Mono}" />
+                                        </HeaderedContentControl>
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.PublicIDs}" Style="{StaticResource ListDataGridDetailsRow}"
+                                                                Visibility="{Binding PublicIds, Converter={StaticResource StringIsNotNullOrEmptyToVisibilityCollapsedConverter}}">
+                                            <TextBox Text="{Binding PublicIds, Mode=OneWay}" Style="{StaticResource ListDataGridDetailsValueTextBox}" />
+                                        </HeaderedContentControl>
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.Status}" Style="{StaticResource ListDataGridDetailsRow}"
+                                                                Visibility="{Binding Status, Converter={StaticResource StringIsNotNullOrEmptyToVisibilityCollapsedConverter}}">
+                                            <TextBox Text="{Binding Status, Mode=OneWay}" Style="{StaticResource ListDataGridDetailsValueTextBox}" />
+                                        </HeaderedContentControl>
+                                        <HeaderedContentControl Header="{x:Static localization:Strings.Remarks}" Style="{StaticResource ListDataGridDetailsRow}"
+                                                                Visibility="{Binding Remarks, Converter={StaticResource StringIsNotNullOrEmptyToVisibilityCollapsedConverter}}">
+                                            <TextBox Text="{Binding Remarks, Mode=OneWay}" Style="{StaticResource ListDataGridDetailsValueTextBox}" />
+                                        </HeaderedContentControl>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </DataGrid.RowDetailsTemplate>
                     </DataGrid>
                 </StackPanel>
                 <!-- Notices and remarks -->
                 <StackPanel
                     Visibility="{Binding Notices.Count, Converter={StaticResource IntNotZeroToVisibilityCollapsedConverter}}">
-                    <TextBlock Text="{x:Static localization:Strings.Notices}" Style="{StaticResource RDAPSectionTextBlock}" />
+                    <TextBlock Text="{x:Static localization:Strings.Notices}" Style="{StaticResource SectionTextBlock}" />
                     <ItemsControl ItemsSource="{Binding Notices}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate DataType="{x:Type rdap:RDAPNoticeItem}">
