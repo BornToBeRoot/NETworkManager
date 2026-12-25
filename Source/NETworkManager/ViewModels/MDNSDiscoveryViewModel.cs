@@ -1186,7 +1186,8 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
             childWindow.IsOpen = false;
         }, [
             ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
-        ], true, SettingsManager.Current.MDNSDiscovery_ExportFileType,
+        ], (exportRecords ? selectedRecords.Length : selectedServices.Length) > 0,
+        SettingsManager.Current.MDNSDiscovery_ExportFileType,
         SettingsManager.Current.MDNSDiscovery_ExportFilePath);
 
         childWindow.Title = Strings.Export;
