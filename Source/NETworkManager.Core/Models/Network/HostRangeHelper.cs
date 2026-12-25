@@ -292,9 +292,9 @@ public static class HostRangeHelper
     /// </param>
     /// <param name="cancellationToken">Token to monitor for cancellation requests.</param>
     /// <returns>
-    ///     Sorted, distinct list of hosts, the hostnames that could not be resolved and the number of hosts removed by
-    ///     the exclusions (e.g. to show that every IP address is excluded, also if a hostname could not be resolved).
-    ///     No hosts if the hostname of an exclusion could not be resolved (its IP addresses would be scanned).
+    ///     Sorted, distinct list of hosts, the hostnames that could not be resolved (also invalid inputs)
+    ///     and the number of hosts removed by the exclusions (e.g. to show that every IP address is excluded, also if a hostname could not be resolved).
+    ///     No hosts if an exclusion is invalid or its hostname could not be resolved (its IP addresses would be scanned).
     /// </returns>
     public static async Task<(List<(IPAddress ipAddress, string hostname)> hosts, List<string> hostnamesNotResolved,
             int excludedCount)>
@@ -371,6 +371,13 @@ public static class HostRangeHelper
                     }
 
                     break;
+
+                // TODO (2028): Remove (with its test cases): an old profile can have a space in a host, which
+                // was accepted before PR #3825. Reported, so the user can fix it
+                case HostRangeInputKind.Invalid:
+                    hostnameNotResolvedPerInput[index] = inputs[index];
+
+                    break;
             }
         }).ConfigureAwait(false);
 
@@ -420,7 +427,8 @@ public static class HostRangeHelper
     /// </summary>
     /// <param name="host">Input like "10.0.0.1", "10.0.0.0/28", "10.0.0.200-254" or "server.example.com".</param>
     /// <param name="cancellationToken">Token to monitor for cancellation requests.</param>
-    /// <returns>Check if an IP address is excluded, null if the hostname could not be resolved.</returns>
+    /// <returns>Check if an IP address is excluded, null if the hostname could not be resolved or the input is
+    /// invalid.</returns>
     private static async Task<Func<IPAddress, bool>> CreateExclusionAsync(string host,
         CancellationToken cancellationToken)
     {
@@ -478,9 +486,9 @@ public static class HostRangeHelper
 
                 return CreateIPv4RangeExclusion(network.Network, network.Broadcast);
 
-            // Not a valid input (rejected by the validation of the input) - excludes nothing
+            // Not a valid input (e.g. of a saved profile, which is not validated) - unknown which IP addresses are excluded
             default:
-                return _ => false;
+                return null;
         }
     }
 

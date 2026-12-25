@@ -1,4 +1,6 @@
 using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 using NETworkManager.Models.Network;
 using Xunit;
 
@@ -35,5 +37,21 @@ public class HostRangeHelperInputTests
         var host = Assert.Single(HostRangeHelper.CreateListFromInput(input));
 
         Assert.Equal(HostRangeInputKind.Invalid, HostRangeHelper.Parse(host).Kind);
+    }
+
+    [Theory]
+    // TODO (2028): Remove these two with the case Invalid of HostRangeHelper.ResolveAsync (space in a host of an old profile)
+    [InlineData("10.0.0.1; 192.168. 1.0/24", "10.0.0.1", "192.168. 1.0/24")]
+    [InlineData("10.0.0. 1", "", "10.0.0. 1")]
+    // An invalid exclusion: nothing is scanned
+    [InlineData("10.0.0.0/29; !10.0.0. 5", "", "10.0.0. 5")]
+    [InlineData("10.0.0.0/29; !10.0. 0.0/30", "", "10.0. 0.0")]
+    public async Task ResolveAsync_ReportsInvalidInputs(string input, string expectedHosts, string expectedNotResolved)
+    {
+        var (hosts, notResolved, _) = await HostRangeHelper.ResolveAsync(HostRangeHelper.CreateListFromInput(input),
+            true, false, CancellationToken.None);
+
+        Assert.Equal(expectedHosts, string.Join("|", hosts.Select(x => x.ipAddress)));
+        Assert.Equal(expectedNotResolved, string.Join("|", notResolved));
     }
 }
