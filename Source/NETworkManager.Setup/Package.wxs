@@ -7,7 +7,17 @@
              Version="$(var.ProductVersion)"
 
              UpgradeCode="e343d8ab-ed71-41d1-9784-6f6860bda078">
-        <MajorUpgrade DowngradeErrorMessage="!(loc.DowngradeError)"/>
+        <!-- afterInstallInitialize: the old version is removed inside the transaction and restored if the setup fails.
+             AllowSameVersionUpgrades: x64 and ARM64 of a release (or two builds of a day) have the same version, without
+             it both would be installed side by side in the same folder. -->
+        <MajorUpgrade Schedule="afterInstallInitialize"
+                      AllowSameVersionUpgrades="yes"
+                      DowngradeErrorMessage="!(loc.DowngradeError)"/>
+
+        <!-- a = install all files regardless of their version. By default a file with a lower version than the installed
+             one is skipped and then removed with the old version, so it is missing after the upgrade (#3571: a library
+             can have a lower file version in a newer NuGet package). -->
+        <Property Id="REINSTALLMODE" Value="amus"/>
 
         <!-- Include CAB file in MSI -->
         <MediaTemplate EmbedCab="true"/>
