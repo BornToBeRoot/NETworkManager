@@ -18,9 +18,7 @@ public class MultipleHostsRangeValidator : ValidationRule
         if (value == null)
             return new ValidationResult(false, Strings.EnterValidIPScanRange);
 
-        foreach (var input in ((string)value)
-            .Replace(" ", "")
-            .Split([';', '\r', '\n'], StringSplitOptions.RemoveEmptyEntries))
+        foreach (var input in HostRangeHelper.CreateListFromInput((string)value))
         {
             // Exclusion (e.g. "!10.0.0.1"), validated like the other inputs
             var isExclusion = HostRangeHelper.IsExclusion(input);

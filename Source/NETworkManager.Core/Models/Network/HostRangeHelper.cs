@@ -39,14 +39,16 @@ public static class HostRangeHelper
     /// <summary>
     ///     Create a list of hosts from a string input like "10.0.0.1; example.com; 10.0.0.0/24".
     ///     Inputs can also be separated by newlines (e.g. pasted from Excel, one host/range per line).
+    ///     Spaces are removed around an input and its separators (e.g. "10.0.0.1 - 10.0.0.5"). Others are kept, so the
+    ///     input is invalid: "10.0.0.1 2" is not "10.0.0.12" and "server1 server2" is not "server1server2".
     /// </summary>
     /// <param name="hosts">Hosts like "10.0.0.1; example.com; 10.0.0.0/24" or newline-separated lines</param>
     /// <returns>List of hosts.</returns>
     public static IEnumerable<string> CreateListFromInput(string hosts)
     {
-        return hosts.Replace(" ", "")
-            .Split([';', '\r', '\n'], StringSplitOptions.RemoveEmptyEntries)
-            .Select(x => x.Trim())
+        return hosts
+            .Split([';', '\r', '\n'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Select(x => Regex.Replace(x, @"\s*([-/,!\[\]])\s*", "$1"))
             .ToArray();
     }
 
