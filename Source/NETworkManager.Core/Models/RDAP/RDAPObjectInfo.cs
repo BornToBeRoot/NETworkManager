@@ -123,7 +123,7 @@ public class RDAPObjectInfo
             AddDetail(Strings.DelegationSigned, response.SecureDNS.DelegationSigned.Value ? Strings.Yes : Strings.No);
 
         if (response.PublicIds is { Count: > 0 })
-            AddDetail(Strings.PublicIDs, string.Join(", ", response.PublicIds.OfType<RDAPPublicId>().Select(x => $"{x.Type}: {x.Identifier}")));
+            AddDetail(Strings.PublicIDs, FormatPublicIds(response.PublicIds));
 
         AddDetail(Strings.Port43, response.Port43);
 
@@ -166,21 +166,40 @@ public class RDAPObjectInfo
 
         var email = FormatValues(contact.Emails);
 
+        var websites = contact.Urls;
+
         // Redacted contacts are often only reachable via a web form or an anonymized URI (RFC 8605).
         if (string.IsNullOrEmpty(email))
             email = string.Join(Environment.NewLine, contact.ContactUris);
+        else
+            websites = [.. contact.ContactUris, .. websites];
 
         var roles = string.Join(", ", entity.Roles ?? []);
 
-        return new RDAPContactItem(
-            parent == null ? roles : $"{roles} ({parent})".TrimStart(),
-            entity.Handle,
-            string.IsNullOrWhiteSpace(contact.Name) ? null : contact.Name,
-            contact.Organization,
-            email,
-            FormatValues(contact.Phones),
-            string.Join(Environment.NewLine + Environment.NewLine,
-                contact.Addresses.Select(x => string.Join(Environment.NewLine, x))));
+        return new RDAPContactItem
+        {
+            Roles = parent == null ? roles : $"{roles} ({parent})".TrimStart(),
+            Handle = entity.Handle,
+            Name = string.IsNullOrWhiteSpace(contact.Name) ? null : contact.Name,
+            Organization = contact.Organization,
+            JobTitle = contact.Title,
+            Email = email,
+            Phone = FormatValues(contact.Phones),
+            Address = string.Join(Environment.NewLine + Environment.NewLine,
+                contact.Addresses.Select(x => string.Join(Environment.NewLine, x))),
+            Website = string.Join(Environment.NewLine, websites),
+            PublicIds = FormatPublicIds(entity.PublicIds),
+            Status = string.Join(", ", entity.Status ?? []),
+            // E.g. the reason why values are redacted
+            Remarks = string.Join(Environment.NewLine, (entity.Remarks ?? []).OfType<RDAPNotice>()
+                .SelectMany(x => new[] { x.Title }.Concat(x.Description ?? []))
+                .Where(x => !string.IsNullOrWhiteSpace(x)))
+        };
+    }
+
+    private static string FormatPublicIds(List<RDAPPublicId> publicIds)
+    {
+        return string.Join(", ", (publicIds ?? []).OfType<RDAPPublicId>().Select(x => $"{x.Type}: {x.Identifier}"));
     }
 
     /// <summary>
@@ -315,9 +334,14 @@ public class RDAPObjectInfo
                 AppendValue(text, Strings.Handle, c.Handle);
                 AppendValue(text, Strings.Name, c.Name);
                 AppendValue(text, Strings.Organization, c.Organization);
+                AppendValue(text, Strings.JobTitle, c.JobTitle);
                 AppendValue(text, Strings.Email, c.Email);
                 AppendValue(text, Strings.Phone, c.Phone);
                 AppendValue(text, Strings.Address, c.Address);
+                AppendValue(text, Strings.Website, c.Website);
+                AppendValue(text, Strings.PublicIDs, c.PublicIds);
+                AppendValue(text, Strings.Status, c.Status);
+                AppendValue(text, Strings.Remarks, c.Remarks);
             }
         }
 
@@ -378,14 +402,44 @@ public record RDAPNetworkItem(string Handle, string Name, string Range, string C
 
 public record RDAPAutnumItem(string Handle, string Name, string Range, string Country);
 
-public record RDAPContactItem(
-    string Roles,
-    string Handle,
-    string Name,
-    string Organization,
-    string Email,
-    string Phone,
-    string Address);
+/// <summary>
+///     Contact (entity) of a response.
+/// </summary>
+public class RDAPContactItem
+{
+    /// <summary>
+    ///     Roles of the contact, for nested contacts with the name of the parent (e.g. "abuse (Registrar Inc.)").
+    /// </summary>
+    public string Roles { get; init; }
+
+    public string Handle { get; init; }
+
+    public string Name { get; init; }
+
+    public string Organization { get; init; }
+
+    public string JobTitle { get; init; }
+
+    /// <summary>
+    ///     Email addresses, or the URIs to contact a redacted contact.
+    /// </summary>
+    public string Email { get; init; }
+
+    public string Phone { get; init; }
+
+    public string Address { get; init; }
+
+    public string Website { get; init; }
+
+    /// <summary>
+    ///     Public IDs, e.g. the IANA registrar ID.
+    /// </summary>
+    public string PublicIds { get; init; }
+
+    public string Status { get; init; }
+
+    public string Remarks { get; init; }
+}
 
 public record RDAPNoticeItem(string Title, string Description, IReadOnlyList<RDAPLinkItem> Links);
 

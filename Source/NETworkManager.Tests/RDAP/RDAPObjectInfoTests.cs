@@ -75,4 +75,31 @@ public class RDAPObjectInfoTests
         Assert.Equal(["registrar", "abuse (Registrar Inc.)", "(Registrar Inc.)", "technical", "abuse (technical)"],
             info.Contacts.Select(x => x.Roles));
     }
+
+    [Fact]
+    public void Contacts_ContainAllValues()
+    {
+        var info = Create("""
+            {
+              "objectClassName": "domain", "entities": [{
+                "roles": ["registrar"], "status": ["active", "validated"],
+                "publicIds": [{ "type": "IANA Registrar ID", "identifier": "292" }],
+                "remarks": [{ "title": "REDACTED FOR PRIVACY", "description": ["Some data was removed."] }],
+                "vcardArray": ["vcard", [["title", {}, "text", "Manager"], ["email", {}, "text", "a@example.com"],
+                  ["url", {}, "uri", "https://example.com"], ["contact-uri", {}, "uri", "https://example.com/form"]]] }]
+            }
+            """);
+
+        var contact = Assert.Single(info.Contacts);
+
+        Assert.Equal("active, validated", contact.Status);
+        Assert.Equal("IANA Registrar ID: 292", contact.PublicIds);
+        Assert.Equal($"REDACTED FOR PRIVACY{Environment.NewLine}Some data was removed.", contact.Remarks);
+        Assert.Equal("Manager", contact.JobTitle);
+        Assert.Equal("a@example.com", contact.Email);
+        Assert.Equal($"https://example.com/form{Environment.NewLine}https://example.com", contact.Website);
+
+        Assert.Contains("Public IDs: IANA Registrar ID: 292", Lines(info.ToText()));
+        Assert.Contains("Remarks: REDACTED FOR PRIVACY; Some data was removed.", Lines(info.ToText()));
+    }
 }

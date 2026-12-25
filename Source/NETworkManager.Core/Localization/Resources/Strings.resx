@@ -5855,4 +5855,13 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
   <data name="RDAPReferralCanceled" xml:space="preserve">
     <value>The query of the RDAP server of the registrar was canceled.</value>
   </data>
+  <data name="JobTitle" xml:space="preserve">
+    <value>Job title</value>
+  </data>
+  <data name="Remarks" xml:space="preserve">
+    <value>Remarks</value>
+  </data>
+  <data name="Website" xml:space="preserve">
+    <value>Website</value>
+  </data>
 </root>
