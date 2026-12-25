@@ -110,6 +110,11 @@ public class FirewallViewModel : ViewModelBase
     private readonly SearchDelay _searchDelay;
 
     /// <summary>
+    /// Maximum number of rules that are selected again after a refresh (selecting more rows blocks the UI).
+    /// </summary>
+    private const int MaxRulesToReselect = 1000;
+
+    /// <summary>
     /// Gets or sets the search text for filtering rules.
     /// The rules are filtered after a short delay (see <see cref="_searchDelay"/>).
     /// </summary>
@@ -324,14 +329,14 @@ public class FirewallViewModel : ViewModelBase
     public ICommand RefreshCommand => new RelayCommand(parameter => { _ = RefreshAction(); }, Refresh_CanExecute);
 
     /// <summary>
-    /// Returns <see langword="true"/> when no refresh is currently running and no rule is being modified.
+    /// Returns <see langword="true"/> when no dialog is open, no refresh is currently running and no rule is being modified.
     /// </summary>
-    private bool Refresh_CanExecute(object _) => !IsRefreshing && !IsModifying;
+    private bool Refresh_CanExecute(object _) => !DialogHelper.IsAnyDialogOpen() && !IsRefreshing && !IsModifying;
 
     /// <summary>
     /// Delegates to <see cref="Refresh"/> to reload the firewall rules.
     /// </summary>
-    private async Task RefreshAction() => await Refresh();
+    private async Task RefreshAction() => await Refresh(isManual: true);
 
     /// <summary>
     /// Gets the command to open the dialog for adding a new firewall rule.
@@ -699,6 +704,32 @@ public class FirewallViewModel : ViewModelBase
     }
 
     /// <summary>
+    /// Gets the command to copy a value of all selected rules, one line per rule.
+    /// </summary>
+    public ICommand CopySelectedResultsCommand => new RelayCommand(CopySelectedResultsAction);
+
+    private void CopySelectedResultsAction(object parameter)
+    {
+        Func<FirewallRule, string> selector = parameter switch
+        {
+            "Name" => x => x.Name,
+            "LocalAddresses" => x => x.LocalAddressesDisplay,
+            "LocalPorts" => x => x.LocalPortsDisplay,
+            "RemoteAddresses" => x => x.RemoteAddressesDisplay,
+            "RemotePorts" => x => x.RemotePortsDisplay,
+            "Program" => x => x.ProgramDisplay,
+            "Description" => x => x.Description,
+            _ => null
+        };
+
+        if (selector == null)
+            return;
+
+        ClipboardHelper.SetClipboard(string.Join(Environment.NewLine,
+            ResultsView.GetSelectedItemsInViewOrder<FirewallRule>(SelectedResults).Select(selector)));
+    }
+
+    /// <summary>
     /// Gets the command to export the current firewall rule list to a file.
     /// </summary>
     public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); }, Export_CanExecute);
@@ -796,14 +827,16 @@ public class FirewallViewModel : ViewModelBase
     /// Updates <see cref="StatusMessage"/> throughout to reflect loading progress.
     /// </summary>
     /// <param name="init">
-    /// When <see langword="true"/> the initial UI delay is skipped so the first load
-    /// on startup feels immediate.
+    /// First load: the loading indicator is shown instead of the list.
+    /// </param>
+    /// <param name="isManual">
+    /// Started by the user: takes at least the refresh interval, so the refresh button can't be spammed.
     /// </param>
     /// <returns>
     /// <see langword="true"/> if the rules were loaded successfully; otherwise (also if the rules were only loaded
     /// partially), <see langword="false"/>.
     /// </returns>
-    private async Task<bool> Refresh(bool init = false)
+    private async Task<bool> Refresh(bool init = false, bool isManual = false)
     {
         if (IsRefreshing)
             return false;
@@ -823,19 +856,16 @@ public class FirewallViewModel : ViewModelBase
 
             var onlyManagedRules = !ShowAllRules;
 
-            // The first load right away; a refresh takes at least the refresh interval (the refresh button can't be
-            // spammed), loading runs at the same time
-            var (rules, errors) = init
-                ? await Firewall.GetRulesAsync(onlyManagedRules: onlyManagedRules)
-                : await TaskHelper.WithMinimumDurationAsync(
+            var (rules, errors) = isManual
+                ? await TaskHelper.WithMinimumDurationAsync(
                     () => Firewall.GetRulesAsync(onlyManagedRules: onlyManagedRules),
-                    GlobalStaticConfiguration.ApplicationUIRefreshInterval);
+                    GlobalStaticConfiguration.ApplicationUIRefreshInterval)
+                : await Firewall.GetRulesAsync(onlyManagedRules: onlyManagedRules);
 
             Application.Current.Dispatcher.Invoke(() =>
             {
-                // Remember the selected rule, because replacing the rules clears the selection. The ID is not unique
-                // if all rules are shown (e.g. a local and a Group Policy rule with the same ID), so the source is compared too.
-                var selectedRule = SelectedResult;
+                // Replacing the rules clears the selection
+                var rulesToSelect = GetTargetEntries();
 
                 // Keep the details of the rules open
                 var expandedRules = Results.Where(rule => rule.IsExpanded).Select(rule => (rule.Id, rule.Source)).ToHashSet();
@@ -850,18 +880,7 @@ public class FirewallViewModel : ViewModelBase
 
                 _hasRulesManagedByPolicy = rules.Any(rule => rule.IsManagedByPolicy);
 
-                // Select the rule again (e.g. after it was enabled or edited), so the user doesn't have to search for it.
-                // If several rules were selected, only this rule is selected again. The view scrolls it into view.
-                // Not if the rule is hidden by the search now (e.g. renamed), otherwise actions (e.g. Del) would
-                // apply to a rule that is not visible.
-                if (selectedRule != null)
-                {
-                    var reloadedRule = rules.FirstOrDefault(rule =>
-                        rule.Id == selectedRule.Id && rule.Source == selectedRule.Source);
-
-                    if (reloadedRule != null && ResultsView.Contains(reloadedRule))
-                        SelectedResult = reloadedRule;
-                }
+                SelectAgain(rulesToSelect);
             });
 
             LastRefreshTime = DateTime.Now;
@@ -901,6 +920,31 @@ public class FirewallViewModel : ViewModelBase
     }
 
     /// <summary>
+    /// Selects the rules again after the list was reloaded, so an action can be repeated. Nothing is selected if there
+    /// are too many or if one no longer exists or is hidden by the search (e.g. renamed), otherwise an action would only
+    /// apply to a part.
+    /// </summary>
+    /// <param name="rules">The rules that were selected before.</param>
+    private void SelectAgain(List<FirewallRule> rules)
+    {
+        if (rules.Count is 0 or > MaxRulesToReselect)
+            return;
+
+        // The ID is not unique if all rules are shown (e.g. a local and a Group Policy rule), so the source is compared too
+        var keys = rules.Select(rule => (rule.Id, rule.Source)).ToHashSet();
+        var reloadedRules = Results.Where(rule => keys.Contains((rule.Id, rule.Source)) && ResultsView.Contains(rule)).ToList();
+
+        if (reloadedRules.Count != rules.Count)
+            return;
+
+        // The view scrolls a single rule into view
+        if (reloadedRules.Count == 1)
+            SelectedResult = reloadedRules[0];
+        else
+            SelectedResults = new ArrayList(reloadedRules);
+    }
+
+    /// <summary>
     /// Builds a <see cref="FirewallRule"/> from the values the user entered in the dialog.
     /// </summary>
     /// <param name="vm">The dialog ViewModel containing the user's input.</param>
@@ -912,58 +956,14 @@ public class FirewallViewModel : ViewModelBase
         Direction = vm.Direction,
         Action = vm.Action,
         Protocol = vm.Protocol,
-        LocalPorts = ParsePortsString(vm.LocalPorts),
-        RemotePorts = ParsePortsString(vm.RemotePorts),
-        LocalAddresses = ParseAddressesString(vm.LocalAddresses),
-        RemoteAddresses = ParseAddressesString(vm.RemoteAddresses),
+        LocalPorts = FirewallRuleParser.ParsePortInput(vm.LocalPorts),
+        RemotePorts = FirewallRuleParser.ParsePortInput(vm.RemotePorts),
+        LocalAddresses = FirewallRuleParser.ParseAddressInput(vm.LocalAddresses),
+        RemoteAddresses = FirewallRuleParser.ParseAddressInput(vm.RemoteAddresses),
         Program = string.IsNullOrWhiteSpace(vm.Program) ? null : new FirewallRuleProgram(vm.Program),
         InterfaceType = vm.InterfaceType,
         NetworkProfiles = [vm.NetworkProfileDomain, vm.NetworkProfilePrivate, vm.NetworkProfilePublic]
     };
-
-    /// <summary>
-    /// Parses a semicolon-separated port string (e.g. <c>"80; 443; 8080-8090"</c>) into a
-    /// list of <see cref="FirewallPortSpecification"/> objects.
-    /// </summary>
-    /// <param name="value">The semicolon-separated port string from the dialog.</param>
-    private static List<FirewallPortSpecification> ParsePortsString(string value)
-    {
-        var list = new List<FirewallPortSpecification>();
-
-        if (string.IsNullOrWhiteSpace(value))
-            return list;
-
-        foreach (var token in value.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
-        {
-            var dash = token.IndexOf('-');
-
-            if (dash > 0 &&
-                int.TryParse(token[..dash], out var start) &&
-                int.TryParse(token[(dash + 1)..], out var end))
-            {
-                list.Add(new FirewallPortSpecification(start, end));
-            }
-            else if (int.TryParse(token, out var port))
-            {
-                list.Add(new FirewallPortSpecification(port));
-            }
-        }
-
-        return list;
-    }
-
-    /// <summary>
-    /// Parses a semicolon-separated address string (e.g. <c>"192.168.1.0/24; LocalSubnet"</c>)
-    /// into a list of address strings.
-    /// </summary>
-    /// <param name="value">The semicolon-separated address string from the dialog.</param>
-    private static List<string> ParseAddressesString(string value)
-    {
-        if (string.IsNullOrWhiteSpace(value))
-            return [];
-
-        return [.. value.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)];
-    }
 
     /// <summary>
     /// Gets the command to filter right away (Enter in the search box, see

@@ -371,6 +371,37 @@
                                     </MenuItem.Icon>
                                 </MenuItem>
                                 <Separator />
+                                <MenuItem Header="{x:Static localization:Strings.CopyDots}"
+                                          Style="{StaticResource CopyMenuItem}">
+                                    <MenuItem Header="{x:Static localization:Strings.Name}"
+                                              Command="{Binding Path=CopySelectedResultsCommand}"
+                                              CommandParameter="Name"
+                                              Style="{StaticResource CopyMenuItem}" />
+                                    <MenuItem Header="{x:Static localization:Strings.LocalIPAddress}"
+                                              Command="{Binding Path=CopySelectedResultsCommand}"
+                                              CommandParameter="LocalAddresses"
+                                              Style="{StaticResource CopyMenuItem}" />
+                                    <MenuItem Header="{x:Static localization:Strings.LocalPort}"
+                                              Command="{Binding Path=CopySelectedResultsCommand}"
+                                              CommandParameter="LocalPorts"
+                                              Style="{StaticResource CopyMenuItem}" />
+                                    <MenuItem Header="{x:Static localization:Strings.RemoteIPAddress}"
+                                              Command="{Binding Path=CopySelectedResultsCommand}"
+                                              CommandParameter="RemoteAddresses"
+                                              Style="{StaticResource CopyMenuItem}" />
+                                    <MenuItem Header="{x:Static localization:Strings.RemotePort}"
+                                              Command="{Binding Path=CopySelectedResultsCommand}"
+                                              CommandParameter="RemotePorts"
+                                              Style="{StaticResource CopyMenuItem}" />
+                                    <MenuItem Header="{x:Static localization:Strings.Program}"
+                                              Command="{Binding Path=CopySelectedResultsCommand}"
+                                              CommandParameter="Program"
+                                              Style="{StaticResource CopyMenuItem}" />
+                                    <MenuItem Header="{x:Static localization:Strings.Description}"
+                                              Command="{Binding Path=CopySelectedResultsCommand}"
+                                              CommandParameter="Description"
+                                              Style="{StaticResource CopyMenuItem}" />
+                                </MenuItem>
                                 <MenuItem Header="{x:Static localization:Strings.ExportDots}"
                                           Command="{Binding ExportCommand}">
                                     <MenuItem.Icon>
