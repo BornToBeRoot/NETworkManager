@@ -31,8 +31,11 @@
         <Property Id="ARPURLUPDATEINFO" Value="https://borntoberoot.net/NETworkManager/download"/>
 
         <!-- Keep the folder of the installed version on an upgrade (found by the component of NETworkManager.exe), unless
-             INSTALLFOLDER is set on the command line. "file" is the type of the key path, the search returns its folder. -->
-        <Property Id="EXISTINGINSTALLFOLDER">
+             INSTALLFOLDER is set on the command line. "file" is the type of the key path, the search returns its folder.
+             Secure: otherwise the values of the wizard are not passed to the elevated installation if a user without admin
+             rights starts the setup. -->
+        <Property Id="INSTALLFOLDER" Secure="yes"/>
+        <Property Id="EXISTINGINSTALLFOLDER" Secure="yes">
             <ComponentSearch Id="ExistingInstallFolder"
                              Guid="$(var.ExecutableComponentGuid)"
                              Type="file"/>
@@ -45,7 +48,7 @@
         <!-- Desktop shortcut: DESKTOPSHORTCUT=0 on the command line disables it (saved in the registry for upgrades),
              DESKTOPSHORTCUT=1 enables it again -->
         <Property Id="DESKTOPSHORTCUT" Secure="yes"/>
-        <Property Id="SAVEDDESKTOPSHORTCUT">
+        <Property Id="SAVEDDESKTOPSHORTCUT" Secure="yes">
             <RegistrySearch Id="SavedDesktopShortcut"
                             Root="HKLM"
                             Key="SOFTWARE\NETworkManager"
