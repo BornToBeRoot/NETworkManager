@@ -45,6 +45,11 @@ Release date: **xx.xx.2026**
 - Slightly thinner scroll bars. On Windows 11, hovering the maximize button shows the snap layouts.
 - "Update available!" and "Restart required" in the title bar are now labels with an icon and a short text (only the icon if the window is narrow). The tooltip of the update shows the new version.
 
+**Firewall**
+
+- New design of the list, the details of a rule stay open when the list is reloaded. **Expand all**, **Collapse all** and **Export...** are available in the actions menu (⋮) above the list. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
+- After a change, the next action is possible right away and all selected rules stay selected. **Copy** works for several rules. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
+
 **Hosts File Editor**
 
 - New design of the list. **Export...** is also available in the actions menu (⋮) above the list. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
@@ -112,6 +117,20 @@ Release date: **xx.xx.2026**
 - Editing or deleting an SNTP server in the settings while the tool is open no longer crashes the application. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 - The IP endpoint is sorted by IP address. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 
+**Firewall**
+
+- Invalid ports (e.g. `80 81`) are no longer accepted. Before, they were ignored and the rule applied to all ports. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
+- Names and descriptions with typographic quotes (e.g. `Bob’s server`) no longer cause an error or run as PowerShell code. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
+- Port ranges that start with `0` (e.g. `0-1023`) are shown and copied correctly. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
+- ICMP rules limited to certain types can be edited and copied. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
+- **Copy as...** also warns if a rule is limited to dynamic addresses, an owner, a dynamic target or a platform, and is not possible if the rule could not be loaded completely. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
+- Incomplete addresses (e.g. `192.168.1`), reversed ranges and the character `|` in the name or description are shown as invalid in the dialog, so the input is no longer lost. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
+- An invalid port no longer blocks the dialog after the protocol was changed. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
+
+**Network Interface**
+
+- Network adapters with a typographic quote in the name can be configured. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
+
 **Hosts File Editor**
 
 - Changing an entry no longer damages umlauts and other special characters in an ANSI encoded `hosts` file, and the content is restored if writing fails. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
@@ -125,10 +144,18 @@ Release date: **xx.xx.2026**
 **IP Scanner**
 
 - **Export...** only offers **Selected** if rows are selected. Before, an empty file was written. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
+- Invalid ports in the settings (e.g. `80 81` or `1-2-3`) are no longer accepted. Before, other ports were scanned. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
+- A space in a host (e.g. `server1 server2`) is shown as invalid. Before, it was removed and another host was scanned. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
 
 **Port Scanner**
 
 - **Export...** only offers **Selected** if rows are selected. Before, an empty file was written. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
+- Invalid ports (e.g. `80 81`, in port profiles also `1-2-3`) are no longer accepted. Before, other ports were scanned. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
+- A space in a host (e.g. `server1 server2`) is shown as invalid. Before, it was removed and another host was scanned. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
+
+**Ping Monitor**
+
+- A space in a host (e.g. `server1 server2`) is shown as invalid. Before, it was removed and another host was pinged. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
 
 **Traceroute**
 

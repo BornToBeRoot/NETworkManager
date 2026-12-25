@@ -1,48 +1,20 @@
 ﻿using System.Globalization;
+using System.Linq;
 using System.Windows.Controls;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Utilities;
 
 namespace NETworkManager.Validators;
 
+/// <summary>
+///     Validates ports and port ranges separated by ";" (e.g. "80; 443; 8000-8100"), see
+///     <see cref="PortRangeHelper.IsValidPortOrPortRange" />.
+/// </summary>
 public class PortRangeValidator : ValidationRule
 {
     public override ValidationResult Validate(object value, CultureInfo cultureInfo)
     {
-        var isValid = true;
-
-        if (value == null)
-            return new ValidationResult(false, Strings.EnterValidPortOrPortRange);
-
-        foreach (var portOrRange in ((string)value).Replace(" ", "").Split(';'))
-            if (portOrRange.Contains('-'))
-            {
-                var portRange = portOrRange.Split('-');
-
-                if (int.TryParse(portRange[0], out var startPort) && int.TryParse(portRange[1], out var endPort))
-                {
-                    if (!PortRangeHelper.IsValidPortRange(startPort, endPort))
-                        isValid = false;
-                }
-                else
-                {
-                    isValid = false;
-                }
-            }
-            else
-            {
-                if (int.TryParse(portOrRange, out var portNumber))
-                {
-                    if (!PortRangeHelper.IsValidPort(portNumber))
-                        isValid = false;
-                }
-                else
-                {
-                    isValid = false;
-                }
-            }
-
-        return isValid
+        return value is string ports && ports.Split(';').All(PortRangeHelper.IsValidPortOrPortRange)
             ? ValidationResult.ValidResult
             : new ValidationResult(false, Strings.EnterValidPortOrPortRange);
     }

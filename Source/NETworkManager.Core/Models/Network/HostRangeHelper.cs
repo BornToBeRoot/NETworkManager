@@ -39,14 +39,16 @@ public static class HostRangeHelper
     /// <summary>
     ///     Create a list of hosts from a string input like "10.0.0.1; example.com; 10.0.0.0/24".
     ///     Inputs can also be separated by newlines (e.g. pasted from Excel, one host/range per line).
+    ///     Spaces are removed around an input and its separators (e.g. "10.0.0.1 - 10.0.0.5"). Others are kept, so the
+    ///     input is invalid: "10.0.0.1 2" is not "10.0.0.12" and "server1 server2" is not "server1server2".
     /// </summary>
     /// <param name="hosts">Hosts like "10.0.0.1; example.com; 10.0.0.0/24" or newline-separated lines</param>
     /// <returns>List of hosts.</returns>
     public static IEnumerable<string> CreateListFromInput(string hosts)
     {
-        return hosts.Replace(" ", "")
-            .Split([';', '\r', '\n'], StringSplitOptions.RemoveEmptyEntries)
-            .Select(x => x.Trim())
+        return hosts
+            .Split([';', '\r', '\n'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Select(x => Regex.Replace(x, @"\s*([-/,!\[\]])\s*", "$1"))
             .ToArray();
     }
 
@@ -290,9 +292,9 @@ public static class HostRangeHelper
     /// </param>
     /// <param name="cancellationToken">Token to monitor for cancellation requests.</param>
     /// <returns>
-    ///     Sorted, distinct list of hosts, the hostnames that could not be resolved and the number of hosts removed by
-    ///     the exclusions (e.g. to show that every IP address is excluded, also if a hostname could not be resolved).
-    ///     No hosts if the hostname of an exclusion could not be resolved (its IP addresses would be scanned).
+    ///     Sorted, distinct list of hosts, the hostnames that could not be resolved (also invalid inputs)
+    ///     and the number of hosts removed by the exclusions (e.g. to show that every IP address is excluded, also if a hostname could not be resolved).
+    ///     No hosts if an exclusion is invalid or its hostname could not be resolved (its IP addresses would be scanned).
     /// </returns>
     public static async Task<(List<(IPAddress ipAddress, string hostname)> hosts, List<string> hostnamesNotResolved,
             int excludedCount)>
@@ -369,6 +371,13 @@ public static class HostRangeHelper
                     }
 
                     break;
+
+                // TODO (2028): Remove (with its test cases): an old profile can have a space in a host, which
+                // was accepted before PR #3825. Reported, so the user can fix it
+                case HostRangeInputKind.Invalid:
+                    hostnameNotResolvedPerInput[index] = inputs[index];
+
+                    break;
             }
         }).ConfigureAwait(false);
 
@@ -418,7 +427,8 @@ public static class HostRangeHelper
     /// </summary>
     /// <param name="host">Input like "10.0.0.1", "10.0.0.0/28", "10.0.0.200-254" or "server.example.com".</param>
     /// <param name="cancellationToken">Token to monitor for cancellation requests.</param>
-    /// <returns>Check if an IP address is excluded, null if the hostname could not be resolved.</returns>
+    /// <returns>Check if an IP address is excluded, null if the hostname could not be resolved or the input is
+    /// invalid.</returns>
     private static async Task<Func<IPAddress, bool>> CreateExclusionAsync(string host,
         CancellationToken cancellationToken)
     {
@@ -476,9 +486,9 @@ public static class HostRangeHelper
 
                 return CreateIPv4RangeExclusion(network.Network, network.Broadcast);
 
-            // Not a valid input (rejected by the validation of the input) - excludes nothing
+            // Not a valid input (e.g. of a saved profile, which is not validated) - unknown which IP addresses are excluded
             default:
-                return _ => false;
+                return null;
         }
     }
 

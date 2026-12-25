@@ -24,9 +24,9 @@ Without administrator privileges, the view is read-only. Use the **Restart as ad
 
 The **Program** column shows the file name of the program the rule applies to (e.g. `putty.exe`). The full path (e.g. `%ProgramFiles%\PuTTY\putty.exe`) is shown as tooltip and in the row details.
 
-Click the chevron in front of a rule to show its details: program (full path), interface type, network profiles, description, source (`Local`, `Group Policy`, `Mobile Device Management (MDM)` or `Windows (runtime)`) and, if set, the [unsupported properties](#rules-not-managed-by-networkmanager) the rule uses (e.g. ICMP types or a service).
+Click the chevron in front of a rule to show its details (they stay open when the list is reloaded): program (full path), interface type, network profiles, description, source (`Local`, `Group Policy`, `Mobile Device Management (MDM)` or `Windows (runtime)`) and, if set, the [unsupported properties](#rules-not-managed-by-networkmanager) the rule uses (e.g. ICMP types or a service).
 
-The selected rule stays selected (and is scrolled into view) when the list is reloaded, e.g. after it was enabled, disabled or edited. If several rules were selected, only one of them stays selected.
+The selected rule stays selected (and is scrolled into view) when the list is reloaded, e.g. after it was enabled, disabled or edited. If several rules were selected, all of them stay selected (up to 1000).
 
 The search above the list finds rules by name, program, direction, action, protocol, local / remote addresses, local / remote ports and description. The list is filtered after a short delay while typing.
 
@@ -36,6 +36,7 @@ The search above the list finds rules by name, program, direction, action, proto
 |--------|-------------|
 | **Add rule...** | Opens a dialog to create a new firewall rule |
 | **Windows Firewall Settings** | Opens the Windows Firewall management console (`WF.msc`) |
+| **Actions** (⋮) | **Expand all** / **Collapse all** shows or hides the details of all rules, **Export...** exports the rules shown to a file (disabled without rules), see [Export format](../faq/export-format.md) |
 
 ### Rules not managed by NETworkManager
 
@@ -53,11 +54,11 @@ If at least one of the selected rules is managed by a policy, **Enable**, **Disa
 
 Rules not managed by NETworkManager can be enabled, disabled, deleted (also together with other selected rules) or used as a template via **Copy as...** (the copy is created as a new rule managed by NETworkManager), but editing them is not supported (yet). These rules may use properties that can't be shown in the edit dialog (e.g. rule group, service, ICMP types, edge traversal or app packages). The **Edit** action is disabled for these rules.
 
-Some rules (mostly Windows built-in rules) use values that are not supported by NETworkManager, such as port keywords (e.g. `RPC`, `RPCEPMap`, `IPHTTPSIn`), a combination of interface types (e.g. `Wired, Wireless`), a protocol that is not listed in the dialog (e.g. `IGMP` or `IPv6`) or the program `System`. These values are shown as they are, but such rules can neither be **edited** nor used for **Copy as...**, because the dialog can't show or keep these values and the new rule could apply to more traffic (e.g. to all ports). This also applies to rules managed by NETworkManager that were changed outside of NETworkManager (e.g. in the Windows Firewall management console).
+Some rules (mostly Windows built-in rules) use values that are not supported by NETworkManager, such as port keywords (e.g. `RPC`, `RPCEPMap`, `IPHTTPSIn`), a combination of interface types (e.g. `Wired, Wireless`), a protocol that is not listed in the dialog (e.g. `IGMP` or `IPv6`) or the program `System`. These values are shown as they are, but such rules can neither be **edited** nor used for **Copy as...**, because the dialog can't show or keep these values and the new rule could apply to more traffic (e.g. to all ports). This also applies to rules managed by NETworkManager that were changed outside of NETworkManager (e.g. in the Windows Firewall management console), and to rules that could not be loaded completely (a warning is shown below the list).
 
 When enabling, disabling or deleting rules and at least one of the selected rules is not managed by NETworkManager, a warning listing these rules is shown, which must be confirmed (for delete, the warning is added to the existing confirmation).
 
-When using **Copy as...** on a rule that uses properties which are not supported by NETworkManager but restrict the traffic (ICMP types, a service, an app package, specific network adapters, or users / required authentication, e.g. set in the Windows Firewall management console), a warning listing these properties is shown first, which must be confirmed. These properties are not copied, so the new rule may apply to more traffic than the original rule (e.g. to all services of a program instead of a single one). Review the new rule carefully before saving it. When editing a rule, these properties are kept.
+When using **Copy as...** on a rule that uses properties which are not supported by NETworkManager but restrict the traffic (ICMP types, a service, an app package, specific network adapters, users / required authentication, dynamic keyword addresses, a dynamic target or a platform, e.g. set in the Windows Firewall management console), a warning listing these properties is shown first, which must be confirmed. These properties are not copied, so the new rule may apply to more traffic than the original rule (e.g. to all services of a program instead of a single one). Review the new rule carefully before saving it. When editing a rule, these properties are kept.
 
 :::warning
 
@@ -76,7 +77,7 @@ Multiple rules can be selected (`Ctrl` / `Shift` + click) to enable, disable or 
 | **Edit** | Opens the edit dialog for the selected rule (single rule only, only rules managed by NETworkManager without [unsupported values](#rules-not-managed-by-networkmanager)) |
 | **Copy as** | Opens the dialog pre-filled with the selected rule to create a new rule based on it (single rule only, not for rules with [unsupported values](#rules-not-managed-by-networkmanager)) |
 | **Delete** | Removes the selected rule or rules (after confirmation) |
-| **Copy** | Copies the rule information to the clipboard (single rule only) |
+| **Copy** | Copies the rule information to the clipboard (several selected rules: one line per rule) |
 | **Export** | Exports the rules shown (all or the selected ones) to a file in the order shown (CSV, XML or JSON, incl. whether the rule is managed by NETworkManager and its source), see [Export format](../faq/export-format.md) |
 
 ### Keyboard shortcuts
@@ -117,7 +118,7 @@ Display name of the firewall rule.
 
 :::note
 
-The name is required and must not be empty. Internally the rule is stored with the prefix `NETworkManager_` (e.g. `NETworkManager_Webserver (HTTP/HTTPS)`).
+The name is required and must not be empty. The character `|` is not allowed (also in the description). Internally the rule is stored with the prefix `NETworkManager_` (e.g. `NETworkManager_Webserver (HTTP/HTTPS)`).
 
 :::
 

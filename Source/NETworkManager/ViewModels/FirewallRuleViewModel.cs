@@ -224,6 +224,11 @@ public class FirewallRuleViewModel : ViewModelBase
             {
                 LocalPorts = string.Empty;
                 RemotePorts = string.Empty;
+
+                // An invalid text is only in the text box, not in the property. Without a notification it stays there
+                // (hidden) and blocks the OK button
+                OnPropertyChanged(nameof(LocalPorts));
+                OnPropertyChanged(nameof(RemotePorts));
             }
 
             OnPropertyChanged();

@@ -12,10 +12,8 @@
     xmlns:internalControls="clr-namespace:NETworkManager.Controls"
     xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Core"
     xmlns:firewall="clr-namespace:NETworkManager.Models.Firewall;assembly=NETworkManager.Core"
-    xmlns:dialogs="clr-namespace:MahApps.Metro.Controls.Dialogs;assembly=MahApps.Metro"
+    xmlns:utilities="clr-namespace:NETworkManager.Utilities;assembly=NETworkManager.Core"
     xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
-    xmlns:networkManager="clr-namespace:NETworkManager"
-    dialogs:DialogParticipation.Register="{Binding}"
     mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:FirewallViewModel}">
     <UserControl.Resources>
         <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
@@ -48,53 +46,80 @@
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
-                    <!-- Row 0: Header + Refresh + Search -->
-                    <Grid Grid.Row="0">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0"
+                    <!-- Row 0: Header + Refresh + Search + Actions -->
+                    <icons:ResultHeaderPanel Grid.Row="0">
+                        <TextBlock icons:ResultHeaderPanel.Slot="Title"
                                    Style="{StaticResource HeaderTextBlock}"
                                    Text="{x:Static localization:Strings.FirewallRules}"
-                                   VerticalAlignment="Center" />
-                        <internalControls:RefreshStatusControl Grid.Column="1"
+                                   Margin="0" />
+                        <internalControls:RefreshStatusControl icons:ResultHeaderPanel.Slot="Fill"
                                                                LastRefreshTime="{Binding LastRefreshTime}"
                                                                IsRefreshing="{Binding IsRefreshing}"
-                                                               HorizontalAlignment="Right"
-                                                               Margin="10,0,10,0" />
-                        <StackPanel Grid.Column="2"
+                                                               HorizontalAlignment="Right" />
+                        <StackPanel icons:ResultHeaderPanel.Slot="Tools"
                                     Orientation="Horizontal"
-                                    VerticalAlignment="Center"
-                                    HorizontalAlignment="Right">
+                                    VerticalAlignment="Center">
                             <Button Command="{Binding Path=RefreshCommand}"
                                     Style="{StaticResource CleanButton}"
                                     ToolTip="{x:Static localization:Strings.Refresh}"
                                     Margin="0,0,10,0">
-                                <Rectangle Width="16" Height="16"
+                                <Rectangle Style="{StaticResource ToolbarIconRectangle}"
                                            wpfHelpers:ReloadAnimationHelper.IsReloading="{Binding IsRefreshing}">
                                     <Rectangle.OpacityMask>
                                         <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=RefreshCw}" />
                                     </Rectangle.OpacityMask>
-                                    <Rectangle.Style>
-                                        <Style TargetType="{x:Type Rectangle}">
-                                            <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray3}" />
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsMouseOver}" Value="True">
-                                                    <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray5}" />
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </Rectangle.Style>
                                 </Rectangle>
                             </Button>
                             <TextBox Width="250"
                                      Text="{Binding RulesSearch, UpdateSourceTrigger=PropertyChanged}"
                                      wpfHelpers:SearchTextBoxHelper.EnterCommand="{Binding ApplySearchCommand}"
                                      Style="{StaticResource SearchTextBox}" />
+                            <!-- Actions on the whole list (the row context menu has the actions on the selected rows) -->
+                            <Button wpfHelpers:ContextMenuButtonHelper.OpenOnClick="True"
+                                    Style="{StaticResource CleanButton}"
+                                    ToolTip="{x:Static localization:Strings.Actions}"
+                                    Margin="10,0,0,0">
+                                <Rectangle Style="{StaticResource ToolbarIconRectangle}">
+                                    <Rectangle.OpacityMask>
+                                        <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=EllipsisVertical}" />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                                <Button.ContextMenu>
+                                    <ContextMenu Style="{StaticResource DefaultContextMenu}" MinWidth="150"
+                                                 DataContext="{Binding Data, Source={StaticResource BindingProxy}}">
+                                        <MenuItem Header="{x:Static localization:Strings.ExpandAll}" Command="{Binding ExpandAllCommand}">
+                                            <MenuItem.Icon>
+                                                <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                                                    <Rectangle.OpacityMask>
+                                                        <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=ListChevronsUpDown}" />
+                                                    </Rectangle.OpacityMask>
+                                                </Rectangle>
+                                            </MenuItem.Icon>
+                                        </MenuItem>
+                                        <MenuItem Header="{x:Static localization:Strings.CollapseAll}" Command="{Binding CollapseAllCommand}">
+                                            <MenuItem.Icon>
+                                                <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                                                    <Rectangle.OpacityMask>
+                                                        <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=ListChevronsDownUp}" />
+                                                    </Rectangle.OpacityMask>
+                                                </Rectangle>
+                                            </MenuItem.Icon>
+                                        </MenuItem>
+                                        <Separator />
+                                        <MenuItem Header="{x:Static localization:Strings.ExportDots}" Command="{Binding ExportCommand}">
+                                            <MenuItem.Icon>
+                                                <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                                                    <Rectangle.OpacityMask>
+                                                        <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=FileOutput}" />
+                                                    </Rectangle.OpacityMask>
+                                                </Rectangle>
+                                            </MenuItem.Icon>
+                                        </MenuItem>
+                                    </ContextMenu>
+                                </Button.ContextMenu>
+                            </Button>
                         </StackPanel>
-                    </Grid>
+                    </icons:ResultHeaderPanel>
 
                     <!-- Row 2: DataGrid -->
                     <icons:MultiSelectDataGrid
@@ -104,7 +129,8 @@
                         ItemsSource="{Binding ResultsView}"
                         SelectedItem="{Binding SelectedResult}"
                         SelectedItemsList="{Binding SelectedResults, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                        RowDetailsVisibilityMode="Collapsed"
+                        Style="{StaticResource ListDataGrid}"
+                        VirtualizingPanel.ScrollUnit="Pixel"
                         wpfHelpers:DataGridHelper.FillRemainingWidth="True">
                         <icons:MultiSelectDataGrid.InputBindings>
                             <KeyBinding Command="{Binding EditRuleCommand}" Key="F2" />
@@ -345,6 +371,37 @@
                                     </MenuItem.Icon>
                                 </MenuItem>
                                 <Separator />
+                                <MenuItem Header="{x:Static localization:Strings.CopyDots}"
+                                          Style="{StaticResource CopyMenuItem}">
+                                    <MenuItem Header="{x:Static localization:Strings.Name}"
+                                              Command="{Binding Path=CopySelectedResultsCommand}"
+                                              CommandParameter="Name"
+                                              Style="{StaticResource CopyMenuItem}" />
+                                    <MenuItem Header="{x:Static localization:Strings.LocalIPAddress}"
+                                              Command="{Binding Path=CopySelectedResultsCommand}"
+                                              CommandParameter="LocalAddresses"
+                                              Style="{StaticResource CopyMenuItem}" />
+                                    <MenuItem Header="{x:Static localization:Strings.LocalPort}"
+                                              Command="{Binding Path=CopySelectedResultsCommand}"
+                                              CommandParameter="LocalPorts"
+                                              Style="{StaticResource CopyMenuItem}" />
+                                    <MenuItem Header="{x:Static localization:Strings.RemoteIPAddress}"
+                                              Command="{Binding Path=CopySelectedResultsCommand}"
+                                              CommandParameter="RemoteAddresses"
+                                              Style="{StaticResource CopyMenuItem}" />
+                                    <MenuItem Header="{x:Static localization:Strings.RemotePort}"
+                                              Command="{Binding Path=CopySelectedResultsCommand}"
+                                              CommandParameter="RemotePorts"
+                                              Style="{StaticResource CopyMenuItem}" />
+                                    <MenuItem Header="{x:Static localization:Strings.Program}"
+                                              Command="{Binding Path=CopySelectedResultsCommand}"
+                                              CommandParameter="Program"
+                                              Style="{StaticResource CopyMenuItem}" />
+                                    <MenuItem Header="{x:Static localization:Strings.Description}"
+                                              Command="{Binding Path=CopySelectedResultsCommand}"
+                                              CommandParameter="Description"
+                                              Style="{StaticResource CopyMenuItem}" />
+                                </MenuItem>
                                 <MenuItem Header="{x:Static localization:Strings.ExportDots}"
                                           Command="{Binding ExportCommand}">
                                     <MenuItem.Icon>
@@ -358,7 +415,7 @@
                             </ContextMenu>
                         </icons:MultiSelectDataGrid.Resources>
                         <icons:MultiSelectDataGrid.RowStyle>
-                            <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource MahApps.Styles.DataGridRow}">
+                            <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource ListDataGridRow}">
                                 <EventSetter Event="MouseDoubleClick" Handler="DataGridRow_MouseDoubleClick" />
                                 <Setter Property="ContextMenu" Value="{StaticResource MultiRowContextMenu}" />
                                 <Style.Triggers>
@@ -370,30 +427,15 @@
                         </icons:MultiSelectDataGrid.RowStyle>
                         <icons:MultiSelectDataGrid.Columns>
 
-                            <!-- Expand / collapse row details -->
-                            <DataGridTemplateColumn Header="" Width="24" CanUserResize="False" CanUserSort="False">
+                            <!-- Details (a click on the row only selects it) -->
+                            <DataGridTemplateColumn Width="32" CanUserResize="False" CanUserSort="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Button Click="ExpandRowDetails_OnClick" Style="{StaticResource CleanButton}">
-                                            <Rectangle x:Name="ExpandRowDetails" Height="16" Width="16"
-                                                       Fill="{DynamicResource MahApps.Brushes.Gray3}">
-                                                <Rectangle.OpacityMask>
-                                                    <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=ChevronRight}" />
-                                                </Rectangle.OpacityMask>
-                                            </Rectangle>
-                                        </Button>
-                                        <DataTemplate.Triggers>
-                                            <DataTrigger Binding="{Binding Path=DetailsVisibility, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGridRow}}" Value="Visible">
-                                                <Setter TargetName="ExpandRowDetails" Property="OpacityMask">
-                                                    <Setter.Value>
-                                                        <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=ChevronDown}" />
-                                                    </Setter.Value>
-                                                </Setter>
-                                            </DataTrigger>
-                                            <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter TargetName="ExpandRowDetails" Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray5}" />
-                                            </Trigger>
-                                        </DataTemplate.Triggers>
+                                        <!-- UpdateSourceTrigger: a binding in a cell is part of the row's binding group and would only
+                                             update the rule when another row is selected -->
+                                        <ToggleButton IsChecked="{Binding IsExpanded, UpdateSourceTrigger=PropertyChanged}"
+                                                      Style="{StaticResource ListDataGridDetailsToggleButton}"
+                                                      ToolTip="{x:Static localization:Strings.Details}" />
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
@@ -403,7 +445,7 @@
                                                     Width="24" CanUserResize="False"
                                                     Visibility="{Binding Data.ShowAllRules, Source={StaticResource BindingProxy}, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
                                 <DataGridTemplateColumn.HeaderStyle>
-                                    <Style TargetType="{x:Type DataGridColumnHeader}" BasedOn="{StaticResource DefaultDataGridColumnHeader}">
+                                    <Style TargetType="{x:Type DataGridColumnHeader}" BasedOn="{StaticResource ListDataGridColumnHeader}">
                                         <Setter Property="ToolTip" Value="{x:Static localization:Strings.FirewallRuleManagedMessage}" />
                                     </Style>
                                 </DataGridTemplateColumn.HeaderStyle>
@@ -422,7 +464,7 @@
                                             </Rectangle>
                                         </Border>
                                         <DataTemplate.Triggers>
-                                            <DataTrigger Binding="{Binding (firewall:FirewallRule.IsManaged)}" Value="True">
+                                            <DataTrigger Binding="{Binding IsManaged}" Value="True">
                                                 <Setter TargetName="ManagedBorder" Property="ToolTip" Value="{x:Static localization:Strings.FirewallRuleManagedMessage}" />
                                                 <Setter TargetName="ManagedIcon" Property="OpacityMask">
                                                     <Setter.Value>
@@ -430,7 +472,7 @@
                                                     </Setter.Value>
                                                 </Setter>
                                             </DataTrigger>
-                                            <DataTrigger Binding="{Binding (firewall:FirewallRule.Source)}" Value="{x:Static firewall:FirewallRuleSource.GroupPolicy}">
+                                            <DataTrigger Binding="{Binding Source}" Value="{x:Static firewall:FirewallRuleSource.GroupPolicy}">
                                                 <Setter TargetName="ManagedBorder" Property="ToolTip" Value="{x:Static localization:Strings.FirewallRuleManagedByGroupPolicyMessage}" />
                                                 <Setter TargetName="ManagedIcon" Property="OpacityMask">
                                                     <Setter.Value>
@@ -438,7 +480,7 @@
                                                     </Setter.Value>
                                                 </Setter>
                                             </DataTrigger>
-                                            <DataTrigger Binding="{Binding (firewall:FirewallRule.Source)}" Value="{x:Static firewall:FirewallRuleSource.MDM}">
+                                            <DataTrigger Binding="{Binding Source}" Value="{x:Static firewall:FirewallRuleSource.MDM}">
                                                 <Setter TargetName="ManagedBorder" Property="ToolTip" Value="{x:Static localization:Strings.FirewallRuleManagedByMDMMessage}" />
                                                 <Setter TargetName="ManagedIcon" Property="OpacityMask">
                                                     <Setter.Value>
@@ -446,7 +488,7 @@
                                                     </Setter.Value>
                                                 </Setter>
                                             </DataTrigger>
-                                            <DataTrigger Binding="{Binding (firewall:FirewallRule.Source)}" Value="{x:Static firewall:FirewallRuleSource.Other}">
+                                            <DataTrigger Binding="{Binding Source}" Value="{x:Static firewall:FirewallRuleSource.Other}">
                                                 <Setter TargetName="ManagedBorder" Property="ToolTip" Value="{x:Static localization:Strings.FirewallRuleManagedByOtherMessage}" />
                                                 <Setter TargetName="ManagedIcon" Property="OpacityMask">
                                                     <Setter.Value>
@@ -460,14 +502,28 @@
                             </DataGridTemplateColumn>
 
                             <!-- Enabled -->
-                            <DataGridCheckBoxColumn Header="{x:Static localization:Strings.Enabled}"
-                                                    Binding="{Binding (firewall:FirewallRule.IsEnabled)}"
-                                                    SortMemberPath="IsEnabled"
-                                                    MinWidth="70" />
+                            <DataGridTemplateColumn Header="{x:Static localization:Strings.Enabled}"
+                                                    ClipboardContentBinding="{Binding IsEnabled, Converter={StaticResource BooleanToStringConverter}}"
+                                                    SortMemberPath="IsEnabled" MinWidth="100">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate DataType="{x:Type firewall:FirewallRule}">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Ellipse x:Name="StatusDot" Style="{StaticResource StatusDot}" />
+                                            <TextBlock Text="{Binding IsEnabled, Converter={StaticResource BooleanToStringConverter}}"
+                                                       VerticalAlignment="Center" />
+                                        </StackPanel>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding IsEnabled}" Value="True">
+                                                <Setter TargetName="StatusDot" Property="Tag" Value="{x:Static utilities:StatusLevel.Success}" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
 
                             <!-- Name -->
                             <DataGridTextColumn Header="{x:Static localization:Strings.Name}"
-                                                Binding="{Binding (firewall:FirewallRule.Name)}"
+                                                Binding="{Binding Name}"
                                                 SortMemberPath="Name"
                                                 MinWidth="150" />
 
@@ -476,21 +532,22 @@
                                                 SortMemberPath="ProgramFileName"
                                                 MinWidth="100">
                                 <DataGridTextColumn.Binding>
-                                    <Binding Path="(firewall:FirewallRule.ProgramFileName)">
+                                    <Binding Path="ProgramFileName">
                                         <Binding.TargetNullValue>
                                             <x:Static Member="localization:Strings.Any" />
                                         </Binding.TargetNullValue>
                                     </Binding>
                                 </DataGridTextColumn.Binding>
                                 <DataGridTextColumn.ElementStyle>
-                                    <Style TargetType="{x:Type TextBlock}">
-                                        <Setter Property="ToolTip" Value="{Binding (firewall:FirewallRule.ProgramDisplay)}" />
+                                    <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource MahApps.Styles.TextBlock.DataGrid}">
+                                        <Setter Property="ToolTip" Value="{Binding ProgramDisplay}" />
                                     </Style>
                                 </DataGridTextColumn.ElementStyle>
                             </DataGridTextColumn>
                             
                             <!-- Direction -->
                             <DataGridTemplateColumn Header="{x:Static localization:Strings.Direction}"
+                                                    ClipboardContentBinding="{Binding Direction, Converter={StaticResource FirewallRuleDirectionToStringConverter}}"
                                                     SortMemberPath="Direction" MinWidth="90">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate DataType="{x:Type firewall:FirewallRule}">
@@ -518,40 +575,16 @@
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
 
-                            <!-- Action icon -->
-                            <DataGridTemplateColumn Header="" SortMemberPath="Action"
-                                                    Width="24" CanUserResize="False" CanUserSort="False">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate DataType="{x:Type firewall:FirewallRule}">
-                                        <Rectangle x:Name="ActionIcon" Width="16" Height="16"
-                                                   Fill="{DynamicResource Brushes.Status.Error}">
-                                            <Rectangle.OpacityMask>
-                                                <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=X}" />
-                                            </Rectangle.OpacityMask>
-                                        </Rectangle>
-                                        <DataTemplate.Triggers>
-                                            <DataTrigger Binding="{Binding (firewall:FirewallRule.Action)}" Value="{x:Static firewall:FirewallRuleAction.Allow}">
-                                                <Setter TargetName="ActionIcon" Property="Fill" Value="{DynamicResource Brushes.Status.Success}" />
-                                                <Setter TargetName="ActionIcon" Property="OpacityMask">
-                                                    <Setter.Value>
-                                                        <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Check}" />
-                                                    </Setter.Value>
-                                                </Setter>
-                                            </DataTrigger>
-                                        </DataTemplate.Triggers>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                            </DataGridTemplateColumn>
-
-                            <!-- Action text -->
+                            <!-- Action -->
                             <DataGridTemplateColumn Header="{x:Static localization:Strings.Action}"
+                                                    ClipboardContentBinding="{Binding Action, Converter={StaticResource FirewallRuleActionToStringConverter}}"
                                                     SortMemberPath="Action" MinWidth="70">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate DataType="{x:Type firewall:FirewallRule}">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                             <Ellipse Style="{StaticResource StatusDot}"
-                                                     Tag="{Binding (firewall:FirewallRule.Action), Converter={StaticResource FirewallRuleActionToStatusLevelConverter}}" />
-                                            <TextBlock Text="{Binding (firewall:FirewallRule.Action), Converter={StaticResource FirewallRuleActionToStringConverter}}"
+                                                     Tag="{Binding Action, Converter={StaticResource FirewallRuleActionToStatusLevelConverter}}" />
+                                            <TextBlock Text="{Binding Action, Converter={StaticResource FirewallRuleActionToStringConverter}}"
                                                        VerticalAlignment="Center" />
                                         </StackPanel>
                                     </DataTemplate>
@@ -560,7 +593,7 @@
 
                             <!-- Protocol -->
                             <DataGridTextColumn Header="{x:Static localization:Strings.Protocol}"
-                                                Binding="{Binding (firewall:FirewallRule.Protocol), Converter={StaticResource FirewallProtocolToStringConverter}}"
+                                                Binding="{Binding Protocol, Converter={StaticResource FirewallProtocolToStringConverter}}"
                                                 SortMemberPath="Protocol"
                                                 MinWidth="80" />
 
@@ -569,7 +602,7 @@
                                                 SortMemberPath="LocalAddressesDisplay"
                                                 MinWidth="120">
                                 <DataGridTextColumn.Binding>
-                                    <Binding Path="(firewall:FirewallRule.LocalAddressesDisplay)">
+                                    <Binding Path="LocalAddressesDisplay">
                                         <Binding.TargetNullValue>
                                             <x:Static Member="localization:Strings.Any" />
                                         </Binding.TargetNullValue>
@@ -582,7 +615,7 @@
                                                 SortMemberPath="LocalPortsDisplay"
                                                 MinWidth="100">
                                 <DataGridTextColumn.Binding>
-                                    <Binding Path="(firewall:FirewallRule.LocalPortsDisplay)">
+                                    <Binding Path="LocalPortsDisplay">
                                         <Binding.TargetNullValue>
                                             <x:Static Member="localization:Strings.Any" />
                                         </Binding.TargetNullValue>
@@ -595,7 +628,7 @@
                                                 SortMemberPath="RemoteAddressesDisplay"
                                                 MinWidth="120">
                                 <DataGridTextColumn.Binding>
-                                    <Binding Path="(firewall:FirewallRule.RemoteAddressesDisplay)">
+                                    <Binding Path="RemoteAddressesDisplay">
                                         <Binding.TargetNullValue>
                                             <x:Static Member="localization:Strings.Any" />
                                         </Binding.TargetNullValue>
@@ -608,7 +641,7 @@
                                                 SortMemberPath="RemotePortsDisplay"
                                                 MinWidth="100">
                                 <DataGridTextColumn.Binding>
-                                    <Binding Path="(firewall:FirewallRule.RemotePortsDisplay)">
+                                    <Binding Path="RemotePortsDisplay">
                                         <Binding.TargetNullValue>
                                             <x:Static Member="localization:Strings.Any" />
                                         </Binding.TargetNullValue>
@@ -618,109 +651,88 @@
 
                         </icons:MultiSelectDataGrid.Columns>
 
-                        <!-- Expanded row details -->
+                        <!-- Details of a rule, as part of the row -->
                         <icons:MultiSelectDataGrid.RowDetailsTemplate>
                             <DataTemplate DataType="{x:Type firewall:FirewallRule}">
-                                <Border BorderThickness="1,0,1,1" Background="{DynamicResource MahApps.Brushes.Window.Background}">
-                                    <Border.Style>
-                                        <Style TargetType="{x:Type Border}">
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding Path=IsSelected, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGridRow}}" Value="False">
-                                                    <Setter Property="BorderBrush" Value="{DynamicResource Brushes.Surface.Border}" />
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </Border.Style>
-                                    <Grid Margin="36,10,10,10">
-                                        <Grid.Resources>
-                                            <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource TextBlockAsTextBox}">
-                                                <Setter Property="ContextMenu" Value="{StaticResource CopyContextMenu}" />
-                                            </Style>
-                                        </Grid.Resources>
+                                <Border Style="{StaticResource ListDataGridDetailsBorder}"
+                                        Visibility="{Binding IsExpanded, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                                    <Grid Style="{StaticResource ListDataGridDetailsGrid}">
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto" MinWidth="150" />
-                                            <ColumnDefinition Width="10" />
-                                            <ColumnDefinition Width="Auto" MinWidth="200" />
-                                            <ColumnDefinition Width="30" />
-                                            <ColumnDefinition Width="Auto" MinWidth="150" />
-                                            <ColumnDefinition Width="10" />
-                                            <ColumnDefinition Width="Auto" MinWidth="200" />
-                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="1*" />
+                                            <ColumnDefinition Width="20" />
+                                            <ColumnDefinition Width="1*" />
                                         </Grid.ColumnDefinitions>
-                                        <Grid.RowDefinitions>
-                                            <RowDefinition Height="Auto" />
-                                            <RowDefinition Height="5" />
-                                            <RowDefinition Height="Auto" />
-                                            <RowDefinition Height="5" />
-                                            <RowDefinition Height="Auto" />
-                                        </Grid.RowDefinitions>
-
-                                        <!-- Row 0: Program | Interface type -->
-                                        <TextBlock Grid.Row="0" Grid.Column="0"
-                                                   Text="{x:Static localization:Strings.Program}"
-                                                   Style="{StaticResource InfoTextBlock}" />
-                                        <TextBox Grid.Row="0" Grid.Column="2">
-                                            <TextBox.Text>
-                                                <Binding Path="(firewall:FirewallRule.ProgramDisplay)" Mode="OneWay">
-                                                    <Binding.TargetNullValue>
-                                                        <x:Static Member="localization:Strings.Any" />
-                                                    </Binding.TargetNullValue>
-                                                </Binding>
-                                            </TextBox.Text>
-                                        </TextBox>
-
-                                        <TextBlock Grid.Row="0" Grid.Column="4"
-                                                   Text="{x:Static localization:Strings.InterfaceType}"
-                                                   Style="{StaticResource InfoTextBlock}" />
-                                        <TextBox Grid.Row="0" Grid.Column="6">
-                                            <TextBox.Style>
-                                                <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource TextBlockAsTextBox}">
-                                                    <Setter Property="ContextMenu" Value="{StaticResource CopyContextMenu}" />
-                                                    <!-- Unsupported combination of interface types (e.g. "Wired, Wireless") is shown as is -->
-                                                    <Setter Property="Text" Value="{Binding (firewall:FirewallRule.InterfaceTypeRaw), Mode=OneWay}" />
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding (firewall:FirewallRule.InterfaceTypeRaw)}" Value="{x:Null}">
-                                                            <Setter Property="Text" Value="{Binding (firewall:FirewallRule.InterfaceType), Mode=OneWay, Converter={StaticResource FirewallInterfaceTypeToStringConverter}}" />
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </TextBox.Style>
-                                        </TextBox>
-
-                                        <!-- Row 2: Network profiles | Description -->
-                                        <TextBlock Grid.Row="2" Grid.Column="0"
-                                                   Text="{x:Static localization:Strings.NetworkProfiles}"
-                                                   Style="{StaticResource InfoTextBlock}" />
-                                        <TextBox Grid.Row="2" Grid.Column="2"
-                                                 Text="{Binding (firewall:FirewallRule.NetworkProfiles), Mode=OneWay, Converter={StaticResource FirewallNetworkProfilesToStringConverter}}" />
-
-                                        <TextBlock Grid.Row="2" Grid.Column="4"
-                                                   Text="{x:Static localization:Strings.Description}"
-                                                   Style="{StaticResource InfoTextBlock}" />
-                                        <TextBox Grid.Row="2" Grid.Column="6"
-                                                 Text="{Binding (firewall:FirewallRule.Description), Mode=OneWay}" />
-
-                                        <!-- Row 4: Source | Unsupported properties (only if the rule has properties that are not shown, e.g. ICMP types) -->
-                                        <TextBlock Grid.Row="4" Grid.Column="0"
-                                                   Text="{x:Static localization:Strings.Source}"
-                                                   Style="{StaticResource InfoTextBlock}" />
-                                        <TextBox Grid.Row="4" Grid.Column="2"
-                                                 Text="{Binding (firewall:FirewallRule.Source), Mode=OneWay, Converter={StaticResource FirewallRuleSourceToStringConverter}}" />
-
-                                        <TextBlock Grid.Row="4" Grid.Column="4"
-                                                   Text="{x:Static localization:Strings.UnsupportedProperties}"
-                                                   Style="{StaticResource InfoTextBlock}"
-                                                   Visibility="{Binding (firewall:FirewallRule.HasHiddenProperties), Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
-                                        <TextBox Grid.Row="4" Grid.Column="6"
-                                                 Text="{Binding (firewall:FirewallRule.HiddenProperties), Mode=OneWay, Converter={StaticResource FirewallRuleHiddenPropertiesToStringConverter}}"
-                                                 Visibility="{Binding (firewall:FirewallRule.HasHiddenProperties), Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="{x:Static localization:Strings.General}" Style="{StaticResource ListDataGridDetailsSectionTextBlock}" />
+                                            <ListView Style="{StaticResource ListDataGridDetailsListView}">
+                                                <ListViewItem>
+                                                    <HeaderedContentControl Header="{x:Static localization:Strings.Program}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                        <TextBox Style="{StaticResource ListDataGridDetailsValueTextBox}">
+                                                            <TextBox.Text>
+                                                                <Binding Path="ProgramDisplay" Mode="OneWay">
+                                                                    <Binding.TargetNullValue>
+                                                                        <x:Static Member="localization:Strings.Any" />
+                                                                    </Binding.TargetNullValue>
+                                                                </Binding>
+                                                            </TextBox.Text>
+                                                        </TextBox>
+                                                    </HeaderedContentControl>
+                                                </ListViewItem>
+                                                <ListViewItem>
+                                                    <HeaderedContentControl Header="{x:Static localization:Strings.Description}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                        <TextBox Style="{StaticResource ListDataGridDetailsValueTextBox}"
+                                                                 Text="{Binding Description, Mode=OneWay}" />
+                                                    </HeaderedContentControl>
+                                                </ListViewItem>
+                                                <ListViewItem>
+                                                    <HeaderedContentControl Header="{x:Static localization:Strings.Source}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                        <TextBox Style="{StaticResource ListDataGridDetailsValueTextBox}"
+                                                                 Text="{Binding Source, Mode=OneWay, Converter={StaticResource FirewallRuleSourceToStringConverter}}" />
+                                                    </HeaderedContentControl>
+                                                </ListViewItem>
+                                                <ListViewItem Visibility="{Binding HasHiddenProperties, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                                                    <HeaderedContentControl Header="{x:Static localization:Strings.UnsupportedProperties}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                        <TextBox Style="{StaticResource ListDataGridDetailsValueTextBox}"
+                                                                 Text="{Binding HiddenProperties, Mode=OneWay, Converter={StaticResource FirewallRuleHiddenPropertiesToStringConverter}}" />
+                                                    </HeaderedContentControl>
+                                                </ListViewItem>
+                                            </ListView>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="{x:Static localization:Strings.Network}" Style="{StaticResource ListDataGridDetailsSectionTextBlock}" />
+                                            <ListView Style="{StaticResource ListDataGridDetailsListView}">
+                                                <ListViewItem>
+                                                    <HeaderedContentControl Header="{x:Static localization:Strings.InterfaceType}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                        <TextBox>
+                                                            <TextBox.Style>
+                                                                <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource ListDataGridDetailsValueTextBox}">
+                                                                    <!-- Unsupported combination of interface types (e.g. "Wired, Wireless") is shown as is -->
+                                                                    <Setter Property="Text" Value="{Binding InterfaceTypeRaw, Mode=OneWay}" />
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding InterfaceTypeRaw}" Value="{x:Null}">
+                                                                            <Setter Property="Text" Value="{Binding InterfaceType, Mode=OneWay, Converter={StaticResource FirewallInterfaceTypeToStringConverter}}" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </TextBox.Style>
+                                                        </TextBox>
+                                                    </HeaderedContentControl>
+                                                </ListViewItem>
+                                                <ListViewItem>
+                                                    <HeaderedContentControl Header="{x:Static localization:Strings.NetworkProfiles}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                        <TextBox Style="{StaticResource ListDataGridDetailsValueTextBox}"
+                                                                 Text="{Binding NetworkProfiles, Mode=OneWay, Converter={StaticResource FirewallNetworkProfilesToStringConverter}}" />
+                                                    </HeaderedContentControl>
+                                                </ListViewItem>
+                                            </ListView>
+                                        </StackPanel>
                                     </Grid>
                                 </Border>
                             </DataTemplate>
                         </icons:MultiSelectDataGrid.RowDetailsTemplate>
                     </icons:MultiSelectDataGrid>
 
-                    <!-- Row 2: No rules found (not shown while loading) -->
+                    <!-- Row 2: No rules found (not shown while loading or if loading failed) -->
                     <icons:EmptyStateMessage Icon="BrickWallFire" Grid.Row="2"
                                Text="{x:Static localization:Strings.NoFirewallRulesFoundMessage}">
                         <icons:EmptyStateMessage.Style>
@@ -731,6 +743,7 @@
                                         <MultiDataTrigger.Conditions>
                                             <Condition Binding="{Binding IsLoading}" Value="False" />
                                             <Condition Binding="{Binding Results.Count}" Value="0" />
+                                            <Condition Binding="{Binding IsStatusMessageDisplayed}" Value="False" />
                                         </MultiDataTrigger.Conditions>
                                         <Setter Property="Visibility" Value="Visible" />
                                     </MultiDataTrigger>
@@ -750,19 +763,11 @@
                     </StackPanel>
 
                     <!-- Row 4: Status message -->
-                    <Grid Grid.Row="4" VerticalAlignment="Center">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="1"
-                                   Style="{StaticResource ResourceKey=AccentTextBlock}"
-                                   Visibility="{Binding Path=IsStatusMessageDisplayed, Converter={StaticResource ResourceKey=BooleanToVisibilityCollapsedConverter}}"
-                                   Text="{Binding Path=StatusMessage}"
-                                   Margin="0,10,0,0"
-                                   TextWrapping="Wrap"
-                                   VerticalAlignment="Center" />
-                    </Grid>
+                    <icons:StatusMessageText Grid.Row="4"
+                                             Level="{Binding StatusMessageLevel}"
+                                             Text="{Binding StatusMessage}"
+                                             Visibility="{Binding IsStatusMessageDisplayed, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
+                                             Margin="0,10,0,0" />
 
                     <!-- Row 6: Bottom buttons -->
                     <Grid Grid.Row="6">

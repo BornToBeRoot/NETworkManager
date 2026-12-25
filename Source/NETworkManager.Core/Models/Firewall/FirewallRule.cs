@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using System.Text;
+using NETworkManager.Utilities;
 
 namespace NETworkManager.Models.Firewall;
 
@@ -8,7 +8,7 @@ namespace NETworkManager.Models.Firewall;
 /// Represents a security rule used within a firewall to control network traffic based on
 /// specific conditions such as IP addresses, ports, and protocols.
 /// </summary>
-public class FirewallRule
+public class FirewallRule : PropertyChangedBase
 {
     #region Variables
 
@@ -48,6 +48,22 @@ public class FirewallRule
     /// or as an identifier in various contexts.
     /// </summary>
     public string Name { get; set; }
+
+    /// <summary>
+    /// Indicates whether the details of the rule are shown in the list (state of the view, not a property of the rule).
+    /// </summary>
+    public bool IsExpanded
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
 
     /// <summary>
     /// Indicates whether the firewall rule is enabled.
@@ -192,6 +208,12 @@ public class FirewallRule
     public bool HasHiddenProperties => HiddenProperties != FirewallRuleHiddenProperties.None;
 
     /// <summary>
+    /// Indicates whether a part of the rule (e.g. ports or addresses) could not be loaded. It is shown as "Any" then,
+    /// although the rule may be restricted.
+    /// </summary>
+    public bool IsIncomplete { get; set; }
+
+    /// <summary>
     /// Protocols supported by NETworkManager (e.g. available in the add / edit rule dialog).
     /// Other protocols (e.g. IPv6 = 41 or IGMP = 2) are only shown.
     /// </summary>
@@ -215,10 +237,11 @@ public class FirewallRule
     /// <summary>
     /// Indicates whether the rule uses values that are not supported by NETworkManager
     /// (port keywords, a combination of interface types, a protocol that is not in <see cref="SupportedProtocols"/>
-    /// or the program keyword <c>System</c>). Such rules can't be edited or copied, because these values
+    /// or the program keyword <c>System</c>) or could not be loaded completely (see <see cref="IsIncomplete"/>). Such rules can't be edited or copied, because these values
     /// would be lost and the new rule could apply to more traffic.
     /// </summary>
-    public bool HasUnsupportedValues => LocalPortKeywords.Count > 0 ||
+    public bool HasUnsupportedValues => IsIncomplete ||
+                                        LocalPortKeywords.Count > 0 ||
                                         RemotePortKeywords.Count > 0 ||
                                         InterfaceTypeRaw != null ||
                                         !SupportedProtocols.Contains(Protocol) ||

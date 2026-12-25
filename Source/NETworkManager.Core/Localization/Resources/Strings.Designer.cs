@@ -2031,6 +2031,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The character &quot;{0}&quot; is not allowed!.
+        /// </summary>
+        public static string CharacterXIsNotAllowed {
+            get {
+                return ResourceManager.GetString("CharacterXIsNotAllowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Chart time (seconds).
         /// </summary>
         public static string ChartTimeInSeconds {
@@ -4101,11 +4110,29 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Dynamic keyword addresses.
+        /// </summary>
+        public static string DynamicKeywordAddresses {
+            get {
+                return ResourceManager.GetString("DynamicKeywordAddresses", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Dynamic tab width.
         /// </summary>
         public static string DynamicTabWidth {
             get {
                 return ResourceManager.GetString("DynamicTabWidth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dynamic target.
+        /// </summary>
+        public static string DynamicTarget {
+            get {
+                return ResourceManager.GetString("DynamicTarget", resourceCulture);
             }
         }
         
@@ -10593,6 +10620,15 @@ namespace NETworkManager.Localization.Resources {
         public static string Placeholder {
             get {
                 return ResourceManager.GetString("Placeholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Platform.
+        /// </summary>
+        public static string Platform {
+            get {
+                return ResourceManager.GetString("Platform", resourceCulture);
             }
         }
         
