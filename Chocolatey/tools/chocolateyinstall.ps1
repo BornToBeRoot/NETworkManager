@@ -3,11 +3,11 @@
 $packageName = 'NETworkManager'
 
 # The MSI doesn't replace a version installed with InnoSetup (2024.4.21.0 or older), both would be installed
-$innoSetupKey = Get-UninstallRegistryKey -SoftwareName 'NETworkManager*' |
+$innoSetupKey = Get-UninstallRegistryKey -SoftwareName 'NETworkManager*' -WarningAction SilentlyContinue |
   Where-Object { $_.Publisher -eq 'BornToBeRoot' -and $_.PSChildName -like '*_is1' }
 
 if ($innoSetupKey) {
-  throw "NETworkManager 2024.4.21.0 or older is installed. Uninstall it first (e.g. choco uninstall networkmanager), then install the package again."
+  throw 'NETworkManager 2024.4.21.0 or older is installed. Uninstall the entry "NETworkManager" (without a version number) in the Windows settings under Apps, then run the command again.'
 }
 
 # x64 only: the package dotnet-10.0-desktopruntime doesn't install the ARM64 runtime
