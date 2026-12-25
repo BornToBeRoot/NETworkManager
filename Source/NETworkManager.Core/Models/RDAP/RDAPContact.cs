@@ -9,11 +9,6 @@ namespace NETworkManager.Models.RDAP;
 public class RDAPContact
 {
     /// <summary>
-    ///     Kind of the contact (e.g. "individual", "org"), from the vCard "kind" property.
-    /// </summary>
-    public string Kind { get; set; }
-
-    /// <summary>
     ///     Formatted name. Can be empty if the name does not exist or is redacted (RFC 9083 3).
     /// </summary>
     public string Name { get; set; }
@@ -21,11 +16,6 @@ public class RDAPContact
     public string Organization { get; set; }
 
     public string Title { get; set; }
-
-    /// <summary>
-    ///     vCard "role" property. Not to be confused with the roles of the RDAP entity.
-    /// </summary>
-    public string Role { get; set; }
 
     public List<RDAPContactValue> Emails { get; } = [];
 

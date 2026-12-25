@@ -95,12 +95,17 @@ public class RDAPBootstrapService : SingletonBase<RDAPBootstrapService>
 
     #region Constructor
 
-    public RDAPBootstrapService()
+    public RDAPBootstrapService() : this(new HttpClientHandler { AutomaticDecompression = DecompressionMethods.All })
     {
-        _client = new HttpClient(new HttpClientHandler { AutomaticDecompression = DecompressionMethods.All })
-        {
-            Timeout = TimeSpan.FromSeconds(30)
-        };
+    }
+
+    /// <summary>
+    ///     Creates a service with an own message handler (e.g. for tests).
+    /// </summary>
+    /// <param name="handler">Handler for the downloads.</param>
+    public RDAPBootstrapService(HttpMessageHandler handler)
+    {
+        _client = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(30) };
 
         _client.MaxResponseContentBufferSize = RDAPClient.MaxResponseSize;
         _client.DefaultRequestHeaders.UserAgent.ParseAdd(HttpClientHelper.UserAgent);
@@ -167,7 +172,7 @@ public class RDAPBootstrapService : SingletonBase<RDAPBootstrapService>
     /// </summary>
     /// <param name="cacheDirectory">Directory where the bootstrap files are cached.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <exception cref="RDAPException">If one or more files could not be updated.</exception>
+    /// <exception cref="RDAPException">If one or more files could not be updated (message: the file names).</exception>
     public Task UpdateNowAsync(string cacheDirectory, CancellationToken cancellationToken = default)
     {
         return UpdateAsync(cacheDirectory, true, cancellationToken);
@@ -185,6 +190,9 @@ public class RDAPBootstrapService : SingletonBase<RDAPBootstrapService>
         var urls = query.Type switch
         {
             RDAPQueryType.TLD => [IANARootZoneUrl],
+            // A reverse zone is served by the registry of its network.
+            RDAPQueryType.Domain when RDAPQueryParser.TryParseReverseZone(query.DomainName, out var address,
+                out var prefixLength) => FindIPAddress(address, prefixLength),
             // A nameserver is served by the registry of its TLD (RFC 9224 4).
             RDAPQueryType.Domain or RDAPQueryType.Nameserver => FindDomain(query.DomainName),
             RDAPQueryType.IPAddress => FindIPAddress(query.IPAddress, query.PrefixLength),
@@ -280,14 +288,12 @@ public class RDAPBootstrapService : SingletonBase<RDAPBootstrapService>
     }
 
     /// <summary>
-    ///     Creates the exception for a bootstrap file that is not available, including the reason of the last update.
+    ///     Creates the exception for a bootstrap file that is not available. The message is the file name, the reason was
+    ///     logged with the last update.
     /// </summary>
-    private RDAPException CreateBootstrapUnavailableException(RDAPBootstrapFileType type)
+    private static RDAPException CreateBootstrapUnavailableException(RDAPBootstrapFileType type)
     {
-        var info = _cacheInfos?.FirstOrDefault(x => x.Type == type);
-
-        return new RDAPException(RDAPErrorKind.BootstrapUnavailable,
-            string.IsNullOrEmpty(info?.LastError) ? GetFileName(type) : $"{GetFileName(type)}: {info.LastError}");
+        return new RDAPException(RDAPErrorKind.BootstrapUnavailable, GetFileName(type));
     }
 
     /// <summary>
@@ -341,51 +347,57 @@ public class RDAPBootstrapService : SingletonBase<RDAPBootstrapService>
             var contentChanged = false;
             Exception networkError = null;
 
-            foreach (var info in _cacheInfos)
+            try
             {
-                var path = Path.Combine(_cacheDirectory, info.FileName);
-
-                // "Expires" is the time of the next check, after a successful update as well as after a failure.
-                if (!force && info.Expires > DateTime.Now)
-                    continue;
-
-                attempted = true;
-
-                // All files are on the same server. After a network error (DNS, connection, timeout), the other files
-                // are not tried, so a blocked server costs at most one timeout per update.
-                if (networkError != null)
+                foreach (var info in _cacheInfos)
                 {
-                    RecordFailure(info, networkError);
-                    errors.Add($"{info.FileName}: {networkError.Message}");
-                    continue;
-                }
+                    var path = Path.Combine(_cacheDirectory, info.FileName);
 
-                try
-                {
-                    contentChanged |= await DownloadAsync(info, path, File.Exists(path), cancellationToken)
-                        .ConfigureAwait(false);
-                }
-                catch (Exception ex) when (ex is not OperationCanceledException ||
-                                           !cancellationToken.IsCancellationRequested)
-                {
-                    Log.Warn($"Could not update RDAP bootstrap file {info.FileName}.", ex);
+                    // "Expires" is the time of the next check, after a successful update as well as after a failure.
+                    if (!force && info.Expires > DateTime.Now)
+                        continue;
 
-                    if (IsNetworkError(ex))
-                        networkError = ex;
+                    attempted = true;
 
-                    RecordFailure(info, ex);
-                    errors.Add($"{info.FileName}: {ex.Message}");
+                    // All files are on the same server. After a network error (DNS, connection, timeout), the other files
+                    // are not tried, so a blocked server costs at most one timeout per update.
+                    if (networkError != null)
+                    {
+                        RecordFailure(info, networkError, force);
+                        errors.Add(info.FileName);
+                        continue;
+                    }
+
+                    try
+                    {
+                        contentChanged |= await DownloadAsync(info, path, File.Exists(path), cancellationToken)
+                            .ConfigureAwait(false);
+                    }
+                    catch (Exception ex) when (ex is not OperationCanceledException ||
+                                               !cancellationToken.IsCancellationRequested)
+                    {
+                        Log.Warn($"Could not update RDAP bootstrap file {info.FileName}.", ex);
+
+                        if (IsNetworkError(ex))
+                            networkError = ex;
+
+                        RecordFailure(info, ex, force);
+                        errors.Add(info.FileName);
+                    }
                 }
             }
-
-            // The cached copy is kept and used, if an update fails.
-            if (contentChanged)
-                LoadRegistries();
-
-            if (attempted)
+            finally
             {
-                SaveCacheInfos();
-                CacheInfoChanged?.Invoke(this, EventArgs.Empty);
+                // Also after a cancel, so the files that were already downloaded are used. The cached copy is kept and
+                // used, if an update fails.
+                if (contentChanged)
+                    LoadRegistries();
+
+                if (attempted)
+                {
+                    SaveCacheInfos();
+                    CacheInfoChanged?.Invoke(this, EventArgs.Empty);
+                }
             }
         }
         finally
@@ -394,26 +406,57 @@ public class RDAPBootstrapService : SingletonBase<RDAPBootstrapService>
         }
 
         if (force && errors.Count > 0)
-            throw new RDAPException(RDAPErrorKind.BootstrapUnavailable, string.Join(Environment.NewLine, errors));
+            throw new RDAPException(RDAPErrorKind.BootstrapUnavailable, string.Join(", ", errors));
+    }
+
+    /// <summary>
+    ///     Records a successful check. Only call it after the file was written, otherwise a canceled update would count
+    ///     as current.
+    /// </summary>
+    private static void RecordSuccess(RDAPBootstrapCacheInfo info, HttpResponseMessage response)
+    {
+        var maxAge = GetMaxAge(response);
+
+        info.LastChecked = DateTime.Now;
+        info.Expires = DateTime.Now + (maxAge > RefreshInterval ? maxAge.Value : RefreshInterval);
+        info.LastError = null;
+        info.FailedAttempts = 0;
     }
 
     /// <summary>
     ///     Records a failed update. A cached file is retried after <see cref="RetryInterval" />, at most
-    ///     <see cref="MaxFailedAttempts" /> times, then after the regular <see cref="RefreshInterval" />. A missing file
-    ///     is retried after <see cref="MissingFileRetryInterval" />.
+    ///     <see cref="MaxFailedAttempts" /> times, then after the regular <see cref="RefreshInterval" />. A missing or
+    ///     damaged file is retried after <see cref="MissingFileRetryInterval" />.
     /// </summary>
-    private void RecordFailure(RDAPBootstrapCacheInfo info, Exception ex)
+    private void RecordFailure(RDAPBootstrapCacheInfo info, Exception ex, bool force)
     {
         info.LastError = ex.Message;
-        info.FailedAttempts++;
 
-        var exists = File.Exists(Path.Combine(_cacheDirectory, info.FileName));
+        // "Update now" doesn't use up the automatic attempts.
+        if (!force)
+            info.FailedAttempts++;
 
-        info.Expires = DateTime.Now + (!exists
+        // The copy in memory of a deleted file is lost when the files are loaded again.
+        info.Expires = DateTime.Now + (!IsLoaded(info.Type) || !File.Exists(Path.Combine(_cacheDirectory, info.FileName))
             ? MissingFileRetryInterval
             : info.FailedAttempts >= MaxFailedAttempts
                 ? RefreshInterval
                 : RetryInterval);
+    }
+
+    /// <summary>
+    ///     Whether a cached copy of the file could be read, so queries work without the update.
+    /// </summary>
+    private bool IsLoaded(RDAPBootstrapFileType type)
+    {
+        return type switch
+        {
+            RDAPBootstrapFileType.DNS => _dns != null,
+            RDAPBootstrapFileType.IPv4 => _ipv4 != null,
+            RDAPBootstrapFileType.IPv6 => _ipv6 != null,
+            RDAPBootstrapFileType.ASN => _asn != null,
+            _ => _objectTags != null
+        };
     }
 
     /// <summary>
@@ -447,15 +490,9 @@ public class RDAPBootstrapService : SingletonBase<RDAPBootstrapService>
 
         using var response = await _client.SendAsync(request, cancellationToken).ConfigureAwait(false);
 
-        info.LastChecked = DateTime.Now;
-        var maxAge = GetMaxAge(response);
-
-        info.Expires = DateTime.Now + (maxAge > RefreshInterval ? maxAge.Value : RefreshInterval);
-
         if (response.StatusCode == HttpStatusCode.NotModified && exists)
         {
-            info.LastError = null;
-            info.FailedAttempts = 0;
+            RecordSuccess(info, response);
 
             return false;
         }
@@ -479,11 +516,10 @@ public class RDAPBootstrapService : SingletonBase<RDAPBootstrapService>
 
         info.Publication = ParsePublication(json);
         info.Downloaded = DateTime.Now;
-        info.LastError = null;
-        info.FailedAttempts = 0;
         info.Size = content.LongLength;
         info.ETag = response.Headers.ETag?.ToString();
         info.LastModified = response.Content.Headers.LastModified;
+        RecordSuccess(info, response);
 
         return true;
     }

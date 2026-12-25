@@ -58,6 +58,11 @@ public enum RDAPErrorKind
     PrivateAddress,
 
     /// <summary>
+    ///     The referral to the registrar was canceled by the user.
+    /// </summary>
+    ReferralCanceled,
+
+    /// <summary>
     ///     Too many redirects or a redirect loop.
     /// </summary>
     TooManyRedirects,
@@ -98,6 +103,11 @@ public class RDAPException : Exception
     ///     HTTP status code, if a server answered.
     /// </summary>
     public int? StatusCode { get; init; }
+
+    /// <summary>
+    ///     True if the error was sent by an RDAP server, false if another web server may have answered.
+    /// </summary>
+    public bool IsRDAPAnswer { get; init; }
 
     /// <summary>
     ///     Title of the RDAP error response, if the server sent one.

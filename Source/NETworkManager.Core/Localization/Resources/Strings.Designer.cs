@@ -5771,6 +5771,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Flags.
+        /// </summary>
+        public static string Flags {
+            get {
+                return ResourceManager.GetString("Flags", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Flush DNS cache.
         /// </summary>
         public static string FlushDNSCache {
@@ -6126,7 +6135,7 @@ namespace NETworkManager.Localization.Resources {
         ///
         ///Only the PowerShell consoles configured in the PowerShell settings are modified. Both Windows PowerShell and PWSH (PowerShell 7 and higher) are supported.
         ///
-        ///Click in the upper right corner on the help / documentation button ( [rest of string was truncated]&quot;;.
+        ///Click in the upper right corner on the help / documentation button (left [rest of string was truncated]&quot;;.
         /// </summary>
         public static string HelpMessage_ApplyThemeToPowerShellConsole {
             get {
@@ -7808,6 +7817,15 @@ namespace NETworkManager.Localization.Resources {
         public static string Jitter {
             get {
                 return ResourceManager.GetString("Jitter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Job title.
+        /// </summary>
+        public static string JobTitle {
+            get {
+                return ResourceManager.GetString("JobTitle", resourceCulture);
             }
         }
         
@@ -10995,7 +11013,7 @@ namespace NETworkManager.Localization.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Profile files are encrypted on disk using AES with a key size of 256 bits and a block size of 128 bits in CBC mode. The encryption key is derived from a master password using Rfc2898DeriveBytes (PBKDF2) with 1,000,000 iterations. At runtime, passwords are stored as SecureString once the profile file is loaded. For some functions, the password must be converted to a normal string and remains unencrypted in memory until the garbage collector cleans them up.
         ///
-        ///First make a backup copy of your profile files be [rest of string was truncated]&quot;;.
+        ///First make a backup copy of your profile files befo [rest of string was truncated]&quot;;.
         /// </summary>
         public static string ProfileEncryptionDisclaimer {
             get {
@@ -11206,6 +11224,15 @@ namespace NETworkManager.Localization.Resources {
         public static string PublicIPv6Address {
             get {
                 return ResourceManager.GetString("PublicIPv6Address", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Public key.
+        /// </summary>
+        public static string PublicKey {
+            get {
+                return ResourceManager.GetString("PublicKey", resourceCulture);
             }
         }
         
@@ -11485,6 +11512,15 @@ namespace NETworkManager.Localization.Resources {
         public static string RDAPRateLimitedTryAgainInXSeconds {
             get {
                 return ResourceManager.GetString("RDAPRateLimitedTryAgainInXSeconds", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The query of the RDAP server of the registrar was canceled..
+        /// </summary>
+        public static string RDAPReferralCanceled {
+            get {
+                return ResourceManager.GetString("RDAPReferralCanceled", resourceCulture);
             }
         }
         
@@ -11809,6 +11845,15 @@ namespace NETworkManager.Localization.Resources {
         public static string RemainingTime {
             get {
                 return ResourceManager.GetString("RemainingTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remarks.
+        /// </summary>
+        public static string Remarks {
+            get {
+                return ResourceManager.GetString("Remarks", resourceCulture);
             }
         }
         
@@ -16390,6 +16435,15 @@ namespace NETworkManager.Localization.Resources {
         public static string WebConsole {
             get {
                 return ResourceManager.GetString("WebConsole", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Website.
+        /// </summary>
+        public static string Website {
+            get {
+                return ResourceManager.GetString("Website", resourceCulture);
             }
         }
         

@@ -22,12 +22,17 @@ public static class RDAPDateParser
     }
 
     /// <summary>
-    ///     Formats an RDAP date in local time for display. Returns the original value if it cannot be parsed.
+    ///     Formats an RDAP date in local time for display. A date without a time is not converted, otherwise it could be
+    ///     the day before. Returns the original value if it cannot be parsed.
     /// </summary>
     /// <param name="value">Date as sent by the server.</param>
     /// <returns>Formatted date.</returns>
     public static string ToLocalString(string value)
     {
+        if (DateOnly.TryParseExact(value?.Trim(), "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None,
+                out var dateOnly))
+            return dateOnly.ToString(CultureInfo.CurrentCulture);
+
         return TryParse(value, out var date)
             ? date.LocalDateTime.ToString(CultureInfo.CurrentCulture)
             : value;

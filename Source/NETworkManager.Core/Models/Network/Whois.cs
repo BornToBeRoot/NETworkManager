@@ -5,6 +5,7 @@ using System.Linq;
 using System.Net.Sockets;
 using System.Reflection;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Xml;
 using NETworkManager.Models.RDAP;
@@ -77,7 +78,24 @@ public static class Whois
         if (RegexHelper.IPv4AddressRegex().IsMatch(name) || name.Contains(':') && IPAddress.TryParse(name, out _))
             return name;
 
-        return PublicSuffixList.GetRegisteredDomain(name) ?? name;
+        return PublicSuffixList.GetQueryDomain(name);
+    }
+
+    /// <summary>
+    ///     Gets the domain to query next, if a .name domain is not registered at the third level (e.g. "example.name" for
+    ///     the host "mail.example.name"). Only the registry knows at which level a .name domain is registered.
+    /// </summary>
+    /// <param name="domain">Queried domain, see <see cref="GetQueryDomain" />.</param>
+    /// <param name="response">Response of the Whois server.</param>
+    /// <returns>Domain at the second level, or null if the domain was found or is not a third-level .name domain.</returns>
+    public static string GetFallbackDomain(string domain, string response)
+    {
+        // The text for "not found" isn't standardized, so look for the record of the domain.
+        return domain.Split('.') is [_, var label, "name"] &&
+               !Regex.IsMatch(response, $@"^\s*Domain Name:\s*{Regex.Escape(domain)}\s*$",
+                   RegexOptions.IgnoreCase | RegexOptions.Multiline)
+            ? $"{label}.name"
+            : null;
     }
 
     private static ILookup<string, WhoisServerInfo> LoadWhoisServers()

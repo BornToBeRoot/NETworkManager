@@ -65,6 +65,13 @@ Release date: **xx.xx.2026**
 - New design of the services and raw DNS records. **Expand all**, **Collapse all** and **Export...** are available in the actions menu (⋮) above the list. [#3827](https://github.com/BornToBeRoot/NETworkManager/pull/3827)
 - **Open in** opens a service in another tool, e.g. a web server in the Web Console. **Copy** has the name as shown and the full name. [#3827](https://github.com/BornToBeRoot/NETworkManager/pull/3827)
 
+**RDAP**
+
+- New design of the result. Contacts also show their IDs, status, remarks, website and job title, and DNSSEC the key data. **Expand all**, **Collapse all** and **Export...** are available in the actions menu (⋮) above the result.
+- **Open in** opens a nameserver in another tool, and **Copy** works for several rows.
+- Canceling while the registrar is queried keeps the result of the registry.
+- The text export contains the query and the warnings, and errors are shown in the language of the application.
+
 **SNTP Lookup**
 
 - New design of the results with the number of answers and errors, **Open in** and **Copy** for several servers. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
@@ -159,6 +166,16 @@ Release date: **xx.xx.2026**
 - If the `hosts` file has identical lines, the selected one is changed. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
 - Only 5 backups are kept (instead of 6), and other files with a similar name no longer prevent changes. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
 
+**RDAP**
+
+- Responses with unexpected values (e.g. from smaller registries) are shown instead of an error, and an invalid answer of the registrar no longer hides the result of the registry.
+- IPv4 addresses with leading zeros (e.g. `010.0.0.1`) are no longer accepted. Before, another address was queried.
+- Reverse zones (e.g. `2.0.192.in-addr.arpa`), `.name` domains and hostnames with `_` are queried correctly.
+- Changing the type no longer clears the query.
+- Dates without a time are no longer shown a day too early, and nested contacts show who they belong to (e.g. the abuse contact of the registrar).
+- Queries work again after the first download of the bootstrap files was canceled or a file was damaged.
+- The registrar is also queried through a local SOCKS proxy, or if the registry sends several links.
+
 **mDNS Discovery**
 
 - Devices whose service type has more than 15 characters or an underscore are found, e.g. Android TVs (`_androidtvremote2._tcp`). [#3827](https://github.com/BornToBeRoot/NETworkManager/pull/3827)
@@ -193,6 +210,10 @@ Release date: **xx.xx.2026**
 **DNS Lookup**
 
 - **Export...** only offers **Selected** if rows are selected. Before, an empty file was written. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
+
+**Whois**
+
+- `.name` domains with three parts (e.g. `john.smith.name`) and reverse zones (e.g. `2.0.192.in-addr.arpa`) are queried completely. Before, another domain was queried.
 
 **WiFi**
 

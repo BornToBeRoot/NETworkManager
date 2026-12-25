@@ -6,6 +6,7 @@ using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Net.Sockets;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using log4net;
@@ -42,7 +43,7 @@ public class RDAPClient : SingletonBase<RDAPClient>
         // Keep dates as strings. Newtonsoft would otherwise convert them to DateTime and lose the offset.
         DateParseHandling = DateParseHandling.None,
         MissingMemberHandling = MissingMemberHandling.Ignore,
-        Converters = [new RDAPStringListConverter()],
+        Converters = [new RDAPValueConverter(), new RDAPStringListConverter()],
         // Ignore members with an unexpected type (e.g. a number sent as string) instead of failing the whole response.
         Error = (_, args) => args.ErrorContext.Handled = true
     };
@@ -60,27 +61,31 @@ public class RDAPClient : SingletonBase<RDAPClient>
 
     #region Constructor
 
-    public RDAPClient()
-    {
+    public RDAPClient() : this(
         // Redirects are followed manually to limit the hops, detect loops and prevent HTTPS to HTTP downgrades.
-        _client = new HttpClient(new HttpClientHandler
+        new HttpClientHandler
         {
             AllowAutoRedirect = false,
             AutomaticDecompression = DecompressionMethods.All
-        })
-        {
-            Timeout = Timeout.InfiniteTimeSpan
-        };
-
-        _referralClient = new HttpClient(new SocketsHttpHandler
+        },
+        new SocketsHttpHandler
         {
             AllowAutoRedirect = false,
             AutomaticDecompression = DecompressionMethods.All,
             ConnectCallback = ConnectToPublicAddressAsync
         })
-        {
-            Timeout = Timeout.InfiniteTimeSpan
-        };
+    {
+    }
+
+    /// <summary>
+    ///     Creates a client with own message handlers (e.g. for tests).
+    /// </summary>
+    /// <param name="handler">Handler for requests to the registries.</param>
+    /// <param name="referralHandler">Handler for referrals to the registrar.</param>
+    public RDAPClient(HttpMessageHandler handler, HttpMessageHandler referralHandler)
+    {
+        _client = new HttpClient(handler) { Timeout = Timeout.InfiniteTimeSpan };
+        _referralClient = new HttpClient(referralHandler) { Timeout = Timeout.InfiniteTimeSpan };
 
         foreach (var client in new[] { _client, _referralClient })
         {
@@ -121,12 +126,37 @@ public class RDAPClient : SingletonBase<RDAPClient>
     /// <summary>
     ///     Queries the servers in order until one answers.
     /// </summary>
-    private async Task<RDAPResult> QueryServersAsync(RDAPQuery query, List<string> baseUrls, TimeSpan timeout,
+    /// <param name="query">Query to execute.</param>
+    /// <param name="baseUrls">Base URLs of the servers (see <see cref="RDAPBootstrapService.GetBaseUrls" />).</param>
+    /// <param name="timeout">Timeout for each request.</param>
+    /// <param name="followReferral">Follow the referral to the registrar's RDAP record (domain queries only).</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>Result of the query.</returns>
+    /// <exception cref="RDAPException">If the query fails.</exception>
+    public async Task<RDAPResult> QueryServersAsync(RDAPQuery query, List<string> baseUrls, TimeSpan timeout,
         bool followReferral, CancellationToken cancellationToken)
     {
-        RDAPException lastNetworkError = null;
+        try
+        {
+            return await QueryServersCoreAsync(query, baseUrls, timeout, followReferral, cancellationToken)
+                .ConfigureAwait(false);
+        }
+        catch (RDAPException ex) when (ex.Kind is RDAPErrorKind.NotFound or RDAPErrorKind.BadRequest &&
+                                       RDAPQueryParser.GetSecondLevelNameDomain(query) is { } secondLevel)
+        {
+            return await QueryServersCoreAsync(secondLevel, baseUrls, timeout, followReferral, cancellationToken)
+                .ConfigureAwait(false);
+        }
+    }
 
-        // Try the next server only on network errors and timeouts. Any HTTP answer is authoritative for the query.
+    private async Task<RDAPResult> QueryServersCoreAsync(RDAPQuery query, List<string> baseUrls, TimeSpan timeout,
+        bool followReferral, CancellationToken cancellationToken)
+    {
+        RDAPException lastError = null;
+
+        // Try the next server only on network errors and timeouts. Any HTTP answer is authoritative for the query,
+        // except from an HTTPS address that isn't listed by the registry, but derived from its HTTP address (see
+        // RDAPBootstrapService): another web server can answer there.
         foreach (var baseUrl in baseUrls)
         {
             try
@@ -139,20 +169,26 @@ public class RDAPClient : SingletonBase<RDAPClient>
 
                 return result;
             }
-            catch (RDAPException ex) when (ex.Kind is RDAPErrorKind.Network or RDAPErrorKind.Timeout)
+            catch (RDAPException ex) when (ex.Kind is RDAPErrorKind.Network or RDAPErrorKind.Timeout ||
+                                           (IsDerivedFromHttp(baseUrl, baseUrls) && !ex.IsRDAPAnswer))
             {
                 Log.Warn($"RDAP request to {ex.RequestUrl} failed: {ex.Message}");
-                lastNetworkError = ex;
+
+                // Keep an answer (e.g. not found) if the next address can't be reached.
+                if (lastError == null || ex.Kind is not (RDAPErrorKind.Network or RDAPErrorKind.Timeout) ||
+                    lastError.Kind is RDAPErrorKind.Network or RDAPErrorKind.Timeout)
+                    lastError = ex;
             }
         }
 
-        throw lastNetworkError ?? new RDAPException(RDAPErrorKind.NoServer);
+        throw lastError ?? new RDAPException(RDAPErrorKind.NoServer);
     }
 
     /// <summary>
     ///     Gets the link to the registrar's RDAP record from a domain response. Links with "rel" containing "related"
-    ///     and an RDAP media type are preferred, otherwise "related" links that look like an RDAP URL are used. Links
-    ///     pointing to the response itself are skipped (some registries add a "related" link to themselves).
+    ///     and an RDAP media type are preferred, otherwise "related" links without a type that look like the RDAP URL of a
+    ///     domain are used. Links to other objects (e.g. the network of a reverse zone) and to the response itself are
+    ///     skipped (some registries add a "related" link to themselves).
     /// </summary>
     /// <param name="response">Domain response.</param>
     /// <param name="requestUrl">URL of the request that returned the response.</param>
@@ -166,18 +202,49 @@ public class RDAPClient : SingletonBase<RDAPClient>
 
         selfUrls.AddRange(links.Where(x => HasRel(x, "self")).Select(x => x.Href));
 
-        var candidates = links
+        return links
             .Where(x => HasRel(x, "related") && IsHttpUrl(x.Href) &&
-                        !selfUrls.Any(self => UrlEquals(self, x.Href)))
-            .ToList();
-
-        return (candidates.FirstOrDefault(x => IsRDAPMediaType(x.Type)) ??
-                candidates.FirstOrDefault(x => string.IsNullOrEmpty(x.Type) && HasRDAPPath(x.Href)))?.Href;
+                        !selfUrls.Any(self => UrlEquals(self, x.Href)) &&
+                        (IsRDAPMediaType(x.Type) ? !IsOtherObjectUrl(x.Href) :
+                            string.IsNullOrEmpty(x.Type) && IsDomainUrl(x.Href)))
+            // A referral is only followed over HTTPS.
+            .OrderByDescending(x => x.Href.StartsWith("https:", StringComparison.OrdinalIgnoreCase))
+            .ThenByDescending(x => IsRDAPMediaType(x.Type))
+            .FirstOrDefault()?.Href;
     }
 
     #endregion
 
     #region Methods
+
+    /// <summary>
+    ///     Decodes a response. JSON is always UTF-8 (RFC 8259 8.1), so the charset of the header, which can be wrong or
+    ///     unknown (e.g. "utf8"), is only used if the response isn't valid UTF-8.
+    /// </summary>
+    private static string Decode(byte[] body, string charset)
+    {
+        try
+        {
+            return new UTF8Encoding(false, true).GetString(body).TrimStart('\uFEFF');
+        }
+        catch (DecoderFallbackException)
+        {
+            try
+            {
+                return Encoding.GetEncoding(charset?.Trim('"') ?? string.Empty).GetString(body);
+            }
+            catch (ArgumentException)
+            {
+                return Encoding.UTF8.GetString(body).TrimStart('\uFEFF');
+            }
+        }
+    }
+
+    private static bool IsDerivedFromHttp(string baseUrl, List<string> baseUrls)
+    {
+        return baseUrl.StartsWith("https:", StringComparison.OrdinalIgnoreCase) &&
+               baseUrls.Any(x => x.StartsWith("http:", StringComparison.OrdinalIgnoreCase));
+    }
 
     private async Task FollowReferralAsync(RDAPResult result, TimeSpan timeout, CancellationToken cancellationToken)
     {
@@ -193,11 +260,21 @@ public class RDAPClient : SingletonBase<RDAPClient>
         }
         catch (RDAPException ex)
         {
-            if (ex.Kind is RDAPErrorKind.InsecureReferral or RDAPErrorKind.PrivateAddress)
-                Log.Warn($"Referral to the registrar not followed ({ex.Kind}): {ex.RequestUrl}");
+            Log.Warn($"Referral to the registrar failed ({ex.Kind}): {ex.RequestUrl} - {ex.Message}");
 
             // The registry response is still valid if the registrar fails.
             result.ReferralError = ex;
+        }
+        catch (OperationCanceledException ex)
+        {
+            result.ReferralError = new RDAPException(RDAPErrorKind.ReferralCanceled, ex.Message, ex)
+                { RequestUrl = referralUrl };
+        }
+        catch (Exception ex)
+        {
+            Log.Error($"Referral to {referralUrl} failed.", ex);
+            result.ReferralError = new RDAPException(RDAPErrorKind.InvalidResponse, ex.Message, ex)
+                { RequestUrl = referralUrl };
         }
     }
 
@@ -215,16 +292,13 @@ public class RDAPClient : SingletonBase<RDAPClient>
     private async Task<RDAPResult> GetAsync(RDAPQuery query, string url, TimeSpan timeout,
         CancellationToken cancellationToken, bool isReferral = false)
     {
-        var visited = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var visited = new HashSet<string>(StringComparer.Ordinal);
         var currentUrl = new Uri(url);
 
         for (var redirects = 0; ; redirects++)
         {
             if (!visited.Add(currentUrl.AbsoluteUri) || redirects > MaxRedirects)
                 throw new RDAPException(RDAPErrorKind.TooManyRedirects) { RequestUrl = currentUrl.AbsoluteUri };
-
-            if (isReferral)
-                await ValidateReferralTargetAsync(currentUrl, cancellationToken).ConfigureAwait(false);
 
             using var timeoutSource = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             timeoutSource.CancelAfter(timeout);
@@ -234,9 +308,14 @@ public class RDAPClient : SingletonBase<RDAPClient>
 
             try
             {
+                if (isReferral)
+                    await ValidateReferralTargetAsync(currentUrl, timeoutSource.Token).ConfigureAwait(false);
+
                 response = await (isReferral ? _referralClient : _client).GetAsync(currentUrl, timeoutSource.Token)
                     .ConfigureAwait(false);
-                body = await response.Content.ReadAsStringAsync(timeoutSource.Token).ConfigureAwait(false);
+
+                body = Decode(await response.Content.ReadAsByteArrayAsync(timeoutSource.Token).ConfigureAwait(false),
+                    response.Content.Headers.ContentType?.CharSet);
             }
             catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
             {
@@ -256,7 +335,16 @@ public class RDAPClient : SingletonBase<RDAPClient>
             }
             catch (HttpRequestException ex)
             {
-                throw new RDAPException(RDAPErrorKind.Network, ex.Message, ex) { RequestUrl = currentUrl.AbsoluteUri };
+                // The server is reachable if its response exceeds MaxResponseSize.
+                throw new RDAPException(ex.HttpRequestError == HttpRequestError.ConfigurationLimitExceeded
+                    ? RDAPErrorKind.InvalidResponse
+                    : RDAPErrorKind.Network, ex.Message, ex) { RequestUrl = currentUrl.AbsoluteUri };
+            }
+            catch (Exception ex) when (ex is not RDAPException)
+            {
+                // E.g. a redirect to an unsupported scheme or content that can't be decompressed.
+                throw new RDAPException(RDAPErrorKind.InvalidResponse, ex.Message, ex)
+                    { RequestUrl = currentUrl.AbsoluteUri };
             }
 
             using (response)
@@ -264,9 +352,9 @@ public class RDAPClient : SingletonBase<RDAPClient>
                 if (IsRedirect(response.StatusCode) && response.Headers.Location != null)
                 {
                     // The server returns the complete URL of the query (RFC 7480 5.2).
-                    var location = response.Headers.Location.IsAbsoluteUri
-                        ? response.Headers.Location
-                        : new Uri(currentUrl, response.Headers.Location);
+                    if (!Uri.TryCreate(currentUrl, response.Headers.Location, out var location))
+                        throw new RDAPException(RDAPErrorKind.InvalidResponse, "Invalid redirect.")
+                            { RequestUrl = currentUrl.AbsoluteUri };
 
                     if (currentUrl.Scheme == Uri.UriSchemeHttps && location.Scheme != Uri.UriSchemeHttps)
                         throw new RDAPException(RDAPErrorKind.InsecureRedirect, location.AbsoluteUri)
@@ -339,6 +427,22 @@ public class RDAPClient : SingletonBase<RDAPClient>
     }
 
     /// <summary>
+    ///     Whether the connection for a request goes to the proxy instead of the host of the URL.
+    /// </summary>
+    /// <param name="proxy">Configured proxy.</param>
+    /// <param name="url">URL of the request.</param>
+    /// <param name="endPoint">Endpoint of the connection.</param>
+    /// <returns>True if the endpoint is the proxy that is used for the URL.</returns>
+    public static bool IsProxyEndPoint(IWebProxy proxy, Uri url, DnsEndPoint endPoint)
+    {
+        if (url == null || proxy.IsBypassed(url) || proxy.GetProxy(url) is not { } proxyUrl)
+            return false;
+
+        return proxyUrl.Port == endPoint.Port &&
+               proxyUrl.IdnHost.Equals(endPoint.Host, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
     ///     Connect callback of the referral client: resolves the host once, checks all addresses and connects to exactly
     ///     these addresses, so a second DNS answer (DNS rebinding) cannot redirect the connection to a local or private
     ///     address. TLS still validates the certificate against the host name. If a proxy is used, the connection goes to
@@ -350,9 +454,9 @@ public class RDAPClient : SingletonBase<RDAPClient>
     {
         var endPoint = context.DnsEndPoint;
 
-        // A tunnel (CONNECT) to the configured proxy. Referrals only use HTTPS, so a proxied connection is always a
-        // tunnel.
-        var isProxy = context.InitialRequestMessage.Method == HttpMethod.Connect;
+        // A tunnel (CONNECT) to an HTTP proxy or a connection to a SOCKS proxy (the request is the one to the target).
+        var isProxy = context.InitialRequestMessage.Method == HttpMethod.Connect ||
+                      IsProxyEndPoint(HttpClient.DefaultProxy, context.InitialRequestMessage.RequestUri, endPoint);
 
         var addresses = IPAddress.TryParse(endPoint.Host, out var ipAddress)
             ? [ipAddress]
@@ -420,7 +524,15 @@ public class RDAPClient : SingletonBase<RDAPClient>
             or HttpStatusCode.TemporaryRedirect or HttpStatusCode.PermanentRedirect;
     }
 
-    private static RDAPResult CreateResult(RDAPQuery query, string url, string body)
+    /// <summary>
+    ///     Parses the response of a server.
+    /// </summary>
+    /// <param name="query">Query.</param>
+    /// <param name="url">URL that returned the response.</param>
+    /// <param name="body">Response body.</param>
+    /// <returns>Result of the query.</returns>
+    /// <exception cref="RDAPException">If the response is not a valid RDAP response.</exception>
+    public static RDAPResult CreateResult(RDAPQuery query, string url, string body)
     {
         RDAPResponse response;
         string formattedJson;
@@ -439,12 +551,24 @@ public class RDAPClient : SingletonBase<RDAPClient>
                 throw new JsonException("The response is not a JSON object.");
 
             formattedJson = token.ToString(Formatting.Indented);
-            response = JsonConvert.DeserializeObject<RDAPResponse>(body, SerializerSettings);
+            response = JsonConvert.DeserializeObject<RDAPResponse>(body, SerializerSettings) ??
+                       throw new JsonException("The response could not be parsed.");
         }
         catch (JsonException ex)
         {
             throw new RDAPException(RDAPErrorKind.InvalidResponse, ex.Message, ex) { RequestUrl = url };
         }
+
+        // Some servers send an error object with HTTP 200.
+        if (response.ErrorCode is >= 400)
+            throw CreateErrorException(response.ErrorCode.Value, response.Title, response, null, true, url);
+
+        // Every member is optional, but an object without any of these contains no registration data (e.g. "{}").
+        if (response.ObjectClassName == null && response.Handle == null && response.LdhName == null &&
+            response.UnicodeName == null && response.Name == null && response.StartAddress == null &&
+            response.StartAutnum == null && response.Entities == null)
+            throw new RDAPException(RDAPErrorKind.InvalidResponse, "The response does not contain an RDAP object.")
+                { RequestUrl = url };
 
         return new RDAPResult
         {
@@ -458,15 +582,6 @@ public class RDAPClient : SingletonBase<RDAPClient>
 
     private static RDAPException CreateHttpException(HttpResponseMessage response, string body, string url)
     {
-        var kind = response.StatusCode switch
-        {
-            HttpStatusCode.NotFound => RDAPErrorKind.NotFound,
-            HttpStatusCode.BadRequest => RDAPErrorKind.BadRequest,
-            HttpStatusCode.TooManyRequests => RDAPErrorKind.RateLimited,
-            HttpStatusCode.NotImplemented => RDAPErrorKind.NotImplemented,
-            _ => RDAPErrorKind.HttpError
-        };
-
         // Use the RDAP error response (RFC 9083 6), if the server sent one.
         RDAPResponse error = null;
 
@@ -480,14 +595,32 @@ public class RDAPClient : SingletonBase<RDAPClient>
             // Not an RDAP error response (e.g. an HTML error page).
         }
 
+        return CreateErrorException((int)response.StatusCode, response.ReasonPhrase, error,
+            GetRetryAfter(response.Headers.RetryAfter),
+            error?.ErrorCode != null || IsRDAPMediaType(response.Content.Headers.ContentType?.MediaType), url);
+    }
+
+    private static RDAPException CreateErrorException(int statusCode, string reason, RDAPResponse error,
+        TimeSpan? retryAfter, bool isRDAPAnswer, string url)
+    {
+        var kind = (HttpStatusCode)statusCode switch
+        {
+            HttpStatusCode.NotFound => RDAPErrorKind.NotFound,
+            HttpStatusCode.BadRequest => RDAPErrorKind.BadRequest,
+            HttpStatusCode.TooManyRequests => RDAPErrorKind.RateLimited,
+            HttpStatusCode.NotImplemented => RDAPErrorKind.NotImplemented,
+            _ => RDAPErrorKind.HttpError
+        };
+
         var description = error?.Description?.Where(x => !string.IsNullOrWhiteSpace(x)).ToList();
 
-        return new RDAPException(kind, $"{(int)response.StatusCode} {response.ReasonPhrase}")
+        return new RDAPException(kind, $"{statusCode} {reason}")
         {
-            StatusCode = (int)response.StatusCode,
+            StatusCode = statusCode,
+            IsRDAPAnswer = isRDAPAnswer,
             ErrorTitle = error?.Title,
             ErrorDescription = description is { Count: > 0 } ? string.Join(" ", description) : null,
-            RetryAfter = GetRetryAfter(response.Headers.RetryAfter),
+            RetryAfter = retryAfter,
             RequestUrl = url
         };
     }
@@ -521,9 +654,14 @@ public class RDAPClient : SingletonBase<RDAPClient>
                (uri.Scheme == Uri.UriSchemeHttps || uri.Scheme == Uri.UriSchemeHttp);
     }
 
-    private static bool HasRDAPPath(string url)
+    private static bool IsDomainUrl(string url)
     {
-        return new[] { "/domain/", "/ip/", "/autnum/", "/entity/", "/nameserver/" }
+        return url.Contains("/domain/", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static bool IsOtherObjectUrl(string url)
+    {
+        return !IsDomainUrl(url) && new[] { "/ip/", "/autnum/", "/entity/", "/nameserver/" }
             .Any(x => url.Contains(x, StringComparison.OrdinalIgnoreCase));
     }
 

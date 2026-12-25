@@ -42,17 +42,11 @@ public static class JCardParser
                 case "fn":
                     contact.Name = GetText(values);
                     break;
-                case "kind":
-                    contact.Kind = GetText(values);
-                    break;
                 case "org":
                     contact.Organization = string.Join(", ", Flatten(values).Where(x => x.Length > 0));
                     break;
                 case "title":
                     contact.Title = GetText(values);
-                    break;
-                case "role":
-                    contact.Role = GetText(values);
                     break;
                 case "email":
                     AddValue(contact.Emails, GetText(values), parameters);
@@ -66,7 +60,7 @@ public static class JCardParser
                     AddValue(contact.Phones, phone, parameters);
                     break;
                 case "adr":
-                    var address = ParseAddress(values.FirstOrDefault(), parameters);
+                    var address = ParseAddress(values, parameters);
 
                     if (address.Count > 0)
                         contact.Addresses.Add(address);
@@ -115,11 +109,21 @@ public static class JCardParser
                 foreach (var item in Flatten(array))
                     yield return item;
             }
+            else if (value is JObject obj)
+            {
+                foreach (var item in Flatten(obj.PropertyValues()))
+                    yield return item;
+            }
             else if (value.Type != JTokenType.Null)
             {
                 yield return value.ToString().Trim();
             }
         }
+    }
+
+    private static List<string> GetLines(IEnumerable<JToken> values)
+    {
+        return Flatten(values).SelectMany(x => x.Split('\n')).Select(x => x.Trim()).Where(x => x.Length > 0).ToList();
     }
 
     private static void AddValue(List<RDAPContactValue> list, string value, JObject parameters)
@@ -138,36 +142,41 @@ public static class JCardParser
     ///     Parses an "adr" property. The "label" parameter is preferred, since it contains the address as formatted by
     ///     the registry, and many servers send it with empty structured components. Otherwise, the structured
     ///     components (post office box, extended address, street, locality, region, postal code, country) are used,
-    ///     with the RFC 8605 "cc" parameter as country fallback.
+    ///     with the RFC 8605 "cc" parameter as country fallback. Any other shape is shown as sent, one value per line.
     /// </summary>
-    private static List<string> ParseAddress(JToken value, JObject parameters)
+    private static List<string> ParseAddress(List<JToken> values, JObject parameters)
     {
-        var label = parameters?["label"]?.ToString();
+        var label = GetLines(parameters?["label"] is { } token ? [token] : []);
 
-        if (!string.IsNullOrWhiteSpace(label))
-            return label.Split('\n').Select(x => x.Trim()).Where(x => x.Length > 0).ToList();
+        if (label.Count > 0)
+            return label;
 
-        var lines = new List<string>();
+        // The components are one array, but some servers send them as single values.
+        var components = values is [JArray array] ? array : values.Count == 7 ? new JArray(values) : null;
 
-        if (value is not JArray components)
+        var countryCode = parameters?["cc"]?.ToString();
+        List<string> lines;
+
+        if (components is not { Count: 7 })
         {
-            AddText(lines, value?.ToString());
+            lines = GetLines(values);
+
+            if (!lines.Contains(countryCode, StringComparer.OrdinalIgnoreCase))
+                AddText(lines, countryCode);
+
             return lines;
         }
 
+        lines = [];
+
         string Component(int index)
         {
-            return index < components.Count
-                ? string.Join(", ", Flatten([components[index]]).Where(x => x.Length > 0))
-                : string.Empty;
+            return string.Join(", ", Flatten([components[index]]).Where(x => x.Length > 0));
         }
 
         // Post office box, extended address and street can contain multiple lines (nested arrays).
         for (var i = 0; i <= 2; i++)
-        {
-            if (i < components.Count)
-                lines.AddRange(Flatten([components[i]]).Where(x => x.Length > 0));
-        }
+            lines.AddRange(GetLines([components[i]]));
 
         AddText(lines, string.Join(" ", new[] { Component(5), Component(3) }.Where(x => x.Length > 0)));
         AddText(lines, Component(4));
@@ -175,7 +184,7 @@ public static class JCardParser
         var country = Component(6);
 
         if (string.IsNullOrEmpty(country))
-            country = parameters?["cc"]?.ToString();
+            country = countryCode;
 
         AddText(lines, country);
 

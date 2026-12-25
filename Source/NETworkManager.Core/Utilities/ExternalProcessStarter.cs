@@ -1,4 +1,6 @@
-﻿using System.Diagnostics;
+﻿using System;
+using System.Diagnostics;
+using log4net;
 
 namespace NETworkManager.Utilities;
 
@@ -7,16 +9,24 @@ namespace NETworkManager.Utilities;
 /// </summary>
 public static class ExternalProcessStarter
 {
+    private static readonly ILog Log = LogManager.GetLogger(typeof(ExternalProcessStarter));
+
     /// <summary>
     ///     Open a url with the default browser.
     /// </summary>
     /// <param name="url">Url like: https://github.com/BornToBeRoot</param>
     public static void OpenUrl(string url)
     {
-        // Escape the $ in the command prompt
-        url = url.Replace("&", "^&");
-
-        Process.Start(new ProcessStartInfo("cmd", $"/c start {url}") { CreateNoWindow = true });
+        try
+        {
+            // Without "cmd", which would expand variables like %CD% in the url.
+            using var process = Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+        }
+        catch (Exception ex)
+        {
+            // E.g. no default browser
+            Log.Error($"Could not open {url}.", ex);
+        }
     }
 
     /// <summary>

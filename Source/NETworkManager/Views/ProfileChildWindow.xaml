@@ -4012,6 +4012,8 @@
                                                   IsOn="{Binding RDAP_InheritHost}" />
                                 <TextBlock Grid.Column="0" Grid.Row="2" Text="{x:Static localization:Strings.Query}" />
                                 <TextBox x:Name="TextBoxRDAPQuery" Grid.Column="2" Grid.Row="2"
+                                         wpfHelpers:RevalidateBehavior.Trigger="{Binding RDAP_QueryType}"
+                                         FontFamily="{StaticResource Fonts.Family.Mono}"
                                          wpfHelpers:PasteBehavior.ConvertUrlsToHosts="True"
                                          IsEnabled="{Binding RDAP_InheritHost, Converter={StaticResource BooleanReverseConverter}}"
                                          mah:TextBoxHelper.Watermark="{Binding RDAP_QueryType, Converter={StaticResource RDAPQueryTypeToWatermarkConverter}}">

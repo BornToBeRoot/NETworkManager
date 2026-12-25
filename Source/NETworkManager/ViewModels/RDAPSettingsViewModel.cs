@@ -193,8 +193,16 @@ public class RDAPSettingsViewModel : ViewModelBase
             StatusMessage = Strings.BootstrapFilesAreUpToDate;
             StatusMessageLevel = StatusLevel.Success;
         }
+        catch (RDAPException ex)
+        {
+            // Names of the files, the reason is shown in the table
+            StatusMessage = string.Format(Strings.RDAPBootstrapUnavailableX, ex.Message);
+            StatusMessageLevel = StatusLevel.Error;
+        }
         catch (Exception ex)
         {
+            Log.Error("Could not update the RDAP bootstrap files.", ex);
+
             StatusMessage = string.Format(Strings.RDAPBootstrapUnavailableX, ex.Message);
             StatusMessageLevel = StatusLevel.Error;
         }

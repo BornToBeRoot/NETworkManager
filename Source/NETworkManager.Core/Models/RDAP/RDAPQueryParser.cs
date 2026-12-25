@@ -12,7 +12,8 @@ namespace NETworkManager.Models.RDAP;
 /// </summary>
 public static partial class RDAPQueryParser
 {
-    [GeneratedRegex(@"^\d{1,3}(\.\d{1,3}){3}$")]
+    // Without leading zeros, IPAddress.TryParse would read such octets as octal numbers ("010" = 8).
+    [GeneratedRegex(@"^(0|[1-9]\d{0,2})(\.(0|[1-9]\d{0,2})){3}$")]
     private static partial Regex IPv4AddressRegex();
 
     [GeneratedRegex(@"^(?:as)?\s*(\d+)(?:\.(\d+))?$", RegexOptions.IgnoreCase)]
@@ -31,7 +32,7 @@ public static partial class RDAPQueryParser
     {
         query = null;
 
-        input = input?.Trim();
+        input = NormalizeSeparators(input);
 
         if (string.IsNullOrEmpty(input))
             return GetError(type);
@@ -62,7 +63,7 @@ public static partial class RDAPQueryParser
     /// <returns>Detected query type.</returns>
     public static RDAPQueryType DetectType(string input)
     {
-        input = input?.Trim() ?? string.Empty;
+        input = NormalizeSeparators(input) ?? string.Empty;
 
         if (ParseIPAddress(input) != null)
             return RDAPQueryType.IPAddress;
@@ -79,6 +80,15 @@ public static partial class RDAPQueryParser
                 : RDAPQueryType.TLD;
 
         return RDAPQueryType.Domain;
+    }
+
+    /// <summary>
+    ///     Trims the input and replaces the other label separators of internationalized domain names (RFC 3490 3.1:
+    ///     ideographic, fullwidth and halfwidth full stop) with a dot.
+    /// </summary>
+    private static string NormalizeSeparators(string input)
+    {
+        return input?.Trim().Replace('\u3002', '.').Replace('\uFF0E', '.').Replace('\uFF61', '.');
     }
 
     private static RDAPQueryParseError GetError(RDAPQueryType type)
@@ -120,9 +130,30 @@ public static partial class RDAPQueryParser
         return domain[(domain.LastIndexOf('.') + 1)..].All(char.IsAsciiDigit);
     }
 
+    /// <summary>
+    ///     Hosts and service names below a registered domain may contain underscores (e.g. "_dmarc.example.com"), the
+    ///     registered domain itself may not.
+    /// </summary>
+    private static string ToALabelWithUnderscores(string domain)
+    {
+        // Same length and separators, so the domain is only invalid because of something else.
+        if (ToALabel(domain.Replace('_', 'a')) == null)
+            return null;
+
+        var labels = domain.Split('.').Select(x => x.Contains('_') ? x.ToLowerInvariant() : ToALabel(x)).ToList();
+
+        if (labels.Any(x => x == null || x.Any(c => !char.IsAscii(c))))
+            return null;
+
+        var name = string.Join('.', labels);
+
+        return PublicSuffixList.GetRegisteredDomain(name)?.Contains('_') == false ? name : null;
+    }
+
     private static RDAPQuery ParseDomain(string input)
     {
-        var domain = ToALabel(input.Trim('.'));
+        var name = input.Trim('.');
+        var domain = name.Contains('_') ? ToALabelWithUnderscores(name) : ToALabel(name);
 
         if (string.IsNullOrEmpty(domain) || HasNumericTLD(domain))
             return null;
@@ -152,9 +183,65 @@ public static partial class RDAPQueryParser
         if (query.Type != RDAPQueryType.Domain)
             return null;
 
-        var registeredDomain = PublicSuffixList.GetRegisteredDomain(query.DomainName);
+        var domain = PublicSuffixList.GetQueryDomain(query.DomainName);
 
-        return registeredDomain == null || registeredDomain == query.DomainName ? null : ParseDomain(registeredDomain);
+        return domain == query.DomainName ? null : ParseDomain(domain);
+    }
+
+    /// <summary>
+    ///     Gets the query for the second level of a third-level .name domain (e.g. "example.name" for
+    ///     "www.example.name"). Only the registry knows which of them is registered, so it is queried if the third level
+    ///     isn't found.
+    /// </summary>
+    /// <param name="query">Domain query.</param>
+    /// <returns>Query for the second level, or null for all other domains.</returns>
+    public static RDAPQuery GetSecondLevelNameDomain(RDAPQuery query)
+    {
+        return query.Type == RDAPQueryType.Domain && query.DomainName.Split('.') is [_, var name, "name"]
+            ? ParseDomain($"{name}.name")
+            : null;
+    }
+
+    /// <summary>
+    ///     Gets the network of a reverse zone, e.g. 192.0.2.0/24 for "2.0.192.in-addr.arpa".
+    /// </summary>
+    /// <param name="domain">Domain name in lowercase A-label form.</param>
+    /// <param name="address">Network address.</param>
+    /// <param name="prefixLength">Prefix length.</param>
+    /// <returns>True if the domain is a reverse zone of a network.</returns>
+    public static bool TryParseReverseZone(string domain, out IPAddress address, out int prefixLength)
+    {
+        address = null;
+        prefixLength = 0;
+
+        var labels = domain.Split('.');
+
+        if (labels.Length < 3 || labels[^1] != "arpa" || labels[^2] is not ("in-addr" or "ip6"))
+            return false;
+
+        var isIPv4 = labels[^2] == "in-addr";
+        var bytes = new byte[isIPv4 ? 4 : 16];
+        var bitsPerLabel = isIPv4 ? 8 : 4;
+
+        // The labels are in reverse order. Labels below the address (e.g. "0-127" of a delegated part) are ignored.
+        foreach (var label in labels[..^2].Reverse())
+        {
+            if (prefixLength == bytes.Length * 8 ||
+                !byte.TryParse(label, isIPv4 ? NumberStyles.None : NumberStyles.AllowHexSpecifier,
+                    CultureInfo.InvariantCulture, out var value) ||
+                !isIPv4 && label.Length != 1)
+                break;
+
+            bytes[prefixLength / 8] |= (byte)(isIPv4 || prefixLength % 8 != 0 ? value : value << 4);
+            prefixLength += bitsPerLabel;
+        }
+
+        if (prefixLength == 0)
+            return false;
+
+        address = new IPAddress(bytes);
+
+        return true;
     }
 
     /// <summary>
@@ -217,17 +304,23 @@ public static partial class RDAPQueryParser
         if (!IPAddress.TryParse(addressPart, out var ipAddress))
             return null;
 
-        if (ipAddress.IsIPv4MappedToIPv6)
+        var isMapped = ipAddress.IsIPv4MappedToIPv6;
+
+        if (isMapped)
             ipAddress = ipAddress.MapToIPv4();
 
         int? prefixLength = null;
 
         if (parts.Length == 2)
         {
-            var maxPrefixLength = ipAddress.AddressFamily == AddressFamily.InterNetwork ? 32 : 128;
+            if (!int.TryParse(parts[1], NumberStyles.None, CultureInfo.InvariantCulture, out var length))
+                return null;
 
-            if (!int.TryParse(parts[1], NumberStyles.None, CultureInfo.InvariantCulture, out var length) ||
-                length > maxPrefixLength)
+            // The first 96 bits of an IPv4-mapped address (::ffff:0:0/96) are not part of the IPv4 address.
+            if (isMapped)
+                length -= 96;
+
+            if (length < 0 || length > (ipAddress.AddressFamily == AddressFamily.InterNetwork ? 32 : 128))
                 return null;
 
             prefixLength = length;
