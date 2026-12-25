@@ -859,6 +859,28 @@ public class MDNSDiscoveryTests
     }
 
     [Fact]
+    public void RestartAsksAgainAndRemovesServicesThatDoNotAnswer()
+    {
+        const string other = "Other Printer._ipp._tcp.local.";
+
+        var cache = new MDNSServiceCache(Type, "Ethernet");
+        cache.ProcessResponse(Packet(Ptr(4500), new Record(Type, 12, Name(other), 4500)), Now);
+        for (var second = 0; second < 1200; second++)
+            cache.GetQuestions(Now.AddSeconds(second));
+
+        var resumed = Now.AddSeconds(1320);
+        cache.Restart(resumed);
+
+        Assert.Contains((Type, (ushort)12), cache.GetQuestions(resumed));
+        Assert.Empty(cache.GetKnownAnswers(Type, 12, resumed)); // otherwise the devices would not answer
+        Assert.Equal(2, cache.GetServices(resumed).Count);
+
+        cache.ProcessResponse(Packet(Ptr(4500)), resumed.AddSeconds(1));
+
+        Assert.Equal(Instance, Assert.Single(cache.GetServices(resumed.AddSeconds(11))).FullName);
+    }
+
+    [Fact]
     public void NoAddressQuestionsForHostsOutsideTheLocalDomain()
     {
         var cache = new MDNSServiceCache(Type, "Ethernet");

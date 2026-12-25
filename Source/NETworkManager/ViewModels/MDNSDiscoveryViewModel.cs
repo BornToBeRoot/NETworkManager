@@ -1074,8 +1074,8 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
     }
 
     /// <summary>
-    ///     Resumes a paused browse with the same cache: the rows are kept, expired records are removed and the due
-    ///     questions are sent right away.
+    ///     Resumes a paused browse with the same cache: the rows are kept, the questions are asked again and services
+    ///     that don't answer (e.g. switched off during the pause) are removed.
     /// </summary>
     private async Task Resume()
     {
@@ -1088,6 +1088,8 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
             return;
 
         _isPaused = false;
+
+        _browseCache.Restart(DateTimeOffset.UtcNow);
 
         await (_browseTask = Run(0));
     }

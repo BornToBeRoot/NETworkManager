@@ -452,6 +452,21 @@ public sealed class MDNSServiceCache
     }
 
     /// <summary>
+    ///     Continues after a pause: announcements and goodbyes were missed, so all questions are asked again from the
+    ///     start. The services are kept for 10 seconds (like RFC 6762 10.5) and removed if they don't answer. They are
+    ///     no known answers of the questions, otherwise the devices would not answer (see
+    ///     <see cref="GetKnownAnswers" />).
+    /// </summary>
+    /// <param name="now">Current time.</param>
+    public void Restart(DateTimeOffset now)
+    {
+        _questions.Clear();
+
+        foreach (var (key, entry) in _records.Where(x => x.Value.Record.Type == MDNSMessage.PTR).ToArray())
+            _records[key] = entry with { Expires = Min(entry.Expires, now.AddSeconds(10)) };
+    }
+
+    /// <summary>
     ///     Gets the known answers of a question (RFC 6762 7.1): the cached PTR records of the name with more than half of
     ///     their TTL remaining, so the responders don't send them again. Other questions are only asked when their
     ///     records are about to expire (see <see cref="GetQuestions" />), so they have none.
