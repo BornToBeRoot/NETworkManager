@@ -21,7 +21,6 @@ public class RDAPObject
     [JsonProperty("remarks")] public List<RDAPNotice> Remarks { get; set; }
     [JsonProperty("entities")] public List<RDAPObject> Entities { get; set; }
     [JsonProperty("port43")] public string Port43 { get; set; }
-    [JsonProperty("lang")] public string Lang { get; set; }
     [JsonProperty("publicIds")] public List<RDAPPublicId> PublicIds { get; set; }
 
     // Domain and nameserver
@@ -34,7 +33,6 @@ public class RDAPObject
     // IP network and autnum
     [JsonProperty("startAddress")] public string StartAddress { get; set; }
     [JsonProperty("endAddress")] public string EndAddress { get; set; }
-    [JsonProperty("ipVersion")] public string IPVersion { get; set; }
     [JsonProperty("startAutnum")] public long? StartAutnum { get; set; }
     [JsonProperty("endAutnum")] public long? EndAutnum { get; set; }
     [JsonProperty("name")] public string Name { get; set; }
@@ -93,7 +91,6 @@ public class RDAPEvent
 
 public class RDAPLink
 {
-    [JsonProperty("value")] public string Value { get; set; }
     [JsonProperty("rel")] public string Rel { get; set; }
     [JsonProperty("href")] public string Href { get; set; }
     [JsonProperty("type")] public string Type { get; set; }
@@ -103,7 +100,6 @@ public class RDAPLink
 public class RDAPNotice
 {
     [JsonProperty("title")] public string Title { get; set; }
-    [JsonProperty("type")] public string Type { get; set; }
     [JsonProperty("description")] public List<string> Description { get; set; }
     [JsonProperty("links")] public List<RDAPLink> Links { get; set; }
 }
@@ -129,9 +125,7 @@ public class RDAPCidr
 
 public class RDAPSecureDNS
 {
-    [JsonProperty("zoneSigned")] public bool? ZoneSigned { get; set; }
     [JsonProperty("delegationSigned")] public bool? DelegationSigned { get; set; }
-    [JsonProperty("maxSigLife")] public long? MaxSigLife { get; set; }
     [JsonProperty("dsData")] public List<RDAPDSData> DSData { get; set; }
     [JsonProperty("keyData")] public List<RDAPKeyData> KeyData { get; set; }
 }

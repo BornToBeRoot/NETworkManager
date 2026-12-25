@@ -379,7 +379,7 @@ public class RDAPViewModel : ViewModelBase
             Log.Warn($"RDAP query failed ({ex.Kind}): {ex.RequestUrl} - {ex.Message}");
             ShowStatusMessage(GetErrorMessage(ex, query), StatusLevel.Error);
 
-            if (ex.Kind == RDAPErrorKind.NoServer && query.Type is RDAPQueryType.Domain or RDAPQueryType.TLD)
+            if (ex.Kind == RDAPErrorKind.NoServer && query.Type == RDAPQueryType.Domain)
             {
                 _whoisDomain = query.DomainName;
                 IsOpenInWhoisVisible = true;

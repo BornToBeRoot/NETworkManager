@@ -42,17 +42,11 @@ public static class JCardParser
                 case "fn":
                     contact.Name = GetText(values);
                     break;
-                case "kind":
-                    contact.Kind = GetText(values);
-                    break;
                 case "org":
                     contact.Organization = string.Join(", ", Flatten(values).Where(x => x.Length > 0));
                     break;
                 case "title":
                     contact.Title = GetText(values);
-                    break;
-                case "role":
-                    contact.Role = GetText(values);
                     break;
                 case "email":
                     AddValue(contact.Emails, GetText(values), parameters);
