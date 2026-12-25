@@ -82,9 +82,9 @@ Release date: **xx.xx.2026**
 
 - Files are no longer missing after an update (e.g. the IP Scanner didn't finish a scan until the installation was repaired). [#3571](https://github.com/BornToBeRoot/NETworkManager/issues/3571)
 - A custom installation folder is kept on an update. Before, a silent update installed to `Program Files` and the system-wide policies (`config.json`) in the old folder were no longer applied. [#3571](https://github.com/BornToBeRoot/NETworkManager/issues/3571)
-- The x64 and ARM64 setup of the same version replace each other instead of being installed twice, and a failed update restores the old version. [#3571](https://github.com/BornToBeRoot/NETworkManager/issues/3571)
+- The x64 and ARM64 setup of the same version replace each other instead of being installed twice, and a failed update restores the old version. The installed apps show the full version. [#3571](https://github.com/BornToBeRoot/NETworkManager/issues/3571)
 - Opening NETworkManager from the start menu no longer starts a repair for other users of the computer. [#3571](https://github.com/BornToBeRoot/NETworkManager/issues/3571)
-- NETworkManager saves and closes when a setup closes it, so an update no longer needs a restart of Windows. [#3571](https://github.com/BornToBeRoot/NETworkManager/issues/3571)
+- NETworkManager saves and closes when a setup closes it, so later updates no longer need a restart of Windows. Close NETworkManager before you update to this version. [#3571](https://github.com/BornToBeRoot/NETworkManager/issues/3571)
 - The Chocolatey package no longer uninstalls another product with a similar name, and stops with a clear message on 32-bit Windows or if version 2024.4.21.0 or older is still installed. [#3571](https://github.com/BornToBeRoot/NETworkManager/issues/3571)
 
 **Settings**

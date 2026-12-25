@@ -121,7 +121,7 @@ Install or update the Setup (MSI) silently using the following command in an ele
 Start-Process msiexec.exe -Wait -ArgumentList '/i "NETworkManager_{VERSION}_Setup_win-x64.msi" /qn /norestart /l*v "NETworkManager_Setup.log"'
 ```
 
-The following properties can be added to the arguments. They are kept when NETworkManager is updated:
+The following properties can be added to the arguments. They only apply to a new installation or an update to another version, and are kept for later updates:
 
 | Property | Description | Default |
 | --- | --- | --- |
