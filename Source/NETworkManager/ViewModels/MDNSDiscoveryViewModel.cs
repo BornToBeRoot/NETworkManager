@@ -1013,8 +1013,9 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
 
         await _browseTask;
 
-        // A newer request arrived while the interfaces were loaded or the browse was ending (e.g. two run commands right after each other): it is
-        // used instead - otherwise this one would change the input of the newer browse and lose track of it
+        // A newer request arrived while the interfaces were loaded or the browse was ending (e.g. two run commands right
+        // after each other): it is used instead - otherwise this one would change the input of the newer browse and
+        // lose track of it
         if (requestId != _openRequestId)
             return;
 
