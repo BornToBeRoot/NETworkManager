@@ -172,7 +172,7 @@ public class RDAPBootstrapService : SingletonBase<RDAPBootstrapService>
     /// </summary>
     /// <param name="cacheDirectory">Directory where the bootstrap files are cached.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <exception cref="RDAPException">If one or more files could not be updated.</exception>
+    /// <exception cref="RDAPException">If one or more files could not be updated (message: the file names).</exception>
     public Task UpdateNowAsync(string cacheDirectory, CancellationToken cancellationToken = default)
     {
         return UpdateAsync(cacheDirectory, true, cancellationToken);
@@ -288,14 +288,12 @@ public class RDAPBootstrapService : SingletonBase<RDAPBootstrapService>
     }
 
     /// <summary>
-    ///     Creates the exception for a bootstrap file that is not available, including the reason of the last update.
+    ///     Creates the exception for a bootstrap file that is not available. The message is the file name, the reason was
+    ///     logged with the last update.
     /// </summary>
-    private RDAPException CreateBootstrapUnavailableException(RDAPBootstrapFileType type)
+    private static RDAPException CreateBootstrapUnavailableException(RDAPBootstrapFileType type)
     {
-        var info = _cacheInfos?.FirstOrDefault(x => x.Type == type);
-
-        return new RDAPException(RDAPErrorKind.BootstrapUnavailable,
-            string.IsNullOrEmpty(info?.LastError) ? GetFileName(type) : $"{GetFileName(type)}: {info.LastError}");
+        return new RDAPException(RDAPErrorKind.BootstrapUnavailable, GetFileName(type));
     }
 
     /// <summary>
@@ -366,7 +364,7 @@ public class RDAPBootstrapService : SingletonBase<RDAPBootstrapService>
                     if (networkError != null)
                     {
                         RecordFailure(info, networkError, force);
-                        errors.Add($"{info.FileName}: {networkError.Message}");
+                        errors.Add(info.FileName);
                         continue;
                     }
 
@@ -384,7 +382,7 @@ public class RDAPBootstrapService : SingletonBase<RDAPBootstrapService>
                             networkError = ex;
 
                         RecordFailure(info, ex, force);
-                        errors.Add($"{info.FileName}: {ex.Message}");
+                        errors.Add(info.FileName);
                     }
                 }
             }
@@ -408,7 +406,7 @@ public class RDAPBootstrapService : SingletonBase<RDAPBootstrapService>
         }
 
         if (force && errors.Count > 0)
-            throw new RDAPException(RDAPErrorKind.BootstrapUnavailable, string.Join(Environment.NewLine, errors));
+            throw new RDAPException(RDAPErrorKind.BootstrapUnavailable, string.Join(", ", errors));
     }
 
     /// <summary>

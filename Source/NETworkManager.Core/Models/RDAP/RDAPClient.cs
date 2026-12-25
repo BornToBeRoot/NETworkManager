@@ -216,8 +216,7 @@ public class RDAPClient : SingletonBase<RDAPClient>
         }
         catch (RDAPException ex)
         {
-            if (ex.Kind is RDAPErrorKind.InsecureReferral or RDAPErrorKind.PrivateAddress)
-                Log.Warn($"Referral to the registrar not followed ({ex.Kind}): {ex.RequestUrl}");
+            Log.Warn($"Referral to the registrar failed ({ex.Kind}): {ex.RequestUrl} - {ex.Message}");
 
             // The registry response is still valid if the registrar fails.
             result.ReferralError = ex;

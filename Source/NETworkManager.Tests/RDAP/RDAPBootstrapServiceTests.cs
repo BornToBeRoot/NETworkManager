@@ -145,7 +145,11 @@ public sealed class RDAPBootstrapServiceTests : IDisposable
         handler.Respond = (_, _) => throw new HttpRequestException("x");
 
         for (var i = 0; i < 4; i++)
-            await Assert.ThrowsAsync<RDAPException>(() => service.UpdateNowAsync(_directory, TestContext.Current.CancellationToken));
+        {
+            var ex = await Assert.ThrowsAsync<RDAPException>(() => service.UpdateNowAsync(_directory, TestContext.Current.CancellationToken));
+
+            Assert.Equal("dns.json, ipv4.json, ipv6.json, asn.json, object-tags.json", ex.Message);
+        }
 
         var info = await GetInfo(service, RDAPBootstrapFileType.DNS);
 

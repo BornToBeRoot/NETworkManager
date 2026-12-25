@@ -376,6 +376,7 @@ public class RDAPViewModel : ViewModelBase
         }
         catch (RDAPException ex)
         {
+            Log.Warn($"RDAP query failed ({ex.Kind}): {ex.RequestUrl} - {ex.Message}");
             ShowStatusMessage(GetErrorMessage(ex, query), StatusLevel.Error);
 
             if (ex.Kind == RDAPErrorKind.NoServer && query.Type is RDAPQueryType.Domain or RDAPQueryType.TLD)
@@ -422,6 +423,7 @@ public class RDAPViewModel : ViewModelBase
 
     private static string GetErrorMessage(RDAPException ex, RDAPQuery query)
     {
+        // Messages of .NET are not translated, so they are only logged.
         // Prefer the description sent by the server.
         var serverMessage = string.Join(" - ",
             new[] { ex.ErrorTitle, ex.ErrorDescription }.Where(x => !string.IsNullOrWhiteSpace(x)));
@@ -443,8 +445,8 @@ public class RDAPViewModel : ViewModelBase
             RDAPErrorKind.NotImplemented => Strings.RDAPNotImplemented,
             RDAPErrorKind.InsecureRedirect => string.Format(Strings.RDAPInsecureRedirectX, ex.Message),
             RDAPErrorKind.TooManyRedirects => Strings.RDAPTooManyRedirects,
-            RDAPErrorKind.InvalidResponse => string.Format(Strings.RDAPInvalidResponseX, ex.Message),
-            RDAPErrorKind.Network => string.Format(Strings.RDAPNetworkErrorX, ex.Message),
+            RDAPErrorKind.InvalidResponse => string.Format(Strings.RDAPInvalidResponseX, ex.RequestUrl),
+            RDAPErrorKind.Network => string.Format(Strings.RDAPNetworkErrorX, ex.RequestUrl),
             // The timeout of the query (from the settings) is used for each request.
             RDAPErrorKind.Timeout => string.Format(Strings.RDAPTimeoutAfterXSeconds,
                 SettingsManager.Current.RDAP_Timeout),
