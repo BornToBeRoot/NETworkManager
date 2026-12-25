@@ -5834,4 +5834,7 @@ Kontroller at filen og dens mappe er tilgængelige (f.eks. ikke åbnet af et and
   <data name="ShowTimesInLocalTime" xml:space="preserve">
     <value>Show times in local time (instead of UTC)</value>
   </data>
+  <data name="NoHostsFileEntriesFoundMessage" xml:space="preserve">
+    <value>No entries found. Use "Add entry..." to add an entry.</value>
+  </data>
 </root>
