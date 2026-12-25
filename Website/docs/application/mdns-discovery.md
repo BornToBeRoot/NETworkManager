@@ -50,7 +50,7 @@ Discovery uses IPv4 (`224.0.0.251`) and IPv6 (`ff02::fb`) multicast on UDP port 
 
 A progress bar shows the elapsed duration while browsing (with **Until stopped** it runs until **Stop** is pressed). Errors (e.g. UDP port `5353` can't be used) and "canceled by user" (stopped before the duration expired) are shown below the input.
 
-Discovery stops when its duration expires or when **Stop** is pressed. With a duration it continues in the background when you switch to another tool. With **Until stopped** it is paused while another tool is shown and continues when you return; the results are kept, and services that no longer answer are removed. If the interface has another IP address when you return (e.g. another Wi-Fi), the results are cleared and a new browse is started. The last results remain available for inspection and export. Starting again clears the previous results.
+Discovery stops when its duration expires or when **Stop** is pressed. With a duration it continues in the background when you switch to another tool. With **Until stopped** it is paused while another tool is shown and continues when you return; the results are kept, and services that no longer answer are removed. If the interface has another IP address when you return (e.g. another Wi-Fi), the results are cleared and a new browse is started. While the interface is reconnecting, the browse waits up to 10 seconds for its IP address. The last results remain available for inspection and export. Starting again clears the previous results.
 
 ### Result
 

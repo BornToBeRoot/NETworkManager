@@ -910,7 +910,7 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
         {
             // The IP address can have changed since the interfaces were loaded or the browse was paused (e.g. another
             // WLAN): the services of the previous network are dropped
-            var currentInterface = await GetCurrentInterface(_browseInterface);
+            var currentInterface = await GetCurrentInterface(_browseInterface, linked.Token);
 
             if (currentInterface != _browseInterface)
             {
@@ -969,21 +969,27 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
     }
 
     /// <summary>
-    ///     Gets the current data (e.g. IP address) of an interface. The known data is used if the interfaces can't be
-    ///     read, the interface is not found or it has no IPv4 address at the moment (e.g. DHCP after a reconnect).
+    ///     Gets the current data (e.g. IP address) of an interface. Waits up to 10 seconds if the interface or its IPv4 /
+    ///     IPv6 address is missing (e.g. DHCP after a reconnect). The known data is used if the interfaces can't be read
+    ///     or the interface is not found.
     /// </summary>
-    private static async Task<MDNSInterfaceInfo> GetCurrentInterface(MDNSInterfaceInfo networkInterface)
+    private static async Task<MDNSInterfaceInfo> GetCurrentInterface(MDNSInterfaceInfo networkInterface,
+        CancellationToken cancellationToken)
     {
         try
         {
-            var currentInterface = (await Task.Run(GetInterfaces)).FirstOrDefault(x => x.Id == networkInterface.Id);
+            for (var retry = 0;; retry++)
+            {
+                var currentInterface =
+                    (await Task.Run(GetInterfaces)).FirstOrDefault(x => x.Id == networkInterface.Id);
 
-            return currentInterface == null ||
-                   (currentInterface.IPv4Address == null && networkInterface.IPv4Address != null)
-                ? networkInterface
-                : currentInterface;
+                if (retry == 10 || currentInterface?.HasAddressFamiliesOf(networkInterface) == true)
+                    return currentInterface ?? networkInterface;
+
+                await Task.Delay(TimeSpan.FromSeconds(1), cancellationToken);
+            }
         }
-        catch (Exception ex)
+        catch (Exception ex) when (ex is not OperationCanceledException)
         {
             Log.Warn($"Cannot read the current IP address of the network interface \"{networkInterface.Name}\".", ex);
 
