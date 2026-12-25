@@ -5888,4 +5888,7 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
   <data name="WhoisResponseMayBeIncomplete" xml:space="preserve">
     <value>The response of the Whois server may be incomplete.</value>
   </data>
+  <data name="XWasQueriedAsY" xml:space="preserve">
+    <value>"{0}" was queried as "{1}".</value>
+  </data>
 </root>

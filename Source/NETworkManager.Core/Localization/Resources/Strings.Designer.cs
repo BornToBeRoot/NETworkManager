@@ -17030,6 +17030,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to &quot;{0}&quot; was queried as &quot;{1}&quot;..
+        /// </summary>
+        public static string XWasQueriedAsY {
+            get {
+                return ResourceManager.GetString("XWasQueriedAsY", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0} seconds remaining....
         /// </summary>
         public static string XXSecondsRemainingDots {

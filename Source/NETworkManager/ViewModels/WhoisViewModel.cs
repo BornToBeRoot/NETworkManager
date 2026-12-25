@@ -316,7 +316,9 @@ public class WhoisViewModel : ViewModelBase
 
             var result = await QueryServer(domain, whoisServer);
 
-            if (result.IsComplete && Whois.GetFallbackDomain(domain, result.Text) is { } fallbackDomain)
+            // An empty response doesn't mean that the domain is not registered (e.g. too many queries).
+            if (result.IsComplete && !string.IsNullOrWhiteSpace(result.Text) &&
+                Whois.GetFallbackDomain(domain, result.Text) is { } fallbackDomain)
             {
                 try
                 {
@@ -330,14 +332,15 @@ public class WhoisViewModel : ViewModelBase
                         domain = fallbackDomain;
                     }
                 }
-                catch (OperationCanceledException) when (!string.IsNullOrWhiteSpace(result.Text))
+                catch (OperationCanceledException)
                 {
                     messages.Add(Strings.CanceledByUserMessage);
                 }
-                catch (Exception ex) when (ex is not OperationCanceledException)
+                catch (Exception ex)
                 {
                     // Keep the first response.
                     Log.Warn($"Whois query for {fallbackDomain} at {whoisServer} failed.", ex);
+                    messages.Add($"{fallbackDomain}: {GetErrorMessage(ex, whoisServer)}");
                 }
             }
 
@@ -355,7 +358,7 @@ public class WhoisViewModel : ViewModelBase
             IsResultVisible = true;
 
             if (domain != input)
-                messages.Add(string.Format(Strings.RDAPXIsNotARegisteredDomainShowingY, input, domain));
+                messages.Add(string.Format(Strings.XWasQueriedAsY, input, domain));
 
             if (!result.IsComplete)
                 messages.Add(Strings.WhoisResponseMayBeIncomplete);
@@ -370,18 +373,10 @@ public class WhoisViewModel : ViewModelBase
         {
             ShowStatusMessage(Strings.CanceledByUserMessage, StatusLevel.None);
         }
-        catch (TimeoutException ex)
+        catch (Exception ex) when (ex is TimeoutException or SocketException or IOException && whoisServer != null)
         {
-            Log.Warn("Whois query timed out.", ex);
-            ShowStatusMessage(string.Format(Strings.WhoisTimeoutAfterXSeconds, whoisServer,
-                SettingsManager.Current.Whois_Timeout), StatusLevel.Error);
-            IsOpenInRDAPVisible = true;
-        }
-        catch (Exception ex) when (ex is SocketException or IOException && whoisServer != null)
-        {
-            // Messages of .NET are not translated, so they are only logged.
             Log.Warn($"Whois query at {whoisServer} failed.", ex);
-            ShowStatusMessage(string.Format(Strings.WhoisNetworkErrorX, whoisServer), StatusLevel.Error);
+            ShowStatusMessage(GetErrorMessage(ex, whoisServer), StatusLevel.Error);
             IsOpenInRDAPVisible = true;
         }
         catch (Exception ex)
@@ -401,6 +396,18 @@ public class WhoisViewModel : ViewModelBase
     {
         return Whois.QueryAsync(domain, whoisServer, TimeSpan.FromSeconds(SettingsManager.Current.Whois_Timeout),
             _cancellationTokenSource.Token);
+    }
+
+    private static string GetErrorMessage(Exception ex, string whoisServer)
+    {
+        // Messages of .NET are not translated, so they are only logged.
+        return ex switch
+        {
+            TimeoutException => string.Format(Strings.WhoisTimeoutAfterXSeconds, whoisServer,
+                SettingsManager.Current.Whois_Timeout),
+            SocketException or IOException => string.Format(Strings.WhoisNetworkErrorX, whoisServer),
+            _ => ex.Message
+        };
     }
 
     private void Stop()
