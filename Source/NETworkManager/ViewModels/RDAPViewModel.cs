@@ -208,6 +208,38 @@ public class RDAPViewModel : ViewModelBase
         }
     }
 
+    /// <summary>
+    ///     Query of the result (e.g. the registered domain of a subdomain), shown in the header.
+    /// </summary>
+    public RDAPQuery ResultQuery
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    ///     Time of the last query, null before the first one.
+    /// </summary>
+    public DateTime? LastQueryTime
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
     private RDAPResult _result;
     private List<string> _resultWarnings = [];
     private string _whoisDomain;
@@ -292,7 +324,30 @@ public class RDAPViewModel : ViewModelBase
         ExternalProcessStarter.OpenUrl((string)url);
     }
 
-    public ICommand ExportCommand => new RelayCommand(_ => ExportAction(), _ => !DialogHelper.IsAnyDialogOpen());
+    /// <summary>
+    ///     Gets the command to show the details of all contacts.
+    /// </summary>
+    public ICommand ExpandAllCommand => new RelayCommand(_ => SetIsExpanded(true), _ => HasContacts);
+
+    /// <summary>
+    ///     Gets the command to hide the details of all contacts.
+    /// </summary>
+    public ICommand CollapseAllCommand => new RelayCommand(_ => SetIsExpanded(false), _ => HasContacts);
+
+    private bool HasContacts => Results?.Any(x => x.Contacts.Count > 0) == true;
+
+    private void SetIsExpanded(bool isExpanded)
+    {
+        foreach (var contact in Results.SelectMany(x => x.Contacts))
+            contact.IsExpanded = isExpanded;
+    }
+
+    public ICommand ExportCommand => new RelayCommand(_ => ExportAction(), _ => Export_CanExecute());
+
+    private bool Export_CanExecute()
+    {
+        return !DialogHelper.IsAnyDialogOpen() && _result != null;
+    }
 
     private void ExportAction()
     {
@@ -352,6 +407,7 @@ public class RDAPViewModel : ViewModelBase
             RawJSON = string.Join(Environment.NewLine + Environment.NewLine,
                 results.Select(x => $"// {x.RequestUrl}{Environment.NewLine}{x.FormattedJson}"));
 
+            ResultQuery = _result.Query;
             IsResultVisible = true;
 
             List<string> messages = [];
@@ -392,6 +448,7 @@ public class RDAPViewModel : ViewModelBase
         }
         finally
         {
+            LastQueryTime = DateTime.Now;
             IsRunning = false;
             IsCanceling = false;
         }
