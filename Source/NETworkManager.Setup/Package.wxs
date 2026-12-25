@@ -1,6 +1,7 @@
 ﻿<Wix xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui"
      xmlns="http://wixtoolset.org/schemas/v4/wxs">
     <?define ProductVersion="0.0.0" ?>
+    <?include Variables.wxi ?>
 
     <Package Name="NETworkManager 20$(var.ProductVersion).0"
              Manufacturer="BornToBeRoot"
@@ -25,6 +26,36 @@
         <!-- Icon -->
         <Icon Id="icon.ico" SourceFile="$(var.NETworkManager.ProjectDir)NETworkManager.ico"/>
         <Property Id="ARPPRODUCTICON" Value="icon.ico"/>
+        <Property Id="ARPURLINFOABOUT" Value="https://borntoberoot.net/NETworkManager"/>
+        <Property Id="ARPHELPLINK" Value="https://github.com/BornToBeRoot/NETworkManager/issues"/>
+        <Property Id="ARPURLUPDATEINFO" Value="https://borntoberoot.net/NETworkManager/download"/>
+
+        <!-- Keep the folder of the installed version on an upgrade (found by the component of NETworkManager.exe), unless
+             INSTALLFOLDER is set on the command line. "file" is the type of the key path, the search returns its folder. -->
+        <Property Id="EXISTINGINSTALLFOLDER">
+            <ComponentSearch Id="ExistingInstallFolder"
+                             Guid="$(var.ExecutableComponentGuid)"
+                             Type="file"/>
+        </Property>
+        <SetProperty Id="INSTALLFOLDER"
+                     Value="[EXISTINGINSTALLFOLDER]"
+                     After="AppSearch"
+                     Condition="EXISTINGINSTALLFOLDER AND NOT INSTALLFOLDER"/>
+
+        <!-- Desktop shortcut: DESKTOPSHORTCUT=0 on the command line disables it (saved in the registry for upgrades),
+             DESKTOPSHORTCUT=1 enables it again -->
+        <Property Id="DESKTOPSHORTCUT" Secure="yes"/>
+        <Property Id="SAVEDDESKTOPSHORTCUT">
+            <RegistrySearch Id="SavedDesktopShortcut"
+                            Root="HKLM"
+                            Key="SOFTWARE\NETworkManager"
+                            Name="DesktopShortcut"
+                            Type="raw"/>
+        </Property>
+        <SetProperty Id="DESKTOPSHORTCUT"
+                     Value="[SAVEDDESKTOPSHORTCUT]"
+                     After="AppSearch"
+                     Condition="SAVEDDESKTOPSHORTCUT AND NOT DESKTOPSHORTCUT"/>
 
         <!-- UI -->
         <WixVariable Id="WixUILicenseRtf" Value="$(var.ProjectDir)Resources\LICENSE.rtf"/>

@@ -1,0 +1,5 @@
+<Include xmlns="http://wixtoolset.org/schemas/v4/wxs">
+    <!-- Component of NETworkManager.exe, the same in all releases. Don't change it: the setup finds the folder of the
+         installed version with it. -->
+    <?define ExecutableComponentGuid="D8AB4A41-8D1C-5C96-BC10-4425659E303B" ?>
+</Include>

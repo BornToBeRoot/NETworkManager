@@ -1,4 +1,5 @@
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+    <?include Variables.wxi ?>
     <Fragment>
         <ComponentGroup Id="Components" Directory="INSTALLFOLDER">
             <!-- Include all files in output -->
@@ -6,10 +7,13 @@
                 <Exclude Files="$(var.NETworkManager.TargetDir)**\*.pdb"/>
                 <Exclude Files="$(var.NETworkManager.TargetDir)WebView2Loader.dll"/>
                 <Exclude Files="$(var.NETworkManager.TargetDir)NETworkManager.exe"/>
+                <!-- Created when the application was started from the output folder (local builds) -->
+                <Exclude Files="$(var.NETworkManager.TargetDir)IsPortable.settings"/>
+                <Exclude Files="$(var.NETworkManager.TargetDir)config.json"/>
             </Files>
 
             <!-- NETworkManager executable -->
-            <Component>
+            <Component Guid="$(var.ExecutableComponentGuid)">
                 <File Id="NETworkManagerExecutable"
                       Source="$(var.NETworkManager.TargetDir)NETworkManager.exe"
                       KeyPath="yes">
@@ -20,11 +24,14 @@
                               Icon="icon.ico"
                               Description="A powerful open-source tool for managing networks and troubleshooting network problems!"/>
                 </File>
+                <!-- Saved for the next upgrade (empty = default) -->
+                <RegistryValue Root="HKLM" Key="SOFTWARE\NETworkManager" Name="DesktopShortcut" Value="[DESKTOPSHORTCUT]"/>
             </Component>
 
-            <!-- Desktop shortcut -->
-            <Component Directory="DesktopFolder">
-                <RegistryValue Root="HKCU" Key="SOFTWARE\NETworkManager" Name="DesktopShortcutEnabled" Value="1"/>
+            <!-- Desktop shortcut (disabled with DESKTOPSHORTCUT=0). The key path is in HKLM: with HKCU it is missing for
+                 every other user, which starts a repair when they open the start menu shortcut. -->
+            <Component Directory="DesktopFolder" Condition="DESKTOPSHORTCUT &lt;&gt; &quot;0&quot;">
+                <RegistryValue Root="HKLM" Key="SOFTWARE\NETworkManager" Name="DesktopShortcutEnabled" Value="1" KeyPath="yes"/>
                 <Shortcut Name="NETworkManager"
                           Directory="DesktopFolder"
                           Target="[#NETworkManagerExecutable]"
