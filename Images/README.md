@@ -15,8 +15,8 @@ foreach ($Size in 16, 24, 32, 48, 64, 96, 128, 256, 512) {
     & $Magick -density 1200 -background transparent NETworkManager.svg -resize "$($Size)x$($Size)" "NETworkManager_$($Size)x$($Size).png"
 }
 
-# Icon with all sizes
-& $Magick -density 1200 -background transparent NETworkManager.svg -define icon:auto-resize NETworkManager.ico
+# Icon (maximum size 256)
+& $Magick -density 1200 -background transparent NETworkManager.svg -define icon:auto-resize=256,192,128,96,64,48,40,32,24,16 NETworkManager.ico
 ```
 
 Then copy the icon and the logo to the application and the website:
