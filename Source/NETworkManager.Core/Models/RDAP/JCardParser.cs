@@ -154,10 +154,20 @@ public static class JCardParser
         // The components are one array, but some servers send them as single values.
         var components = values is [JArray array] ? array : values.Count == 7 ? new JArray(values) : null;
 
-        if (components is not { Count: 7 })
-            return GetLines(values);
+        var countryCode = parameters?["cc"]?.ToString();
+        List<string> lines;
 
-        var lines = new List<string>();
+        if (components is not { Count: 7 })
+        {
+            lines = GetLines(values);
+
+            if (!lines.Contains(countryCode, StringComparer.OrdinalIgnoreCase))
+                AddText(lines, countryCode);
+
+            return lines;
+        }
+
+        lines = [];
 
         string Component(int index)
         {
@@ -174,7 +184,7 @@ public static class JCardParser
         var country = Component(6);
 
         if (string.IsNullOrEmpty(country))
-            country = parameters?["cc"]?.ToString();
+            country = countryCode;
 
         AddText(lines, country);
 

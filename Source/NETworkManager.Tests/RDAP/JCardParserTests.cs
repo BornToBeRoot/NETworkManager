@@ -16,6 +16,8 @@ public class JCardParserTests
     [InlineData("""["adr", { "label": ["Street 1", "City"] }, "text", ""]""", "Street 1|City")]
     [InlineData("""["adr", {}, "text", "", "", "Street 1", "City", "ST", "12345", "US"]""", "Street 1|12345 City|ST|US")]
     [InlineData("""["adr", {}, "text", ["Street 1", "City"]]""", "Street 1|City")]
+    [InlineData("""["adr", { "cc": "DE" }, "text", ["Street 1", "City"]]""", "Street 1|City|DE")]
+    [InlineData("""["adr", { "cc": "DE" }, "text", ["Street 1", "DE"]]""", "Street 1|DE")]
     [InlineData("""["adr", {}, "text", "Street 1\nCity"]""", "Street 1|City")]
     [InlineData("""["adr", {}, "text", { "street": "Street 1", "city": "City" }]""", "Street 1|City")]
     public void Parse_ReadsAddresses(string property, string expected)
