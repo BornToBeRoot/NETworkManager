@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using NETworkManager.Models.RDAP;
 using Xunit;
 
@@ -57,5 +58,21 @@ public class RDAPObjectInfoTests
 
         Assert.Contains("192.0.2.0/24 EXAMPLE (NET-1, US)", Lines(text));
         Assert.Contains("AS64496 EX", Lines(text));
+    }
+
+    [Fact]
+    public void Contacts_ShowTheParentOfNestedContacts()
+    {
+        var info = Create("""
+            {
+              "objectClassName": "domain", "entities": [
+                { "roles": ["registrar"], "vcardArray": ["vcard", [["fn", {}, "text", "Registrar Inc."]]],
+                  "entities": [{ "roles": ["abuse"] }, { "handle": "X" }] },
+                { "roles": ["technical"], "entities": [{ "roles": ["abuse"] }] }]
+            }
+            """);
+
+        Assert.Equal(["registrar", "abuse (Registrar Inc.)", "(Registrar Inc.)", "technical", "abuse (technical)"],
+            info.Contacts.Select(x => x.Roles));
     }
 }

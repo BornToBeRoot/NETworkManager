@@ -140,16 +140,21 @@ public class RDAPObjectInfo
     /// <summary>
     ///     Adds all entities, including nested ones (e.g. the abuse contact of a registrar).
     /// </summary>
-    private void AddContacts(List<RDAPObject> entities)
+    /// <param name="entities">Entities to add.</param>
+    /// <param name="parent">Name of the contact the entities belong to, null for contacts of the queried object.</param>
+    private void AddContacts(List<RDAPObject> entities, string parent = null)
     {
         foreach (var entity in entities?.OfType<RDAPObject>() ?? [])
         {
-            Contacts.Add(CreateContact(entity));
-            AddContacts(entity.Entities);
+            var contact = CreateContact(entity, parent);
+
+            Contacts.Add(contact);
+            AddContacts(entity.Entities, new[] { contact.Name, contact.Organization, contact.Handle, contact.Roles }
+                .FirstOrDefault(x => !string.IsNullOrWhiteSpace(x)));
         }
     }
 
-    private static RDAPContactItem CreateContact(RDAPObject entity)
+    private static RDAPContactItem CreateContact(RDAPObject entity, string parent = null)
     {
         var contact = JCardParser.Parse(entity.VCardArray) ?? new RDAPContact();
 
@@ -165,8 +170,10 @@ public class RDAPObjectInfo
         if (string.IsNullOrEmpty(email))
             email = string.Join(Environment.NewLine, contact.ContactUris);
 
+        var roles = string.Join(", ", entity.Roles ?? []);
+
         return new RDAPContactItem(
-            string.Join(", ", entity.Roles ?? []),
+            parent == null ? roles : $"{roles} ({parent})".TrimStart(),
             entity.Handle,
             string.IsNullOrWhiteSpace(contact.Name) ? null : contact.Name,
             contact.Organization,
