@@ -136,12 +136,18 @@ public static class Whois
     }
 
     /// <summary>
-    ///     Gets the text to send to the Whois server. The server of .jp answers in Japanese (ISO-2022-JP), "/e" requests
-    ///     the response in English.
+    ///     Gets the text to send to the Whois server. The server of .de only returns the status and rejects
+    ///     internationalized domains without the type "dn,ace". The server of .jp answers in Japanese (ISO-2022-JP), "/e"
+    ///     requests the response in English.
     /// </summary>
     public static string GetQueryText(string domain, string whoisServer)
     {
-        return whoisServer == "whois.jprs.jp" ? $"{domain}/e" : domain;
+        return whoisServer switch
+        {
+            "whois.denic.de" => $"-T dn,ace {domain}",
+            "whois.jprs.jp" => $"{domain}/e",
+            _ => domain
+        };
     }
 
     /// <summary>

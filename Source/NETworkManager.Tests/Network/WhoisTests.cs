@@ -108,6 +108,7 @@ public class WhoisTests
     }
 
     [Theory]
+    [InlineData("xn--mnchen-3ya.de", "whois.denic.de", "-T dn,ace xn--mnchen-3ya.de")]
     [InlineData("example.jp", "whois.jprs.jp", "example.jp/e")]
     [InlineData("example.com", "whois.verisign-grs.com", "example.com")]
     public void GetQueryText(string domain, string whoisServer, string expected)
