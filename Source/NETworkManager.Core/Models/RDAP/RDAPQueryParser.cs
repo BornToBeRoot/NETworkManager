@@ -183,14 +183,35 @@ public static partial class RDAPQueryParser
         if (query.Type != RDAPQueryType.Domain)
             return null;
 
-        // Reverse zones are registered at any level, .name also at the third level (e.g. "john.smith.name").
-        if (query.DomainName.EndsWith(".arpa", StringComparison.Ordinal) ||
-            query.DomainName.EndsWith(".name", StringComparison.Ordinal))
+        // Reverse zones are registered at any level.
+        if (query.DomainName.EndsWith(".arpa", StringComparison.Ordinal))
             return null;
+
+        // .name domains are also registered at the third level (e.g. "john.smith.name"), see GetSecondLevelNameDomain.
+        if (query.DomainName.EndsWith(".name", StringComparison.Ordinal))
+        {
+            var labels = query.DomainName.Split('.');
+
+            return labels.Length > 3 ? ParseDomain(string.Join('.', labels[^3..])) : null;
+        }
 
         var registeredDomain = PublicSuffixList.GetRegisteredDomain(query.DomainName);
 
         return registeredDomain == null || registeredDomain == query.DomainName ? null : ParseDomain(registeredDomain);
+    }
+
+    /// <summary>
+    ///     Gets the query for the second level of a third-level .name domain (e.g. "example.name" for
+    ///     "www.example.name"). Only the registry knows which of them is registered, so it is queried if the third level
+    ///     isn't found.
+    /// </summary>
+    /// <param name="query">Domain query.</param>
+    /// <returns>Query for the second level, or null for all other domains.</returns>
+    public static RDAPQuery GetSecondLevelNameDomain(RDAPQuery query)
+    {
+        return query.Type == RDAPQueryType.Domain && query.DomainName.Split('.') is [_, var name, "name"]
+            ? ParseDomain($"{name}.name")
+            : null;
     }
 
     /// <summary>

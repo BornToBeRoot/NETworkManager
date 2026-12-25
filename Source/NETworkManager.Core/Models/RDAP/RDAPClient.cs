@@ -136,6 +136,22 @@ public class RDAPClient : SingletonBase<RDAPClient>
     public async Task<RDAPResult> QueryServersAsync(RDAPQuery query, List<string> baseUrls, TimeSpan timeout,
         bool followReferral, CancellationToken cancellationToken)
     {
+        try
+        {
+            return await QueryServersCoreAsync(query, baseUrls, timeout, followReferral, cancellationToken)
+                .ConfigureAwait(false);
+        }
+        catch (RDAPException ex) when (ex.Kind is RDAPErrorKind.NotFound or RDAPErrorKind.BadRequest &&
+                                       RDAPQueryParser.GetSecondLevelNameDomain(query) is { } secondLevel)
+        {
+            return await QueryServersCoreAsync(secondLevel, baseUrls, timeout, followReferral, cancellationToken)
+                .ConfigureAwait(false);
+        }
+    }
+
+    private async Task<RDAPResult> QueryServersCoreAsync(RDAPQuery query, List<string> baseUrls, TimeSpan timeout,
+        bool followReferral, CancellationToken cancellationToken)
+    {
         RDAPException lastError = null;
 
         // Try the next server only on network errors and timeouts. Any HTTP answer is authoritative for the query,
@@ -157,7 +173,11 @@ public class RDAPClient : SingletonBase<RDAPClient>
                                            IsDerivedFromHttp(baseUrl, baseUrls))
             {
                 Log.Warn($"RDAP request to {ex.RequestUrl} failed: {ex.Message}");
-                lastError = ex;
+
+                // Keep an answer (e.g. not found) if the next address can't be reached.
+                if (lastError == null || ex.Kind is not (RDAPErrorKind.Network or RDAPErrorKind.Timeout) ||
+                    lastError.Kind is RDAPErrorKind.Network or RDAPErrorKind.Timeout)
+                    lastError = ex;
             }
         }
 

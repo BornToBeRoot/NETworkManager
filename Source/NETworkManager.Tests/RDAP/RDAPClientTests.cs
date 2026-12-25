@@ -279,4 +279,31 @@ public class RDAPClientTests
             return null;
         }, cancellationToken: source.Token));
     }
+
+    [Fact]
+    public async Task Query_KeepsTheAnswerIfTheListedHttpAddressIsNotReachable()
+    {
+        var ex = await Assert.ThrowsAsync<RDAPException>(() => Query(url => url.StartsWith("https:")
+            ? Json("{}", HttpStatusCode.NotFound)
+            : throw new HttpRequestException("x"), ["https://192.0.2.1/", "http://192.0.2.1/"]));
+
+        Assert.Equal(RDAPErrorKind.NotFound, ex.Kind);
+    }
+
+    [Theory]
+    [InlineData("john.smith.name", "john.smith.name")]
+    [InlineData("www.example.name", "example.name")]
+    public async Task Query_TriesTheSecondLevelOfANameDomain(string input, string expected)
+    {
+        var handler = new Handler((url, _) => Task.FromResult(url.EndsWith("/" + expected)
+            ? Json(Domain)
+            : Json("{}", HttpStatusCode.NotFound)));
+
+        RDAPQueryParser.TryParse(RDAPQueryType.Domain, input, out var query);
+
+        var result = await new RDAPClient(handler, handler).QueryServersAsync(query, [Registry], TimeSpan.FromSeconds(10),
+            false, TestContext.Current.CancellationToken);
+
+        Assert.Equal(expected, result.Query.Value);
+    }
 }

@@ -501,8 +501,9 @@ public class RDAPViewModel : ViewModelBase
 
             List<string> messages = [];
 
-            if (query != input)
-                messages.Add(string.Format(Strings.RDAPXIsNotARegisteredDomainShowingY, input.Value, query.Value));
+            if (_result.Query.Value != input.Value)
+                messages.Add(string.Format(Strings.RDAPXIsNotARegisteredDomainShowingY, input.Value,
+                    _result.Query.Value));
 
             if (_result.ReferralError != null)
                 messages.Add(GetReferralErrorMessage(_result.ReferralError, query));

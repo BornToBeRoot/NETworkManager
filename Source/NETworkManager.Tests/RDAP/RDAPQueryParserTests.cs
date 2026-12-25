@@ -81,6 +81,8 @@ public class RDAPQueryParserTests
     [InlineData("www.bbc.co.uk", "bbc.co.uk")]
     [InlineData("example.com", null)]
     [InlineData("john.smith.name", null)]
+    [InlineData("www.john.smith.name", "john.smith.name")]
+    [InlineData("_dmarc.john.smith.name", "john.smith.name")]
     [InlineData("2.0.192.in-addr.arpa", null)]
     [InlineData("8.b.d.0.1.0.0.2.ip6.arpa", null)]
     public void GetRegisteredDomain_ShortensOnlySubdomains(string input, string expected)
