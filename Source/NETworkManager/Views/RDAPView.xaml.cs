@@ -51,6 +51,13 @@ public partial class RDAPView : IDragablzTabItem
     {
         var dataGrid = (DataGrid)sender;
 
+        // A right-click in the details of a contact doesn't select its row.
+        if (ItemsControl.ContainerFromElement(dataGrid, (DependencyObject)e.OriginalSource) is DataGridRow
+            {
+                IsSelected: false
+            } row)
+            dataGrid.SelectedItem = row.Item;
+
         _viewModel.SelectedRows = dataGrid.Items.GetSelectedItemsInViewOrder<object>(dataGrid.SelectedItems);
     }
 
