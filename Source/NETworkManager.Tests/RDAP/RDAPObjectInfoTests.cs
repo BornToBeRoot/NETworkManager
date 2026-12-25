@@ -137,4 +137,56 @@ public class RDAPObjectInfoTests
 
         Assert.Contains("Address: Street 1; City; Street 2", Lines(text));
     }
+
+    [Theory]
+    [InlineData(3, true)]
+    [InlineData(4, false)]
+    public void Contacts_AreExpandedIfThereAreOnlyAFew(int count, bool expected)
+    {
+        var entities = string.Join(',', Enumerable.Repeat("""{ "handle": "H" }""", count));
+        var contacts = Create($$"""{ "objectClassName": "domain", "entities": [{{entities}}] }""").Contacts;
+
+        Assert.All(contacts, x => Assert.Equal(expected, x.IsDetailsVisible));
+    }
+
+    [Fact]
+    public void Contacts_WithoutDetailsCannotBeExpanded()
+    {
+        var contact = Assert.Single(Create("""{ "objectClassName": "domain", "entities": [{ "roles": ["abuse"] }] }""").Contacts);
+
+        Assert.True(contact.IsExpanded);
+        Assert.False(contact.HasDetails);
+        Assert.False(contact.IsDetailsVisible);
+    }
+
+    [Fact]
+    public void Rows_AreSortedByValue()
+    {
+        var info = Create("""
+            {
+              "objectClassName": "entity",
+              "events": [{ "eventAction": "b", "eventDate": "2026-10-01T00:00:00Z" }, { "eventAction": "a", "eventDate": "2026-09-01T00:00:00+02:00" }],
+              "networks": [{ "handle": "c", "startAddress": "2001:db8::" }, { "handle": "b", "startAddress": "100.0.0.0" },
+                           { "handle": "a", "cidr0_cidrs": [{ "v4prefix": "20.0.0.0", "length": 8 }] }]
+            }
+            """);
+
+        Assert.Equal(["a", "b"], info.Events.OrderBy(x => x.SortDate).Select(x => x.Action));
+        Assert.Equal(["a", "b", "c"], info.Networks.OrderBy(x => x.SortRange).Select(x => x.Handle));
+    }
+
+    [Fact]
+    public void Nameservers_CanBeOpenedInOtherTools()
+    {
+        var nameservers = Create("""
+            { "objectClassName": "domain", "nameservers": [
+              { "ldhName": "ns1.xn--bcher-kva.example.", "unicodeName": "ns1.bücher.example", "ipAddresses": { "v6": ["2001:db8::1"] } },
+              { "ipAddresses": { "v4": ["192.0.2.1"] } }, {}] }
+            """).Nameservers;
+
+        Assert.Equal("ns1.xn--bcher-kva.example", nameservers[0].OpenInTarget.Hostname);
+        Assert.Equal("2001:db8::1", nameservers[0].OpenInTarget.IPAddress);
+        Assert.Equal("192.0.2.1", nameservers[1].OpenInTarget.IPAddress);
+        Assert.Null(nameservers[2].OpenInTarget);
+    }
 }

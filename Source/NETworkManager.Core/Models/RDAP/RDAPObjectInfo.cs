@@ -2,8 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Net;
 using System.Text;
 using NETworkManager.Localization.Resources;
+using NETworkManager.Utilities;
 
 namespace NETworkManager.Models.RDAP;
 
@@ -12,6 +14,11 @@ namespace NETworkManager.Models.RDAP;
 /// </summary>
 public class RDAPObjectInfo
 {
+    /// <summary>
+    ///     Number of contacts up to which their details are shown at the start.
+    /// </summary>
+    private const int MaxExpandedContacts = 3;
+
     /// <summary>
     ///     Creates the values of an RDAP result.
     /// </summary>
@@ -29,33 +36,34 @@ public class RDAPObjectInfo
 
         // Broken servers may send null items in an array, so they are skipped (OfType).
         Events = response.Events?.OfType<RDAPEvent>()
-            .Select(x => new RDAPEventItem(x.EventAction, RDAPDateParser.ToLocalString(x.EventDate), x.EventActor))
+            .Select(x => new RDAPEventItem(x.EventAction, RDAPDateParser.ToLocalString(x.EventDate), x.EventActor,
+                RDAPDateParser.TryParse(x.EventDate, out var date) ? date : null))
             .ToList() ?? [];
 
         Nameservers = response.Nameservers?.OfType<RDAPObject>()
             .Select(x => new RDAPNameserverItem(
                 FormatDomain(x.LdhName, x.UnicodeName),
-                FormatIPAddresses(x.IPAddresses)))
+                FormatIPAddresses(x.IPAddresses),
+                CreateOpenInTarget(x)))
             .ToList() ?? [];
 
         DSData = response.SecureDNS?.DSData?.OfType<RDAPDSData>()
-            .Select(x => new RDAPDSDataItem(x.KeyTag?.ToString(CultureInfo.InvariantCulture),
-                x.Algorithm?.ToString(CultureInfo.InvariantCulture),
-                x.DigestType?.ToString(CultureInfo.InvariantCulture), x.Digest))
+            .Select(x => new RDAPDSDataItem(x.KeyTag, x.Algorithm, x.DigestType, x.Digest))
             .ToList() ?? [];
 
         KeyData = response.SecureDNS?.KeyData?.OfType<RDAPKeyData>()
-            .Select(x => new RDAPKeyDataItem(x.Flags?.ToString(CultureInfo.InvariantCulture),
-                x.Protocol?.ToString(CultureInfo.InvariantCulture),
-                x.Algorithm?.ToString(CultureInfo.InvariantCulture), x.PublicKey))
+            .Select(x => new RDAPKeyDataItem(x.Flags, x.Protocol, x.Algorithm, x.PublicKey))
             .ToList() ?? [];
 
         Networks = response.Networks?.OfType<RDAPObject>()
-            .Select(x => new RDAPNetworkItem(x.Handle, x.Name, FormatAddressRange(x), x.Country))
+            .Select(x => new RDAPNetworkItem(x.Handle, x.Name, FormatAddressRange(x), x.Country,
+                GetSortKey(x.StartAddress ?? x.Cidrs?.OfType<RDAPCidr>().Select(c => c.V4Prefix ?? c.V6Prefix)
+                    .FirstOrDefault())))
             .ToList() ?? [];
 
         Autnums = response.Autnums?.OfType<RDAPObject>()
-            .Select(x => new RDAPAutnumItem(x.Handle, x.Name, FormatAutnumRange(x), x.Country))
+            .Select(x => new RDAPAutnumItem(x.Handle, x.Name, FormatAutnumRange(x), x.Country,
+                x.StartAutnum ?? x.EndAutnum))
             .ToList() ?? [];
 
         Contacts = [];
@@ -64,6 +72,10 @@ public class RDAPObjectInfo
         // An entity query returns the contact itself.
         if (response.ObjectClassName == "entity")
             Contacts.Insert(0, CreateContact(response));
+
+        // A few contacts are shown with their details, a long list stays compact.
+        foreach (var contact in Contacts)
+            contact.IsExpanded = Contacts.Count <= MaxExpandedContacts;
 
         Notices = (response.Notices ?? []).Concat(response.Remarks ?? []).OfType<RDAPNotice>()
             .Select(x => new RDAPNoticeItem(x.Title,
@@ -90,6 +102,8 @@ public class RDAPObjectInfo
 
     public List<RDAPKeyDataItem> KeyData { get; }
 
+    public bool HasDNSSECData => DSData.Count > 0 || KeyData.Count > 0;
+
     public List<RDAPNetworkItem> Networks { get; }
 
     public List<RDAPAutnumItem> Autnums { get; }
@@ -104,24 +118,24 @@ public class RDAPObjectInfo
 
     private void AddDetails(RDAPResponse response)
     {
-        AddDetail(Strings.Server, RequestUrl);
+        AddDetail(Strings.Server, RequestUrl, true);
         AddDetail(Strings.ObjectClass, response.ObjectClassName);
-        AddDetail(Strings.Handle, response.Handle);
+        AddDetail(Strings.Handle, response.Handle, true);
         AddDetail(response.ObjectClassName == "nameserver" ? Strings.Hostname : Strings.Domain,
-            FormatDomain(response.LdhName, response.UnicodeName));
-        AddDetail(Strings.IPAddresses, FormatIPAddresses(response.IPAddresses));
+            FormatDomain(response.LdhName, response.UnicodeName), true);
+        AddDetail(Strings.IPAddresses, FormatIPAddresses(response.IPAddresses), true);
         AddDetail(Strings.Name, response.Name);
         AddDetail(Strings.Type, response.Type);
 
-        AddDetail(Strings.Range, JoinValues(" - ", response.StartAddress, response.EndAddress));
+        AddDetail(Strings.Range, JoinValues(" - ", response.StartAddress, response.EndAddress), true);
 
         if (response.Cidrs is { Count: > 0 })
-            AddDetail(Strings.CIDR, FormatCidrs(response.Cidrs));
+            AddDetail(Strings.CIDR, FormatCidrs(response.Cidrs), true);
 
-        AddDetail(Strings.Range, FormatAutnumRange(response));
+        AddDetail(Strings.Range, FormatAutnumRange(response), true);
 
         AddDetail(Strings.Country, response.Country);
-        AddDetail(Strings.ParentHandle, response.ParentHandle);
+        AddDetail(Strings.ParentHandle, response.ParentHandle, true);
 
         if (response.Status is { Count: > 0 })
             AddDetail(Strings.Status, string.Join(", ", response.Status));
@@ -132,16 +146,16 @@ public class RDAPObjectInfo
         if (response.PublicIds is { Count: > 0 })
             AddDetail(Strings.PublicIDs, FormatPublicIds(response.PublicIds));
 
-        AddDetail(Strings.Port43, response.Port43);
+        AddDetail(Strings.Port43, response.Port43, true);
 
         if (response.RDAPConformance is { Count: > 0 })
             AddDetail(Strings.Conformance, string.Join(", ", response.RDAPConformance));
     }
 
-    private void AddDetail(string name, string value)
+    private void AddDetail(string name, string value, bool isTechnical = false)
     {
         if (!string.IsNullOrWhiteSpace(value))
-            Details.Add(new RDAPDetailItem(name, value));
+            Details.Add(new RDAPDetailItem(name, value, isTechnical));
     }
 
     /// <summary>
@@ -228,6 +242,29 @@ public class RDAPObjectInfo
             .ToList() ?? [];
     }
 
+    /// <summary>
+    ///     Creates the target of a nameserver for the "Open in" menu.
+    /// </summary>
+    private static OpenInTarget CreateOpenInTarget(RDAPObject nameserver)
+    {
+        var ipAddress = (nameserver.IPAddresses?.V4 ?? []).Concat(nameserver.IPAddresses?.V6 ?? []).FirstOrDefault();
+        var hostname = (nameserver.LdhName ?? nameserver.UnicodeName)?.TrimEnd('.');
+
+        return string.IsNullOrEmpty(hostname)
+            ? OpenInTarget.FromHost(ipAddress)
+            : OpenInTarget.FromHost(hostname) with { IPAddress = ipAddress };
+    }
+
+    /// <summary>
+    ///     Gets a text to sort addresses by their value: IPv4 before IPv6, then the bytes.
+    /// </summary>
+    private static string GetSortKey(string address)
+    {
+        return IPAddress.TryParse(address, out var ipAddress)
+            ? $"{ipAddress.GetAddressBytes().Length:00}{Convert.ToHexString(ipAddress.GetAddressBytes())}"
+            : null;
+    }
+
     private static string FormatIPAddresses(RDAPIPAddresses ipAddresses)
     {
         return string.Join(", ", (ipAddresses?.V4 ?? []).Concat(ipAddresses?.V6 ?? []));
@@ -310,7 +347,7 @@ public class RDAPObjectInfo
                 text.AppendLine(string.IsNullOrEmpty(ns.IPAddresses) ? ns.Name : $"{ns.Name} ({ns.IPAddresses})");
         }
 
-        if (DSData.Count > 0 || KeyData.Count > 0)
+        if (HasDNSSECData)
         {
             text.AppendLine().AppendLine($"## {Strings.DNSSEC}");
 
@@ -405,25 +442,109 @@ public class RDAPObjectInfo
     #endregion
 }
 
-public record RDAPDetailItem(string Name, string Value);
+/// <summary>
+///     Value of the queried object.
+/// </summary>
+/// <param name="Name">Name of the value.</param>
+/// <param name="Value">Value.</param>
+/// <param name="IsTechnical">Address, name or handle, shown in the monospaced font.</param>
+public record RDAPDetailItem(string Name, string Value, bool IsTechnical);
 
-public record RDAPEventItem(string Action, string Date, string Actor);
+// Rows of the tables are classes: with records, equal rows would be the same item for the selection of a grid.
 
-public record RDAPNameserverItem(string Name, string IPAddresses);
+/// <param name="action">Event (e.g. "registration").</param>
+/// <param name="date">Date as shown.</param>
+/// <param name="actor">Actor.</param>
+/// <param name="sortDate">Date to sort by, null if it can't be parsed.</param>
+public class RDAPEventItem(string action, string date, string actor, DateTimeOffset? sortDate)
+{
+    public string Action { get; } = action;
+    public string Date { get; } = date;
+    public string Actor { get; } = actor;
+    public DateTimeOffset? SortDate { get; } = sortDate;
+}
 
-public record RDAPDSDataItem(string KeyTag, string Algorithm, string DigestType, string Digest);
+public class RDAPNameserverItem(string name, string ipAddresses, OpenInTarget openInTarget)
+{
+    public string Name { get; } = name;
+    public string IPAddresses { get; } = ipAddresses;
+    public OpenInTarget OpenInTarget { get; } = openInTarget;
+}
 
-public record RDAPKeyDataItem(string Flags, string Protocol, string Algorithm, string PublicKey);
+public class RDAPDSDataItem(long? keyTag, int? algorithm, int? digestType, string digest)
+{
+    public long? KeyTag { get; } = keyTag;
+    public int? Algorithm { get; } = algorithm;
+    public int? DigestType { get; } = digestType;
+    public string Digest { get; } = digest;
+}
 
-public record RDAPNetworkItem(string Handle, string Name, string Range, string Country);
+public class RDAPKeyDataItem(int? flags, int? protocol, int? algorithm, string publicKey)
+{
+    public int? Flags { get; } = flags;
+    public int? Protocol { get; } = protocol;
+    public int? Algorithm { get; } = algorithm;
+    public string PublicKey { get; } = publicKey;
+}
 
-public record RDAPAutnumItem(string Handle, string Name, string Range, string Country);
+/// <param name="handle">Handle.</param>
+/// <param name="name">Name.</param>
+/// <param name="range">Range as shown (CIDR or first and last address).</param>
+/// <param name="country">Country.</param>
+/// <param name="sortRange">Text to sort the range by the value of its first address.</param>
+public class RDAPNetworkItem(string handle, string name, string range, string country, string sortRange)
+{
+    public string Handle { get; } = handle;
+    public string Name { get; } = name;
+    public string Range { get; } = range;
+    public string Country { get; } = country;
+    public string SortRange { get; } = sortRange;
+}
+
+/// <param name="handle">Handle.</param>
+/// <param name="name">Name.</param>
+/// <param name="range">Range as shown.</param>
+/// <param name="country">Country.</param>
+/// <param name="sortRange">First AS number to sort the range by.</param>
+public class RDAPAutnumItem(string handle, string name, string range, string country, long? sortRange)
+{
+    public string Handle { get; } = handle;
+    public string Name { get; } = name;
+    public string Range { get; } = range;
+    public string Country { get; } = country;
+    public long? SortRange { get; } = sortRange;
+}
 
 /// <summary>
 ///     Contact (entity) of a response.
 /// </summary>
-public class RDAPContactItem
+public class RDAPContactItem : PropertyChangedBase
 {
+    /// <summary>
+    ///     Gets or sets whether the details are shown in the list (state of the view).
+    /// </summary>
+    public bool IsExpanded
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(IsDetailsVisible));
+        }
+    }
+
+    /// <summary>
+    ///     Whether there are values that are not shown in the row.
+    /// </summary>
+    public bool HasDetails => new[] { Handle, JobTitle, Phone, Address, Website, PublicIds, Status, Remarks }
+        .Any(x => !string.IsNullOrWhiteSpace(x));
+
+    public bool IsDetailsVisible => IsExpanded && HasDetails;
+
     /// <summary>
     ///     Roles of the contact, for nested contacts with the name of the parent (e.g. "abuse (Registrar Inc.)").
     /// </summary>
