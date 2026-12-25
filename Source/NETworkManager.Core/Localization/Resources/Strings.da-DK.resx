@@ -5852,4 +5852,22 @@ Kontroller at filen og dens mappe er tilgængelige (f.eks. ikke åbnet af et and
   <data name="Platform" xml:space="preserve">
     <value>Platform</value>
   </data>
+  <data name="RDAPReferralCanceled" xml:space="preserve">
+    <value>The query of the RDAP server of the registrar was canceled.</value>
+  </data>
+  <data name="JobTitle" xml:space="preserve">
+    <value>Job title</value>
+  </data>
+  <data name="Remarks" xml:space="preserve">
+    <value>Remarks</value>
+  </data>
+  <data name="Website" xml:space="preserve">
+    <value>Website</value>
+  </data>
+  <data name="Flags" xml:space="preserve">
+    <value>Flags</value>
+  </data>
+  <data name="PublicKey" xml:space="preserve">
+    <value>Public key</value>
+  </data>
 </root>
