@@ -7,6 +7,7 @@
 [Oo]bj/
 [Dd]ebug/
 [Rr]elease/
+!/Scripts/Release/
 x64/
 x86/
 [Aa][Rr][Mm]64/
