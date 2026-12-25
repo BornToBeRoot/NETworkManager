@@ -1129,6 +1129,11 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
 
         var exportRecords = ShowRecords;
 
+        // The rows selected now: a browse goes on while the dialog is open and removes expired rows (also from the
+        // selection)
+        var selectedRecords = CopyRecords(RecordsView.GetSelectedItemsInViewOrder<MDNSRecordInfo>(SelectedRecords));
+        var selectedServices = CopyServices(ResultsView.GetSelectedItemsInViewOrder<MDNSServiceInfo>(SelectedResults));
+
         var childWindow = new ExportChildWindow();
 
         var childWindowViewModel = new ExportViewModel(async instance =>
@@ -1141,17 +1146,17 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
                 // background. In the order shown in the grid.
                 if (exportRecords)
                 {
-                    var records = RecordsView.GetItemsInViewOrder<MDNSRecordInfo>(instance.ExportAll, SelectedRecords)
-                        .Select(x => new MDNSRecordInfo(x.Id, x.Name, x.Type, x.Value, x.NetworkInterface,
-                            x.CacheFlush, x.TTL)).ToArray();
+                    var records = instance.ExportAll
+                        ? CopyRecords(RecordsView.GetItemsInViewOrder<MDNSRecordInfo>())
+                        : selectedRecords;
 
                     await Task.Run(() => ExportManager.Export(instance.FilePath, instance.FileType, records));
                 }
                 else
                 {
-                    var services = ResultsView.GetItemsInViewOrder<MDNSServiceInfo>(instance.ExportAll, SelectedResults)
-                        .Select(x => new MDNSServiceInfo(x.FullName, x.Name, x.ServiceType, x.NetworkInterface,
-                            x.Hostname, x.Port, x.Priority, x.Weight, x.Addresses, x.TXTRecords, x.TTL)).ToArray();
+                    var services = instance.ExportAll
+                        ? CopyServices(ResultsView.GetItemsInViewOrder<MDNSServiceInfo>())
+                        : selectedServices;
 
                     await Task.Run(() => ExportManager.Export(instance.FilePath, instance.FileType, services));
                 }
@@ -1181,6 +1186,14 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
 
         return window.ShowChildWindowAsync(childWindow);
     }
+
+    private static MDNSRecordInfo[] CopyRecords(IEnumerable<MDNSRecordInfo> records) =>
+        records.Select(x => new MDNSRecordInfo(x.Id, x.Name, x.Type, x.Value, x.NetworkInterface, x.CacheFlush,
+            x.TTL)).ToArray();
+
+    private static MDNSServiceInfo[] CopyServices(IEnumerable<MDNSServiceInfo> services) =>
+        services.Select(x => new MDNSServiceInfo(x.FullName, x.Name, x.ServiceType, x.NetworkInterface, x.Hostname,
+            x.Port, x.Priority, x.Weight, x.Addresses, x.TXTRecords, x.TTL)).ToArray();
 
     #endregion
 
