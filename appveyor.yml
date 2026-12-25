@@ -104,11 +104,13 @@ before_build:
       Write-Host "Set NETworkManager setup version set to $SetupVersionString"
 
       $SetupVersionPattern = '<\?define ProductVersion="(.*)" \?>'
+      $SetupDisplayVersionPattern = '<\?define DisplayVersion="(.*)" \?>'
 
       $SetupFile = ".\Source\NETworkManager.Setup\Package.wxs"
 
       $SetupContent = Get-Content -Path "$SetupFile" -Encoding utf8
       $SetupContent = $SetupContent -replace $SetupVersionPattern, "<?define ProductVersion=""$SetupVersionString"" ?>"
+      $SetupContent = $SetupContent -replace $SetupDisplayVersionPattern, "<?define DisplayVersion=""$VersionString"" ?>"
       $SetupContent | Set-Content -Path "$SetupFile" -Encoding utf8
 
 build_script:

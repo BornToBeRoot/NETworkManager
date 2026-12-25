@@ -1,9 +1,11 @@
 ﻿<Wix xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui"
      xmlns="http://wixtoolset.org/schemas/v4/wxs">
+    <!-- Set by appveyor.yml: MSI version (three parts) and version of the application -->
     <?define ProductVersion="0.0.0" ?>
+    <?define DisplayVersion="0.0.0.0" ?>
     <?include Variables.wxi ?>
 
-    <Package Name="NETworkManager 20$(var.ProductVersion).0"
+    <Package Name="NETworkManager $(var.DisplayVersion)"
              Manufacturer="BornToBeRoot"
              Version="$(var.ProductVersion)"
 
