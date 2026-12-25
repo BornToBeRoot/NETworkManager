@@ -59,7 +59,10 @@
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="mah:TextBoxHelper.ClearTextButton" Value="True" />
         <Style.Triggers>
+            <!-- Clear button ("r" is the x of the Marlett font, the default of MahApps) instead of the magnifier. The
+                 content must be set too: MahApps.Metro 3 sets the path of the magnifier as content -->
             <Trigger Property="mah:TextBoxHelper.HasText" Value="True">
+                <Setter Property="mah:TextBoxHelper.ButtonContent" Value="r" />
                 <Setter Property="mah:TextBoxHelper.ButtonContentTemplate" Value="{x:Null}" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
