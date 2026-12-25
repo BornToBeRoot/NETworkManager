@@ -124,6 +124,26 @@ public class WhoisTests
         Assert.Equal(string.Empty, Whois.DecodeResponse([]));
     }
 
+    [Theory]
+    [InlineData("smith.name", "Domain Name: SMITH.NAME\r\nRegistrar: x\r\n", true)]
+    [InlineData("smith.name", "x\r\n   domain:   smith.name\r\n", true)]
+    [InlineData("smith.name", "Domain Name: JOHN.SMITH.NAME\r\n", false)]
+    [InlineData("smith.name", "No match for domain \"SMITH.NAME\".\r\n", false)]
+    // Second level shared by several third-level domains
+    [InlineData("smith.name", "Not available for second level registration.\r\nThird level registrations may be available on this shared name.\r\n", false)]
+    public void HasRecord(string domain, string response, bool expected)
+    {
+        Assert.Equal(expected, Whois.HasRecord(domain, response));
+    }
+
+    [Fact]
+    public void DecodeResponse_BrokenCharacter()
+    {
+        byte[] response = [.. "Müller, Köln "u8, 0xC3, .. "\r\nEnd"u8];
+
+        Assert.Equal($"Müller, Köln \uFFFD{Environment.NewLine}End", Whois.DecodeResponse(response));
+    }
+
     [Fact]
     public void DecodeResponse_CutCharacter()
     {
@@ -179,7 +199,7 @@ public class WhoisTests
         }, 30);
 
         Assert.False(response.IsComplete);
-        Assert.InRange(response.Text.Length, 10 * 1024 * 1024, 11 * 1024 * 1024);
+        Assert.InRange(response.Text.Length, 1024 * 1024, 2 * 1024 * 1024);
     }
 
     [Fact]

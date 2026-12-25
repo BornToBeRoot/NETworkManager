@@ -316,13 +316,15 @@ public class WhoisViewModel : ViewModelBase
 
             var result = await QueryServer(domain, whoisServer);
 
-            if (Whois.GetFallbackDomain(domain, result.Text) is { } fallbackDomain)
+            if (result.IsComplete && Whois.GetFallbackDomain(domain, result.Text) is { } fallbackDomain)
             {
                 try
                 {
                     var fallbackResult = await QueryServer(fallbackDomain, whoisServer);
 
-                    if (!string.IsNullOrWhiteSpace(fallbackResult.Text))
+                    // Otherwise keep the first response (e.g. too many queries, or the second level is shared and
+                    // can't be registered itself).
+                    if (Whois.HasRecord(fallbackDomain, fallbackResult.Text))
                     {
                         result = fallbackResult;
                         domain = fallbackDomain;
@@ -334,7 +336,7 @@ public class WhoisViewModel : ViewModelBase
                 }
                 catch (Exception ex) when (ex is not OperationCanceledException)
                 {
-                    // Keep the first response, it may contain the reason (e.g. too many queries).
+                    // Keep the first response.
                     Log.Warn($"Whois query for {fallbackDomain} at {whoisServer} failed.", ex);
                 }
             }

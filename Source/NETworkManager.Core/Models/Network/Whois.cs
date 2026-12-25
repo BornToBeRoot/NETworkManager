@@ -19,8 +19,8 @@ public static class Whois
 {
     #region Variables
 
-    // Limit of a response, so a faulty server can't fill the memory.
-    private const int MaxResponseSize = 10 * 1024 * 1024;
+    // Limit of a response, so a faulty server can't fill the memory or block the text box.
+    private const int MaxResponseSize = 1024 * 1024;
 
     private static readonly string WhoisServerFilePath =
         Path.Combine(Path.GetDirectoryName(Assembly.GetEntryAssembly()?.Location)!, "Resources", "WhoisServers.xml");
@@ -163,7 +163,11 @@ public static class Whois
         }
         catch (DecoderFallbackException)
         {
-            text = Encoding.Latin1.GetString(response);
+            text = Encoding.UTF8.GetString(response);
+
+            // Only single characters are broken, if there are other special characters (e.g. a line cut by the server).
+            if (!text.Any(x => !char.IsAscii(x) && x != '\uFFFD'))
+                text = Encoding.Latin1.GetString(response);
         }
 
         return text.ReplaceLineEndings();
@@ -225,12 +229,17 @@ public static class Whois
     /// <returns>Domain at the second level, or null if the domain was found or is not a third-level .name domain.</returns>
     public static string GetFallbackDomain(string domain, string response)
     {
-        // The text for "not found" isn't standardized, so look for the record of the domain.
-        return domain.Split('.') is [_, var label, "name"] &&
-               !Regex.IsMatch(response, $@"^\s*Domain Name:\s*{Regex.Escape(domain)}\s*$",
-                   RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Multiline)
-            ? $"{label}.name"
-            : null;
+        return domain.Split('.') is [_, var label, "name"] && !HasRecord(domain, response) ? $"{label}.name" : null;
+    }
+
+    /// <summary>
+    ///     Checks if the response contains the record of the domain. The text for "not found" isn't standardized, so look
+    ///     for the line with the domain.
+    /// </summary>
+    public static bool HasRecord(string domain, string response)
+    {
+        return Regex.IsMatch(response, $@"^\s*Domain(?: Name)?:\s*{Regex.Escape(domain)}\s*$",
+            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Multiline);
     }
 
     private static Dictionary<string, string> LoadWhoisServers()
