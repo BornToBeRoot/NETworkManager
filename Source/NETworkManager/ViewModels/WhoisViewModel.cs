@@ -331,6 +331,10 @@ public class WhoisViewModel : ViewModelBase
                         result = fallbackResult;
                         domain = fallbackDomain;
                     }
+                    else if (string.IsNullOrWhiteSpace(fallbackResult.Text))
+                    {
+                        messages.Add($"{fallbackDomain}: {string.Format(Strings.WhoisEmptyResponseX, whoisServer)}");
+                    }
                 }
                 catch (OperationCanceledException)
                 {
