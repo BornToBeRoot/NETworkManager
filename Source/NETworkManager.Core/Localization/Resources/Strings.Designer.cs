@@ -8839,6 +8839,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Full name.
+        /// </summary>
+        public static string MDNSDiscovery_FullName {
+            get {
+                return ResourceManager.GetString("MDNSDiscovery_FullName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The last used network interface is not available, &quot;{0}&quot; is used instead..
         /// </summary>
         public static string MDNSDiscovery_InterfaceNotAvailable {

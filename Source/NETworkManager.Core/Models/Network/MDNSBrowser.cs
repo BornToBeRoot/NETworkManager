@@ -14,6 +14,16 @@ namespace NETworkManager.Models.Network;
 /// <summary>A selectable link. Discovery is kept on one interface, so equal .local names on separate links never mix.</summary>
 public sealed record MDNSInterfaceInfo(string Id, string Name, IPAddress IPv4Address, int IPv4Index, int IPv6Index)
 {
+    /// <summary>
+    ///     Checks if the interface has IPv4 and IPv6 if the other one has it. After a reconnect they can be missing for
+    ///     some seconds, or Windows uses a temporary IPv4 address (169.254.x.x) until DHCP is finished.
+    /// </summary>
+    public bool HasAddressFamiliesOf(MDNSInterfaceInfo other) =>
+        (other.IPv4Address == null || (IPv4Address != null &&
+                                       (!NetworkInterface.IsLinkLocal(IPv4Address) ||
+                                        NetworkInterface.IsLinkLocal(other.IPv4Address)))) &&
+        (IPv6Index != 0 || other.IPv6Index == 0);
+
     public override string ToString() => Name;
 }
 

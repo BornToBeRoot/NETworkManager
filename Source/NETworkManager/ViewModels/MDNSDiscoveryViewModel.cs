@@ -14,6 +14,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
@@ -45,6 +46,9 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
 
     private CancellationTokenSource _cancellationTokenSource;
     private Task _browseTask = Task.CompletedTask;
+
+    // Running reload of the interfaces (refresh button or view shown again): a run command waits for it (see OpenAsync)
+    private Task _interfacesTask = Task.CompletedTask;
 
     // A browse until stopped is paused while the view is hidden (like the auto refresh of other tools) and resumed
     // with the same interface, service type and cache when it is shown again
@@ -508,6 +512,9 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
 
         LoadSettings();
 
+        SettingsManager.Current.MDNSDiscovery_ServiceTypeProfiles.CollectionChanged +=
+            ServiceTypeProfiles_CollectionChanged;
+
         LoadInterfaces();
 
         // Screenshot mode: results right away (like the dashboard)
@@ -561,7 +568,7 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
 
     private void RefreshInterfacesAction()
     {
-        _ = RefreshInterfaces();
+        _interfacesTask = RefreshInterfaces();
     }
 
     /// <summary>
@@ -571,8 +578,24 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
     public ICommand ApplySearchCommand => _searchDelay.ApplyCommand;
 
     /// <summary>
+    ///     Gets the command to show the details of all services.
+    /// </summary>
+    public ICommand ExpandAllCommand => new RelayCommand(_ => SetIsExpanded(true));
+
+    /// <summary>
+    ///     Gets the command to hide the details of all services.
+    /// </summary>
+    public ICommand CollapseAllCommand => new RelayCommand(_ => SetIsExpanded(false));
+
+    private void SetIsExpanded(bool isExpanded)
+    {
+        foreach (var service in Results)
+            service.IsExpanded = isExpanded;
+    }
+
+    /// <summary>
     ///     Gets the command to copy a value of all selected services (one per line, in the order shown in the grid).
-    ///     Parameter: <c>Name</c>, <c>ServiceType</c>, <c>Hostname</c>, <c>Port</c>, <c>Addresses</c>,
+    ///     Parameter: <c>Name</c>, <c>FullName</c>, <c>ServiceType</c>, <c>Hostname</c>, <c>Port</c>, <c>Addresses</c>,
     ///     <c>TXTRecords</c> or <c>Details</c> (all values of a service).
     /// </summary>
     public ICommand CopySelectedResultsCommand => new RelayCommand(CopySelectedResultsAction);
@@ -581,7 +604,8 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
     {
         Func<MDNSServiceInfo, string> selector = parameter switch
         {
-            "Name" => x => x.FullName,
+            "Name" => x => x.Name,
+            "FullName" => x => x.FullName,
             "ServiceType" => x => x.ServiceType,
             "Hostname" => x => x.Hostname,
             "Port" => x => x.Port?.ToString(CultureInfo.InvariantCulture),
@@ -632,7 +656,13 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
     /// <summary>
     ///     Gets the command to export the services or the records (what is shown, see <see cref="ShowRecords" />).
     /// </summary>
-    public ICommand ExportCommand => new RelayCommand(_ => ExportAction(), _ => !DialogHelper.IsAnyDialogOpen());
+    public ICommand ExportCommand => new RelayCommand(_ => ExportAction(), Export_CanExecute);
+
+    /// <summary>
+    ///     Checks if the export command can be executed (only with services / records in the list shown).
+    /// </summary>
+    private bool Export_CanExecute(object parameter) =>
+        !DialogHelper.IsAnyDialogOpen() && !(ShowRecords ? RecordsView : ResultsView).IsEmpty;
 
     private void ExportAction()
     {
@@ -837,13 +867,18 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
             SetStatusMessage(_interfaceNotAvailableMessage, StatusLevel.Warning);
         }
 
+        ClearResults();
+
+        await Run(SelectedDuration);
+    }
+
+    private void ClearResults()
+    {
         Results.Clear();
         Records.Clear();
         _serviceRows.Clear();
         _recordRows.Clear();
         Interlocked.Exchange(ref _pendingSnapshot, null);
-
-        await Run(SelectedDuration);
     }
 
     /// <summary>
@@ -851,19 +886,13 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
     ///     <see cref="_browseCache" /> (new browse or resumed after a pause, the rows are kept).
     /// </summary>
     /// <param name="duration">Duration in seconds, 0 = until stopped.</param>
-    private async Task Run(int duration)
+    /// <param name="isResumed">Continues a paused browse.</param>
+    private async Task Run(int duration, bool isResumed = false)
     {
-        var networkInterface = _browseInterface;
-        var serviceTypes = _browseServiceTypes;
-        var cache = _browseCache;
-
         _cancellationTokenSource?.Dispose();
         _cancellationTokenSource = new CancellationTokenSource();
 
         using var timeout = new CancellationTokenSource();
-
-        if (duration > 0)
-            timeout.CancelAfter(TimeSpan.FromSeconds(duration));
 
         using var linked =
             CancellationTokenSource.CreateLinkedTokenSource(_cancellationTokenSource.Token, timeout.Token);
@@ -874,11 +903,38 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
         IsCanceling = false;
         IsRunning = true;
 
-        _browseStopwatch.Restart();
+        _browseStopwatch.Reset();
         _flushTimer.Start();
 
         try
         {
+            // The IP address can have changed since the interfaces were loaded or the browse was paused (e.g. another
+            // WLAN): the services of the previous network are dropped
+            var currentInterface = await GetCurrentInterface(_browseInterface, isResumed, linked.Token);
+
+            if (currentInterface != _browseInterface)
+            {
+                Log.Info($"Network interface \"{currentInterface.Name}\" has changed, a new browse is started.");
+
+                _browseInterface = currentInterface;
+                _browseCache = new MDNSServiceCache(_browseServiceTypes, currentInterface.Name);
+
+                ClearResults();
+            }
+
+            var networkInterface = _browseInterface;
+            var serviceTypes = _browseServiceTypes;
+            var cache = _browseCache;
+
+            // The time starts right before the browse, reading the interfaces can take a while
+            if (isResumed)
+                cache.Restart(DateTimeOffset.UtcNow);
+
+            if (duration > 0)
+                timeout.CancelAfter(TimeSpan.FromSeconds(duration));
+
+            _browseStopwatch.Start();
+
             await Task.Run(() => MDNSBrowser.BrowseAsync(networkInterface, serviceTypes,
                 snapshot => Interlocked.Exchange(ref _pendingSnapshot, snapshot), linked.Token, cache));
         }
@@ -909,6 +965,41 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
             // Not if paused: the browse continues when the view is shown
             if (!_isPaused)
                 FillInPendingRequest();
+        }
+    }
+
+    /// <summary>
+    ///     Gets the current data (e.g. IP address) of an interface. The known data is used if the interfaces can't be
+    ///     read or the interface is not found.
+    /// </summary>
+    /// <param name="networkInterface">Known data of the interface.</param>
+    /// <param name="waitForAddresses">
+    ///     Waits up to 10 seconds if the interface or its IPv4 / IPv6 address is missing (paused browse: e.g. DHCP after
+    ///     a reconnect). A new browse starts right away.
+    /// </param>
+    /// <param name="cancellationToken">Ends the wait.</param>
+    private static async Task<MDNSInterfaceInfo> GetCurrentInterface(MDNSInterfaceInfo networkInterface,
+        bool waitForAddresses, CancellationToken cancellationToken)
+    {
+        try
+        {
+            for (var retry = 0;; retry++)
+            {
+                var currentInterface =
+                    (await Task.Run(GetInterfaces)).FirstOrDefault(x => x.Id == networkInterface.Id);
+
+                if (!waitForAddresses || retry == 10 ||
+                    currentInterface?.HasAddressFamiliesOf(networkInterface) == true)
+                    return currentInterface ?? networkInterface;
+
+                await Task.Delay(TimeSpan.FromSeconds(1), cancellationToken);
+            }
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            Log.Warn($"Cannot read the current IP address of the network interface \"{networkInterface.Name}\".", ex);
+
+            return networkInterface;
         }
     }
 
@@ -956,18 +1047,28 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
         // browse to end - it would win and this request would be ignored (IsRunning)
         _isPaused = false;
 
+        // Browse on the current interfaces (e.g. the network was connected since the view was last shown)
+        await _interfacesTask;
+
         Stop();
 
         await _browseTask;
 
-        // A newer request arrived while the browse was ending (e.g. two run commands right after each other): it is
-        // used instead - otherwise this one would change the input of the newer browse and lose track of it
+        // A newer request arrived while the interfaces were loaded or the browse was ending (e.g. two run commands right
+        // after each other): it is used instead - otherwise this one would change the input of the newer browse and
+        // lose track of it
         if (requestId != _openRequestId)
             return;
 
         FillIn(request);
 
-        await (_browseTask = Browse());
+        _browseTask = Browse();
+
+        // Another tool was selected while the interfaces were loaded: a browse until stopped is paused right away
+        if (!_isViewVisible)
+            OnViewHide();
+
+        await _browseTask;
     }
 
     /// <summary>
@@ -991,6 +1092,9 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
     {
         ServiceType = request.Target;
 
+        // Also replaces an invalid text in the input (not set in ServiceType) if the value is the same as before
+        OnPropertyChanged(nameof(ServiceType));
+
         if (request is MDNSDiscoveryRequest { Duration: { } duration } && Durations.Contains(duration))
             SelectedDuration = duration;
     }
@@ -1011,7 +1115,7 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
         }
 
         if (!IsRunning && !IsInterfacesLoading)
-            _ = ReloadInterfacesInBackground();
+            _interfacesTask = ReloadInterfacesInBackground();
     }
 
     /// <summary>
@@ -1052,8 +1156,8 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
     }
 
     /// <summary>
-    ///     Resumes a paused browse with the same cache: the rows are kept, expired records are removed and the due
-    ///     questions are sent right away.
+    ///     Resumes a paused browse with the same cache: the rows are kept, the questions are asked again and services
+    ///     that don't answer (e.g. switched off during the pause) are removed.
     /// </summary>
     private async Task Resume()
     {
@@ -1067,7 +1171,7 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
 
         _isPaused = false;
 
-        await (_browseTask = Run(0));
+        await (_browseTask = Run(0, true));
     }
 
     private Task Export()
@@ -1075,6 +1179,11 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
         var window = DialogHelper.GetActiveWindow();
 
         var exportRecords = ShowRecords;
+
+        // The rows selected now: a browse goes on while the dialog is open and removes expired rows (also from the
+        // selection)
+        var selectedRecords = CopyRecords(RecordsView.GetSelectedItemsInViewOrder<MDNSRecordInfo>(SelectedRecords));
+        var selectedServices = CopyServices(ResultsView.GetSelectedItemsInViewOrder<MDNSServiceInfo>(SelectedResults));
 
         var childWindow = new ExportChildWindow();
 
@@ -1088,17 +1197,17 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
                 // background. In the order shown in the grid.
                 if (exportRecords)
                 {
-                    var records = RecordsView.GetItemsInViewOrder<MDNSRecordInfo>(instance.ExportAll, SelectedRecords)
-                        .Select(x => new MDNSRecordInfo(x.Id, x.Name, x.Type, x.Value, x.NetworkInterface,
-                            x.CacheFlush, x.TTL)).ToArray();
+                    var records = instance.ExportAll
+                        ? CopyRecords(RecordsView.GetItemsInViewOrder<MDNSRecordInfo>())
+                        : selectedRecords;
 
                     await Task.Run(() => ExportManager.Export(instance.FilePath, instance.FileType, records));
                 }
                 else
                 {
-                    var services = ResultsView.GetItemsInViewOrder<MDNSServiceInfo>(instance.ExportAll, SelectedResults)
-                        .Select(x => new MDNSServiceInfo(x.FullName, x.Name, x.ServiceType, x.NetworkInterface,
-                            x.Hostname, x.Port, x.Priority, x.Weight, x.Addresses, x.TXTRecords, x.TTL)).ToArray();
+                    var services = instance.ExportAll
+                        ? CopyServices(ResultsView.GetItemsInViewOrder<MDNSServiceInfo>())
+                        : selectedServices;
 
                     await Task.Run(() => ExportManager.Export(instance.FilePath, instance.FileType, services));
                 }
@@ -1119,7 +1228,8 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
             childWindow.IsOpen = false;
         }, [
             ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
-        ], true, SettingsManager.Current.MDNSDiscovery_ExportFileType,
+        ], (exportRecords ? selectedRecords.Length : selectedServices.Length) > 0,
+        SettingsManager.Current.MDNSDiscovery_ExportFileType,
         SettingsManager.Current.MDNSDiscovery_ExportFilePath);
 
         childWindow.Title = Strings.Export;
@@ -1129,9 +1239,39 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
         return window.ShowChildWindowAsync(childWindow);
     }
 
+    private static MDNSRecordInfo[] CopyRecords(IEnumerable<MDNSRecordInfo> records) =>
+        records.Select(x => new MDNSRecordInfo(x.Id, x.Name, x.Type, x.Value, x.NetworkInterface, x.CacheFlush,
+            x.TTL)).ToArray();
+
+    private static MDNSServiceInfo[] CopyServices(IEnumerable<MDNSServiceInfo> services) =>
+        services.Select(x => new MDNSServiceInfo(x.FullName, x.Name, x.ServiceType, x.NetworkInterface, x.Hostname,
+            x.Port, x.Priority, x.Weight, x.Addresses, x.TXTRecords, x.TTL)).ToArray();
+
     #endregion
 
     #region Events
+
+    /// <summary>
+    ///     A service type profile was renamed or deleted in the settings: its name is replaced in (or removed from) the
+    ///     input, otherwise it would not be valid anymore.
+    /// </summary>
+    private void ServiceTypeProfiles_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+    {
+        if (e.Action is not (NotifyCollectionChangedAction.Replace or NotifyCollectionChangedAction.Remove))
+            return;
+
+        var oldName = ((MDNSServiceTypeProfileInfo)e.OldItems![0])!.Name;
+        var newName = (e.NewItems?[0] as MDNSServiceTypeProfileInfo)?.Name;
+
+        if (oldName == newName)
+            return;
+
+        var serviceType = NamedReferenceInput.ReplaceName(ServiceType, oldName, newName);
+
+        ServiceType = string.IsNullOrWhiteSpace(serviceType)
+            ? GlobalStaticConfiguration.MDNSDiscovery_ServiceType
+            : serviceType;
+    }
 
     /// <summary>
     ///     Filters the results with the current <see cref="Search" /> right away (e.g. Enter in the search box).

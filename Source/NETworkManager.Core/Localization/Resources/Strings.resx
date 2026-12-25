@@ -5173,6 +5173,9 @@ Do you want to start the scan?</value>
   <data name="MDNSDiscovery_AddServiceTypeProfile" xml:space="preserve">
     <value>Add service type profile</value>
   </data>
+  <data name="MDNSDiscovery_FullName" xml:space="preserve">
+    <value>Full name</value>
+  </data>
   <data name="MDNSDiscovery_EditServiceTypeProfile" xml:space="preserve">
     <value>Edit service type profile</value>
   </data>

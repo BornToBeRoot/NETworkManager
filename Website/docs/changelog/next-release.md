@@ -56,6 +56,11 @@ Release date: **xx.xx.2026**
 - **Open in** opens an entry in another tool, and **Copy** works for several entries. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
 - The entry stays selected after a change, and the next change is possible right away. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
 
+**mDNS Discovery**
+
+- New design of the services and raw DNS records. **Expand all**, **Collapse all** and **Export...** are available in the actions menu (⋮) above the list. [#3827](https://github.com/BornToBeRoot/NETworkManager/pull/3827)
+- **Open in** opens a service in another tool, e.g. a web server in the Web Console. **Copy** has the name as shown and the full name. [#3827](https://github.com/BornToBeRoot/NETworkManager/pull/3827)
+
 **SNTP Lookup**
 
 - New design of the results with the number of answers and errors, **Open in** and **Copy** for several servers. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
@@ -140,6 +145,17 @@ Release date: **xx.xx.2026**
 - The list is sorted correctly by comment and IP address. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
 - If the `hosts` file has identical lines, the selected one is changed. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
 - Only 5 backups are kept (instead of 6), and other files with a similar name no longer prevent changes. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
+
+**mDNS Discovery**
+
+- Devices whose service type has more than 15 characters or an underscore are found, e.g. Android TVs (`_androidtvremote2._tcp`). [#3827](https://github.com/BornToBeRoot/NETworkManager/pull/3827)
+- In a long browse, devices no longer disappear although they are online, and their hostname, port and IP addresses are back soon after an outage. [#3827](https://github.com/BornToBeRoot/NETworkManager/pull/3827)
+- A paused browse finds new devices and removes missing ones when it continues. [#3827](https://github.com/BornToBeRoot/NETworkManager/pull/3827)
+- The current IP address of the interface is used (e.g. after changing the Wi-Fi), also with the run command, which did nothing if the network was connected later. [#3827](https://github.com/BornToBeRoot/NETworkManager/pull/3827)
+- **Stop** is no longer disabled by an invalid input. [#3827](https://github.com/BornToBeRoot/NETworkManager/pull/3827)
+- Renamed and deleted service type profiles are updated in the input and the history. [#3827](https://github.com/BornToBeRoot/NETworkManager/pull/3827)
+- Selected services are exported even if they expire while the dialog is open. [#3827](https://github.com/BornToBeRoot/NETworkManager/pull/3827)
+- IP addresses are sorted by value. [#3827](https://github.com/BornToBeRoot/NETworkManager/pull/3827)
 
 **IP Scanner**
 

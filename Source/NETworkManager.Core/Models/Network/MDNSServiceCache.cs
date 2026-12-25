@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
+using System.Net.Sockets;
 using log4net;
 using NETworkManager.Utilities;
 
@@ -94,8 +96,18 @@ public sealed class MDNSServiceCache
     // addresses of these hosts are cached when the cache is full)
     private readonly Dictionary<string, int> _browsedSrvTargets = new(DNSNameComparer.Instance);
 
+    /// <summary>
+    ///     Adds or renews a record. Its question is due at 80 % of the TTL of the record at the latest: a record of an
+    ///     announcement can expire long before the next question of a long browse (see <see cref="GetQuestions" />).
+    ///     The interval of an answered SRV / TXT / A / AAAA question starts again, otherwise it is not asked for up to
+    ///     60 minutes if the record expires after many refreshes (e.g. a short outage).
+    /// </summary>
     private void Set(string key, Entry entry)
     {
+        if (_questions.TryGetValue(RRset(entry.Record), out var question))
+            _questions[RRset(entry.Record)] = new Question(Min(question.Next, RefreshTime(entry)),
+                entry.Record.Type == MDNSMessage.PTR ? question.Interval : 0);
+
         if (_records.TryAdd(key, entry))
         {
             var rrset = RRset(entry.Record);
@@ -119,6 +131,11 @@ public sealed class MDNSServiceCache
 
         _records[key] = entry;
     }
+
+    /// <summary>
+    ///     Gets the time a record is refreshed: at 80 % of its TTL (RFC 6762 5.2).
+    /// </summary>
+    private static DateTimeOffset RefreshTime(Entry entry) => entry.Received + (entry.Expires - entry.Received) * 0.8;
 
     private void Remove(string key)
     {
@@ -281,6 +298,8 @@ public sealed class MDNSServiceCache
 
         _lastExpire = now;
 
+        RemoveUnconfirmed(now);
+
         foreach (var key in _records.Where(x => x.Value.Expires <= now).Select(x => x.Key).ToArray())
             Remove(key);
     }
@@ -415,15 +434,16 @@ public sealed class MDNSServiceCache
             // An answered SRV / TXT / A / AAAA question only from 80 % of the TTL of its records (also if it was
             // scheduled earlier, before the answer arrived)
             if (key.Type != MDNSMessage.PTR && cached.Length > 0 &&
-                cached.Min(x => x.Received + (x.Expires - x.Received) * 0.8) > now)
+                cached.All(x => !IsUnconfirmed(x) && RefreshTime(x) > now))
                 continue;
             if (due.Count == 256)
                 break;
             due.Add((name, key.Type));
-            var interval = Math.Min(MaxQuestionInterval, question == null ? 1 : question.Interval * 2);
+            var interval = Math.Min(MaxQuestionInterval, question == null ? 1 : Math.Max(1, question.Interval * 2));
             double next = interval;
 
-            if (cached.Length > 0)
+            // Not received again after a pause: only the interval, until it is answered or removed
+            if (cached.Length > 0 && !cached.Any(IsUnconfirmed))
             {
                 // Refresh the records before they expire (also when the interval is longer)
                 var refresh = cached.Min(x => (x.Expires - now).TotalSeconds) * 0.8;
@@ -434,6 +454,44 @@ public sealed class MDNSServiceCache
             _questions[key] = new Question(now.AddSeconds(Math.Max(1, next)), interval);
         }
         return due;
+    }
+
+    // Start of the resumed browse, until the services had 10 seconds to answer (see Restart)
+    private DateTimeOffset? _restarted;
+
+    /// <summary>
+    ///     Continues after a pause: announcements and goodbyes were missed, so all questions are asked again from the
+    ///     start. Their records are removed if they are not received again within 10 seconds (like RFC 6762 10.5) of
+    ///     browsing (a pause within this time starts it again). Until then they are no known answers of the questions,
+    ///     otherwise the devices would not answer. Other records (e.g. reverse names) are not asked for and are kept.
+    /// </summary>
+    /// <param name="now">Current time, right before the questions are sent.</param>
+    public void Restart(DateTimeOffset now)
+    {
+        _restarted = now;
+        _questions.Clear();
+    }
+
+    /// <summary>
+    ///     Checks if a record was received before the pause and not again since (see <see cref="Restart" />).
+    /// </summary>
+    private bool IsUnconfirmed(Entry entry) => entry.Received < _restarted;
+
+    /// <summary>
+    ///     Removes the records that were asked for, but not received again after a pause (see <see cref="Restart" />).
+    /// </summary>
+    private void RemoveUnconfirmed(DateTimeOffset now)
+    {
+        if (_restarted == null || now < _restarted.Value.AddSeconds(10))
+            return;
+
+        UpdateDerived();
+
+        foreach (var key in _wanted.Keys.Where(_rrsets.ContainsKey).SelectMany(x => _rrsets[x])
+                     .Where(x => IsUnconfirmed(_records[x])).ToArray())
+            Remove(key);
+
+        _restarted = null;
     }
 
     /// <summary>
@@ -451,7 +509,7 @@ public sealed class MDNSServiceCache
             return [];
 
         return keys.Select(x => _records[x])
-            .Where(x => (x.Expires - now).TotalSeconds > x.Record.TTL / 2.0)
+            .Where(x => !IsUnconfirmed(x) && (x.Expires - now).TotalSeconds > x.Record.TTL / 2.0)
             .Select(x => (x.Record.Target, (uint)(x.Expires - now).TotalSeconds)).ToArray();
     }
 
@@ -470,12 +528,14 @@ public sealed class MDNSServiceCache
                 : GetEntries(srv.Record.Target, MDNSMessage.A).Concat(GetEntries(srv.Record.Target, MDNSMessage.AAAA))
                     // Not an A / AAAA record with another length (kept as raw data, see MDNSMessage.ReadResponse)
                     .Where(x => x.Record.Address != null)
-                    .Select(x => x.Record.Address.ToString()).Distinct().Order().ToArray();
+                    // IPv4 first, by value (10.0.0.9 before 10.0.0.10)
+                    .Select(x => x.Record.Address).Distinct().OrderBy(x => x.AddressFamily == AddressFamily.InterNetworkV6)
+                    .ThenBy(x => x, Comparer<IPAddress>.Create(IPAddressHelper.CompareIPAddresses)).ToArray();
             // Without the type (its normalized length, matched by Instances), as text (escapes decoded)
             var name = MDNSMessage.ToDisplayText(fullName[..^(type.Length + 1)]);
             result.Add(new MDNSServiceInfo(fullName, name, type, _networkInterface,
                 srv?.Record.Target ?? string.Empty, srv?.Record.Port, srv?.Record.Priority, srv?.Record.Weight,
-                string.Join("; ", addresses), string.Join(Environment.NewLine, txt?.Record.Text ?? []),
+                string.Join("; ", addresses.Select(x => x.ToString())), string.Join(Environment.NewLine, txt?.Record.Text ?? []),
                 (uint)Math.Max(0, Math.Ceiling((instance.Expires - now).TotalSeconds))));
         }
         return result;

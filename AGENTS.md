@@ -247,8 +247,8 @@ Desktop, PuTTY, PowerShell, TigerVNC, WebView2) can't be animated, clipped or pu
 3. Code signing: the `artifacts` configuration on SignPath.io (not in the repository, changed by the maintainer) lists
    every language three times (zip files, x64 setup, ARM64 setup). Update it after the merge and before the next release
    tag, otherwise the `NETworkManager.Core.resources.dll` of the language isn't signed.
-4. Docs: list and number of languages in `Website/docs/settings/language.md`, number in `README.md` (two places) and a
-   changelog entry.
+4. Docs: list and number of languages in `Website/docs/settings/language.md`, number in `README.md` (two places) and
+   `Website/docs/introduction.mdx`, and a changelog entry.
 
 ## Documentation
 

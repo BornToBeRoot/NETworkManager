@@ -49,6 +49,9 @@ public class MDNSDiscoveryTests
     [InlineData("_foo1._udp.local", "_foo1._udp.local.")]
     [InlineData("_1a-2._tcp", "_1a-2._tcp.local.")]
     [InlineData("_a._udp", "_a._udp.local.")]
+    // Not allowed by RFC 6335 (more than 15 characters, underscore), but advertised by devices
+    [InlineData("_androidtvremote2._tcp", "_androidtvremote2._tcp.local.")]
+    [InlineData("_nvstream_dbd._tcp", "_nvstream_dbd._tcp.local.")]
     public void NormalizesLocalServiceTypes(string input, string expected)
     {
         Assert.True(MDNSServiceType.TryNormalize(input, out var type));
@@ -61,13 +64,10 @@ public class MDNSDiscoveryTests
     [InlineData("_ipp._tcp.example.com")]
     [InlineData("ipp._tcp")]
     [InlineData("_ipp._sctp")]
-    [InlineData("_123._tcp")]
-    [InlineData("_-ipp._tcp")]
-    [InlineData("_ip--p._tcp")]
-    [InlineData("_ipp-._tcp")]
-    [InlineData("_1-2._tcp")]
+    [InlineData("_._tcp")]
+    [InlineData("_i pp._tcp")]
     [InlineData("_ipp._tcp.local.local")]
-    [InlineData("_1234567890123456._tcp")]
+    [InlineData("_123456789012345678901234567890123456789012345678901234567890123._tcp")] // Label of 64 bytes
     [InlineData("_http._tcp;_ipp._tcp")]
     [InlineData("_Kerberos._tcp")] // Kelvin sign, not "k"
     public void RejectsInvalidAndNonLocalServiceTypes(string input) =>
@@ -765,6 +765,19 @@ public class MDNSDiscoveryTests
     }
 
     [Fact]
+    public void AllServiceTypesIncludeNamesNotAllowedByRFC6335()
+    {
+        const string type = "_androidtvremote2._tcp.local.";
+
+        var cache = new MDNSServiceCache("*", "Ethernet");
+        cache.ProcessResponse(Packet(new Record(MDNSServiceType.Enumeration, 12, Name(type)),
+            new Record(type, 12, Name("TV." + type))), Now);
+
+        Assert.Contains((type, (ushort)12), cache.GetQuestions(Now));
+        Assert.Equal("TV", Assert.Single(cache.GetServices(Now)).Name);
+    }
+
+    [Fact]
     public void UnansweredQuestionsBackOffExponentially()
     {
         var cache = new MDNSServiceCache(Type, "Ethernet");
@@ -804,6 +817,198 @@ public class MDNSDiscoveryTests
         // Next question at 80 % of the remaining lifetime (9 s * 0.8), not after the backoff of the question
         Assert.DoesNotContain((Type, (ushort)12), cache.GetQuestions(Now.AddSeconds(2)));
         Assert.Contains((Type, (ushort)12), cache.GetQuestions(Now.AddSeconds(3)));
+    }
+
+    [Fact]
+    public void AnnouncedShortLivedRecordsAreRefreshedInALongBrowse()
+    {
+        var cache = new MDNSServiceCache(Type, "Ethernet");
+        cache.GetQuestions(Now);
+        for (var second = 1; second < 1200; second++)
+            cache.GetQuestions(Now.AddSeconds(second)); // interval of the question: 512 s and more
+
+        var announced = Now.AddSeconds(1200);
+        cache.ProcessResponse(Packet(Ptr(120)), announced);
+
+        Assert.DoesNotContain((Type, (ushort)12), cache.GetQuestions(announced.AddSeconds(95)));
+        Assert.Contains((Type, (ushort)12), cache.GetQuestions(announced.AddSeconds(96)));
+    }
+
+    [Fact]
+    public void ExpiredRecordsAreAskedAgainRightAwayAfterManyRefreshes()
+    {
+        var cache = new MDNSServiceCache(Type, "Ethernet");
+        var srvQuestions = new List<int>();
+
+        for (var second = 0; second < 2500; second++)
+        {
+            cache.ProcessResponse(Packet(Ptr(4500)), Now.AddSeconds(second));
+
+            if (!cache.GetQuestions(Now.AddSeconds(second)).Contains((Instance, (ushort)33)))
+                continue;
+
+            if (second < 2000)
+                cache.ProcessResponse(Packet(Srv()), Now.AddSeconds(second)); // TTL 120, refreshed about 20 times
+            else
+                srvQuestions.Add(second); // Outage: not answered
+        }
+
+        // Expired after 120 s, asked with a growing interval from 1 s on (not only after up to 60 minutes)
+        Assert.True(srvQuestions.Count >= 8, string.Join(" ", srvQuestions));
+        Assert.True(srvQuestions.Zip(srvQuestions.Skip(1), (x, y) => y - x).Max() <= 256, string.Join(" ", srvQuestions));
+    }
+
+    [Fact]
+    public void RestartAsksAgainAndRemovesServicesThatDoNotAnswer()
+    {
+        const string other = "Other Printer._ipp._tcp.local.";
+
+        var cache = new MDNSServiceCache(Type, "Ethernet");
+        cache.ProcessResponse(Packet(Ptr(4500), new Record(Type, 12, Name(other), 4500)), Now);
+        for (var second = 0; second < 1200; second++)
+            cache.GetQuestions(Now.AddSeconds(second));
+
+        var resumed = Now.AddSeconds(1320);
+        cache.Restart(resumed);
+
+        Assert.Contains((Type, (ushort)12), cache.GetQuestions(resumed));
+        Assert.Empty(cache.GetKnownAnswers(Type, 12, resumed)); // otherwise the devices would not answer
+        Assert.Equal(2, cache.GetServices(resumed).Count);
+
+        cache.ProcessResponse(Packet(Ptr(4500)), resumed.AddSeconds(1));
+
+        Assert.Equal(Instance, Assert.Single(cache.GetServices(resumed.AddSeconds(11))).FullName);
+    }
+
+    [Fact]
+    public void AddressesAreSortedByValueWithIPv4First()
+    {
+        var cache = new MDNSServiceCache(Type, "Ethernet");
+        cache.ProcessResponse(Packet(Ptr(), Srv(), Address("2001:db8::1"), Address("192.168.1.20"),
+            Address("192.168.1.3"), Address("10.0.0.5")), Now);
+
+        Assert.Equal("10.0.0.5; 192.168.1.3; 192.168.1.20; 2001:db8::1",
+            Assert.Single(cache.GetServices(Now)).Addresses);
+    }
+
+    [Fact]
+    public void ServicesAreComparedByTheirFirstAddress()
+    {
+        static MDNSServiceInfo Service(string addresses) =>
+            new(Instance, "Office Printer", Type, "Ethernet", Host, 631, 0, 0, addresses, "", 120);
+
+        Assert.True(MDNSServiceInfo.CompareAddresses(Service("10.0.0.9; fe80::1%7"), Service("10.0.0.10")) < 0);
+        Assert.True(MDNSServiceInfo.CompareAddresses(Service("fe80::1%7"), Service("10.0.0.10")) > 0);
+        Assert.True(MDNSServiceInfo.CompareAddresses(Service(""), Service("10.0.0.10")) < 0);
+        Assert.Equal(0, MDNSServiceInfo.CompareAddresses(Service(""), Service("")));
+    }
+
+    [Theory]
+    [InlineData("_http._tcp.local.", 8080, "10.0.0.5; fe80::1%7", "10.0.0.5", 8080, "http://10.0.0.5:8080/")]
+    [InlineData("_https._tcp.local.", 443, "2001:db8::1", "2001:db8::1", 443, "https://[2001:db8::1]/")]
+    [InlineData("_ipp._tcp.local.", 631, "10.0.0.5", "10.0.0.5", 631, null)]
+    [InlineData("_hap._udp.local.", 5000, "10.0.0.5", "10.0.0.5", null, null)] // The Port Scanner scans TCP ports
+    [InlineData("_http._tcp.local.", 0, "10.0.0.5", "10.0.0.5", null, null)]
+    public void OpenInTargetHasTheAddressPortAndUrl(string type, int port, string addresses, string address,
+        int? expectedPort, string url)
+    {
+        var target = new MDNSServiceInfo("Device." + type, "Device", type, "Ethernet", Host, (ushort)port, 0, 0,
+            addresses, "", 120).OpenInTarget;
+
+        Assert.Equal(address, target.IPAddress);
+        Assert.Null(target.Hostname);
+        Assert.Equal(expectedPort, target.Port);
+        Assert.Equal(url, target.Url);
+    }
+
+    [Fact]
+    public void NoOpenInTargetWithoutAnAddress() =>
+        Assert.Null(new MDNSServiceInfo(Instance, "Office Printer", Type, "Ethernet", "", null, null, null, "", "", 120)
+            .OpenInTarget);
+
+    [Fact]
+    public void RestartAsksAgainForTheDetailsOfTheServices()
+    {
+        var cache = new MDNSServiceCache(Type, "Ethernet");
+        cache.GetQuestions(Now);
+        cache.ProcessResponse(Packet(Ptr(4500), Srv() with { TTL = 4500 }, Address() with { TTL = 4500 }), Now);
+        cache.GetQuestions(Now);
+
+        // Also right after the records were received
+        var resumed = Now.AddSeconds(5);
+        cache.Restart(resumed);
+
+        var questions = cache.GetQuestions(resumed);
+        Assert.Contains((Instance, (ushort)33), questions);
+        Assert.Contains((Host, (ushort)1), questions);
+        Assert.Equal("192.168.1.20", Assert.Single(cache.GetServices(resumed)).Addresses);
+    }
+
+    [Fact]
+    public void ServicesAreKeptIfTheBrowseIsPausedAgainBeforeTheyAnswer()
+    {
+        var cache = new MDNSServiceCache(Type, "Ethernet");
+        cache.ProcessResponse(Packet(Ptr(4500), Srv() with { TTL = 4500 }), Now);
+
+        // Shown for a second only
+        cache.Restart(Now.AddSeconds(60));
+        cache.GetQuestions(Now.AddSeconds(61));
+
+        var resumed = Now.AddSeconds(120);
+        cache.Restart(resumed);
+
+        Assert.Equal(Host, Assert.Single(cache.GetServices(resumed.AddSeconds(9))).Hostname);
+        Assert.Empty(cache.GetServices(resumed.AddSeconds(10)));
+    }
+
+    [Fact]
+    public void UnansweredQuestionsAreRepeatedAfterARestart()
+    {
+        var cache = new MDNSServiceCache(Type, "Ethernet");
+        cache.ProcessResponse(Packet(Ptr(4500), Srv() with { TTL = 4500 }), Now);
+
+        var resumed = Now.AddSeconds(60);
+        cache.Restart(resumed);
+
+        var times = new List<int>();
+        for (var second = 0; second < 10; second++)
+            if (cache.GetQuestions(resumed.AddSeconds(second)).Contains((Instance, (ushort)33)))
+                times.Add(second);
+
+        Assert.Equal(new[] { 0, 1, 3, 7 }, times);
+    }
+
+    [Fact]
+    public void RestartKeepsRecordsThatAreNotAskedFor()
+    {
+        const string reverseName = "20.1.168.192.in-addr.arpa.";
+        const string otherType = "_airplay._tcp.local.";
+
+        var cache = new MDNSServiceCache(Type, "Ethernet");
+        cache.ProcessResponse(Packet(Ptr(4500), new Record(reverseName, 12, Name(Host), 4500),
+            new Record(otherType, 12, Name("TV." + otherType), 4500)), Now);
+
+        cache.Restart(Now.AddSeconds(60));
+
+        Assert.Equal(new[] { reverseName, otherType }.Order(),
+            cache.GetRecords(Now.AddSeconds(75)).Select(x => x.Name).Order());
+    }
+
+    [Theory]
+    [InlineData("10.0.0.6", 7, true)]
+    [InlineData(null, 7, false)]
+    [InlineData("10.0.0.6", 0, false)]
+    [InlineData("169.254.10.5", 7, false)] // Temporary address until DHCP is finished
+    public void InterfaceHasTheAddressFamiliesOfTheKnownOne(string ipv4Address, int ipv6Index, bool expected)
+    {
+        static MDNSInterfaceInfo Create(string ipv4, int ipv6) =>
+            new("id", "Wi-Fi", ipv4 == null ? null : IPAddress.Parse(ipv4), 7, ipv6);
+
+        Assert.Equal(expected, Create(ipv4Address, ipv6Index).HasAddressFamiliesOf(Create("10.0.0.5", 7)));
+        // Not missing if the known one doesn't have it either
+        Assert.True(Create(ipv4Address, ipv6Index).HasAddressFamiliesOf(Create(null, 0)));
+        // Network without DHCP
+        Assert.True(Create("169.254.10.6", 7).HasAddressFamiliesOf(Create("169.254.10.5", 7)));
     }
 
     [Fact]
@@ -890,6 +1095,16 @@ public class MDNSDiscoveryTests
         changed.Clear();
         row.UpdateFrom(new MDNSServiceInfo(Instance, "Office Printer", Type, "Ethernet", Host, 631, 0, 0, "192.168.1.20; fe80::1%7", "a=1", 119));
         Assert.Empty(changed);
+    }
+
+    [Fact]
+    public void ServiceUpdateKeepsTheDetailsExpanded()
+    {
+        var row = new MDNSServiceInfo(Instance, "Office Printer", Type, "Ethernet", Host, 631, 0, 0, "192.168.1.20", "a=1", 120) { IsExpanded = true };
+
+        row.UpdateFrom(new MDNSServiceInfo(Instance, "Office Printer", Type, "Ethernet", Host, 631, 0, 0, "192.168.1.20", "a=1", 119));
+
+        Assert.True(row.IsExpanded);
     }
 
     [Fact]
