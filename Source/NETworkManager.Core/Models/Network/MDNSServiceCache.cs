@@ -298,6 +298,8 @@ public sealed class MDNSServiceCache
 
         _lastExpire = now;
 
+        RemoveUnconfirmed(now);
+
         foreach (var key in _records.Where(x => x.Value.Expires <= now).Select(x => x.Key).ToArray())
             Remove(key);
     }
@@ -432,7 +434,7 @@ public sealed class MDNSServiceCache
             // An answered SRV / TXT / A / AAAA question only from 80 % of the TTL of its records (also if it was
             // scheduled earlier, before the answer arrived)
             if (key.Type != MDNSMessage.PTR && cached.Length > 0 &&
-                cached.Min(RefreshTime) > now)
+                cached.All(x => !IsUnconfirmed(x) && RefreshTime(x) > now))
                 continue;
             if (due.Count == 256)
                 break;
@@ -440,7 +442,8 @@ public sealed class MDNSServiceCache
             var interval = Math.Min(MaxQuestionInterval, question == null ? 1 : Math.Max(1, question.Interval * 2));
             double next = interval;
 
-            if (cached.Length > 0)
+            // Not received again after a pause: only the interval, until it is answered or removed
+            if (cached.Length > 0 && !cached.Any(IsUnconfirmed))
             {
                 // Refresh the records before they expire (also when the interval is longer)
                 var refresh = cached.Min(x => (x.Expires - now).TotalSeconds) * 0.8;
@@ -453,32 +456,42 @@ public sealed class MDNSServiceCache
         return due;
     }
 
+    // Start of the resumed browse, until the services had 10 seconds to answer (see Restart)
+    private DateTimeOffset? _restarted;
+
     /// <summary>
     ///     Continues after a pause: announcements and goodbyes were missed, so all questions are asked again from the
-    ///     start. Their records are kept for 10 seconds (like RFC 6762 10.5) and removed if they are not answered. They
-    ///     are no known answers of the questions, otherwise the devices would not answer (see
-    ///     <see cref="GetKnownAnswers" />). Other records (e.g. reverse names) are not asked for and keep their TTL.
+    ///     start. Their records are removed if they are not received again within 10 seconds (like RFC 6762 10.5) of
+    ///     browsing (a pause within this time starts it again). Until then they are no known answers of the questions,
+    ///     otherwise the devices would not answer. Other records (e.g. reverse names) are not asked for and are kept.
     /// </summary>
     /// <param name="now">Current time, right before the questions are sent.</param>
     public void Restart(DateTimeOffset now)
     {
-        Expire(now);
+        _restarted = now;
+        _questions.Clear();
+    }
+
+    /// <summary>
+    ///     Checks if a record was received before the pause and not again since (see <see cref="Restart" />).
+    /// </summary>
+    private bool IsUnconfirmed(Entry entry) => entry.Received < _restarted;
+
+    /// <summary>
+    ///     Removes the records that were asked for, but not received again after a pause (see <see cref="Restart" />).
+    /// </summary>
+    private void RemoveUnconfirmed(DateTimeOffset now)
+    {
+        if (_restarted == null || now < _restarted.Value.AddSeconds(10))
+            return;
+
         UpdateDerived();
 
-        _questions.Clear();
+        foreach (var key in _wanted.Keys.Where(_rrsets.ContainsKey).SelectMany(x => _rrsets[x])
+                     .Where(x => IsUnconfirmed(_records[x])).ToArray())
+            Remove(key);
 
-        foreach (var key in _wanted.Keys.Where(_rrsets.ContainsKey).SelectMany(x => _rrsets[x]).ToArray())
-        {
-            var entry = _records[key];
-
-            // Received 40 seconds ago at the latest: with 10 seconds left, 80 % of the TTL are over and the record is
-            // refreshed right away (see GetQuestions)
-            _records[key] = entry with
-            {
-                Received = Min(entry.Received, now.AddSeconds(-40)),
-                Expires = Min(entry.Expires, now.AddSeconds(10))
-            };
-        }
+        _restarted = null;
     }
 
     /// <summary>
@@ -496,7 +509,7 @@ public sealed class MDNSServiceCache
             return [];
 
         return keys.Select(x => _records[x])
-            .Where(x => (x.Expires - now).TotalSeconds > x.Record.TTL / 2.0)
+            .Where(x => !IsUnconfirmed(x) && (x.Expires - now).TotalSeconds > x.Record.TTL / 2.0)
             .Select(x => (x.Record.Target, (uint)(x.Expires - now).TotalSeconds)).ToArray();
     }
 

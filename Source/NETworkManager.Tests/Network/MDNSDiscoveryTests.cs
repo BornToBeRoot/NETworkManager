@@ -945,6 +945,40 @@ public class MDNSDiscoveryTests
     }
 
     [Fact]
+    public void ServicesAreKeptIfTheBrowseIsPausedAgainBeforeTheyAnswer()
+    {
+        var cache = new MDNSServiceCache(Type, "Ethernet");
+        cache.ProcessResponse(Packet(Ptr(4500), Srv() with { TTL = 4500 }), Now);
+
+        // Shown for a second only
+        cache.Restart(Now.AddSeconds(60));
+        cache.GetQuestions(Now.AddSeconds(61));
+
+        var resumed = Now.AddSeconds(120);
+        cache.Restart(resumed);
+
+        Assert.Equal(Host, Assert.Single(cache.GetServices(resumed.AddSeconds(9))).Hostname);
+        Assert.Empty(cache.GetServices(resumed.AddSeconds(10)));
+    }
+
+    [Fact]
+    public void UnansweredQuestionsAreRepeatedAfterARestart()
+    {
+        var cache = new MDNSServiceCache(Type, "Ethernet");
+        cache.ProcessResponse(Packet(Ptr(4500), Srv() with { TTL = 4500 }), Now);
+
+        var resumed = Now.AddSeconds(60);
+        cache.Restart(resumed);
+
+        var times = new List<int>();
+        for (var second = 0; second < 10; second++)
+            if (cache.GetQuestions(resumed.AddSeconds(second)).Contains((Instance, (ushort)33)))
+                times.Add(second);
+
+        Assert.Equal(new[] { 0, 1, 3, 7 }, times);
+    }
+
+    [Fact]
     public void RestartKeepsRecordsThatAreNotAskedFor()
     {
         const string reverseName = "20.1.168.192.in-addr.arpa.";
