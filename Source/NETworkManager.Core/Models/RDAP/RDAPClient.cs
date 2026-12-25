@@ -186,8 +186,9 @@ public class RDAPClient : SingletonBase<RDAPClient>
 
     /// <summary>
     ///     Gets the link to the registrar's RDAP record from a domain response. Links with "rel" containing "related"
-    ///     and an RDAP media type are preferred, otherwise "related" links that look like an RDAP URL are used. Links
-    ///     pointing to the response itself are skipped (some registries add a "related" link to themselves).
+    ///     and an RDAP media type are preferred, otherwise "related" links without a type that look like the RDAP URL of a
+    ///     domain are used. Links to other objects (e.g. the network of a reverse zone) and to the response itself are
+    ///     skipped (some registries add a "related" link to themselves).
     /// </summary>
     /// <param name="response">Domain response.</param>
     /// <param name="requestUrl">URL of the request that returned the response.</param>
@@ -201,20 +202,43 @@ public class RDAPClient : SingletonBase<RDAPClient>
 
         selfUrls.AddRange(links.Where(x => HasRel(x, "self")).Select(x => x.Href));
 
-        var candidates = links
+        return links
             .Where(x => HasRel(x, "related") && IsHttpUrl(x.Href) &&
-                        !selfUrls.Any(self => UrlEquals(self, x.Href)))
+                        !selfUrls.Any(self => UrlEquals(self, x.Href)) &&
+                        (IsRDAPMediaType(x.Type) ? !IsOtherObjectUrl(x.Href) :
+                            string.IsNullOrEmpty(x.Type) && IsDomainUrl(x.Href)))
             // A referral is only followed over HTTPS.
             .OrderByDescending(x => x.Href.StartsWith("https:", StringComparison.OrdinalIgnoreCase))
-            .ToList();
-
-        return (candidates.FirstOrDefault(x => IsRDAPMediaType(x.Type)) ??
-                candidates.FirstOrDefault(x => string.IsNullOrEmpty(x.Type) && HasRDAPPath(x.Href)))?.Href;
+            .ThenByDescending(x => IsRDAPMediaType(x.Type))
+            .FirstOrDefault()?.Href;
     }
 
     #endregion
 
     #region Methods
+
+    /// <summary>
+    ///     Decodes a response. JSON is always UTF-8 (RFC 8259 8.1), so the charset of the header, which can be wrong or
+    ///     unknown (e.g. "utf8"), is only used if the response isn't valid UTF-8.
+    /// </summary>
+    private static string Decode(byte[] body, string charset)
+    {
+        try
+        {
+            return new UTF8Encoding(false, true).GetString(body).TrimStart('\uFEFF');
+        }
+        catch (DecoderFallbackException)
+        {
+            try
+            {
+                return Encoding.GetEncoding(charset?.Trim('"') ?? string.Empty).GetString(body);
+            }
+            catch (ArgumentException)
+            {
+                return Encoding.UTF8.GetString(body).TrimStart('\uFEFF');
+            }
+        }
+    }
 
     private static bool IsDerivedFromHttp(string baseUrl, List<string> baseUrls)
     {
@@ -290,9 +314,8 @@ public class RDAPClient : SingletonBase<RDAPClient>
                 response = await (isReferral ? _referralClient : _client).GetAsync(currentUrl, timeoutSource.Token)
                     .ConfigureAwait(false);
 
-                // JSON is always UTF-8 (RFC 8259 8.1). A wrong charset in the header (e.g. "utf8") is ignored.
-                body = Encoding.UTF8.GetString(await response.Content.ReadAsByteArrayAsync(timeoutSource.Token)
-                    .ConfigureAwait(false)).TrimStart('\uFEFF');
+                body = Decode(await response.Content.ReadAsByteArrayAsync(timeoutSource.Token).ConfigureAwait(false),
+                    response.Content.Headers.ContentType?.CharSet);
             }
             catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
             {
@@ -312,7 +335,10 @@ public class RDAPClient : SingletonBase<RDAPClient>
             }
             catch (HttpRequestException ex)
             {
-                throw new RDAPException(RDAPErrorKind.Network, ex.Message, ex) { RequestUrl = currentUrl.AbsoluteUri };
+                // The server is reachable if its response exceeds MaxResponseSize.
+                throw new RDAPException(ex.HttpRequestError == HttpRequestError.ConfigurationLimitExceeded
+                    ? RDAPErrorKind.InvalidResponse
+                    : RDAPErrorKind.Network, ex.Message, ex) { RequestUrl = currentUrl.AbsoluteUri };
             }
             catch (Exception ex) when (ex is not RDAPException)
             {
@@ -628,9 +654,14 @@ public class RDAPClient : SingletonBase<RDAPClient>
                (uri.Scheme == Uri.UriSchemeHttps || uri.Scheme == Uri.UriSchemeHttp);
     }
 
-    private static bool HasRDAPPath(string url)
+    private static bool IsDomainUrl(string url)
     {
-        return new[] { "/domain/", "/ip/", "/autnum/", "/entity/", "/nameserver/" }
+        return url.Contains("/domain/", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static bool IsOtherObjectUrl(string url)
+    {
+        return !IsDomainUrl(url) && new[] { "/ip/", "/autnum/", "/entity/", "/nameserver/" }
             .Any(x => url.Contains(x, StringComparison.OrdinalIgnoreCase));
     }
 

@@ -113,6 +113,29 @@ public class RDAPClientTests
         Assert.Equal("Bücher", result.Response.Handle);
     }
 
+    [Theory]
+    [InlineData("iso-8859-1", true)]
+    [InlineData("iso-8859-1", false)]
+    public async Task Query_UsesTheCharsetIfTheResponseIsNotUTF8(string charset, bool isLatin1)
+    {
+        const string json = "{ \"handle\": \"Müller\" }";
+        var content = new ByteArrayContent((isLatin1 ? Encoding.Latin1 : Encoding.UTF8).GetBytes(json));
+        content.Headers.TryAddWithoutValidation("Content-Type", $"application/rdap+json; charset={charset}");
+
+        var (result, _) = await Query(_ => new HttpResponseMessage(HttpStatusCode.OK) { Content = content });
+
+        Assert.Equal("Müller", result.Response.Handle);
+    }
+
+    [Fact]
+    public async Task Query_ShowsAnInvalidResponseIfItIsTooLarge()
+    {
+        var ex = await Assert.ThrowsAsync<RDAPException>(() => Query(_ => new HttpResponseMessage(HttpStatusCode.OK)
+            { Content = new ByteArrayContent(new byte[RDAPClient.MaxResponseSize + 1]) }));
+
+        Assert.Equal(RDAPErrorKind.InvalidResponse, ex.Kind);
+    }
+
     [Fact]
     public async Task Query_FollowsTheReferral()
     {
@@ -204,6 +227,10 @@ public class RDAPClientTests
     [Theory]
     [InlineData("""{ "rel": "related", "type": "application/rdap+json", "href": "http://a/domain/x" }, { "rel": "related", "type": "application/rdap+json", "href": "https://b/domain/x" }""", "https://b/domain/x")]
     [InlineData("""{ "rel": "related", "href": "https://a/domain/x" }, { "rel": "related", "type": "application/rdap+json", "href": "https://b/domain/x" }""", "https://b/domain/x")]
+    [InlineData("""{ "rel": "related", "type": "application/rdap+json", "href": "http://a/domain/x" }, { "rel": "related", "href": "https://b/domain/x" }""", "https://b/domain/x")]
+    [InlineData("""{ "rel": "related", "type": "application/rdap+json", "href": "https://a/ip/192.0.2.0/24" }, { "rel": "related", "type": "application/rdap+json", "href": "https://b/domain/x" }""", "https://b/domain/x")]
+    [InlineData("""{ "rel": "related", "type": "application/rdap+json", "href": "https://a/entity/x" }""", null)]
+    [InlineData("""{ "rel": "related", "href": "https://a/ip/192.0.2.0/24" }""", null)]
     [InlineData("""{ "rel": "related", "type": "application/rdap+json", "href": "https://RDAP.example/x/" }""", null)]
     [InlineData("""{ "rel": "related", "type": "text/html", "href": "https://a/domain/x" }""", null)]
     [InlineData("""{ "rel": "self", "type": "application/rdap+json", "href": "https://a/domain/x" }""", null)]
