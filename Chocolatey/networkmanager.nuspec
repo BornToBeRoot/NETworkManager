@@ -21,6 +21,8 @@
     <description>
       A powerful open-source tool for managing networks and troubleshooting network problems!
       
+      The package installs the x64 version, also on Windows ARM64. The ARM64 setup is available on the download page.
+
       More infos: https://borntoberoot.net/NETworkManager/
     </description>
     <dependencies>
