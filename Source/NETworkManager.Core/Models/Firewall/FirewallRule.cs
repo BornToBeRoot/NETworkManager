@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using System.Text;
+using NETworkManager.Utilities;
 
 namespace NETworkManager.Models.Firewall;
 
@@ -8,7 +8,7 @@ namespace NETworkManager.Models.Firewall;
 /// Represents a security rule used within a firewall to control network traffic based on
 /// specific conditions such as IP addresses, ports, and protocols.
 /// </summary>
-public class FirewallRule
+public class FirewallRule : PropertyChangedBase
 {
     #region Variables
 
@@ -48,6 +48,22 @@ public class FirewallRule
     /// or as an identifier in various contexts.
     /// </summary>
     public string Name { get; set; }
+
+    /// <summary>
+    /// Indicates whether the details of the rule are shown in the list (state of the view, not a property of the rule).
+    /// </summary>
+    public bool IsExpanded
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
 
     /// <summary>
     /// Indicates whether the firewall rule is enabled.

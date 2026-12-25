@@ -24,7 +24,7 @@ Without administrator privileges, the view is read-only. Use the **Restart as ad
 
 The **Program** column shows the file name of the program the rule applies to (e.g. `putty.exe`). The full path (e.g. `%ProgramFiles%\PuTTY\putty.exe`) is shown as tooltip and in the row details.
 
-Click the chevron in front of a rule to show its details: program (full path), interface type, network profiles, description, source (`Local`, `Group Policy`, `Mobile Device Management (MDM)` or `Windows (runtime)`) and, if set, the [unsupported properties](#rules-not-managed-by-networkmanager) the rule uses (e.g. ICMP types or a service).
+Click the chevron in front of a rule to show its details (they stay open when the list is reloaded): program (full path), interface type, network profiles, description, source (`Local`, `Group Policy`, `Mobile Device Management (MDM)` or `Windows (runtime)`) and, if set, the [unsupported properties](#rules-not-managed-by-networkmanager) the rule uses (e.g. ICMP types or a service).
 
 The selected rule stays selected (and is scrolled into view) when the list is reloaded, e.g. after it was enabled, disabled or edited. If several rules were selected, only one of them stays selected.
 
@@ -36,6 +36,7 @@ The search above the list finds rules by name, program, direction, action, proto
 |--------|-------------|
 | **Add rule...** | Opens a dialog to create a new firewall rule |
 | **Windows Firewall Settings** | Opens the Windows Firewall management console (`WF.msc`) |
+| **Actions** (⋮) | **Expand all** / **Collapse all** shows or hides the details of all rules, **Export...** exports the rules shown to a file (disabled without rules), see [Export format](../faq/export-format.md) |
 
 ### Rules not managed by NETworkManager
 

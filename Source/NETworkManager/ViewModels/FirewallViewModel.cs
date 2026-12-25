@@ -244,6 +244,22 @@ public class FirewallViewModel : ViewModelBase
         }
     }
 
+    /// <summary>
+    /// Gets the level of the status message (icon and color).
+    /// </summary>
+    public StatusLevel StatusMessageLevel
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
     #endregion
 
     #endregion
@@ -630,6 +646,7 @@ public class FirewallViewModel : ViewModelBase
                     : error.Message;
 
                 StatusMessage = refreshed ? errorMessage : errorMessage + Environment.NewLine + StatusMessage;
+                StatusMessageLevel = StatusLevel.Error;
                 IsStatusMessageDisplayed = true;
             }
         }
@@ -666,10 +683,30 @@ public class FirewallViewModel : ViewModelBase
     }
 
     /// <summary>
+    /// Gets the command to show the details of all rules.
+    /// </summary>
+    public ICommand ExpandAllCommand => new RelayCommand(_ => SetIsExpanded(true));
+
+    /// <summary>
+    /// Gets the command to hide the details of all rules.
+    /// </summary>
+    public ICommand CollapseAllCommand => new RelayCommand(_ => SetIsExpanded(false));
+
+    private void SetIsExpanded(bool isExpanded)
+    {
+        foreach (var rule in Results)
+            rule.IsExpanded = isExpanded;
+    }
+
+    /// <summary>
     /// Gets the command to export the current firewall rule list to a file.
     /// </summary>
-    public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); },
-        _ => !DialogHelper.IsAnyDialogOpen());
+    public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); }, Export_CanExecute);
+
+    /// <summary>
+    /// Checks if the export command can be executed (only with rules in the list).
+    /// </summary>
+    private bool Export_CanExecute(object _) => !DialogHelper.IsAnyDialogOpen() && !ResultsView.IsEmpty;
 
     /// <summary>
     /// Opens the export child window and writes the selected or all firewall rules to the
@@ -679,6 +716,9 @@ public class FirewallViewModel : ViewModelBase
     {
         var childWindow = new ExportChildWindow();
 
+        // The list can be reloaded while the dialog is open, which replaces the rules
+        var selectedRules = ResultsView.GetSelectedItemsInViewOrder<FirewallRule>(SelectedResults);
+
         var childWindowViewModel = new ExportViewModel(async instance =>
         {
             childWindow.IsOpen = false;
@@ -687,7 +727,9 @@ public class FirewallViewModel : ViewModelBase
             {
                 // The rows shown in the grid (search / filter) in the order shown (sorting). Copied on the UI thread,
                 // exported in the background
-                var results = ResultsView.GetItemsInViewOrder<FirewallRule>(instance.ExportAll, SelectedResults);
+                var results = instance.ExportAll
+                    ? ResultsView.GetItemsInViewOrder<FirewallRule>()
+                    : selectedRules;
 
                 await Task.Run(() => ExportManager.Export(instance.FilePath, instance.FileType, results));
             }
@@ -707,7 +749,7 @@ public class FirewallViewModel : ViewModelBase
             childWindow.IsOpen = false;
         }, [
             ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
-        ], true, SettingsManager.Current.Firewall_ExportFileType,
+        ], selectedRules.Count > 0, SettingsManager.Current.Firewall_ExportFileType,
         SettingsManager.Current.Firewall_ExportFilePath);
 
         childWindow.Title = Strings.Export;
@@ -795,6 +837,12 @@ public class FirewallViewModel : ViewModelBase
                 // if all rules are shown (e.g. a local and a Group Policy rule with the same ID), so the source is compared too.
                 var selectedRule = SelectedResult;
 
+                // Keep the details of the rules open
+                var expandedRules = Results.Where(rule => rule.IsExpanded).Select(rule => (rule.Id, rule.Source)).ToHashSet();
+
+                foreach (var rule in rules)
+                    rule.IsExpanded = expandedRules.Contains((rule.Id, rule.Source));
+
                 // Replace all rules with a single notification, so the view is filtered / sorted only once
                 // (can be 1000+ rules if all rules are shown). ResultsView.DeferRefresh() can't be used, because
                 // the DataGrid accesses the view (selection / current item) while the items are changed.
@@ -823,6 +871,7 @@ public class FirewallViewModel : ViewModelBase
             {
                 StatusMessage = string.Format(Strings.FirewallRulesLoadedWithErrorsMessage,
                     LastRefreshTime.Value.ToShortTimeString(), errors[0]);
+                StatusMessageLevel = StatusLevel.Warning;
                 IsStatusMessageDisplayed = true;
 
                 return false;
@@ -835,6 +884,7 @@ public class FirewallViewModel : ViewModelBase
             Log.Error("Error while loading firewall rules", ex);
 
             StatusMessage = string.Format(Strings.FailedToLoadFirewallRulesMessage, ex.Message);
+            StatusMessageLevel = StatusLevel.Error;
             IsStatusMessageDisplayed = true;
 
             return false;

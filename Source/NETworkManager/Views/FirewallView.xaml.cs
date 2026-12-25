@@ -63,23 +63,6 @@ public partial class FirewallView
     }
 
     /// <summary>
-    /// Toggles the row details visibility when the expand/collapse chevron is clicked.
-    /// </summary>
-    private void ExpandRowDetails_OnClick(object sender, RoutedEventArgs e)
-    {
-        for (var visual = sender as Visual; visual != null; visual = VisualTreeHelper.GetParent(visual) as Visual)
-        {
-            if (visual is not DataGridRow row)
-                continue;
-
-            row.DetailsVisibility =
-                row.DetailsVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
-
-            break;
-        }
-    }
-
-    /// <summary>
     /// Opens the edit dialog for the rule when a row is double-clicked (if the rule can be edited).
     /// Double-clicks on buttons / checkboxes (e.g. the expand/collapse chevron) and in the row details
     /// (e.g. to select text) are ignored.
