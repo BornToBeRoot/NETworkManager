@@ -14,6 +14,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
@@ -510,6 +511,9 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
         _flushTimer.Tick += (_, _) => FlushSnapshot();
 
         LoadSettings();
+
+        SettingsManager.Current.MDNSDiscovery_ServiceTypeProfiles.CollectionChanged +=
+            ServiceTypeProfiles_CollectionChanged;
 
         LoadInterfaces();
 
@@ -1198,6 +1202,28 @@ public sealed class MDNSDiscoveryViewModel : ViewModelBase
     #endregion
 
     #region Events
+
+    /// <summary>
+    ///     A service type profile was renamed or deleted in the settings: its name is replaced in (or removed from) the
+    ///     input, otherwise it would not be valid anymore.
+    /// </summary>
+    private void ServiceTypeProfiles_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+    {
+        if (e.Action is not (NotifyCollectionChangedAction.Replace or NotifyCollectionChangedAction.Remove))
+            return;
+
+        var oldName = ((MDNSServiceTypeProfileInfo)e.OldItems![0])!.Name;
+        var newName = (e.NewItems?[0] as MDNSServiceTypeProfileInfo)?.Name;
+
+        if (oldName == newName)
+            return;
+
+        var serviceType = NamedReferenceInput.ReplaceName(ServiceType, oldName, newName);
+
+        ServiceType = string.IsNullOrWhiteSpace(serviceType)
+            ? GlobalStaticConfiguration.MDNSDiscovery_ServiceType
+            : serviceType;
+    }
 
     /// <summary>
     ///     Filters the results with the current <see cref="Search" /> right away (e.g. Enter in the search box).

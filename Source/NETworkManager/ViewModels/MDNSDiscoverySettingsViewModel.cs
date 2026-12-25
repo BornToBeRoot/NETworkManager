@@ -167,8 +167,11 @@ public class MDNSDiscoverySettingsViewModel : ViewModelBase
             if (profile.Id != Guid.Empty)
                 editedProfile.Id = profile.Id;
 
-            SettingsManager.Current.MDNSDiscovery_ServiceTypeProfiles.Remove(profile);
-            SettingsManager.Current.MDNSDiscovery_ServiceTypeProfiles.Add(editedProfile);
+            // Replaced in one step: the open view changes the name in its input (see MDNSDiscoveryViewModel)
+            var profiles = SettingsManager.Current.MDNSDiscovery_ServiceTypeProfiles;
+            profiles[profiles.IndexOf(profile)] = editedProfile;
+
+            ReplaceServiceTypeProfileName(profile.Name, editedProfile.Name);
         }, _ =>
         {
             childWindow.IsOpen = false;
@@ -204,9 +207,48 @@ public class MDNSDiscoverySettingsViewModel : ViewModelBase
             return;
 
         foreach (var profile in profiles)
+        {
             SettingsManager.Current.MDNSDiscovery_ServiceTypeProfiles.Remove(profile);
 
+            ReplaceServiceTypeProfileName(profile.Name, null);
+        }
+
         SelectFirstServiceTypeProfile();
+    }
+
+    /// <summary>
+    ///     Replaces the name of a service type profile in the last used input and in the history (otherwise they would
+    ///     not be valid anymore).
+    /// </summary>
+    /// <param name="oldName">Old name of the service type profile.</param>
+    /// <param name="newName">New name, null if the service type profile was deleted.</param>
+    private static void ReplaceServiceTypeProfileName(string oldName, string newName)
+    {
+        if (oldName == newName)
+            return;
+
+        var serviceType = NamedReferenceInput.ReplaceName(SettingsManager.Current.MDNSDiscovery_ServiceType, oldName,
+            newName);
+
+        SettingsManager.Current.MDNSDiscovery_ServiceType = string.IsNullOrWhiteSpace(serviceType)
+            ? GlobalStaticConfiguration.MDNSDiscovery_ServiceType
+            : serviceType;
+
+        // An entry that is empty now, a single name or * (the list shows them) or a duplicate is removed
+        var history = SettingsManager.Current.MDNSDiscovery_ServiceTypeHistory;
+        var entries = history.Select(x => NamedReferenceInput.ReplaceName(x, oldName, newName))
+            .Where(x => !string.IsNullOrWhiteSpace(x) && x != "*" &&
+                        MDNSServiceTypeProfile.FindByName(
+                            SettingsManager.Current.MDNSDiscovery_ServiceTypeProfiles, x) == null)
+            .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+
+        if (entries.SequenceEqual(history))
+            return;
+
+        history.Clear();
+
+        foreach (var entry in entries)
+            history.Add(entry);
     }
 
     /// <summary>
