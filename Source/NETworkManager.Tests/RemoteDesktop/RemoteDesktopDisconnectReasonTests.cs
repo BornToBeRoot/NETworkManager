@@ -28,7 +28,7 @@ public class RemoteDesktopDisconnectReasonTests
     [InlineData(0, true)]
     [InlineData(1, false)]
     [InlineData(2, false)]
-    [InlineData(3, true)]
+    [InlineData(3, false)]
     [InlineData(516, true)]
     public void IsError(int code, bool expected)
     {

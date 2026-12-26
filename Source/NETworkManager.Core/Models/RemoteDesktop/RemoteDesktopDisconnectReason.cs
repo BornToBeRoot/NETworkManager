@@ -103,13 +103,14 @@ public static class RemoteDesktopDisconnectReason
     }
 
     /// <summary>
-    ///     Checks if the session ended because of an error. Codes 1 and 2: disconnected by the user (locally or in the
-    ///     session).
+    ///     Checks if the session ended because of an error. Codes 1 to 3 are documented as "not an error code":
+    ///     disconnected locally, by the user in the session or by the server.
+    ///     Docs: https://learn.microsoft.com/en-us/windows/win32/termserv/imstscaxevents-ondisconnected
     /// </summary>
     /// <param name="code">Disconnect code of the RDP client.</param>
     /// <returns>True if the session ended because of an error.</returns>
     public static bool IsError(int code)
     {
-        return code is not (1 or 2);
+        return code is not (1 or 2 or 3);
     }
 }
