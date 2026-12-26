@@ -22,6 +22,7 @@ public static class GroupViewManager
         new GroupViewInfo(GroupViewName.PowerShell, ApplicationIconManager.GetIcon(ApplicationName.PowerShell)),
         new GroupViewInfo(GroupViewName.PuTTY, ApplicationIconManager.GetIcon(ApplicationName.PuTTY)),
         new GroupViewInfo(GroupViewName.TigerVNC, ApplicationIconManager.GetIcon(ApplicationName.TigerVNC)),
-        new GroupViewInfo(GroupViewName.SNMP, ApplicationIconManager.GetIcon(ApplicationName.SNMP))
+        new GroupViewInfo(GroupViewName.SNMP, ApplicationIconManager.GetIcon(ApplicationName.SNMP)),
+        new GroupViewInfo(GroupViewName.WakeOnLAN, ApplicationIconManager.GetIcon(ApplicationName.WakeOnLAN))
     ];
 }

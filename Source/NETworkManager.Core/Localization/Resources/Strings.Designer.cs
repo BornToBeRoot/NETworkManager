@@ -1744,6 +1744,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No magic packet was sent. Enter the broadcast address of the network!.
+        /// </summary>
+        public static string BroadcastAddressMissingMessage {
+            get {
+                return ResourceManager.GetString("BroadcastAddressMissingMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Browser.
         /// </summary>
         public static string Browser {
@@ -8614,11 +8623,11 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Magic packet successfully sent!.
+        ///   Looks up a localized string similar to Magic packet sent to {0} ({1})..
         /// </summary>
-        public static string MagicPacketSentMessage {
+        public static string MagicPacketSentToXMessage {
             get {
-                return ResourceManager.GetString("MagicPacketSentMessage", resourceCulture);
+                return ResourceManager.GetString("MagicPacketSentToXMessage", resourceCulture);
             }
         }
         

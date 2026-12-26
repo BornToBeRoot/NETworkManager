@@ -451,33 +451,34 @@ public abstract class ProfileHostViewModelBase : ViewModelBase, IProfileHostView
 
     private void SetProfilesView(ProfileFilterInfo filter, ProfileInfo profile = null)
     {
-        Profiles = new CollectionViewSource
-        {
-            Source = ProfileManager.LoadedProfileFileData.Groups.SelectMany(x => x.Profiles).Where(x => IsProfileEnabled(x) && (
-                    string.IsNullOrEmpty(filter.Search) ||
-                    x.Name.IndexOf(filter.Search, StringComparison.OrdinalIgnoreCase) > -1 ||
-                    GetSearchableField(x).IndexOf(filter.Search, StringComparison.OrdinalIgnoreCase) > -1) && (
-                    // If no tags are selected, show all profiles
-                    (!filter.Tags.Any()) ||
-                    // Any tag can match
-                    (filter.TagsFilterMatch == ProfileFilterTagsMatch.Any &&
-                     filter.Tags.Any(tag => x.TagsCollection.Contains(tag))) ||
-                    // All tags must match
-                    (filter.TagsFilterMatch == ProfileFilterTagsMatch.All &&
-                     filter.Tags.All(tag => x.TagsCollection.Contains(tag))))
-            ).OrderBy(x => x.Group).ThenBy(x => x.Name)
-        }.View;
-
-        Profiles.GroupDescriptions.Add(new PropertyGroupDescription(nameof(ProfileInfo.Group)));
-
-        // A profile that was edited meanwhile is a new object: select the edited one
-        profile = ProfileManager.GetCurrentProfile(profile);
-
-        // Set specific profile or first if null
+        // Before the list is replaced: the ListBox may select the first profile of the new list on its own
         IsProfileSelectedByCode = true;
 
         try
         {
+            Profiles = new CollectionViewSource
+            {
+                Source = ProfileManager.LoadedProfileFileData.Groups.SelectMany(x => x.Profiles).Where(x => IsProfileEnabled(x) && (
+                        string.IsNullOrEmpty(filter.Search) ||
+                        x.Name.IndexOf(filter.Search, StringComparison.OrdinalIgnoreCase) > -1 ||
+                        GetSearchableField(x).IndexOf(filter.Search, StringComparison.OrdinalIgnoreCase) > -1) && (
+                        // If no tags are selected, show all profiles
+                        (!filter.Tags.Any()) ||
+                        // Any tag can match
+                        (filter.TagsFilterMatch == ProfileFilterTagsMatch.Any &&
+                         filter.Tags.Any(tag => x.TagsCollection.Contains(tag))) ||
+                        // All tags must match
+                        (filter.TagsFilterMatch == ProfileFilterTagsMatch.All &&
+                         filter.Tags.All(tag => x.TagsCollection.Contains(tag))))
+                ).OrderBy(x => x.Group).ThenBy(x => x.Name)
+            }.View;
+
+            Profiles.GroupDescriptions.Add(new PropertyGroupDescription(nameof(ProfileInfo.Group)));
+
+            // A profile that was edited meanwhile is a new object: select the edited one
+            profile = ProfileManager.GetCurrentProfile(profile);
+
+            // Set specific profile or first if null
             SelectedProfile = null;
 
             if (profile != null)

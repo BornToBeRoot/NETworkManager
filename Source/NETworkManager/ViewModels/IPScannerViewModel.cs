@@ -944,7 +944,13 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
 
     private void WakeOnLANAction()
     {
-        NavigationManager.Open(new WakeOnLANRequest { Target = SelectedResult.MACAddress });
+        // Empty if the host isn't in a local network: the broadcast address has to be entered
+        NavigationManager.Open(new WakeOnLANRequest
+        {
+            Target = SelectedResult.MACAddress,
+            Broadcast = NetworkInterface.DetectBroadcastAddress(SelectedResult.PingInfo.IPAddress)?.ToString() ??
+                        string.Empty
+        });
     }
 
     /// <summary>
@@ -968,13 +974,20 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
         // Only displayed - also trim the dot a single-label name still has (e.g. "gateway.")
         var hostname = DNSClientHelper.SanitizeHostname(SelectedResult.Hostname);
 
+        // Without a local network, the profile uses the broadcast address of its group
+        var broadcast = string.IsNullOrEmpty(SelectedResult.MACAddress)
+            ? null
+            : NetworkInterface.DetectBroadcastAddress(SelectedResult.PingInfo.IPAddress)?.ToString();
+
         ProfileInfo profileInfo = new()
         {
             Name = string.IsNullOrEmpty(hostname) ? SelectedResult.PingInfo.IPAddress.ToString() : hostname,
             Host = SelectedResult.PingInfo.IPAddress.ToString(),
 
             // Additional data
-            WakeOnLAN_MACAddress = SelectedResult.MACAddress
+            WakeOnLAN_MACAddress = SelectedResult.MACAddress,
+            WakeOnLAN_OverrideBroadcast = broadcast != null,
+            WakeOnLAN_Broadcast = broadcast
         };
 
         var window = DialogHelper.GetActiveWindow();

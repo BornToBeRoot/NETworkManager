@@ -37,6 +37,7 @@ Without administrator privileges, the view is read-only. Use the **Restart as ad
 
 | Action | Description |
 |--------|-------------|
+| **Wake on LAN** | Sends a magic packet to the MAC address of the entry with [Wake on LAN](./wake-on-lan.md). For IPv6 addresses, only the MAC address is filled in |
 | **Copy** | Copies the selected information to the clipboard |
 | **Export...** | Exports the results shown (all or the selected ones) to a file in the order shown, see [Export format](../faq/export-format.md) |
 | **Delete** | Removes the selected entry |

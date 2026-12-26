@@ -1,20 +1,32 @@
-﻿using System.Net;
-using NETworkManager.Models.Network;
-using NETworkManager.Settings;
-
 namespace NETworkManager.Profiles.Application;
 
 public static class WakeOnLAN
 {
-    public static WakeOnLANInfo CreateInfo(ProfileInfo profileInfo)
+    /// <summary>
+    ///     Gets the broadcast address of a profile: its own (if overridden), otherwise the one of its group (if
+    ///     overridden), otherwise none.
+    /// </summary>
+    /// <param name="profile">Profile.</param>
+    /// <returns>Broadcast address, empty if neither the profile nor its group has one.</returns>
+    public static string GetBroadcast(ProfileInfo profile)
     {
-        var info = new WakeOnLANInfo
-        {
-            MagicPacket = Models.Network.WakeOnLAN.CreateMagicPacket(profileInfo.WakeOnLAN_MACAddress),
-            Broadcast = IPAddress.Parse(profileInfo.WakeOnLAN_Broadcast),
-            Port = SettingsManager.Current.WakeOnLAN_Port
-        };
+        return GetBroadcast(profile, ProfileManager.FindGroup(profile));
+    }
 
-        return info;
+    /// <summary>
+    ///     Gets the broadcast address of a profile and its group, see <see cref="GetBroadcast(ProfileInfo)" />.
+    /// </summary>
+    /// <param name="profile">Profile.</param>
+    /// <param name="group">Group of the profile, null if not found.</param>
+    /// <returns>Broadcast address, empty if neither the profile nor its group has one.</returns>
+    public static string GetBroadcast(ProfileInfo profile, GroupInfo group)
+    {
+        var broadcast = profile.WakeOnLAN_OverrideBroadcast
+            ? profile.WakeOnLAN_Broadcast
+            : group is { WakeOnLAN_OverrideBroadcast: true }
+                ? group.WakeOnLAN_Broadcast
+                : null;
+
+        return broadcast ?? string.Empty;
     }
 }

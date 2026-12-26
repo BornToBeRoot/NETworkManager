@@ -8,12 +8,8 @@ using NETworkManager.Settings;
 using NETworkManager.Utilities;
 using NETworkManager.Utilities.WPF;
 using System;
-using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Linq;
-using System.Net;
 using System.Threading.Tasks;
-using System.Windows;
 using System.Windows.Data;
 using System.Windows.Input;
 
@@ -25,6 +21,16 @@ namespace NETworkManager.ViewModels;
 public class WakeOnLANViewModel : ProfileHostViewModelBase
 {
     #region Variables
+
+    /// <summary>
+    /// Number of the last wake-up, see <see cref="WakeUp()"/>.
+    /// </summary>
+    private int _wakeUpId;
+
+    /// <summary>
+    /// Values filled in from the selected profile, see <see cref="IsInput"/>.
+    /// </summary>
+    private (string MACAddress, string Broadcast) _selectedProfileInput;
 
     /// <summary>
     /// Gets or sets a value indicating whether the Wake on LAN operation is running.
@@ -134,7 +140,9 @@ public class WakeOnLANViewModel : ProfileHostViewModelBase
 
     /// <summary>
     /// Gets or sets the currently selected profile. Pre-fills <see cref="MACAddress"/>/<see cref="Broadcast"/>
-    /// from the profile, unless a wake-up is currently running.
+    /// from the profile. If it is selected because the profile list is rebuilt (e.g. by a search, after a profile was
+    /// edited or when the view is shown again), only if the input still has the values of the previous profile:
+    /// values that were typed or come from another tool are not overwritten until the profile is clicked or run.
     /// </summary>
     public override ProfileInfo SelectedProfile
     {
@@ -144,13 +152,11 @@ public class WakeOnLANViewModel : ProfileHostViewModelBase
             if (value == base.SelectedProfile)
                 return;
 
-            if (value != null && !IsRunning)
-            {
-                MACAddress = value.WakeOnLAN_MACAddress;
-                Broadcast = value.WakeOnLAN_Broadcast;
-            }
-
             base.SelectedProfile = value;
+
+            if (value != null && (!IsProfileSelectedByCode ||
+                                  IsInput(_selectedProfileInput.MACAddress, _selectedProfileInput.Broadcast)))
+                FillInSelectedProfile();
         }
     }
 
@@ -187,24 +193,12 @@ public class WakeOnLANViewModel : ProfileHostViewModelBase
 
     private bool WakeUpAction_CanExecute(object parameter)
     {
-        return !DialogHelper.IsAnyDialogOpen();
+        return !DialogHelper.IsAnyDialogOpen() && !IsRunning;
     }
 
     private void WakeUpAction()
     {
-        var info = new WakeOnLANInfo
-        {
-            MagicPacket = WakeOnLAN.CreateMagicPacket(MACAddress),
-            Broadcast = IPAddress.Parse(Broadcast),
-            Port = SettingsManager.Current.WakeOnLAN_Port
-        };
-
-        ListHelper.Modify(SettingsManager.Current.WakeOnLan_MACAddressHistory, MACAddress,
-            SettingsManager.Current.General_HistoryListEntries);
-        ListHelper.Modify(SettingsManager.Current.WakeOnLan_BroadcastHistory, Broadcast,
-            SettingsManager.Current.General_HistoryListEntries);
-
-        _ = WakeUp(info);
+        _ = WakeUp();
     }
 
     /// <summary>
@@ -220,7 +214,10 @@ public class WakeOnLANViewModel : ProfileHostViewModelBase
 
     private void WakeUpProfileAction()
     {
-        WakeUp(SelectedProfile, StartProfile);
+        FillInSelectedProfile();
+
+        if (StartProfile)
+            _ = WakeUp();
     }
 
     #endregion
@@ -228,65 +225,155 @@ public class WakeOnLANViewModel : ProfileHostViewModelBase
     #region Methods
 
     /// <summary>
-    ///     Sends the magic packet to the computer of the profile.
+    ///     Fills in the MAC address and broadcast address of the profile (or its group) and sends the magic packet.
     /// </summary>
     /// <param name="profile">Profile to wake up.</param>
-    /// <param name="start">Sends the magic packet. If false, the values of the profile are only filled in.</param>
+    /// <param name="start">Sends the magic packet. If false, the values are only filled in.</param>
     public void WakeUp(ProfileInfo profile, bool start = true)
     {
-        if (!start)
-        {
-            MACAddress = profile.WakeOnLAN_MACAddress;
-            Broadcast = profile.WakeOnLAN_Broadcast;
-
-            return;
-        }
-
-        _ = WakeUp(NETworkManager.Profiles.Application.WakeOnLAN.CreateInfo(profile));
+        WakeUp(profile.WakeOnLAN_MACAddress,
+            NETworkManager.Profiles.Application.WakeOnLAN.GetBroadcast(profile), start);
     }
 
     /// <summary>
-    ///     Sets the MAC address (and broadcast address) and sends the magic packet, if the broadcast address is valid
-    ///     (e.g. from a previous wake up). Otherwise, the values are only filled in.
+    ///     Fills in the MAC address and broadcast address and sends the magic packet.
     /// </summary>
     /// <param name="macAddress">MAC address of the computer.</param>
-    /// <param name="broadcast">Broadcast address. If null, the current broadcast address is used.</param>
+    /// <param name="broadcast">
+    ///     Broadcast address. If null, the current broadcast address is used. If empty (the network of the computer is not
+    ///     known), a message is shown instead of sending the magic packet.
+    /// </param>
     /// <param name="start">Sends the magic packet. If false, the values are only filled in.</param>
     public void WakeUp(string macAddress, string broadcast, bool start = true)
     {
-        MACAddress = macAddress;
+        FillIn(macAddress, broadcast ?? Broadcast);
 
-        if (broadcast != null)
-            Broadcast = broadcast;
-
-        if (start && Broadcast != null && RegexHelper.IPv4AddressRegex().IsMatch(Broadcast))
-            WakeUpAction();
+        if (start)
+            _ = WakeUp();
     }
 
-    private async Task WakeUp(WakeOnLANInfo info)
+    /// <summary>
+    ///     Sets the inputs and hides the message of the previous computer. A magic packet that is currently sent isn't
+    ///     affected.
+    /// </summary>
+    private void FillIn(string macAddress, string broadcast)
     {
+        MACAddress = macAddress;
+        Broadcast = broadcast;
+
+        IsStatusMessageDisplayed = false;
+    }
+
+    /// <summary>
+    ///     Fills in the values of the selected profile and remembers them. The status message is kept if nothing changes
+    ///     (e.g. the profile is selected again when the view is shown).
+    /// </summary>
+    public void FillInSelectedProfile()
+    {
+        if (SelectedProfile == null)
+            return;
+
+        var macAddress = SelectedProfile.WakeOnLAN_MACAddress;
+        var broadcast = NETworkManager.Profiles.Application.WakeOnLAN.GetBroadcast(SelectedProfile);
+
+        _selectedProfileInput = (macAddress, broadcast);
+
+        if (!IsInput(macAddress, broadcast))
+            FillIn(macAddress, broadcast);
+    }
+
+    /// <summary>
+    ///     Checks if the inputs have these values. The case is ignored (a ComboBox can take over the spelling of the
+    ///     history), null and empty are the same.
+    /// </summary>
+    private bool IsInput(string macAddress, string broadcast)
+    {
+        return string.Equals(MACAddress ?? string.Empty, macAddress ?? string.Empty,
+                   StringComparison.OrdinalIgnoreCase) &&
+               string.Equals(Broadcast ?? string.Empty, broadcast ?? string.Empty,
+                   StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
+    ///     Sets the broadcast address a MAC address of the history was last used with (the MAC address was selected from
+    ///     the history). A MAC address without a saved one keeps the current broadcast address.
+    /// </summary>
+    /// <param name="macAddress">MAC address as in the history.</param>
+    public void ApplyMACAddressHistory(string macAddress)
+    {
+        if (!IsRunning && HostHistoryOptions.Find(SettingsManager.Current.WakeOnLAN_MACAddressHistoryOptions,
+                macAddress) is { } options)
+            Broadcast = options.Broadcast;
+    }
+
+    /// <summary>
+    ///     Sends the magic packet to the computer of the inputs.
+    /// </summary>
+    private async Task WakeUp()
+    {
+        // Another request (e.g. run command) can start while this one is running: only the last one shows its status
+        var wakeUpId = ++_wakeUpId;
+
         IsStatusMessageDisplayed = false;
         IsRunning = true;
 
-        try
-        {
-            WakeOnLAN.Send(info);
+        var (message, level) = SendMagicPacket();
 
-            // Make the user happy, let him see a reload animation (and he cannot spam the reload command)
+        // Make the user happy, let him see a reload animation (and he cannot spam the reload command)
+        if (level == StatusLevel.Success)
             await Task.Delay(GlobalStaticConfiguration.ApplicationUIRefreshInterval);
 
-            StatusMessage = Strings.MagicPacketSentMessage;
-            StatusMessageLevel = StatusLevel.Success;
-            IsStatusMessageDisplayed = true;
+        if (wakeUpId != _wakeUpId)
+            return;
+
+        StatusMessage = message;
+        StatusMessageLevel = level;
+        IsStatusMessageDisplayed = true;
+
+        IsRunning = false;
+
+        // Enable the button again (not triggered by an input of the user)
+        CommandManager.InvalidateRequerySuggested();
+    }
+
+    /// <summary>
+    ///     Checks the inputs (the ones of a profile or another tool are not validated by the view), sends the magic packet
+    ///     and adds the inputs to the history.
+    /// </summary>
+    /// <returns>Status message and its level.</returns>
+    private (string Message, StatusLevel Level) SendMagicPacket()
+    {
+        if (!MACAddressHelper.IsMACAddress(MACAddress))
+            return (Strings.EnterValidMACAddress, StatusLevel.Error);
+
+        if (string.IsNullOrWhiteSpace(Broadcast))
+            return (Strings.BroadcastAddressMissingMessage, StatusLevel.Warning);
+
+        if (!IPAddressHelper.TryParseIPv4Address(Broadcast, out var broadcastAddress))
+            return (Strings.EnterValidIPv4Address, StatusLevel.Error);
+
+        var macAddress = MACAddress.Trim();
+        var broadcast = broadcastAddress.ToString();
+        var port = SettingsManager.Current.WakeOnLAN_Port;
+
+        ListHelper.Modify(SettingsManager.Current.WakeOnLan_MACAddressHistory, macAddress,
+            SettingsManager.Current.General_HistoryListEntries);
+        HostHistoryOptions.Set(SettingsManager.Current.WakeOnLAN_MACAddressHistoryOptions,
+            SettingsManager.Current.WakeOnLan_MACAddressHistory, new WakeOnLANHistoryInfo(macAddress, broadcast));
+        ListHelper.Modify(SettingsManager.Current.WakeOnLan_BroadcastHistory, broadcast,
+            SettingsManager.Current.General_HistoryListEntries);
+
+        try
+        {
+            WakeOnLAN.Send(new WakeOnLANInfo(WakeOnLAN.CreateMagicPacket(macAddress), broadcastAddress, port));
         }
         catch (Exception ex)
         {
-            StatusMessage = ex.Message;
-            StatusMessageLevel = StatusLevel.Error;
-            IsStatusMessageDisplayed = true;
+            return (ex.Message, StatusLevel.Error);
         }
 
-        IsRunning = false;
+        return (string.Format(Strings.MagicPacketSentToXMessage, macAddress, $"{broadcast}:{port}"),
+            StatusLevel.Success);
     }
 
     #endregion

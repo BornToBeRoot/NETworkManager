@@ -67,7 +67,8 @@ public sealed record PortScannerRequest() : ApplicationRequest(ApplicationName.P
 public sealed record WakeOnLANRequest() : ApplicationRequest(ApplicationName.WakeOnLAN)
 {
     /// <summary>
-    ///     Broadcast address. If null, the broadcast address of the application is used.
+    ///     Broadcast address. If null, the broadcast address of the application is used. Empty if the network of the
+    ///     computer isn't known: the MAC address is only filled in.
     /// </summary>
     public string Broadcast { get; init; }
 }

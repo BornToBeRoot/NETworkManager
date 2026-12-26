@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
@@ -449,6 +450,56 @@ public sealed class NetworkInterface
     public static Task<IPAddress> DetectGatewayFromLocalIPAddressAsync(IPAddress localIPAddress)
     {
         return Task.Run(() => DetectGatewayFromLocalIPAddress(localIPAddress));
+    }
+
+    /// <summary>
+    /// Detects the broadcast address of the local network an IPv4 address is in, see <see cref="SelectBroadcastAddress" />.
+    /// </summary>
+    /// <remarks>Only reads the addresses (no PowerShell / registry like <see cref="GetNetworkInterfaces" />).</remarks>
+    /// <param name="ipAddress">IP address of a host.</param>
+    /// <returns>Broadcast address, or <see langword="null"/> if the host isn't in a local network.</returns>
+    public static IPAddress DetectBroadcastAddress(IPAddress ipAddress)
+    {
+        var localAddresses = System.Net.NetworkInformation.NetworkInterface.GetAllNetworkInterfaces()
+            .Where(x => x.OperationalStatus == OperationalStatus.Up && IsSupportedNetworkInterface(x))
+            .SelectMany(x => x.GetIPProperties().UnicastAddresses)
+            .Where(x => x.Address.AddressFamily == AddressFamily.InterNetwork)
+            .Select(x => (x.Address, x.IPv4Mask));
+
+        return SelectBroadcastAddress(localAddresses, ipAddress);
+    }
+
+    /// <summary>
+    /// Selects the broadcast address of the local network an IPv4 address is in (the smallest one, if several match).
+    /// </summary>
+    /// <param name="localAddresses">IPv4 addresses of the network interfaces with their subnet mask.</param>
+    /// <param name="ipAddress">IP address of a host.</param>
+    /// <returns>Broadcast address, or <see langword="null"/> if the host isn't in a local network (or for an IPv6
+    /// address). Networks without a broadcast address (/31, /32) are skipped.</returns>
+    public static IPAddress SelectBroadcastAddress(
+        IEnumerable<(IPAddress Address, IPAddress Subnetmask)> localAddresses, IPAddress ipAddress)
+    {
+        if (ipAddress.AddressFamily != AddressFamily.InterNetwork)
+            return null;
+
+        var host = BinaryPrimitives.ReadUInt32BigEndian(ipAddress.GetAddressBytes());
+
+        var subnetmask = localAddresses
+            .Select(x => (Address: BinaryPrimitives.ReadUInt32BigEndian(x.Address.GetAddressBytes()),
+                Subnetmask: BinaryPrimitives.ReadUInt32BigEndian(x.Subnetmask.GetAddressBytes())))
+            .Where(x => x.Subnetmask is not 0 and < 0xFFFFFFFE &&
+                        (x.Address & x.Subnetmask) == (host & x.Subnetmask))
+            .Select(x => x.Subnetmask)
+            .DefaultIfEmpty()
+            .Max();
+
+        if (subnetmask == 0)
+            return null;
+
+        var broadcast = new byte[4];
+        BinaryPrimitives.WriteUInt32BigEndian(broadcast, host | ~subnetmask);
+
+        return new IPAddress(broadcast);
     }
 
     /// <summary>

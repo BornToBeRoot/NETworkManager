@@ -206,6 +206,10 @@ public class GroupInfo
         SNMP_Auth = group.SNMP_Auth;
         SNMP_PrivacyProvider = group.SNMP_PrivacyProvider;
         SNMP_Priv = group.SNMP_Priv;
+
+        // Wake on LAN
+        WakeOnLAN_OverrideBroadcast = group.WakeOnLAN_OverrideBroadcast;
+        WakeOnLAN_Broadcast = group.WakeOnLAN_Broadcast;
     }
 
     /// <summary>
@@ -512,4 +516,12 @@ public class GroupInfo
     [XmlIgnore] public SecureString SNMP_Auth { get; set; }
     public SNMPV3PrivacyProvider SNMP_PrivacyProvider { get; set; } = GlobalStaticConfiguration.SNMP_PrivacyProvider;
     [XmlIgnore] public SecureString SNMP_Priv { get; set; }
+
+    /// <summary>
+    ///     Use the broadcast address (<see cref="WakeOnLAN_Broadcast" />) of the group for its profiles (a profile can
+    ///     override it).
+    /// </summary>
+    public bool WakeOnLAN_OverrideBroadcast { get; set; }
+
+    public string WakeOnLAN_Broadcast { get; set; }
 }

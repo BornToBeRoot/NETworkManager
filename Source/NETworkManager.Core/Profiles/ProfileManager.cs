@@ -1145,15 +1145,7 @@ public static class ProfileManager
 
         Log.Info($"Upgrade profile file data from version {LoadedProfileFileData.Version} to {ProfileFileData.CurrentVersion}...");
 
-        // Version 2: Port Scanner ports can be inherited from the group - profiles keep their own ports
-        if (LoadedProfileFileData.Version < 2)
-        {
-            foreach (var profile in LoadedProfileFileData.Groups.SelectMany(x => x.Profiles)
-                         .Where(x => !string.IsNullOrEmpty(x.PortScanner_Ports)))
-                profile.PortScanner_OverridePorts = true;
-        }
-
-        LoadedProfileFileData.Version = ProfileFileData.CurrentVersion;
+        LoadedProfileFileData.Upgrade();
     }
 
     /// <summary>
@@ -1197,6 +1189,19 @@ public static class ProfileManager
         LoadedProfileFileData.Groups.Add(group);
 
         ProfilesUpdated(profilesChanged);
+    }
+
+    /// <summary>
+    ///     Gets the group of a profile, null if it has none or it is not loaded (e.g. while the profile file is
+    ///     switched) - <see cref="GetGroupByName" /> throws in these cases.
+    /// </summary>
+    /// <param name="profile">Profile.</param>
+    /// <returns>Group of the profile, null if not found.</returns>
+    public static GroupInfo FindGroup(ProfileInfo profile)
+    {
+        return string.IsNullOrWhiteSpace(profile.Group)
+            ? null
+            : LoadedProfileFileData?.Groups.FirstOrDefault(x => x.Name.Equals(profile.Group));
     }
 
     /// <summary>

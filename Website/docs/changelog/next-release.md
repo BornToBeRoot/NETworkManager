@@ -39,6 +39,10 @@ Release date: **xx.xx.2026**
 - `[Windows NTP]` queries the time source of Windows (the configured NTP servers or a domain controller). [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 - New setting to show the times in local time instead of UTC. See [Show times in local time](../application/sntp-lookup.md#show-times-in-local-time-instead-of-utc). [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 
+**Wake on LAN**
+
+- The broadcast address can be set for a group and is used by its profiles. Existing profiles keep their own. See [Group](../application/wake-on-lan.md#group). [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
+
 **Whois**
 
 - New settings page with the timeout of a query (10 seconds by default). See [Timeout](../application/whois.md#timeout-s). [#3832](https://github.com/BornToBeRoot/NETworkManager/pull/3832)
@@ -64,6 +68,14 @@ Release date: **xx.xx.2026**
 - **Open in** opens an entry in another tool, and **Copy** works for several entries. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
 - The entry stays selected after a change, and the next change is possible right away. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
 
+**IP Scanner**
+
+- **Add profile...** also fills in the broadcast address for Wake on LAN. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
+
+**Neighbor Table**
+
+- **Wake on LAN** in the context menu. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
+
 **mDNS Discovery**
 
 - New design of the services and raw DNS records. **Expand all**, **Collapse all** and **Export...** are available in the actions menu (⋮) above the list. [#3827](https://github.com/BornToBeRoot/NETworkManager/pull/3827)
@@ -80,6 +92,10 @@ Release date: **xx.xx.2026**
 
 - New design of the results with the number of answers and errors, **Open in** and **Copy** for several servers. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 - A running query can be canceled (`Esc`), and errors are shown in the language of the application. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
+
+**Wake on LAN**
+
+- A MAC address picked from the history restores its broadcast address, and the message shows which computer the magic packet was sent to. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
 
 **Whois**
 
@@ -201,24 +217,36 @@ Release date: **xx.xx.2026**
 - **Export...** only offers **Selected** if rows are selected. Before, an empty file was written. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
 - Invalid ports in the settings (e.g. `80 81` or `1-2-3`) are no longer accepted. Before, other ports were scanned. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
 - A space in a host (e.g. `server1 server2`) is shown as invalid. Before, it was removed and another host was scanned. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
+- **Wake on LAN** uses the broadcast address of the network of the host. Before, the magic packet could be sent to another network. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
+- The MAC address `00:00:00:00:00:00` (e.g. of Samba servers) is no longer shown. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
 
 **Port Scanner**
 
 - **Export...** only offers **Selected** if rows are selected. Before, an empty file was written. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
 - Invalid ports (e.g. `80 81`, in port profiles also `1-2-3`) are no longer accepted. Before, other ports were scanned. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
 - A space in a host (e.g. `server1 server2`) is shown as invalid. Before, it was removed and another host was scanned. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
+- The saved ports of a host are also restored if it is selected from the history with `Up` / `Down` or the mouse wheel. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
 
 **Ping Monitor**
 
 - A space in a host (e.g. `server1 server2`) is shown as invalid. Before, it was removed and another host was pinged. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
+- The saved protocol and port of a host are also restored if it is selected from the history with `Up` / `Down` or the mouse wheel. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
 
 **Traceroute**
 
 - **Export...** only offers **Selected** if rows are selected. Before, an empty file was written. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
+- The saved mode of a host is also restored if it is selected from the history with `Up` / `Down` or the mouse wheel. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
 
 **DNS Lookup**
 
 - **Export...** only offers **Selected** if rows are selected. Before, an empty file was written. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
+- The saved DNS server and type of a host are also restored if it is selected from the history with `Up` / `Down` or the mouse wheel. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
+
+**Wake on LAN**
+
+- `Enter` with an invalid input, or a broadcast address with spaces or leading zeros, no longer crashes the application or wakes up another computer. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
+- Values you entered are no longer replaced by a profile when you return to the tool or search a profile, and the input always shows the computer that is woken up. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
+- A message is shown if the broadcast address is missing. Before, nothing happened. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
 
 **Whois**
 

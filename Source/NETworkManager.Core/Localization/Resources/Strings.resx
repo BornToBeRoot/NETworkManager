@@ -869,9 +869,6 @@ First make a backup copy of your profile files before enabling encryption!</valu
   <data name="LocalPort" xml:space="preserve">
     <value>Local port</value>
   </data>
-  <data name="MagicPacketSentMessage" xml:space="preserve">
-    <value>Magic packet successfully sent!</value>
-  </data>
   <data name="MaximumNumberOfHopsReached" xml:space="preserve">
     <value>Maximum number ({0}) of hops/router reached!</value>
   </data>
@@ -5890,5 +5887,11 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
   </data>
   <data name="XWasQueriedAsY" xml:space="preserve">
     <value>"{0}" was queried as "{1}".</value>
+  </data>
+  <data name="BroadcastAddressMissingMessage" xml:space="preserve">
+    <value>No magic packet was sent. Enter the broadcast address of the network!</value>
+  </data>
+  <data name="MagicPacketSentToXMessage" xml:space="preserve">
+    <value>Magic packet sent to {0} ({1}).</value>
   </data>
 </root>

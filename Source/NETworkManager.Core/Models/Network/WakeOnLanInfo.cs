@@ -8,10 +8,6 @@ public class WakeOnLANInfo
     public byte[] MagicPacket;
     public int Port;
 
-    public WakeOnLANInfo()
-    {
-    }
-
     public WakeOnLANInfo(byte[] magicPacket, IPAddress broadcast, int port)
     {
         MagicPacket = magicPacket;

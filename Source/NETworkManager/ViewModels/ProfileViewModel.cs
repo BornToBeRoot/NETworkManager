@@ -377,6 +377,7 @@ public class ProfileViewModel : ViewModelBase
             ? applicationName == ApplicationName.WakeOnLAN
             : profileInfo.WakeOnLAN_Enabled;
         WakeOnLAN_MACAddress = profileInfo.WakeOnLAN_MACAddress;
+        WakeOnLAN_OverrideBroadcast = profileInfo.WakeOnLAN_OverrideBroadcast;
         WakeOnLAN_Broadcast = profileInfo.WakeOnLAN_Broadcast;
 
         // RDAP
@@ -3191,6 +3192,19 @@ public class ProfileViewModel : ViewModelBase
     }
 
     public string WakeOnLAN_MACAddress
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public bool WakeOnLAN_OverrideBroadcast
     {
         get;
         set

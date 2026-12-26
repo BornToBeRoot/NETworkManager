@@ -8,6 +8,32 @@ namespace NETworkManager.Utilities;
 public static class MACAddressHelper
 {
     /// <summary>
+    ///     Checks if a text is a MAC address (000000000000, 00:00:00:00:00:00, 00-00-00-00-00-00 or 0000.0000.0000).
+    ///     Spaces around it are ignored (e.g. from pasting).
+    /// </summary>
+    /// <param name="macAddress">Text to check.</param>
+    /// <returns>True if the text is a MAC address.</returns>
+    public static bool IsMACAddress(string macAddress)
+    {
+        return !string.IsNullOrWhiteSpace(macAddress) &&
+               Regex.IsMatch(macAddress.Trim(), RegexHelper.MACAddressRegex);
+    }
+
+    /// <summary>
+    ///     Checks if a MAC address belongs to a single device: 6 bytes, no broadcast / multicast address (e.g.
+    ///     FF:FF:FF:FF:FF:FF) and not only zeros.
+    /// </summary>
+    /// <param name="macAddress">MAC address, can be null.</param>
+    /// <returns>True if the MAC address belongs to a single device.</returns>
+    public static bool IsUnicast(PhysicalAddress macAddress)
+    {
+        var bytes = macAddress?.GetAddressBytes();
+
+        // The lowest bit of the first byte is set for broadcast and multicast addresses
+        return bytes is { Length: 6 } && (bytes[0] & 1) == 0 && bytes.Any(x => x != 0);
+    }
+
+    /// <summary>
     ///     Convert a MAC-Address to a byte array
     /// </summary>
     /// <param name="macAddress">MAC-Address to convert</param>
@@ -16,7 +42,7 @@ public static class MACAddressHelper
     {
         // Regex to replace "-" and ":" in MAC-Address
         var regex = new Regex("[-|:|.]");
-        var mac = regex.Replace(macAddress, "");
+        var mac = regex.Replace(macAddress.Trim(), "");
 
         // Build the byte-array
         var bytes = new byte[mac.Length / 2];
@@ -49,7 +75,7 @@ public static class MACAddressHelper
     /// <returns></returns>
     public static string Format(string macAddress, string separator = "", bool toUpper = true)
     {
-        macAddress = macAddress.Replace("-", "")
+        macAddress = macAddress.Trim().Replace("-", "")
             .Replace(":", "")
             .Replace(".", "");
 

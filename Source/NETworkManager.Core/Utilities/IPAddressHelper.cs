@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Net.Sockets;
@@ -33,6 +34,28 @@ public static class IPAddressHelper
                                                          StringSplitOptions.TrimEntries);
 
         return entries.Length > 0 && entries.All(IsIPAddress);
+    }
+
+    /// <summary>
+    ///     Parses an IPv4 address in the full form. Spaces around it are ignored and numbers with leading zeros are
+    ///     decimal ("192.168.010.255" is 192.168.10.255) - <see cref="IPAddress.Parse(string)" /> reads them as octal
+    ///     numbers and throws for "089".
+    /// </summary>
+    /// <param name="text">Text to parse.</param>
+    /// <param name="ipAddress">IPv4 address, null if the text isn't valid.</param>
+    /// <returns>True if the text is an IPv4 address.</returns>
+    public static bool TryParseIPv4Address(string text, out IPAddress ipAddress)
+    {
+        ipAddress = null;
+
+        var value = text?.Trim() ?? string.Empty;
+
+        if (!RegexHelper.IPv4AddressRegex().IsMatch(value))
+            return false;
+
+        ipAddress = new IPAddress([.. value.Split('.').Select(x => byte.Parse(x, CultureInfo.InvariantCulture))]);
+
+        return true;
     }
 
     /// <summary>

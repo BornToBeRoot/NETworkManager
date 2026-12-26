@@ -4751,6 +4751,24 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = [];
 
+    /// <summary>
+    ///     Broadcast addresses the MAC addresses of the history were last used with (restored when a MAC address is
+    ///     selected from the history).
+    /// </summary>
+    public ObservableCollection<NETworkManager.Models.Network.WakeOnLANHistoryInfo> WakeOnLAN_MACAddressHistoryOptions
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            UpdateCollectionChanged(field, value);
+            field = value;
+            OnPropertyChanged();
+        }
+    } = [];
+
     public ObservableCollection<string> WakeOnLan_BroadcastHistory
     {
         get;
@@ -5480,6 +5498,7 @@ public class SettingsInfo : INotifyPropertyChanged
 
         // Wake on LAN
         WakeOnLan_MACAddressHistory.CollectionChanged += CollectionChanged;
+        WakeOnLAN_MACAddressHistoryOptions.CollectionChanged += CollectionChanged;
         WakeOnLan_BroadcastHistory.CollectionChanged += CollectionChanged;
 
         // RDAP

@@ -1,4 +1,3 @@
-using System.Linq;
 using NETworkManager.Models.Network;
 
 namespace NETworkManager.Profiles.Application;
@@ -13,7 +12,7 @@ public static class Traceroute
     /// <returns>Mode, null if not overridden.</returns>
     public static TracerouteMode? GetMode(ProfileInfo profile)
     {
-        return GetMode(profile, FindGroup(profile));
+        return GetMode(profile, ProfileManager.FindGroup(profile));
     }
 
     /// <summary>
@@ -28,18 +27,5 @@ public static class Traceroute
             return profile.Traceroute_Mode;
 
         return group is { Traceroute_OverrideMode: true } ? group.Traceroute_Mode : null;
-    }
-
-    /// <summary>
-    ///     Gets the group of a profile, null if it has none or it is not loaded (e.g. while the profile file is
-    ///     switched).
-    /// </summary>
-    /// <param name="profile">Profile.</param>
-    /// <returns>Group of the profile, null if not found.</returns>
-    private static GroupInfo FindGroup(ProfileInfo profile)
-    {
-        return string.IsNullOrWhiteSpace(profile.Group)
-            ? null
-            : ProfileManager.LoadedProfileFileData?.Groups.FirstOrDefault(x => x.Name.Equals(profile.Group));
     }
 }

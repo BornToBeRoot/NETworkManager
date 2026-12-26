@@ -48,9 +48,37 @@ public class ProfileFileData : INotifyPropertyChanged
     ///             2: Port Scanner ports can be inherited from the group, a profile only uses its own ports if
     ///             <see cref="ProfileInfo.PortScanner_OverridePorts" /> is set.
     ///         </item>
+    ///         <item>
+    ///             3: The broadcast address of Wake on LAN can be inherited from the group, a profile only uses its own if
+    ///             <see cref="ProfileInfo.WakeOnLAN_OverrideBroadcast" /> is set.
+    ///         </item>
     ///     </list>
     /// </summary>
-    public const int CurrentVersion = 2;
+    public const int CurrentVersion = 3;
+
+    /// <summary>
+    ///     Migrates the data from an older schema version to <see cref="CurrentVersion" />.
+    /// </summary>
+    public void Upgrade()
+    {
+        // Version 2: Port Scanner ports can be inherited from the group - profiles keep their own ports
+        if (Version < 2)
+        {
+            foreach (var profile in Groups.SelectMany(x => x.Profiles)
+                         .Where(x => !string.IsNullOrEmpty(x.PortScanner_Ports)))
+                profile.PortScanner_OverridePorts = true;
+        }
+
+        // Version 3: Wake on LAN broadcast address can be inherited from the group - profiles keep their own
+        if (Version < 3)
+        {
+            foreach (var profile in Groups.SelectMany(x => x.Profiles)
+                         .Where(x => !string.IsNullOrEmpty(x.WakeOnLAN_Broadcast)))
+                profile.WakeOnLAN_OverrideBroadcast = true;
+        }
+
+        Version = CurrentVersion;
+    }
 
     /// <summary>
     ///     Schema version for handling migrations (see <see cref="CurrentVersion" />).

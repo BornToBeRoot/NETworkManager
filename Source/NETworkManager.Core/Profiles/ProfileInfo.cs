@@ -266,6 +266,7 @@ public class ProfileInfo
         // Wake on LAN
         WakeOnLAN_Enabled = profile.WakeOnLAN_Enabled;
         WakeOnLAN_MACAddress = profile.WakeOnLAN_MACAddress;
+        WakeOnLAN_OverrideBroadcast = profile.WakeOnLAN_OverrideBroadcast;
         WakeOnLAN_Broadcast = profile.WakeOnLAN_Broadcast;
 
         // RDAP
@@ -713,6 +714,12 @@ public class ProfileInfo
 
     public bool WakeOnLAN_Enabled { get; set; }
     public string WakeOnLAN_MACAddress { get; set; }
+
+    /// <summary>
+    ///     Use <see cref="WakeOnLAN_Broadcast" /> of the profile instead of the broadcast address of the group.
+    /// </summary>
+    public bool WakeOnLAN_OverrideBroadcast { get; set; }
+
     public string WakeOnLAN_Broadcast { get; set; }
 
     public bool RDAP_Enabled { get; set; }

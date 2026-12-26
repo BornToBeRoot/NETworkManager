@@ -1,3 +1,4 @@
+using System.Net;
 using NETworkManager.Utilities;
 using Xunit;
 
@@ -32,5 +33,30 @@ public class IPAddressHelperTests
     public void AreIPAddresses(string hosts, bool expected)
     {
         Assert.Equal(expected, IPAddressHelper.AreIPAddresses(hosts));
+    }
+
+    [Theory]
+    [InlineData("192.168.1.255", "192.168.1.255")]
+    [InlineData(" 192.168.1.255 ", "192.168.1.255")]
+    [InlineData("192.168.010.255", "192.168.10.255")]
+    [InlineData("192.168.089.080", "192.168.89.80")]
+    [InlineData("255.255.255.255", "255.255.255.255")]
+    public void TryParseIPv4Address_Valid(string text, string expected)
+    {
+        Assert.True(IPAddressHelper.TryParseIPv4Address(text, out var ipAddress));
+        Assert.Equal(IPAddress.Parse(expected), ipAddress);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("192.168.1")]
+    [InlineData("192.168.1.256")]
+    [InlineData("192.168.1.0/24")]
+    [InlineData("::1")]
+    public void TryParseIPv4Address_Invalid(string text)
+    {
+        Assert.False(IPAddressHelper.TryParseIPv4Address(text, out var ipAddress));
+        Assert.Null(ipAddress);
     }
 }
