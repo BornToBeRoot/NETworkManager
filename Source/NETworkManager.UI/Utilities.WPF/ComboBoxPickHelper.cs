@@ -62,8 +62,14 @@ public static class ComboBoxPickHelper
         // List closed: the keys and the wheel change the selection directly
         var isWheel = false;
 
-        comboBox.AddHandler(UIElement.PreviewMouseWheelEvent, new MouseWheelEventHandler((_, _) => isWheel = true), true);
-        comboBox.AddHandler(UIElement.MouseWheelEvent, new MouseWheelEventHandler((_, _) => isWheel = false), true);
+        comboBox.AddHandler(UIElement.PreviewMouseWheelEvent, new MouseWheelEventHandler((_, _) =>
+        {
+            isWheel = true;
+
+            // Reset after this wheel input, before the next input. Not in MouseWheel: it isn't raised if the preview
+            // event was handled (e.g. read-only, see ComboBoxReadOnlyBehavior)
+            comboBox.Dispatcher.BeginInvoke(DispatcherPriority.DataBind, new Action(() => isWheel = false));
+        }), true);
 
         comboBox.SelectionChanged += (_, _) =>
         {
