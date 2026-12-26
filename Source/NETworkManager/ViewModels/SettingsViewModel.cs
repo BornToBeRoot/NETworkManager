@@ -138,6 +138,7 @@ public class SettingsViewModel : ViewModelBase
     private MDNSDiscoverySettingsView _mdnsDiscoverySettingsView;
     private WakeOnLANSettingsView _wakeOnLANSettingsView;
     private RDAPSettingsView _rdapSettingsView;
+    private WhoisSettingsView _whoisSettingsView;
     private BitCalculatorSettingsView _bitCalculatorSettingsView;
 
     #endregion
@@ -360,6 +361,11 @@ public class SettingsViewModel : ViewModelBase
                 _rdapSettingsView ??= new RDAPSettingsView();
 
                 SettingsContent = _rdapSettingsView;
+                break;
+            case SettingsName.Whois:
+                _whoisSettingsView ??= new WhoisSettingsView();
+
+                SettingsContent = _whoisSettingsView;
                 break;
             case SettingsName.BitCalculator:
                 _bitCalculatorSettingsView ??= new BitCalculatorSettingsView();

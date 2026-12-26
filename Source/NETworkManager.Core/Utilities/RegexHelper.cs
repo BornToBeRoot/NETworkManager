@@ -164,10 +164,10 @@ public static partial class RegexHelper
     public const string HostnameOrDomainWithSubnetmaskRegex = $@"^{HostnameOrDomainValues}\/{SubnetmaskValues}$";
 
     // Match a domain local.example.com: labels like a hostname (see HostnameLabelValues, no hyphen at the start or end)
-    // and a top-level domain of letters. Without nested quantifiers, which backtrack exponentially for an invalid input
+    // and a top-level domain of letters or an internationalized one in ASCII form (e.g. xn--p1ai). Without nested quantifiers, which backtrack exponentially for an invalid input
     // with many labels.
     public const string DomainRegex =
-        $@"^(?=.{{1,255}}$)(?:{HostnameLabelValues}\.)+[a-zA-Z]{{2,63}}\.?$";
+        $@"^(?=.{{1,255}}$)(?:{HostnameLabelValues}\.)+(?:[a-zA-Z]{{2,63}}|[xX][nN]--[a-zA-Z0-9-]{{0,58}}[a-zA-Z0-9])\.?$";
 
     // Private port values (1-65535, without leading zeros)
     private const string PortValues =

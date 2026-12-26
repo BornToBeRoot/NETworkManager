@@ -84,6 +84,8 @@ public static class SettingsViewManager
             SettingsGroup.Application),
         new(SettingsName.RDAP, ApplicationIconManager.GetIcon(ApplicationName.RDAP),
             SettingsGroup.Application),
+        new(SettingsName.Whois, ApplicationIconManager.GetIcon(ApplicationName.Whois),
+            SettingsGroup.Application),
         new(SettingsName.BitCalculator, ApplicationIconManager.GetIcon(ApplicationName.BitCalculator),
             SettingsGroup.Application),
     ];

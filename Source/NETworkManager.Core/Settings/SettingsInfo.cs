@@ -4866,6 +4866,19 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = [];
 
+    public int Whois_Timeout
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.Whois_Timeout;
+
     public string Whois_ExportFilePath
     {
         get;

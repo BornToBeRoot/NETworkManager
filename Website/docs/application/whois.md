@@ -21,19 +21,22 @@ Whois data for a domain is publicly available and provided by the domain registr
 | Domain | Description |
 |--------|-------------|
 | `borntoberoot.net` | Query Whois information for a .net domain |
+| `münchen.de` | Query an internationalized domain |
 
-A pasted URL (e.g. `https://www.borntoberoot.net/docs`) is converted to its host. Whois servers only know registered domains, so for a subdomain like `www.borntoberoot.net` or `www.bbc.co.uk` the registered domain (`borntoberoot.net`, `bbc.co.uk`) is queried, determined with the [Public Suffix List](https://publicsuffix.org/) like in [RDAP](./rdap.md).
+A pasted URL (e.g. `https://www.borntoberoot.net/docs`) is converted to its host. Whois servers only know registered domains, so for a subdomain like `www.borntoberoot.net` or `www.example.co.jp` the registered domain (`borntoberoot.net`, `example.co.jp`) is queried, determined with the [Public Suffix List](https://publicsuffix.org/) like in [RDAP](./rdap.md). The header of the result shows the queried domain and the Whois server.
+
+A running query can be stopped with **Cancel** or `Esc`. If there is no Whois server for the top-level domain or it can't be queried, **Open in RDAP** queries the domain with [RDAP](./rdap.md) instead.
 
 ### Export
 
-The result can be exported via the **Export...** button below the result or via the context menu (right-click).
+The result can be exported as text file via **Export...** in the actions menu (⋮) above the result or via the context menu (right-click).
 
 ### Context menu
 
 | Action | Description |
 |--------|-------------|
 | **Copy** | Copies the selected information to the clipboard |
-| **Export...** | Exports the selected or all results to a file |
+| **Export...** | Exports the whole result to a file |
 
 ## Run command
 
@@ -73,10 +76,20 @@ Domain to query for Whois information.
 
 **Example:** `borntoberoot.net`
 
+## Settings
+
+### Timeout (s)
+
+Timeout in seconds for each query to a Whois server. If a part of the response was received until then, it is shown with a note. A `.name` domain with three parts may need two queries.
+
+**Type:** `Integer` [Min `1`, Max `60`]
+
+**Default:** `10`
+
 ## Troubleshooting and limits
 
-- The query is sent to the Whois server of the top-level domain, from a list included in NETworkManager (updated with each release). If the list has no server for the top-level domain, a message is shown. Use [RDAP](./rdap.md) instead, the standardized successor of Whois.
+- The query is sent to the Whois server of the top-level domain, from a list included in NETworkManager (updated with each release). Many registries (e.g. of `.app`, `.dev`, `.info` and `.uk`) no longer have a Whois server. Use [RDAP](./rdap.md) instead, the standardized successor of Whois.
 - The firewall must allow outgoing TCP connections on port `43` to the Whois server of the top-level domain. For example, querying `borntoberoot.net` requires access to `whois.verisign-grs.com:43`.
 - Only the server of the registry is queried, a referral to the Whois server of the registrar (e.g. for `.com` / `.net`) is not followed. The registry may only return the registrar and the name servers.
-- For `.de` domains, DENIC no longer provides information via the Whois protocol. Personal data is usually redacted (GDPR).
-- Whois servers limit the number of queries per IP address; too many queries are answered with an error text or not at all.
+- For `.de` domains, DENIC only provides the name servers, the status and the date of the last change via the Whois protocol. Personal data is usually redacted (GDPR).
+- Whois servers limit the number of queries per IP address; too many queries are answered with an error text, an empty response or not at all.
