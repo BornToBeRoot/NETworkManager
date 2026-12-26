@@ -21,6 +21,7 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
     private static readonly ILog Log = LogManager.GetLogger(typeof(RemoteDesktopControl));
 
     private bool _initialized;
+    private bool _configured;
     private bool _closed;
 
     private readonly Guid _tabId;
@@ -120,6 +121,9 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
         // Seed the initial view-only state from the session settings (applied on connect).
         IsViewOnly = sessionInfo.ViewOnly;
 
+        RdpClient.OnConnected += RdpClient_OnConnected;
+        RdpClient.OnDisconnected += RdpClient_OnDisconnected;
+
         Dispatcher.ShutdownStarted += Dispatcher_ShutdownStarted;
     }
 
@@ -151,7 +155,7 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
 
     private void ReconnectAction()
     {
-        Reconnect();
+        Connect();
     }
 
     public ICommand DisconnectCommand
@@ -168,7 +172,10 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
 
     #region Methods
 
-    private Tuple<double, double> GetDesktopSize()
+    /// <summary>
+    /// Get the size of the session in physical pixels.
+    /// </summary>
+    private (int Width, int Height) GetDesktopSize()
     {
         // Get the screen size
         double desktopWidth, desktopHeight;
@@ -184,26 +191,54 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
             desktopHeight = _sessionInfo.DesktopHeight;
         }
 
-        // Scale the screen size based on the DPI
         var scaleFactor = GetDpiScaleFactor();
 
-        desktopWidth = desktopWidth * scaleFactor / 100;
-        desktopHeight = desktopHeight * scaleFactor / 100;
-
-        // Round the screen size to an even number
-        desktopWidth = Math.Floor(desktopWidth / 2) * 2;
-        desktopHeight = Math.Floor(desktopHeight / 2) * 2;
-
-        return new Tuple<double, double>(desktopWidth, desktopHeight);
+        return (RemoteDesktopDisplay.GetDesktopSize(desktopWidth, scaleFactor),
+            RemoteDesktopDisplay.GetDesktopSize(desktopHeight, scaleFactor));
     }
 
     /// <summary>
-    /// Connect to the remote session with the given session info.
+    /// Connect to the remote session. The client is configured with the first connection and reused to reconnect.
     /// </summary>
     private void Connect()
     {
+        if (_closed || IsConnecting || IsConnected)
+            return;
+
         IsConnecting = true;
 
+        try
+        {
+            if (!_configured)
+            {
+                Configure();
+
+                _configured = true;
+            }
+
+            var desktopSize = GetDesktopSize();
+
+            RdpClient.DesktopWidth = desktopSize.Width;
+            RdpClient.DesktopHeight = desktopSize.Height;
+
+            FixWindowsFormsHostSize(desktopSize.Width, desktopSize.Height);
+
+            RdpClient.Connect();
+        }
+        catch (Exception ex)
+        {
+            Log.Error($"Could not connect to {_sessionInfo.Hostname}!", ex);
+
+            IsConnecting = false;
+            DisconnectReason = ex.Message;
+        }
+    }
+
+    /// <summary>
+    /// Configure the RDP client with the given session info.
+    /// </summary>
+    private void Configure()
+    {
         RdpClient.CreateControl();
 
         // General
@@ -228,13 +263,6 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
 
         // Display
         RdpClient.ColorDepth = _sessionInfo.ColorDepth; // 8, 15, 16, 24
-
-        var desktopSize = GetDesktopSize();
-
-        RdpClient.DesktopWidth = (int)desktopSize.Item1;
-        RdpClient.DesktopHeight = (int)desktopSize.Item2;
-
-        FixWindowsFormsHostSize(desktopSize.Item1, desktopSize.Item2);
 
         // Initial scaling before connecting
         ((IMsRdpExtendedSettings)RdpClient.GetOcx()).set_Property("DesktopScaleFactor", GetDesktopScaleFactor());
@@ -324,33 +352,9 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
                     RemoteDesktopPerformanceConstants.TS_PERF_DISABLE_THEMING;
         }
 
-        // Events
-        RdpClient.OnConnected += RdpClient_OnConnected;
-        RdpClient.OnDisconnected += RdpClient_OnDisconnected;
-
         // Static settings
         RdpClient.AdvancedSettings9.EnableWindowsKey = 1; // Enable window key
         RdpClient.AdvancedSettings9.allowBackgroundInput = 1; // Background input to send keystrokes like ctrl+alt+del
-
-        // Connect
-        RdpClient.Connect();
-    }
-
-    private void Reconnect()
-    {
-        if (_closed || IsConnecting || IsConnected)
-            return;
-
-        IsConnecting = true;
-
-        var desktopSize = GetDesktopSize();
-
-        RdpClient.DesktopWidth = (int)desktopSize.Item1;
-        RdpClient.DesktopHeight = (int)desktopSize.Item2;
-
-        FixWindowsFormsHostSize(desktopSize.Item1, desktopSize.Item2);
-
-        RdpClient.Connect();
     }
 
     public void FullScreen()
@@ -390,14 +394,14 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
 
             var desktopSize = GetDesktopSize();
 
-            Log.Debug($"AdjustScreen - Desktop size: {desktopSize.Item1}x{desktopSize.Item2}");
+            Log.Debug($"AdjustScreen - Desktop size: {desktopSize.Width}x{desktopSize.Height}");
 
             // Check if we need to adjust the screen (always on DPI changes or manual)
             if (force == false)
             {
                 var needUpdate = false;
 
-                var windowsFormsHostSize = GetWindowsFormsHostSize(desktopSize.Item1, desktopSize.Item2);
+                var windowsFormsHostSize = GetWindowsFormsHostSize(desktopSize.Width, desktopSize.Height);
 
                 Log.Debug($"AdjustScreen - WindowsFormsHost size: {windowsFormsHostSize.Item1}x{windowsFormsHostSize.Item2}");
 
@@ -410,19 +414,19 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
                 }
 
 
-                if (!(Math.Abs(RdpClient.Width - desktopSize.Item1) < double.Epsilon) ||
-                    !(Math.Abs(RdpClient.Height - desktopSize.Item2) < double.Epsilon))
+                if (!(Math.Abs(RdpClient.Width - desktopSize.Width) < double.Epsilon) ||
+                    !(Math.Abs(RdpClient.Height - desktopSize.Height) < double.Epsilon))
                 {
                     Log.Debug("AdjustScreen - RDP control size is not adjusted!" +
-                              $" Old size: {RdpClient.Width}x{RdpClient.Height}, new size: {desktopSize.Item1}x{desktopSize.Item2}");
+                              $" Old size: {RdpClient.Width}x{RdpClient.Height}, new size: {desktopSize.Width}x{desktopSize.Height}");
                     needUpdate = true;
                 }
 
-                if (!(Math.Abs(RdpClient.DesktopWidth - desktopSize.Item1) < double.Epsilon) ||
-                    !(Math.Abs(RdpClient.DesktopHeight - desktopSize.Item2) < double.Epsilon))
+                if (!(Math.Abs(RdpClient.DesktopWidth - desktopSize.Width) < double.Epsilon) ||
+                    !(Math.Abs(RdpClient.DesktopHeight - desktopSize.Height) < double.Epsilon))
                 {
                     Log.Debug("AdjustScreen - RDP session size is not adjusted!" +
-                              $" Old size: {RdpClient.DesktopWidth}x{RdpClient.DesktopHeight}, new size: {desktopSize.Item1}x{desktopSize.Item2}");
+                              $" Old size: {RdpClient.DesktopWidth}x{RdpClient.DesktopHeight}, new size: {desktopSize.Width}x{desktopSize.Height}");
                     needUpdate = true;
                 }
 
@@ -442,12 +446,12 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
             }
 
             // Fix the size of the WindowsFormsHost and the RDP control
-            FixWindowsFormsHostSize(desktopSize.Item1, desktopSize.Item2);
+            FixWindowsFormsHostSize(desktopSize.Width, desktopSize.Height);
 
             try
             {
                 // This may fail if the RDP session was connected recently
-                RdpClient.UpdateSessionDisplaySettings((uint)desktopSize.Item1, (uint)desktopSize.Item2, (uint)desktopSize.Item1, (uint)desktopSize.Item2, 0, GetDesktopScaleFactor(), GetDeviceScaleFactor());
+                RdpClient.UpdateSessionDisplaySettings((uint)desktopSize.Width, (uint)desktopSize.Height, (uint)desktopSize.Width, (uint)desktopSize.Height, 0, GetDesktopScaleFactor(), GetDeviceScaleFactor());
             }
             catch (Exception ex)
             {
