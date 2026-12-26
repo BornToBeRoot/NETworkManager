@@ -1488,6 +1488,9 @@
                                                 <MultiDataTrigger>
                                                     <MultiDataTrigger.Conditions>
                                                         <Condition
+                                                            Binding="{Binding RemoteDesktop_OverrideGatewayServer}"
+                                                            Value="True" />
+                                                        <Condition
                                                             Binding="{Binding RemoteDesktop_EnableGatewayServer}"
                                                             Value="True" />
                                                         <Condition
@@ -1525,6 +1528,9 @@
                                             <Style.Triggers>
                                                 <MultiDataTrigger>
                                                     <MultiDataTrigger.Conditions>
+                                                        <Condition
+                                                            Binding="{Binding RemoteDesktop_OverrideGatewayServer}"
+                                                            Value="True" />
                                                         <Condition
                                                             Binding="{Binding RemoteDesktop_EnableGatewayServer}"
                                                             Value="True" />
@@ -1572,6 +1578,9 @@
                                                 </DataTrigger>
                                                 <MultiDataTrigger>
                                                     <MultiDataTrigger.Conditions>
+                                                        <Condition
+                                                            Binding="{Binding RemoteDesktop_OverrideGatewayServer}"
+                                                            Value="True" />
                                                         <Condition
                                                             Binding="{Binding RemoteDesktop_EnableGatewayServer}"
                                                             Value="True" />
