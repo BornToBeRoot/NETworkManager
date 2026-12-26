@@ -29,6 +29,13 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
     // Restarted with every change of the size, so that the session is only adjusted at the end
     private readonly DispatcherTimer _adjustScreenTimer = new() { Interval = TimeSpan.FromMilliseconds(300) };
 
+    // The next adjustment is needed for every display option and also if the size is the same (DPI changed, retry)
+    private bool _adjustScreenForced;
+
+    // The client rejects changes shortly after the login
+    private const int AdjustScreenMaxRetries = 10;
+    private int _adjustScreenRetries;
+
     private readonly Guid _tabId;
     private readonly RemoteDesktopSessionInfo _sessionInfo;
 
@@ -285,6 +292,9 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
 
             SetInitialDisplay();
 
+            _adjustScreenForced = false;
+            _adjustScreenRetries = 0;
+
             RdpClient.Connect();
         }
         catch (Exception ex)
@@ -531,10 +541,26 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
                     (uint)desktopSize.Width, (uint)desktopSize.Height, 0,
                     RemoteDesktopDisplay.GetDesktopScaleFactor(scaleFactor),
                     RemoteDesktopDisplay.GetDeviceScaleFactor(scaleFactor));
+
+                _adjustScreenRetries = 0;
             }
             catch (Exception ex)
             {
-                Log.Error("Error while updating the session display settings of the RDP control!", ex);
+                if (_adjustScreenRetries >= AdjustScreenMaxRetries)
+                {
+                    Log.Error("Error while updating the session display settings of the RDP control!", ex);
+
+                    _adjustScreenRetries = 0;
+
+                    return;
+                }
+
+                Log.Debug($"AdjustScreen - Could not update the session display settings, retry... {ex.Message}");
+
+                _adjustScreenRetries++;
+                _adjustScreenForced = true;
+
+                AdjustScreenDelayed();
             }
         }
         catch (Exception e)
@@ -626,11 +652,15 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
     /// Apply the current <see cref="IsViewOnly" /> state to the RDP control. Called when the
     /// mode is toggled and after each (re)connect so the state survives a reconnect.
     /// </summary>
-    private void ApplyViewOnly()
+    /// <param name="moveFocus">Move the keyboard focus out of the session or back into it.</param>
+    private void ApplyViewOnly(bool moveFocus = true)
     {
         // Disabling the control (EnableWindow) blocks the mouse, but the inner RDP input
         // window keeps the keyboard focus it already had, so keystrokes still get through.
         RdpClient.Enabled = !IsViewOnly;
+
+        if (!moveFocus)
+            return;
 
         if (IsViewOnly)
         {
@@ -712,6 +742,14 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
     }
 
     /// <summary>
+    /// Checks if the keyboard focus is in the session or in this control.
+    /// </summary>
+    private bool HasFocus()
+    {
+        return IsVisible && (RdpClient.ContainsFocus || IsKeyboardFocusWithin);
+    }
+
+    /// <summary>
     /// Get the current DPI scale factor like 100, 125, 150, 175, 200, 225, etc.
     /// </summary>
     /// <returns>Returns the DPI scale factor.</returns>
@@ -721,11 +759,11 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
     }
 
     /// <summary>
-    /// Adjust the screen automatically (if enabled) as soon as the size doesn't change anymore.
+    /// Adjust the screen automatically (if enabled or forced) as soon as the size doesn't change anymore.
     /// </summary>
     private void AdjustScreenDelayed()
     {
-        if (_closed || !_sessionInfo.AdjustScreenAutomatically)
+        if (_closed || (!_sessionInfo.AdjustScreenAutomatically && !_adjustScreenForced))
             return;
 
         _adjustScreenTimer.Stop();
@@ -737,18 +775,20 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
 
     private void RdpClient_OnConnected(object sender, EventArgs e)
     {
+        var hasFocus = HasFocus();
+
         IsConnected = true;
         IsConnecting = false;
 
-        // (Re)apply view-only mode if it is active for this session.
+        // (Re)apply view-only mode if it is active for this session. Don't take the focus from e.g. the profile search.
         if (IsViewOnly)
-            ApplyViewOnly();
+            ApplyViewOnly(hasFocus);
     }
 
     private void RdpClient_OnDisconnected(object sender, IMsTscAxEvents_OnDisconnectedEvent e)
     {
-        // Only move the focus if it is in the session or in this control, not e.g. in the profile search
-        var hasFocus = IsVisible && (RdpClient.ContainsFocus || IsKeyboardFocusWithin);
+        // Only move the focus if it is in this tab, not e.g. in the profile search
+        var hasFocus = HasFocus();
 
         IsConnected = false;
         IsConnecting = false;
@@ -763,7 +803,7 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
 
     private void RdpClient_OnLoginComplete(object sender, EventArgs e)
     {
-        // The size may have changed while connecting
+        // The size or DPI may have changed while connecting
         AdjustScreenDelayed();
     }
 
@@ -777,13 +817,28 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
     {
         _adjustScreenTimer.Stop();
 
-        AdjustScreen();
+        // Repeated after the login
+        if (!IsConnected)
+            return;
+
+        var force = _adjustScreenForced;
+        _adjustScreenForced = false;
+
+        AdjustScreen(force);
     }
 
     private async void WindowsFormsHost_DpiChanged(object sender, DpiChangedEventArgs e)
     {
         // Wait for the control to be drawn
         await Task.Delay(250);
+
+        if (IsConnecting)
+        {
+            // Adjusted after the login
+            _adjustScreenForced = true;
+
+            return;
+        }
 
         AdjustScreen(force: true);
     }
