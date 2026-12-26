@@ -44,36 +44,78 @@ $IldasmPath = ((Get-ChildItem -Path "$ProgramFiles_Path\Microsoft SDKs\Windows" 
 $IlasmPath = ((Get-ChildItem -Path "$($Env:windir)\Microsoft.NET\Framework\" -Recurse -Filter "ilasm.exe" -File) | Sort-Object CreationTime | Select-Object -First 1).FullName
 
 if ([String]::IsNullOrEmpty($AximpPath) -or [String]::IsNullOrEmpty($IldasmPath) -or [String]::IsNullOrEmpty($IlasmPath)) {
-    Write-Host "Could not find sdk tools:`naximp.exe`t=>`t$AximpPath`nildasm.exe`t=>`t$IldasmPath`nilasm.exe`t=>`t$IlasmPath"
-    return
+    Write-Host "error : Could not find sdk tools:`naximp.exe`t=>`t$AximpPath`nildasm.exe`t=>`t$IldasmPath`nilasm.exe`t=>`t$IlasmPath"
+    exit 1
 }
 
-# Change location to output folder...
-Write-Host "Change location to: $OutPath"
-Set-Location -Path $OutPath 
+# Run a tool in the temporary folder, the build must not continue if it fails
+function Invoke-Tool {
+    param(
+        [String]$FilePath,
+        [String]$ArgumentList
+    )
 
-# Create MSTSCLib.dll and AxMSTSCLib.dll
-Write-Host "Build MSTSCLib.dll and AxMSTSCLib.dll..."
-Write-Host "Using aximp.exe from: $AximpPath"
-Start-Process -FilePath $AximpPath -ArgumentList "$($Env:windir)\system32\mstscax.dll" -Wait -NoNewWindow
+    Write-Host "Using $FilePath"
 
-# Modify MSTSCLib.dll to fix an issue with SendKeys (See: https://social.msdn.microsoft.com/Forums/windowsdesktop/en-US/9095625c-4361-4e0b-bfcf-be15550b60a8/imsrdpclientnonscriptablesendkeys?forum=windowsgeneraldevelopmentissues&prof=required)
-Write-Host "Modify MSTSCLib.dll..."
-Write-Host "Using ildasm.exe from: $IldasmPath"
+    $Process = Start-Process -FilePath $FilePath -ArgumentList $ArgumentList -WorkingDirectory $TempPath -Wait -NoNewWindow -PassThru
 
-$MSTSCLibDLLPath = "$OutPath\MSTSCLib.dll"
-$MSTSCLibILPath = "$OutPath\MSTSCLib.il"
+    if ($Process.ExitCode -ne 0) {
+        throw "$FilePath failed with exit code $($Process.ExitCode)."
+    }
+}
 
-Start-Process -FilePath $IldasmPath -ArgumentList """$MSTSCLibDLLPath"" /out=""$MSTSCLibILPath""" -Wait -NoNewWindow
+# Replace text in the IL code, sending keys to a session fails at runtime without it
+function Edit-IL {
+    param(
+        [String]$Path,
+        [String]$Old,
+        [String]$New
+    )
 
-Write-Host "Replace ""[in] bool& pbArrayKeyUp"" with ""[in] bool[] marshal([+0]) pbArrayKeyUp"""
-(Get-Content -Path $MSTSCLibILPath).Replace("[in] bool& pbArrayKeyUp", "[in] bool[] marshal([+0]) pbArrayKeyUp") | Set-Content -Path $MSTSCLibILPath
+    Write-Host "Replace ""$Old"" with ""$New"""
 
-Write-Host "Replace ""[in] int32& plKeyData"" with ""[in] int32[] marshal([+0]) plKeyData"""
-(Get-Content -Path $MSTSCLibILPath).Replace("[in] int32& plKeyData", "[in] int32[] marshal([+0]) plKeyData") | Set-Content -Path $MSTSCLibILPath
+    $Content = Get-Content -Path $Path
 
-Start-Process -FilePath $IlasmPath -ArgumentList "/dll ""$MSTSCLibILPath"" /output:""$MSTSCLibDllPath""" -Wait -NoNewWindow
+    if (-not($Content | Select-String -SimpleMatch -Pattern $Old -Quiet)) {
+        throw "Could not find ""$Old"" in $Path."
+    }
 
-Write-Host "Remove temporary files..."
-Remove-Item -Path "$MSTSCLibILPath"
-Remove-Item -Path "$OutPath\MSTSCLib.res"
+    $Content.Replace($Old, $New) | Set-Content -Path $Path
+}
+
+# Create the files in a temporary folder and copy them at the end. Otherwise the next build would use the files of a
+# run that failed.
+$TempPath = Join-Path -Path ([System.IO.Path]::GetTempPath()) -ChildPath "NETworkManager_MSTSCLib_$([Guid]::NewGuid())"
+
+try {
+    $ErrorActionPreference = "Stop"
+
+    New-Item -ItemType Directory -Path $TempPath | Out-Null
+
+    # Create MSTSCLib.dll and AxMSTSCLib.dll
+    Write-Host "Build MSTSCLib.dll and AxMSTSCLib.dll..."
+    Invoke-Tool -FilePath $AximpPath -ArgumentList "$($Env:windir)\system32\mstscax.dll"
+
+    # Modify MSTSCLib.dll to fix an issue with SendKeys (See: https://social.msdn.microsoft.com/Forums/windowsdesktop/en-US/9095625c-4361-4e0b-bfcf-be15550b60a8/imsrdpclientnonscriptablesendkeys?forum=windowsgeneraldevelopmentissues&prof=required)
+    Write-Host "Modify MSTSCLib.dll..."
+
+    $MSTSCLibDLLPath = "$TempPath\MSTSCLib.dll"
+    $MSTSCLibILPath = "$TempPath\MSTSCLib.il"
+
+    Invoke-Tool -FilePath $IldasmPath -ArgumentList """$MSTSCLibDLLPath"" /out=""$MSTSCLibILPath"""
+
+    Edit-IL -Path $MSTSCLibILPath -Old "[in] bool& pbArrayKeyUp" -New "[in] bool[] marshal([+0]) pbArrayKeyUp"
+    Edit-IL -Path $MSTSCLibILPath -Old "[in] int32& plKeyData" -New "[in] int32[] marshal([+0]) plKeyData"
+
+    Invoke-Tool -FilePath $IlasmPath -ArgumentList "/dll ""$MSTSCLibILPath"" /output:""$MSTSCLibDLLPath"""
+
+    Write-Host "Copy MSTSCLib.dll and AxMSTSCLib.dll to: $OutPath"
+    Copy-Item -Path "$TempPath\MSTSCLib.dll", "$TempPath\AxMSTSCLib.dll" -Destination $OutPath
+}
+catch {
+    Write-Host "error : Could not create MSTSCLib.dll and AxMSTSCLib.dll: $($_.Exception.Message)"
+    exit 1
+}
+finally {
+    Remove-Item -Path $TempPath -Recurse -Force -ErrorAction SilentlyContinue
+}
