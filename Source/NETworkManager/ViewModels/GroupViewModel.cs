@@ -1694,6 +1694,36 @@ public class GroupViewModel : ViewModelBase
 
     #endregion
 
+    #region Wake on LAN
+
+    public bool WakeOnLAN_OverrideBroadcast
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public string WakeOnLAN_Broadcast
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    #endregion
+
     #region SNMP
 
     public bool SNMP_OverrideOIDAndMode
@@ -1939,6 +1969,10 @@ public class GroupViewModel : ViewModelBase
         SNMP_Credentials = new SNMPCredentialsViewModel(groupInfo.SNMP_OverrideVersionAndAuth, groupInfo.SNMP_Version,
             groupInfo.SNMP_Community, groupInfo.SNMP_Security, groupInfo.SNMP_Username, groupInfo.SNMP_AuthenticationProvider,
             groupInfo.SNMP_Auth, groupInfo.SNMP_PrivacyProvider, groupInfo.SNMP_Priv, IsProfileFileEncrypted);
+
+        // Wake on LAN
+        WakeOnLAN_OverrideBroadcast = groupInfo.WakeOnLAN_OverrideBroadcast;
+        WakeOnLAN_Broadcast = groupInfo.WakeOnLAN_Broadcast;
 
         _isLoading = false;
     }

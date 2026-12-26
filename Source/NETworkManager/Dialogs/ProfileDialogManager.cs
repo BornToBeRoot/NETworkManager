@@ -299,6 +299,7 @@ public static class ProfileDialogManager
             // Wake on LAN
             WakeOnLAN_Enabled = instance.WakeOnLAN_Enabled,
             WakeOnLAN_MACAddress = instance.WakeOnLAN_MACAddress?.Trim(),
+            WakeOnLAN_OverrideBroadcast = instance.WakeOnLAN_OverrideBroadcast,
             WakeOnLAN_Broadcast = instance.WakeOnLAN_Broadcast?.Trim(),
 
             // RDAP
@@ -534,7 +535,11 @@ public static class ProfileDialogManager
             SNMP_AuthenticationProvider = instance.SNMP_Credentials.AuthenticationProvider,
             SNMP_Auth = instance.SNMP_Credentials.AuthToSave,
             SNMP_PrivacyProvider = instance.SNMP_Credentials.PrivacyProvider,
-            SNMP_Priv = instance.SNMP_Credentials.PrivToSave
+            SNMP_Priv = instance.SNMP_Credentials.PrivToSave,
+
+            // Wake on LAN
+            WakeOnLAN_OverrideBroadcast = instance.WakeOnLAN_OverrideBroadcast,
+            WakeOnLAN_Broadcast = instance.WakeOnLAN_Broadcast?.Trim()
         };
     }
 

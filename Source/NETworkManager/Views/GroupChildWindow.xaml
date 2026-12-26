@@ -443,6 +443,29 @@
                                     </Rectangle.Style>
                                 </Rectangle>
                             </DataTemplate>
+                            <DataTemplate x:Key="PageErrorTemplate.WakeOnLAN">
+                                <Rectangle>
+                                    <Rectangle.Style>
+                                        <Style TargetType="{x:Type Rectangle}" BasedOn="{StaticResource PageErrorRectangle}">
+                                            <Style.Triggers>
+                                                <MultiDataTrigger>
+                                                    <MultiDataTrigger.Conditions>
+                                                        <Condition
+                                                            Binding="{Binding Data.WakeOnLAN_OverrideBroadcast, Source={StaticResource BindingProxy}}"
+                                                            Value="True" />
+                                                        <Condition
+                                                            Binding="{Binding ElementName=TextBoxWakeOnLANBroadcast, Path=(Validation.HasError)}"
+                                                            Value="True" />
+                                                    </MultiDataTrigger.Conditions>
+                                                    <MultiDataTrigger.Setters>
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                    </MultiDataTrigger.Setters>
+                                                </MultiDataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Rectangle.Style>
+                                </Rectangle>
+                            </DataTemplate>
                         </ListBox.Resources>
                         <ListBox.ItemTemplate>
                             <DataTemplate>
@@ -539,6 +562,9 @@
                                                     </DataTrigger>
                                                     <DataTrigger Binding="{Binding (profileViews:GroupViewInfo.Name)}" Value="{x:Static profiles:GroupViewName.SNMP}">
                                                         <Setter Property="ContentTemplate" Value="{StaticResource PageErrorTemplate.SNMP}" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding (profileViews:GroupViewInfo.Name)}" Value="{x:Static profiles:GroupViewName.WakeOnLAN}">
+                                                        <Setter Property="ContentTemplate" Value="{StaticResource PageErrorTemplate.WakeOnLAN}" />
                                                     </DataTrigger>
                                                 </Style.Triggers>
                                             </Style>
@@ -2132,6 +2158,52 @@
                         </StackPanel>
                     </ScrollViewer>
                 </TabItem>
+                <TabItem Header="{x:Static localization:Strings.WakeOnLAN}" Tag="{x:Static profiles:GroupViewName.WakeOnLAN}">
+                    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Margin="0,0,0,20">
+                            <Grid>
+                                <Grid.Resources>
+                                    <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource CenterTextBlock}" />
+                                    <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource DefaultTextBox}" />
+                                </Grid.Resources>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="10" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="10" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1*" />
+                                    <ColumnDefinition Width="10" />
+                                    <ColumnDefinition Width="1*" />
+                                    <ColumnDefinition Width="34" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="4"
+                                           Text="{x:Static localization:Strings.OverrideDefaultSettings}"
+                                           Style="{StaticResource HeaderTextBlock}" Margin="0" />
+                                <Separator Grid.Column="0" Grid.Row="2" Grid.ColumnSpan="4"
+                                           Background="{DynamicResource Brushes.Surface.Border}" Margin="0,0,0,10" />
+                                <CheckBox Grid.Column="0" Grid.Row="4" Content="{x:Static localization:Strings.Broadcast}"
+                                          IsChecked="{Binding WakeOnLAN_OverrideBroadcast}"
+                                          Style="{StaticResource DefaultCheckBox}" />
+                                <TextBox x:Name="TextBoxWakeOnLANBroadcast" Grid.Column="2" Grid.Row="4"
+                                         IsEnabled="{Binding WakeOnLAN_OverrideBroadcast}"
+                                         mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleIPv4Broadcast}" FontFamily="{StaticResource Fonts.Family.Mono}">
+                                    <TextBox.Text>
+                                        <Binding Path="WakeOnLAN_Broadcast" Mode="TwoWay"
+                                                 UpdateSourceTrigger="PropertyChanged">
+                                            <Binding.ValidationRules>
+                                                <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
+                                                <validators:IPv4AddressValidator ValidatesOnTargetUpdated="True" />
+                                            </Binding.ValidationRules>
+                                        </Binding>
+                                    </TextBox.Text>
+                                </TextBox>
+                            </Grid>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
             </TabControl>
         </Grid>
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
@@ -2357,6 +2429,18 @@
                             <MultiDataTrigger>
                                 <MultiDataTrigger.Conditions>
                                     <Condition Binding="{Binding SNMP_Credentials.HasError}" Value="True" />
+                                </MultiDataTrigger.Conditions>
+                                <MultiDataTrigger.Setters>
+                                    <Setter Property="IsEnabled" Value="False" />
+                                </MultiDataTrigger.Setters>
+                            </MultiDataTrigger>
+                            <!-- Wake on LAN -->
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding WakeOnLAN_OverrideBroadcast}" Value="True" />
+                                    <Condition
+                                        Binding="{Binding ElementName=TextBoxWakeOnLANBroadcast, Path=(Validation.HasError)}"
+                                        Value="True" />
                                 </MultiDataTrigger.Conditions>
                                 <MultiDataTrigger.Setters>
                                     <Setter Property="IsEnabled" Value="False" />

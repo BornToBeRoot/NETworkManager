@@ -215,13 +215,14 @@ public class WakeOnLANViewModel : ProfileHostViewModelBase
     #region Methods
 
     /// <summary>
-    ///     Fills in the MAC address and broadcast address of the profile and sends the magic packet.
+    ///     Fills in the MAC address and broadcast address of the profile (or its group) and sends the magic packet.
     /// </summary>
     /// <param name="profile">Profile to wake up.</param>
     /// <param name="start">Sends the magic packet. If false, the values are only filled in.</param>
     public void WakeUp(ProfileInfo profile, bool start = true)
     {
-        WakeUp(profile.WakeOnLAN_MACAddress, profile.WakeOnLAN_Broadcast ?? string.Empty, start);
+        WakeUp(profile.WakeOnLAN_MACAddress,
+            NETworkManager.Profiles.Application.WakeOnLAN.GetBroadcast(profile), start);
     }
 
     /// <summary>
