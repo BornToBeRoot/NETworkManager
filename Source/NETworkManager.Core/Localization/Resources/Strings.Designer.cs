@@ -12328,6 +12328,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The server denied the connection..
+        /// </summary>
+        public static string RemoteDesktopDisconnectReason_ConnectionDenied {
+            get {
+                return ResourceManager.GetString("RemoteDesktopDisconnectReason_ConnectionDenied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Connection timed out..
         /// </summary>
         public static string RemoteDesktopDisconnectReason_ConnectionTimedOut {
@@ -12387,6 +12396,24 @@ namespace NETworkManager.Localization.Resources {
         public static string RemoteDesktopDisconnectReason_HostNotFound {
             get {
                 return ResourceManager.GetString("RemoteDesktopDisconnectReason_HostNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The session was ended because the idle time limit was reached..
+        /// </summary>
+        public static string RemoteDesktopDisconnectReason_IdleTimeout {
+            get {
+                return ResourceManager.GetString("RemoteDesktopDisconnectReason_IdleTimeout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The user is not allowed to log on through Remote Desktop..
+        /// </summary>
+        public static string RemoteDesktopDisconnectReason_InsufficientPrivileges {
+            get {
+                return ResourceManager.GetString("RemoteDesktopDisconnectReason_InsufficientPrivileges", resourceCulture);
             }
         }
         
@@ -12463,6 +12490,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The connection was refused because of a problem with the Remote Desktop licenses (code {0})..
+        /// </summary>
+        public static string RemoteDesktopDisconnectReason_LicenseErrorX {
+            get {
+                return ResourceManager.GetString("RemoteDesktopDisconnectReason_LicenseErrorX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to License negotiation failed..
         /// </summary>
         public static string RemoteDesktopDisconnectReason_LicensingFailed {
@@ -12486,6 +12522,15 @@ namespace NETworkManager.Localization.Resources {
         public static string RemoteDesktopDisconnectReason_LocalNotError {
             get {
                 return ResourceManager.GetString("RemoteDesktopDisconnectReason_LocalNotError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The session was ended because the logon time limit was reached..
+        /// </summary>
+        public static string RemoteDesktopDisconnectReason_LogonTimeout {
+            get {
+                return ResourceManager.GetString("RemoteDesktopDisconnectReason_LogonTimeout", resourceCulture);
             }
         }
         
@@ -12540,6 +12585,15 @@ namespace NETworkManager.Localization.Resources {
         public static string RemoteDesktopDisconnectReason_RemoteByUser {
             get {
                 return ResourceManager.GetString("RemoteDesktopDisconnectReason_RemoteByUser", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The session was taken over by another connection..
+        /// </summary>
+        public static string RemoteDesktopDisconnectReason_ReplacedByOtherConnection {
+            get {
+                return ResourceManager.GetString("RemoteDesktopDisconnectReason_ReplacedByOtherConnection", resourceCulture);
             }
         }
         

@@ -13,11 +13,22 @@ public static class RemoteDesktopDisconnectReason
     ///     Get the localized text of a disconnect code.
     /// </summary>
     /// <param name="code">Disconnect code of the RDP client.</param>
+    /// <param name="extendedCode">Extended disconnect code of the RDP client: why the server ended the session.</param>
     /// <returns>Localized text.</returns>
-    public static string GetText(int code)
+    public static string GetText(int code, int extendedCode = 0)
     {
         return code switch
         {
+            // Disconnected by the server
+            // Docs: https://learn.microsoft.com/en-us/windows/win32/termserv/extendeddisconnectreasoncode
+            3 when extendedCode is 3 => Strings.RemoteDesktopDisconnectReason_IdleTimeout,
+            3 when extendedCode is 4 => Strings.RemoteDesktopDisconnectReason_LogonTimeout,
+            3 when extendedCode is 5 => Strings.RemoteDesktopDisconnectReason_ReplacedByOtherConnection,
+            3 when extendedCode is 7 or 8 => Strings.RemoteDesktopDisconnectReason_ConnectionDenied,
+            3 when extendedCode is 9 => Strings.RemoteDesktopDisconnectReason_InsufficientPrivileges,
+            3 when extendedCode is 10 => Strings.RemoteDesktopDisconnectReason_SslErrFreshCredRequiredByServer,
+            3 when extendedCode is >= 256 and <= 267 => string.Format(
+                Strings.RemoteDesktopDisconnectReason_LicenseErrorX, extendedCode),
             0 => Strings.RemoteDesktopDisconnectReason_NoInfo,
             1 => Strings.RemoteDesktopDisconnectReason_LocalNotError,
             2 => Strings.RemoteDesktopDisconnectReason_RemoteByUser,
@@ -105,13 +116,21 @@ public static class RemoteDesktopDisconnectReason
 
     /// <summary>
     ///     Checks if the session ended because of an error. Codes 1 to 3 are documented as "not an error code":
-    ///     disconnected locally, by the user in the session or by the server.
+    ///     disconnected locally, by the user in the session or by the server. The server also uses 3 if it refuses the
+    ///     connection, the extended code is the reason then.
     ///     Docs: https://learn.microsoft.com/en-us/windows/win32/termserv/imstscaxevents-ondisconnected
     /// </summary>
     /// <param name="code">Disconnect code of the RDP client.</param>
+    /// <param name="extendedCode">Extended disconnect code of the RDP client.</param>
     /// <returns>True if the session ended because of an error.</returns>
-    public static bool IsError(int code)
+    public static bool IsError(int code, int extendedCode = 0)
     {
-        return code is not (1 or 2 or 3);
+        return code switch
+        {
+            1 or 2 => false,
+            // No information, disconnect / logoff (by an administrator or the user), time limits, replaced
+            3 => extendedCode is not ((>= 0 and <= 5) or 11 or 12),
+            _ => true
+        };
     }
 }

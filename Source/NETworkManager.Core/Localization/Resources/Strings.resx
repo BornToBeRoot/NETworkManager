@@ -5914,4 +5914,22 @@ With "Use the current view size as the screen size", the size is only set when c
   <data name="RemoteDesktopDisconnectReason_NLARequired" xml:space="preserve">
     <value>The remote computer requires Network Level Authentication (NLA). Enable "Credential Security Support Provider" (CredSSP) in the profile, group or settings.</value>
   </data>
+  <data name="RemoteDesktopDisconnectReason_ConnectionDenied" xml:space="preserve">
+    <value>The server denied the connection.</value>
+  </data>
+  <data name="RemoteDesktopDisconnectReason_IdleTimeout" xml:space="preserve">
+    <value>The session was ended because the idle time limit was reached.</value>
+  </data>
+  <data name="RemoteDesktopDisconnectReason_InsufficientPrivileges" xml:space="preserve">
+    <value>The user is not allowed to log on through Remote Desktop.</value>
+  </data>
+  <data name="RemoteDesktopDisconnectReason_LicenseErrorX" xml:space="preserve">
+    <value>The connection was refused because of a problem with the Remote Desktop licenses (code {0}).</value>
+  </data>
+  <data name="RemoteDesktopDisconnectReason_LogonTimeout" xml:space="preserve">
+    <value>The session was ended because the logon time limit was reached.</value>
+  </data>
+  <data name="RemoteDesktopDisconnectReason_ReplacedByOtherConnection" xml:space="preserve">
+    <value>The session was taken over by another connection.</value>
+  </data>
 </root>

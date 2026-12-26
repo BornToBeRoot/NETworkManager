@@ -256,7 +256,7 @@ Release date: **xx.xx.2026**
 - The gateway logon method **Allow me to select later** is used. Before, another method was selected.
 - **Adjust screen automatically** reacts to every change of the size, e.g. a double click on the title bar, the profile panel, a tab in the background or while connecting.
 - The scaling of the session is correct at 175 % and more than 200 %, and if the window is moved to another monitor while connecting or disconnected.
-- Invalid screen sizes and hosts (e.g. `server:3389:99`) are shown as invalid, and connection errors are shown in the tab.
+- Invalid screen sizes and hosts (e.g. `server:3389:99`) are shown as invalid, and connection errors are shown in the tab, also why the server refused or ended a session (e.g. missing permission or license).
 - `Enter` outside of the tab (e.g. in the profile search) no longer reconnects a disconnected session, and a view only session no longer takes the focus when it is connected.
 - Usernames with a space (e.g. `John Doe`) can be used.
 - IPv6 addresses can be used in the connect dialog, **Connect as...** and the run command.

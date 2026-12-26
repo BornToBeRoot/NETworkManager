@@ -35,4 +35,31 @@ public class RemoteDesktopDisconnectReasonTests
     {
         Assert.Equal(expected, RemoteDesktopDisconnectReason.IsError(code));
     }
+
+    [Theory]
+    [InlineData(0, false)]
+    [InlineData(2, false)]
+    [InlineData(5, false)]
+    [InlineData(7, true)]
+    [InlineData(9, true)]
+    [InlineData(12, false)]
+    [InlineData(258, true)]
+    [InlineData(4096, true)]
+    public void IsError_DisconnectedByServer(int extendedCode, bool expected)
+    {
+        Assert.Equal(expected, RemoteDesktopDisconnectReason.IsError(3, extendedCode));
+    }
+
+    [Fact]
+    public void GetText_DisconnectedByServer()
+    {
+        Assert.Equal(Strings.RemoteDesktopDisconnectReason_ByServer, RemoteDesktopDisconnectReason.GetText(3, 12));
+        Assert.Equal(Strings.RemoteDesktopDisconnectReason_InsufficientPrivileges,
+            RemoteDesktopDisconnectReason.GetText(3, 9));
+        Assert.Contains("258", RemoteDesktopDisconnectReason.GetText(3, 258));
+
+        // Only used if the server ended the session
+        Assert.Equal(Strings.RemoteDesktopDisconnectReason_ConnectionTimedOut,
+            RemoteDesktopDisconnectReason.GetText(264, 9));
+    }
 }
