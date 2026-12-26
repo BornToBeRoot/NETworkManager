@@ -186,8 +186,24 @@
                 <!-- Shown without tabs in the main window (sessions in dragged-out windows don't count) -->
                 <StackPanel x:Name="StartPage" Grid.Column="0" Grid.Row="0" VerticalAlignment="Center">
                     <icons:EmptyStateMessage Icon="Monitor" Text="{x:Static localization:Strings.NoOpenConnections}" />
-                    <Button Content="{x:Static localization:Strings.NewConnectionDots}" Command="{Binding ConnectCommand}"
-                            Style="{StaticResource HighlightedButton}" HorizontalAlignment="Center" Margin="0,20,0,0" />
+                    <Button Command="{Binding ConnectCommand}"
+                            Style="{StaticResource ImageWithTextButton}" HorizontalAlignment="Center" Margin="0,10,0,0">
+                        <Button.Content>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Rectangle Style="{StaticResource ButtonWithImageRectangle}">
+                                    <Rectangle.OpacityMask>
+                                        <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Plus}" />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                                <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.NewConnectionDots}"
+                                           Style="{StaticResource ButtonWithImageTextBlock}" />
+                            </Grid>
+                        </Button.Content>
+                    </Button>
                 </StackPanel>
             </Grid>
         </Border>

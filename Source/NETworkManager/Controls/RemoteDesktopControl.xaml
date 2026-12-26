@@ -47,8 +47,24 @@
                            Style="{StaticResource MessageTextBlock}" />
                 <TextBlock Text="{Binding Host}" FontFamily="{StaticResource Fonts.Family.Mono}"
                            Style="{StaticResource CenterTextBlock}" HorizontalAlignment="Center" Margin="0,10,0,0" />
-                <Button Content="{x:Static localization:Strings.Cancel}" Command="{Binding DisconnectCommand}"
-                        Style="{StaticResource DefaultButton}" HorizontalAlignment="Center" Margin="0,20,0,0" />
+                <Button Command="{Binding DisconnectCommand}"
+                        Style="{StaticResource ImageWithTextButton}" HorizontalAlignment="Center" Margin="0,10,0,0">
+                    <Button.Content>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Rectangle Style="{StaticResource ButtonWithImageRectangle}">
+                                <Rectangle.OpacityMask>
+                                    <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=X}" />
+                                </Rectangle.OpacityMask>
+                            </Rectangle>
+                            <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.Cancel}"
+                                       Style="{StaticResource ButtonWithImageTextBlock}" />
+                        </Grid>
+                    </Button.Content>
+                </Button>
             </StackPanel>
             <StackPanel Visibility="{Binding IsConnecting, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}">
                 <icons:EmptyStateMessage Icon="Unplug" Text="{x:Static localization:Strings.Disconnected}" />
@@ -57,9 +73,24 @@
                 <icons:StatusMessageText Text="{Binding DisconnectReason}" Level="{Binding DisconnectReasonLevel}"
                                          HorizontalAlignment="Center" MaxWidth="600" Margin="0,10,0,0" />
                 <!-- Not IsDefault: it would apply to the whole window, e.g. Enter in the profile search -->
-                <Button x:Name="ButtonReconnect" Content="{x:Static localization:Strings.Reconnect}"
-                        Command="{Binding ReconnectCommand}"
-                        Style="{StaticResource HighlightedButton}" HorizontalAlignment="Center" Margin="0,20,0,0" />
+                <Button x:Name="ButtonReconnect" Command="{Binding ReconnectCommand}"
+                        Style="{StaticResource ImageWithTextButton}" HorizontalAlignment="Center" Margin="0,10,0,0">
+                    <Button.Content>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Rectangle Style="{StaticResource ButtonWithImageRectangle}">
+                                <Rectangle.OpacityMask>
+                                    <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=RotateCcw}" />
+                                </Rectangle.OpacityMask>
+                            </Rectangle>
+                            <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.Reconnect}"
+                                       Style="{StaticResource ButtonWithImageTextBlock}" />
+                        </Grid>
+                    </Button.Content>
+                </Button>
             </StackPanel>
         </Grid>
     </Grid>
