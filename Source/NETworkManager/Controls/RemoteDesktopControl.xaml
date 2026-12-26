@@ -23,7 +23,7 @@
              visible above it) -->
         <internalControls:EmbeddedWindowDragPresenter ApplicationName="RemoteDesktop"
                                            IsDragging="{Binding Source={x:Static settings:ConfigurationManager.Current}, Path=IsRemoteDesktopWindowDragging}">
-            <WindowsFormsHost MaxWidth="{Binding WindowsFormsHostMaxWidth, Mode=OneWay}"
+            <WindowsFormsHost x:Name="RdpHost" MaxWidth="{Binding WindowsFormsHostMaxWidth, Mode=OneWay}"
                               MaxHeight="{Binding WindowsFormsHostMaxHeight, Mode=OneWay}"
                               Background="{DynamicResource ResourceKey=MahApps.Brushes.Window.Background}"                          
                               DpiChanged="WindowsFormsHost_DpiChanged">            

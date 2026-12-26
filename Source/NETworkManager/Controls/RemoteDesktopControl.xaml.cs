@@ -127,12 +127,12 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
     private void UserControl_Loaded(object sender, RoutedEventArgs e)
     {
         // Connect after the control is drawn and only on the first init
-        if (_initialized)
+        if (_initialized || _closed)
             return;
 
-        Connect();
-
         _initialized = true;
+
+        Connect();
     }
 
     private void Dispatcher_ShutdownStarted(object sender, EventArgs e)
@@ -338,10 +338,7 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
 
     private void Reconnect()
     {
-        if (IsConnecting)
-            return;
-
-        if (IsConnected)
+        if (_closed || IsConnecting || IsConnected)
             return;
 
         IsConnecting = true;
@@ -358,7 +355,7 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
 
     public void FullScreen()
     {
-        if (!IsConnected)
+        if (_closed || !IsConnected)
             return;
 
         RdpClient.FullScreen = true;
@@ -369,6 +366,9 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
         try
         {
             // Check preconditions
+            if (_closed)
+                return;
+
             if (IsConnecting)
             {
                 Log.Debug("AdjustScreen - RDP session is connecting... We can't adjust the screen, yet.");
@@ -383,6 +383,10 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
 
             // Wait for the control to be drawn (if window is resized or the DPI changes)
             await Task.Delay(250);
+
+            // The session was disconnected or the tab was closed in the meantime
+            if (_closed || !IsConnected)
+                return;
 
             var desktopSize = GetDesktopSize();
 
@@ -500,7 +504,7 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
     /// <param name="keystroke">Keystroke to send.</param>
     public void SendKey(Keystroke keystroke)
     {
-        if (!IsConnected)
+        if (_closed || !IsConnected)
             return;
 
         var ocx = (IMsRdpClientNonScriptable)RdpClient.GetOcx();
@@ -527,6 +531,9 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
     /// <param name="viewOnly">Whether view-only mode should be enabled.</param>
     public void SetViewOnly(bool viewOnly)
     {
+        if (_closed)
+            return;
+
         IsViewOnly = viewOnly;
 
         ApplyViewOnly();
@@ -565,7 +572,7 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
     /// </summary>
     private void Disconnect()
     {
-        if (!IsConnected)
+        if (_closed || !IsConnected)
             return;
 
         RdpClient.Disconnect();
@@ -582,12 +589,28 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
 
         _closed = true;
 
-        // Detach the app-lifetime handler so this transient tab control can be collected
-        // after the tab is closed (the RDP session is released by Disconnect()).
+        // Detach the events, nothing may touch the released client
         Dispatcher.ShutdownStarted -= Dispatcher_ShutdownStarted;
+        RdpHost.DpiChanged -= WindowsFormsHost_DpiChanged;
+        RdpClient.OnConnected -= RdpClient_OnConnected;
+        RdpClient.OnDisconnected -= RdpClient_OnDisconnected;
 
-        // Disconnect the session
-        Disconnect();
+        // Disconnect the session, also while it is connecting (otherwise it could log on without a tab)
+        try
+        {
+            if (IsConnected || IsConnecting)
+                RdpClient.Disconnect();
+        }
+        catch (Exception ex)
+        {
+            Log.Warn("Could not disconnect the RDP session!", ex);
+        }
+
+        IsConnected = false;
+        IsConnecting = false;
+
+        // Release the RDP client (and its memory)
+        WindowsFormsHostHelper.Release(RdpHost);
 
         ConfigurationManager.Current.RemoteDesktopTabCount--;
     }
