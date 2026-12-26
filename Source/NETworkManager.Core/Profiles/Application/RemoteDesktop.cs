@@ -133,7 +133,6 @@ public static class RemoteDesktop
             info.DesktopHeight = profile.RemoteDesktop_UseCustomScreenSize
                 ? profile.RemoteDesktop_CustomScreenHeight
                 : profile.RemoteDesktop_ScreenHeight;
-            info.ColorDepth = profile.RemoteDesktop_ColorDepth;
         }
         else if (group.RemoteDesktop_OverrideDisplay)
         {
@@ -145,8 +144,12 @@ public static class RemoteDesktop
             info.DesktopHeight = group.RemoteDesktop_UseCustomScreenSize
                 ? group.RemoteDesktop_CustomScreenHeight
                 : group.RemoteDesktop_ScreenHeight;
-            info.ColorDepth = group.RemoteDesktop_ColorDepth;
         }
+
+        if (profile.RemoteDesktop_OverrideColorDepth)
+            info.ColorDepth = profile.RemoteDesktop_ColorDepth;
+        else if (group.RemoteDesktop_OverrideColorDepth)
+            info.ColorDepth = group.RemoteDesktop_ColorDepth;
 
         // View only
         if (profile.RemoteDesktop_OverrideViewOnly)

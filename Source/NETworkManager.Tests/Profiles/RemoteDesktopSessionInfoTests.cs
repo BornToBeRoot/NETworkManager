@@ -26,6 +26,7 @@ public class RemoteDesktopSessionInfoTests
         { "OverrideDisplay", "UseCurrentViewSize", "UseCurrentViewSize", true, true },
         { "OverrideDisplay", "ScreenWidth", "DesktopWidth", 1024, 1366 },
         { "OverrideDisplay", "ScreenHeight", "DesktopHeight", 700, 900 },
+        { "OverrideColorDepth", "ColorDepth", "ColorDepth", 16, 24 },
         { "OverrideViewOnly", "ViewOnly", "ViewOnly", true, true },
         { "OverrideCredSspSupport", "EnableCredSspSupport", "EnableCredSspSupport", true, true },
         { "OverrideAuthenticationLevel", "AuthenticationLevel", "AuthenticationLevel", 1u, 3u },
