@@ -7,12 +7,12 @@ public static class WakeOnLAN
 {
     public static void Send(WakeOnLANInfo info)
     {
-        using (var udpClient = new UdpClient())
-        {
-            udpClient.Connect(info.Broadcast, info.Port);
+        // Broadcast has to be enabled explicitly, .NET only does it for 255.255.255.255
+        using var udpClient = new UdpClient();
 
-            udpClient.Send(info.MagicPacket, info.MagicPacket.Length);
-        }
+        udpClient.EnableBroadcast = true;
+        udpClient.Connect(info.Broadcast, info.Port);
+        udpClient.Send(info.MagicPacket, info.MagicPacket.Length);
     }
 
     public static byte[] CreateMagicPacket(byte[] mac)
