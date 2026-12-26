@@ -142,20 +142,31 @@ public class WakeOnLANViewModel : ProfileHostViewModelBase
     /// Gets or sets the currently selected profile. Pre-fills <see cref="MACAddress"/>/<see cref="Broadcast"/>
     /// from the profile. If it is selected because the profile list is rebuilt (e.g. by a search, after a profile was
     /// edited or when the view is shown again), only if the input still has the values of the previous profile:
-    /// values that were typed or come from another tool are not overwritten.
+    /// values that were typed or come from another tool are not overwritten and no profile is selected.
     /// </summary>
     public override ProfileInfo SelectedProfile
     {
         get => base.SelectedProfile;
         set
         {
+            // Keep the input: select no profile, so the list doesn't highlight a computer that isn't filled in (and a
+            // click on it fills it in)
+            if (value != null && IsProfileSelectedByCode &&
+                !IsInput(_selectedProfileInput.MACAddress, _selectedProfileInput.Broadcast))
+            {
+                base.SelectedProfile = null;
+
+                // Also if it was null before: the ListBox may have selected the profile on its own
+                OnPropertyChanged();
+                return;
+            }
+
             if (value == base.SelectedProfile)
                 return;
 
             base.SelectedProfile = value;
 
-            if (value != null && (!IsProfileSelectedByCode ||
-                                  IsInput(_selectedProfileInput.MACAddress, _selectedProfileInput.Broadcast)))
+            if (value != null)
                 FillInSelectedProfile();
         }
     }
@@ -328,6 +339,9 @@ public class WakeOnLANViewModel : ProfileHostViewModelBase
         IsStatusMessageDisplayed = true;
 
         IsRunning = false;
+
+        // Enable the button again (not triggered by an input of the user)
+        CommandManager.InvalidateRequerySuggested();
     }
 
     /// <summary>
