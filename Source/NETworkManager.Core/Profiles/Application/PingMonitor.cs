@@ -17,7 +17,7 @@ public static class PingMonitor
     /// <returns>Protocol, null if not overridden.</returns>
     public static HostMonitorMethod? GetMethod(ProfileInfo profile)
     {
-        return GetMethod(profile, FindGroup(profile));
+        return GetMethod(profile, ProfileManager.FindGroup(profile));
     }
 
     /// <summary>
@@ -46,7 +46,7 @@ public static class PingMonitor
     /// <returns>Port input, null if not overridden (or the port profile is not found and no port was saved).</returns>
     public static string GetPort(ProfileInfo profile, out bool portProfileNotFound)
     {
-        return GetPort(profile, FindGroup(profile), SettingsManager.Current.PingMonitor_PortProfiles,
+        return GetPort(profile, ProfileManager.FindGroup(profile), SettingsManager.Current.PingMonitor_PortProfiles,
             out portProfileNotFound);
     }
 
@@ -139,7 +139,7 @@ public static class PingMonitor
     /// <returns>Options of the profile or its group, null for the settings.</returns>
     public static HttpCheckOptions GetHttpOptionsOverride(ProfileInfo profile)
     {
-        var group = FindGroup(profile);
+        var group = ProfileManager.FindGroup(profile);
 
         return profile.PingMonitor_OverrideHttpOptions || group is { PingMonitor_OverrideHttpOptions: true }
             ? GetHttpOptions(profile, group, SettingsManager.Current)
@@ -185,7 +185,7 @@ public static class PingMonitor
     /// <returns>Check of the profile, null if not overridden.</returns>
     public static string GetCheckText(ProfileInfo profile)
     {
-        return GetCheckText(profile, FindGroup(profile), SettingsManager.Current.PingMonitor_PortProfiles);
+        return GetCheckText(profile, ProfileManager.FindGroup(profile), SettingsManager.Current.PingMonitor_PortProfiles);
     }
 
     /// <summary>
@@ -238,18 +238,5 @@ public static class PingMonitor
         return PingMonitorPortProfile.TryResolvePort(port, portProfileList, out tcpPort)
             ? $"{port} · {PingMonitorPortProfile.Format(tcpPort)}"
             : port;
-    }
-
-    /// <summary>
-    ///     Gets the group of a profile, null if it has none or it is not loaded (e.g. while the profile file is
-    ///     switched) - <see cref="ProfileManager.GetGroupByName" /> throws in these cases.
-    /// </summary>
-    /// <param name="profile">Profile.</param>
-    /// <returns>Group of the profile, null if not found.</returns>
-    private static GroupInfo FindGroup(ProfileInfo profile)
-    {
-        return string.IsNullOrWhiteSpace(profile.Group)
-            ? null
-            : ProfileManager.LoadedProfileFileData?.Groups.FirstOrDefault(x => x.Name.Equals(profile.Group));
     }
 }

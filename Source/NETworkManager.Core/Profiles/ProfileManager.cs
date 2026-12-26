@@ -1200,6 +1200,19 @@ public static class ProfileManager
     }
 
     /// <summary>
+    ///     Gets the group of a profile, null if it has none or it is not loaded (e.g. while the profile file is
+    ///     switched) - <see cref="GetGroupByName" /> throws in these cases.
+    /// </summary>
+    /// <param name="profile">Profile.</param>
+    /// <returns>Group of the profile, null if not found.</returns>
+    public static GroupInfo FindGroup(ProfileInfo profile)
+    {
+        return string.IsNullOrWhiteSpace(profile.Group)
+            ? null
+            : LoadedProfileFileData?.Groups.FirstOrDefault(x => x.Name.Equals(profile.Group));
+    }
+
+    /// <summary>
     ///     Method to get a group by name.
     /// </summary>
     /// <param name="name">Name of the group.</param>
