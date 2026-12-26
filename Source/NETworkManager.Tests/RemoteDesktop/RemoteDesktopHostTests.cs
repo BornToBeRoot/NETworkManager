@@ -13,6 +13,11 @@ public class RemoteDesktopHostTests
     [InlineData("server-01.example.com:3390", "server-01.example.com", 3390)]
     [InlineData("192.168.1.10", "192.168.1.10", null)]
     [InlineData("192.168.1.10:65535", "192.168.1.10", 65535)]
+    [InlineData("::1", "::1", null)]
+    [InlineData("fd00::10", "fd00::10", null)]
+    [InlineData("fe80::1%12", "fe80::1%12", null)]
+    [InlineData("[fd00::10]", "fd00::10", null)]
+    [InlineData("[fd00::10]:3390", "fd00::10", 3390)]
     public void TryParse_Valid(string value, string expectedHost, int? expectedPort)
     {
         Assert.True(RemoteDesktopHost.TryParse(value, out var host, out var port));
@@ -31,7 +36,14 @@ public class RemoteDesktopHostTests
     [InlineData("server-01:3389:99")]
     [InlineData("server 01")]
     [InlineData("192.168.1.256")]
-    [InlineData("fd00::10")]
+    [InlineData("server ::1")]
+    [InlineData("[fd00::10")]
+    [InlineData("fd00::10]")]
+    [InlineData("[fd00::10]:")]
+    [InlineData("[fd00::10]:65536")]
+    [InlineData("[fd00::10]3390")]
+    [InlineData("[server-01]:3389")]
+    [InlineData("[]")]
     public void TryParse_Invalid(string value)
     {
         Assert.False(RemoteDesktopHost.TryParse(value, out var host, out var port));

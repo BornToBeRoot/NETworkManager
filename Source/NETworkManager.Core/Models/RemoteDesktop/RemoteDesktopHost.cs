@@ -1,4 +1,5 @@
 ﻿using System.Globalization;
+using System.Linq;
 using System.Text.RegularExpressions;
 using NETworkManager.Utilities;
 
@@ -10,10 +11,11 @@ namespace NETworkManager.Models.RemoteDesktop;
 public static class RemoteDesktopHost
 {
     /// <summary>
-    ///     Parse a hostname or IPv4 address with an optional port.
+    ///     Parse a hostname or IP address with an optional port. An IPv6 address needs brackets if it has a port (e.g.
+    ///     "[fd00::10]:3390").
     /// </summary>
     /// <param name="value">Text to parse.</param>
-    /// <param name="host">Hostname or IPv4 address.</param>
+    /// <param name="host">Hostname or IP address (without brackets).</param>
     /// <param name="port">Port, or null if there is none.</param>
     /// <returns>True if the text is valid.</returns>
     public static bool TryParse(string value, out string host, out int? port)
@@ -21,30 +23,54 @@ public static class RemoteDesktopHost
         host = null;
         port = null;
 
-        var values = (value ?? string.Empty).Split(':');
+        value ??= string.Empty;
 
-        if (values.Length > 2 || !IsHost(values[0]))
-            return false;
-
-        if (values.Length == 2)
+        // IPv6 address without a port
+        if (IsIPv6Address(value))
         {
-            if (!Regex.IsMatch(values[1], RegexHelper.PortRegex))
-                return false;
+            host = value;
 
-            port = int.Parse(values[1], CultureInfo.InvariantCulture);
+            return true;
         }
 
-        host = values[0];
+        // The port is separated by the last colon, a host with more colons is only valid in brackets
+        var hasPort = value.Contains(':') && !value.EndsWith(']');
+        var hostPart = hasPort ? value[..value.LastIndexOf(':')] : value;
+
+        if (hostPart.StartsWith('[') && hostPart.EndsWith(']'))
+        {
+            hostPart = hostPart[1..^1];
+
+            if (!IsIPv6Address(hostPart))
+                return false;
+        }
+        else if (!RegexHelper.IPv4AddressRegex().IsMatch(hostPart) &&
+                 !RegexHelper.HostnameOrDomainRegex().IsMatch(hostPart))
+        {
+            // A hostname must contain a letter, so IPv4 addresses are checked separately
+            return false;
+        }
+
+        if (hasPort)
+        {
+            var portPart = value[(value.LastIndexOf(':') + 1)..];
+
+            if (!Regex.IsMatch(portPart, RegexHelper.PortRegex))
+                return false;
+
+            port = int.Parse(portPart, CultureInfo.InvariantCulture);
+        }
+
+        host = hostPart;
 
         return true;
     }
 
     /// <summary>
-    ///     Checks if the value is an IPv4 address or a hostname (a hostname must contain a letter, so IPv4 addresses are
-    ///     checked separately).
+    ///     Checks if the value is an IPv6 address. The regex also matches an address in a text with spaces.
     /// </summary>
-    private static bool IsHost(string value)
+    private static bool IsIPv6Address(string value)
     {
-        return RegexHelper.IPv4AddressRegex().IsMatch(value) || RegexHelper.HostnameOrDomainRegex().IsMatch(value);
+        return !value.Any(char.IsWhiteSpace) && Regex.IsMatch(value, RegexHelper.IPv6AddressRegex);
     }
 }
