@@ -262,6 +262,9 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
     {
         RdpClient.CreateControl();
 
+        var advancedSettings = RdpClient.AdvancedSettings9;
+        var transportSettings = RdpClient.TransportSettings2;
+
         // General
         RdpClient.Server = _sessionInfo.Hostname;
 
@@ -273,105 +276,105 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
             if (!string.IsNullOrEmpty(_sessionInfo.Domain))
                 RdpClient.Domain = _sessionInfo.Domain;
 
-            RdpClient.AdvancedSettings9.ClearTextPassword = SecureStringHelper.ConvertToString(_sessionInfo.Password);
+            advancedSettings.ClearTextPassword = SecureStringHelper.ConvertToString(_sessionInfo.Password);
         }
 
         // Admin (console) session
-        RdpClient.AdvancedSettings9.ConnectToAdministerServer = _sessionInfo.AdminSession;
+        advancedSettings.ConnectToAdministerServer = _sessionInfo.AdminSession;
 
         // Network
-        RdpClient.AdvancedSettings9.RDPPort = _sessionInfo.Port;
+        advancedSettings.RDPPort = _sessionInfo.Port;
 
         // Display
         RdpClient.ColorDepth = _sessionInfo.ColorDepth; // 8, 15, 16, 24
 
         // Authentication
-        RdpClient.AdvancedSettings9.AuthenticationLevel = _sessionInfo.AuthenticationLevel;
-        RdpClient.AdvancedSettings9.EnableCredSspSupport = _sessionInfo.EnableCredSspSupport;
+        advancedSettings.AuthenticationLevel = _sessionInfo.AuthenticationLevel;
+        advancedSettings.EnableCredSspSupport = _sessionInfo.EnableCredSspSupport;
 
         // Gateway server
         if (_sessionInfo.EnableGatewayServer && !string.IsNullOrEmpty(_sessionInfo.GatewayServerHostname))
         {
-            RdpClient.TransportSettings2.GatewayProfileUsageMethod = (uint)GatewayProfileUsageMethod.Explicit;
-            RdpClient.TransportSettings2.GatewayUsageMethod = (uint)(_sessionInfo.GatewayServerBypassLocalAddresses
+            transportSettings.GatewayProfileUsageMethod = (uint)GatewayProfileUsageMethod.Explicit;
+            transportSettings.GatewayUsageMethod = (uint)(_sessionInfo.GatewayServerBypassLocalAddresses
                 ? GatewayUsageMethod.Detect
                 : GatewayUsageMethod.Direct);
-            RdpClient.TransportSettings2.GatewayHostname = _sessionInfo.GatewayServerHostname;
-            RdpClient.TransportSettings2.GatewayCredsSource = (uint)_sessionInfo.GatewayServerLogonMethod;
-            RdpClient.TransportSettings2.GatewayCredSharing =
+            transportSettings.GatewayHostname = _sessionInfo.GatewayServerHostname;
+            transportSettings.GatewayCredsSource = (uint)_sessionInfo.GatewayServerLogonMethod;
+            transportSettings.GatewayCredSharing =
                 _sessionInfo.GatewayServerShareCredentialsWithRemoteComputer ? 1u : 0u;
 
             // Credentials            
             if (_sessionInfo.UseGatewayServerCredentials && Equals(_sessionInfo.GatewayServerLogonMethod,
                     GatewayUserSelectedCredsSource.Userpass))
             {
-                RdpClient.TransportSettings2.GatewayUsername = _sessionInfo.GatewayServerUsername;
+                transportSettings.GatewayUsername = _sessionInfo.GatewayServerUsername;
 
                 if (!string.IsNullOrEmpty(_sessionInfo.GatewayServerDomain))
-                    RdpClient.TransportSettings2.GatewayDomain = _sessionInfo.GatewayServerDomain;
+                    transportSettings.GatewayDomain = _sessionInfo.GatewayServerDomain;
 
-                RdpClient.TransportSettings2.GatewayPassword =
+                transportSettings.GatewayPassword =
                     SecureStringHelper.ConvertToString(_sessionInfo.GatewayServerPassword);
             }
         }
         else
         {
-            RdpClient.TransportSettings2.GatewayProfileUsageMethod = (uint)GatewayProfileUsageMethod.Default;
-            RdpClient.TransportSettings2.GatewayUsageMethod = (uint)GatewayUsageMethod.NoneDirect;
+            transportSettings.GatewayProfileUsageMethod = (uint)GatewayProfileUsageMethod.Default;
+            transportSettings.GatewayUsageMethod = (uint)GatewayUsageMethod.NoneDirect;
         }
 
         // Remote audio
-        RdpClient.AdvancedSettings9.AudioRedirectionMode = (uint)_sessionInfo.AudioRedirectionMode;
-        RdpClient.AdvancedSettings9.AudioCaptureRedirectionMode = _sessionInfo.AudioCaptureRedirectionMode == 0;
+        advancedSettings.AudioRedirectionMode = (uint)_sessionInfo.AudioRedirectionMode;
+        advancedSettings.AudioCaptureRedirectionMode = _sessionInfo.AudioCaptureRedirectionMode == 0;
 
         // Keyboard
         RdpClient.SecuredSettings3.KeyboardHookMode = (int)_sessionInfo.KeyboardHookMode;
 
         // Devices and resources
-        RdpClient.AdvancedSettings9.RedirectClipboard = _sessionInfo.RedirectClipboard;
-        RdpClient.AdvancedSettings9.RedirectDevices = _sessionInfo.RedirectDevices;
-        RdpClient.AdvancedSettings9.RedirectDrives = _sessionInfo.RedirectDrives;
-        RdpClient.AdvancedSettings9.RedirectPorts = _sessionInfo.RedirectPorts;
-        RdpClient.AdvancedSettings9.RedirectSmartCards = _sessionInfo.RedirectSmartCards;
-        RdpClient.AdvancedSettings9.RedirectPrinters = _sessionInfo.RedirectPrinters;
+        advancedSettings.RedirectClipboard = _sessionInfo.RedirectClipboard;
+        advancedSettings.RedirectDevices = _sessionInfo.RedirectDevices;
+        advancedSettings.RedirectDrives = _sessionInfo.RedirectDrives;
+        advancedSettings.RedirectPorts = _sessionInfo.RedirectPorts;
+        advancedSettings.RedirectSmartCards = _sessionInfo.RedirectSmartCards;
+        advancedSettings.RedirectPrinters = _sessionInfo.RedirectPrinters;
 
         // Performance
-        RdpClient.AdvancedSettings9.BitmapPeristence = _sessionInfo.PersistentBitmapCaching ? 1 : 0;
-        RdpClient.AdvancedSettings9.EnableAutoReconnect = _sessionInfo.ReconnectIfTheConnectionIsDropped;
+        advancedSettings.BitmapPeristence = _sessionInfo.PersistentBitmapCaching ? 1 : 0;
+        advancedSettings.EnableAutoReconnect = _sessionInfo.ReconnectIfTheConnectionIsDropped;
 
         // Experience
         if (_sessionInfo.NetworkConnectionType != 0)
         {
-            RdpClient.AdvancedSettings9.NetworkConnectionType = (uint)_sessionInfo.NetworkConnectionType;
+            advancedSettings.NetworkConnectionType = (uint)_sessionInfo.NetworkConnectionType;
 
             if (!_sessionInfo.DesktopBackground)
-                RdpClient.AdvancedSettings9.PerformanceFlags |=
+                advancedSettings.PerformanceFlags |=
                     RemoteDesktopPerformanceConstants.TS_PERF_DISABLE_WALLPAPER;
 
             if (_sessionInfo.FontSmoothing)
-                RdpClient.AdvancedSettings9.PerformanceFlags |=
+                advancedSettings.PerformanceFlags |=
                     RemoteDesktopPerformanceConstants.TS_PERF_ENABLE_FONT_SMOOTHING;
 
             if (_sessionInfo.DesktopComposition)
-                RdpClient.AdvancedSettings9.PerformanceFlags |=
+                advancedSettings.PerformanceFlags |=
                     RemoteDesktopPerformanceConstants.TS_PERF_ENABLE_DESKTOP_COMPOSITION;
 
             if (!_sessionInfo.ShowWindowContentsWhileDragging)
-                RdpClient.AdvancedSettings9.PerformanceFlags |=
+                advancedSettings.PerformanceFlags |=
                     RemoteDesktopPerformanceConstants.TS_PERF_DISABLE_FULLWINDOWDRAG;
 
             if (!_sessionInfo.MenuAndWindowAnimation)
-                RdpClient.AdvancedSettings9.PerformanceFlags |=
+                advancedSettings.PerformanceFlags |=
                     RemoteDesktopPerformanceConstants.TS_PERF_DISABLE_MENUANIMATIONS;
 
             if (!_sessionInfo.VisualStyles)
-                RdpClient.AdvancedSettings9.PerformanceFlags |=
+                advancedSettings.PerformanceFlags |=
                     RemoteDesktopPerformanceConstants.TS_PERF_DISABLE_THEMING;
         }
 
         // Static settings
-        RdpClient.AdvancedSettings9.EnableWindowsKey = 1; // Enable window key
-        RdpClient.AdvancedSettings9.allowBackgroundInput = 1; // Background input to send keystrokes like ctrl+alt+del
+        advancedSettings.EnableWindowsKey = 1; // Enable window key
+        advancedSettings.allowBackgroundInput = 1; // Background input to send keystrokes like ctrl+alt+del
     }
 
     public void FullScreen()
