@@ -3,7 +3,7 @@
 namespace NETworkManager.Models.RemoteDesktop;
 
 /// <summary>
-///     Size of a remote desktop session.
+///     Size and scaling of a remote desktop session.
 /// </summary>
 public static class RemoteDesktopDisplay
 {
@@ -29,5 +29,44 @@ public static class RemoteDesktopDisplay
         var scaledSize = Math.Floor(size * scaleFactor / 100 / 2) * 2;
 
         return (int)Math.Clamp(scaledSize, MinSize, MaxSize);
+    }
+
+    /// <summary>
+    ///     Get the DPI scale factor in percent (e.g. 150).
+    /// </summary>
+    /// <param name="pixelsPerDip">Pixels per device independent pixel (e.g. 1.5).</param>
+    /// <returns>DPI scale factor.</returns>
+    public static int GetScaleFactor(double pixelsPerDip)
+    {
+        return (int)Math.Round(pixelsPerDip * 100);
+    }
+
+    /// <summary>
+    ///     Get the scale factor of the desktop in the session. The RDP client supports 100 to 500.
+    ///     Docs:
+    ///     https://learn.microsoft.com/en-us/windows/win32/termserv/imsrdpextendedsettings-property --> DesktopScaleFactor
+    /// </summary>
+    /// <param name="scaleFactor">DPI scale factor in percent (e.g. 150).</param>
+    /// <returns>Desktop scale factor.</returns>
+    public static uint GetDesktopScaleFactor(int scaleFactor)
+    {
+        return (uint)Math.Clamp(scaleFactor, 100, 500);
+    }
+
+    /// <summary>
+    ///     Get the scale factor of the device. The RDP client only supports 100, 140 and 180.
+    ///     Docs:
+    ///     https://learn.microsoft.com/en-us/windows/win32/termserv/imsrdpextendedsettings-property --> DeviceScaleFactor
+    /// </summary>
+    /// <param name="scaleFactor">DPI scale factor in percent (e.g. 150).</param>
+    /// <returns>Device scale factor.</returns>
+    public static uint GetDeviceScaleFactor(int scaleFactor)
+    {
+        return scaleFactor switch
+        {
+            >= 200 => 180,
+            >= 125 => 140,
+            _ => 100
+        };
     }
 }

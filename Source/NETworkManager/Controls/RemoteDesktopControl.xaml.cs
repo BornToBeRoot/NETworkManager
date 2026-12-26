@@ -265,8 +265,8 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
         RdpClient.ColorDepth = _sessionInfo.ColorDepth; // 8, 15, 16, 24
 
         // Initial scaling before connecting
-        ((IMsRdpExtendedSettings)RdpClient.GetOcx()).set_Property("DesktopScaleFactor", GetDesktopScaleFactor());
-        ((IMsRdpExtendedSettings)RdpClient.GetOcx()).set_Property("DeviceScaleFactor", GetDeviceScaleFactor());
+        ((IMsRdpExtendedSettings)RdpClient.GetOcx()).set_Property("DesktopScaleFactor", RemoteDesktopDisplay.GetDesktopScaleFactor(GetDpiScaleFactor()));
+        ((IMsRdpExtendedSettings)RdpClient.GetOcx()).set_Property("DeviceScaleFactor", RemoteDesktopDisplay.GetDeviceScaleFactor(GetDpiScaleFactor()));
 
         // Authentication
         RdpClient.AdvancedSettings9.AuthenticationLevel = _sessionInfo.AuthenticationLevel;
@@ -451,7 +451,12 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
             try
             {
                 // This may fail if the RDP session was connected recently
-                RdpClient.UpdateSessionDisplaySettings((uint)desktopSize.Width, (uint)desktopSize.Height, (uint)desktopSize.Width, (uint)desktopSize.Height, 0, GetDesktopScaleFactor(), GetDeviceScaleFactor());
+                var scaleFactor = GetDpiScaleFactor();
+
+                RdpClient.UpdateSessionDisplaySettings((uint)desktopSize.Width, (uint)desktopSize.Height,
+                    (uint)desktopSize.Width, (uint)desktopSize.Height, 0,
+                    RemoteDesktopDisplay.GetDesktopScaleFactor(scaleFactor),
+                    RemoteDesktopDisplay.GetDeviceScaleFactor(scaleFactor));
             }
             catch (Exception ex)
             {
@@ -726,63 +731,12 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
     }
 
     /// <summary>
-    /// Get the desktop scale factor based on the DPI scale factor.
-    /// Supported values are 100, 125, 150, 175, 200.
-    /// See docs:
-    /// https://learn.microsoft.com/en-us/windows/win32/termserv/imsrdpextendedsettings-property --> DesktopScaleFactor
-    /// https://cdnweb.devolutions.net/blog/pdf/smart-resizing-and-high-dpi-issues-in-remote-desktop-manager.pdf
-    /// </summary>
-    /// <returns></returns>
-    private uint GetDesktopScaleFactor()
-    {
-        var scaleFactor = GetDpiScaleFactor();
-
-        return scaleFactor switch
-        {
-            125 => 125,
-            150 or 175 => 150,
-            200 => 200,
-            _ => (uint)(scaleFactor > 200 ? 200 : 100)
-        };
-    }
-
-    /// <summary>
-    /// Get the device scale factor based on the DPI scale factor.
-    /// Supported values are 100, 140, 180.
-    /// See docs:
-    /// https://learn.microsoft.com/en-us/windows/win32/termserv/imsrdpextendedsettings-property --> DeviceScaleFactor
-    /// https://cdnweb.devolutions.net/blog/pdf/smart-resizing-and-high-dpi-issues-in-remote-desktop-manager.pdf
-    /// </summary>
-    /// <returns>Device scale factor.</returns>
-    private uint GetDeviceScaleFactor()
-    {
-        var scaleFactor = GetDpiScaleFactor();
-
-        switch (scaleFactor)
-        {
-            case 125:
-            case 150:
-            case 175:
-                return 140;
-            case 200:
-                return 180;
-        }
-
-        if (scaleFactor > 200)
-            return 180;
-
-        return 100;
-    }
-
-    /// <summary>
     /// Get the current DPI scale factor like 100, 125, 150, 175, 200, 225, etc.
     /// </summary>
     /// <returns>Returns the DPI scale factor.</returns>
     private int GetDpiScaleFactor()
     {
-        var x = System.Windows.Media.VisualTreeHelper.GetDpi(this);
-
-        return (int)(x.PixelsPerDip * 100);
+        return RemoteDesktopDisplay.GetScaleFactor(System.Windows.Media.VisualTreeHelper.GetDpi(this).PixelsPerDip);
     }
 
     /// <summary>

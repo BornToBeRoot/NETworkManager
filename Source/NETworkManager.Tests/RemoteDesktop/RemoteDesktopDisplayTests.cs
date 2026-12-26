@@ -4,7 +4,7 @@ using Xunit;
 namespace NETworkManager.Tests.RemoteDesktop;
 
 /// <summary>
-///     Size of a remote desktop session.
+///     Size and scaling of a remote desktop session.
 /// </summary>
 public class RemoteDesktopDisplayTests
 {
@@ -23,5 +23,32 @@ public class RemoteDesktopDisplayTests
     public void GetDesktopSize(double size, int scaleFactor, int expected)
     {
         Assert.Equal(expected, RemoteDesktopDisplay.GetDesktopSize(size, scaleFactor));
+    }
+
+    [Theory]
+    [InlineData(1, 100)]
+    [InlineData(1.25, 125)]
+    // 1.1 * 100 = 110.00000000000001, 1.15 * 100 = 114.99999999999999
+    [InlineData(1.1, 110)]
+    [InlineData(1.15, 115)]
+    public void GetScaleFactor(double pixelsPerDip, int expected)
+    {
+        Assert.Equal(expected, RemoteDesktopDisplay.GetScaleFactor(pixelsPerDip));
+    }
+
+    [Theory]
+    [InlineData(96, 100, 100)]
+    [InlineData(100, 100, 100)]
+    [InlineData(125, 125, 140)]
+    [InlineData(150, 150, 140)]
+    [InlineData(175, 175, 140)]
+    [InlineData(200, 200, 180)]
+    [InlineData(225, 225, 180)]
+    [InlineData(300, 300, 180)]
+    [InlineData(600, 500, 180)]
+    public void GetDesktopAndDeviceScaleFactor(int scaleFactor, uint expectedDesktop, uint expectedDevice)
+    {
+        Assert.Equal(expectedDesktop, RemoteDesktopDisplay.GetDesktopScaleFactor(scaleFactor));
+        Assert.Equal(expectedDevice, RemoteDesktopDisplay.GetDeviceScaleFactor(scaleFactor));
     }
 }
