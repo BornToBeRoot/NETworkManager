@@ -72,7 +72,16 @@ public class RemoteDesktopSessionInfoTests
         {
             "OverrideNetworkConnectionType", "NetworkConnectionType", "NetworkConnectionType",
             NetworkConnectionType.LAN, NetworkConnectionType.WAN
-        }
+        },
+        { "OverrideNetworkConnectionType", "DesktopBackground", "DesktopBackground", true, true },
+        { "OverrideNetworkConnectionType", "FontSmoothing", "FontSmoothing", true, true },
+        { "OverrideNetworkConnectionType", "DesktopComposition", "DesktopComposition", true, true },
+        {
+            "OverrideNetworkConnectionType", "ShowWindowContentsWhileDragging", "ShowWindowContentsWhileDragging",
+            true, true
+        },
+        { "OverrideNetworkConnectionType", "MenuAndWindowAnimation", "MenuAndWindowAnimation", true, true },
+        { "OverrideNetworkConnectionType", "VisualStyles", "VisualStyles", true, true }
     };
 
     [Theory]

@@ -254,38 +254,24 @@ public static class RemoteDesktop
 
         // Performance
         if (profile.RemoteDesktop_OverrideNetworkConnectionType)
+        {
             info.NetworkConnectionType = profile.RemoteDesktop_NetworkConnectionType;
-        else if (group.RemoteDesktop_OverrideNetworkConnectionType)
-            info.NetworkConnectionType = group.RemoteDesktop_NetworkConnectionType;
-
-        if (profile.RemoteDesktop_OverrideDesktopBackground)
             info.DesktopBackground = profile.RemoteDesktop_DesktopBackground;
-        else if (group.RemoteDesktop_OverrideDesktopBackground)
-            info.DesktopBackground = group.RemoteDesktop_DesktopBackground;
-
-        if (profile.RemoteDesktop_OverrideFontSmoothing)
             info.FontSmoothing = profile.RemoteDesktop_FontSmoothing;
-        else if (group.RemoteDesktop_OverrideFontSmoothing)
-            info.FontSmoothing = group.RemoteDesktop_FontSmoothing;
-
-        if (profile.RemoteDesktop_OverrideDesktopComposition)
             info.DesktopComposition = profile.RemoteDesktop_DesktopComposition;
-        else if (group.RemoteDesktop_OverrideDesktopComposition)
-            info.DesktopComposition = group.RemoteDesktop_DesktopComposition;
-
-        if (profile.RemoteDesktop_OverrideShowWindowContentsWhileDragging)
             info.ShowWindowContentsWhileDragging = profile.RemoteDesktop_ShowWindowContentsWhileDragging;
-        else if (group.RemoteDesktop_OverrideShowWindowContentsWhileDragging)
-            info.ShowWindowContentsWhileDragging = group.RemoteDesktop_ShowWindowContentsWhileDragging;
-
-        if (profile.RemoteDesktop_OverrideMenuAndWindowAnimation)
             info.MenuAndWindowAnimation = profile.RemoteDesktop_MenuAndWindowAnimation;
-        else if (group.RemoteDesktop_OverrideMenuAndWindowAnimation)
-            info.MenuAndWindowAnimation = group.RemoteDesktop_MenuAndWindowAnimation;
-
-        if (profile.RemoteDesktop_OverrideVisualStyles)
             info.VisualStyles = profile.RemoteDesktop_VisualStyles;
-        else if (group.RemoteDesktop_OverrideVisualStyles)
+        }
+        else if (group.RemoteDesktop_OverrideNetworkConnectionType)
+        {
+            info.NetworkConnectionType = group.RemoteDesktop_NetworkConnectionType;
+            info.DesktopBackground = group.RemoteDesktop_DesktopBackground;
+            info.FontSmoothing = group.RemoteDesktop_FontSmoothing;
+            info.DesktopComposition = group.RemoteDesktop_DesktopComposition;
+            info.ShowWindowContentsWhileDragging = group.RemoteDesktop_ShowWindowContentsWhileDragging;
+            info.MenuAndWindowAnimation = group.RemoteDesktop_MenuAndWindowAnimation;
             info.VisualStyles = group.RemoteDesktop_VisualStyles;
+        }
     }
 }

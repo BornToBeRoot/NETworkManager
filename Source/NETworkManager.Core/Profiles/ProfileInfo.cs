@@ -184,18 +184,11 @@ public class ProfileInfo
         RemoteDesktop_ReconnectIfTheConnectionIsDropped = profile.RemoteDesktop_ReconnectIfTheConnectionIsDropped;
         RemoteDesktop_OverrideNetworkConnectionType = profile.RemoteDesktop_OverrideNetworkConnectionType;
         RemoteDesktop_NetworkConnectionType = profile.RemoteDesktop_NetworkConnectionType;
-        RemoteDesktop_OverrideDesktopBackground = profile.RemoteDesktop_OverrideDesktopBackground;
         RemoteDesktop_DesktopBackground = profile.RemoteDesktop_DesktopBackground;
-        RemoteDesktop_OverrideFontSmoothing = profile.RemoteDesktop_OverrideFontSmoothing;
         RemoteDesktop_FontSmoothing = profile.RemoteDesktop_FontSmoothing;
-        RemoteDesktop_OverrideDesktopComposition = profile.RemoteDesktop_OverrideDesktopComposition;
         RemoteDesktop_DesktopComposition = profile.RemoteDesktop_DesktopComposition;
-        RemoteDesktop_OverrideShowWindowContentsWhileDragging =
-            profile.RemoteDesktop_OverrideShowWindowContentsWhileDragging;
         RemoteDesktop_ShowWindowContentsWhileDragging = profile.RemoteDesktop_ShowWindowContentsWhileDragging;
-        RemoteDesktop_OverrideMenuAndWindowAnimation = profile.RemoteDesktop_OverrideMenuAndWindowAnimation;
         RemoteDesktop_MenuAndWindowAnimation = profile.RemoteDesktop_MenuAndWindowAnimation;
-        RemoteDesktop_OverrideVisualStyles = profile.RemoteDesktop_OverrideVisualStyles;
         RemoteDesktop_VisualStyles = profile.RemoteDesktop_VisualStyles;
 
         // PowerShell
@@ -638,17 +631,11 @@ public class ProfileInfo
     public bool RemoteDesktop_ReconnectIfTheConnectionIsDropped { get; set; }
     public bool RemoteDesktop_OverrideNetworkConnectionType { get; set; }
     public NetworkConnectionType RemoteDesktop_NetworkConnectionType { get; set; }
-    public bool RemoteDesktop_OverrideDesktopBackground { get; set; }
     public bool RemoteDesktop_DesktopBackground { get; set; }
-    public bool RemoteDesktop_OverrideFontSmoothing { get; set; }
     public bool RemoteDesktop_FontSmoothing { get; set; }
-    public bool RemoteDesktop_OverrideDesktopComposition { get; set; }
     public bool RemoteDesktop_DesktopComposition { get; set; }
-    public bool RemoteDesktop_OverrideShowWindowContentsWhileDragging { get; set; }
     public bool RemoteDesktop_ShowWindowContentsWhileDragging { get; set; }
-    public bool RemoteDesktop_OverrideMenuAndWindowAnimation { get; set; }
     public bool RemoteDesktop_MenuAndWindowAnimation { get; set; }
-    public bool RemoteDesktop_OverrideVisualStyles { get; set; }
     public bool RemoteDesktop_VisualStyles { get; set; }
 
     public bool PowerShell_Enabled { get; set; }
