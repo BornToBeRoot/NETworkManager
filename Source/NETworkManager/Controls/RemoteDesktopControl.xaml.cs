@@ -3,6 +3,7 @@
 using AxMSTSCLib;
 using log4net;
 using MSTSCLib;
+using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models.RemoteDesktop;
 using NETworkManager.Settings;
@@ -60,26 +61,32 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
     public bool IsConnected
     {
         get;
-        set
+        private set
         {
             if (value == field)
                 return;
 
             field = value;
             OnPropertyChanged();
+
+            // Changed by an event of the client, not by an input
+            CommandManager.InvalidateRequerySuggested();
         }
     }
 
     public bool IsConnecting
     {
         get;
-        set
+        private set
         {
             if (value == field)
                 return;
 
             field = value;
             OnPropertyChanged();
+
+            // Changed by an event of the client, not by an input
+            CommandManager.InvalidateRequerySuggested();
         }
     }
 
@@ -155,24 +162,55 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
 
     #region ICommands & Actions
 
-    public ICommand ReconnectCommand
+    // Used by the buttons of the control and the context menu of the tab (RemoteDesktopTabContextMenu)
+
+    public ICommand ReconnectCommand => new RelayCommand(_ => Connect(), _ => !IsConnected && !IsConnecting);
+
+    public ICommand DisconnectCommand => new RelayCommand(_ => Disconnect(), _ => IsConnected || IsConnecting);
+
+    public ICommand FullscreenCommand =>
+        new RelayCommand(_ => FullScreen(), _ => IsConnectedAndNotViewOnly_CanExecute());
+
+    public ICommand AdjustScreenCommand => new RelayCommand(_ => AdjustScreen(true), _ => IsConnected);
+
+    public ICommand ViewOnlyCommand => new RelayCommand(_ => ToggleViewOnly(), _ => IsConnected);
+
+    public ICommand SendKeyCommand => new RelayCommand(keystroke => SendKeyAction((Keystroke)keystroke),
+        _ => IsConnectedAndNotViewOnly_CanExecute());
+
+    // Used to block actions that would bypass view-only mode (e.g. fullscreen, Ctrl+Alt+Del).
+    private bool IsConnectedAndNotViewOnly_CanExecute()
     {
-        get { return new RelayCommand(_ => ReconnectAction()); }
+        return !DialogHelper.IsAnyDialogOpen() && IsConnected && !IsViewOnly;
     }
 
-    private void ReconnectAction()
+    private async void SendKeyAction(Keystroke keystroke)
     {
-        Connect();
-    }
+        try
+        {
+            SendKey(keystroke);
+        }
+        catch (Exception ex)
+        {
+            Log.Error($"Could not send keystroke {keystroke}!", ex);
 
-    public ICommand DisconnectCommand
-    {
-        get { return new RelayCommand(_ => DisconnectAction()); }
-    }
+            var message = $"{Strings.CouldNotSendKeystroke}\n\nMessage:\n{ex.Message}";
 
-    private void DisconnectAction()
-    {
-        Disconnect();
+            // A dialog would be hidden behind the session in a dragged-out window
+            if (Window.GetWindow(this) != Application.Current.MainWindow)
+            {
+                MessageBox.Show(message, Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
+
+                return;
+            }
+
+            ConfigurationManager.OnDialogOpen();
+
+            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, message,
+                ChildWindowIcon.Error);
+
+            ConfigurationManager.OnDialogClose();
+        }
     }
 
     #endregion
@@ -377,7 +415,7 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
         advancedSettings.allowBackgroundInput = 1; // Background input to send keystrokes like ctrl+alt+del
     }
 
-    public void FullScreen()
+    private void FullScreen()
     {
         if (_closed || !IsConnected)
             return;
@@ -385,7 +423,7 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
         RdpClient.FullScreen = true;
     }
 
-    public void AdjustScreen(bool force = false)
+    private void AdjustScreen(bool force = false)
     {
         try
         {
@@ -524,7 +562,7 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
     /// Send a keystroke to the remote session.
     /// </summary>
     /// <param name="keystroke">Keystroke to send.</param>
-    public void SendKey(Keystroke keystroke)
+    private void SendKey(Keystroke keystroke)
     {
         if (_closed || !IsConnected)
             return;
@@ -541,7 +579,7 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
     /// <summary>
     /// Toggle view-only mode on or off.
     /// </summary>
-    public void ToggleViewOnly()
+    private void ToggleViewOnly()
     {
         SetViewOnly(!IsViewOnly);
     }
@@ -551,7 +589,7 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
     /// remote session while the screen keeps updating.
     /// </summary>
     /// <param name="viewOnly">Whether view-only mode should be enabled.</param>
-    public void SetViewOnly(bool viewOnly)
+    private void SetViewOnly(bool viewOnly)
     {
         if (_closed)
             return;
