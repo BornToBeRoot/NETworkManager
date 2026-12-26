@@ -1081,6 +1081,7 @@
                 </Border.Style>
                 <Grid Style="{StaticResource ClippedContent}">
                     <icons:AirspacePanel
+                        UseScreenshot="{Binding Source={x:Static settings:ConfigurationManager.Current}, Path=FixAirspaceUseScreenshot}"
                         FixAirspace="{Binding Source={x:Static settings:ConfigurationManager.Current}, Path=FixAirspace}">
                         <ContentControl x:Name="ContentControlApplication" />
                     </icons:AirspacePanel>

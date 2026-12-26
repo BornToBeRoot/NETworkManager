@@ -281,7 +281,7 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
 
         SelectedTabIndex = TabItems.Count - 1;
 
-        // After the tab is drawn, it has to be visible to be replaced by a screenshot
+        // After the tab is shown, a dialog (run command) can still be open above it
         Application.Current.Dispatcher.BeginInvoke(ConfigurationManager.OnTabOpened, DispatcherPriority.ContextIdle);
     }
 

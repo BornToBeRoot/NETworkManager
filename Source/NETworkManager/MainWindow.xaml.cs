@@ -315,7 +315,7 @@ public sealed partial class MainWindow : INotifyPropertyChanged
                 // Store the last selected application name
                 ConfigurationManager.Current.CurrentApplication = value.Name;
 
-                // After the view is drawn, it has to be visible to be replaced by a screenshot
+                // After the view is shown, a dialog can still be open above it
                 Dispatcher.BeginInvoke(ConfigurationManager.OnApplicationChanged, DispatcherPriority.ContextIdle);
             }
 

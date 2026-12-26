@@ -46,16 +46,14 @@ public static class ConfigurationManager
     {
         _isDialogOpen = true;
 
-        switch (Current.CurrentApplication)
-        {
-            case ApplicationName.RemoteDesktop when Current.RemoteDesktopTabCount > 0:
-            case ApplicationName.PowerShell when Current.PowerShellTabCount > 0:
-            case ApplicationName.PuTTY when Current.PuTTYTabCount > 0:
-            case ApplicationName.TigerVNC when Current.TigerVNCTabCount > 0:
-            case ApplicationName.WebConsole when Current.WebConsoleTabCount > 0:
-                Current.FixAirspace = true;
-                break;
-        }
+        if (!HasEmbeddedWindow())
+            return;
+
+        // Keep the screenshot (or the hidden view) if it is already replaced
+        if (!Current.FixAirspace)
+            Current.FixAirspaceUseScreenshot = true;
+
+        Current.FixAirspace = true;
     }
 
     /// <summary>
@@ -77,10 +75,9 @@ public static class ConfigurationManager
         if (!_isDialogOpen)
             return;
 
-        // Reset, so that the view that is shown now is updated as well
-        Current.FixAirspace = false;
-
-        OnDialogOpen();
+        // The screenshot shows the previous application, and a new one would contain the dialog
+        Current.FixAirspaceUseScreenshot = false;
+        Current.FixAirspace = HasEmbeddedWindow();
     }
 
     /// <summary>
@@ -90,7 +87,26 @@ public static class ConfigurationManager
     public static void OnTabOpened()
     {
         // The view is already replaced if there were other tabs
-        if (_isDialogOpen && !Current.FixAirspace)
-            OnDialogOpen();
+        if (!_isDialogOpen || Current.FixAirspace || !HasEmbeddedWindow())
+            return;
+
+        Current.FixAirspaceUseScreenshot = false;
+        Current.FixAirspace = true;
+    }
+
+    /// <summary>
+    ///     Checks if the current application has a tab with an embedded window, which is always drawn above a dialog.
+    /// </summary>
+    private static bool HasEmbeddedWindow()
+    {
+        return Current.CurrentApplication switch
+        {
+            ApplicationName.RemoteDesktop => Current.RemoteDesktopTabCount > 0,
+            ApplicationName.PowerShell => Current.PowerShellTabCount > 0,
+            ApplicationName.PuTTY => Current.PuTTYTabCount > 0,
+            ApplicationName.TigerVNC => Current.TigerVNCTabCount > 0,
+            ApplicationName.WebConsole => Current.WebConsoleTabCount > 0,
+            _ => false
+        };
     }
 }
