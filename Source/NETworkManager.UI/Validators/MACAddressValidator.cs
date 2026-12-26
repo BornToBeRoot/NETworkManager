@@ -1,5 +1,4 @@
 ﻿using System.Globalization;
-using System.Text.RegularExpressions;
 using System.Windows.Controls;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Utilities;
@@ -10,7 +9,7 @@ public class MACAddressValidator : ValidationRule
 {
     public override ValidationResult Validate(object value, CultureInfo cultureInfo)
     {
-        return value != null && Regex.IsMatch((string)value, RegexHelper.MACAddressRegex)
+        return MACAddressHelper.IsMACAddress(value as string)
             ? ValidationResult.ValidResult
             : new ValidationResult(false, Strings.EnterValidMACAddress);
     }
