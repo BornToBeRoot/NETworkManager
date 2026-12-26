@@ -82,4 +82,15 @@ public static class ConfigurationManager
 
         OnDialogOpen();
     }
+
+    /// <summary>
+    ///     Method must be called after a tab with an embedded window is shown. A dialog can still be open (e.g. the run
+    ///     command), which would be hidden behind the first tab.
+    /// </summary>
+    public static void OnTabOpened()
+    {
+        // The view is already replaced if there were other tabs
+        if (_isDialogOpen && !Current.FixAirspace)
+            OnDialogOpen();
+    }
 }

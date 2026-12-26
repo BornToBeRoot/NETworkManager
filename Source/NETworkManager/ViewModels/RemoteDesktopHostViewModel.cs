@@ -17,6 +17,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Threading;
 using RemoteDesktop = NETworkManager.Profiles.Application.RemoteDesktop;
 
 namespace NETworkManager.ViewModels;
@@ -279,6 +280,9 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
             tabId));
 
         SelectedTabIndex = TabItems.Count - 1;
+
+        // After the tab is drawn, it has to be visible to be replaced by a screenshot
+        Application.Current.Dispatcher.BeginInvoke(ConfigurationManager.OnTabOpened, DispatcherPriority.ContextIdle);
     }
 
     public void AddTab(string host)
