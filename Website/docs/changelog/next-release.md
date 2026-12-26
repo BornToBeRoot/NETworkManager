@@ -225,6 +225,7 @@ Release date: **xx.xx.2026**
 - A space in a host (e.g. `server1 server2`) is shown as invalid. Before, it was removed and another host was scanned. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
 - **Wake on LAN** uses the broadcast address of the network of the host. Before, the magic packet could be sent to another network. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
 - The MAC address `00:00:00:00:00:00` (e.g. of Samba servers) is no longer shown. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
+- Usernames with a space (e.g. `John Doe`) can be used for the Windows credentials.
 
 **Port Scanner**
 
@@ -257,6 +258,7 @@ Release date: **xx.xx.2026**
 - The scaling of the session is correct at 175 % and more than 200 %, and if the window is moved to another monitor while connecting or disconnected.
 - Invalid screen sizes and hosts (e.g. `server:3389:99`) are shown as invalid, and connection errors are shown in the tab.
 - `Enter` outside of the tab (e.g. in the profile search) no longer reconnects a disconnected session, and a view only session no longer takes the focus when it is connected.
+- Usernames with a space (e.g. `John Doe`) can be used.
 - IPv6 addresses can be used in the connect dialog, **Connect as...** and the run command.
 - If the remote computer requires Network Level Authentication (NLA), the tab shows which option to enable.
 - The start page is shown if all sessions are in dragged-out windows.

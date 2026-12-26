@@ -1511,8 +1511,7 @@
                                         <Binding Path="RemoteDesktop_GatewayServerUsername" Mode="TwoWay"
                                                  UpdateSourceTrigger="PropertyChanged">
                                             <Binding.ValidationRules>
-                                                <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
-                                                <validators:NoSpacesValidator ValidatesOnTargetUpdated="True" />
+                                                <validators:WindowsAccountNameValidator ValidatesOnTargetUpdated="True" />
                                             </Binding.ValidationRules>
                                         </Binding>
                                     </TextBox.Text>
