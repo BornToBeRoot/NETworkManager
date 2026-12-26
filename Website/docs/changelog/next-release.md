@@ -41,7 +41,7 @@ Release date: **xx.xx.2026**
 
 **Wake on LAN**
 
-- The broadcast address can be set for a group and is used by its profiles. Existing profiles keep their own. See [Group](../application/wake-on-lan.md#group).
+- The broadcast address can be set for a group and is used by its profiles. Existing profiles keep their own. See [Group](../application/wake-on-lan.md#group). [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
 
 **Whois**
 
@@ -70,11 +70,11 @@ Release date: **xx.xx.2026**
 
 **IP Scanner**
 
-- **Add profile...** also fills in the broadcast address for Wake on LAN.
+- **Add profile...** also fills in the broadcast address for Wake on LAN. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
 
 **Neighbor Table**
 
-- **Wake on LAN** in the context menu.
+- **Wake on LAN** in the context menu. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
 
 **mDNS Discovery**
 
@@ -95,7 +95,7 @@ Release date: **xx.xx.2026**
 
 **Wake on LAN**
 
-- A MAC address picked from the history restores its broadcast address, and the message shows which computer the magic packet was sent to.
+- A MAC address picked from the history restores its broadcast address, and the message shows which computer the magic packet was sent to. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
 
 **Whois**
 
@@ -217,8 +217,8 @@ Release date: **xx.xx.2026**
 - **Export...** only offers **Selected** if rows are selected. Before, an empty file was written. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
 - Invalid ports in the settings (e.g. `80 81` or `1-2-3`) are no longer accepted. Before, other ports were scanned. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
 - A space in a host (e.g. `server1 server2`) is shown as invalid. Before, it was removed and another host was scanned. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
-- **Wake on LAN** uses the broadcast address of the network of the host. Before, the magic packet could be sent to another network.
-- The MAC address `00:00:00:00:00:00` (e.g. of Samba servers) is no longer shown.
+- **Wake on LAN** uses the broadcast address of the network of the host. Before, the magic packet could be sent to another network. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
+- The MAC address `00:00:00:00:00:00` (e.g. of Samba servers) is no longer shown. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
 
 **Port Scanner**
 
@@ -240,9 +240,9 @@ Release date: **xx.xx.2026**
 
 **Wake on LAN**
 
-- `Enter` with an invalid input, or a broadcast address with spaces or leading zeros, no longer crashes the application or wakes up another computer.
-- The input is no longer replaced by the first profile when you return to the tool or search a profile, and always shows the computer that is woken up.
-- A message is shown if the broadcast address is missing. Before, nothing happened.
+- `Enter` with an invalid input, or a broadcast address with spaces or leading zeros, no longer crashes the application or wakes up another computer. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
+- The input is no longer replaced by the first profile when you return to the tool or search a profile, and always shows the computer that is woken up. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
+- A message is shown if the broadcast address is missing. Before, nothing happened. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
 
 **Whois**
 
