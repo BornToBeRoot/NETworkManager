@@ -46,6 +46,7 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="20" />
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
             <TextBlock Grid.Row="0" Text="{x:Static localization:Strings.Disconnected}"
                        Style="{StaticResource HeaderTextBlock}"
@@ -64,6 +65,10 @@
             <TextBlock Grid.Row="3" Text="{x:Static localization:Strings.ConnectingDots}"
                        Style="{StaticResource MessageTextBlock}"
                        Visibility="{Binding IsConnecting, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
+            <Button Grid.Row="4" Content="{x:Static localization:Strings.Cancel}" Margin="0,20,0,0"
+                    Command="{Binding DisconnectCommand}"
+                    Visibility="{Binding IsConnecting, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
+                    HorizontalAlignment="Center" Style="{StaticResource DefaultButton}" />
         </Grid>        
     </Grid>
 </icons:UserControlBase>

@@ -572,14 +572,24 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
     }
 
     /// <summary>
-    /// Disconnect the RDP session.
+    /// Disconnect the RDP session or cancel connecting.
     /// </summary>
     private void Disconnect()
     {
-        if (_closed || !IsConnected)
+        if (_closed || (!IsConnected && !IsConnecting))
             return;
 
-        RdpClient.Disconnect();
+        try
+        {
+            RdpClient.Disconnect();
+        }
+        catch (Exception ex)
+        {
+            Log.Error("Could not disconnect the RDP session!", ex);
+
+            // Nothing to cancel, don't wait for the event
+            IsConnecting = false;
+        }
     }
 
     /// <summary>
