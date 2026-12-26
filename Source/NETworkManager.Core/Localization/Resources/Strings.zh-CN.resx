@@ -1848,7 +1848,7 @@ URL: https://api.github.com/</value>
     <value>使用自定义 IPv4 地址 API</value>
   </data>
   <data name="HelpMessage_CustomPublicIPv4AddressAPI" xml:space="preserve">
-    <value>可通过 http 或 https 访问的 Web 服务的 URL，该服务返回 IPv4 地址（例如“xx.xx.xx.xx”）作为响应（纯文本，或以字符串值包含该地址的 JSON 对象）。</value>
+    <value>可通过 http 或 https 访问的 Web 服务的 URL，该服务返回 IPv4 地址例如“xx.xx.xx.xx”作为响应（纯文本，或以字符串值包含该地址的 JSON 对象）。</value>
   </data>
   <data name="CouldNotConnectToXXXMessage" xml:space="preserve">
     <value>不能连接到“{0}”！</value>
@@ -2034,7 +2034,7 @@ URL: https://api.github.com/</value>
     <value>网络变化时显示状态窗口</value>
   </data>
   <data name="TimeInSecondsHowLongTheStatusWindowIsShown" xml:space="preserve">
-    <value>状态窗口显示的时间（以秒为单位）</value>
+    <value>状态窗口显示的时间以秒为单位</value>
   </data>
   <data name="WiFi" xml:space="preserve">
     <value>WiFi</value>
