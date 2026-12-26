@@ -34,7 +34,7 @@ Right-clicking a session tab opens a context menu:
 | **Reconnect**                         | Reconnects to the remote computer (only if disconnected)                                                                                                                                          |
 | **Disconnect**                        | Disconnects from the remote computer (only if connected)                                                                                                                                          |
 | **Fullscreen**                        | Toggles fullscreen mode (only if connected and not in view only mode)                                                                                                                                                       |
-| **Adjust screen**                     | Adjusts the screen size to the current view size; only available if [Display](#display) is set to `Adjust screen automatically` or `Use the current view size as screen size` (only if connected) |
+| **Adjust screen**                     | Adjusts the session to the current view size and scaling of the monitor; a [fixed or custom screen size](#display) is kept (only if connected) |
 | **View only**                         | Toggles [view only](#view-only) mode, which blocks keyboard and mouse input to the remote session while the screen keeps updating (only if connected)                                             |
 | **Keyboard shortcuts > Ctrl+Alt+Del** | Sends Ctrl+Alt+Del to the remote computer (only if connected and not in view only mode)                                                                                                           |
 | **Keyboard shortcuts > Task Manager** | Sends Ctrl+Shift+Esc to the remote computer, opening Task Manager directly (only if connected and not in view only mode)                                                                           |
@@ -84,10 +84,11 @@ Host to connect to via Remote Desktop. A pasted URL (e.g. `https://borntoberoot.
 - `10.0.0.10`
 - `server-01.borntoberoot.net:3389`
 - `10.0.0.10:9999`
+- `[fd00::10]:3390`
 
 :::note
 
-You can specify a custom port as follows: `10.0.0.10:9999`
+You can specify a custom port as follows: `10.0.0.10:9999`. An IPv6 address with a port needs brackets.
 
 :::
 
@@ -612,7 +613,7 @@ Configure the network connection type for the remote desktop connection.
 - `WAN (10 Mbps or higher with high latency)`
 - `LAN (10 Mbps or higher)`
 
-The options below the connection type (desktop background, font smoothing, desktop composition, show window contents while dragging, menu and window animation, visual styles) are preselected for the selected type and can be changed.
+The options below the connection type (desktop background, font smoothing, desktop composition, show window contents while dragging, menu and window animation, visual styles) are preselected for the selected type and can be changed. They are not used with `Detect connection quality automatically`.
 
 ## Group
 
@@ -1036,7 +1037,7 @@ Configure the network connection type for the remote desktop connection.
 - `WAN (10 Mbps or higher with high latency)`
 - `LAN (10 Mbps or higher)`
 
-The options below the connection type (desktop background, font smoothing, desktop composition, show window contents while dragging, menu and window animation, visual styles) are preselected for the selected type and can be changed.
+The options below the connection type (desktop background, font smoothing, desktop composition, show window contents while dragging, menu and window animation, visual styles) are preselected for the selected type and can be changed. They are not used with `Detect connection quality automatically`.
 
 ## Settings
 
@@ -1322,7 +1323,7 @@ Configure the network connection type for the remote desktop connection.
 - `WAN (10 Mbps or higher with high latency)`
 - `LAN (10 Mbps or higher)`
 
-The options below the connection type (desktop background, font smoothing, desktop composition, show window contents while dragging, menu and window animation, visual styles) are preselected for the selected type and can be changed.
+The options below the connection type (desktop background, font smoothing, desktop composition, show window contents while dragging, menu and window animation, visual styles) are preselected for the selected type and can be changed. They are not used with `Detect connection quality automatically`.
 
 ## Troubleshooting and limits
 
