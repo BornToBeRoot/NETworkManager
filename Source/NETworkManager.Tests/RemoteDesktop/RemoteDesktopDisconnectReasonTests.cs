@@ -13,6 +13,7 @@ public class RemoteDesktopDisconnectReasonTests
     public void GetText_KnownCode()
     {
         Assert.Equal(Strings.RemoteDesktopDisconnectReason_ByServer, RemoteDesktopDisconnectReason.GetText(3));
+        Assert.Equal(Strings.RemoteDesktopDisconnectReason_NLARequired, RemoteDesktopDisconnectReason.GetText(2825));
         Assert.Equal(Strings.RemoteDesktopDisconnectReason_50331713, RemoteDesktopDisconnectReason.GetText(50331713));
     }
 

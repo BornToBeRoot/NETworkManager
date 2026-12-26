@@ -5911,4 +5911,7 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
 
 With "Use the current view size as the screen size", the size is only set when connecting.</value>
   </data>
+  <data name="RemoteDesktopDisconnectReason_NLARequired" xml:space="preserve">
+    <value>The remote computer requires Network Level Authentication (NLA). Enable "Credential Security Support Provider" (CredSSP) in the profile, group or settings.</value>
+  </data>
 </root>

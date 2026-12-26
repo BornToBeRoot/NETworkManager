@@ -52,6 +52,7 @@ public static class RemoteDesktopDisconnectReason
             2567 => Strings.RemoteDesktopDisconnectReason_SslErrNoSuchUser,
             2822 => Strings.RemoteDesktopDisconnectReason_EncryptionError,
             2823 => Strings.RemoteDesktopDisconnectReason_SslErrAccountDisabled,
+            2825 => Strings.RemoteDesktopDisconnectReason_NLARequired,
             3078 => Strings.RemoteDesktopDisconnectReason_DecryptionError,
             3079 => Strings.RemoteDesktopDisconnectReason_SslErrAccountRestriction,
             3080 => Strings.RemoteDesktopDisconnectReason_ClientDecompressionError,

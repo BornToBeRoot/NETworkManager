@@ -12490,6 +12490,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The remote computer requires Network Level Authentication (NLA). Enable "Credential Security Support Provider" (CredSSP) in the profile, group or settings..
+        /// </summary>
+        public static string RemoteDesktopDisconnectReason_NLARequired {
+            get {
+                return ResourceManager.GetString("RemoteDesktopDisconnectReason_NLARequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No information is available..
         /// </summary>
         public static string RemoteDesktopDisconnectReason_NoInfo {
