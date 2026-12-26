@@ -5894,4 +5894,7 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
   <data name="MagicPacketSentToXMessage" xml:space="preserve">
     <value>Magic packet sent to {0} ({1}).</value>
   </data>
+  <data name="EnterValidScreenSize" xml:space="preserve">
+    <value>Enter a valid size (200 - 8192)!</value>
+  </data>
 </root>

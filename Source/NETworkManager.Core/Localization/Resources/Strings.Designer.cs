@@ -4869,6 +4869,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Enter a valid size (200 - 8192)!.
+        /// </summary>
+        public static string EnterValidScreenSize {
+            get {
+                return ResourceManager.GetString("EnterValidScreenSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Enter valid SNTP servers (IP address or hostname, optional port) and/or names of SNTP servers!.
         /// </summary>
         public static string EnterValidSNTPServersOrSNTPServerProfiles {

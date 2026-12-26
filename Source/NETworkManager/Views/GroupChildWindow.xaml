@@ -228,6 +228,38 @@
                                                 <MultiDataTrigger>
                                                     <MultiDataTrigger.Conditions>
                                                         <Condition
+                                                            Binding="{Binding Data.RemoteDesktop_OverrideDisplay, Source={StaticResource BindingProxy}}"
+                                                            Value="True" />
+                                                        <Condition
+                                                            Binding="{Binding Data.RemoteDesktop_UseCustomScreenSize, Source={StaticResource BindingProxy}}"
+                                                            Value="True" />
+                                                        <Condition
+                                                            Binding="{Binding ElementName=TextBoxRemoteDesktopCustomScreenWidth, Path=(Validation.HasError)}"
+                                                            Value="True" />
+                                                    </MultiDataTrigger.Conditions>
+                                                    <MultiDataTrigger.Setters>
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                    </MultiDataTrigger.Setters>
+                                                </MultiDataTrigger>
+                                                <MultiDataTrigger>
+                                                    <MultiDataTrigger.Conditions>
+                                                        <Condition
+                                                            Binding="{Binding Data.RemoteDesktop_OverrideDisplay, Source={StaticResource BindingProxy}}"
+                                                            Value="True" />
+                                                        <Condition
+                                                            Binding="{Binding Data.RemoteDesktop_UseCustomScreenSize, Source={StaticResource BindingProxy}}"
+                                                            Value="True" />
+                                                        <Condition
+                                                            Binding="{Binding ElementName=TextBoxRemoteDesktopCustomScreenHeight, Path=(Validation.HasError)}"
+                                                            Value="True" />
+                                                    </MultiDataTrigger.Conditions>
+                                                    <MultiDataTrigger.Setters>
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                    </MultiDataTrigger.Setters>
+                                                </MultiDataTrigger>
+                                                <MultiDataTrigger>
+                                                    <MultiDataTrigger.Conditions>
+                                                        <Condition
                                                             Binding="{Binding Data.RemoteDesktop_OverridePort, Source={StaticResource BindingProxy}}"
                                                             Value="True" />
                                                         <Condition
@@ -1190,26 +1222,26 @@
                                             </Grid.RowDefinitions>
                                             <TextBlock Grid.Column="0" Grid.Row="0"
                                                        Text="{x:Static localization:Strings.Width}" />
-                                            <TextBox Grid.Column="2" Grid.Row="0">
+                                            <TextBox x:Name="TextBoxRemoteDesktopCustomScreenWidth" Grid.Column="2" Grid.Row="0">
                                                 <TextBox.Text>
                                                     <Binding Path="RemoteDesktop_CustomScreenWidth" Mode="TwoWay"
                                                              UpdateSourceTrigger="PropertyChanged">
                                                         <Binding.ValidationRules>
                                                             <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
-                                                            <validators:Int32Validator ValidatesOnTargetUpdated="True" />
+                                                            <validators:RemoteDesktopScreenSizeValidator ValidatesOnTargetUpdated="True" />
                                                         </Binding.ValidationRules>
                                                     </Binding>
                                                 </TextBox.Text>
                                             </TextBox>
                                             <TextBlock Grid.Column="0" Grid.Row="2"
                                                        Text="{x:Static localization:Strings.Height}" />
-                                            <TextBox Grid.Column="2" Grid.Row="2">
+                                            <TextBox x:Name="TextBoxRemoteDesktopCustomScreenHeight" Grid.Column="2" Grid.Row="2">
                                                 <TextBox.Text>
                                                     <Binding Path="RemoteDesktop_CustomScreenHeight" Mode="TwoWay"
                                                              UpdateSourceTrigger="PropertyChanged">
                                                         <Binding.ValidationRules>
                                                             <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
-                                                            <validators:Int32Validator ValidatesOnTargetUpdated="True" />
+                                                            <validators:RemoteDesktopScreenSizeValidator ValidatesOnTargetUpdated="True" />
                                                         </Binding.ValidationRules>
                                                     </Binding>
                                                 </TextBox.Text>
@@ -2287,6 +2319,30 @@
                             <DataTrigger Binding="{Binding RemoteDesktop_Credentials.HasError}" Value="True">
                                 <Setter Property="IsEnabled" Value="False" />
                             </DataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding RemoteDesktop_OverrideDisplay}" Value="True" />
+                                    <Condition Binding="{Binding RemoteDesktop_UseCustomScreenSize}" Value="True" />
+                                    <Condition
+                                        Binding="{Binding ElementName=TextBoxRemoteDesktopCustomScreenWidth, Path=(Validation.HasError)}"
+                                        Value="True" />
+                                </MultiDataTrigger.Conditions>
+                                <MultiDataTrigger.Setters>
+                                    <Setter Property="IsEnabled" Value="False" />
+                                </MultiDataTrigger.Setters>
+                            </MultiDataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding RemoteDesktop_OverrideDisplay}" Value="True" />
+                                    <Condition Binding="{Binding RemoteDesktop_UseCustomScreenSize}" Value="True" />
+                                    <Condition
+                                        Binding="{Binding ElementName=TextBoxRemoteDesktopCustomScreenHeight, Path=(Validation.HasError)}"
+                                        Value="True" />
+                                </MultiDataTrigger.Conditions>
+                                <MultiDataTrigger.Setters>
+                                    <Setter Property="IsEnabled" Value="False" />
+                                </MultiDataTrigger.Setters>
+                            </MultiDataTrigger>
                             <MultiDataTrigger>
                                 <MultiDataTrigger.Conditions>
                                     <Condition Binding="{Binding RemoteDesktop_OverridePort}" Value="True" />
