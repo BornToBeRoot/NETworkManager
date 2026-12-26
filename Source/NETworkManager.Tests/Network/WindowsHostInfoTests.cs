@@ -40,6 +40,22 @@ public class WindowsHostInfoTests
     }
 
     [Theory]
+    [InlineData("admin", true)]
+    [InlineData("John Doe", true)]
+    [InlineData("svc$", true)]
+    [InlineData(@"CORP\John Doe", true)]
+    [InlineData("admin@corp.example.com", true)]
+    [InlineData(null, false)]
+    [InlineData("", false)]
+    [InlineData(" ", false)]
+    [InlineData(" admin", false)]
+    [InlineData("admin ", false)]
+    public void WindowsLogon_IsValidUsername(string username, bool expected)
+    {
+        Assert.Equal(expected, WindowsLogon.IsValidUsername(username));
+    }
+
+    [Theory]
     [InlineData("10.0.0.1", "10.0.0.1")]
     [InlineData("client01.corp.example.com", "client01.corp.example.com")]
     [InlineData("fe80::1%4", "fe80--1s4.ipv6-literal.net")]

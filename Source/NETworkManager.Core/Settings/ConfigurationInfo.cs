@@ -393,5 +393,22 @@ public class ConfigurationInfo : PropertyChangedBase
         }
     }
 
+    /// <summary>
+    ///     Show a screenshot of the view while <see cref="FixAirspace" /> is set. Not possible if a dialog is already
+    ///     visible, it would be part of the screenshot.
+    /// </summary>
+    public bool FixAirspaceUseScreenshot
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = true;
+
     #endregion
 }

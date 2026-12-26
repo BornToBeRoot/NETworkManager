@@ -91,6 +91,17 @@ public sealed class WindowsLogon : IDisposable
         return (username, string.IsNullOrEmpty(domain) ? null : domain);
     }
 
+    /// <summary>
+    ///     Checks if the username can be used for a logon. It can contain spaces (e.g. "John Doe"), but not at the start
+    ///     or end (e.g. pasted by mistake). Other characters are not checked, the host reports an unknown user.
+    /// </summary>
+    /// <param name="username">Username.</param>
+    /// <returns>True if the username is valid.</returns>
+    public static bool IsValidUsername(string username)
+    {
+        return !string.IsNullOrEmpty(username) && username == username.Trim();
+    }
+
     public void Dispose()
     {
         _token.Dispose();

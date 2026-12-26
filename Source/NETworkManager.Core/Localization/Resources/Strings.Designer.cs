@@ -2483,6 +2483,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Connect as....
+        /// </summary>
+        public static string ConnectAsDots {
+            get {
+                return ResourceManager.GetString("ConnectAsDots", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Connect automatically.
         /// </summary>
         public static string ConnectAutomatically {
@@ -4869,6 +4878,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Enter a valid size (200 - 8192)!.
+        /// </summary>
+        public static string EnterValidScreenSize {
+            get {
+                return ResourceManager.GetString("EnterValidScreenSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Enter valid SNTP servers (IP address or hostname, optional port) and/or names of SNTP servers!.
         /// </summary>
         public static string EnterValidSNTPServersOrSNTPServerProfiles {
@@ -6658,6 +6676,17 @@ namespace NETworkManager.Localization.Resources {
         public static string HelpMessage_ReadWindowsHostInformation {
             get {
                 return ResourceManager.GetString("HelpMessage_ReadWindowsHostInformation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The screen size of the session follows the size of the view, e.g. when the window is resized.
+        ///
+        ///With "Use the current view size as the screen size", the size is only set when connecting..
+        /// </summary>
+        public static string HelpMessage_RemoteDesktopAdjustScreenAutomatically {
+            get {
+                return ResourceManager.GetString("HelpMessage_RemoteDesktopAdjustScreenAutomatically", resourceCulture);
             }
         }
         
@@ -9775,6 +9804,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No open connections.
+        /// </summary>
+        public static string NoOpenConnections {
+            get {
+                return ResourceManager.GetString("NoOpenConnections", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No open ports found!.
         /// </summary>
         public static string NoOpenPortsFound {
@@ -12290,6 +12328,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The server denied the connection..
+        /// </summary>
+        public static string RemoteDesktopDisconnectReason_ConnectionDenied {
+            get {
+                return ResourceManager.GetString("RemoteDesktopDisconnectReason_ConnectionDenied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Connection timed out..
         /// </summary>
         public static string RemoteDesktopDisconnectReason_ConnectionTimedOut {
@@ -12349,6 +12396,24 @@ namespace NETworkManager.Localization.Resources {
         public static string RemoteDesktopDisconnectReason_HostNotFound {
             get {
                 return ResourceManager.GetString("RemoteDesktopDisconnectReason_HostNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The session was ended because the idle time limit was reached..
+        /// </summary>
+        public static string RemoteDesktopDisconnectReason_IdleTimeout {
+            get {
+                return ResourceManager.GetString("RemoteDesktopDisconnectReason_IdleTimeout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The user is not allowed to log on through Remote Desktop..
+        /// </summary>
+        public static string RemoteDesktopDisconnectReason_InsufficientPrivileges {
+            get {
+                return ResourceManager.GetString("RemoteDesktopDisconnectReason_InsufficientPrivileges", resourceCulture);
             }
         }
         
@@ -12425,6 +12490,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The connection was refused because of a problem with the Remote Desktop licenses (code {0})..
+        /// </summary>
+        public static string RemoteDesktopDisconnectReason_LicenseErrorX {
+            get {
+                return ResourceManager.GetString("RemoteDesktopDisconnectReason_LicenseErrorX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to License negotiation failed..
         /// </summary>
         public static string RemoteDesktopDisconnectReason_LicensingFailed {
@@ -12448,6 +12522,24 @@ namespace NETworkManager.Localization.Resources {
         public static string RemoteDesktopDisconnectReason_LocalNotError {
             get {
                 return ResourceManager.GetString("RemoteDesktopDisconnectReason_LocalNotError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The session was ended because the logon time limit was reached..
+        /// </summary>
+        public static string RemoteDesktopDisconnectReason_LogonTimeout {
+            get {
+                return ResourceManager.GetString("RemoteDesktopDisconnectReason_LogonTimeout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The remote computer requires Network Level Authentication (NLA). Enable "Credential Security Support Provider" (CredSSP) in the profile, group or settings..
+        /// </summary>
+        public static string RemoteDesktopDisconnectReason_NLARequired {
+            get {
+                return ResourceManager.GetString("RemoteDesktopDisconnectReason_NLARequired", resourceCulture);
             }
         }
         
@@ -12493,6 +12585,15 @@ namespace NETworkManager.Localization.Resources {
         public static string RemoteDesktopDisconnectReason_RemoteByUser {
             get {
                 return ResourceManager.GetString("RemoteDesktopDisconnectReason_RemoteByUser", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The session was taken over by another connection..
+        /// </summary>
+        public static string RemoteDesktopDisconnectReason_ReplacedByOtherConnection {
+            get {
+                return ResourceManager.GetString("RemoteDesktopDisconnectReason_ReplacedByOtherConnection", resourceCulture);
             }
         }
         
@@ -12691,6 +12792,15 @@ namespace NETworkManager.Localization.Resources {
         public static string RemoteDesktopDisconnectReason_UnableToReconnectToRemoteSession {
             get {
                 return ResourceManager.GetString("RemoteDesktopDisconnectReason_UnableToReconnectToRemoteSession", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unknown disconnect reason (code {0})..
+        /// </summary>
+        public static string RemoteDesktopDisconnectReason_UnknownX {
+            get {
+                return ResourceManager.GetString("RemoteDesktopDisconnectReason_UnknownX", resourceCulture);
             }
         }
         

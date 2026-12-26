@@ -314,6 +314,11 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
                 // Store the last selected application name
                 ConfigurationManager.Current.CurrentApplication = value.Name;
+
+                // After the view is shown, a dialog (run command) can still be open above it. Not for a dialog that is
+                // opened afterwards (e.g. to connect), it has its own screenshot.
+                if (ConfigurationManager.IsDialogOpen)
+                    Dispatcher.BeginInvoke(ConfigurationManager.OnApplicationChanged, DispatcherPriority.ContextIdle);
             }
 
             field = value;
@@ -726,14 +731,23 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
                 _isConfirmingClose = true;
 
-                ConfigurationManager.OnDialogOpen();
+                var useScreenshot = !ConfigurationManager.IsDialogOpen;
 
-                var result = await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow, Strings.ConfirmClose,
+                var messageTask = DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow, Strings.ConfirmClose,
                     Strings.ConfirmCloseMessage, ChildWindowIcon.Question, Strings.Close, Strings.Cancel);
+
+                // After the message is opened: it closes the run command, which calls OnDialogClose(). Other dialogs
+                // stay open below the message.
+                var isOtherDialogOpen = ConfigurationManager.IsDialogOpen;
+
+                ConfigurationManager.OnDialogOpen(useScreenshot);
+
+                var result = await messageTask;
 
                 _isConfirmingClose = false;
 
-                ConfigurationManager.OnDialogClose();
+                if (!isOtherDialogOpen)
+                    ConfigurationManager.OnDialogClose();
 
                 if (!result)
                     return;
@@ -1219,9 +1233,18 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         // Show error message if the application was not found
         if (application == null)
         {
-            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error,
+            var useScreenshot = !ConfigurationManager.IsDialogOpen;
+
+            var messageTask = DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error,
                 string.Format(Strings.CouldNotFindApplicationXXXMessage,
                 $"{request.Application}"), ChildWindowIcon.Error);
+
+            // After the message is opened: it closes the run command, which calls OnDialogClose()
+            ConfigurationManager.OnDialogOpen(useScreenshot);
+
+            await messageTask;
+
+            ConfigurationManager.OnDialogClose();
 
             return;
         }
@@ -1356,6 +1379,9 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
         // Refresh the application view
         OnApplicationViewVisible(SelectedApplication.Name);
+
+        // A dialog (run command) can still be open, its screenshot shows the settings
+        ConfigurationManager.OnApplicationChanged();
     }
 
     #endregion
@@ -1503,14 +1529,9 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
     #endregion
 
-    #region Handle WndProc messages (Single instance, handle HotKeys, handle window size events)
+    #region Handle WndProc messages (Single instance, handle HotKeys)
 
     private HwndSource _hwndSource;
-
-    private const int WmExitSizeMove = 0x232;
-    private const int WmSysCommand = 0x0112;
-    private const int ScMaximize = 0xF030;
-    private const int ScRestore = 0xF120;
 
     // This is called after MainWindow() and before OnContentRendered() --> to register hotkeys...
     protected override void OnSourceInitialized(EventArgs e)
@@ -1550,42 +1571,9 @@ public sealed partial class MainWindow : INotifyPropertyChanged
             return IntPtr.Zero;
         }
 
-        // Window size events
-        switch (msg)
-        {
-            // Handle window resize and move events
-            case WmExitSizeMove:
-                UpdateOnWindowResize();
-                break;
-
-            // Handle system commands (like maximize and restore)
-            case WmSysCommand:
-
-                switch (wParam.ToInt32())
-                {
-                    // Window is maximized
-                    case ScMaximize:
-                    // Window is restored (back to normal size from maximized state)
-                    case ScRestore:
-                        UpdateOnWindowResize();
-                        break;
-                }
-
-                break;
-        }
-
         handled = false;
 
         return IntPtr.Zero;
-    }
-
-    private void UpdateOnWindowResize()
-    {
-        foreach (var item in DragablzTabItem.GetTabItems(this))
-        {
-            if (item.View is RemoteDesktopControl control)
-                control.UpdateOnWindowResize();
-        }
     }
 
     #endregion

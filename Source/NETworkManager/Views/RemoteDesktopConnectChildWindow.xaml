@@ -63,7 +63,7 @@
             <TextBlock Grid.Column="0" Grid.Row="1" Text="{x:Static localization:Strings.Host}" />
             <ComboBox x:Name="ComboBoxHost" Grid.Column="2" Grid.Row="1" ItemsSource="{Binding HostHistoryView}"
                       wpfHelpers:PasteBehavior.ConvertUrlsToHosts="True"
-                mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleHostWithRDPPort}" FontFamily="{StaticResource Fonts.Family.Mono}"
+                mah:TextBoxHelper.Watermark="{Binding HostWatermark}" FontFamily="{StaticResource Fonts.Family.Mono}"
                 IsEnabled="{Binding ConnectAs, Converter={StaticResource BooleanReverseConverter}}"
                 Style="{StaticResource EditableComboBox}">
                 <ComboBox.Text>
@@ -105,8 +105,7 @@
                 <TextBox.Text>
                     <Binding Path="Username" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                         <Binding.ValidationRules>
-                            <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
-                            <validators:NoSpacesValidator ValidatesOnTargetUpdated="True" />
+                            <validators:WindowsAccountNameValidator ValidatesOnTargetUpdated="True" />
                         </Binding.ValidationRules>
                     </Binding>
                 </TextBox.Text>

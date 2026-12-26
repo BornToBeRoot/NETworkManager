@@ -121,11 +121,11 @@ public class WindowsCredentialsViewModel : ViewModelBase, IHasInputError
     }
 
     /// <summary>
-    ///     Used, but a value is invalid (the dialog can't be saved): the username is empty or contains spaces, the
-    ///     domain is invalid or the password is empty. Same rules as the validators of the text boxes.
+    ///     Used, but a value is invalid (the dialog can't be saved): the username is empty or starts / ends with a
+    ///     space, the domain is invalid or the password is empty. Same rules as the validators of the text boxes.
     /// </summary>
     public bool HasError => UseCredentials &&
-                            (HasInputError || !IsValid(new EmptyValidator(), Username) || !IsValid(new NoSpacesValidator(), Username) ||
+                            (HasInputError || !IsValid(new WindowsAccountNameValidator(), Username) ||
                              !IsValid(new EmptyOrWindowsDomainValidator(), Domain) || IsPasswordEmpty);
 
     /// <summary>

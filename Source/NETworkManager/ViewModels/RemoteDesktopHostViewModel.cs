@@ -11,13 +11,13 @@ using NETworkManager.Utilities;
 using NETworkManager.Utilities.WPF;
 using NETworkManager.Views;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Threading;
 using RemoteDesktop = NETworkManager.Profiles.Application.RemoteDesktop;
 
 namespace NETworkManager.ViewModels;
@@ -97,111 +97,6 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
         _ = Connect();
     }
 
-    private bool IsConnected_CanExecute(object view)
-    {
-        if (view is RemoteDesktopControl control)
-            return control.IsConnected;
-
-        return false;
-    }
-
-    private bool IsDisconnected_CanExecute(object view)
-    {
-        if (view is RemoteDesktopControl control)
-            return !control.IsConnected && !control.IsConnecting;
-
-        return false;
-    }
-
-    // Used to block actions that would bypass view-only mode (e.g. fullscreen, Ctrl+Alt+Del).
-    private bool IsConnectedAndNotViewOnly_CanExecute(object view)
-    {
-        if (view is RemoteDesktopControl control)
-            return !DialogHelper.IsAnyDialogOpen() && control.IsConnected && !control.IsViewOnly;
-
-        return false;
-    }
-
-    public ICommand ReconnectCommand => new RelayCommand(ReconnectAction, IsDisconnected_CanExecute);
-
-    private void ReconnectAction(object view)
-    {
-        if (view is RemoteDesktopControl control)
-            if (control.ReconnectCommand.CanExecute(null))
-                control.ReconnectCommand.Execute(null);
-    }
-
-    public ICommand DisconnectCommand => new RelayCommand(DisconnectAction, IsConnected_CanExecute);
-
-    private void DisconnectAction(object view)
-    {
-        if (view is RemoteDesktopControl control)
-            if (control.DisconnectCommand.CanExecute(null))
-                control.DisconnectCommand.Execute(null);
-    }
-
-    public ICommand FullscreenCommand => new RelayCommand(FullscreenAction, IsConnectedAndNotViewOnly_CanExecute);
-
-    private void FullscreenAction(object view)
-    {
-        if (view is RemoteDesktopControl control)
-            control.FullScreen();
-    }
-
-    public ICommand ViewOnlyCommand => new RelayCommand(ViewOnlyAction, IsConnected_CanExecute);
-
-    private void ViewOnlyAction(object view)
-    {
-        if (view is RemoteDesktopControl control)
-            control.ToggleViewOnly();
-    }
-
-    public ICommand AdjustScreenCommand => new RelayCommand(AdjustScreenAction, IsConnected_CanExecute);
-
-    private void AdjustScreenAction(object view)
-    {
-        if (view is RemoteDesktopControl control)
-            control.AdjustScreen(force: true);
-    }
-
-    public ICommand SendCtrlAltDelCommand =>
-        new RelayCommand(view => SendKeyAction(view, Keystroke.CtrlAltDel), IsConnectedAndNotViewOnly_CanExecute);
-
-    public ICommand SendTaskManagerCommand =>
-        new RelayCommand(view => SendKeyAction(view, Keystroke.TaskManager), IsConnectedAndNotViewOnly_CanExecute);
-
-    public ICommand SendLockCommand =>
-        new RelayCommand(view => SendKeyAction(view, Keystroke.Lock), IsConnectedAndNotViewOnly_CanExecute);
-
-    public ICommand SendShowDesktopCommand =>
-        new RelayCommand(view => SendKeyAction(view, Keystroke.ShowDesktop), IsConnectedAndNotViewOnly_CanExecute);
-
-    public ICommand SendExplorerCommand =>
-        new RelayCommand(view => SendKeyAction(view, Keystroke.Explorer), IsConnectedAndNotViewOnly_CanExecute);
-
-    public ICommand SendRunDialogCommand =>
-        new RelayCommand(view => SendKeyAction(view, Keystroke.RunDialog), IsConnectedAndNotViewOnly_CanExecute);
-
-    private async void SendKeyAction(object view, Keystroke keystroke)
-    {
-        if (view is not RemoteDesktopControl control)
-            return;
-
-        try
-        {
-            control.SendKey(keystroke);
-        }
-        catch (Exception ex)
-        {
-            ConfigurationManager.OnDialogOpen();
-
-            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error,
-                 $"{Strings.CouldNotSendKeystroke}\n\nMessage:\n{ex.Message}", ChildWindowIcon.Error);
-
-            ConfigurationManager.OnDialogClose();
-        }
-    }
-
     public ICommand ConnectProfileCommand => new RelayCommand(_ => ConnectProfileAction(), ConnectProfile_CanExecute);
 
     private bool ConnectProfile_CanExecute(object obj)
@@ -215,25 +110,32 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
     }
 
     public ICommand ConnectProfileAsCommand => new RelayCommand(_ => ConnectProfileAsAction(),
-        _ => !DialogHelper.IsAnyDialogOpen());
+        x => ConnectProfile_CanExecute(x) && !DialogHelper.IsAnyDialogOpen());
 
     private void ConnectProfileAsAction()
     {
         _ = ConnectProfileAs();
     }
 
-    public ICommand ConnectProfileExternalCommand => new RelayCommand(_ => ConnectProfileExternalAction());
+    public ICommand ConnectProfileExternalCommand =>
+        new RelayCommand(_ => ConnectProfileExternalAction(), ConnectProfile_CanExecute);
 
-    private void ConnectProfileExternalAction()
+    private async void ConnectProfileExternalAction()
     {
-        var args = new List<string>();
+        try
+        {
+            Process.Start(RemoteDesktopExternal.FileName,
+                RemoteDesktopExternal.GetArguments(RemoteDesktop.CreateSessionInfo(SelectedProfile)));
+        }
+        catch (Exception ex)
+        {
+            ConfigurationManager.OnDialogOpen();
 
-        if (SelectedProfile.RemoteDesktop_AdminSession)
-            args.Add("/admin");
+            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, ex.Message,
+                ChildWindowIcon.Error);
 
-        args.Add($"/V:{SelectedProfile.RemoteDesktop_Host}");
-
-        Process.Start("mstsc.exe", args);
+            ConfigurationManager.OnDialogClose();
+        }
     }
 
     public ItemActionCallback CloseItemCommand => CloseItemAction;
@@ -261,16 +163,14 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
             // Create new session info with default settings
             var sessionInfo = RemoteDesktop.CreateSessionInfo();
 
-            if (instance.Host.Contains(':'))
-            {
-                // Validate input via UI
-                sessionInfo.Hostname = instance.Host.Split(':')[0];
-                sessionInfo.Port = int.Parse(instance.Host.Split(':')[1]);
-            }
-            else
-            {
-                sessionInfo.Hostname = instance.Host;
-            }
+            // The input is validated by the UI
+            if (!RemoteDesktopHost.TryParse(instance.Host, out var hostname, out var port))
+                return;
+
+            sessionInfo.Hostname = hostname;
+
+            if (port.HasValue)
+                sessionInfo.Port = port.Value;
 
             if (instance.UseCredentials)
             {
@@ -359,7 +259,7 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
         (
             profileInfo.Name,
             profileInfo.RemoteDesktop_Host,
-            profileInfo.RemoteDesktop_AdminSession,
+            sessionInfo.AdminSession,
             sessionInfo.ViewOnly
         ));
 
@@ -380,6 +280,9 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
             tabId));
 
         SelectedTabIndex = TabItems.Count - 1;
+
+        // After the tab is shown, a dialog (run command) can still be open above it
+        Application.Current.Dispatcher.BeginInvoke(ConfigurationManager.OnTabOpened, DispatcherPriority.ContextIdle);
     }
 
     public void AddTab(string host)

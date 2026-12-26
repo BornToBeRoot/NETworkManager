@@ -19,12 +19,9 @@
              xmlns:networkManager="clr-namespace:NETworkManager"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:RemoteDesktopHostViewModel}">
     <UserControl.Resources>
-        <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
         <converters:IntNotZeroToVisibilityCollapsedConverter x:Key="IntNotZeroToVisibilityCollapsedConverter" />
-        <converters:IntZeroToVisibilityCollapsedConverter x:Key="IntZeroToVisibilityCollapsedConverter" />
         <converters:StringNullOrEmptyToBoolConverter x:Key="StringNullOrEmptyToBoolConverter" />
-        <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />
         <DataTemplate x:Key="RemoteDesktopProfileItemTemplate" DataType="{x:Type profiles:ProfileInfo}">
             <Grid Background="Transparent">
                 <Grid.ToolTip>
@@ -54,13 +51,13 @@
                     </Rectangle>
                 </MenuItem.Icon>
             </MenuItem>
-            <MenuItem Header="{x:Static localization:Strings.ConnectAs}"
+            <MenuItem Header="{x:Static localization:Strings.ConnectAsDots}"
                       Command="{Binding ConnectProfileAsCommand}">
                 <MenuItem.Icon>
                     <Rectangle Width="16" Height="16"
                                Fill="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}">
                         <Rectangle.OpacityMask>
-                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Monitor}" />
+                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=User}" />
                         </Rectangle.OpacityMask>
                     </Rectangle>
                 </MenuItem.Icon>
@@ -71,7 +68,7 @@
                     <Rectangle Width="16" Height="16"
                                Fill="{DynamicResource ResourceKey=MahApps.Brushes.Gray3}">
                         <Rectangle.OpacityMask>
-                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Monitor}" />
+                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=ExternalLink}" />
                         </Rectangle.OpacityMask>
                     </Rectangle>
                 </MenuItem.Icon>
@@ -92,129 +89,14 @@
         <!-- Tool area: box on the frame of the main window (the profile panel is the second box) -->
         <Border Grid.Column="0" Grid.Row="0" Style="{StaticResource ViewBox}">
             <Grid Style="{StaticResource ClippedContent}">
-                <dockablz:Layout Grid.Column="0" Grid.Row="0"
+                <dockablz:Layout x:Name="TabLayout" Grid.Column="0" Grid.Row="0"
+                                 dragablz:TabablzControl.IsEmptyChanged="TabLayout_IsEmptyChanged"
                                  Partition="{Binding InterTabPartition}">
                     <dockablz:Layout.Resources>
                         <DataTemplate x:Key="TabHeaderTemplate" DataType="{x:Type internalControls:DragablzTabItem}">
                             <Border Style="{StaticResource DragablzTabHeaderBorder}">
-                                <Grid Height="36">
-                                    <Grid.ContextMenu>
-                                        <ContextMenu>
-                                            <MenuItem Header="{x:Static localization:Strings.Reconnect}"
-                                                      Command="{Binding Data.ReconnectCommand, Source={StaticResource BindingProxy}}"
-                                                      CommandParameter="{Binding View}"
-                                                      Visibility="{Binding View.IsConnected, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}">
-                                                <MenuItem.Icon>
-                                                    <Rectangle Width="16" Height="16"
-                                                               Fill="{DynamicResource MahApps.Brushes.Gray3}">
-                                                        <Rectangle.OpacityMask>
-                                                            <VisualBrush Stretch="Uniform"
-                                                                         Visual="{icons:Lucide Kind=RotateCcw}" />
-                                                        </Rectangle.OpacityMask>
-                                                    </Rectangle>
-                                                </MenuItem.Icon>
-                                            </MenuItem>
-                                            <MenuItem Header="{x:Static localization:Strings.Disconnect}"
-                                                      Command="{Binding Data.DisconnectCommand, Source={StaticResource BindingProxy}}"
-                                                      CommandParameter="{Binding View}"
-                                                      Visibility="{Binding View.IsConnected, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
-                                                <MenuItem.Icon>
-                                                    <Rectangle Width="16" Height="16"
-                                                               Fill="{DynamicResource MahApps.Brushes.Gray3}">
-                                                        <Rectangle.OpacityMask>
-                                                            <VisualBrush Stretch="Uniform"
-                                                                         Visual="{icons:Lucide Kind=Unplug}" />
-                                                        </Rectangle.OpacityMask>
-                                                    </Rectangle>
-                                                </MenuItem.Icon>
-                                            </MenuItem>
-                                            <Separator />
-                                            <MenuItem Header="{x:Static localization:Strings.Fullscreen}"
-                                                      Command="{Binding Data.FullscreenCommand, Source={StaticResource BindingProxy}}"
-                                                      CommandParameter="{Binding View}">
-                                                <MenuItem.Icon>
-                                                    <Rectangle Width="16" Height="16"
-                                                               Fill="{DynamicResource MahApps.Brushes.Gray3}">
-                                                        <Rectangle.OpacityMask>
-                                                            <VisualBrush Stretch="Uniform"
-                                                                         Visual="{icons:Lucide Kind=Maximize}" />
-                                                        </Rectangle.OpacityMask>
-                                                    </Rectangle>
-                                                </MenuItem.Icon>
-                                            </MenuItem>
-                                            <MenuItem Header="{x:Static localization:Strings.AdjustScreen}"
-                                                      Command="{Binding Data.AdjustScreenCommand, Source={StaticResource BindingProxy}}"
-                                                      CommandParameter="{Binding View}">
-                                                <MenuItem.Icon>
-                                                    <Rectangle Width="16" Height="16"
-                                                               Fill="{DynamicResource MahApps.Brushes.Gray3}">
-                                                        <Rectangle.OpacityMask>
-                                                            <VisualBrush Stretch="Uniform"
-                                                                         Visual="{icons:Lucide Kind=Minimize}" />
-                                                        </Rectangle.OpacityMask>
-                                                    </Rectangle>
-                                                </MenuItem.Icon>
-                                            </MenuItem>
-                                            <MenuItem Header="{x:Static localization:Strings.ViewOnly}"
-                                                      Command="{Binding Data.ViewOnlyCommand, Source={StaticResource BindingProxy}}"
-                                                      CommandParameter="{Binding View}">
-                                                <MenuItem.Icon>
-                                                    <Rectangle Width="16" Height="16"
-                                                               Fill="{DynamicResource MahApps.Brushes.Gray3}">
-                                                        <Rectangle.Resources>
-                                                            <VisualBrush x:Key="VisualEye" Stretch="Uniform"
-                                                                         Visual="{icons:Lucide Kind=Eye}" />
-                                                            <VisualBrush x:Key="VisualEyeOff" Stretch="Uniform"
-                                                                         Visual="{icons:Lucide Kind=EyeOff}" />
-                                                        </Rectangle.Resources>
-                                                        <Rectangle.Style>
-                                                            <Style TargetType="{x:Type Rectangle}">
-                                                                <Setter Property="OpacityMask"
-                                                                        Value="{StaticResource VisualEyeOff}" />
-                                                                <Style.Triggers>
-                                                                    <DataTrigger Binding="{Binding View.IsViewOnly}"
-                                                                                 Value="True">
-                                                                        <Setter Property="OpacityMask"
-                                                                                Value="{StaticResource VisualEye}" />
-                                                                    </DataTrigger>
-                                                                </Style.Triggers>
-                                                            </Style>
-                                                        </Rectangle.Style>
-                                                    </Rectangle>
-                                                </MenuItem.Icon>
-                                            </MenuItem>
-                                            <Separator />
-                                            <MenuItem Header="{x:Static localization:Strings.KeyboardShortcuts}">
-                                                <MenuItem.Icon>
-                                                    <Rectangle Width="16" Height="16"
-                                                               Fill="{DynamicResource MahApps.Brushes.Gray3}">
-                                                        <Rectangle.OpacityMask>
-                                                            <VisualBrush Stretch="Uniform"
-                                                                         Visual="{icons:Lucide Kind=Keyboard}" />
-                                                        </Rectangle.OpacityMask>
-                                                    </Rectangle>
-                                                </MenuItem.Icon>
-                                                <MenuItem Header="{x:Static localization:Strings.CtrlAltDel}"
-                                                          Command="{Binding Data.SendCtrlAltDelCommand, Source={StaticResource BindingProxy}}"
-                                                          CommandParameter="{Binding View}" />
-                                                <MenuItem Header="{x:Static localization:Strings.TaskManager}"
-                                                          Command="{Binding Data.SendTaskManagerCommand, Source={StaticResource BindingProxy}}"
-                                                          CommandParameter="{Binding View}" />
-                                                <MenuItem Header="{x:Static localization:Strings.Lock}"
-                                                          Command="{Binding Data.SendLockCommand, Source={StaticResource BindingProxy}}"
-                                                          CommandParameter="{Binding View}" />
-                                                <MenuItem Header="{x:Static localization:Strings.ShowDesktop}"
-                                                          Command="{Binding Data.SendShowDesktopCommand, Source={StaticResource BindingProxy}}"
-                                                          CommandParameter="{Binding View}" />
-                                                <MenuItem Header="{x:Static localization:Strings.Explorer}"
-                                                          Command="{Binding Data.SendExplorerCommand, Source={StaticResource BindingProxy}}"
-                                                          CommandParameter="{Binding View}" />
-                                                <MenuItem Header="{x:Static localization:Strings.RunDialog}"
-                                                          Command="{Binding Data.SendRunDialogCommand, Source={StaticResource BindingProxy}}"
-                                                          CommandParameter="{Binding View}" />
-                                            </MenuItem>
-                                        </ContextMenu>
-                                    </Grid.ContextMenu>
+                                <Grid Height="36"
+                                      ContextMenu="{StaticResource ResourceKey=RemoteDesktopTabContextMenu}">
                                     <Grid.InputBindings>
                                         <MouseBinding Command="dragablz:TabablzControl.CloseItemCommand"
                                                       Gesture="MiddleClick" />
@@ -301,52 +183,28 @@
                         </dragablz:TabablzControl.HeaderSuffixContent>
                     </dragablz:TabablzControl>
                 </dockablz:Layout>
-                <Grid Grid.Column="0" Grid.Row="0"
-                      VerticalAlignment="Center"
-                      Visibility="{Binding Source={x:Static settings:ConfigurationManager.Current}, Path=RemoteDesktopTabCount, Converter={StaticResource IntZeroToVisibilityCollapsedConverter}}">
-                    <Button HorizontalAlignment="Center" Command="{Binding ConnectCommand}"
-                            Style="{StaticResource CleanButton}">
+                <!-- Shown without tabs in the main window (sessions in dragged-out windows don't count) -->
+                <StackPanel x:Name="StartPage" Grid.Column="0" Grid.Row="0" VerticalAlignment="Center">
+                    <icons:EmptyStateMessage Icon="Monitor" Text="{x:Static localization:Strings.NoOpenConnections}" />
+                    <Button Command="{Binding ConnectCommand}"
+                            Style="{StaticResource ImageWithTextButton}" HorizontalAlignment="Center" Margin="0,10,0,0">
                         <Button.Content>
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
-                                <Rectangle Width="20" Height="20">
+                                <Rectangle Style="{StaticResource ButtonWithImageRectangle}">
                                     <Rectangle.OpacityMask>
-                                        <VisualBrush Stretch="Fill" Visual="{icons:Lucide Kind=Plus}" />
+                                        <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Plus}" />
                                     </Rectangle.OpacityMask>
-                                    <Rectangle.Style>
-                                        <Style TargetType="{x:Type Rectangle}">
-                                            <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray3}" />
-                                            <Style.Triggers>
-                                                <DataTrigger
-                                                    Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsMouseOver}"
-                                                    Value="True">
-                                                    <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray5}" />
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </Rectangle.Style>
                                 </Rectangle>
-                                <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.NewConnectionDots}">
-                                    <TextBlock.Style>
-                                        <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource MessageTextBlock}">
-                                            <Style.Triggers>
-                                                <DataTrigger
-                                                    Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsMouseOver}"
-                                                    Value="True">
-                                                    <Setter Property="Foreground"
-                                                            Value="{DynamicResource MahApps.Brushes.Gray5}" />
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </TextBlock.Style>
-                                </TextBlock>
+                                <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.NewConnectionDots}"
+                                           Style="{StaticResource ButtonWithImageTextBlock}" />
                             </Grid>
                         </Button.Content>
                     </Button>
-                </Grid>
+                </StackPanel>
             </Grid>
         </Border>
         <GridSplitter Grid.Column="1" Grid.Row="0"

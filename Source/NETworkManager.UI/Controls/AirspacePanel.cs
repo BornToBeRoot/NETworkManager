@@ -52,6 +52,12 @@ public class AirspacePanel : ContentControl
     public static readonly DependencyProperty FixAirspaceProperty = DependencyProperty.Register(nameof(FixAirspace),
         typeof(bool), typeof(AirspacePanel), new FrameworkPropertyMetadata(false, OnFixAirspaceChanged));
 
+    /// <summary>
+    ///     Identifies the <see cref="UseScreenshot" /> dependency property.
+    /// </summary>
+    public static readonly DependencyProperty UseScreenshotProperty = DependencyProperty.Register(nameof(UseScreenshot),
+        typeof(bool), typeof(AirspacePanel), new FrameworkPropertyMetadata(true, OnUseScreenshotChanged));
+
     private ContentControl _airspaceContent;
     private Image _airspaceScreenshot;
 
@@ -62,6 +68,16 @@ public class AirspacePanel : ContentControl
     {
         get => (bool)GetValue(FixAirspaceProperty);
         set => SetValue(FixAirspaceProperty, value);
+    }
+
+    /// <summary>
+    ///     Show a screenshot while <see cref="FixAirspace" /> is set, otherwise the content is only hidden (e.g. if a
+    ///     dialog is already shown above the content, it would be part of the screenshot).
+    /// </summary>
+    public bool UseScreenshot
+    {
+        get => (bool)GetValue(UseScreenshotProperty);
+        set => SetValue(UseScreenshotProperty, value);
     }
 
     public override void OnApplyTemplate()
@@ -78,13 +94,26 @@ public class AirspacePanel : ContentControl
             panel.UpdateAirspace((bool)e.NewValue);
     }
 
+    private static void OnUseScreenshotChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        // Remove a screenshot that is already shown, a new one is only created with FixAirspace
+        if (d is AirspacePanel { FixAirspace: true } panel && !(bool)e.NewValue)
+            panel.UpdateAirspace(true);
+    }
+
     private void UpdateAirspace(bool fix)
     {
         // Template not applied (yet)
         if (_airspaceContent == null || _airspaceScreenshot == null)
             return;
 
-        if (fix)
+        if (fix && !UseScreenshot)
+        {
+            _airspaceContent.Visibility = Visibility.Hidden;
+            _airspaceScreenshot.Visibility = Visibility.Hidden;
+            _airspaceScreenshot.Source = null;
+        }
+        else if (fix)
         {
             // Content not visible or not shown in a window - nothing to capture, keep the content
             var screenshot = CreateScreenshotFromContent();

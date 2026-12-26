@@ -198,6 +198,7 @@ public class ProfileViewModel : ViewModelBase
         RemoteDesktop_Credentials = new WindowsCredentialsViewModel(profileInfo.RemoteDesktop_UseCredentials,
             profileInfo.RemoteDesktop_Username, profileInfo.RemoteDesktop_Domain, profileInfo.RemoteDesktop_Password,
             IsProfileFileEncrypted);
+        RemoteDesktop_OverrideAdminSession = profileInfo.RemoteDesktop_OverrideAdminSession;
         RemoteDesktop_AdminSession = profileInfo.RemoteDesktop_AdminSession;
         RemoteDesktop_OverrideDisplay = profileInfo.RemoteDesktop_OverrideDisplay;
         RemoteDesktop_AdjustScreenAutomatically = profileInfo.RemoteDesktop_AdjustScreenAutomatically;
@@ -260,6 +261,7 @@ public class ProfileViewModel : ViewModelBase
         RemoteDesktop_OverrideReconnectIfTheConnectionIsDropped =
             profileInfo.RemoteDesktop_OverrideReconnectIfTheConnectionIsDropped;
         RemoteDesktop_ReconnectIfTheConnectionIsDropped = profileInfo.RemoteDesktop_ReconnectIfTheConnectionIsDropped;
+        RemoteDesktop_OverrideNetworkConnectionType = profileInfo.RemoteDesktop_OverrideNetworkConnectionType;
         RemoteDesktop_NetworkConnectionType =
             RemoteDesktop_NetworkConnectionTypes.FirstOrDefault(x =>
                 x == profileInfo.RemoteDesktop_NetworkConnectionType);
@@ -1576,6 +1578,19 @@ public class ProfileViewModel : ViewModelBase
     /// </summary>
     public WindowsCredentialsViewModel RemoteDesktop_Credentials { get; }
 
+    public bool RemoteDesktop_OverrideAdminSession
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
     public bool RemoteDesktop_AdminSession
     {
         get;
@@ -2292,6 +2307,7 @@ public class ProfileViewModel : ViewModelBase
 
             field = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(RemoteDesktop_CanChangePerformance));
         }
     }
 
@@ -2311,8 +2327,16 @@ public class ProfileViewModel : ViewModelBase
 
             field = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(RemoteDesktop_CanChangePerformance));
         }
     }
+
+    /// <summary>
+    ///     The performance options are not used if the network connection type is detected automatically.
+    /// </summary>
+    public bool RemoteDesktop_CanChangePerformance => RemoteDesktop_OverrideNetworkConnectionType &&
+                                                      RemoteDesktop_NetworkConnectionType !=
+                                                      NetworkConnectionType.DetectAutomatically;
 
     public bool RemoteDesktop_DesktopBackground
     {

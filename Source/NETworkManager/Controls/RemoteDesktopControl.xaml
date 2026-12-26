@@ -13,17 +13,15 @@
                        mc:Ignorable="d" Loaded="UserControl_Loaded"                       
                        d:DataContext="{d:DesignInstance internalControls:RemoteDesktopControl}">
     <icons:UserControlBase.Resources>
-        <converters:BooleanReverseConverter x:Key="BooleanReverseConverter" />
         <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
-        <converters:BooleanReverseToVisibilityHiddenConverter x:Key="BooleanReverseToVisibilityHiddenConverter" />
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
     </icons:UserControlBase.Resources>
-    <Grid x:Name="RdpGrid">
+    <Grid x:Name="RdpGrid" SizeChanged="RdpGrid_SizeChanged">
         <!-- Placeholder instead of the embedded window while a tab is dragged (drop zones of Dragablz
              visible above it) -->
         <internalControls:EmbeddedWindowDragPresenter ApplicationName="RemoteDesktop"
                                            IsDragging="{Binding Source={x:Static settings:ConfigurationManager.Current}, Path=IsRemoteDesktopWindowDragging}">
-            <WindowsFormsHost MaxWidth="{Binding WindowsFormsHostMaxWidth, Mode=OneWay}"
+            <WindowsFormsHost x:Name="RdpHost" MaxWidth="{Binding WindowsFormsHostMaxWidth, Mode=OneWay}"
                               MaxHeight="{Binding WindowsFormsHostMaxHeight, Mode=OneWay}"
                               Background="{DynamicResource ResourceKey=MahApps.Brushes.Window.Background}"                          
                               DpiChanged="WindowsFormsHost_DpiChanged">            
@@ -39,31 +37,61 @@
                 <mstsc:AxMsRdpClient10NotSafeForScripting x:Name="RdpClient" />
             </WindowsFormsHost>
         </internalControls:EmbeddedWindowDragPresenter>
-        <Grid VerticalAlignment="Center" HorizontalAlignment="Center" TextBlock.TextAlignment="Center"
+        <!-- State of the session: connecting or disconnected -->
+        <Grid VerticalAlignment="Center" HorizontalAlignment="Center" Margin="10"
               Visibility="{Binding IsConnected, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="20" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-            <TextBlock Grid.Row="0" Text="{x:Static localization:Strings.Disconnected}"
-                       Style="{StaticResource HeaderTextBlock}"
-                       Visibility="{Binding IsConnecting, Converter={StaticResource BooleanReverseToVisibilityHiddenConverter}}" />
-            <icons:StatusMessageText Grid.Row="1"
-                       Text="{Binding DisconnectReason}"
-                       Visibility="{Binding IsConnecting, Converter={StaticResource BooleanReverseToVisibilityHiddenConverter}}" />
-            <mah:ProgressRing Style="{StaticResource ProgressRingLarge}" Grid.Row="0" Grid.RowSpan="2" IsActive="{Binding IsConnecting}"
-                              Visibility="{Binding IsConnecting, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
-            <Button Grid.Row="3" Content="{x:Static localization:Strings.Reconnect}"
-                    Command="{Binding ReconnectCommand}"
-                    Visibility="{Binding IsConnecting, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}"
-                    IsDefault="True"
-                    IsEnabled="{Binding IsConnecting, Converter={StaticResource BooleanReverseConverter}}"
-                    HorizontalAlignment="Center" Style="{StaticResource DefaultButton}" />
-            <TextBlock Grid.Row="3" Text="{x:Static localization:Strings.ConnectingDots}"
-                       Style="{StaticResource MessageTextBlock}"
-                       Visibility="{Binding IsConnecting, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
-        </Grid>        
+            <StackPanel Visibility="{Binding IsConnecting, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                <mah:ProgressRing IsActive="{Binding IsConnecting}" Style="{StaticResource ProgressRingLarge}"
+                                  Margin="0,0,0,10" />
+                <TextBlock Text="{x:Static localization:Strings.ConnectingDots}"
+                           Style="{StaticResource MessageTextBlock}" />
+                <TextBlock Text="{Binding Host}" FontFamily="{StaticResource Fonts.Family.Mono}"
+                           Style="{StaticResource CenterTextBlock}" HorizontalAlignment="Center" Margin="0,10,0,0" />
+                <Button Command="{Binding DisconnectCommand}"
+                        Style="{StaticResource ImageWithTextButton}" HorizontalAlignment="Center" Margin="0,10,0,0">
+                    <Button.Content>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Rectangle Style="{StaticResource ButtonWithImageRectangle}">
+                                <Rectangle.OpacityMask>
+                                    <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=X}" />
+                                </Rectangle.OpacityMask>
+                            </Rectangle>
+                            <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.Cancel}"
+                                       Style="{StaticResource ButtonWithImageTextBlock}" />
+                        </Grid>
+                    </Button.Content>
+                </Button>
+            </StackPanel>
+            <StackPanel Visibility="{Binding IsConnecting, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}">
+                <icons:EmptyStateMessage Icon="Unplug" Text="{x:Static localization:Strings.Disconnected}" />
+                <TextBlock Text="{Binding Host}" FontFamily="{StaticResource Fonts.Family.Mono}"
+                           Style="{StaticResource CenterTextBlock}" HorizontalAlignment="Center" Margin="0,10,0,0" />
+                <icons:StatusMessageText Text="{Binding DisconnectReason}" Level="{Binding DisconnectReasonLevel}"
+                                         HorizontalAlignment="Center" MaxWidth="600" Margin="0,10,0,0" />
+                <!-- Not IsDefault: it would apply to the whole window, e.g. Enter in the profile search -->
+                <Button x:Name="ButtonReconnect" Command="{Binding ReconnectCommand}"
+                        Style="{StaticResource ImageWithTextButton}" HorizontalAlignment="Center" Margin="0,10,0,0">
+                    <Button.Content>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Rectangle Style="{StaticResource ButtonWithImageRectangle}">
+                                <Rectangle.OpacityMask>
+                                    <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=RotateCcw}" />
+                                </Rectangle.OpacityMask>
+                            </Rectangle>
+                            <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.Reconnect}"
+                                       Style="{StaticResource ButtonWithImageTextBlock}" />
+                        </Grid>
+                    </Button.Content>
+                </Button>
+            </StackPanel>
+        </Grid>
     </Grid>
 </icons:UserControlBase>

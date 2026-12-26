@@ -286,15 +286,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to server-01.borntoberoot.net:3389.
-        /// </summary>
-        public static string ExampleHostWithRDPPort {
-            get {
-                return ResourceManager.GetString("ExampleHostWithRDPPort", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Maintenance.
         /// </summary>
         public static string ExampleHttpContent {

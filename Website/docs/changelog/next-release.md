@@ -88,6 +88,11 @@ Release date: **xx.xx.2026**
 - Canceling while the registrar is queried keeps the result of the registry. [#3830](https://github.com/BornToBeRoot/NETworkManager/pull/3830)
 - The text export contains the query and the warnings, and errors are shown in the language of the application. [#3830](https://github.com/BornToBeRoot/NETworkManager/pull/3830)
 
+**Remote Desktop**
+
+- New design of the tab while connecting and after a disconnect: it shows the host, and connecting can be canceled. [#3839](https://github.com/BornToBeRoot/NETworkManager/pull/3839)
+- **Connect external** uses the port of the profile, group or settings, and the connect dialog shows the default port. [#3839](https://github.com/BornToBeRoot/NETworkManager/pull/3839)
+
 **SNTP Lookup**
 
 - New design of the results with the number of answers and errors, **Open in** and **Copy** for several servers. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
@@ -108,6 +113,7 @@ Release date: **xx.xx.2026**
 - Dialogs are no longer opened several times by fast clicks or shortcuts (e.g. `F2`), and a double click on **Save** no longer adds an entry twice. [#3819](https://github.com/BornToBeRoot/NETworkManager/pull/3819)
 - Closing a dragged-out tab window with an open dialog no longer blocks buttons in the main window (e.g. **Scan**). [#3819](https://github.com/BornToBeRoot/NETworkManager/pull/3819)
 - Dialogs always focus the first input when opened (e.g. **Connect as...** of Remote Desktop, or PuTTY with a serial line), with the cursor after a pre-filled host. [#3820](https://github.com/BornToBeRoot/NETworkManager/pull/3820)
+- Dialogs and the run command are no longer hidden behind an embedded window (e.g. Remote Desktop, PuTTY) when the tool is switched or a session is opened while they are open. [#3839](https://github.com/BornToBeRoot/NETworkManager/pull/3839)
 - The profile panel expands to the width it was last resized to, also after it was collapsed by dragging the splitter.
 
 **Setup**
@@ -219,6 +225,7 @@ Release date: **xx.xx.2026**
 - A space in a host (e.g. `server1 server2`) is shown as invalid. Before, it was removed and another host was scanned. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
 - **Wake on LAN** uses the broadcast address of the network of the host. Before, the magic packet could be sent to another network. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
 - The MAC address `00:00:00:00:00:00` (e.g. of Samba servers) is no longer shown. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
+- Usernames with a space (e.g. `John Doe`) can be used for the Windows credentials. [#3839](https://github.com/BornToBeRoot/NETworkManager/pull/3839)
 
 **Port Scanner**
 
@@ -241,6 +248,20 @@ Release date: **xx.xx.2026**
 
 - **Export...** only offers **Selected** if rows are selected. Before, an empty file was written. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
 - The saved DNS server and type of a host are also restored if it is selected from the history with `Up` / `Down` or the mouse wheel. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
+
+**Remote Desktop**
+
+- Closing a tab releases the memory of the session, and also ends a connection that is still being established. [#3836](https://github.com/BornToBeRoot/NETworkManager/issues/3836) [#3839](https://github.com/BornToBeRoot/NETworkManager/pull/3839)
+- The options of profiles and groups are applied and saved correctly: admin (console) session, color depth, network connection type with its performance options, and the gateway credentials. An admin (console) session that was enabled in a group now takes effect. [#3839](https://github.com/BornToBeRoot/NETworkManager/pull/3839)
+- The gateway logon method **Allow me to select later** is used. Before, another method was selected. [#3839](https://github.com/BornToBeRoot/NETworkManager/pull/3839)
+- **Adjust screen automatically** reacts to every change of the size, e.g. a double click on the title bar, the profile panel, a tab in the background or while connecting. [#3839](https://github.com/BornToBeRoot/NETworkManager/pull/3839)
+- The scaling of the session is correct at 175 % and more than 200 %, and if the window is moved to another monitor while connecting or disconnected. [#3839](https://github.com/BornToBeRoot/NETworkManager/pull/3839)
+- Invalid screen sizes and hosts (e.g. `server:3389:99`) are shown as invalid, the fixed screen size is used if no valid custom size is entered in the settings, and connection errors are shown in the tab, also why the server refused or ended a session (e.g. missing permission or license). [#3839](https://github.com/BornToBeRoot/NETworkManager/pull/3839)
+- `Enter` outside of the tab (e.g. in the profile search) no longer reconnects a disconnected session, and a view only session no longer takes the focus when it is connected. [#3839](https://github.com/BornToBeRoot/NETworkManager/pull/3839)
+- Usernames with a space (e.g. `John Doe`) can be used. [#3839](https://github.com/BornToBeRoot/NETworkManager/pull/3839)
+- IPv6 addresses can be used in the connect dialog, **Connect as...** and the run command. [#3839](https://github.com/BornToBeRoot/NETworkManager/pull/3839)
+- If the remote computer requires Network Level Authentication (NLA), the tab shows which option to enable. [#3839](https://github.com/BornToBeRoot/NETworkManager/pull/3839)
+- The start page is shown if all sessions are in dragged-out windows. [#3839](https://github.com/BornToBeRoot/NETworkManager/pull/3839)
 
 **Wake on LAN**
 

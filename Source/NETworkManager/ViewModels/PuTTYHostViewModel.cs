@@ -22,6 +22,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Threading;
 using PuTTYProfile = NETworkManager.Settings.Application.PuTTY;
 
 namespace NETworkManager.ViewModels;
@@ -410,6 +411,9 @@ public class PuTTYHostViewModel : ProfileHostViewModelBase
 
         // Select the added tab
         SelectedTabIndex = TabItems.Count - 1;
+
+        // After the tab is shown, a dialog (run command) can still be open above it
+        Application.Current.Dispatcher.BeginInvoke(ConfigurationManager.OnTabOpened, DispatcherPriority.ContextIdle);
     }
 
     public void AddTab(string host)

@@ -228,6 +228,38 @@
                                                 <MultiDataTrigger>
                                                     <MultiDataTrigger.Conditions>
                                                         <Condition
+                                                            Binding="{Binding Data.RemoteDesktop_OverrideDisplay, Source={StaticResource BindingProxy}}"
+                                                            Value="True" />
+                                                        <Condition
+                                                            Binding="{Binding Data.RemoteDesktop_UseCustomScreenSize, Source={StaticResource BindingProxy}}"
+                                                            Value="True" />
+                                                        <Condition
+                                                            Binding="{Binding ElementName=TextBoxRemoteDesktopCustomScreenWidth, Path=(Validation.HasError)}"
+                                                            Value="True" />
+                                                    </MultiDataTrigger.Conditions>
+                                                    <MultiDataTrigger.Setters>
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                    </MultiDataTrigger.Setters>
+                                                </MultiDataTrigger>
+                                                <MultiDataTrigger>
+                                                    <MultiDataTrigger.Conditions>
+                                                        <Condition
+                                                            Binding="{Binding Data.RemoteDesktop_OverrideDisplay, Source={StaticResource BindingProxy}}"
+                                                            Value="True" />
+                                                        <Condition
+                                                            Binding="{Binding Data.RemoteDesktop_UseCustomScreenSize, Source={StaticResource BindingProxy}}"
+                                                            Value="True" />
+                                                        <Condition
+                                                            Binding="{Binding ElementName=TextBoxRemoteDesktopCustomScreenHeight, Path=(Validation.HasError)}"
+                                                            Value="True" />
+                                                    </MultiDataTrigger.Conditions>
+                                                    <MultiDataTrigger.Setters>
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                    </MultiDataTrigger.Setters>
+                                                </MultiDataTrigger>
+                                                <MultiDataTrigger>
+                                                    <MultiDataTrigger.Conditions>
+                                                        <Condition
                                                             Binding="{Binding Data.RemoteDesktop_OverridePort, Source={StaticResource BindingProxy}}"
                                                             Value="True" />
                                                         <Condition
@@ -1134,13 +1166,18 @@
                                 </Grid.ColumnDefinitions>
                                 <internalControls:WindowsCredentialsControl Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="4"
                                                                          DataContext="{Binding RemoteDesktop_Credentials}" />
-                                <TextBlock Grid.Column="0" Grid.Row="2" Text="{x:Static localization:Strings.AdminConsoleSession}" />
-                                <mah:ToggleSwitch Grid.Column="2" Grid.Row="2" OffContent="" OnContent="" IsOn="{Binding RemoteDesktop_AdminSession}" />
-                                <TextBlock Grid.Column="0" Grid.Row="4" Grid.ColumnSpan="4"
+                                <TextBlock Grid.Column="0" Grid.Row="2" Grid.ColumnSpan="4"
                                            Text="{x:Static localization:Strings.OverrideDefaultSettings}"
                                            Style="{StaticResource HeaderTextBlock}" Margin="0,10,0,0" />
-                                <Separator Grid.Column="0" Grid.Row="6" Grid.ColumnSpan="4"
+                                <Separator Grid.Column="0" Grid.Row="4" Grid.ColumnSpan="4"
                                            Background="{DynamicResource Brushes.Surface.Border}" Margin="0,0,0,10" />
+                                <CheckBox Grid.Column="0" Grid.Row="6"
+                                          Content="{x:Static localization:Strings.AdminConsoleSession}"
+                                          IsChecked="{Binding RemoteDesktop_OverrideAdminSession}"
+                                          Style="{StaticResource DefaultCheckBox}" />
+                                <mah:ToggleSwitch Grid.Column="2" Grid.Row="6" OffContent="" OnContent=""
+                                                  IsOn="{Binding RemoteDesktop_AdminSession}"
+                                                  IsEnabled="{Binding RemoteDesktop_OverrideAdminSession}" />
                                 <CheckBox Grid.Column="0" Grid.Row="8" VerticalAlignment="Top"
                                           Content="{x:Static localization:Strings.Display}"
                                           IsChecked="{Binding RemoteDesktop_OverrideDisplay}"
@@ -1190,26 +1227,26 @@
                                             </Grid.RowDefinitions>
                                             <TextBlock Grid.Column="0" Grid.Row="0"
                                                        Text="{x:Static localization:Strings.Width}" />
-                                            <TextBox Grid.Column="2" Grid.Row="0">
+                                            <TextBox x:Name="TextBoxRemoteDesktopCustomScreenWidth" Grid.Column="2" Grid.Row="0">
                                                 <TextBox.Text>
                                                     <Binding Path="RemoteDesktop_CustomScreenWidth" Mode="TwoWay"
                                                              UpdateSourceTrigger="PropertyChanged">
                                                         <Binding.ValidationRules>
                                                             <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
-                                                            <validators:Int32Validator ValidatesOnTargetUpdated="True" />
+                                                            <validators:RemoteDesktopScreenSizeValidator ValidatesOnTargetUpdated="True" />
                                                         </Binding.ValidationRules>
                                                     </Binding>
                                                 </TextBox.Text>
                                             </TextBox>
                                             <TextBlock Grid.Column="0" Grid.Row="2"
                                                        Text="{x:Static localization:Strings.Height}" />
-                                            <TextBox Grid.Column="2" Grid.Row="2">
+                                            <TextBox x:Name="TextBoxRemoteDesktopCustomScreenHeight" Grid.Column="2" Grid.Row="2">
                                                 <TextBox.Text>
                                                     <Binding Path="RemoteDesktop_CustomScreenHeight" Mode="TwoWay"
                                                              UpdateSourceTrigger="PropertyChanged">
                                                         <Binding.ValidationRules>
                                                             <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
-                                                            <validators:Int32Validator ValidatesOnTargetUpdated="True" />
+                                                            <validators:RemoteDesktopScreenSizeValidator ValidatesOnTargetUpdated="True" />
                                                         </Binding.ValidationRules>
                                                     </Binding>
                                                 </TextBox.Text>
@@ -1451,6 +1488,9 @@
                                                 <MultiDataTrigger>
                                                     <MultiDataTrigger.Conditions>
                                                         <Condition
+                                                            Binding="{Binding RemoteDesktop_OverrideGatewayServer}"
+                                                            Value="True" />
+                                                        <Condition
                                                             Binding="{Binding RemoteDesktop_EnableGatewayServer}"
                                                             Value="True" />
                                                         <Condition
@@ -1471,8 +1511,7 @@
                                         <Binding Path="RemoteDesktop_GatewayServerUsername" Mode="TwoWay"
                                                  UpdateSourceTrigger="PropertyChanged">
                                             <Binding.ValidationRules>
-                                                <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
-                                                <validators:NoSpacesValidator ValidatesOnTargetUpdated="True" />
+                                                <validators:WindowsAccountNameValidator ValidatesOnTargetUpdated="True" />
                                             </Binding.ValidationRules>
                                         </Binding>
                                     </TextBox.Text>
@@ -1488,6 +1527,9 @@
                                             <Style.Triggers>
                                                 <MultiDataTrigger>
                                                     <MultiDataTrigger.Conditions>
+                                                        <Condition
+                                                            Binding="{Binding RemoteDesktop_OverrideGatewayServer}"
+                                                            Value="True" />
                                                         <Condition
                                                             Binding="{Binding RemoteDesktop_EnableGatewayServer}"
                                                             Value="True" />
@@ -1535,6 +1577,9 @@
                                                 </DataTrigger>
                                                 <MultiDataTrigger>
                                                     <MultiDataTrigger.Conditions>
+                                                        <Condition
+                                                            Binding="{Binding RemoteDesktop_OverrideGatewayServer}"
+                                                            Value="True" />
                                                         <Condition
                                                             Binding="{Binding RemoteDesktop_EnableGatewayServer}"
                                                             Value="True" />
@@ -1690,39 +1735,39 @@
                                            VerticalAlignment="Center" Style="{StaticResource DisabledTextBlock}" />
                                 <mah:ToggleSwitch Grid.Column="2" Grid.Row="62" OffContent="" OnContent=""
                                                   IsOn="{Binding RemoteDesktop_DesktopBackground}"
-                                                  IsEnabled="{Binding RemoteDesktop_OverrideNetworkConnectionType}" />
+                                                  IsEnabled="{Binding RemoteDesktop_CanChangePerformance}" />
                                 <TextBlock Grid.Column="0" Grid.Row="64"
                                            Text="{x:Static localization:Strings.FontSmoothing}" Margin="24,0,0,0"
                                            VerticalAlignment="Center" Style="{StaticResource DisabledTextBlock}" />
                                 <mah:ToggleSwitch Grid.Column="2" Grid.Row="64" OffContent="" OnContent=""
                                                   IsOn="{Binding RemoteDesktop_FontSmoothing}"
-                                                  IsEnabled="{Binding RemoteDesktop_OverrideNetworkConnectionType}" />
+                                                  IsEnabled="{Binding RemoteDesktop_CanChangePerformance}" />
                                 <TextBlock Grid.Column="0" Grid.Row="66"
                                            Text="{x:Static localization:Strings.DesktopComposition}" Margin="24,0,0,0"
                                            VerticalAlignment="Center" Style="{StaticResource DisabledTextBlock}" />
                                 <mah:ToggleSwitch Grid.Column="2" Grid.Row="66" OffContent="" OnContent=""
                                                   IsOn="{Binding RemoteDesktop_DesktopComposition}"
-                                                  IsEnabled="{Binding RemoteDesktop_OverrideNetworkConnectionType}" />
+                                                  IsEnabled="{Binding RemoteDesktop_CanChangePerformance}" />
                                 <TextBlock Grid.Column="0" Grid.Row="68"
                                            Text="{x:Static localization:Strings.ShowWindowContentsWhileDragging}"
                                            Margin="24,0,0,0" VerticalAlignment="Center"
                                            Style="{StaticResource DisabledTextBlock}" />
                                 <mah:ToggleSwitch Grid.Column="2" Grid.Row="68" OffContent="" OnContent=""
                                                   IsOn="{Binding RemoteDesktop_ShowWindowContentsWhileDragging}"
-                                                  IsEnabled="{Binding RemoteDesktop_OverrideNetworkConnectionType}" />
+                                                  IsEnabled="{Binding RemoteDesktop_CanChangePerformance}" />
                                 <TextBlock Grid.Column="0" Grid.Row="70"
                                            Text="{x:Static localization:Strings.MenuAndWindowAnimation}"
                                            Margin="24,0,0,0" VerticalAlignment="Center"
                                            Style="{StaticResource DisabledTextBlock}" />
                                 <mah:ToggleSwitch Grid.Column="2" Grid.Row="70" OffContent="" OnContent=""
                                                   IsOn="{Binding RemoteDesktop_MenuAndWindowAnimation}"
-                                                  IsEnabled="{Binding RemoteDesktop_OverrideNetworkConnectionType}" />
+                                                  IsEnabled="{Binding RemoteDesktop_CanChangePerformance}" />
                                 <TextBlock Grid.Column="0" Grid.Row="72"
                                            Text="{x:Static localization:Strings.VisualStyles}" Margin="24,0,0,0"
                                            VerticalAlignment="Center" Style="{StaticResource DisabledTextBlock}" />
                                 <mah:ToggleSwitch Grid.Column="2" Grid.Row="72" OffContent="" OnContent=""
                                                   IsOn="{Binding RemoteDesktop_VisualStyles}"
-                                                  IsEnabled="{Binding RemoteDesktop_OverrideNetworkConnectionType}" />
+                                                  IsEnabled="{Binding RemoteDesktop_CanChangePerformance}" />
                             </Grid>
                         </StackPanel>
                     </ScrollViewer>
@@ -2287,6 +2332,30 @@
                             <DataTrigger Binding="{Binding RemoteDesktop_Credentials.HasError}" Value="True">
                                 <Setter Property="IsEnabled" Value="False" />
                             </DataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding RemoteDesktop_OverrideDisplay}" Value="True" />
+                                    <Condition Binding="{Binding RemoteDesktop_UseCustomScreenSize}" Value="True" />
+                                    <Condition
+                                        Binding="{Binding ElementName=TextBoxRemoteDesktopCustomScreenWidth, Path=(Validation.HasError)}"
+                                        Value="True" />
+                                </MultiDataTrigger.Conditions>
+                                <MultiDataTrigger.Setters>
+                                    <Setter Property="IsEnabled" Value="False" />
+                                </MultiDataTrigger.Setters>
+                            </MultiDataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding RemoteDesktop_OverrideDisplay}" Value="True" />
+                                    <Condition Binding="{Binding RemoteDesktop_UseCustomScreenSize}" Value="True" />
+                                    <Condition
+                                        Binding="{Binding ElementName=TextBoxRemoteDesktopCustomScreenHeight, Path=(Validation.HasError)}"
+                                        Value="True" />
+                                </MultiDataTrigger.Conditions>
+                                <MultiDataTrigger.Setters>
+                                    <Setter Property="IsEnabled" Value="False" />
+                                </MultiDataTrigger.Setters>
+                            </MultiDataTrigger>
                             <MultiDataTrigger>
                                 <MultiDataTrigger.Conditions>
                                     <Condition Binding="{Binding RemoteDesktop_OverridePort}" Value="True" />

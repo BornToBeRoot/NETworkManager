@@ -535,6 +535,19 @@ public class GroupViewModel : ViewModelBase
     /// </summary>
     public WindowsCredentialsViewModel RemoteDesktop_Credentials { get; }
 
+    public bool RemoteDesktop_OverrideAdminSession
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
     public bool RemoteDesktop_AdminSession
     {
         get;
@@ -1251,6 +1264,7 @@ public class GroupViewModel : ViewModelBase
 
             field = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(RemoteDesktop_CanChangePerformance));
         }
     }
 
@@ -1270,8 +1284,16 @@ public class GroupViewModel : ViewModelBase
 
             field = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(RemoteDesktop_CanChangePerformance));
         }
     }
+
+    /// <summary>
+    ///     The performance options are not used if the network connection type is detected automatically.
+    /// </summary>
+    public bool RemoteDesktop_CanChangePerformance => RemoteDesktop_OverrideNetworkConnectionType &&
+                                                      RemoteDesktop_NetworkConnectionType !=
+                                                      NetworkConnectionType.DetectAutomatically;
 
     public bool RemoteDesktop_DesktopBackground
     {
@@ -1860,6 +1882,7 @@ public class GroupViewModel : ViewModelBase
         RemoteDesktop_Credentials = new WindowsCredentialsViewModel(groupInfo.RemoteDesktop_UseCredentials,
             groupInfo.RemoteDesktop_Username, groupInfo.RemoteDesktop_Domain, groupInfo.RemoteDesktop_Password,
             IsProfileFileEncrypted);
+        RemoteDesktop_OverrideAdminSession = groupInfo.RemoteDesktop_OverrideAdminSession;
         RemoteDesktop_AdminSession = groupInfo.RemoteDesktop_AdminSession;
         RemoteDesktop_OverrideDisplay = groupInfo.RemoteDesktop_OverrideDisplay;
         RemoteDesktop_AdjustScreenAutomatically = groupInfo.RemoteDesktop_AdjustScreenAutomatically;
@@ -1919,6 +1942,7 @@ public class GroupViewModel : ViewModelBase
         RemoteDesktop_OverrideReconnectIfTheConnectionIsDropped =
             groupInfo.RemoteDesktop_OverrideReconnectIfTheConnectionIsDropped;
         RemoteDesktop_ReconnectIfTheConnectionIsDropped = groupInfo.RemoteDesktop_ReconnectIfTheConnectionIsDropped;
+        RemoteDesktop_OverrideNetworkConnectionType = groupInfo.RemoteDesktop_OverrideNetworkConnectionType;
         RemoteDesktop_NetworkConnectionType =
             RemoteDesktop_NetworkConnectionTypes.FirstOrDefault(x =>
                 x == groupInfo.RemoteDesktop_NetworkConnectionType);

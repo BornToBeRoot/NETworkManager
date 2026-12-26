@@ -93,6 +93,7 @@ public class GroupInfo
         RemoteDesktop_Username = group.RemoteDesktop_Username;
         RemoteDesktop_Domain = group.RemoteDesktop_Domain;
         RemoteDesktop_Password = group.RemoteDesktop_Password;
+        RemoteDesktop_OverrideAdminSession = group.RemoteDesktop_OverrideAdminSession;
         RemoteDesktop_AdminSession = group.RemoteDesktop_AdminSession;
         RemoteDesktop_OverrideDisplay = group.RemoteDesktop_OverrideDisplay;
         RemoteDesktop_AdjustScreenAutomatically = group.RemoteDesktop_AdjustScreenAutomatically;
@@ -149,18 +150,11 @@ public class GroupInfo
         RemoteDesktop_ReconnectIfTheConnectionIsDropped = group.RemoteDesktop_ReconnectIfTheConnectionIsDropped;
         RemoteDesktop_OverrideNetworkConnectionType = group.RemoteDesktop_OverrideNetworkConnectionType;
         RemoteDesktop_NetworkConnectionType = group.RemoteDesktop_NetworkConnectionType;
-        RemoteDesktop_OverrideDesktopBackground = group.RemoteDesktop_OverrideDesktopBackground;
         RemoteDesktop_DesktopBackground = group.RemoteDesktop_DesktopBackground;
-        RemoteDesktop_OverrideFontSmoothing = group.RemoteDesktop_OverrideFontSmoothing;
         RemoteDesktop_FontSmoothing = group.RemoteDesktop_FontSmoothing;
-        RemoteDesktop_OverrideDesktopComposition = group.RemoteDesktop_OverrideDesktopComposition;
         RemoteDesktop_DesktopComposition = group.RemoteDesktop_DesktopComposition;
-        RemoteDesktop_OverrideShowWindowContentsWhileDragging =
-            group.RemoteDesktop_OverrideShowWindowContentsWhileDragging;
         RemoteDesktop_ShowWindowContentsWhileDragging = group.RemoteDesktop_ShowWindowContentsWhileDragging;
-        RemoteDesktop_OverrideMenuAndWindowAnimation = group.RemoteDesktop_OverrideMenuAndWindowAnimation;
         RemoteDesktop_MenuAndWindowAnimation = group.RemoteDesktop_MenuAndWindowAnimation;
-        RemoteDesktop_OverrideVisualStyles = group.RemoteDesktop_OverrideVisualStyles;
         RemoteDesktop_VisualStyles = group.RemoteDesktop_VisualStyles;
 
         // PowerShell
@@ -382,6 +376,7 @@ public class GroupInfo
 
     [XmlIgnore] public SecureString RemoteDesktop_Password { get; set; }
 
+    public bool RemoteDesktop_OverrideAdminSession { get; set; }
     public bool RemoteDesktop_AdminSession { get; set; }
     public bool RemoteDesktop_OverrideDisplay { get; set; }
     public bool RemoteDesktop_AdjustScreenAutomatically { get; set; }
@@ -402,7 +397,10 @@ public class GroupInfo
     public bool RemoteDesktop_OverrideViewOnly { get; set; }
     public bool RemoteDesktop_ViewOnly { get; set; } = GlobalStaticConfiguration.RemoteDesktop_ViewOnly;
     public bool RemoteDesktop_OverrideCredSspSupport { get; set; }
-    public bool RemoteDesktop_EnableCredSspSupport { get; set; }
+
+    public bool RemoteDesktop_EnableCredSspSupport { get; set; } =
+        GlobalStaticConfiguration.RemoteDesktop_EnableCredSspSupport;
+
     public bool RemoteDesktop_OverrideAuthenticationLevel { get; set; }
 
     public uint RemoteDesktop_AuthenticationLevel { get; set; } =
@@ -459,17 +457,11 @@ public class GroupInfo
     public bool RemoteDesktop_ReconnectIfTheConnectionIsDropped { get; set; }
     public bool RemoteDesktop_OverrideNetworkConnectionType { get; set; }
     public NetworkConnectionType RemoteDesktop_NetworkConnectionType { get; set; }
-    public bool RemoteDesktop_OverrideDesktopBackground { get; set; }
     public bool RemoteDesktop_DesktopBackground { get; set; }
-    public bool RemoteDesktop_OverrideFontSmoothing { get; set; }
     public bool RemoteDesktop_FontSmoothing { get; set; }
-    public bool RemoteDesktop_OverrideDesktopComposition { get; set; }
     public bool RemoteDesktop_DesktopComposition { get; set; }
-    public bool RemoteDesktop_OverrideShowWindowContentsWhileDragging { get; set; }
     public bool RemoteDesktop_ShowWindowContentsWhileDragging { get; set; }
-    public bool RemoteDesktop_OverrideMenuAndWindowAnimation { get; set; }
     public bool RemoteDesktop_MenuAndWindowAnimation { get; set; }
-    public bool RemoteDesktop_OverrideVisualStyles { get; set; }
     public bool RemoteDesktop_VisualStyles { get; set; }
 
     public bool PowerShell_OverrideCommand { get; set; }

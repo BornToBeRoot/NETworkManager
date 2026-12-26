@@ -19,6 +19,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Threading;
 
 namespace NETworkManager.ViewModels;
 
@@ -236,6 +237,9 @@ public class WebConsoleHostViewModel : ProfileHostViewModelBase
         TabItems.Add(new DragablzTabItem(header ?? sessionInfo.Url, new WebConsoleControl(tabId, sessionInfo), tabId));
 
         SelectedTabIndex = TabItems.Count - 1;
+
+        // After the tab is shown, a dialog (run command) can still be open above it
+        Application.Current.Dispatcher.BeginInvoke(ConfigurationManager.OnTabOpened, DispatcherPriority.ContextIdle);
     }
 
     // Modify history list

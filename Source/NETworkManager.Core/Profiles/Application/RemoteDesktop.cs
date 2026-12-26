@@ -7,6 +7,11 @@ public static class RemoteDesktop
 {
     public static RemoteDesktopSessionInfo CreateSessionInfo()
     {
+        var (desktopWidth, desktopHeight) = RemoteDesktopDisplay.GetScreenSize(
+            SettingsManager.Current.RemoteDesktop_UseCustomScreenSize,
+            SettingsManager.Current.RemoteDesktop_CustomScreenWidth, SettingsManager.Current.RemoteDesktop_CustomScreenHeight,
+            SettingsManager.Current.RemoteDesktop_ScreenWidth, SettingsManager.Current.RemoteDesktop_ScreenHeight);
+
         return new RemoteDesktopSessionInfo
         {
             // Hostname
@@ -18,12 +23,8 @@ public static class RemoteDesktop
             // Display
             AdjustScreenAutomatically = SettingsManager.Current.RemoteDesktop_AdjustScreenAutomatically,
             UseCurrentViewSize = SettingsManager.Current.RemoteDesktop_UseCurrentViewSize,
-            DesktopWidth = SettingsManager.Current.RemoteDesktop_UseCustomScreenSize
-                ? SettingsManager.Current.RemoteDesktop_CustomScreenWidth
-                : SettingsManager.Current.RemoteDesktop_ScreenWidth,
-            DesktopHeight = SettingsManager.Current.RemoteDesktop_UseCustomScreenSize
-                ? SettingsManager.Current.RemoteDesktop_CustomScreenHeight
-                : SettingsManager.Current.RemoteDesktop_ScreenHeight,
+            DesktopWidth = desktopWidth,
+            DesktopHeight = desktopHeight,
             ColorDepth = SettingsManager.Current.RemoteDesktop_ColorDepth,
 
             // View only
@@ -75,9 +76,20 @@ public static class RemoteDesktop
     {
         var info = CreateSessionInfo();
 
-        // Get group info
-        var group = ProfileManager.GetGroupByName(profile.Group);
+        Apply(info, profile, ProfileManager.GetGroupByName(profile.Group));
 
+        return info;
+    }
+
+    /// <summary>
+    ///     Applies the options of the profile and its group to a session with the default settings: an option is taken
+    ///     from the profile if it is overridden there, then from the group, otherwise the default is kept.
+    /// </summary>
+    /// <param name="info">Session with the default settings.</param>
+    /// <param name="profile">Profile to connect to.</param>
+    /// <param name="group">Group of the profile.</param>
+    public static void Apply(RemoteDesktopSessionInfo info, ProfileInfo profile, GroupInfo group)
+    {
         // Override hostname
         info.Hostname = profile.RemoteDesktop_Host;
 
@@ -99,6 +111,12 @@ public static class RemoteDesktop
             info.Password = group.RemoteDesktop_Password;
         }
 
+        // Admin (console) session
+        if (profile.RemoteDesktop_OverrideAdminSession)
+            info.AdminSession = profile.RemoteDesktop_AdminSession;
+        else if (group.RemoteDesktop_OverrideAdminSession)
+            info.AdminSession = group.RemoteDesktop_AdminSession;
+
         // Network
         if (profile.RemoteDesktop_OverridePort)
             info.Port = profile.RemoteDesktop_Port;
@@ -110,26 +128,25 @@ public static class RemoteDesktop
         {
             info.AdjustScreenAutomatically = profile.RemoteDesktop_AdjustScreenAutomatically;
             info.UseCurrentViewSize = profile.RemoteDesktop_UseCurrentViewSize;
-            info.DesktopWidth = profile.RemoteDesktop_UseCustomScreenSize
-                ? profile.RemoteDesktop_CustomScreenWidth
-                : profile.RemoteDesktop_ScreenWidth;
-            info.DesktopHeight = profile.RemoteDesktop_UseCustomScreenSize
-                ? profile.RemoteDesktop_CustomScreenHeight
-                : profile.RemoteDesktop_ScreenHeight;
-            info.ColorDepth = profile.RemoteDesktop_ColorDepth;
+            (info.DesktopWidth, info.DesktopHeight) = RemoteDesktopDisplay.GetScreenSize(
+                profile.RemoteDesktop_UseCustomScreenSize,
+                profile.RemoteDesktop_CustomScreenWidth, profile.RemoteDesktop_CustomScreenHeight,
+                profile.RemoteDesktop_ScreenWidth, profile.RemoteDesktop_ScreenHeight);
         }
         else if (group.RemoteDesktop_OverrideDisplay)
         {
             info.AdjustScreenAutomatically = group.RemoteDesktop_AdjustScreenAutomatically;
             info.UseCurrentViewSize = group.RemoteDesktop_UseCurrentViewSize;
-            info.DesktopWidth = group.RemoteDesktop_UseCustomScreenSize
-                ? group.RemoteDesktop_CustomScreenWidth
-                : group.RemoteDesktop_ScreenWidth;
-            info.DesktopHeight = group.RemoteDesktop_UseCustomScreenSize
-                ? group.RemoteDesktop_CustomScreenHeight
-                : group.RemoteDesktop_ScreenHeight;
-            info.ColorDepth = group.RemoteDesktop_ColorDepth;
+            (info.DesktopWidth, info.DesktopHeight) = RemoteDesktopDisplay.GetScreenSize(
+                group.RemoteDesktop_UseCustomScreenSize,
+                group.RemoteDesktop_CustomScreenWidth, group.RemoteDesktop_CustomScreenHeight,
+                group.RemoteDesktop_ScreenWidth, group.RemoteDesktop_ScreenHeight);
         }
+
+        if (profile.RemoteDesktop_OverrideColorDepth)
+            info.ColorDepth = profile.RemoteDesktop_ColorDepth;
+        else if (group.RemoteDesktop_OverrideColorDepth)
+            info.ColorDepth = group.RemoteDesktop_ColorDepth;
 
         // View only
         if (profile.RemoteDesktop_OverrideViewOnly)
@@ -237,40 +254,24 @@ public static class RemoteDesktop
 
         // Performance
         if (profile.RemoteDesktop_OverrideNetworkConnectionType)
+        {
             info.NetworkConnectionType = profile.RemoteDesktop_NetworkConnectionType;
-        else if (group.RemoteDesktop_OverrideNetworkConnectionType)
-            info.NetworkConnectionType = group.RemoteDesktop_NetworkConnectionType;
-
-        if (profile.RemoteDesktop_OverrideDesktopBackground)
             info.DesktopBackground = profile.RemoteDesktop_DesktopBackground;
-        else if (group.RemoteDesktop_OverrideDesktopBackground)
-            info.DesktopBackground = group.RemoteDesktop_DesktopBackground;
-
-        if (profile.RemoteDesktop_OverrideFontSmoothing)
             info.FontSmoothing = profile.RemoteDesktop_FontSmoothing;
-        else if (group.RemoteDesktop_OverrideFontSmoothing)
-            info.FontSmoothing = group.RemoteDesktop_FontSmoothing;
-
-        if (profile.RemoteDesktop_OverrideDesktopComposition)
             info.DesktopComposition = profile.RemoteDesktop_DesktopComposition;
-        else if (group.RemoteDesktop_OverrideDesktopComposition)
-            info.DesktopComposition = group.RemoteDesktop_DesktopComposition;
-
-        if (profile.RemoteDesktop_OverrideShowWindowContentsWhileDragging)
             info.ShowWindowContentsWhileDragging = profile.RemoteDesktop_ShowWindowContentsWhileDragging;
-        else if (group.RemoteDesktop_OverrideShowWindowContentsWhileDragging)
-            info.ShowWindowContentsWhileDragging = group.RemoteDesktop_ShowWindowContentsWhileDragging;
-
-        if (profile.RemoteDesktop_OverrideMenuAndWindowAnimation)
             info.MenuAndWindowAnimation = profile.RemoteDesktop_MenuAndWindowAnimation;
-        else if (group.RemoteDesktop_OverrideMenuAndWindowAnimation)
-            info.MenuAndWindowAnimation = group.RemoteDesktop_MenuAndWindowAnimation;
-
-        if (profile.RemoteDesktop_OverrideVisualStyles)
             info.VisualStyles = profile.RemoteDesktop_VisualStyles;
-        else if (group.RemoteDesktop_OverrideVisualStyles)
+        }
+        else if (group.RemoteDesktop_OverrideNetworkConnectionType)
+        {
+            info.NetworkConnectionType = group.RemoteDesktop_NetworkConnectionType;
+            info.DesktopBackground = group.RemoteDesktop_DesktopBackground;
+            info.FontSmoothing = group.RemoteDesktop_FontSmoothing;
+            info.DesktopComposition = group.RemoteDesktop_DesktopComposition;
+            info.ShowWindowContentsWhileDragging = group.RemoteDesktop_ShowWindowContentsWhileDragging;
+            info.MenuAndWindowAnimation = group.RemoteDesktop_MenuAndWindowAnimation;
             info.VisualStyles = group.RemoteDesktop_VisualStyles;
-
-        return info;
+        }
     }
 }
