@@ -161,7 +161,7 @@ full-width row highlight.
 Windows have rounded corners on Windows 11 (`WindowCornerHelper.RoundCorners`).
 
 **Controls**:
-- Buttons: `HighlightedButton` (accent, the main action, e.g. **Scan**), `DefaultButton` / `ImageWithTextButton`
+- Buttons: `HighlightedButton` (accent, the main button of a dialog, e.g. **Save**), `DefaultButton` / `ImageWithTextButton`
   (min. width 100), `ImageButton` / `ImageDropDownButton` (transparent icon buttons). Status labels in the title bar
   (update available, restart required): `TitleBarBadgeButton` (accent tint, icon + text, text only in a wide window).
 - Disabled = `Opacity 0.55`, no veil. Read-only inputs while a task runs: `IsReadOnly` + `ComboBoxReadOnlyBehavior`.
