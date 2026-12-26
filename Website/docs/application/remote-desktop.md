@@ -43,6 +43,18 @@ Right-clicking a session tab opens a context menu:
 | **Keyboard shortcuts > Explorer**     | Sends Win+E to the remote computer, opening File Explorer (only if connected and not in view only mode)                                                                                           |
 | **Keyboard shortcuts > Run dialog**   | Sends Win+R to the remote computer, opening the Run dialog (only if connected and not in view only mode)                                                                                          |
 
+While a tab is connecting, **Cancel** stops the attempt.
+
+### Profile context menu
+
+Right-clicking a profile shows these additional actions:
+
+| Action               | Description                                                                                                     |
+| -------------------- | --------------------------------------------------------------------------------------------------------------- |
+| **Connect**          | Connects in a new tab with the settings of the profile and its group                                              |
+| **Connect as...**    | Opens the connect dialog to enter other credentials for this connection                                          |
+| **Connect external** | Opens the profile in the Remote Desktop client of Windows (`mstsc`). Only the host, the [port](#port) and [Admin (console) session](#admin-console-session-1) are used |
+
 ## Run command
 
 Open the tool with `remotedesktop`, `rdp` or `mstsc`. Add a host with an optional port (validated like the [host](#host) of the connect dialog):
@@ -271,12 +283,18 @@ Display setting used for the remote desktop connection.
   - `1280x768`
   - `1280x800`
   - `1280x1024`
-  - `1360x768`
+  - `1366x768`
   - `1440x900`
-  - `1440x1050`
+  - `1400x1050`
   - `1680x1050`
   - `1920x1080`
-- `Custom screen size` (Remote Desktop uses the custom screen size that can be entered in the text fields below.)
+- `Custom screen size` (Remote Desktop uses the custom screen size that can be entered in the text fields below, `200` - `8192` pixels.)
+
+:::note
+
+A fixed or custom screen size is multiplied by the scaling of Windows (e.g. `1920x1080` at 150 % is `2880x1620`), so the session is as large on every monitor.
+
+:::
 
 ### Color depth
 
@@ -315,7 +333,7 @@ Use the Credential Security Support Provider (CredSSP) protocol to authenticate 
 
 **Type:** `Boolean`
 
-**Default:** `Disabled`
+**Default:** `Enabled`
 
 ### Authentication level
 
@@ -400,7 +418,7 @@ Share the gateway credentials with the remote computer.
 
 :::note
 
-Only available if [Enable gateway server](#enable-gateway-server-2) is enabled.
+Only available if [Enable gateway server](#enable-gateway-server) is enabled.
 
 :::
 
@@ -478,7 +496,7 @@ Configure the remote audio playback for the remote desktop connection.
 
 **Type:** `NETworkManager.Models.RemoteDesktop.AudioRedirectionMode`
 
-**Default:** `Play on remote computer`
+**Default:** `Play on this computer`
 
 **Possible values:**
 
@@ -593,6 +611,8 @@ Configure the network connection type for the remote desktop connection.
 - `High-speed broadband (2 Mbps - 10 Mbps)`
 - `WAN (10 Mbps or higher with high latency)`
 - `LAN (10 Mbps or higher)`
+
+The options below the connection type (desktop background, font smoothing, desktop composition, show window contents while dragging, menu and window animation, visual styles) are preselected for the selected type and can be changed.
 
 ## Group
 
@@ -687,12 +707,18 @@ Display setting used for the remote desktop connection.
   - `1280x768`
   - `1280x800`
   - `1280x1024`
-  - `1360x768`
+  - `1366x768`
   - `1440x900`
-  - `1440x1050`
+  - `1400x1050`
   - `1680x1050`
   - `1920x1080`
-- `Custom screen size` (Remote Desktop uses the custom screen size that can be entered in the text fields below.)
+- `Custom screen size` (Remote Desktop uses the custom screen size that can be entered in the text fields below, `200` - `8192` pixels.)
+
+:::note
+
+A fixed or custom screen size is multiplied by the scaling of Windows (e.g. `1920x1080` at 150 % is `2880x1620`), so the session is as large on every monitor.
+
+:::
 
 ### Color depth
 
@@ -731,7 +757,7 @@ Use the Credential Security Support Provider (CredSSP) protocol to authenticate 
 
 **Type:** `Boolean`
 
-**Default:** `Disabled`
+**Default:** `Enabled`
 
 ### Authentication level
 
@@ -816,7 +842,7 @@ Share the gateway credentials with the remote computer.
 
 :::note
 
-Only available if [Enable gateway server](#enable-gateway-server-2) is enabled.
+Only available if [Enable gateway server](#enable-gateway-server-1) is enabled.
 
 :::
 
@@ -894,7 +920,7 @@ Configure the remote audio playback for the remote desktop connection.
 
 **Type:** `NETworkManager.Models.RemoteDesktop.AudioRedirectionMode`
 
-**Default:** `Play on remote computer`
+**Default:** `Play on this computer`
 
 **Possible values:**
 
@@ -1010,6 +1036,8 @@ Configure the network connection type for the remote desktop connection.
 - `WAN (10 Mbps or higher with high latency)`
 - `LAN (10 Mbps or higher)`
 
+The options below the connection type (desktop background, font smoothing, desktop composition, show window contents while dragging, menu and window animation, visual styles) are preselected for the selected type and can be changed.
+
 ## Settings
 
 ### Display
@@ -1033,12 +1061,18 @@ Display setting used for the remote desktop connection.
   - `1280x768`
   - `1280x800`
   - `1280x1024`
-  - `1360x768`
+  - `1366x768`
   - `1440x900`
-  - `1440x1050`
+  - `1400x1050`
   - `1680x1050`
   - `1920x1080`
-- `Custom screen size` (Remote Desktop uses the custom screen size that can be entered in the text fields below.)
+- `Custom screen size` (Remote Desktop uses the custom screen size that can be entered in the text fields below, `200` - `8192` pixels.)
+
+:::note
+
+A fixed or custom screen size is multiplied by the scaling of Windows (e.g. `1920x1080` at 150 % is `2880x1620`), so the session is as large on every monitor.
+
+:::
 
 ### Color depth
 
@@ -1172,7 +1206,7 @@ Configure the remote audio playback for the remote desktop connection.
 
 **Type:** `NETworkManager.Models.RemoteDesktop.AudioRedirectionMode`
 
-**Default:** `Play on remote computer`
+**Default:** `Play on this computer`
 
 **Possible values:**
 
@@ -1287,6 +1321,8 @@ Configure the network connection type for the remote desktop connection.
 - `High-speed broadband (2 Mbps - 10 Mbps)`
 - `WAN (10 Mbps or higher with high latency)`
 - `LAN (10 Mbps or higher)`
+
+The options below the connection type (desktop background, font smoothing, desktop composition, show window contents while dragging, menu and window animation, visual styles) are preselected for the selected type and can be changed.
 
 ## Troubleshooting and limits
 

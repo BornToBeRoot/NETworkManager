@@ -321,9 +321,6 @@
   <data name="ExampleGatewayDomain" xml:space="preserve">
     <value>gw.borntoberoot.net</value>
   </data>
-  <data name="ExampleHostWithRDPPort" xml:space="preserve">
-    <value>server-01.borntoberoot.net:3389</value>
-  </data>
   <data name="ExampleSsid" xml:space="preserve">
     <value>IoT-Devices</value>
   </data>
