@@ -1513,14 +1513,9 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
     #endregion
 
-    #region Handle WndProc messages (Single instance, handle HotKeys, handle window size events)
+    #region Handle WndProc messages (Single instance, handle HotKeys)
 
     private HwndSource _hwndSource;
-
-    private const int WmExitSizeMove = 0x232;
-    private const int WmSysCommand = 0x0112;
-    private const int ScMaximize = 0xF030;
-    private const int ScRestore = 0xF120;
 
     // This is called after MainWindow() and before OnContentRendered() --> to register hotkeys...
     protected override void OnSourceInitialized(EventArgs e)
@@ -1560,42 +1555,9 @@ public sealed partial class MainWindow : INotifyPropertyChanged
             return IntPtr.Zero;
         }
 
-        // Window size events
-        switch (msg)
-        {
-            // Handle window resize and move events
-            case WmExitSizeMove:
-                UpdateOnWindowResize();
-                break;
-
-            // Handle system commands (like maximize and restore)
-            case WmSysCommand:
-
-                switch (wParam.ToInt32())
-                {
-                    // Window is maximized
-                    case ScMaximize:
-                    // Window is restored (back to normal size from maximized state)
-                    case ScRestore:
-                        UpdateOnWindowResize();
-                        break;
-                }
-
-                break;
-        }
-
         handled = false;
 
         return IntPtr.Zero;
-    }
-
-    private void UpdateOnWindowResize()
-    {
-        foreach (var item in DragablzTabItem.GetTabItems(this))
-        {
-            if (item.View is RemoteDesktopControl control)
-                control.UpdateOnWindowResize();
-        }
     }
 
     #endregion

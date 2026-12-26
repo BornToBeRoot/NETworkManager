@@ -12,6 +12,7 @@ using System;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Threading;
 
 namespace NETworkManager.Controls;
 
@@ -23,6 +24,9 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
     private bool _initialized;
     private bool _configured;
     private bool _closed;
+
+    // Restarted with every change of the size, so that the session is only adjusted at the end
+    private readonly DispatcherTimer _adjustScreenTimer = new() { Interval = TimeSpan.FromMilliseconds(300) };
 
     private readonly Guid _tabId;
     private readonly RemoteDesktopSessionInfo _sessionInfo;
@@ -121,7 +125,10 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
         // Seed the initial view-only state from the session settings (applied on connect).
         IsViewOnly = sessionInfo.ViewOnly;
 
+        _adjustScreenTimer.Tick += AdjustScreenTimer_Tick;
+
         RdpClient.OnConnected += RdpClient_OnConnected;
+        RdpClient.OnLoginComplete += RdpClient_OnLoginComplete;
         RdpClient.OnDisconnected += RdpClient_OnDisconnected;
 
         Dispatcher.ShutdownStarted += Dispatcher_ShutdownStarted;
@@ -375,7 +382,7 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
         RdpClient.FullScreen = true;
     }
 
-    public async void AdjustScreen(bool force = false)
+    public void AdjustScreen(bool force = false)
     {
         try
         {
@@ -394,13 +401,6 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
                 Log.Debug("AdjustScreen - RDP session is not connected! We can't adjust the screen.");
                 return;
             }
-
-            // Wait for the control to be drawn (if window is resized or the DPI changes)
-            await Task.Delay(250);
-
-            // The session was disconnected or the tab was closed in the meantime
-            if (_closed || !IsConnected)
-                return;
 
             var desktopSize = GetDesktopSize();
 
@@ -618,10 +618,13 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
 
         _closed = true;
 
+        _adjustScreenTimer.Stop();
+
         // Detach the events, nothing may touch the released client
         Dispatcher.ShutdownStarted -= Dispatcher_ShutdownStarted;
         RdpHost.DpiChanged -= WindowsFormsHost_DpiChanged;
         RdpClient.OnConnected -= RdpClient_OnConnected;
+        RdpClient.OnLoginComplete -= RdpClient_OnLoginComplete;
         RdpClient.OnDisconnected -= RdpClient_OnDisconnected;
 
         // Disconnect the session, also while it is connecting (otherwise it could log on without a tab)
@@ -750,12 +753,15 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
     }
 
     /// <summary>
-    /// Update the screen size when the window is resized.
+    /// Adjust the screen automatically (if enabled) as soon as the size doesn't change anymore.
     /// </summary>
-    public void UpdateOnWindowResize()
+    private void AdjustScreenDelayed()
     {
-        if (_sessionInfo.AdjustScreenAutomatically)
-            AdjustScreen();
+        if (_closed || !_sessionInfo.AdjustScreenAutomatically)
+            return;
+
+        _adjustScreenTimer.Stop();
+        _adjustScreenTimer.Start();
     }
     #endregion
 
@@ -779,8 +785,30 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
         DisconnectReason = GetDisconnectReason(e.discReason);
     }
 
-    private void WindowsFormsHost_DpiChanged(object sender, DpiChangedEventArgs e)
+    private void RdpClient_OnLoginComplete(object sender, EventArgs e)
     {
+        // The size may have changed while connecting
+        AdjustScreenDelayed();
+    }
+
+    private void RdpGrid_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        // Window, splitter or profile panel resized, or a tab selected that was hidden in the meantime
+        AdjustScreenDelayed();
+    }
+
+    private void AdjustScreenTimer_Tick(object sender, EventArgs e)
+    {
+        _adjustScreenTimer.Stop();
+
+        AdjustScreen();
+    }
+
+    private async void WindowsFormsHost_DpiChanged(object sender, DpiChangedEventArgs e)
+    {
+        // Wait for the control to be drawn
+        await Task.Delay(250);
+
         AdjustScreen(force: true);
     }
     #endregion
