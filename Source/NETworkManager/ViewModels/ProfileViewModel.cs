@@ -261,6 +261,7 @@ public class ProfileViewModel : ViewModelBase
         RemoteDesktop_OverrideReconnectIfTheConnectionIsDropped =
             profileInfo.RemoteDesktop_OverrideReconnectIfTheConnectionIsDropped;
         RemoteDesktop_ReconnectIfTheConnectionIsDropped = profileInfo.RemoteDesktop_ReconnectIfTheConnectionIsDropped;
+        RemoteDesktop_OverrideNetworkConnectionType = profileInfo.RemoteDesktop_OverrideNetworkConnectionType;
         RemoteDesktop_NetworkConnectionType =
             RemoteDesktop_NetworkConnectionTypes.FirstOrDefault(x =>
                 x == profileInfo.RemoteDesktop_NetworkConnectionType);

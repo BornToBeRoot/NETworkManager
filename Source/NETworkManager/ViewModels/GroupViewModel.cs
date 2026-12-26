@@ -1933,6 +1933,7 @@ public class GroupViewModel : ViewModelBase
         RemoteDesktop_OverrideReconnectIfTheConnectionIsDropped =
             groupInfo.RemoteDesktop_OverrideReconnectIfTheConnectionIsDropped;
         RemoteDesktop_ReconnectIfTheConnectionIsDropped = groupInfo.RemoteDesktop_ReconnectIfTheConnectionIsDropped;
+        RemoteDesktop_OverrideNetworkConnectionType = groupInfo.RemoteDesktop_OverrideNetworkConnectionType;
         RemoteDesktop_NetworkConnectionType =
             RemoteDesktop_NetworkConnectionTypes.FirstOrDefault(x =>
                 x == groupInfo.RemoteDesktop_NetworkConnectionType);
