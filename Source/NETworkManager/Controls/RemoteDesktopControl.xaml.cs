@@ -802,8 +802,9 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
             RemoteDesktopDisconnectReason.IsError(e.discReason) ? StatusLevel.Error : StatusLevel.None;
         DisconnectReason = RemoteDesktopDisconnectReason.GetText(e.discReason);
 
+        // After the command is enabled again (requery with the priority Background)
         if (hasFocus)
-            Dispatcher.BeginInvoke(DispatcherPriority.Input, () => ButtonReconnect.Focus());
+            Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, () => ButtonReconnect.Focus());
     }
 
     private void RdpClient_OnLoginComplete(object sender, EventArgs e)
