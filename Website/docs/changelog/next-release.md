@@ -41,7 +41,7 @@ Release date: **xx.xx.2026**
 
 **Whois**
 
-- New settings page with the timeout of a query (10 seconds by default). See [Timeout](../application/whois.md#timeout-s).
+- New settings page with the timeout of a query (10 seconds by default). See [Timeout](../application/whois.md#timeout-s). [#3832](https://github.com/BornToBeRoot/NETworkManager/pull/3832)
 
 ## Improvements
 
@@ -71,10 +71,10 @@ Release date: **xx.xx.2026**
 
 **RDAP**
 
-- New design of the result. Contacts also show their IDs, status, remarks, website and job title, and DNSSEC the key data. **Expand all**, **Collapse all** and **Export...** are available in the actions menu (⋮) above the result.
-- **Open in** opens a nameserver in another tool, and **Copy** works for several rows.
-- Canceling while the registrar is queried keeps the result of the registry.
-- The text export contains the query and the warnings, and errors are shown in the language of the application.
+- New design of the result. Contacts also show their IDs, status, remarks, website and job title, and DNSSEC the key data. **Expand all**, **Collapse all** and **Export...** are available in the actions menu (⋮) above the result. [#3830](https://github.com/BornToBeRoot/NETworkManager/pull/3830)
+- **Open in** opens a nameserver in another tool, and **Copy** works for several rows. [#3830](https://github.com/BornToBeRoot/NETworkManager/pull/3830)
+- Canceling while the registrar is queried keeps the result of the registry. [#3830](https://github.com/BornToBeRoot/NETworkManager/pull/3830)
+- The text export contains the query and the warnings, and errors are shown in the language of the application. [#3830](https://github.com/BornToBeRoot/NETworkManager/pull/3830)
 
 **SNTP Lookup**
 
@@ -83,8 +83,8 @@ Release date: **xx.xx.2026**
 
 **Whois**
 
-- New design of the result, with the queried domain and the Whois server. **Export...** is available in the actions menu (⋮) above the result.
-- A running query can be canceled. `.de` domains also show the name servers and the date of the last change. If there is no Whois server for a domain or it can't be queried, the domain can be opened in RDAP.
+- New design of the result, with the queried domain and the Whois server. **Export...** is available in the actions menu (⋮) above the result. [#3832](https://github.com/BornToBeRoot/NETworkManager/pull/3832)
+- A running query can be canceled. `.de` domains also show the name servers and the date of the last change. If there is no Whois server for a domain or it can't be queried, the domain can be opened in RDAP. [#3832](https://github.com/BornToBeRoot/NETworkManager/pull/3832)
 
 ## Bug Fixes
 
@@ -177,13 +177,13 @@ Release date: **xx.xx.2026**
 
 **RDAP**
 
-- Responses with unexpected values (e.g. from smaller registries) are shown instead of an error, and an invalid answer of the registrar no longer hides the result of the registry.
-- IPv4 addresses with leading zeros (e.g. `010.0.0.1`) are no longer accepted. Before, another address was queried.
-- Reverse zones (e.g. `2.0.192.in-addr.arpa`), `.name` domains and hostnames with `_` are queried correctly.
-- Changing the type no longer clears the query.
-- Dates without a time are no longer shown a day too early, and nested contacts show who they belong to (e.g. the abuse contact of the registrar).
-- Queries work again after the first download of the bootstrap files was canceled or a file was damaged.
-- The registrar is also queried through a local SOCKS proxy, or if the registry sends several links.
+- Responses with unexpected values (e.g. from smaller registries) are shown instead of an error, and an invalid answer of the registrar no longer hides the result of the registry. [#3830](https://github.com/BornToBeRoot/NETworkManager/pull/3830)
+- IPv4 addresses with leading zeros (e.g. `010.0.0.1`) are no longer accepted. Before, another address was queried. [#3830](https://github.com/BornToBeRoot/NETworkManager/pull/3830)
+- Reverse zones (e.g. `2.0.192.in-addr.arpa`), `.name` domains and hostnames with `_` are queried correctly. [#3830](https://github.com/BornToBeRoot/NETworkManager/pull/3830)
+- Changing the type no longer clears the query. [#3830](https://github.com/BornToBeRoot/NETworkManager/pull/3830)
+- Dates without a time are no longer shown a day too early, and nested contacts show who they belong to (e.g. the abuse contact of the registrar). [#3830](https://github.com/BornToBeRoot/NETworkManager/pull/3830)
+- Queries work again after the first download of the bootstrap files was canceled or a file was damaged. [#3830](https://github.com/BornToBeRoot/NETworkManager/pull/3830)
+- The registrar is also queried through a local SOCKS proxy, or if the registry sends several links. [#3830](https://github.com/BornToBeRoot/NETworkManager/pull/3830)
 
 **mDNS Discovery**
 
@@ -222,10 +222,10 @@ Release date: **xx.xx.2026**
 
 **Whois**
 
-- `.name` domains with three parts (e.g. `john.smith.name`) and reverse zones (e.g. `2.0.192.in-addr.arpa`) are queried completely. Before, another domain was queried.
-- Internationalized domains (e.g. `münchen.de`) can be queried, also those with an internationalized top-level domain.
-- A server that doesn't respond no longer blocks the tab, an incomplete response is shown with a note, and an empty response shows an error.
-- The Whois server is found with Turkish regional settings (e.g. for `.io`), and special characters in the response are shown correctly.
+- `.name` domains with three parts (e.g. `john.smith.name`) and reverse zones (e.g. `2.0.192.in-addr.arpa`) are queried completely. Before, another domain was queried. [#3830](https://github.com/BornToBeRoot/NETworkManager/pull/3830)
+- Internationalized domains (e.g. `münchen.de`) can be queried, also those with an internationalized top-level domain. [#3832](https://github.com/BornToBeRoot/NETworkManager/pull/3832)
+- A server that doesn't respond no longer blocks the tab, an incomplete response is shown with a note, and an empty response shows an error. [#3832](https://github.com/BornToBeRoot/NETworkManager/pull/3832)
+- The Whois server is found with Turkish regional settings (e.g. for `.io`), and special characters in the response are shown correctly. [#3832](https://github.com/BornToBeRoot/NETworkManager/pull/3832)
 
 **WiFi**
 
