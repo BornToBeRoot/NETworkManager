@@ -113,7 +113,7 @@ Release date: **xx.xx.2026**
 - Dialogs are no longer opened several times by fast clicks or shortcuts (e.g. `F2`), and a double click on **Save** no longer adds an entry twice. [#3819](https://github.com/BornToBeRoot/NETworkManager/pull/3819)
 - Closing a dragged-out tab window with an open dialog no longer blocks buttons in the main window (e.g. **Scan**). [#3819](https://github.com/BornToBeRoot/NETworkManager/pull/3819)
 - Dialogs always focus the first input when opened (e.g. **Connect as...** of Remote Desktop, or PuTTY with a serial line), with the cursor after a pre-filled host. [#3820](https://github.com/BornToBeRoot/NETworkManager/pull/3820)
-- Dialogs are no longer hidden behind an embedded window (e.g. Remote Desktop) when the tool is switched while they are open.
+- Dialogs and the run command are no longer hidden behind an embedded window (e.g. Remote Desktop, PuTTY) when the tool is switched or a session is opened while they are open.
 - The profile panel expands to the width it was last resized to, also after it was collapsed by dragging the splitter.
 
 **Setup**

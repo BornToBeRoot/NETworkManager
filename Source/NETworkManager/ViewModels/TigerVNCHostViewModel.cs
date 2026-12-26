@@ -20,6 +20,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Threading;
 using TigerVNC = NETworkManager.Profiles.Application.TigerVNC;
 
 namespace NETworkManager.ViewModels;
@@ -248,6 +249,9 @@ public class TigerVNCHostViewModel : ProfileHostViewModelBase
         TabItems.Add(new DragablzTabItem(header ?? sessionInfo.Host, new TigerVNCControl(tabId, sessionInfo), tabId));
 
         SelectedTabIndex = TabItems.Count - 1;
+
+        // After the tab is drawn, it has to be visible to be replaced by a screenshot
+        Application.Current.Dispatcher.BeginInvoke(ConfigurationManager.OnTabOpened, DispatcherPriority.ContextIdle);
     }
 
     public void AddTab(string host)
