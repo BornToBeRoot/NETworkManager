@@ -944,7 +944,13 @@ public class IPScannerViewModel : ViewModelBase, IProfileManagerMinimal
 
     private void WakeOnLANAction()
     {
-        NavigationManager.Open(new WakeOnLANRequest { Target = SelectedResult.MACAddress });
+        // Empty if the host isn't in a local network: the broadcast address has to be entered
+        NavigationManager.Open(new WakeOnLANRequest
+        {
+            Target = SelectedResult.MACAddress,
+            Broadcast = NetworkInterface.DetectBroadcastAddress(SelectedResult.PingInfo.IPAddress)?.ToString() ??
+                        string.Empty
+        });
     }
 
     /// <summary>
