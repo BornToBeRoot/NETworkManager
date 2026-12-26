@@ -1,6 +1,10 @@
 using NETworkManager.Navigation;
+using NETworkManager.Profiles;
 using NETworkManager.Utilities.WPF;
 using NETworkManager.ViewModels;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace NETworkManager.Views;
 
@@ -19,6 +23,16 @@ public partial class WakeOnLANView : IApplicationRequestHandler
             if (item is string macAddress)
                 _viewModel.ApplyMACAddressHistory(macAddress);
         });
+
+        // A click on the profile that is already selected (e.g. by the search) doesn't change the selection, but fills
+        // it in as well. Also handled events: the ListBoxItem handles the click
+        ProfilePanel.AddHandler(MouseLeftButtonUpEvent, new MouseButtonEventHandler((_, e) =>
+        {
+            if (e.OriginalSource is DependencyObject source &&
+                ItemsControl.ContainerFromElement(null, source) is ListBoxItem { DataContext: ProfileInfo profile } &&
+                profile == _viewModel.SelectedProfile)
+                _viewModel.FillInSelectedProfile();
+        }), true);
     }
 
     public void Open(ApplicationRequest request)

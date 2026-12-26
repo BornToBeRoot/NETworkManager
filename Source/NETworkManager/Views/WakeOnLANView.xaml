@@ -176,7 +176,7 @@
         <GridSplitter Grid.Column="1" Grid.Row="0"
                       Focusable="False"
                       Style="{StaticResource VerticalGapGridSplitter}" />
-        <internalControls:ProfileExpanderPanel Grid.Column="2" Grid.Row="0"
+        <internalControls:ProfileExpanderPanel x:Name="ProfilePanel" Grid.Column="2" Grid.Row="0"
                                             ProfileItemTemplate="{StaticResource ResourceKey=WakeOnLANProfileItemTemplate}"
                                             ProfileContextMenuExtraItems="{StaticResource ResourceKey=WakeOnLANProfileContextMenuExtraItems}"
                                             RunProfileCommand="{Binding Path=WakeUpProfileCommand}" />
