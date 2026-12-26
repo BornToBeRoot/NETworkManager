@@ -98,9 +98,6 @@
                                           mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleMACAddress}" FontFamily="{StaticResource Fonts.Family.Mono}"
                                           IsReadOnly="{Binding IsRunning}"
                                           Style="{StaticResource HistoryComboBox}">
-                                    <ComboBox.InputBindings>
-                                        <KeyBinding Key="Enter" Command="{Binding WakeUpCommand}" />
-                                    </ComboBox.InputBindings>
                                     <ComboBox.Text>
                                         <Binding Path="MACAddress" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                                             <Binding.ValidationRules>
@@ -119,9 +116,6 @@
                                           mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleIPv4Broadcast}" FontFamily="{StaticResource Fonts.Family.Mono}"
                                           IsReadOnly="{Binding IsRunning}"
                                           Style="{StaticResource HistoryComboBox}">
-                                    <ComboBox.InputBindings>
-                                        <KeyBinding Key="Enter" Command="{Binding WakeUpCommand}" />
-                                    </ComboBox.InputBindings>
                                     <ComboBox.Text>
                                         <Binding Path="Broadcast" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                                             <Binding.ValidationRules>

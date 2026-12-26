@@ -187,7 +187,7 @@ public class WakeOnLANViewModel : ProfileHostViewModelBase
 
     private bool WakeUpAction_CanExecute(object parameter)
     {
-        return !DialogHelper.IsAnyDialogOpen();
+        return !DialogHelper.IsAnyDialogOpen() && !IsRunning;
     }
 
     private void WakeUpAction()
