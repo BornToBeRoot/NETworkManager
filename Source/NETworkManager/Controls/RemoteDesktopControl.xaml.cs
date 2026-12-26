@@ -216,12 +216,7 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
                 _configured = true;
             }
 
-            var desktopSize = GetDesktopSize();
-
-            RdpClient.DesktopWidth = desktopSize.Width;
-            RdpClient.DesktopHeight = desktopSize.Height;
-
-            FixWindowsFormsHostSize(desktopSize.Width, desktopSize.Height);
+            SetInitialDisplay();
 
             RdpClient.Connect();
         }
@@ -232,6 +227,25 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
             IsConnecting = false;
             DisconnectReason = ex.Message;
         }
+    }
+
+    /// <summary>
+    /// Set the size and scaling before connecting, both can change until the session is connected again.
+    /// </summary>
+    private void SetInitialDisplay()
+    {
+        var desktopSize = GetDesktopSize();
+
+        RdpClient.DesktopWidth = desktopSize.Width;
+        RdpClient.DesktopHeight = desktopSize.Height;
+
+        FixWindowsFormsHostSize(desktopSize.Width, desktopSize.Height);
+
+        var scaleFactor = GetDpiScaleFactor();
+        var extendedSettings = (IMsRdpExtendedSettings)RdpClient.GetOcx();
+
+        extendedSettings.set_Property("DesktopScaleFactor", RemoteDesktopDisplay.GetDesktopScaleFactor(scaleFactor));
+        extendedSettings.set_Property("DeviceScaleFactor", RemoteDesktopDisplay.GetDeviceScaleFactor(scaleFactor));
     }
 
     /// <summary>
@@ -263,10 +277,6 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
 
         // Display
         RdpClient.ColorDepth = _sessionInfo.ColorDepth; // 8, 15, 16, 24
-
-        // Initial scaling before connecting
-        ((IMsRdpExtendedSettings)RdpClient.GetOcx()).set_Property("DesktopScaleFactor", RemoteDesktopDisplay.GetDesktopScaleFactor(GetDpiScaleFactor()));
-        ((IMsRdpExtendedSettings)RdpClient.GetOcx()).set_Property("DeviceScaleFactor", RemoteDesktopDisplay.GetDeviceScaleFactor(GetDpiScaleFactor()));
 
         // Authentication
         RdpClient.AdvancedSettings9.AuthenticationLevel = _sessionInfo.AuthenticationLevel;
