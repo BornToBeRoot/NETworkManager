@@ -24,6 +24,7 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
 
     private bool _initialized;
     private bool _configured;
+    private bool _loginCompleted;
     private bool _closed;
 
     // Restarted with every change of the size, so that the session is only adjusted at the end
@@ -292,6 +293,7 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
 
             SetInitialDisplay();
 
+            _loginCompleted = false;
             _adjustScreenForced = false;
             _adjustScreenRetries = 0;
 
@@ -552,6 +554,9 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
 
                     _adjustScreenRetries = 0;
 
+                    // Tried again after the login (the logon screen can be shown for a long time)
+                    _adjustScreenForced = !_loginCompleted;
+
                     return;
                 }
 
@@ -803,7 +808,10 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
 
     private void RdpClient_OnLoginComplete(object sender, EventArgs e)
     {
-        // The size or DPI may have changed while connecting
+        _loginCompleted = true;
+        _adjustScreenRetries = 0;
+
+        // The size or DPI may have changed while connecting or on the logon screen
         AdjustScreenDelayed();
     }
 
