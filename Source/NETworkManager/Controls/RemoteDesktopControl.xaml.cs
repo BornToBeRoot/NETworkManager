@@ -90,6 +90,27 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
         }
     }
 
+    /// <summary>
+    ///     Host of the session.
+    /// </summary>
+    public string Host => _sessionInfo.Hostname;
+
+    /// <summary>
+    ///     Level of the <see cref="DisconnectReason" />: an error or disconnected by the user.
+    /// </summary>
+    public StatusLevel DisconnectReasonLevel
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
     public string DisconnectReason
     {
         get;
@@ -121,13 +142,14 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
     #region Constructor, load
     public RemoteDesktopControl(Guid tabId, RemoteDesktopSessionInfo sessionInfo)
     {
+        _sessionInfo = sessionInfo;
+
         InitializeComponent();
         DataContext = this;
 
         ConfigurationManager.Current.RemoteDesktopTabCount++;
 
         _tabId = tabId;
-        _sessionInfo = sessionInfo;
 
         // Seed the initial view-only state from the session settings (applied on connect).
         IsViewOnly = sessionInfo.ViewOnly;
@@ -270,6 +292,7 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
             Log.Error($"Could not connect to {_sessionInfo.Hostname}!", ex);
 
             IsConnecting = false;
+            DisconnectReasonLevel = StatusLevel.Error;
             DisconnectReason = ex.Message;
         }
     }
@@ -724,10 +747,18 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
 
     private void RdpClient_OnDisconnected(object sender, IMsTscAxEvents_OnDisconnectedEvent e)
     {
+        // Only move the focus if it is in the session or in this control, not e.g. in the profile search
+        var hasFocus = IsVisible && (RdpClient.ContainsFocus || IsKeyboardFocusWithin);
+
         IsConnected = false;
         IsConnecting = false;
 
+        DisconnectReasonLevel =
+            RemoteDesktopDisconnectReason.IsError(e.discReason) ? StatusLevel.Error : StatusLevel.None;
         DisconnectReason = RemoteDesktopDisconnectReason.GetText(e.discReason);
+
+        if (hasFocus)
+            Dispatcher.BeginInvoke(DispatcherPriority.Input, () => ButtonReconnect.Focus());
     }
 
     private void RdpClient_OnLoginComplete(object sender, EventArgs e)
