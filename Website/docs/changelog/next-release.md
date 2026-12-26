@@ -241,7 +241,7 @@ Release date: **xx.xx.2026**
 **Wake on LAN**
 
 - `Enter` with an invalid input, or a broadcast address with spaces or leading zeros, no longer crashes the application or wakes up another computer. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
-- The input is no longer replaced by the first profile when you return to the tool or search a profile, and always shows the computer that is woken up. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
+- Values you entered are no longer replaced by a profile when you return to the tool or search a profile, and the input always shows the computer that is woken up. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
 - A message is shown if the broadcast address is missing. Before, nothing happened. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
 
 **Whois**

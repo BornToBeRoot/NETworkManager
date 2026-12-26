@@ -28,6 +28,11 @@ public class WakeOnLANViewModel : ProfileHostViewModelBase
     private int _wakeUpId;
 
     /// <summary>
+    /// Values filled in from the selected profile, see <see cref="IsInput"/>.
+    /// </summary>
+    private (string MACAddress, string Broadcast) _selectedProfileInput;
+
+    /// <summary>
     /// Gets or sets a value indicating whether the Wake on LAN operation is running.
     /// </summary>
     public bool IsRunning
@@ -135,8 +140,9 @@ public class WakeOnLANViewModel : ProfileHostViewModelBase
 
     /// <summary>
     /// Gets or sets the currently selected profile. Pre-fills <see cref="MACAddress"/>/<see cref="Broadcast"/>
-    /// from the profile if it was selected by the user (not when the profile list is rebuilt, e.g. by a search or when
-    /// the view is shown again - this would overwrite the input).
+    /// from the profile. If it is selected because the profile list is rebuilt (e.g. by a search, after a profile was
+    /// edited or when the view is shown again), only if the input still has the values of the previous profile:
+    /// values that were typed or come from another tool are not overwritten.
     /// </summary>
     public override ProfileInfo SelectedProfile
     {
@@ -148,8 +154,9 @@ public class WakeOnLANViewModel : ProfileHostViewModelBase
 
             base.SelectedProfile = value;
 
-            if (value != null && !IsProfileSelectedByCode)
-                WakeUp(value, false);
+            if (value != null && (!IsProfileSelectedByCode ||
+                                  IsInput(_selectedProfileInput.MACAddress, _selectedProfileInput.Broadcast)))
+                FillInSelectedProfile();
         }
     }
 
@@ -207,7 +214,10 @@ public class WakeOnLANViewModel : ProfileHostViewModelBase
 
     private void WakeUpProfileAction()
     {
-        WakeUp(SelectedProfile, StartProfile);
+        FillInSelectedProfile();
+
+        if (StartProfile)
+            _ = WakeUp();
     }
 
     #endregion
@@ -252,6 +262,33 @@ public class WakeOnLANViewModel : ProfileHostViewModelBase
         Broadcast = broadcast;
 
         IsStatusMessageDisplayed = false;
+    }
+
+    /// <summary>
+    ///     Fills in the values of the selected profile and remembers them. The status message is kept if nothing changes
+    ///     (e.g. the profile is selected again when the view is shown).
+    /// </summary>
+    private void FillInSelectedProfile()
+    {
+        var macAddress = SelectedProfile.WakeOnLAN_MACAddress;
+        var broadcast = NETworkManager.Profiles.Application.WakeOnLAN.GetBroadcast(SelectedProfile);
+
+        _selectedProfileInput = (macAddress, broadcast);
+
+        if (!IsInput(macAddress, broadcast))
+            FillIn(macAddress, broadcast);
+    }
+
+    /// <summary>
+    ///     Checks if the inputs have these values. The case is ignored (a ComboBox can take over the spelling of the
+    ///     history), null and empty are the same.
+    /// </summary>
+    private bool IsInput(string macAddress, string broadcast)
+    {
+        return string.Equals(MACAddress ?? string.Empty, macAddress ?? string.Empty,
+                   StringComparison.OrdinalIgnoreCase) &&
+               string.Equals(Broadcast ?? string.Empty, broadcast ?? string.Empty,
+                   StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>
