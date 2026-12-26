@@ -54,7 +54,8 @@ public class ProfileFileData : INotifyPropertyChanged
     ///         </item>
     ///         <item>
     ///             4: The admin (console) session of Remote Desktop can be inherited from the group, a profile or group only
-    ///             uses its own option if <see cref="ProfileInfo.RemoteDesktop_OverrideAdminSession" /> is set.
+    ///             uses its own option if <see cref="ProfileInfo.RemoteDesktop_OverrideAdminSession" /> is set. CredSSP
+    ///             is on by default if it is overridden.
     ///         </item>
     ///     </list>
     /// </summary>
@@ -90,6 +91,14 @@ public class ProfileFileData : INotifyPropertyChanged
 
             foreach (var profile in Groups.SelectMany(x => x.Profiles).Where(x => x.RemoteDesktop_AdminSession))
                 profile.RemoteDesktop_OverrideAdminSession = true;
+
+            // CredSSP is on by default - the old value was not used if it is not overridden
+            foreach (var group in Groups.Where(x => !x.RemoteDesktop_OverrideCredSspSupport))
+                group.RemoteDesktop_EnableCredSspSupport = true;
+
+            foreach (var profile in Groups.SelectMany(x => x.Profiles)
+                         .Where(x => !x.RemoteDesktop_OverrideCredSspSupport))
+                profile.RemoteDesktop_EnableCredSspSupport = true;
         }
 
         Version = CurrentVersion;

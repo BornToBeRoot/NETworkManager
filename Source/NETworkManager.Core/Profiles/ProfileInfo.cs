@@ -578,7 +578,10 @@ public class ProfileInfo
     public bool RemoteDesktop_OverrideViewOnly { get; set; }
     public bool RemoteDesktop_ViewOnly { get; set; } = GlobalStaticConfiguration.RemoteDesktop_ViewOnly;
     public bool RemoteDesktop_OverrideCredSspSupport { get; set; }
-    public bool RemoteDesktop_EnableCredSspSupport { get; set; }
+
+    public bool RemoteDesktop_EnableCredSspSupport { get; set; } =
+        GlobalStaticConfiguration.RemoteDesktop_EnableCredSspSupport;
+
     public bool RemoteDesktop_OverrideAuthenticationLevel { get; set; }
 
     public uint RemoteDesktop_AuthenticationLevel { get; set; } =

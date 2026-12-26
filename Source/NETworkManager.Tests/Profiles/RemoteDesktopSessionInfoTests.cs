@@ -223,6 +223,28 @@ public class RemoteDesktopSessionInfoTests
         Assert.False(group.Profiles.Single().RemoteDesktop_OverrideAdminSession);
     }
 
+    [Theory]
+    [InlineData(3, false, true)]
+    [InlineData(3, true, false)]
+    [InlineData(4, false, false)]
+    public void Upgrade_CredSspIsOnUnlessOverridden(int version, bool isOverridden, bool expected)
+    {
+        var data = Upgrade(version,
+            new GroupInfo("Group")
+            {
+                RemoteDesktop_OverrideCredSspSupport = isOverridden, RemoteDesktop_EnableCredSspSupport = false
+            },
+            new ProfileInfo
+            {
+                RemoteDesktop_OverrideCredSspSupport = isOverridden, RemoteDesktop_EnableCredSspSupport = false
+            });
+
+        var group = data.Groups.Single();
+
+        Assert.Equal(expected, group.RemoteDesktop_EnableCredSspSupport);
+        Assert.Equal(expected, group.Profiles.Single().RemoteDesktop_EnableCredSspSupport);
+    }
+
     private static ProfileFileData Upgrade(int version, GroupInfo group, ProfileInfo profile)
     {
         group.Profiles.Add(profile);
