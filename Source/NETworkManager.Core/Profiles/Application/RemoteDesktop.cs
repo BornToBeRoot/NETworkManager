@@ -110,6 +110,12 @@ public static class RemoteDesktop
             info.Password = group.RemoteDesktop_Password;
         }
 
+        // Admin (console) session
+        if (profile.RemoteDesktop_OverrideAdminSession)
+            info.AdminSession = profile.RemoteDesktop_AdminSession;
+        else if (group.RemoteDesktop_OverrideAdminSession)
+            info.AdminSession = group.RemoteDesktop_AdminSession;
+
         // Network
         if (profile.RemoteDesktop_OverridePort)
             info.Port = profile.RemoteDesktop_Port;

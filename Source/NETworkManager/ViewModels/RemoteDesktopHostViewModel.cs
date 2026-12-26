@@ -228,7 +228,7 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
     {
         var args = new List<string>();
 
-        if (SelectedProfile.RemoteDesktop_AdminSession)
+        if (RemoteDesktop.CreateSessionInfo(SelectedProfile).AdminSession)
             args.Add("/admin");
 
         args.Add($"/V:{SelectedProfile.RemoteDesktop_Host}");
@@ -359,7 +359,7 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
         (
             profileInfo.Name,
             profileInfo.RemoteDesktop_Host,
-            profileInfo.RemoteDesktop_AdminSession,
+            sessionInfo.AdminSession,
             sessionInfo.ViewOnly
         ));
 

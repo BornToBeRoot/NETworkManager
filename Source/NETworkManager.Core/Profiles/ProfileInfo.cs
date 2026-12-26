@@ -127,6 +127,7 @@ public class ProfileInfo
         RemoteDesktop_Username = profile.RemoteDesktop_Username;
         RemoteDesktop_Domain = profile.RemoteDesktop_Domain;
         RemoteDesktop_Password = profile.RemoteDesktop_Password;
+        RemoteDesktop_OverrideAdminSession = profile.RemoteDesktop_OverrideAdminSession;
         RemoteDesktop_AdminSession = profile.RemoteDesktop_AdminSession;
         RemoteDesktop_OverrideDisplay = profile.RemoteDesktop_OverrideDisplay;
         RemoteDesktop_AdjustScreenAutomatically = profile.RemoteDesktop_AdjustScreenAutomatically;
@@ -556,6 +557,7 @@ public class ProfileInfo
 
     [XmlIgnore] public SecureString RemoteDesktop_Password { get; set; }
 
+    public bool RemoteDesktop_OverrideAdminSession { get; set; }
     public bool RemoteDesktop_AdminSession { get; set; }
     public bool RemoteDesktop_OverrideDisplay { get; set; }
     public bool RemoteDesktop_AdjustScreenAutomatically { get; set; }

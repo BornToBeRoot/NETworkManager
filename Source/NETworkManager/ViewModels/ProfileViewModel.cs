@@ -198,6 +198,7 @@ public class ProfileViewModel : ViewModelBase
         RemoteDesktop_Credentials = new WindowsCredentialsViewModel(profileInfo.RemoteDesktop_UseCredentials,
             profileInfo.RemoteDesktop_Username, profileInfo.RemoteDesktop_Domain, profileInfo.RemoteDesktop_Password,
             IsProfileFileEncrypted);
+        RemoteDesktop_OverrideAdminSession = profileInfo.RemoteDesktop_OverrideAdminSession;
         RemoteDesktop_AdminSession = profileInfo.RemoteDesktop_AdminSession;
         RemoteDesktop_OverrideDisplay = profileInfo.RemoteDesktop_OverrideDisplay;
         RemoteDesktop_AdjustScreenAutomatically = profileInfo.RemoteDesktop_AdjustScreenAutomatically;
@@ -1575,6 +1576,19 @@ public class ProfileViewModel : ViewModelBase
     /// Credentials (username, domain, password) for Remote Desktop, see <see cref="WindowsCredentialsViewModel" />.
     /// </summary>
     public WindowsCredentialsViewModel RemoteDesktop_Credentials { get; }
+
+    public bool RemoteDesktop_OverrideAdminSession
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
 
     public bool RemoteDesktop_AdminSession
     {

@@ -52,9 +52,13 @@ public class ProfileFileData : INotifyPropertyChanged
     ///             3: The broadcast address of Wake on LAN can be inherited from the group, a profile only uses its own if
     ///             <see cref="ProfileInfo.WakeOnLAN_OverrideBroadcast" /> is set.
     ///         </item>
+    ///         <item>
+    ///             4: The admin (console) session of Remote Desktop can be inherited from the group, a profile or group only
+    ///             uses its own option if <see cref="ProfileInfo.RemoteDesktop_OverrideAdminSession" /> is set.
+    ///         </item>
     ///     </list>
     /// </summary>
-    public const int CurrentVersion = 3;
+    public const int CurrentVersion = 4;
 
     /// <summary>
     ///     Migrates the data from an older schema version to <see cref="CurrentVersion" />.
@@ -75,6 +79,17 @@ public class ProfileFileData : INotifyPropertyChanged
             foreach (var profile in Groups.SelectMany(x => x.Profiles)
                          .Where(x => !string.IsNullOrEmpty(x.WakeOnLAN_Broadcast)))
                 profile.WakeOnLAN_OverrideBroadcast = true;
+        }
+
+        // Version 4: Admin (console) session of Remote Desktop can be inherited from the group - profiles and groups
+        // keep their own option
+        if (Version < 4)
+        {
+            foreach (var group in Groups.Where(x => x.RemoteDesktop_AdminSession))
+                group.RemoteDesktop_OverrideAdminSession = true;
+
+            foreach (var profile in Groups.SelectMany(x => x.Profiles).Where(x => x.RemoteDesktop_AdminSession))
+                profile.RemoteDesktop_OverrideAdminSession = true;
         }
 
         Version = CurrentVersion;

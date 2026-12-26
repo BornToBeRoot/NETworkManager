@@ -20,6 +20,7 @@ public class RemoteDesktopSessionInfoTests
     /// </summary>
     public static TheoryData<string, string, string, object, object> Options => new()
     {
+        { "OverrideAdminSession", "AdminSession", "AdminSession", true, true },
         { "OverridePort", "Port", "Port", 3390, 3391 },
         { "OverrideDisplay", "AdjustScreenAutomatically", "AdjustScreenAutomatically", true, true },
         { "OverrideDisplay", "UseCurrentViewSize", "UseCurrentViewSize", true, true },
@@ -196,6 +197,42 @@ public class RemoteDesktopSessionInfoTests
         {
             return type == typeof(ProfileInfo) ? new ProfileInfo() : new GroupInfo("Group");
         }
+    }
+
+    [Theory]
+    [InlineData(3, true)]
+    [InlineData(4, false)]
+    public void Upgrade_AdminSessionIsKept(int version, bool expected)
+    {
+        var data = Upgrade(version,
+            new GroupInfo("Group") { RemoteDesktop_AdminSession = true },
+            new ProfileInfo { RemoteDesktop_AdminSession = true });
+
+        var group = data.Groups.Single();
+
+        Assert.Equal(expected, group.RemoteDesktop_OverrideAdminSession);
+        Assert.Equal(expected, group.Profiles.Single().RemoteDesktop_OverrideAdminSession);
+    }
+
+    [Fact]
+    public void Upgrade_AdminSessionThatIsOffIsNotOverridden()
+    {
+        var group = Upgrade(3, new GroupInfo("Group"), new ProfileInfo()).Groups.Single();
+
+        Assert.False(group.RemoteDesktop_OverrideAdminSession);
+        Assert.False(group.Profiles.Single().RemoteDesktop_OverrideAdminSession);
+    }
+
+    private static ProfileFileData Upgrade(int version, GroupInfo group, ProfileInfo profile)
+    {
+        group.Profiles.Add(profile);
+
+        var data = new ProfileFileData { Version = version };
+
+        data.Groups.Add(group);
+        data.Upgrade();
+
+        return data;
     }
 
     private static object GetOtherValue(Type type, object value)

@@ -93,6 +93,7 @@ public class GroupInfo
         RemoteDesktop_Username = group.RemoteDesktop_Username;
         RemoteDesktop_Domain = group.RemoteDesktop_Domain;
         RemoteDesktop_Password = group.RemoteDesktop_Password;
+        RemoteDesktop_OverrideAdminSession = group.RemoteDesktop_OverrideAdminSession;
         RemoteDesktop_AdminSession = group.RemoteDesktop_AdminSession;
         RemoteDesktop_OverrideDisplay = group.RemoteDesktop_OverrideDisplay;
         RemoteDesktop_AdjustScreenAutomatically = group.RemoteDesktop_AdjustScreenAutomatically;
@@ -382,6 +383,7 @@ public class GroupInfo
 
     [XmlIgnore] public SecureString RemoteDesktop_Password { get; set; }
 
+    public bool RemoteDesktop_OverrideAdminSession { get; set; }
     public bool RemoteDesktop_AdminSession { get; set; }
     public bool RemoteDesktop_OverrideDisplay { get; set; }
     public bool RemoteDesktop_AdjustScreenAutomatically { get; set; }

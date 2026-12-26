@@ -535,6 +535,19 @@ public class GroupViewModel : ViewModelBase
     /// </summary>
     public WindowsCredentialsViewModel RemoteDesktop_Credentials { get; }
 
+    public bool RemoteDesktop_OverrideAdminSession
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
     public bool RemoteDesktop_AdminSession
     {
         get;
@@ -1860,6 +1873,7 @@ public class GroupViewModel : ViewModelBase
         RemoteDesktop_Credentials = new WindowsCredentialsViewModel(groupInfo.RemoteDesktop_UseCredentials,
             groupInfo.RemoteDesktop_Username, groupInfo.RemoteDesktop_Domain, groupInfo.RemoteDesktop_Password,
             IsProfileFileEncrypted);
+        RemoteDesktop_OverrideAdminSession = groupInfo.RemoteDesktop_OverrideAdminSession;
         RemoteDesktop_AdminSession = groupInfo.RemoteDesktop_AdminSession;
         RemoteDesktop_OverrideDisplay = groupInfo.RemoteDesktop_OverrideDisplay;
         RemoteDesktop_AdjustScreenAutomatically = groupInfo.RemoteDesktop_AdjustScreenAutomatically;
