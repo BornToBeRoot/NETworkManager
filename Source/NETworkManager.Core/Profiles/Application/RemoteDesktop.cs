@@ -75,9 +75,20 @@ public static class RemoteDesktop
     {
         var info = CreateSessionInfo();
 
-        // Get group info
-        var group = ProfileManager.GetGroupByName(profile.Group);
+        Apply(info, profile, ProfileManager.GetGroupByName(profile.Group));
 
+        return info;
+    }
+
+    /// <summary>
+    ///     Applies the options of the profile and its group to a session with the default settings: an option is taken
+    ///     from the profile if it is overridden there, then from the group, otherwise the default is kept.
+    /// </summary>
+    /// <param name="info">Session with the default settings.</param>
+    /// <param name="profile">Profile to connect to.</param>
+    /// <param name="group">Group of the profile.</param>
+    public static void Apply(RemoteDesktopSessionInfo info, ProfileInfo profile, GroupInfo group)
+    {
         // Override hostname
         info.Hostname = profile.RemoteDesktop_Host;
 
@@ -270,7 +281,5 @@ public static class RemoteDesktop
             info.VisualStyles = profile.RemoteDesktop_VisualStyles;
         else if (group.RemoteDesktop_OverrideVisualStyles)
             info.VisualStyles = group.RemoteDesktop_VisualStyles;
-
-        return info;
     }
 }
