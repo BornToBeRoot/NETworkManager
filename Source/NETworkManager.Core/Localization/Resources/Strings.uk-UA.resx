@@ -869,9 +869,6 @@
   <data name="LocalPort" xml:space="preserve">
     <value>Локальний порт</value>
   </data>
-  <data name="MagicPacketSentMessage" xml:space="preserve">
-    <value>Magic-пакет успішно надіслано!</value>
-  </data>
   <data name="MaximumNumberOfHopsReached" xml:space="preserve">
     <value>Досягнуто максимальної кількості ({0}) переходів/маршрутизаторів!</value>
   </data>
@@ -5174,7 +5171,7 @@ Cloudflare може реєструвати вашу IP-адресу та від�
     <value>Додати профіль типів служб</value>
   </data>
   <data name="MDNSDiscovery_FullName" xml:space="preserve">
-    <value>Full name</value>
+    <value>Повне ім'я</value>
   </data>
   <data name="MDNSDiscovery_EditServiceTypeProfile" xml:space="preserve">
     <value>Редагувати профіль типів служб</value>
@@ -5826,69 +5823,75 @@ URL: http://ip-api.com/</value>
     <value>Розташування налаштувань "{0}" недоступне (напр. мережевий диск, який не підключено, або підключений диск під час запуску від імені адміністратора). До наступного запуску використовуються налаштування в "{1}".</value>
   </data>
   <data name="InvalidAnswerFromSNTPServer" xml:space="preserve">
-    <value>The server sent an invalid answer or its clock is not synchronized.</value>
+    <value>Сервер надіслав недійсну відповідь, або його годинник не синхронізовано.</value>
   </data>
   <data name="EnterValidSNTPServersOrSNTPServerProfiles" xml:space="preserve">
-    <value>Enter valid SNTP servers (IP address or hostname, optional port) and/or names of SNTP servers!</value>
+    <value>Введіть дійсні SNTP-сервери (IP-адреса або ім'я хоста, порт необов'язковий) та/або імена SNTP-серверів!</value>
   </data>
   <data name="NoWindowsNTPServerFoundMessage" xml:space="preserve">
-    <value>No NTP server was found for Windows: the Windows Time service has none configured or no domain controller was found.</value>
+    <value>NTP-сервер для Windows не знайдено: у службі часу Windows його не налаштовано або контролер домену не знайдено.</value>
   </data>
   <data name="ShowTimesInLocalTime" xml:space="preserve">
-    <value>Show times in local time (instead of UTC)</value>
+    <value>Показувати час за місцевим часом (замість UTC)</value>
   </data>
   <data name="NoHostsFileEntriesFoundMessage" xml:space="preserve">
-    <value>No entries found. Use "Add entry..." to add an entry.</value>
+    <value>Записів не знайдено. Скористайтеся командою "Додати запис...", щоб додати запис.</value>
   </data>
   <data name="CharacterXIsNotAllowed" xml:space="preserve">
-    <value>The character "{0}" is not allowed!</value>
+    <value>Символ "{0}" не дозволено!</value>
   </data>
   <data name="DynamicKeywordAddresses" xml:space="preserve">
-    <value>Dynamic keyword addresses</value>
+    <value>Адреси динамічних ключових слів</value>
   </data>
   <data name="DynamicTarget" xml:space="preserve">
-    <value>Dynamic target</value>
+    <value>Динамічна ціль</value>
   </data>
   <data name="Platform" xml:space="preserve">
-    <value>Platform</value>
+    <value>Платформа</value>
   </data>
   <data name="RDAPReferralCanceled" xml:space="preserve">
-    <value>The query of the RDAP server of the registrar was canceled.</value>
+    <value>Запит до сервера RDAP реєстратора скасовано.</value>
   </data>
   <data name="JobTitle" xml:space="preserve">
-    <value>Job title</value>
+    <value>Посада</value>
   </data>
   <data name="Remarks" xml:space="preserve">
-    <value>Remarks</value>
+    <value>Примітки</value>
   </data>
   <data name="Website" xml:space="preserve">
-    <value>Website</value>
+    <value>Вебсайт</value>
   </data>
   <data name="Flags" xml:space="preserve">
-    <value>Flags</value>
+    <value>Прапорці</value>
   </data>
   <data name="PublicKey" xml:space="preserve">
-    <value>Public key</value>
+    <value>Відкритий ключ</value>
   </data>
   <data name="OpenInRDAP" xml:space="preserve">
-    <value>Open in RDAP</value>
+    <value>Відкрити у RDAP</value>
   </data>
   <data name="NotAvailableViaWhoisTryRDAP" xml:space="preserve">
-    <value>Not available via Whois. Try RDAP instead.</value>
+    <value>Недоступно через Whois. Спробуйте натомість RDAP.</value>
   </data>
   <data name="WhoisEmptyResponseX" xml:space="preserve">
-    <value>The Whois server "{0}" sent an empty response. The number of queries may be limited, try again later.</value>
+    <value>Whois-сервер "{0}" надіслав порожню відповідь. Можливо, кількість запитів обмежено, спробуйте пізніше.</value>
   </data>
   <data name="WhoisNetworkErrorX" xml:space="preserve">
-    <value>Could not query the Whois server "{0}".</value>
+    <value>Не вдалося надіслати запит до Whois-сервера "{0}".</value>
   </data>
   <data name="WhoisTimeoutAfterXSeconds" xml:space="preserve">
-    <value>The Whois server "{0}" did not respond within {1} seconds.</value>
+    <value>Whois-сервер "{0}" не відповів протягом {1} с.</value>
   </data>
   <data name="WhoisResponseMayBeIncomplete" xml:space="preserve">
-    <value>The response of the Whois server may be incomplete.</value>
+    <value>Відповідь Whois-сервера може бути неповною.</value>
   </data>
   <data name="XWasQueriedAsY" xml:space="preserve">
-    <value>"{0}" was queried as "{1}".</value>
+    <value>Запит для "{0}" виконано як "{1}".</value>
+  </data>
+  <data name="BroadcastAddressMissingMessage" xml:space="preserve">
+    <value>Magic-пакет не надіслано. Введіть широкомовну адресу мережі!</value>
+  </data>
+  <data name="MagicPacketSentToXMessage" xml:space="preserve">
+    <value>Magic-пакет надіслано на {0} ({1}).</value>
   </data>
 </root>
