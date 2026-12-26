@@ -689,102 +689,6 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
     }
 
     /// <summary>
-    ///     Get disconnect reason by code.
-    ///     Docs:
-    ///     https://social.technet.microsoft.com/wiki/contents/articles/37870.remote-desktop-client-troubleshooting-disconnect-codes-and-reasons.aspx
-    /// </summary>
-    /// <param name="reason">Disconnect code</param>
-    /// <returns>Disconnect message</returns>
-    private static string GetDisconnectReason(int reason)
-    {
-        return reason switch
-        {
-            0 => Strings.RemoteDesktopDisconnectReason_NoInfo,
-            1 => Strings.RemoteDesktopDisconnectReason_LocalNotError,
-            2 => Strings.RemoteDesktopDisconnectReason_RemoteByUser,
-            3 => Strings.RemoteDesktopDisconnectReason_ByServer,
-            4 => Strings.RemoteDesktopDisconnectReason_TotalLoginTimeLimitReached,
-            260 => Strings.RemoteDesktopDisconnectReason_DNSLookupFailed,
-            262 => Strings.RemoteDesktopDisconnectReason_OutOfMemory,
-            264 => Strings.RemoteDesktopDisconnectReason_ConnectionTimedOut,
-            516 => Strings.RemoteDesktopDisconnectReason_SocketConnectFailed,
-            518 => Strings.RemoteDesktopDisconnectReason_OutOfMemory2,
-            520 => Strings.RemoteDesktopDisconnectReason_HostNotFound,
-            772 => Strings.RemoteDesktopDisconnectReason_WinsockSendFailed,
-            774 => Strings.RemoteDesktopDisconnectReason_OutOfMemory3,
-            776 => Strings.RemoteDesktopDisconnectReason_InvalidIPAddr,
-            1028 => Strings.RemoteDesktopDisconnectReason_SocketRecvFailed,
-            1030 => Strings.RemoteDesktopDisconnectReason_InvalidSecurityData,
-            1032 => Strings.RemoteDesktopDisconnectReason_InternalError,
-            1286 => Strings.RemoteDesktopDisconnectReason_InvalidEncryption,
-            1288 => Strings.RemoteDesktopDisconnectReason_DNSLookupFailed2,
-            1540 => Strings.RemoteDesktopDisconnectReason_GetHostByNameFailed,
-            1542 => Strings.RemoteDesktopDisconnectReason_InvalidServerSecurityInfo,
-            1544 => Strings.RemoteDesktopDisconnectReason_TimerError,
-            1796 => Strings.RemoteDesktopDisconnectReason_TimeoutOccurred,
-            1798 => Strings.RemoteDesktopDisconnectReason_ServerCertificateUnpackErr,
-            2052 => Strings.RemoteDesktopDisconnectReason_InvalidIP,
-            2055 => Strings.RemoteDesktopDisconnectReason_SslErrLogonFailure,
-            2056 => Strings.RemoteDesktopDisconnectReason_LicensingFailed,
-            2308 => Strings.RemoteDesktopDisconnectReason_AtClientWinsockFDCLOSE,
-            2310 => Strings.RemoteDesktopDisconnectReason_InternalSecurityError,
-            2312 => Strings.RemoteDesktopDisconnectReason_LicensingTimeout,
-            2566 => Strings.RemoteDesktopDisconnectReason_InternalSecurityError2,
-            2567 => Strings.RemoteDesktopDisconnectReason_SslErrNoSuchUser,
-            2822 => Strings.RemoteDesktopDisconnectReason_EncryptionError,
-            2823 => Strings.RemoteDesktopDisconnectReason_SslErrAccountDisabled,
-            3078 => Strings.RemoteDesktopDisconnectReason_DecryptionError,
-            3079 => Strings.RemoteDesktopDisconnectReason_SslErrAccountRestriction,
-            3080 => Strings.RemoteDesktopDisconnectReason_ClientDecompressionError,
-            3335 => Strings.RemoteDesktopDisconnectReason_SslErrAccountLockedOut,
-            3591 => Strings.RemoteDesktopDisconnectReason_SslErrAccountExpired,
-            3847 => Strings.RemoteDesktopDisconnectReason_SslErrPasswordExpired,
-            4360 => Strings.RemoteDesktopDisconnectReason_UnableToReconnectToRemoteSession,
-            4615 => Strings.RemoteDesktopDisconnectReason_SslErrPasswordMustChange,
-            5639 => Strings.RemoteDesktopDisconnectReason_SslErrDelegationPolicy,
-            5895 => Strings.RemoteDesktopDisconnectReason_SslErrPolicyNTLMOnly,
-            6151 => Strings.RemoteDesktopDisconnectReason_SslErrNoAuthenticatingAuthority,
-            6919 => Strings.RemoteDesktopDisconnectReason_SslErrCertExpired,
-            7175 => Strings.RemoteDesktopDisconnectReason_SslErrSmartcardWrongPIN,
-            8455 => Strings.RemoteDesktopDisconnectReason_SslErrFreshCredRequiredByServer,
-            8711 => Strings.RemoteDesktopDisconnectReason_SslErrSmartcardCardBlocked,
-            50331651 => Strings.RemoteDesktopDisconnectReason_50331651,
-            50331653 => Strings.RemoteDesktopDisconnectReason_50331653,
-            50331654 => Strings.RemoteDesktopDisconnectReason_50331654,
-            50331655 => Strings.RemoteDesktopDisconnectReason_50331655,
-            50331657 => Strings.RemoteDesktopDisconnectReason_50331657,
-            50331658 => Strings.RemoteDesktopDisconnectReason_50331658,
-            50331660 => Strings.RemoteDesktopDisconnectReason_50331660,
-            50331661 => Strings.RemoteDesktopDisconnectReason_50331661,
-            50331663 => Strings.RemoteDesktopDisconnectReason_50331663,
-            50331672 => Strings.RemoteDesktopDisconnectReason_50331672,
-            50331673 => Strings.RemoteDesktopDisconnectReason_50331673,
-            50331675 => Strings.RemoteDesktopDisconnectReason_50331675,
-            50331676 => Strings.RemoteDesktopDisconnectReason_50331676,
-            50331679 => Strings.RemoteDesktopDisconnectReason_50331679,
-            50331680 => Strings.RemoteDesktopDisconnectReason_50331680,
-            50331682 => Strings.RemoteDesktopDisconnectReason_50331682,
-            50331683 => Strings.RemoteDesktopDisconnectReason_50331683,
-            50331684 => Strings.RemoteDesktopDisconnectReason_50331684,
-            50331685 => Strings.RemoteDesktopDisconnectReason_50331685,
-            50331688 => Strings.RemoteDesktopDisconnectReason_50331688,
-            50331689 => Strings.RemoteDesktopDisconnectReason_50331689,
-            50331690 => Strings.RemoteDesktopDisconnectReason_50331690,
-            50331691 => Strings.RemoteDesktopDisconnectReason_50331691,
-            50331692 => Strings.RemoteDesktopDisconnectReason_50331692,
-            50331700 => Strings.RemoteDesktopDisconnectReason_50331700,
-            50331701 => Strings.RemoteDesktopDisconnectReason_50331701,
-            50331703 => Strings.RemoteDesktopDisconnectReason_50331703,
-            50331704 => Strings.RemoteDesktopDisconnectReason_50331704,
-            50331705 => Strings.RemoteDesktopDisconnectReason_50331705,
-            50331707 => Strings.RemoteDesktopDisconnectReason_50331707,
-            50331713 => Strings.RemoteDesktopDisconnectReason_50331713,
-            _ => "Disconnect reason code " + reason + " not found in resources!" + Environment.NewLine +
-                 "(Please report this on GitHub issues)"
-        };
-    }
-
-    /// <summary>
     /// Get the current DPI scale factor like 100, 125, 150, 175, 200, 225, etc.
     /// </summary>
     /// <returns>Returns the DPI scale factor.</returns>
@@ -823,7 +727,7 @@ public partial class RemoteDesktopControl : UserControlBase, IDragablzTabItem
         IsConnected = false;
         IsConnecting = false;
 
-        DisconnectReason = GetDisconnectReason(e.discReason);
+        DisconnectReason = RemoteDesktopDisconnectReason.GetText(e.discReason);
     }
 
     private void RdpClient_OnLoginComplete(object sender, EventArgs e)

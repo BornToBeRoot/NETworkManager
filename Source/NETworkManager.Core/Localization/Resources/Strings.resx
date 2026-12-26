@@ -5897,4 +5897,7 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
   <data name="EnterValidScreenSize" xml:space="preserve">
     <value>Enter a valid size (200 - 8192)!</value>
   </data>
+  <data name="RemoteDesktopDisconnectReason_UnknownX" xml:space="preserve">
+    <value>Unknown disconnect reason (code {0}).</value>
+  </data>
 </root>

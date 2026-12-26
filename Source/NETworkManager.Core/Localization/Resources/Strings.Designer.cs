@@ -12704,6 +12704,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Unknown disconnect reason (code {0})..
+        /// </summary>
+        public static string RemoteDesktopDisconnectReason_UnknownX {
+            get {
+                return ResourceManager.GetString("RemoteDesktopDisconnectReason_UnknownX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Windows Sockets send call failed..
         /// </summary>
         public static string RemoteDesktopDisconnectReason_WinsockSendFailed {
