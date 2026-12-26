@@ -215,7 +215,7 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
     }
 
     public ICommand ConnectProfileAsCommand => new RelayCommand(_ => ConnectProfileAsAction(),
-        _ => !DialogHelper.IsAnyDialogOpen());
+        x => ConnectProfile_CanExecute(x) && !DialogHelper.IsAnyDialogOpen());
 
     private void ConnectProfileAsAction()
     {
