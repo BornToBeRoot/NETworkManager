@@ -4,6 +4,7 @@ using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models.Export;
 using NETworkManager.Models.Network;
+using NETworkManager.Navigation;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
 using NETworkManager.Utilities.WPF;
@@ -345,6 +346,23 @@ public class NeighborTableViewModel : ViewModelBase
         {
             IsModifying = false;
         }
+    }
+
+    /// <summary>
+    /// Gets the command to wake up the selected computer (sends the magic packet to its MAC address).
+    /// </summary>
+    public ICommand WakeOnLANCommand => new RelayCommand(_ => WakeOnLANAction(), WakeOnLAN_CanExecute);
+
+    private bool WakeOnLAN_CanExecute(object parameter) => MACAddressHelper.IsUnicast(SelectedResult?.MACAddress);
+
+    private void WakeOnLANAction()
+    {
+        // Empty if the network isn't known (e.g. IPv6): the broadcast address has to be entered
+        NavigationManager.Open(new WakeOnLANRequest
+        {
+            Target = MACAddressHelper.GetDefaultFormat(SelectedResult.MACAddress.ToString()),
+            Broadcast = NetworkInterface.DetectBroadcastAddress(SelectedResult.IPAddress)?.ToString() ?? string.Empty
+        });
     }
 
     public ICommand AddEntryCommand =>

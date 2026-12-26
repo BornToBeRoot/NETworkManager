@@ -1,3 +1,4 @@
+using System.Net.NetworkInformation;
 using NETworkManager.Utilities;
 using Xunit;
 
@@ -31,5 +32,24 @@ public class MACAddressHelperTests
     public void InvalidFormats(string macAddress)
     {
         Assert.False(MACAddressHelper.IsMACAddress(macAddress));
+    }
+
+    [Theory]
+    [InlineData("001A2B3C4D5E", true)]
+    [InlineData("000000000000", false)]
+    [InlineData("FFFFFFFFFFFF", false)]
+    [InlineData("01005E0000FB", false)]
+    [InlineData("333300000001", false)]
+    [InlineData("001A2B3C4D5E6F70", false)]
+    [InlineData("", false)]
+    public void IsUnicast(string macAddress, bool expected)
+    {
+        Assert.Equal(expected, MACAddressHelper.IsUnicast(PhysicalAddress.Parse(macAddress)));
+    }
+
+    [Fact]
+    public void IsUnicast_Null()
+    {
+        Assert.False(MACAddressHelper.IsUnicast(null));
     }
 }
