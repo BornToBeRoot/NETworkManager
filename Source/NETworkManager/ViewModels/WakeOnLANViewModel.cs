@@ -254,6 +254,18 @@ public class WakeOnLANViewModel : ProfileHostViewModelBase
     }
 
     /// <summary>
+    ///     Sets the broadcast address a MAC address of the history was last used with (the MAC address was selected from
+    ///     the history). A MAC address without a saved one keeps the current broadcast address.
+    /// </summary>
+    /// <param name="macAddress">MAC address as in the history.</param>
+    public void ApplyMACAddressHistory(string macAddress)
+    {
+        if (!IsRunning && HostHistoryOptions.Find(SettingsManager.Current.WakeOnLAN_MACAddressHistoryOptions,
+                macAddress) is { } options)
+            Broadcast = options.Broadcast;
+    }
+
+    /// <summary>
     ///     Sends the magic packet to the computer of the inputs.
     /// </summary>
     private async Task WakeUp()
@@ -302,6 +314,8 @@ public class WakeOnLANViewModel : ProfileHostViewModelBase
 
         ListHelper.Modify(SettingsManager.Current.WakeOnLan_MACAddressHistory, macAddress,
             SettingsManager.Current.General_HistoryListEntries);
+        HostHistoryOptions.Set(SettingsManager.Current.WakeOnLAN_MACAddressHistoryOptions,
+            SettingsManager.Current.WakeOnLan_MACAddressHistory, new WakeOnLANHistoryInfo(macAddress, broadcast));
         ListHelper.Modify(SettingsManager.Current.WakeOnLan_BroadcastHistory, broadcast,
             SettingsManager.Current.General_HistoryListEntries);
 
