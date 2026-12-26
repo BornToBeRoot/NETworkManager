@@ -869,9 +869,6 @@ Ta en sikkerhetskopi av profilfilene dine før du aktiverer kryptering!</value>
   <data name="LocalPort" xml:space="preserve">
     <value>Lokal port</value>
   </data>
-  <data name="MagicPacketSentMessage" xml:space="preserve">
-    <value>Magic packet ble sendt!</value>
-  </data>
   <data name="MaximumNumberOfHopsReached" xml:space="preserve">
     <value>Maksimalt antall ({0}) hopp/rutere er nådd!</value>
   </data>
@@ -5174,7 +5171,7 @@ Vil du starte skanningen?</value>
     <value>Legg til tjenestetypeprofil</value>
   </data>
   <data name="MDNSDiscovery_FullName" xml:space="preserve">
-    <value>Full name</value>
+    <value>Fullt navn</value>
   </data>
   <data name="MDNSDiscovery_EditServiceTypeProfile" xml:space="preserve">
     <value>Rediger tjenestetypeprofil</value>
@@ -5826,69 +5823,75 @@ Kontroller at filen og mappen er tilgjengelige (f.eks. ikke åpnet av et annet p
     <value>Plasseringen av innstillingene "{0}" er ikke tilgjengelig (f.eks. en nettverksstasjon som ikke er tilkoblet, eller en tilordnet stasjon når programmet kjøres som administrator). Innstillingene i "{1}" brukes frem til neste oppstart.</value>
   </data>
   <data name="InvalidAnswerFromSNTPServer" xml:space="preserve">
-    <value>The server sent an invalid answer or its clock is not synchronized.</value>
+    <value>Serveren sendte et ugyldig svar, eller klokken er ikke synkronisert.</value>
   </data>
   <data name="EnterValidSNTPServersOrSNTPServerProfiles" xml:space="preserve">
-    <value>Enter valid SNTP servers (IP address or hostname, optional port) and/or names of SNTP servers!</value>
+    <value>Angi gyldige SNTP-servere (IP-adresse eller vertsnavn, valgfri port) og/eller navn på SNTP-servere!</value>
   </data>
   <data name="NoWindowsNTPServerFoundMessage" xml:space="preserve">
-    <value>No NTP server was found for Windows: the Windows Time service has none configured or no domain controller was found.</value>
+    <value>Fant ingen NTP-server for Windows: Windows Time-tjenesten har ingen konfigurert, eller ingen domenekontroller ble funnet.</value>
   </data>
   <data name="ShowTimesInLocalTime" xml:space="preserve">
-    <value>Show times in local time (instead of UTC)</value>
+    <value>Vis klokkeslett i lokal tid (i stedet for UTC)</value>
   </data>
   <data name="NoHostsFileEntriesFoundMessage" xml:space="preserve">
-    <value>No entries found. Use "Add entry..." to add an entry.</value>
+    <value>Fant ingen oppføringer. Bruk "Legg til oppføring..." for å legge til en oppføring.</value>
   </data>
   <data name="CharacterXIsNotAllowed" xml:space="preserve">
-    <value>The character "{0}" is not allowed!</value>
+    <value>Tegnet "{0}" er ikke tillatt!</value>
   </data>
   <data name="DynamicKeywordAddresses" xml:space="preserve">
-    <value>Dynamic keyword addresses</value>
+    <value>Dynamiske nøkkelordadresser</value>
   </data>
   <data name="DynamicTarget" xml:space="preserve">
-    <value>Dynamic target</value>
+    <value>Dynamisk mål</value>
   </data>
   <data name="Platform" xml:space="preserve">
-    <value>Platform</value>
+    <value>Plattform</value>
   </data>
   <data name="RDAPReferralCanceled" xml:space="preserve">
-    <value>The query of the RDAP server of the registrar was canceled.</value>
+    <value>Spørringen til RDAP-serveren til registraren ble avbrutt.</value>
   </data>
   <data name="JobTitle" xml:space="preserve">
-    <value>Job title</value>
+    <value>Stilling</value>
   </data>
   <data name="Remarks" xml:space="preserve">
-    <value>Remarks</value>
+    <value>Merknader</value>
   </data>
   <data name="Website" xml:space="preserve">
-    <value>Website</value>
+    <value>Nettsted</value>
   </data>
   <data name="Flags" xml:space="preserve">
-    <value>Flags</value>
+    <value>Flagg</value>
   </data>
   <data name="PublicKey" xml:space="preserve">
-    <value>Public key</value>
+    <value>Offentlig nøkkel</value>
   </data>
   <data name="OpenInRDAP" xml:space="preserve">
-    <value>Open in RDAP</value>
+    <value>Åpne i RDAP</value>
   </data>
   <data name="NotAvailableViaWhoisTryRDAP" xml:space="preserve">
-    <value>Not available via Whois. Try RDAP instead.</value>
+    <value>Ikke tilgjengelig via Whois. Prøv RDAP i stedet.</value>
   </data>
   <data name="WhoisEmptyResponseX" xml:space="preserve">
-    <value>The Whois server "{0}" sent an empty response. The number of queries may be limited, try again later.</value>
+    <value>Whois-serveren "{0}" sendte et tomt svar. Antall spørringer kan være begrenset, prøv igjen senere.</value>
   </data>
   <data name="WhoisNetworkErrorX" xml:space="preserve">
-    <value>Could not query the Whois server "{0}".</value>
+    <value>Kan ikke spørre Whois-serveren "{0}".</value>
   </data>
   <data name="WhoisTimeoutAfterXSeconds" xml:space="preserve">
-    <value>The Whois server "{0}" did not respond within {1} seconds.</value>
+    <value>Whois-serveren "{0}" svarte ikke innen {1} sekunder.</value>
   </data>
   <data name="WhoisResponseMayBeIncomplete" xml:space="preserve">
-    <value>The response of the Whois server may be incomplete.</value>
+    <value>Svaret fra Whois-serveren kan være ufullstendig.</value>
   </data>
   <data name="XWasQueriedAsY" xml:space="preserve">
-    <value>"{0}" was queried as "{1}".</value>
+    <value>"{0}" ble spurt som "{1}".</value>
+  </data>
+  <data name="BroadcastAddressMissingMessage" xml:space="preserve">
+    <value>Ingen magic packet ble sendt. Angi kringkastingsadressen til nettverket!</value>
+  </data>
+  <data name="MagicPacketSentToXMessage" xml:space="preserve">
+    <value>Magic packet sendt til {0} ({1}).</value>
   </data>
 </root>
