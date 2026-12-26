@@ -869,9 +869,6 @@
   <data name="LocalPort" xml:space="preserve">
     <value>로컬 포트</value>
   </data>
-  <data name="MagicPacketSentMessage" xml:space="preserve">
-    <value>매직 패킷이 성공적으로 전송되었습니다!</value>
-  </data>
   <data name="MaximumNumberOfHopsReached" xml:space="preserve">
     <value>홉/라우터의 최대 수 ({0})에 도달했습니다!</value>
   </data>
@@ -5174,7 +5171,7 @@ Cloudflare는 사용자의 IP 주소와 네트워크 정보를 기록할 수 있
     <value>서비스 유형 프로필 추가</value>
   </data>
   <data name="MDNSDiscovery_FullName" xml:space="preserve">
-    <value>Full name</value>
+    <value>전체 이름</value>
   </data>
   <data name="MDNSDiscovery_EditServiceTypeProfile" xml:space="preserve">
     <value>서비스 유형 프로필 편집</value>
@@ -5826,69 +5823,75 @@ Windows 설정 &gt; 개인 정보 및 보안 &gt; 위치를 열고 데스크톱 
     <value>설정 위치 "{0}"을(를) 사용할 수 없습니다(예: 연결되지 않은 네트워크 드라이브 또는 관리자 권한으로 실행할 때 매핑된 드라이브). 다음 시작할 때까지 "{1}"의 설정이 사용됩니다.</value>
   </data>
   <data name="InvalidAnswerFromSNTPServer" xml:space="preserve">
-    <value>The server sent an invalid answer or its clock is not synchronized.</value>
+    <value>서버가 잘못된 응답을 보냈거나 서버의 시계가 동기화되지 않았습니다.</value>
   </data>
   <data name="EnterValidSNTPServersOrSNTPServerProfiles" xml:space="preserve">
-    <value>Enter valid SNTP servers (IP address or hostname, optional port) and/or names of SNTP servers!</value>
+    <value>유효한 SNTP 서버(IP 주소 또는 호스트 이름, 포트는 선택 사항) 및/또는 SNTP 서버의 이름을 입력하십시오!</value>
   </data>
   <data name="NoWindowsNTPServerFoundMessage" xml:space="preserve">
-    <value>No NTP server was found for Windows: the Windows Time service has none configured or no domain controller was found.</value>
+    <value>Windows용 NTP 서버를 찾을 수 없습니다: Windows 시간 서비스에 구성된 서버가 없거나 도메인 컨트롤러를 찾을 수 없습니다.</value>
   </data>
   <data name="ShowTimesInLocalTime" xml:space="preserve">
-    <value>Show times in local time (instead of UTC)</value>
+    <value>시간을 현지 시간으로 표시(UTC 대신)</value>
   </data>
   <data name="NoHostsFileEntriesFoundMessage" xml:space="preserve">
-    <value>No entries found. Use "Add entry..." to add an entry.</value>
+    <value>항목을 찾을 수 없습니다. 항목을 추가하려면 "항목 추가..."를 사용하세요.</value>
   </data>
   <data name="CharacterXIsNotAllowed" xml:space="preserve">
-    <value>The character "{0}" is not allowed!</value>
+    <value>"{0}" 문자는 사용할 수 없습니다!</value>
   </data>
   <data name="DynamicKeywordAddresses" xml:space="preserve">
-    <value>Dynamic keyword addresses</value>
+    <value>동적 키워드 주소</value>
   </data>
   <data name="DynamicTarget" xml:space="preserve">
-    <value>Dynamic target</value>
+    <value>동적 대상</value>
   </data>
   <data name="Platform" xml:space="preserve">
-    <value>Platform</value>
+    <value>플랫폼</value>
   </data>
   <data name="RDAPReferralCanceled" xml:space="preserve">
-    <value>The query of the RDAP server of the registrar was canceled.</value>
+    <value>등록 대행자의 RDAP 서버에 대한 쿼리가 취소되었습니다.</value>
   </data>
   <data name="JobTitle" xml:space="preserve">
-    <value>Job title</value>
+    <value>직함</value>
   </data>
   <data name="Remarks" xml:space="preserve">
-    <value>Remarks</value>
+    <value>비고</value>
   </data>
   <data name="Website" xml:space="preserve">
-    <value>Website</value>
+    <value>웹사이트</value>
   </data>
   <data name="Flags" xml:space="preserve">
-    <value>Flags</value>
+    <value>플래그</value>
   </data>
   <data name="PublicKey" xml:space="preserve">
-    <value>Public key</value>
+    <value>공개 키</value>
   </data>
   <data name="OpenInRDAP" xml:space="preserve">
-    <value>Open in RDAP</value>
+    <value>RDAP에서 열기</value>
   </data>
   <data name="NotAvailableViaWhoisTryRDAP" xml:space="preserve">
-    <value>Not available via Whois. Try RDAP instead.</value>
+    <value>Whois로 조회할 수 없습니다. 대신 RDAP를 사용해 보세요.</value>
   </data>
   <data name="WhoisEmptyResponseX" xml:space="preserve">
-    <value>The Whois server "{0}" sent an empty response. The number of queries may be limited, try again later.</value>
+    <value>Whois 서버 "{0}"에서 빈 응답을 보냈습니다. 쿼리 수가 제한되어 있을 수 있습니다. 나중에 다시 시도하세요.</value>
   </data>
   <data name="WhoisNetworkErrorX" xml:space="preserve">
-    <value>Could not query the Whois server "{0}".</value>
+    <value>Whois 서버 "{0}"을(를) 쿼리할 수 없습니다.</value>
   </data>
   <data name="WhoisTimeoutAfterXSeconds" xml:space="preserve">
-    <value>The Whois server "{0}" did not respond within {1} seconds.</value>
+    <value>Whois 서버 "{0}"이(가) {1}초 이내에 응답하지 않았습니다.</value>
   </data>
   <data name="WhoisResponseMayBeIncomplete" xml:space="preserve">
-    <value>The response of the Whois server may be incomplete.</value>
+    <value>Whois 서버의 응답이 불완전할 수 있습니다.</value>
   </data>
   <data name="XWasQueriedAsY" xml:space="preserve">
-    <value>"{0}" was queried as "{1}".</value>
+    <value>"{0}"을(를) "{1}"(으)로 쿼리했습니다.</value>
+  </data>
+  <data name="BroadcastAddressMissingMessage" xml:space="preserve">
+    <value>매직 패킷을 보내지 않았습니다. 네트워크의 브로드캐스트 주소를 입력하십시오!</value>
+  </data>
+  <data name="MagicPacketSentToXMessage" xml:space="preserve">
+    <value>매직 패킷을 {0}({1})에 보냈습니다.</value>
   </data>
 </root>

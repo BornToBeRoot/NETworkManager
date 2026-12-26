@@ -869,9 +869,6 @@ Najprej naredite varnostno kopijo datotek svojega profila, preden omogočite ši
   <data name="LocalPort" xml:space="preserve">
     <value>Lokalna vrata</value>
   </data>
-  <data name="MagicPacketSentMessage" xml:space="preserve">
-    <value>Čarobni paket je uspešno poslan!</value>
-  </data>
   <data name="MaximumNumberOfHopsReached" xml:space="preserve">
     <value>Doseženo je največje število ({0}) skokov/usmerjevalnikov!</value>
   </data>
@@ -5174,7 +5171,7 @@ Ali želite začeti pregled?</value>
     <value>Dodaj profil vrste storitve</value>
   </data>
   <data name="MDNSDiscovery_FullName" xml:space="preserve">
-    <value>Full name</value>
+    <value>Polno ime</value>
   </data>
   <data name="MDNSDiscovery_EditServiceTypeProfile" xml:space="preserve">
     <value>Uredi profil vrste storitve</value>
@@ -5826,69 +5823,75 @@ Preverite, ali sta datoteka in njena mapa dostopni (npr. ni ju odprl drug progra
     <value>Mesto nastavitev "{0}" ni na voljo (npr. omrežni pogon, ki ni povezan, ali preslikan pogon pri zagonu kot skrbnik). Do naslednjega zagona se uporabljajo nastavitve v "{1}".</value>
   </data>
   <data name="InvalidAnswerFromSNTPServer" xml:space="preserve">
-    <value>The server sent an invalid answer or its clock is not synchronized.</value>
+    <value>Strežnik je poslal neveljaven odgovor ali pa njegova ura ni sinhronizirana.</value>
   </data>
   <data name="EnterValidSNTPServersOrSNTPServerProfiles" xml:space="preserve">
-    <value>Enter valid SNTP servers (IP address or hostname, optional port) and/or names of SNTP servers!</value>
+    <value>Vnesite veljavne strežnike SNTP (naslov IP ali ime gostitelja, izbirno vrata) in/ali imena strežnikov SNTP!</value>
   </data>
   <data name="NoWindowsNTPServerFoundMessage" xml:space="preserve">
-    <value>No NTP server was found for Windows: the Windows Time service has none configured or no domain controller was found.</value>
+    <value>Za Windows ni bilo mogoče najti strežnika NTP: v storitvi Windows Time ni konfiguriran noben strežnik ali pa krmilnika domene ni bilo mogoče najti.</value>
   </data>
   <data name="ShowTimesInLocalTime" xml:space="preserve">
-    <value>Show times in local time (instead of UTC)</value>
+    <value>Prikaži čase v lokalnem času (namesto UTC)</value>
   </data>
   <data name="NoHostsFileEntriesFoundMessage" xml:space="preserve">
-    <value>No entries found. Use "Add entry..." to add an entry.</value>
+    <value>Ni najdenih vnosov. Uporabite "Dodaj vnos...", da dodate vnos.</value>
   </data>
   <data name="CharacterXIsNotAllowed" xml:space="preserve">
-    <value>The character "{0}" is not allowed!</value>
+    <value>Znak "{0}" ni dovoljen!</value>
   </data>
   <data name="DynamicKeywordAddresses" xml:space="preserve">
-    <value>Dynamic keyword addresses</value>
+    <value>Naslovi dinamičnih ključnih besed</value>
   </data>
   <data name="DynamicTarget" xml:space="preserve">
-    <value>Dynamic target</value>
+    <value>Dinamični cilj</value>
   </data>
   <data name="Platform" xml:space="preserve">
-    <value>Platform</value>
+    <value>Platforma</value>
   </data>
   <data name="RDAPReferralCanceled" xml:space="preserve">
-    <value>The query of the RDAP server of the registrar was canceled.</value>
+    <value>Poizvedba na strežniku RDAP registrarja je bila preklicana.</value>
   </data>
   <data name="JobTitle" xml:space="preserve">
-    <value>Job title</value>
+    <value>Delovno mesto</value>
   </data>
   <data name="Remarks" xml:space="preserve">
-    <value>Remarks</value>
+    <value>Opombe</value>
   </data>
   <data name="Website" xml:space="preserve">
-    <value>Website</value>
+    <value>Spletno mesto</value>
   </data>
   <data name="Flags" xml:space="preserve">
-    <value>Flags</value>
+    <value>Zastavice</value>
   </data>
   <data name="PublicKey" xml:space="preserve">
-    <value>Public key</value>
+    <value>Javni ključ</value>
   </data>
   <data name="OpenInRDAP" xml:space="preserve">
-    <value>Open in RDAP</value>
+    <value>Odpri v RDAP</value>
   </data>
   <data name="NotAvailableViaWhoisTryRDAP" xml:space="preserve">
-    <value>Not available via Whois. Try RDAP instead.</value>
+    <value>Ni na voljo prek Whois. Namesto tega poskusite RDAP.</value>
   </data>
   <data name="WhoisEmptyResponseX" xml:space="preserve">
-    <value>The Whois server "{0}" sent an empty response. The number of queries may be limited, try again later.</value>
+    <value>Strežnik Whois "{0}" je poslal prazen odgovor. Število poizvedb je morda omejeno, poskusite znova pozneje.</value>
   </data>
   <data name="WhoisNetworkErrorX" xml:space="preserve">
-    <value>Could not query the Whois server "{0}".</value>
+    <value>Poizvedba na strežniku Whois "{0}" ni uspela.</value>
   </data>
   <data name="WhoisTimeoutAfterXSeconds" xml:space="preserve">
-    <value>The Whois server "{0}" did not respond within {1} seconds.</value>
+    <value>Strežnik Whois "{0}" se ni odzval v časovni omejitvi (sekunde: {1}).</value>
   </data>
   <data name="WhoisResponseMayBeIncomplete" xml:space="preserve">
-    <value>The response of the Whois server may be incomplete.</value>
+    <value>Odgovor strežnika Whois je morda nepopoln.</value>
   </data>
   <data name="XWasQueriedAsY" xml:space="preserve">
-    <value>"{0}" was queried as "{1}".</value>
+    <value>Za "{0}" je bila poslana poizvedba "{1}".</value>
+  </data>
+  <data name="BroadcastAddressMissingMessage" xml:space="preserve">
+    <value>Magični paket ni bil poslan. Vnesite naslov za oddajanje omrežja!</value>
+  </data>
+  <data name="MagicPacketSentToXMessage" xml:space="preserve">
+    <value>Magični paket poslan na {0} ({1}).</value>
   </data>
 </root>
