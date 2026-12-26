@@ -127,24 +127,32 @@ public static class NetBIOSResolver
             break;
         }
 
-        // MAC address (first 6 bytes after the names, only if the response contains them)
-        var macAddress = response.Length >= ResponseBaseLen + ResponseBlockLen * count + MacAddressLen
-            ? $"{GetByte(response, count, 0):X2}{GetByte(response, count, 1):X2}" +
-              $"{GetByte(response, count, 2):X2}{GetByte(response, count, 3):X2}" +
-              $"{GetByte(response, count, 4):X2}{GetByte(response, count, 5):X2}"
-            : string.Empty;
+        return (computerName, userName, groupName, GetMACAddress(response, count));
+    }
 
-        return (computerName, userName, groupName, macAddress);
+    /// <summary>
+    ///     Gets the MAC address of a response (first 6 bytes after the names).
+    /// </summary>
+    /// <param name="response">Response of the host.</param>
+    /// <param name="count">Number of names in the response.</param>
+    /// <returns>
+    ///     MAC address (e.g. "001122AABBCC"), empty if the response doesn't contain one or only zeros (e.g. Samba).
+    /// </returns>
+    public static string GetMACAddress(byte[] response, int count)
+    {
+        var start = ResponseBaseLen + ResponseBlockLen * count;
+
+        if (response.Length < start + MacAddressLen)
+            return string.Empty;
+
+        var macAddress = response.AsSpan(start, MacAddressLen);
+
+        return macAddress.ContainsAnyExcept((byte)0) ? Convert.ToHexString(macAddress) : string.Empty;
     }
 
     private static string Decode(byte[] response, int i)
     {
         return Encoding.ASCII.GetString(response, ResponseBaseLen + ResponseBlockLen * i, ResponseNameLen).Trim();
-    }
-
-    private static int GetByte(IReadOnlyList<byte> response, int i, int n)
-    {
-        return response[ResponseBaseLen + ResponseBlockLen * i + n] & 0xFF;
     }
 
     private static int GetFlag(IReadOnlyList<byte> response, int i)
