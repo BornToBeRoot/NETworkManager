@@ -61,3 +61,7 @@
 #*.PDF   diff=astextplain
 #*.rtf   diff=astextplain
 #*.RTF   diff=astextplain
+
+# Visual Studio cuts the comments in Strings.Designer.cs after 512 characters and counts CRLF as two:
+# the same line endings everywhere, otherwise the file changes with every build / branch switch
+Source/NETworkManager.Core/Localization/Resources/Strings.resx text eol=crlf
