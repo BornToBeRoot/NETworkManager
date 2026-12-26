@@ -7,6 +7,11 @@ public static class RemoteDesktop
 {
     public static RemoteDesktopSessionInfo CreateSessionInfo()
     {
+        var (desktopWidth, desktopHeight) = RemoteDesktopDisplay.GetScreenSize(
+            SettingsManager.Current.RemoteDesktop_UseCustomScreenSize,
+            SettingsManager.Current.RemoteDesktop_CustomScreenWidth, SettingsManager.Current.RemoteDesktop_CustomScreenHeight,
+            SettingsManager.Current.RemoteDesktop_ScreenWidth, SettingsManager.Current.RemoteDesktop_ScreenHeight);
+
         return new RemoteDesktopSessionInfo
         {
             // Hostname
@@ -18,12 +23,8 @@ public static class RemoteDesktop
             // Display
             AdjustScreenAutomatically = SettingsManager.Current.RemoteDesktop_AdjustScreenAutomatically,
             UseCurrentViewSize = SettingsManager.Current.RemoteDesktop_UseCurrentViewSize,
-            DesktopWidth = SettingsManager.Current.RemoteDesktop_UseCustomScreenSize
-                ? SettingsManager.Current.RemoteDesktop_CustomScreenWidth
-                : SettingsManager.Current.RemoteDesktop_ScreenWidth,
-            DesktopHeight = SettingsManager.Current.RemoteDesktop_UseCustomScreenSize
-                ? SettingsManager.Current.RemoteDesktop_CustomScreenHeight
-                : SettingsManager.Current.RemoteDesktop_ScreenHeight,
+            DesktopWidth = desktopWidth,
+            DesktopHeight = desktopHeight,
             ColorDepth = SettingsManager.Current.RemoteDesktop_ColorDepth,
 
             // View only
@@ -127,23 +128,19 @@ public static class RemoteDesktop
         {
             info.AdjustScreenAutomatically = profile.RemoteDesktop_AdjustScreenAutomatically;
             info.UseCurrentViewSize = profile.RemoteDesktop_UseCurrentViewSize;
-            info.DesktopWidth = profile.RemoteDesktop_UseCustomScreenSize
-                ? profile.RemoteDesktop_CustomScreenWidth
-                : profile.RemoteDesktop_ScreenWidth;
-            info.DesktopHeight = profile.RemoteDesktop_UseCustomScreenSize
-                ? profile.RemoteDesktop_CustomScreenHeight
-                : profile.RemoteDesktop_ScreenHeight;
+            (info.DesktopWidth, info.DesktopHeight) = RemoteDesktopDisplay.GetScreenSize(
+                profile.RemoteDesktop_UseCustomScreenSize,
+                profile.RemoteDesktop_CustomScreenWidth, profile.RemoteDesktop_CustomScreenHeight,
+                profile.RemoteDesktop_ScreenWidth, profile.RemoteDesktop_ScreenHeight);
         }
         else if (group.RemoteDesktop_OverrideDisplay)
         {
             info.AdjustScreenAutomatically = group.RemoteDesktop_AdjustScreenAutomatically;
             info.UseCurrentViewSize = group.RemoteDesktop_UseCurrentViewSize;
-            info.DesktopWidth = group.RemoteDesktop_UseCustomScreenSize
-                ? group.RemoteDesktop_CustomScreenWidth
-                : group.RemoteDesktop_ScreenWidth;
-            info.DesktopHeight = group.RemoteDesktop_UseCustomScreenSize
-                ? group.RemoteDesktop_CustomScreenHeight
-                : group.RemoteDesktop_ScreenHeight;
+            (info.DesktopWidth, info.DesktopHeight) = RemoteDesktopDisplay.GetScreenSize(
+                group.RemoteDesktop_UseCustomScreenSize,
+                group.RemoteDesktop_CustomScreenWidth, group.RemoteDesktop_CustomScreenHeight,
+                group.RemoteDesktop_ScreenWidth, group.RemoteDesktop_ScreenHeight);
         }
 
         if (profile.RemoteDesktop_OverrideColorDepth)

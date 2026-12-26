@@ -51,4 +51,19 @@ public class RemoteDesktopDisplayTests
         Assert.Equal(expectedDesktop, RemoteDesktopDisplay.GetDesktopScaleFactor(scaleFactor));
         Assert.Equal(expectedDevice, RemoteDesktopDisplay.GetDeviceScaleFactor(scaleFactor));
     }
+
+    [Theory]
+    [InlineData(true, 1111, 999, 1111, 999)]
+    [InlineData(true, 200, 8192, 200, 8192)]
+    [InlineData(false, 1111, 999, 1280, 768)]
+    [InlineData(true, 0, 0, 1280, 768)] // no custom size entered yet
+    [InlineData(true, 1920, 0, 1280, 768)]
+    [InlineData(true, 199, 999, 1280, 768)]
+    [InlineData(true, 1111, 8193, 1280, 768)]
+    public void GetScreenSize(bool useCustomSize, int customWidth, int customHeight, int expectedWidth,
+        int expectedHeight)
+    {
+        Assert.Equal((expectedWidth, expectedHeight),
+            RemoteDesktopDisplay.GetScreenSize(useCustomSize, customWidth, customHeight, 1280, 768));
+    }
 }

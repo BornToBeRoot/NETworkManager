@@ -18,6 +18,24 @@ public static class RemoteDesktopDisplay
     public const int MaxSize = 8192;
 
     /// <summary>
+    ///     Get the screen size of the session: the custom size if it is used and valid, otherwise the fixed size. The
+    ///     custom size is 0 x 0 until a valid one is entered in the settings.
+    /// </summary>
+    /// <param name="useCustomSize">Use the custom size.</param>
+    /// <param name="customWidth">Custom width.</param>
+    /// <param name="customHeight">Custom height.</param>
+    /// <param name="width">Fixed width.</param>
+    /// <param name="height">Fixed height.</param>
+    /// <returns>Width and height.</returns>
+    public static (int Width, int Height) GetScreenSize(bool useCustomSize, int customWidth, int customHeight,
+        int width, int height)
+    {
+        return useCustomSize && customWidth is >= MinSize and <= MaxSize && customHeight is >= MinSize and <= MaxSize
+            ? (customWidth, customHeight)
+            : (width, height);
+    }
+
+    /// <summary>
     ///     Get the width or height of the session in physical pixels: scaled, even and in the range supported by the RDP
     ///     client.
     /// </summary>
