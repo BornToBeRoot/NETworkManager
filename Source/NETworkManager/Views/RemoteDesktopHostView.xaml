@@ -21,7 +21,6 @@
     <UserControl.Resources>
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
         <converters:IntNotZeroToVisibilityCollapsedConverter x:Key="IntNotZeroToVisibilityCollapsedConverter" />
-        <converters:IntZeroToVisibilityCollapsedConverter x:Key="IntZeroToVisibilityCollapsedConverter" />
         <converters:StringNullOrEmptyToBoolConverter x:Key="StringNullOrEmptyToBoolConverter" />
         <DataTemplate x:Key="RemoteDesktopProfileItemTemplate" DataType="{x:Type profiles:ProfileInfo}">
             <Grid Background="Transparent">
@@ -90,7 +89,8 @@
         <!-- Tool area: box on the frame of the main window (the profile panel is the second box) -->
         <Border Grid.Column="0" Grid.Row="0" Style="{StaticResource ViewBox}">
             <Grid Style="{StaticResource ClippedContent}">
-                <dockablz:Layout Grid.Column="0" Grid.Row="0"
+                <dockablz:Layout x:Name="TabLayout" Grid.Column="0" Grid.Row="0"
+                                 dragablz:TabablzControl.IsEmptyChanged="TabLayout_IsEmptyChanged"
                                  Partition="{Binding InterTabPartition}">
                     <dockablz:Layout.Resources>
                         <DataTemplate x:Key="TabHeaderTemplate" DataType="{x:Type internalControls:DragablzTabItem}">
@@ -183,8 +183,8 @@
                         </dragablz:TabablzControl.HeaderSuffixContent>
                     </dragablz:TabablzControl>
                 </dockablz:Layout>
-                <StackPanel Grid.Column="0" Grid.Row="0" VerticalAlignment="Center"
-                            Visibility="{Binding Source={x:Static settings:ConfigurationManager.Current}, Path=RemoteDesktopTabCount, Converter={StaticResource IntZeroToVisibilityCollapsedConverter}}">
+                <!-- Shown without tabs in the main window (sessions in dragged-out windows don't count) -->
+                <StackPanel x:Name="StartPage" Grid.Column="0" Grid.Row="0" VerticalAlignment="Center">
                     <icons:EmptyStateMessage Icon="Monitor" Text="{x:Static localization:Strings.NoOpenConnections}" />
                     <Button Content="{x:Static localization:Strings.NewConnectionDots}" Command="{Binding ConnectCommand}"
                             Style="{StaticResource HighlightedButton}" HorizontalAlignment="Center" Margin="0,20,0,0" />
