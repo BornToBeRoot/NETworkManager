@@ -315,8 +315,10 @@ public sealed partial class MainWindow : INotifyPropertyChanged
                 // Store the last selected application name
                 ConfigurationManager.Current.CurrentApplication = value.Name;
 
-                // After the view is shown, a dialog can still be open above it
-                Dispatcher.BeginInvoke(ConfigurationManager.OnApplicationChanged, DispatcherPriority.ContextIdle);
+                // After the view is shown, a dialog (run command) can still be open above it. Not for a dialog that is
+                // opened afterwards (e.g. to connect), it has its own screenshot.
+                if (ConfigurationManager.IsDialogOpen)
+                    Dispatcher.BeginInvoke(ConfigurationManager.OnApplicationChanged, DispatcherPriority.ContextIdle);
             }
 
             field = value;
@@ -729,14 +731,23 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
                 _isConfirmingClose = true;
 
-                ConfigurationManager.OnDialogOpen();
+                var useScreenshot = !ConfigurationManager.IsDialogOpen;
 
-                var result = await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow, Strings.ConfirmClose,
+                var messageTask = DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow, Strings.ConfirmClose,
                     Strings.ConfirmCloseMessage, ChildWindowIcon.Question, Strings.Close, Strings.Cancel);
+
+                // After the message is opened: it closes the run command, which calls OnDialogClose(). Other dialogs
+                // stay open below the message.
+                var isOtherDialogOpen = ConfigurationManager.IsDialogOpen;
+
+                ConfigurationManager.OnDialogOpen(useScreenshot);
+
+                var result = await messageTask;
 
                 _isConfirmingClose = false;
 
-                ConfigurationManager.OnDialogClose();
+                if (!isOtherDialogOpen)
+                    ConfigurationManager.OnDialogClose();
 
                 if (!result)
                     return;
@@ -1222,12 +1233,14 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         // Show error message if the application was not found
         if (application == null)
         {
+            var useScreenshot = !ConfigurationManager.IsDialogOpen;
+
             var messageTask = DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error,
                 string.Format(Strings.CouldNotFindApplicationXXXMessage,
                 $"{request.Application}"), ChildWindowIcon.Error);
 
             // After the message is opened: it closes the run command, which calls OnDialogClose()
-            ConfigurationManager.OnDialogOpen();
+            ConfigurationManager.OnDialogOpen(useScreenshot);
 
             await messageTask;
 
@@ -1366,6 +1379,9 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
         // Refresh the application view
         OnApplicationViewVisible(SelectedApplication.Name);
+
+        // A dialog (run command) can still be open, its screenshot shows the settings
+        ConfigurationManager.OnApplicationChanged();
     }
 
     #endregion
