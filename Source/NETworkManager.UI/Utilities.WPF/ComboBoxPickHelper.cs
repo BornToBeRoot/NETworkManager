@@ -2,13 +2,16 @@ using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Threading;
 
 namespace NETworkManager.Utilities.WPF;
 
 /// <summary>
 ///     Reports an entry that is picked from the drop-down list of a <see cref="ComboBox" />: a click on an entry, or Enter
-///     on an entry that was highlighted with the arrow keys while the list is open. Not when typed text matches an entry - an editable ComboBox
-///     selects that entry while typing (e.g. a host of the history that gets its options, see HostHistoryOptions).
+///     on an entry that was highlighted with the arrow keys while the list is open, or Up / Down, Page Up / Page Down or
+///     the mouse wheel while the list is closed (selects the next / previous entry). Not when typed text matches an
+///     entry - an editable ComboBox selects that entry while typing (e.g. a host of the history that gets its options,
+///     see HostHistoryOptions).
 /// </summary>
 public static class ComboBoxPickHelper
 {
@@ -56,6 +59,26 @@ public static class ComboBoxPickHelper
             }
         }), true);
 
+        // List closed: the keys and the wheel change the selection directly
+        var isWheel = false;
+
+        comboBox.AddHandler(UIElement.PreviewMouseWheelEvent, new MouseWheelEventHandler((_, _) => isWheel = true), true);
+        comboBox.AddHandler(UIElement.MouseWheelEvent, new MouseWheelEventHandler((_, _) => isWheel = false), true);
+
+        comboBox.SelectionChanged += (_, _) =>
+        {
+            if (comboBox.IsDropDownOpen || !comboBox.IsKeyboardFocusWithin || comboBox.SelectedItem == null ||
+                !isWheel && !IsNavigationKeyDown())
+                return;
+
+            // After the ComboBox has updated its text, but before the next input (e.g. Enter)
+            comboBox.Dispatcher.BeginInvoke(DispatcherPriority.DataBind, new Action(() =>
+            {
+                if (comboBox.SelectedItem is { } item)
+                    picked(item);
+            }));
+        };
+
         // The selection is changed before the list is closed
         comboBox.DropDownClosed += (_, _) =>
         {
@@ -67,5 +90,11 @@ public static class ComboBoxPickHelper
             if (comboBox.SelectedItem is { } item)
                 picked(item);
         };
+    }
+
+    private static bool IsNavigationKeyDown()
+    {
+        return Keyboard.IsKeyDown(Key.Up) || Keyboard.IsKeyDown(Key.Down) || Keyboard.IsKeyDown(Key.PageUp) ||
+               Keyboard.IsKeyDown(Key.PageDown);
     }
 }

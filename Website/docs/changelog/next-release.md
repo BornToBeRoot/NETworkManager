@@ -225,18 +225,22 @@ Release date: **xx.xx.2026**
 - **Export...** only offers **Selected** if rows are selected. Before, an empty file was written. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
 - Invalid ports (e.g. `80 81`, in port profiles also `1-2-3`) are no longer accepted. Before, other ports were scanned. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
 - A space in a host (e.g. `server1 server2`) is shown as invalid. Before, it was removed and another host was scanned. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
+- The saved ports of a host are also restored if it is selected from the history with `Up` / `Down` or the mouse wheel. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
 
 **Ping Monitor**
 
 - A space in a host (e.g. `server1 server2`) is shown as invalid. Before, it was removed and another host was pinged. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
+- The saved protocol and port of a host are also restored if it is selected from the history with `Up` / `Down` or the mouse wheel. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
 
 **Traceroute**
 
 - **Export...** only offers **Selected** if rows are selected. Before, an empty file was written. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
+- The saved mode of a host is also restored if it is selected from the history with `Up` / `Down` or the mouse wheel. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
 
 **DNS Lookup**
 
 - **Export...** only offers **Selected** if rows are selected. Before, an empty file was written. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
+- The saved DNS server and type of a host are also restored if it is selected from the history with `Up` / `Down` or the mouse wheel. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
 
 **Wake on LAN**
 
