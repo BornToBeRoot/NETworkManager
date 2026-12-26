@@ -869,9 +869,6 @@ Hãy tạo bản sao lưu các tệp hồ sơ trước khi bật mã hóa!</valu
   <data name="LocalPort" xml:space="preserve">
     <value>Cổng cục bộ</value>
   </data>
-  <data name="MagicPacketSentMessage" xml:space="preserve">
-    <value>Đã gửi Magic Packet thành công!</value>
-  </data>
   <data name="MaximumNumberOfHopsReached" xml:space="preserve">
     <value>Đã đạt số bước nhảy/bộ định tuyến tối đa ({0})!</value>
   </data>
@@ -5174,7 +5171,7 @@ Bạn có muốn bắt đầu quét không?</value>
     <value>Thêm hồ sơ loại dịch vụ</value>
   </data>
   <data name="MDNSDiscovery_FullName" xml:space="preserve">
-    <value>Full name</value>
+    <value>Tên đầy đủ</value>
   </data>
   <data name="MDNSDiscovery_EditServiceTypeProfile" xml:space="preserve">
     <value>Chỉnh sửa hồ sơ loại dịch vụ</value>
@@ -5826,69 +5823,75 @@ Kiểm tra xem tệp và thư mục của tệp có thể truy cập được kh
     <value>Vị trí của cài đặt "{0}" không khả dụng (ví dụ: ổ đĩa mạng chưa được kết nối hoặc ổ đĩa đã ánh xạ khi chạy với tư cách quản trị viên). Cài đặt trong "{1}" được sử dụng cho đến lần khởi động tiếp theo.</value>
   </data>
   <data name="InvalidAnswerFromSNTPServer" xml:space="preserve">
-    <value>The server sent an invalid answer or its clock is not synchronized.</value>
+    <value>Máy chủ đã gửi câu trả lời không hợp lệ hoặc đồng hồ của máy chủ chưa được đồng bộ hóa.</value>
   </data>
   <data name="EnterValidSNTPServersOrSNTPServerProfiles" xml:space="preserve">
-    <value>Enter valid SNTP servers (IP address or hostname, optional port) and/or names of SNTP servers!</value>
+    <value>Nhập máy chủ SNTP hợp lệ (địa chỉ IP hoặc tên máy chủ, cổng tùy chọn) và/hoặc tên của máy chủ SNTP!</value>
   </data>
   <data name="NoWindowsNTPServerFoundMessage" xml:space="preserve">
-    <value>No NTP server was found for Windows: the Windows Time service has none configured or no domain controller was found.</value>
+    <value>Không tìm thấy máy chủ NTP nào cho Windows: dịch vụ Windows Time chưa được cấu hình máy chủ nào hoặc không tìm thấy bộ điều khiển miền.</value>
   </data>
   <data name="ShowTimesInLocalTime" xml:space="preserve">
-    <value>Show times in local time (instead of UTC)</value>
+    <value>Hiển thị thời gian theo giờ địa phương (thay vì UTC)</value>
   </data>
   <data name="NoHostsFileEntriesFoundMessage" xml:space="preserve">
-    <value>No entries found. Use "Add entry..." to add an entry.</value>
+    <value>Không tìm thấy mục nhập nào. Sử dụng "Thêm mục nhập..." để thêm mục nhập.</value>
   </data>
   <data name="CharacterXIsNotAllowed" xml:space="preserve">
-    <value>The character "{0}" is not allowed!</value>
+    <value>Ký tự "{0}" không được phép!</value>
   </data>
   <data name="DynamicKeywordAddresses" xml:space="preserve">
-    <value>Dynamic keyword addresses</value>
+    <value>Địa chỉ từ khóa động</value>
   </data>
   <data name="DynamicTarget" xml:space="preserve">
-    <value>Dynamic target</value>
+    <value>Đích động</value>
   </data>
   <data name="Platform" xml:space="preserve">
-    <value>Platform</value>
+    <value>Nền tảng</value>
   </data>
   <data name="RDAPReferralCanceled" xml:space="preserve">
-    <value>The query of the RDAP server of the registrar was canceled.</value>
+    <value>Truy vấn máy chủ RDAP của nhà đăng ký đã bị hủy.</value>
   </data>
   <data name="JobTitle" xml:space="preserve">
-    <value>Job title</value>
+    <value>Chức danh</value>
   </data>
   <data name="Remarks" xml:space="preserve">
-    <value>Remarks</value>
+    <value>Ghi chú</value>
   </data>
   <data name="Website" xml:space="preserve">
-    <value>Website</value>
+    <value>Trang web</value>
   </data>
   <data name="Flags" xml:space="preserve">
-    <value>Flags</value>
+    <value>Cờ</value>
   </data>
   <data name="PublicKey" xml:space="preserve">
-    <value>Public key</value>
+    <value>Khóa công khai</value>
   </data>
   <data name="OpenInRDAP" xml:space="preserve">
-    <value>Open in RDAP</value>
+    <value>Mở trong RDAP</value>
   </data>
   <data name="NotAvailableViaWhoisTryRDAP" xml:space="preserve">
-    <value>Not available via Whois. Try RDAP instead.</value>
+    <value>Không khả dụng qua Whois. Hãy thử dùng RDAP.</value>
   </data>
   <data name="WhoisEmptyResponseX" xml:space="preserve">
-    <value>The Whois server "{0}" sent an empty response. The number of queries may be limited, try again later.</value>
+    <value>Máy chủ Whois "{0}" đã gửi phản hồi trống. Số lượng truy vấn có thể bị giới hạn, hãy thử lại sau.</value>
   </data>
   <data name="WhoisNetworkErrorX" xml:space="preserve">
-    <value>Could not query the Whois server "{0}".</value>
+    <value>Không thể truy vấn máy chủ Whois "{0}".</value>
   </data>
   <data name="WhoisTimeoutAfterXSeconds" xml:space="preserve">
-    <value>The Whois server "{0}" did not respond within {1} seconds.</value>
+    <value>Máy chủ Whois "{0}" không phản hồi trong vòng {1} giây.</value>
   </data>
   <data name="WhoisResponseMayBeIncomplete" xml:space="preserve">
-    <value>The response of the Whois server may be incomplete.</value>
+    <value>Phản hồi của máy chủ Whois có thể không đầy đủ.</value>
   </data>
   <data name="XWasQueriedAsY" xml:space="preserve">
-    <value>"{0}" was queried as "{1}".</value>
+    <value>"{0}" đã được truy vấn dưới dạng "{1}".</value>
+  </data>
+  <data name="BroadcastAddressMissingMessage" xml:space="preserve">
+    <value>Chưa gửi magic packet nào. Nhập địa chỉ quảng bá của mạng!</value>
+  </data>
+  <data name="MagicPacketSentToXMessage" xml:space="preserve">
+    <value>Đã gửi magic packet đến {0} ({1}).</value>
   </data>
 </root>
