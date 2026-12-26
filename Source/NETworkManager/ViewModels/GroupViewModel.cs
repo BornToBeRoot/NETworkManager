@@ -1264,6 +1264,7 @@ public class GroupViewModel : ViewModelBase
 
             field = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(RemoteDesktop_CanChangePerformance));
         }
     }
 
@@ -1283,8 +1284,16 @@ public class GroupViewModel : ViewModelBase
 
             field = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(RemoteDesktop_CanChangePerformance));
         }
     }
+
+    /// <summary>
+    ///     The performance options are not used if the network connection type is detected automatically.
+    /// </summary>
+    public bool RemoteDesktop_CanChangePerformance => RemoteDesktop_OverrideNetworkConnectionType &&
+                                                      RemoteDesktop_NetworkConnectionType !=
+                                                      NetworkConnectionType.DetectAutomatically;
 
     public bool RemoteDesktop_DesktopBackground
     {

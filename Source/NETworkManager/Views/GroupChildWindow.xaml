@@ -1736,39 +1736,39 @@
                                            VerticalAlignment="Center" Style="{StaticResource DisabledTextBlock}" />
                                 <mah:ToggleSwitch Grid.Column="2" Grid.Row="62" OffContent="" OnContent=""
                                                   IsOn="{Binding RemoteDesktop_DesktopBackground}"
-                                                  IsEnabled="{Binding RemoteDesktop_OverrideNetworkConnectionType}" />
+                                                  IsEnabled="{Binding RemoteDesktop_CanChangePerformance}" />
                                 <TextBlock Grid.Column="0" Grid.Row="64"
                                            Text="{x:Static localization:Strings.FontSmoothing}" Margin="24,0,0,0"
                                            VerticalAlignment="Center" Style="{StaticResource DisabledTextBlock}" />
                                 <mah:ToggleSwitch Grid.Column="2" Grid.Row="64" OffContent="" OnContent=""
                                                   IsOn="{Binding RemoteDesktop_FontSmoothing}"
-                                                  IsEnabled="{Binding RemoteDesktop_OverrideNetworkConnectionType}" />
+                                                  IsEnabled="{Binding RemoteDesktop_CanChangePerformance}" />
                                 <TextBlock Grid.Column="0" Grid.Row="66"
                                            Text="{x:Static localization:Strings.DesktopComposition}" Margin="24,0,0,0"
                                            VerticalAlignment="Center" Style="{StaticResource DisabledTextBlock}" />
                                 <mah:ToggleSwitch Grid.Column="2" Grid.Row="66" OffContent="" OnContent=""
                                                   IsOn="{Binding RemoteDesktop_DesktopComposition}"
-                                                  IsEnabled="{Binding RemoteDesktop_OverrideNetworkConnectionType}" />
+                                                  IsEnabled="{Binding RemoteDesktop_CanChangePerformance}" />
                                 <TextBlock Grid.Column="0" Grid.Row="68"
                                            Text="{x:Static localization:Strings.ShowWindowContentsWhileDragging}"
                                            Margin="24,0,0,0" VerticalAlignment="Center"
                                            Style="{StaticResource DisabledTextBlock}" />
                                 <mah:ToggleSwitch Grid.Column="2" Grid.Row="68" OffContent="" OnContent=""
                                                   IsOn="{Binding RemoteDesktop_ShowWindowContentsWhileDragging}"
-                                                  IsEnabled="{Binding RemoteDesktop_OverrideNetworkConnectionType}" />
+                                                  IsEnabled="{Binding RemoteDesktop_CanChangePerformance}" />
                                 <TextBlock Grid.Column="0" Grid.Row="70"
                                            Text="{x:Static localization:Strings.MenuAndWindowAnimation}"
                                            Margin="24,0,0,0" VerticalAlignment="Center"
                                            Style="{StaticResource DisabledTextBlock}" />
                                 <mah:ToggleSwitch Grid.Column="2" Grid.Row="70" OffContent="" OnContent=""
                                                   IsOn="{Binding RemoteDesktop_MenuAndWindowAnimation}"
-                                                  IsEnabled="{Binding RemoteDesktop_OverrideNetworkConnectionType}" />
+                                                  IsEnabled="{Binding RemoteDesktop_CanChangePerformance}" />
                                 <TextBlock Grid.Column="0" Grid.Row="72"
                                            Text="{x:Static localization:Strings.VisualStyles}" Margin="24,0,0,0"
                                            VerticalAlignment="Center" Style="{StaticResource DisabledTextBlock}" />
                                 <mah:ToggleSwitch Grid.Column="2" Grid.Row="72" OffContent="" OnContent=""
                                                   IsOn="{Binding RemoteDesktop_VisualStyles}"
-                                                  IsEnabled="{Binding RemoteDesktop_OverrideNetworkConnectionType}" />
+                                                  IsEnabled="{Binding RemoteDesktop_CanChangePerformance}" />
                             </Grid>
                         </StackPanel>
                     </ScrollViewer>
