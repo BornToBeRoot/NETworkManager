@@ -36,12 +36,16 @@ public static class ConfigurationManager
     /// </summary>
     public static ConfigurationInfo Current { get; }
 
+    private static bool _isDialogOpen;
+
     /// <summary>
     ///     Method can be called before opening a dialog to fix airspace issues.
     ///     Call the <see cref="OnDialogClose" /> method after the dialog has been closed.
     /// </summary>
     public static void OnDialogOpen()
     {
+        _isDialogOpen = true;
+
         switch (Current.CurrentApplication)
         {
             case ApplicationName.RemoteDesktop when Current.RemoteDesktopTabCount > 0:
@@ -59,6 +63,23 @@ public static class ConfigurationManager
     /// </summary>
     public static void OnDialogClose()
     {
+        _isDialogOpen = false;
+
         Current.FixAirspace = false;
+    }
+
+    /// <summary>
+    ///     Method must be called after another application is shown. A dialog can still be open (e.g. the run command),
+    ///     which would be hidden behind an embedded window of the application.
+    /// </summary>
+    public static void OnApplicationChanged()
+    {
+        if (!_isDialogOpen)
+            return;
+
+        // Reset, so that the view that is shown now is updated as well
+        Current.FixAirspace = false;
+
+        OnDialogOpen();
     }
 }

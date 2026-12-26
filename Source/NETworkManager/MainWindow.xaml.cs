@@ -314,6 +314,9 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
                 // Store the last selected application name
                 ConfigurationManager.Current.CurrentApplication = value.Name;
+
+                // After the view is drawn, it has to be visible to be replaced by a screenshot
+                Dispatcher.BeginInvoke(ConfigurationManager.OnApplicationChanged, DispatcherPriority.ContextIdle);
             }
 
             field = value;
@@ -1219,9 +1222,16 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         // Show error message if the application was not found
         if (application == null)
         {
-            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error,
+            var messageTask = DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error,
                 string.Format(Strings.CouldNotFindApplicationXXXMessage,
                 $"{request.Application}"), ChildWindowIcon.Error);
+
+            // After the message is opened: it closes the run command, which calls OnDialogClose()
+            ConfigurationManager.OnDialogOpen();
+
+            await messageTask;
+
+            ConfigurationManager.OnDialogClose();
 
             return;
         }
