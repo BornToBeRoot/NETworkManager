@@ -261,16 +261,14 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
             // Create new session info with default settings
             var sessionInfo = RemoteDesktop.CreateSessionInfo();
 
-            if (instance.Host.Contains(':'))
-            {
-                // Validate input via UI
-                sessionInfo.Hostname = instance.Host.Split(':')[0];
-                sessionInfo.Port = int.Parse(instance.Host.Split(':')[1]);
-            }
-            else
-            {
-                sessionInfo.Hostname = instance.Host;
-            }
+            // The input is validated by the UI
+            if (!RemoteDesktopHost.TryParse(instance.Host, out var hostname, out var port))
+                return;
+
+            sessionInfo.Hostname = hostname;
+
+            if (port.HasValue)
+                sessionInfo.Port = port.Value;
 
             if (instance.UseCredentials)
             {
