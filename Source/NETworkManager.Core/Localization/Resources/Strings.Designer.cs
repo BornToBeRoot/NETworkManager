@@ -6680,6 +6680,17 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The screen size of the session follows the size of the view, e.g. when the window is resized.
+        ///
+        ///With "Use the current view size as the screen size", the size is only set when connecting..
+        /// </summary>
+        public static string HelpMessage_RemoteDesktopAdjustScreenAutomatically {
+            get {
+                return ResourceManager.GetString("HelpMessage_RemoteDesktopAdjustScreenAutomatically", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Show the MAC address and vendor of every found host: read from the neighbor table (ARP / NDP) for hosts in a local subnet, otherwise from the NetBIOS answer (if NetBIOS is enabled). Doesn&apos;t find hosts - a host that doesn&apos;t answer the ping, a port or NetBIOS is only found with &quot;Find hosts in the local subnet&quot;..
         /// </summary>
         public static string HelpMessage_ResolveMACAddressAndVendor {

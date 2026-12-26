@@ -5,6 +5,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:validators="clr-namespace:NETworkManager.Validators;assembly=NETworkManager.UI"
+             xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
@@ -23,13 +24,23 @@
     </UserControl.Resources>
     <StackPanel>
         <TextBlock Text="{x:Static localization:Strings.Display}" Style="{StaticResource HeaderTextBlock}" />
-        <RadioButton x:Name="RadioButtonAdjustScreenAutomatically"
-                     Content="{x:Static localization:Strings.AdjustScreenAutomatically}"
-                     IsChecked="{Binding AdjustScreenAutomatically}" Margin="0,0,0,10" />
-        <RadioButton x:Name="RadioButtonUseCurrentViewSize"
+        <!-- GroupName: the radio buttons don't have the same parent -->
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <RadioButton x:Name="RadioButtonAdjustScreenAutomatically" GroupName="RemoteDesktopScreenSize"
+                         Content="{x:Static localization:Strings.AdjustScreenAutomatically}"
+                         IsChecked="{Binding AdjustScreenAutomatically}" />
+            <Rectangle Width="24" Height="24"
+                       ToolTip="{x:Static localization:Strings.HelpMessage_RemoteDesktopAdjustScreenAutomatically}"
+                       Style="{StaticResource HelpImageRectangle}" Margin="10,0,0,0">
+                <Rectangle.Resources>
+                    <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource HelpToolTip}" />
+                </Rectangle.Resources>
+            </Rectangle>
+        </StackPanel>
+        <RadioButton x:Name="RadioButtonUseCurrentViewSize" GroupName="RemoteDesktopScreenSize"
                      Content="{x:Static localization:Strings.UseCurrentViewSize}"
                      IsChecked="{Binding UseCurrentViewSize}" Margin="0,0,0,10" />
-        <RadioButton x:Name="RadioButtonFixedScreenSize" Content="{x:Static localization:Strings.FixedScreenSize}"
+        <RadioButton x:Name="RadioButtonFixedScreenSize" GroupName="RemoteDesktopScreenSize" Content="{x:Static localization:Strings.FixedScreenSize}"
                      IsChecked="{Binding UseFixedScreenSize}" Margin="0,0,0,10" />
         <GroupBox x:Name="GroupBoxFixedScreenSize" Style="{StaticResource WithoutHeaderGroupBox}" MinWidth="270"
                   HorizontalAlignment="Left" IsEnabled="{Binding UseFixedScreenSize}" Margin="25,0,0,10">
@@ -40,7 +51,7 @@
                           Width="250" HorizontalAlignment="Left" />
             </StackPanel>
         </GroupBox>
-        <RadioButton x:Name="RadioButtonCustomScreenSize" Content="{x:Static localization:Strings.CustomScreenSize}"
+        <RadioButton x:Name="RadioButtonCustomScreenSize" GroupName="RemoteDesktopScreenSize" Content="{x:Static localization:Strings.CustomScreenSize}"
                      IsChecked="{Binding UseCustomScreenSize}" Margin="0,0,0,10" />
         <GroupBox Style="{StaticResource WithoutHeaderGroupBox}"
                   Width="{Binding ElementName=GroupBoxFixedScreenSize, Path=ActualWidth}" HorizontalAlignment="Left"
@@ -126,6 +137,7 @@
             <TextBlock Text="{x:Static localization:Strings.ServerName}" Style="{DynamicResource DefaultTextBlock}"
                        Margin="0,0,0,10" />
             <TextBox Width="250" HorizontalAlignment="Left"
+                     wpfHelpers:PasteBehavior.ConvertUrlsToHosts="True"
                      mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleGatewayDomain}" FontFamily="{StaticResource Fonts.Family.Mono}"
                      Style="{StaticResource DefaultTextBox}" Margin="0,0,0,10">
                 <TextBox.Text>

@@ -1,3 +1,4 @@
+using NETworkManager.Localization.Resources;
 using NETworkManager.Settings;
 using NETworkManager.Utilities.WPF;
 using System;
@@ -78,6 +79,12 @@ public class RemoteDesktopConnectViewModel : ViewModelBase
             OnPropertyChanged();
         }
     }
+
+    /// <summary>
+    ///     Example with the port of the settings, which is used if no port is entered.
+    /// </summary>
+    public string HostWatermark { get; } =
+        $"{StaticStrings.ExampleHostname}:{SettingsManager.Current.RemoteDesktop_Port}";
 
     public string Username
     {
