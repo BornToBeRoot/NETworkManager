@@ -5883,7 +5883,7 @@ Verifica che il file e la relativa cartella siano accessibili (ad esempio non ap
     <value>Il server Whois "{0}" non ha risposto entro {1} secondi.</value>
   </data>
   <data name="WhoisResponseMayBeIncomplete" xml:space="preserve">
-    <value>La risposta del server Whois potrebbe essere incompleta.</value>
+    <value>La risposta del server Whois potrebbe non essere completa.</value>
   </data>
   <data name="XWasQueriedAsY" xml:space="preserve">
     <value>"{0}" è stato interrogato come "{1}".</value>
