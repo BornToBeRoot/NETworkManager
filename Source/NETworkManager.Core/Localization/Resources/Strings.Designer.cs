@@ -2483,6 +2483,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Connect as....
+        /// </summary>
+        public static string ConnectAsDots {
+            get {
+                return ResourceManager.GetString("ConnectAsDots", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Connect automatically.
         /// </summary>
         public static string ConnectAutomatically {
@@ -9780,6 +9789,15 @@ namespace NETworkManager.Localization.Resources {
         public static string NoLLDPOrCDPPacketsReceived {
             get {
                 return ResourceManager.GetString("NoLLDPOrCDPPacketsReceived", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No open connections.
+        /// </summary>
+        public static string NoOpenConnections {
+            get {
+                return ResourceManager.GetString("NoOpenConnections", resourceCulture);
             }
         }
         

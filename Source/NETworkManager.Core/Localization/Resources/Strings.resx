@@ -5900,4 +5900,10 @@ Check that the file and its folder are accessible (e.g. not opened by another pr
   <data name="RemoteDesktopDisconnectReason_UnknownX" xml:space="preserve">
     <value>Unknown disconnect reason (code {0}).</value>
   </data>
+  <data name="NoOpenConnections" xml:space="preserve">
+    <value>No open connections</value>
+  </data>
+  <data name="ConnectAsDots" xml:space="preserve">
+    <value>Connect as...</value>
+  </data>
 </root>
