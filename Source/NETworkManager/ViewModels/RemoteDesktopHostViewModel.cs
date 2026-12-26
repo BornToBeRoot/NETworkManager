@@ -222,18 +222,25 @@ public class RemoteDesktopHostViewModel : ProfileHostViewModelBase
         _ = ConnectProfileAs();
     }
 
-    public ICommand ConnectProfileExternalCommand => new RelayCommand(_ => ConnectProfileExternalAction());
+    public ICommand ConnectProfileExternalCommand =>
+        new RelayCommand(_ => ConnectProfileExternalAction(), ConnectProfile_CanExecute);
 
-    private void ConnectProfileExternalAction()
+    private async void ConnectProfileExternalAction()
     {
-        var args = new List<string>();
+        try
+        {
+            Process.Start(RemoteDesktopExternal.FileName,
+                RemoteDesktopExternal.GetArguments(RemoteDesktop.CreateSessionInfo(SelectedProfile)));
+        }
+        catch (Exception ex)
+        {
+            ConfigurationManager.OnDialogOpen();
 
-        if (RemoteDesktop.CreateSessionInfo(SelectedProfile).AdminSession)
-            args.Add("/admin");
+            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, ex.Message,
+                ChildWindowIcon.Error);
 
-        args.Add($"/V:{SelectedProfile.RemoteDesktop_Host}");
-
-        Process.Start("mstsc.exe", args);
+            ConfigurationManager.OnDialogClose();
+        }
     }
 
     public ItemActionCallback CloseItemCommand => CloseItemAction;
