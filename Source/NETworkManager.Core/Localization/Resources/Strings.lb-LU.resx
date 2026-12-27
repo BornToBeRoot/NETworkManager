@@ -1727,15 +1727,6 @@ Profildateie sinn net betraff!</value>
   <data name="MaxWindowsThreads" xml:space="preserve">
     <value>Max. gläichzäiteg Windows-Hostinformatiouns-Threads</value>
   </data>
-  <data name="PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
-  <data name="ConfigureThePathToPowerShellInTheSettingsDots" xml:space="preserve">
-    <value>Konfiguréiert de Pad zu PowerShell an den Astellungen...</value>
-  </data>
-  <data name="PowerShellProcessHasEnded" xml:space="preserve">
-    <value>De PowerShell-Prozess gouf beendegt!</value>
-  </data>
   <data name="ExecutionPolicy" xml:space="preserve">
     <value>Execution Policy</value>
   </data>
@@ -2312,9 +2303,6 @@ Wann de Ping an d'Préifung vun der ëffentlecher IP-Adress deaktivéiert sinn, 
   <data name="ApplicationName_PortScanner" xml:space="preserve">
     <value>Port-Scanner</value>
   </data>
-  <data name="ApplicationName_PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
   <data name="ApplicationName_PuTTY" xml:space="preserve">
     <value>PuTTY</value>
   </data>
@@ -2803,21 +2791,6 @@ Aktivéiert d'Verschlësselung vun der Profildatei an Astellungen&gt;Profil fir 
   <data name="Command" xml:space="preserve">
     <value>Befeel</value>
   </data>
-  <data name="ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Thema op PowerShell-Konsole uwenden</value>
-  </data>
-  <data name="PowerShellConsoleColorCanBeChangedUnderSettingsGeneralApperance" xml:space="preserve">
-    <value>D'Faarf vun der PowerShell-Konsole kann ënner Astellungen &gt; Allgemeng &gt; Aussinn un d'Applikatiounsthema ugepasst ginn</value>
-  </data>
-  <data name="HelpMessage_ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Wann Dir dës Optioun aktivéiert, ginn d'Standardastellunge fir d'PowerShell-Konsole an der Registry ënner HKCU:\Console iwwerschriwwen, sou datt d'PowerShell-Konsolefenster dem Applikatiounsthema entsprécht. Dat ass eng global Systemastellung, déi sech op d'Aussinn vum normale PowerShell-Fenster auswierke kann.
-
-Et ginn nëmmen d'PowerShell-Konsole geännert, déi an den PowerShell-Astellunge konfiguréiert sinn. Souwuel Windows PowerShell wéi och PWSH (PowerShell 7 an héijer) ginn ënnerstëtzt.
-
-Klickt riets uewen op de Hëllef-/Dokumentatiounsknapp (lénks niewent dem Miniméiere-Knapp) oder navigéiert op https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance fir méi Detailer. Hei sinn d'Wäerter dokumentéiert, déi ugepasst ginn.
-
-Wann d'Optioun erëm deaktivéiert gëtt, ginn d'Wäerter net méi geännert. Déi ursprénglech Wäerter ginn awer NET erëmhiergestallt.</value>
-  </data>
   <data name="InputCannotEndWithSemicolon" xml:space="preserve">
     <value>D'Agab dierf net mat engem ";" ophalen!</value>
   </data>
@@ -2883,9 +2856,6 @@ Wann d'Optioun erëm deaktivéiert gëtt, ginn d'Wäerter net méi geännert. D�
   </data>
   <data name="ResolveIPAddressForThisHost" xml:space="preserve">
     <value>IP-Adress fir dëse Host opléisen (IPv4 gëtt bevorzugt)</value>
-  </data>
-  <data name="NoValidPowerShellPath" xml:space="preserve">
-    <value>E gültege Pad zu PowerShell sollt mat "pwsh.exe" oder "powershell.exe" ophalen!</value>
   </data>
   <data name="NoValidPuTTYPath" xml:space="preserve">
     <value>E gültege Pad zu PuTTY sollt mat "PuTTY.exe" ophalen!</value>
@@ -5895,41 +5865,119 @@ Iwwerpréift, ob d'Datei an hiren Uerdner zougänglech sinn (z. B. net vun engem
     <value>Magic Packet geschéckt un {0} ({1}).</value>
   </data>
   <data name="EnterValidScreenSize" xml:space="preserve">
-    <value>Enter a valid size (200 - 8192)!</value>
+    <value>Gitt eng gülteg Gréisst an (200 - 8192)!</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_UnknownX" xml:space="preserve">
-    <value>Unknown disconnect reason (code {0}).</value>
+    <value>Onbekannte Grond fir d'Trennung (Code {0}).</value>
   </data>
   <data name="NoOpenConnections" xml:space="preserve">
-    <value>No open connections</value>
+    <value>Keng oppe Verbindungen</value>
   </data>
   <data name="ConnectAsDots" xml:space="preserve">
-    <value>Connect as...</value>
+    <value>Verbannen als...</value>
   </data>
   <data name="HelpMessage_RemoteDesktopAdjustScreenAutomatically" xml:space="preserve">
-    <value>The screen size of the session follows the size of the view, e.g. when the window is resized.
+    <value>D'Bildschirmgréisst vun der Sessioun follegt der Gréisst vun der Usiicht, z. B. wann d'Gréisst vun der Fënster geännert gëtt.
 
-With "Use the current view size as the screen size", the size is only set when connecting.</value>
+Mat "Déi aktuell Usiichtsgréisst als Bildschirmgréisst benotzen" gëtt d'Gréisst nëmme beim Verbannen festgeluecht.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_NLARequired" xml:space="preserve">
-    <value>The remote computer requires Network Level Authentication (NLA). Enable "Credential Security Support Provider" (CredSSP) in the profile, group or settings.</value>
+    <value>De Remote-Computer verlaangt Network Level Authentication (NLA). Aktivéiert "Credential Security Support Provider" (CredSSP) am Profil, an der Grupp oder an den Astellungen.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ConnectionDenied" xml:space="preserve">
-    <value>The server denied the connection.</value>
+    <value>De Server huet d'Verbindung refuséiert.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_IdleTimeout" xml:space="preserve">
-    <value>The session was ended because the idle time limit was reached.</value>
+    <value>D'Sessioun gouf beendegt, well d'Zäitlimitt fir Inaktivitéit erreecht gouf.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_InsufficientPrivileges" xml:space="preserve">
-    <value>The user is not allowed to log on through Remote Desktop.</value>
+    <value>De Benotzer däerf sech net iwwer Remote Desktop umellen.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LicenseErrorX" xml:space="preserve">
-    <value>The connection was refused because of a problem with the Remote Desktop licenses (code {0}).</value>
+    <value>D'Verbindung gouf wéinst engem Problem mat de Remote Desktop-Lizenze refuséiert (Code {0}).</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LogonTimeout" xml:space="preserve">
-    <value>The session was ended because the logon time limit was reached.</value>
+    <value>D'Sessioun gouf beendegt, well d'Zäitlimitt fir d'Umeldung erreecht gouf.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ReplacedByOtherConnection" xml:space="preserve">
-    <value>The session was taken over by another connection.</value>
+    <value>D'Sessioun gouf vun enger anerer Verbindung iwwerholl.</value>
+  </data>
+  <data name="Terminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+  <data name="ApplicationName_Terminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+  <data name="AddConsoleInTheSettingsDots" xml:space="preserve">
+    <value>Keng Konsole fonnt. Füügt eng Konsole an den Astellungen bäi...</value>
+  </data>
+  <data name="ConsoleProcessHasEnded" xml:space="preserve">
+    <value>De Konsoleprozess gouf beendegt!</value>
+  </data>
+  <data name="ApplyThemeToConsoles" xml:space="preserve">
+    <value>Thema op Konsolen uwenden</value>
+  </data>
+  <data name="ConsoleColorCanBeChangedUnderSettingsAppearance" xml:space="preserve">
+    <value>D'Faarwe vun de Konsole kënnen ënner Astellungen &gt; Aussinn un d'Applikatiounsthema ugepasst ginn</value>
+  </data>
+  <data name="HelpMessage_ApplyThemeToConsoles" xml:space="preserve">
+    <value>Wann Dir dës Optioun aktivéiert, ginn d'Standardastellunge vun de Konsolen (z. B. PowerShell, Command Prompt, WSL) an der Registry ënner HKCU:\Console iwwerschriwwen, sou datt se dem Applikatiounsthema entspriechen. Dat ass eng global Systemastellung, déi sech op d'Aussinn vun den normale Konsolefënsteren auswierke kann.
+
+Et ginn nëmmen d'Konsole geännert, déi an den Terminal-Astellunge konfiguréiert sinn.
+
+Klickt riets uewen op de Hëllef-/Dokumentatiounsknapp (lénks niewent dem Miniméiere-Knapp) oder navigéiert op https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance fir méi Detailer. Hei sinn d'Wäerter dokumentéiert, déi ugepasst ginn.
+
+Wann d'Optioun erëm deaktivéiert gëtt, ginn d'Wäerter net méi geännert. Déi ursprénglech Wäerter ginn awer NET erëmhiergestallt.</value>
+  </data>
+  <data name="NoValidConsolePath" xml:space="preserve">
+    <value>De Pad muss mat "pwsh.exe", "powershell.exe", "wsl.exe" oder "cmd.exe" ophalen!</value>
+  </data>
+  <data name="PowerShell" xml:space="preserve">
+    <value>PowerShell</value>
+  </data>
+  <data name="ConsoleWindowNotFoundMessage" xml:space="preserve">
+    <value>D'Fënster vun der Konsole gouf net fonnt. Kontrolléiert, ob d'Konsole ausserhalb vun der Applikatioun start.</value>
+  </data>
+  <data name="ConsoleXIsNotConfiguredMessage" xml:space="preserve">
+    <value>D'Konsole "{0}" ass net konfiguréiert. Füügt se an den Astellungen bäi oder wielt eng aner am Profil oder an der Grupp aus.</value>
+  </data>
+  <data name="Console" xml:space="preserve">
+    <value>Konsole</value>
+  </data>
+  <data name="Consoles" xml:space="preserve">
+    <value>Konsolen</value>
+  </data>
+  <data name="NotConfigured" xml:space="preserve">
+    <value>(net konfiguréiert)</value>
+  </data>
+  <data name="AddConsole" xml:space="preserve">
+    <value>Konsole bäifügen</value>
+  </data>
+  <data name="EditConsole" xml:space="preserve">
+    <value>Konsole beaarbechten</value>
+  </data>
+  <data name="DeleteConsole" xml:space="preserve">
+    <value>Konsole läschen</value>
+  </data>
+  <data name="DeleteConsoles" xml:space="preserve">
+    <value>Konsolen läschen</value>
+  </data>
+  <data name="DeleteConsoleMessage" xml:space="preserve">
+    <value>Déi ausgewielt Konsole gëtt onwidderbréiflech geläscht.</value>
+  </data>
+  <data name="DeleteConsolesMessage" xml:space="preserve">
+    <value>Déi ausgewielt Konsole ginn onwidderbréiflech geläscht.</value>
+  </data>
+  <data name="DetectConsoles" xml:space="preserve">
+    <value>Erkennen</value>
+  </data>
+  <data name="HelpMessage_DetectConsoles" xml:space="preserve">
+    <value>Füügt déi installéiert Konsolen (PowerShell, Windows PowerShell, Command Prompt, WSL) bäi, déi an der Lëscht feelen.</value>
+  </data>
+  <data name="HelpMessage_PowerShellSettings" xml:space="preserve">
+    <value>Gëtt nëmme fir PowerShell a Windows PowerShell benotzt. D'Argumenter vun anere Konsole ginn an der Lëscht festgeluecht.</value>
+  </data>
+  <data name="NoMissingConsolesFound" xml:space="preserve">
+    <value>All installéiert Konsole si schonn an der Lëscht.</value>
   </data>
 </root>

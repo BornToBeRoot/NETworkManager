@@ -1727,15 +1727,6 @@
   <data name="MaxWindowsThreads" xml:space="preserve">
     <value>Μέγ. ταυτόχρονα νήματα πληροφοριών κεντρικών υπολογιστών Windows</value>
   </data>
-  <data name="PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
-  <data name="ConfigureThePathToPowerShellInTheSettingsDots" xml:space="preserve">
-    <value>Ρυθμίστε τη διαδρομή προς το PowerShell στις ρυθμίσεις...</value>
-  </data>
-  <data name="PowerShellProcessHasEnded" xml:space="preserve">
-    <value>Η διεργασία του PowerShell τερματίστηκε!</value>
-  </data>
   <data name="ExecutionPolicy" xml:space="preserve">
     <value>Πολιτική εκτέλεσης</value>
   </data>
@@ -2312,9 +2303,6 @@ URL: https://api.github.com/</value>
   <data name="ApplicationName_PortScanner" xml:space="preserve">
     <value>Σαρωτής θυρών</value>
   </data>
-  <data name="ApplicationName_PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
   <data name="ApplicationName_PuTTY" xml:space="preserve">
     <value>PuTTY</value>
   </data>
@@ -2803,21 +2791,6 @@ URL: https://api.github.com/</value>
   <data name="Command" xml:space="preserve">
     <value>Εντολή</value>
   </data>
-  <data name="ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Εφαρμογή θέματος στην κονσόλα PowerShell</value>
-  </data>
-  <data name="PowerShellConsoleColorCanBeChangedUnderSettingsGeneralApperance" xml:space="preserve">
-    <value>Το χρώμα της κονσόλας PowerShell μπορεί να αλλάξει στο θέμα της εφαρμογής στις Ρυθμίσεις &gt; Γενικά &gt; Εμφάνιση</value>
-  </data>
-  <data name="HelpMessage_ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Αν ενεργοποιήσετε αυτήν την επιλογή, οι προεπιλεγμένες ρυθμίσεις της κονσόλας PowerShell στο μητρώο, στη θέση HKCU:\Console, αντικαθίστανται, ώστε το παράθυρο της κονσόλας PowerShell να ταιριάζει με το θέμα της εφαρμογής. Πρόκειται για μια καθολική ρύθμιση συστήματος που μπορεί να επηρεάσει την εμφάνιση του κανονικού παραθύρου PowerShell.
-
-Τροποποιούνται μόνο οι κονσόλες PowerShell που έχουν ρυθμιστεί στις ρυθμίσεις του PowerShell. Υποστηρίζονται τόσο το Windows PowerShell όσο και το PWSH (PowerShell 7 και νεότερη έκδοση).
-
-Για περισσότερες λεπτομέρειες, κάντε κλικ στο κουμπί βοήθειας / τεκμηρίωσης στην επάνω δεξιά γωνία (αριστερά από το κουμπί ελαχιστοποίησης) ή μεταβείτε στη διεύθυνση https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance. Εκεί τεκμηριώνονται οι τιμές που θα προσαρμοστούν.
-
-Αν η επιλογή απενεργοποιηθεί ξανά, οι τιμές δεν τροποποιούνται πλέον. Ωστόσο, οι αρχικές τιμές δεν επαναφέρονται.</value>
-  </data>
   <data name="InputCannotEndWithSemicolon" xml:space="preserve">
     <value>Η είσοδος δεν μπορεί να τελειώνει με ";"!</value>
   </data>
@@ -2883,9 +2856,6 @@ URL: https://api.github.com/</value>
   </data>
   <data name="ResolveIPAddressForThisHost" xml:space="preserve">
     <value>Επίλυση διεύθυνσης IP για αυτόν τον κεντρικό υπολογιστή (προτιμάται η IPv4)</value>
-  </data>
-  <data name="NoValidPowerShellPath" xml:space="preserve">
-    <value>Μια έγκυρη διαδρομή προς το PowerShell πρέπει να τελειώνει σε "pwsh.exe" ή "powershell.exe"!</value>
   </data>
   <data name="NoValidPuTTYPath" xml:space="preserve">
     <value>Μια έγκυρη διαδρομή προς το PuTTY πρέπει να τελειώνει σε "PuTTY.exe"!</value>
@@ -5895,41 +5865,119 @@ URL: http://ip-api.com/</value>
     <value>Το μαγικό πακέτο στάλθηκε στο {0} ({1}).</value>
   </data>
   <data name="EnterValidScreenSize" xml:space="preserve">
-    <value>Enter a valid size (200 - 8192)!</value>
+    <value>Εισαγάγετε ένα έγκυρο μέγεθος (200 - 8192)!</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_UnknownX" xml:space="preserve">
-    <value>Unknown disconnect reason (code {0}).</value>
+    <value>Άγνωστη αιτία αποσύνδεσης (κωδικός {0}).</value>
   </data>
   <data name="NoOpenConnections" xml:space="preserve">
-    <value>No open connections</value>
+    <value>Δεν υπάρχουν ανοιχτές συνδέσεις</value>
   </data>
   <data name="ConnectAsDots" xml:space="preserve">
-    <value>Connect as...</value>
+    <value>Σύνδεση ως...</value>
   </data>
   <data name="HelpMessage_RemoteDesktopAdjustScreenAutomatically" xml:space="preserve">
-    <value>The screen size of the session follows the size of the view, e.g. when the window is resized.
+    <value>Το μέγεθος οθόνης της περιόδου λειτουργίας ακολουθεί το μέγεθος της προβολής, π.χ. όταν αλλάζει το μέγεθος του παραθύρου.
 
-With "Use the current view size as the screen size", the size is only set when connecting.</value>
+Με την επιλογή "Χρήση του τρέχοντος μεγέθους προβολής ως μεγέθους οθόνης", το μέγεθος ορίζεται μόνο κατά τη σύνδεση.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_NLARequired" xml:space="preserve">
-    <value>The remote computer requires Network Level Authentication (NLA). Enable "Credential Security Support Provider" (CredSSP) in the profile, group or settings.</value>
+    <value>Ο απομακρυσμένος υπολογιστής απαιτεί Network Level Authentication (NLA). Ενεργοποιήστε το "Credential Security Support Provider" (CredSSP) στο προφίλ, στην ομάδα ή στις ρυθμίσεις.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ConnectionDenied" xml:space="preserve">
-    <value>The server denied the connection.</value>
+    <value>Ο διακομιστής απέρριψε τη σύνδεση.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_IdleTimeout" xml:space="preserve">
-    <value>The session was ended because the idle time limit was reached.</value>
+    <value>Η περίοδος λειτουργίας τερματίστηκε, επειδή συμπληρώθηκε το χρονικό όριο αδράνειας.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_InsufficientPrivileges" xml:space="preserve">
-    <value>The user is not allowed to log on through Remote Desktop.</value>
+    <value>Ο χρήστης δεν επιτρέπεται να συνδεθεί μέσω της Απομακρυσμένης επιφάνειας εργασίας.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LicenseErrorX" xml:space="preserve">
-    <value>The connection was refused because of a problem with the Remote Desktop licenses (code {0}).</value>
+    <value>Η σύνδεση απορρίφθηκε λόγω προβλήματος με τις άδειες χρήσης της Απομακρυσμένης επιφάνειας εργασίας (κωδικός {0}).</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LogonTimeout" xml:space="preserve">
-    <value>The session was ended because the logon time limit was reached.</value>
+    <value>Η περίοδος λειτουργίας τερματίστηκε, επειδή συμπληρώθηκε το χρονικό όριο εισόδου.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ReplacedByOtherConnection" xml:space="preserve">
-    <value>The session was taken over by another connection.</value>
+    <value>Μια άλλη σύνδεση ανέλαβε την περίοδο λειτουργίας.</value>
+  </data>
+  <data name="Terminal" xml:space="preserve">
+    <value>Τερματικό</value>
+  </data>
+  <data name="ApplicationName_Terminal" xml:space="preserve">
+    <value>Τερματικό</value>
+  </data>
+  <data name="AddConsoleInTheSettingsDots" xml:space="preserve">
+    <value>Δεν βρέθηκε κονσόλα. Προσθέστε μια κονσόλα στις ρυθμίσεις...</value>
+  </data>
+  <data name="ConsoleProcessHasEnded" xml:space="preserve">
+    <value>Η διεργασία της κονσόλας τερματίστηκε!</value>
+  </data>
+  <data name="ApplyThemeToConsoles" xml:space="preserve">
+    <value>Εφαρμογή θέματος στις κονσόλες</value>
+  </data>
+  <data name="ConsoleColorCanBeChangedUnderSettingsAppearance" xml:space="preserve">
+    <value>Τα χρώματα των κονσολών μπορούν να αλλάξουν στο θέμα της εφαρμογής στις Ρυθμίσεις &gt; Εμφάνιση</value>
+  </data>
+  <data name="HelpMessage_ApplyThemeToConsoles" xml:space="preserve">
+    <value>Αν ενεργοποιήσετε αυτήν την επιλογή, οι προεπιλεγμένες ρυθμίσεις των κονσολών (π.χ. PowerShell, Command Prompt, WSL) στο μητρώο, στη θέση HKCU:\Console, αντικαθίστανται, ώστε να ταιριάζουν με το θέμα της εφαρμογής. Πρόκειται για μια καθολική ρύθμιση συστήματος που μπορεί να επηρεάσει την εμφάνιση των κανονικών παραθύρων κονσόλας.
+
+Τροποποιούνται μόνο οι κονσόλες που έχουν ρυθμιστεί στις ρυθμίσεις του Τερματικού.
+
+Για περισσότερες λεπτομέρειες, κάντε κλικ στο κουμπί βοήθειας / τεκμηρίωσης στην επάνω δεξιά γωνία (αριστερά από το κουμπί ελαχιστοποίησης) ή μεταβείτε στη διεύθυνση https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance. Εκεί τεκμηριώνονται οι τιμές που θα προσαρμοστούν.
+
+Αν η επιλογή απενεργοποιηθεί ξανά, οι τιμές δεν τροποποιούνται πλέον. Ωστόσο, οι αρχικές τιμές δεν επαναφέρονται.</value>
+  </data>
+  <data name="NoValidConsolePath" xml:space="preserve">
+    <value>Η διαδρομή πρέπει να τελειώνει σε "pwsh.exe", "powershell.exe", "wsl.exe" ή "cmd.exe"!</value>
+  </data>
+  <data name="PowerShell" xml:space="preserve">
+    <value>PowerShell</value>
+  </data>
+  <data name="ConsoleWindowNotFoundMessage" xml:space="preserve">
+    <value>Το παράθυρο της κονσόλας δεν βρέθηκε. Ελέγξτε αν η κονσόλα εκκινείται εκτός της εφαρμογής.</value>
+  </data>
+  <data name="ConsoleXIsNotConfiguredMessage" xml:space="preserve">
+    <value>Η κονσόλα "{0}" δεν έχει ρυθμιστεί. Προσθέστε την στις ρυθμίσεις ή επιλέξτε άλλη στο προφίλ ή στην ομάδα.</value>
+  </data>
+  <data name="Console" xml:space="preserve">
+    <value>Κονσόλα</value>
+  </data>
+  <data name="Consoles" xml:space="preserve">
+    <value>Κονσόλες</value>
+  </data>
+  <data name="NotConfigured" xml:space="preserve">
+    <value>(δεν έχει ρυθμιστεί)</value>
+  </data>
+  <data name="AddConsole" xml:space="preserve">
+    <value>Προσθήκη κονσόλας</value>
+  </data>
+  <data name="EditConsole" xml:space="preserve">
+    <value>Επεξεργασία κονσόλας</value>
+  </data>
+  <data name="DeleteConsole" xml:space="preserve">
+    <value>Διαγραφή κονσόλας</value>
+  </data>
+  <data name="DeleteConsoles" xml:space="preserve">
+    <value>Διαγραφή κονσολών</value>
+  </data>
+  <data name="DeleteConsoleMessage" xml:space="preserve">
+    <value>Η επιλεγμένη κονσόλα θα διαγραφεί οριστικά.</value>
+  </data>
+  <data name="DeleteConsolesMessage" xml:space="preserve">
+    <value>Οι επιλεγμένες κονσόλες θα διαγραφούν οριστικά.</value>
+  </data>
+  <data name="DetectConsoles" xml:space="preserve">
+    <value>Εντοπισμός</value>
+  </data>
+  <data name="HelpMessage_DetectConsoles" xml:space="preserve">
+    <value>Προσθέτει τις εγκατεστημένες κονσόλες (PowerShell, Windows PowerShell, Command Prompt, WSL) που λείπουν από τη λίστα.</value>
+  </data>
+  <data name="HelpMessage_PowerShellSettings" xml:space="preserve">
+    <value>Χρησιμοποιείται μόνο για το PowerShell και το Windows PowerShell. Τα ορίσματα των άλλων κονσολών ορίζονται στη λίστα.</value>
+  </data>
+  <data name="NoMissingConsolesFound" xml:space="preserve">
+    <value>Όλες οι εγκατεστημένες κονσόλες βρίσκονται ήδη στη λίστα.</value>
   </data>
 </root>

@@ -1727,15 +1727,6 @@ Os arquivos de perfil não foram afetados!</value>
   <data name="MaxWindowsThreads" xml:space="preserve">
     <value>Máx. de threads simultâneos de informações de host do Windows</value>
   </data>
-  <data name="PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
-  <data name="ConfigureThePathToPowerShellInTheSettingsDots" xml:space="preserve">
-    <value>Configure o caminho para o PowerShell nas configurações...</value>
-  </data>
-  <data name="PowerShellProcessHasEnded" xml:space="preserve">
-    <value>Processo do PowerShell foi finalizado!</value>
-  </data>
   <data name="ExecutionPolicy" xml:space="preserve">
     <value>Política de execução</value>
   </data>
@@ -2312,9 +2303,6 @@ Se o ping e a verificação do endereço IP público estiverem desabilitados, ap
   <data name="ApplicationName_PortScanner" xml:space="preserve">
     <value>Scanner de Portas</value>
   </data>
-  <data name="ApplicationName_PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
   <data name="ApplicationName_PuTTY" xml:space="preserve">
     <value>PuTTY</value>
   </data>
@@ -2803,21 +2791,6 @@ Habilite a criptografia do arquivo de perfil em Configurações &gt; Perfil para
   <data name="Command" xml:space="preserve">
     <value>Comando</value>
   </data>
-  <data name="ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Aplicar tema ao console do PowerShell</value>
-  </data>
-  <data name="PowerShellConsoleColorCanBeChangedUnderSettingsGeneralApperance" xml:space="preserve">
-    <value>A cor do console do PowerShell pode ser alterada para o tema do aplicativo em Configurações &gt; Geral &gt; Aparência</value>
-  </data>
-  <data name="HelpMessage_ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Se você habilitar esta opção, as configurações padrão do console do PowerShell no registro em HKCU:\Console serão substituídas para que a janela do console do PowerShell corresponda ao tema do aplicativo. Esta é uma configuração global do sistema que pode afetar a aparência da janela normal do PowerShell.
-
-Somente os consoles do PowerShell configurados nas configurações do PowerShell serão modificados. Tanto o Windows PowerShell quanto o PWSH (PowerShell 7 e versões posteriores) são compatíveis.
-
-Clique no botão de ajuda/documentação no canto superior direito (à esquerda do botão minimizar) ou acesse https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance para obter mais detalhes. Os valores que serão ajustados estão documentados a seguir.
-
-Se a opção for desabilitada novamente, os valores não serão mais modificados. No entanto, os valores originais NÃO serão restaurados.</value>
-  </data>
   <data name="InputCannotEndWithSemicolon" xml:space="preserve">
     <value>A entrada não pode terminar com ";"!</value>
   </data>
@@ -2883,9 +2856,6 @@ Se a opção for desabilitada novamente, os valores não serão mais modificados
   </data>
   <data name="ResolveIPAddressForThisHost" xml:space="preserve">
     <value>Resolver endereço IP para este host (IPv4 é o preferido)</value>
-  </data>
-  <data name="NoValidPowerShellPath" xml:space="preserve">
-    <value>Um caminho válido para o PowerShell deve terminar com "pwsh.exe" ou "powershell.exe"!</value>
   </data>
   <data name="NoValidPuTTYPath" xml:space="preserve">
     <value>Um caminho válido para o PuTTY deve terminar com "PuTTY.exe"!</value>
@@ -5895,41 +5865,119 @@ Verifique se o arquivo e a pasta dele estão acessíveis (ex.: não abertos por 
     <value>Pacote mágico enviado para {0} ({1}).</value>
   </data>
   <data name="EnterValidScreenSize" xml:space="preserve">
-    <value>Enter a valid size (200 - 8192)!</value>
+    <value>Digite um tamanho válido (200 - 8192)!</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_UnknownX" xml:space="preserve">
-    <value>Unknown disconnect reason (code {0}).</value>
+    <value>Motivo de desconexão desconhecido (código {0}).</value>
   </data>
   <data name="NoOpenConnections" xml:space="preserve">
-    <value>No open connections</value>
+    <value>Nenhuma conexão aberta</value>
   </data>
   <data name="ConnectAsDots" xml:space="preserve">
-    <value>Connect as...</value>
+    <value>Conectar como...</value>
   </data>
   <data name="HelpMessage_RemoteDesktopAdjustScreenAutomatically" xml:space="preserve">
-    <value>The screen size of the session follows the size of the view, e.g. when the window is resized.
+    <value>O tamanho da tela da sessão acompanha o tamanho da visualização, ex.: quando a janela é redimensionada.
 
-With "Use the current view size as the screen size", the size is only set when connecting.</value>
+Com "Usar tamanho de visualização atual como tamanho da tela", o tamanho é definido apenas ao conectar.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_NLARequired" xml:space="preserve">
-    <value>The remote computer requires Network Level Authentication (NLA). Enable "Credential Security Support Provider" (CredSSP) in the profile, group or settings.</value>
+    <value>O computador remoto exige Network Level Authentication (NLA). Habilite "Provedor de Suporte à Segurança de Credenciais" (CredSSP) no perfil, no grupo ou nas configurações.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ConnectionDenied" xml:space="preserve">
-    <value>The server denied the connection.</value>
+    <value>O servidor negou a conexão.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_IdleTimeout" xml:space="preserve">
-    <value>The session was ended because the idle time limit was reached.</value>
+    <value>A sessão foi encerrada porque o limite de tempo de inatividade foi atingido.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_InsufficientPrivileges" xml:space="preserve">
-    <value>The user is not allowed to log on through Remote Desktop.</value>
+    <value>O usuário não tem permissão para fazer logon pela Área de Trabalho Remota.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LicenseErrorX" xml:space="preserve">
-    <value>The connection was refused because of a problem with the Remote Desktop licenses (code {0}).</value>
+    <value>A conexão foi recusada devido a um problema com as licenças da Área de Trabalho Remota (código {0}).</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LogonTimeout" xml:space="preserve">
-    <value>The session was ended because the logon time limit was reached.</value>
+    <value>A sessão foi encerrada porque o limite de tempo de logon foi atingido.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ReplacedByOtherConnection" xml:space="preserve">
-    <value>The session was taken over by another connection.</value>
+    <value>A sessão foi assumida por outra conexão.</value>
+  </data>
+  <data name="Terminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+  <data name="ApplicationName_Terminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+  <data name="AddConsoleInTheSettingsDots" xml:space="preserve">
+    <value>Nenhum console encontrado. Adicione um console nas configurações...</value>
+  </data>
+  <data name="ConsoleProcessHasEnded" xml:space="preserve">
+    <value>O processo do console foi finalizado!</value>
+  </data>
+  <data name="ApplyThemeToConsoles" xml:space="preserve">
+    <value>Aplicar tema aos consoles</value>
+  </data>
+  <data name="ConsoleColorCanBeChangedUnderSettingsAppearance" xml:space="preserve">
+    <value>As cores dos consoles podem ser alteradas para o tema do aplicativo em Configurações &gt; Aparência</value>
+  </data>
+  <data name="HelpMessage_ApplyThemeToConsoles" xml:space="preserve">
+    <value>Se você habilitar esta opção, as configurações padrão dos consoles (ex.: PowerShell, Command Prompt, WSL) no registro em HKCU:\Console serão substituídas para que correspondam ao tema do aplicativo. Esta é uma configuração global do sistema que pode afetar a aparência das janelas normais de console.
+
+Somente os consoles configurados nas configurações do Terminal serão modificados.
+
+Clique no botão de ajuda/documentação no canto superior direito (à esquerda do botão minimizar) ou acesse https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance para obter mais detalhes. Os valores que serão ajustados estão documentados a seguir.
+
+Se a opção for desabilitada novamente, os valores não serão mais modificados. No entanto, os valores originais NÃO serão restaurados.</value>
+  </data>
+  <data name="NoValidConsolePath" xml:space="preserve">
+    <value>O caminho deve terminar com "pwsh.exe", "powershell.exe", "wsl.exe" ou "cmd.exe"!</value>
+  </data>
+  <data name="PowerShell" xml:space="preserve">
+    <value>PowerShell</value>
+  </data>
+  <data name="ConsoleWindowNotFoundMessage" xml:space="preserve">
+    <value>A janela do console não foi encontrada. Verifique se o console é iniciado fora do aplicativo.</value>
+  </data>
+  <data name="ConsoleXIsNotConfiguredMessage" xml:space="preserve">
+    <value>O console "{0}" não está configurado. Adicione-o nas configurações ou selecione outro no perfil ou no grupo.</value>
+  </data>
+  <data name="Console" xml:space="preserve">
+    <value>Console</value>
+  </data>
+  <data name="Consoles" xml:space="preserve">
+    <value>Consoles</value>
+  </data>
+  <data name="NotConfigured" xml:space="preserve">
+    <value>(não configurado)</value>
+  </data>
+  <data name="AddConsole" xml:space="preserve">
+    <value>Adicionar console</value>
+  </data>
+  <data name="EditConsole" xml:space="preserve">
+    <value>Editar console</value>
+  </data>
+  <data name="DeleteConsole" xml:space="preserve">
+    <value>Excluir console</value>
+  </data>
+  <data name="DeleteConsoles" xml:space="preserve">
+    <value>Excluir consoles</value>
+  </data>
+  <data name="DeleteConsoleMessage" xml:space="preserve">
+    <value>O console selecionado será excluído permanentemente.</value>
+  </data>
+  <data name="DeleteConsolesMessage" xml:space="preserve">
+    <value>Os consoles selecionados serão excluídos permanentemente.</value>
+  </data>
+  <data name="DetectConsoles" xml:space="preserve">
+    <value>Detectar</value>
+  </data>
+  <data name="HelpMessage_DetectConsoles" xml:space="preserve">
+    <value>Adiciona os consoles instalados (PowerShell, Windows PowerShell, Command Prompt, WSL) que estão faltando na lista.</value>
+  </data>
+  <data name="HelpMessage_PowerShellSettings" xml:space="preserve">
+    <value>Usado apenas para PowerShell e Windows PowerShell. Os argumentos de outros consoles são definidos na lista.</value>
+  </data>
+  <data name="NoMissingConsolesFound" xml:space="preserve">
+    <value>Todos os consoles instalados já estão na lista.</value>
   </data>
 </root>

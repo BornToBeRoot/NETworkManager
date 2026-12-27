@@ -1727,15 +1727,6 @@ A profilfájlokat ez nem érinti!</value>
   <data name="MaxWindowsThreads" xml:space="preserve">
     <value>Egyidejű Windows-gazdagépinformációs szálak max. száma</value>
   </data>
-  <data name="PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
-  <data name="ConfigureThePathToPowerShellInTheSettingsDots" xml:space="preserve">
-    <value>Adja meg a PowerShell elérési útját a beállításokban...</value>
-  </data>
-  <data name="PowerShellProcessHasEnded" xml:space="preserve">
-    <value>A PowerShell-folyamat befejeződött!</value>
-  </data>
   <data name="ExecutionPolicy" xml:space="preserve">
     <value>Végrehajtási házirend</value>
   </data>
@@ -2312,9 +2303,6 @@ Ha a ping és a nyilvános IP-cím ellenőrzése le van tiltva, csak a Windows �
   <data name="ApplicationName_PortScanner" xml:space="preserve">
     <value>Portszkenner</value>
   </data>
-  <data name="ApplicationName_PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
   <data name="ApplicationName_PuTTY" xml:space="preserve">
     <value>PuTTY</value>
   </data>
@@ -2803,21 +2791,6 @@ A hitelesítő adatok biztonságos tárolásához engedélyezze a profilfájl ti
   <data name="Command" xml:space="preserve">
     <value>Parancs</value>
   </data>
-  <data name="ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Téma alkalmazása a PowerShell-konzolra</value>
-  </data>
-  <data name="PowerShellConsoleColorCanBeChangedUnderSettingsGeneralApperance" xml:space="preserve">
-    <value>A PowerShell-konzol színe az alkalmazás témájára módosítható itt: Beállítások &gt; Általános &gt; Megjelenés</value>
-  </data>
-  <data name="HelpMessage_ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Ha engedélyezi ezt a beállítást, az alkalmazás felülírja a beállításjegyzék HKCU:\Console kulcsában lévő alapértelmezett PowerShell-konzolbeállításokat, hogy a PowerShell-konzolablak illeszkedjen az alkalmazás témájához. Ez egy globális rendszerbeállítás, amely a normál PowerShell-ablak megjelenésére is hatással lehet.
-
-Csak a PowerShell-beállításokban konfigurált PowerShell-konzolok módosulnak. A Windows PowerShell és a PWSH (PowerShell 7 és újabb) egyaránt támogatott.
-
-További részletekért kattintson a jobb felső sarokban lévő súgó / dokumentáció gombra (a kis méret gombtól balra), vagy nyissa meg a https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance oldalt. Itt vannak dokumentálva a módosított értékek.
-
-Ha a beállítást ismét letiltja, az értékek többé nem módosulnak. Az eredeti értékek azonban NEM állnak vissza.</value>
-  </data>
   <data name="InputCannotEndWithSemicolon" xml:space="preserve">
     <value>A bemenet nem végződhet ";" karakterre!</value>
   </data>
@@ -2883,9 +2856,6 @@ Ha a beállítást ismét letiltja, az értékek többé nem módosulnak. Az ere
   </data>
   <data name="ResolveIPAddressForThisHost" xml:space="preserve">
     <value>IP-cím feloldása ehhez a gazdagéphez (az IPv4 előnyben)</value>
-  </data>
-  <data name="NoValidPowerShellPath" xml:space="preserve">
-    <value>A PowerShell érvényes elérési útjának "pwsh.exe" vagy "powershell.exe" végződésűnek kell lennie!</value>
   </data>
   <data name="NoValidPuTTYPath" xml:space="preserve">
     <value>A PuTTY érvényes elérési útjának "PuTTY.exe" végződésűnek kell lennie!</value>
@@ -5895,41 +5865,119 @@ Ellenőrizze, hogy a fájl és a mappája elérhető-e (pl. nincs megnyitva egy 
     <value>Mágikus csomag elküldve ide: {0} ({1}).</value>
   </data>
   <data name="EnterValidScreenSize" xml:space="preserve">
-    <value>Enter a valid size (200 - 8192)!</value>
+    <value>Adjon meg érvényes méretet (200 - 8192)!</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_UnknownX" xml:space="preserve">
-    <value>Unknown disconnect reason (code {0}).</value>
+    <value>A kapcsolat bontásának oka ismeretlen (kód: {0}).</value>
   </data>
   <data name="NoOpenConnections" xml:space="preserve">
-    <value>No open connections</value>
+    <value>Nincsenek nyitott kapcsolatok</value>
   </data>
   <data name="ConnectAsDots" xml:space="preserve">
-    <value>Connect as...</value>
+    <value>Csatlakozás más felhasználóként...</value>
   </data>
   <data name="HelpMessage_RemoteDesktopAdjustScreenAutomatically" xml:space="preserve">
-    <value>The screen size of the session follows the size of the view, e.g. when the window is resized.
+    <value>A munkamenet képernyőmérete követi a nézet méretét, pl. az ablak átméretezésekor.
 
-With "Use the current view size as the screen size", the size is only set when connecting.</value>
+"Az aktuális nézet méretének használata képernyőméretként" beállítás esetén a méret csak csatlakozáskor lesz megadva.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_NLARequired" xml:space="preserve">
-    <value>The remote computer requires Network Level Authentication (NLA). Enable "Credential Security Support Provider" (CredSSP) in the profile, group or settings.</value>
+    <value>A távoli számítógép Network Level Authentication (NLA) hitelesítést igényel. Engedélyezze a "Credential Security Support Provider" (CredSSP) beállítást a profilban, a csoportban vagy a beállításokban.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ConnectionDenied" xml:space="preserve">
-    <value>The server denied the connection.</value>
+    <value>A kiszolgáló elutasította a kapcsolatot.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_IdleTimeout" xml:space="preserve">
-    <value>The session was ended because the idle time limit was reached.</value>
+    <value>A munkamenet befejeződött, mert elérte az inaktivitási időkorlátot.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_InsufficientPrivileges" xml:space="preserve">
-    <value>The user is not allowed to log on through Remote Desktop.</value>
+    <value>A felhasználó nem jelentkezhet be a Távoli asztal használatával.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LicenseErrorX" xml:space="preserve">
-    <value>The connection was refused because of a problem with the Remote Desktop licenses (code {0}).</value>
+    <value>A kapcsolat el lett utasítva a Távoli asztal licenceinek problémája miatt (kód: {0}).</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LogonTimeout" xml:space="preserve">
-    <value>The session was ended because the logon time limit was reached.</value>
+    <value>A munkamenet befejeződött, mert elérte a bejelentkezési időkorlátot.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ReplacedByOtherConnection" xml:space="preserve">
-    <value>The session was taken over by another connection.</value>
+    <value>A munkamenetet egy másik kapcsolat vette át.</value>
+  </data>
+  <data name="Terminal" xml:space="preserve">
+    <value>Terminál</value>
+  </data>
+  <data name="ApplicationName_Terminal" xml:space="preserve">
+    <value>Terminál</value>
+  </data>
+  <data name="AddConsoleInTheSettingsDots" xml:space="preserve">
+    <value>Nem található konzol. Adjon hozzá egy konzolt a beállításokban...</value>
+  </data>
+  <data name="ConsoleProcessHasEnded" xml:space="preserve">
+    <value>A konzolfolyamat befejeződött!</value>
+  </data>
+  <data name="ApplyThemeToConsoles" xml:space="preserve">
+    <value>Téma alkalmazása a konzolokra</value>
+  </data>
+  <data name="ConsoleColorCanBeChangedUnderSettingsAppearance" xml:space="preserve">
+    <value>A konzolok színei az alkalmazás témájára módosíthatók itt: Beállítások &gt; Megjelenés</value>
+  </data>
+  <data name="HelpMessage_ApplyThemeToConsoles" xml:space="preserve">
+    <value>Ha engedélyezi ezt a beállítást, az alkalmazás felülírja a beállításjegyzék HKCU:\Console kulcsában lévő alapértelmezett konzolbeállításokat (pl. PowerShell, Command Prompt, WSL), hogy a konzolok illeszkedjenek az alkalmazás témájához. Ez egy globális rendszerbeállítás, amely a normál konzolablakok megjelenésére is hatással lehet.
+
+Csak a Terminál beállításaiban konfigurált konzolok módosulnak.
+
+További részletekért kattintson a jobb felső sarokban lévő súgó / dokumentáció gombra (a kis méret gombtól balra), vagy nyissa meg a https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance oldalt. Itt vannak dokumentálva a módosított értékek.
+
+Ha a beállítást ismét letiltja, az értékek többé nem módosulnak. Az eredeti értékek azonban NEM állnak vissza.</value>
+  </data>
+  <data name="NoValidConsolePath" xml:space="preserve">
+    <value>Az elérési útnak "pwsh.exe", "powershell.exe", "wsl.exe" vagy "cmd.exe" végződésűnek kell lennie!</value>
+  </data>
+  <data name="PowerShell" xml:space="preserve">
+    <value>PowerShell</value>
+  </data>
+  <data name="ConsoleWindowNotFoundMessage" xml:space="preserve">
+    <value>A konzol ablaka nem található. Ellenőrizze, hogy a konzol az alkalmazáson kívül indul-e el.</value>
+  </data>
+  <data name="ConsoleXIsNotConfiguredMessage" xml:space="preserve">
+    <value>A(z) "{0}" konzol nincs konfigurálva. Adja hozzá a beállításokban, vagy válasszon másikat a profilban vagy a csoportban.</value>
+  </data>
+  <data name="Console" xml:space="preserve">
+    <value>Konzol</value>
+  </data>
+  <data name="Consoles" xml:space="preserve">
+    <value>Konzolok</value>
+  </data>
+  <data name="NotConfigured" xml:space="preserve">
+    <value>(nincs konfigurálva)</value>
+  </data>
+  <data name="AddConsole" xml:space="preserve">
+    <value>Konzol hozzáadása</value>
+  </data>
+  <data name="EditConsole" xml:space="preserve">
+    <value>Konzol szerkesztése</value>
+  </data>
+  <data name="DeleteConsole" xml:space="preserve">
+    <value>Konzol törlése</value>
+  </data>
+  <data name="DeleteConsoles" xml:space="preserve">
+    <value>Konzolok törlése</value>
+  </data>
+  <data name="DeleteConsoleMessage" xml:space="preserve">
+    <value>A kijelölt konzol véglegesen törlődik.</value>
+  </data>
+  <data name="DeleteConsolesMessage" xml:space="preserve">
+    <value>A kijelölt konzolok véglegesen törlődnek.</value>
+  </data>
+  <data name="DetectConsoles" xml:space="preserve">
+    <value>Észlelés</value>
+  </data>
+  <data name="HelpMessage_DetectConsoles" xml:space="preserve">
+    <value>Hozzáadja a listából hiányzó telepített konzolokat (PowerShell, Windows PowerShell, Command Prompt, WSL).</value>
+  </data>
+  <data name="HelpMessage_PowerShellSettings" xml:space="preserve">
+    <value>Csak a PowerShell és a Windows PowerShell használja. A többi konzol argumentumai a listában adhatók meg.</value>
+  </data>
+  <data name="NoMissingConsolesFound" xml:space="preserve">
+    <value>Már minden telepített konzol szerepel a listában.</value>
   </data>
 </root>

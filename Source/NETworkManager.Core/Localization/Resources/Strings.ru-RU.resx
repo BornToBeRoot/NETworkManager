@@ -1727,15 +1727,6 @@
   <data name="MaxWindowsThreads" xml:space="preserve">
     <value>Макс. число одновременных потоков сведений о хостах Windows</value>
   </data>
-  <data name="PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
-  <data name="ConfigureThePathToPowerShellInTheSettingsDots" xml:space="preserve">
-    <value>Настройте путь к PowerShell в настройках...</value>
-  </data>
-  <data name="PowerShellProcessHasEnded" xml:space="preserve">
-    <value>Процесс PowerShell завершен!</value>
-  </data>
   <data name="ExecutionPolicy" xml:space="preserve">
     <value>Политика выполнения</value>
   </data>
@@ -2312,9 +2303,6 @@ URL: https://api.github.com/</value>
   <data name="ApplicationName_PortScanner" xml:space="preserve">
     <value>Сканер портов</value>
   </data>
-  <data name="ApplicationName_PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
   <data name="ApplicationName_PuTTY" xml:space="preserve">
     <value>PuTTY</value>
   </data>
@@ -2803,21 +2791,6 @@ URL: https://api.github.com/</value>
   <data name="Command" xml:space="preserve">
     <value>Команда</value>
   </data>
-  <data name="ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Применить тему к консоли PowerShell</value>
-  </data>
-  <data name="PowerShellConsoleColorCanBeChangedUnderSettingsGeneralApperance" xml:space="preserve">
-    <value>Цвет консоли PowerShell можно изменить на цвет темы приложения в разделе Настройки &gt; Общие &gt; Внешний вид</value>
-  </data>
-  <data name="HelpMessage_ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Если включить этот параметр, стандартные настройки консоли PowerShell в реестре в разделе HKCU:\Console будут перезаписаны, чтобы окно консоли PowerShell соответствовало теме приложения. Это глобальный системный параметр, который может повлиять на внешний вид обычного окна PowerShell.
-
-Изменяются только консоли PowerShell, указанные в настройках PowerShell. Поддерживаются как Windows PowerShell, так и PWSH (PowerShell 7 и выше).
-
-Нажмите кнопку справки / документации в правом верхнем углу (слева от кнопки свертывания) или перейдите по адресу https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance для получения подробной информации. Там описаны значения, которые будут изменены.
-
-Если параметр снова отключить, значения больше не изменяются. Однако исходные значения НЕ восстанавливаются.</value>
-  </data>
   <data name="InputCannotEndWithSemicolon" xml:space="preserve">
     <value>Ввод не может заканчиваться символом ";"!</value>
   </data>
@@ -2883,9 +2856,6 @@ URL: https://api.github.com/</value>
   </data>
   <data name="ResolveIPAddressForThisHost" xml:space="preserve">
     <value>Разрешить IP-адрес для этого хоста (предпочтительно IPv4)</value>
-  </data>
-  <data name="NoValidPowerShellPath" xml:space="preserve">
-    <value>Допустимый путь к PowerShell должен заканчиваться на "pwsh.exe" или "powershell.exe"!</value>
   </data>
   <data name="NoValidPuTTYPath" xml:space="preserve">
     <value>Допустимый путь к PuTTY должен заканчиваться на "PuTTY.exe"!</value>
@@ -5895,41 +5865,119 @@ URL: http://ip-api.com/</value>
     <value>Magic-пакет отправлен на {0} ({1}).</value>
   </data>
   <data name="EnterValidScreenSize" xml:space="preserve">
-    <value>Enter a valid size (200 - 8192)!</value>
+    <value>Введите допустимый размер (200 - 8192)!</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_UnknownX" xml:space="preserve">
-    <value>Unknown disconnect reason (code {0}).</value>
+    <value>Неизвестная причина отключения (код {0}).</value>
   </data>
   <data name="NoOpenConnections" xml:space="preserve">
-    <value>No open connections</value>
+    <value>Нет открытых подключений</value>
   </data>
   <data name="ConnectAsDots" xml:space="preserve">
-    <value>Connect as...</value>
+    <value>Подключить как...</value>
   </data>
   <data name="HelpMessage_RemoteDesktopAdjustScreenAutomatically" xml:space="preserve">
-    <value>The screen size of the session follows the size of the view, e.g. when the window is resized.
+    <value>Размер экрана сеанса соответствует размеру представления, например, при изменении размера окна.
 
-With "Use the current view size as the screen size", the size is only set when connecting.</value>
+Если выбрано "Использовать текущий размер представления в качестве размера экрана", размер задается только при подключении.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_NLARequired" xml:space="preserve">
-    <value>The remote computer requires Network Level Authentication (NLA). Enable "Credential Security Support Provider" (CredSSP) in the profile, group or settings.</value>
+    <value>Удаленный компьютер требует Network Level Authentication (NLA). Включите "Поставщик поддержки безопасности учетных данных" (CredSSP) в профиле, группе или настройках.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ConnectionDenied" xml:space="preserve">
-    <value>The server denied the connection.</value>
+    <value>Сервер отклонил подключение.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_IdleTimeout" xml:space="preserve">
-    <value>The session was ended because the idle time limit was reached.</value>
+    <value>Сеанс завершен, так как достигнуто ограничение времени бездействия.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_InsufficientPrivileges" xml:space="preserve">
-    <value>The user is not allowed to log on through Remote Desktop.</value>
+    <value>Пользователю не разрешен вход через Remote Desktop.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LicenseErrorX" xml:space="preserve">
-    <value>The connection was refused because of a problem with the Remote Desktop licenses (code {0}).</value>
+    <value>Подключение отклонено из-за проблемы с лицензиями Remote Desktop (код {0}).</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LogonTimeout" xml:space="preserve">
-    <value>The session was ended because the logon time limit was reached.</value>
+    <value>Сеанс завершен, так как достигнуто ограничение времени входа.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ReplacedByOtherConnection" xml:space="preserve">
-    <value>The session was taken over by another connection.</value>
+    <value>Сеанс был занят другим подключением.</value>
+  </data>
+  <data name="Terminal" xml:space="preserve">
+    <value>Терминал</value>
+  </data>
+  <data name="ApplicationName_Terminal" xml:space="preserve">
+    <value>Терминал</value>
+  </data>
+  <data name="AddConsoleInTheSettingsDots" xml:space="preserve">
+    <value>Консоль не найдена. Добавьте консоль в настройках...</value>
+  </data>
+  <data name="ConsoleProcessHasEnded" xml:space="preserve">
+    <value>Процесс консоли завершен!</value>
+  </data>
+  <data name="ApplyThemeToConsoles" xml:space="preserve">
+    <value>Применить тему к консолям</value>
+  </data>
+  <data name="ConsoleColorCanBeChangedUnderSettingsAppearance" xml:space="preserve">
+    <value>Цвета консолей можно изменить на цвета темы приложения в разделе Настройки &gt; Внешний вид</value>
+  </data>
+  <data name="HelpMessage_ApplyThemeToConsoles" xml:space="preserve">
+    <value>Если включить этот параметр, стандартные настройки консолей (например, PowerShell, Command Prompt, WSL) в реестре в разделе HKCU:\Console будут перезаписаны, чтобы они соответствовали теме приложения. Это глобальный системный параметр, который может повлиять на внешний вид обычных окон консоли.
+
+Изменяются только консоли, указанные в настройках Терминала.
+
+Нажмите кнопку справки / документации в правом верхнем углу (слева от кнопки свертывания) или перейдите по адресу https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance для получения подробной информации. Там описаны значения, которые будут изменены.
+
+Если параметр снова отключить, значения больше не изменяются. Однако исходные значения НЕ восстанавливаются.</value>
+  </data>
+  <data name="NoValidConsolePath" xml:space="preserve">
+    <value>Путь должен заканчиваться на "pwsh.exe", "powershell.exe", "wsl.exe" или "cmd.exe"!</value>
+  </data>
+  <data name="PowerShell" xml:space="preserve">
+    <value>PowerShell</value>
+  </data>
+  <data name="ConsoleWindowNotFoundMessage" xml:space="preserve">
+    <value>Окно консоли не найдено. Проверьте, не запускается ли консоль вне приложения.</value>
+  </data>
+  <data name="ConsoleXIsNotConfiguredMessage" xml:space="preserve">
+    <value>Консоль "{0}" не настроена. Добавьте ее в настройках или выберите другую в профиле или группе.</value>
+  </data>
+  <data name="Console" xml:space="preserve">
+    <value>Консоль</value>
+  </data>
+  <data name="Consoles" xml:space="preserve">
+    <value>Консоли</value>
+  </data>
+  <data name="NotConfigured" xml:space="preserve">
+    <value>(не настроено)</value>
+  </data>
+  <data name="AddConsole" xml:space="preserve">
+    <value>Добавить консоль</value>
+  </data>
+  <data name="EditConsole" xml:space="preserve">
+    <value>Изменить консоль</value>
+  </data>
+  <data name="DeleteConsole" xml:space="preserve">
+    <value>Удалить консоль</value>
+  </data>
+  <data name="DeleteConsoles" xml:space="preserve">
+    <value>Удалить консоли</value>
+  </data>
+  <data name="DeleteConsoleMessage" xml:space="preserve">
+    <value>Выбранная консоль будет удалена безвозвратно.</value>
+  </data>
+  <data name="DeleteConsolesMessage" xml:space="preserve">
+    <value>Выбранные консоли будут удалены безвозвратно.</value>
+  </data>
+  <data name="DetectConsoles" xml:space="preserve">
+    <value>Обнаружить</value>
+  </data>
+  <data name="HelpMessage_DetectConsoles" xml:space="preserve">
+    <value>Добавляет установленные консоли (PowerShell, Windows PowerShell, Command Prompt, WSL), которых нет в списке.</value>
+  </data>
+  <data name="HelpMessage_PowerShellSettings" xml:space="preserve">
+    <value>Используется только для PowerShell и Windows PowerShell. Аргументы других консолей задаются в списке.</value>
+  </data>
+  <data name="NoMissingConsolesFound" xml:space="preserve">
+    <value>Все установленные консоли уже есть в списке.</value>
   </data>
 </root>

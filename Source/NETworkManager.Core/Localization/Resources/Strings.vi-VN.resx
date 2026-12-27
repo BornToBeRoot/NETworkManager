@@ -1727,15 +1727,6 @@ Các tệp hồ sơ không bị ảnh hưởng!</value>
   <data name="MaxWindowsThreads" xml:space="preserve">
     <value>Số luồng thông tin máy chủ Windows đồng thời tối đa</value>
   </data>
-  <data name="PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
-  <data name="ConfigureThePathToPowerShellInTheSettingsDots" xml:space="preserve">
-    <value>Định cấu hình đường dẫn đến PowerShell trong cài đặt...</value>
-  </data>
-  <data name="PowerShellProcessHasEnded" xml:space="preserve">
-    <value>Tiến trình PowerShell đã kết thúc!</value>
-  </data>
   <data name="ExecutionPolicy" xml:space="preserve">
     <value>Chính sách thực thi</value>
   </data>
@@ -2312,9 +2303,6 @@ Nếu ping và kiểm tra địa chỉ IP công cộng đều bị tắt, chỉ 
   <data name="ApplicationName_PortScanner" xml:space="preserve">
     <value>Trình quét cổng</value>
   </data>
-  <data name="ApplicationName_PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
   <data name="ApplicationName_PuTTY" xml:space="preserve">
     <value>PuTTY</value>
   </data>
@@ -2803,21 +2791,6 @@ Bật mã hóa tệp hồ sơ trong Cài đặt &gt; Hồ sơ để lưu trữ t
   <data name="Command" xml:space="preserve">
     <value>Lệnh</value>
   </data>
-  <data name="ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Áp dụng chủ đề cho console PowerShell</value>
-  </data>
-  <data name="PowerShellConsoleColorCanBeChangedUnderSettingsGeneralApperance" xml:space="preserve">
-    <value>Có thể thay đổi màu của console PowerShell theo chủ đề ứng dụng trong Cài đặt &gt; Chung &gt; Giao diện</value>
-  </data>
-  <data name="HelpMessage_ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Nếu bạn bật tùy chọn này, các cài đặt mặc định của console PowerShell trong sổ đăng ký tại HKCU:\Console sẽ bị ghi đè để cửa sổ console PowerShell khớp với chủ đề ứng dụng. Đây là cài đặt hệ thống toàn cục, có thể ảnh hưởng đến giao diện của cửa sổ PowerShell thông thường.
-
-Chỉ những console PowerShell được cấu hình trong cài đặt PowerShell mới bị sửa đổi. Hỗ trợ cả Windows PowerShell và PWSH (PowerShell 7 trở lên).
-
-Nhấp vào nút trợ giúp / tài liệu ở góc trên bên phải (bên trái nút thu nhỏ) hoặc truy cập https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance để biết thêm chi tiết. Tại đó có mô tả các giá trị sẽ được điều chỉnh.
-
-Nếu tùy chọn được tắt lại, các giá trị sẽ không còn bị sửa đổi nữa. Tuy nhiên, các giá trị ban đầu sẽ KHÔNG được khôi phục.</value>
-  </data>
   <data name="InputCannotEndWithSemicolon" xml:space="preserve">
     <value>Dữ liệu nhập không được kết thúc bằng ";"!</value>
   </data>
@@ -2883,9 +2856,6 @@ Nếu tùy chọn được tắt lại, các giá trị sẽ không còn bị s�
   </data>
   <data name="ResolveIPAddressForThisHost" xml:space="preserve">
     <value>Phân giải địa chỉ IP cho máy chủ này (ưu tiên IPv4)</value>
-  </data>
-  <data name="NoValidPowerShellPath" xml:space="preserve">
-    <value>Đường dẫn hợp lệ đến PowerShell phải kết thúc bằng "pwsh.exe" hoặc "powershell.exe"!</value>
   </data>
   <data name="NoValidPuTTYPath" xml:space="preserve">
     <value>Đường dẫn hợp lệ đến PuTTY phải kết thúc bằng "PuTTY.exe"!</value>
@@ -5895,41 +5865,119 @@ Kiểm tra xem tệp và thư mục của tệp có thể truy cập được kh
     <value>Đã gửi magic packet đến {0} ({1}).</value>
   </data>
   <data name="EnterValidScreenSize" xml:space="preserve">
-    <value>Enter a valid size (200 - 8192)!</value>
+    <value>Nhập kích thước hợp lệ (200 - 8192)!</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_UnknownX" xml:space="preserve">
-    <value>Unknown disconnect reason (code {0}).</value>
+    <value>Lý do ngắt kết nối không xác định (mã {0}).</value>
   </data>
   <data name="NoOpenConnections" xml:space="preserve">
-    <value>No open connections</value>
+    <value>Không có kết nối nào đang mở</value>
   </data>
   <data name="ConnectAsDots" xml:space="preserve">
-    <value>Connect as...</value>
+    <value>Kết nối với tư cách...</value>
   </data>
   <data name="HelpMessage_RemoteDesktopAdjustScreenAutomatically" xml:space="preserve">
-    <value>The screen size of the session follows the size of the view, e.g. when the window is resized.
+    <value>Kích thước màn hình của phiên thay đổi theo kích thước của chế độ xem, ví dụ: khi thay đổi kích thước cửa sổ.
 
-With "Use the current view size as the screen size", the size is only set when connecting.</value>
+Với "Sử dụng kích thước chế độ xem hiện tại làm kích thước màn hình", kích thước chỉ được đặt khi kết nối.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_NLARequired" xml:space="preserve">
-    <value>The remote computer requires Network Level Authentication (NLA). Enable "Credential Security Support Provider" (CredSSP) in the profile, group or settings.</value>
+    <value>Máy tính từ xa yêu cầu Network Level Authentication (NLA). Bật "Credential Security Support Provider" (CredSSP) trong hồ sơ, nhóm hoặc cài đặt.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ConnectionDenied" xml:space="preserve">
-    <value>The server denied the connection.</value>
+    <value>Máy chủ đã từ chối kết nối.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_IdleTimeout" xml:space="preserve">
-    <value>The session was ended because the idle time limit was reached.</value>
+    <value>Phiên đã kết thúc vì đã đạt đến giới hạn thời gian không hoạt động.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_InsufficientPrivileges" xml:space="preserve">
-    <value>The user is not allowed to log on through Remote Desktop.</value>
+    <value>Người dùng không được phép đăng nhập qua Máy tính Từ xa.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LicenseErrorX" xml:space="preserve">
-    <value>The connection was refused because of a problem with the Remote Desktop licenses (code {0}).</value>
+    <value>Kết nối đã bị từ chối do có vấn đề với giấy phép Máy tính Từ xa (mã {0}).</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LogonTimeout" xml:space="preserve">
-    <value>The session was ended because the logon time limit was reached.</value>
+    <value>Phiên đã kết thúc vì đã đạt đến giới hạn thời gian đăng nhập.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ReplacedByOtherConnection" xml:space="preserve">
-    <value>The session was taken over by another connection.</value>
+    <value>Phiên đã bị một kết nối khác tiếp quản.</value>
+  </data>
+  <data name="Terminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+  <data name="ApplicationName_Terminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+  <data name="AddConsoleInTheSettingsDots" xml:space="preserve">
+    <value>Không tìm thấy console nào. Thêm console trong cài đặt...</value>
+  </data>
+  <data name="ConsoleProcessHasEnded" xml:space="preserve">
+    <value>Tiến trình console đã kết thúc!</value>
+  </data>
+  <data name="ApplyThemeToConsoles" xml:space="preserve">
+    <value>Áp dụng chủ đề cho các console</value>
+  </data>
+  <data name="ConsoleColorCanBeChangedUnderSettingsAppearance" xml:space="preserve">
+    <value>Có thể thay đổi màu của các console theo chủ đề ứng dụng trong Cài đặt &gt; Giao diện</value>
+  </data>
+  <data name="HelpMessage_ApplyThemeToConsoles" xml:space="preserve">
+    <value>Nếu bạn bật tùy chọn này, các cài đặt mặc định của các console (ví dụ: PowerShell, Command Prompt, WSL) trong sổ đăng ký tại HKCU:\Console sẽ bị ghi đè để chúng khớp với chủ đề ứng dụng. Đây là cài đặt hệ thống toàn cục, có thể ảnh hưởng đến giao diện của các cửa sổ console thông thường.
+
+Chỉ những console được cấu hình trong cài đặt Terminal mới bị sửa đổi.
+
+Nhấp vào nút trợ giúp / tài liệu ở góc trên bên phải (bên trái nút thu nhỏ) hoặc truy cập https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance để biết thêm chi tiết. Tại đó có mô tả các giá trị sẽ được điều chỉnh.
+
+Nếu tùy chọn được tắt lại, các giá trị sẽ không còn bị sửa đổi nữa. Tuy nhiên, các giá trị ban đầu sẽ KHÔNG được khôi phục.</value>
+  </data>
+  <data name="NoValidConsolePath" xml:space="preserve">
+    <value>Đường dẫn phải kết thúc bằng "pwsh.exe", "powershell.exe", "wsl.exe" hoặc "cmd.exe"!</value>
+  </data>
+  <data name="PowerShell" xml:space="preserve">
+    <value>PowerShell</value>
+  </data>
+  <data name="ConsoleWindowNotFoundMessage" xml:space="preserve">
+    <value>Không tìm thấy cửa sổ của console. Kiểm tra xem console có khởi động bên ngoài ứng dụng hay không.</value>
+  </data>
+  <data name="ConsoleXIsNotConfiguredMessage" xml:space="preserve">
+    <value>Console "{0}" chưa được cấu hình. Thêm console này trong cài đặt hoặc chọn console khác trong hồ sơ hoặc nhóm.</value>
+  </data>
+  <data name="Console" xml:space="preserve">
+    <value>Console</value>
+  </data>
+  <data name="Consoles" xml:space="preserve">
+    <value>Các console</value>
+  </data>
+  <data name="NotConfigured" xml:space="preserve">
+    <value>(chưa được cấu hình)</value>
+  </data>
+  <data name="AddConsole" xml:space="preserve">
+    <value>Thêm console</value>
+  </data>
+  <data name="EditConsole" xml:space="preserve">
+    <value>Chỉnh sửa console</value>
+  </data>
+  <data name="DeleteConsole" xml:space="preserve">
+    <value>Xóa console</value>
+  </data>
+  <data name="DeleteConsoles" xml:space="preserve">
+    <value>Xóa các console</value>
+  </data>
+  <data name="DeleteConsoleMessage" xml:space="preserve">
+    <value>Console đã chọn sẽ bị xóa vĩnh viễn.</value>
+  </data>
+  <data name="DeleteConsolesMessage" xml:space="preserve">
+    <value>Các console đã chọn sẽ bị xóa vĩnh viễn.</value>
+  </data>
+  <data name="DetectConsoles" xml:space="preserve">
+    <value>Phát hiện</value>
+  </data>
+  <data name="HelpMessage_DetectConsoles" xml:space="preserve">
+    <value>Thêm các console đã cài đặt (PowerShell, Windows PowerShell, Command Prompt, WSL) còn thiếu trong danh sách.</value>
+  </data>
+  <data name="HelpMessage_PowerShellSettings" xml:space="preserve">
+    <value>Chỉ dùng cho PowerShell và Windows PowerShell. Đối số của các console khác được đặt trong danh sách.</value>
+  </data>
+  <data name="NoMissingConsolesFound" xml:space="preserve">
+    <value>Tất cả console đã cài đặt đều đã có trong danh sách.</value>
   </data>
 </root>

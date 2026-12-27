@@ -1727,15 +1727,6 @@ File profil tidak terpengaruh!</value>
   <data name="MaxWindowsThreads" xml:space="preserve">
     <value>Maks. thread informasi host Windows bersamaan</value>
   </data>
-  <data name="PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
-  <data name="ConfigureThePathToPowerShellInTheSettingsDots" xml:space="preserve">
-    <value>Konfigurasikan jalur ke PowerShell di pengaturan...</value>
-  </data>
-  <data name="PowerShellProcessHasEnded" xml:space="preserve">
-    <value>Proses PowerShell telah berakhir!</value>
-  </data>
   <data name="ExecutionPolicy" xml:space="preserve">
     <value>Kebijakan eksekusi</value>
   </data>
@@ -2312,9 +2303,6 @@ Jika ping dan pemeriksaan alamat IP publik dinonaktifkan, hanya konektivitas int
   <data name="ApplicationName_PortScanner" xml:space="preserve">
     <value>Pemindai port</value>
   </data>
-  <data name="ApplicationName_PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
   <data name="ApplicationName_PuTTY" xml:space="preserve">
     <value>PuTTY</value>
   </data>
@@ -2803,21 +2791,6 @@ Aktifkan enkripsi file profil di Pengaturan &gt; Profil untuk menyimpan kredensi
   <data name="Command" xml:space="preserve">
     <value>Perintah</value>
   </data>
-  <data name="ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Terapkan tema ke konsol PowerShell</value>
-  </data>
-  <data name="PowerShellConsoleColorCanBeChangedUnderSettingsGeneralApperance" xml:space="preserve">
-    <value>Warna konsol PowerShell dapat diubah ke tema aplikasi di Pengaturan &gt; Umum &gt; Tampilan</value>
-  </data>
-  <data name="HelpMessage_ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Jika Anda mengaktifkan opsi ini, pengaturan default konsol PowerShell di registri pada HKCU:\Console akan ditimpa sehingga jendela konsol PowerShell sesuai dengan tema aplikasi. Ini adalah pengaturan sistem global yang dapat memengaruhi tampilan jendela PowerShell biasa.
-
-Hanya konsol PowerShell yang dikonfigurasi di pengaturan PowerShell yang diubah. Windows PowerShell dan PWSH (PowerShell 7 dan yang lebih tinggi) sama-sama didukung.
-
-Klik tombol bantuan / dokumentasi di sudut kanan atas (di sebelah kiri tombol minimalkan) atau buka https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance untuk detail selengkapnya. Di sana didokumentasikan nilai-nilai yang akan disesuaikan.
-
-Jika opsi ini dinonaktifkan lagi, nilai-nilai tersebut tidak lagi diubah. Namun, nilai aslinya TIDAK dipulihkan.</value>
-  </data>
   <data name="InputCannotEndWithSemicolon" xml:space="preserve">
     <value>Input tidak boleh diakhiri dengan ";"!</value>
   </data>
@@ -2883,9 +2856,6 @@ Jika opsi ini dinonaktifkan lagi, nilai-nilai tersebut tidak lagi diubah. Namun,
   </data>
   <data name="ResolveIPAddressForThisHost" xml:space="preserve">
     <value>Resolusi alamat IP untuk host ini (IPv4 diutamakan)</value>
-  </data>
-  <data name="NoValidPowerShellPath" xml:space="preserve">
-    <value>Jalur yang valid ke PowerShell harus diakhiri dengan "pwsh.exe" atau "powershell.exe"!</value>
   </data>
   <data name="NoValidPuTTYPath" xml:space="preserve">
     <value>Jalur yang valid ke PuTTY harus diakhiri dengan "PuTTY.exe"!</value>
@@ -5895,41 +5865,119 @@ Periksa apakah file dan foldernya dapat diakses (mis. tidak sedang dibuka oleh p
     <value>Magic packet dikirim ke {0} ({1}).</value>
   </data>
   <data name="EnterValidScreenSize" xml:space="preserve">
-    <value>Enter a valid size (200 - 8192)!</value>
+    <value>Masukkan ukuran yang valid (200 - 8192)!</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_UnknownX" xml:space="preserve">
-    <value>Unknown disconnect reason (code {0}).</value>
+    <value>Alasan pemutusan tidak diketahui (kode {0}).</value>
   </data>
   <data name="NoOpenConnections" xml:space="preserve">
-    <value>No open connections</value>
+    <value>Tidak ada koneksi terbuka</value>
   </data>
   <data name="ConnectAsDots" xml:space="preserve">
-    <value>Connect as...</value>
+    <value>Sambungkan sebagai...</value>
   </data>
   <data name="HelpMessage_RemoteDesktopAdjustScreenAutomatically" xml:space="preserve">
-    <value>The screen size of the session follows the size of the view, e.g. when the window is resized.
+    <value>Ukuran layar sesi mengikuti ukuran tampilan, mis. saat ukuran jendela diubah.
 
-With "Use the current view size as the screen size", the size is only set when connecting.</value>
+Dengan "Gunakan ukuran tampilan saat ini sebagai ukuran layar", ukuran hanya diatur saat menyambungkan.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_NLARequired" xml:space="preserve">
-    <value>The remote computer requires Network Level Authentication (NLA). Enable "Credential Security Support Provider" (CredSSP) in the profile, group or settings.</value>
+    <value>Komputer jarak jauh memerlukan Network Level Authentication (NLA). Aktifkan "Credential Security Support Provider" (CredSSP) di profil, grup, atau pengaturan.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ConnectionDenied" xml:space="preserve">
-    <value>The server denied the connection.</value>
+    <value>Server menolak koneksi.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_IdleTimeout" xml:space="preserve">
-    <value>The session was ended because the idle time limit was reached.</value>
+    <value>Sesi diakhiri karena batas waktu diam telah tercapai.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_InsufficientPrivileges" xml:space="preserve">
-    <value>The user is not allowed to log on through Remote Desktop.</value>
+    <value>Pengguna tidak diizinkan masuk melalui Desktop Jauh.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LicenseErrorX" xml:space="preserve">
-    <value>The connection was refused because of a problem with the Remote Desktop licenses (code {0}).</value>
+    <value>Koneksi ditolak karena ada masalah dengan lisensi Desktop Jauh (kode {0}).</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LogonTimeout" xml:space="preserve">
-    <value>The session was ended because the logon time limit was reached.</value>
+    <value>Sesi diakhiri karena batas waktu masuk telah tercapai.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ReplacedByOtherConnection" xml:space="preserve">
-    <value>The session was taken over by another connection.</value>
+    <value>Sesi diambil alih oleh koneksi lain.</value>
+  </data>
+  <data name="Terminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+  <data name="ApplicationName_Terminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+  <data name="AddConsoleInTheSettingsDots" xml:space="preserve">
+    <value>Konsol tidak ditemukan. Tambahkan konsol di pengaturan...</value>
+  </data>
+  <data name="ConsoleProcessHasEnded" xml:space="preserve">
+    <value>Proses konsol telah berakhir!</value>
+  </data>
+  <data name="ApplyThemeToConsoles" xml:space="preserve">
+    <value>Terapkan tema ke konsol</value>
+  </data>
+  <data name="ConsoleColorCanBeChangedUnderSettingsAppearance" xml:space="preserve">
+    <value>Warna konsol dapat diubah ke tema aplikasi di Pengaturan &gt; Tampilan</value>
+  </data>
+  <data name="HelpMessage_ApplyThemeToConsoles" xml:space="preserve">
+    <value>Jika Anda mengaktifkan opsi ini, pengaturan default konsol (mis. PowerShell, Command Prompt, WSL) di registri pada HKCU:\Console akan ditimpa sehingga sesuai dengan tema aplikasi. Ini adalah pengaturan sistem global yang dapat memengaruhi tampilan jendela konsol biasa.
+
+Hanya konsol yang dikonfigurasi di pengaturan Terminal yang diubah.
+
+Klik tombol bantuan / dokumentasi di sudut kanan atas (di sebelah kiri tombol minimalkan) atau buka https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance untuk detail selengkapnya. Di sana didokumentasikan nilai-nilai yang akan disesuaikan.
+
+Jika opsi ini dinonaktifkan lagi, nilai-nilai tersebut tidak lagi diubah. Namun, nilai aslinya TIDAK dipulihkan.</value>
+  </data>
+  <data name="NoValidConsolePath" xml:space="preserve">
+    <value>Jalur harus diakhiri dengan "pwsh.exe", "powershell.exe", "wsl.exe", atau "cmd.exe"!</value>
+  </data>
+  <data name="PowerShell" xml:space="preserve">
+    <value>PowerShell</value>
+  </data>
+  <data name="ConsoleWindowNotFoundMessage" xml:space="preserve">
+    <value>Jendela konsol tidak ditemukan. Periksa apakah konsol dimulai di luar aplikasi.</value>
+  </data>
+  <data name="ConsoleXIsNotConfiguredMessage" xml:space="preserve">
+    <value>Konsol "{0}" belum dikonfigurasi. Tambahkan di pengaturan atau pilih konsol lain di profil atau grup.</value>
+  </data>
+  <data name="Console" xml:space="preserve">
+    <value>Konsol</value>
+  </data>
+  <data name="Consoles" xml:space="preserve">
+    <value>Konsol</value>
+  </data>
+  <data name="NotConfigured" xml:space="preserve">
+    <value>(belum dikonfigurasi)</value>
+  </data>
+  <data name="AddConsole" xml:space="preserve">
+    <value>Tambahkan konsol</value>
+  </data>
+  <data name="EditConsole" xml:space="preserve">
+    <value>Edit konsol</value>
+  </data>
+  <data name="DeleteConsole" xml:space="preserve">
+    <value>Hapus konsol</value>
+  </data>
+  <data name="DeleteConsoles" xml:space="preserve">
+    <value>Hapus konsol</value>
+  </data>
+  <data name="DeleteConsoleMessage" xml:space="preserve">
+    <value>Konsol yang dipilih akan dihapus secara permanen.</value>
+  </data>
+  <data name="DeleteConsolesMessage" xml:space="preserve">
+    <value>Semua konsol yang dipilih akan dihapus secara permanen.</value>
+  </data>
+  <data name="DetectConsoles" xml:space="preserve">
+    <value>Deteksi</value>
+  </data>
+  <data name="HelpMessage_DetectConsoles" xml:space="preserve">
+    <value>Menambahkan konsol terinstal (PowerShell, Windows PowerShell, Command Prompt, WSL) yang belum ada dalam daftar.</value>
+  </data>
+  <data name="HelpMessage_PowerShellSettings" xml:space="preserve">
+    <value>Hanya digunakan untuk PowerShell dan Windows PowerShell. Argumen konsol lain diatur dalam daftar.</value>
+  </data>
+  <data name="NoMissingConsolesFound" xml:space="preserve">
+    <value>Semua konsol yang terinstal sudah ada dalam daftar.</value>
   </data>
 </root>
