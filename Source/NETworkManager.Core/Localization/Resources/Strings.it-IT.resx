@@ -1727,15 +1727,6 @@ I file profilo non sono interessati dal problema!</value>
   <data name="MaxWindowsThreads" xml:space="preserve">
     <value>N. max thread informazioni host Windows simultanei</value>
   </data>
-  <data name="PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
-  <data name="ConfigureThePathToPowerShellInTheSettingsDots" xml:space="preserve">
-    <value>Configura nelle impostazioni il percorso di PowerShell...</value>
-  </data>
-  <data name="PowerShellProcessHasEnded" xml:space="preserve">
-    <value>Il processo di PowerShell è terminato!</value>
-  </data>
   <data name="ExecutionPolicy" xml:space="preserve">
     <value>Criteri di esecuzione</value>
   </data>
@@ -2312,9 +2303,6 @@ Se il ping e il controllo dell'indirizzo IP pubblico sono disabilitati, verrà u
   <data name="ApplicationName_PortScanner" xml:space="preserve">
     <value>Scansione porte</value>
   </data>
-  <data name="ApplicationName_PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
   <data name="ApplicationName_PuTTY" xml:space="preserve">
     <value>PuTTY</value>
   </data>
@@ -2803,21 +2791,6 @@ Per archiviare le credenziali in modo sicuro abilita la crittografia del file de
   <data name="Command" xml:space="preserve">
     <value>Comando</value>
   </data>
-  <data name="ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Applica tema alla console PowerShell</value>
-  </data>
-  <data name="PowerShellConsoleColorCanBeChangedUnderSettingsGeneralApperance" xml:space="preserve">
-    <value>Il colore della console di PowerShell può essere modificato nel tema dell'applicazione in Impostazioni &gt; Generale &gt; Aspetto</value>
-  </data>
-  <data name="HelpMessage_ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Se abiliti questa opzione, le impostazioni predefinite della console PowerShell nel registro in HKCU:\Console verranno sovrascritte in modo che la finestra della console PowerShell corrisponda al tema dell'applicazione. Si tratta di un'impostazione di sistema globale che potrebbe influire sull'aspetto della normale finestra di PowerShell.
-
-Verranno modificate solo le console PowerShell configurate nelle impostazioni di PowerShell. Sono supportati sia Windows PowerShell che PWSH (PowerShell 7 e versioni successive).
-
-Per maggiori dettagli fai clic nell'angolo in alto a destra sul pulsante 'Guida/Documentazione' (a sinistra del pulsante 'Riduci a icona') o accedi a https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance. Ecco i valori documentati che verranno adeguati.
-
-Se l'opzione viene nuovamente disabilitata, i valori non verranno più modificati. Tuttavia, NON verranno ripristinati i valori originali.</value>
-  </data>
   <data name="InputCannotEndWithSemicolon" xml:space="preserve">
     <value>L'input non può terminare con un ";"!</value>
   </data>
@@ -2883,9 +2856,6 @@ Se l'opzione viene nuovamente disabilitata, i valori non verranno più modificat
   </data>
   <data name="ResolveIPAddressForThisHost" xml:space="preserve">
     <value>Risolvi l'indirizzo IP per questo host (è preferibile IPv4)</value>
-  </data>
-  <data name="NoValidPowerShellPath" xml:space="preserve">
-    <value>Un percorso valido per PowerShell dovrebbe terminare con "pwsh.exe" o "powershell.exe"!</value>
   </data>
   <data name="NoValidPuTTYPath" xml:space="preserve">
     <value>Un percorso valido per PuTTY dovrebbe terminare con "PuTTY.exe"!</value>
@@ -5931,5 +5901,83 @@ Con "Usa dimensione visualizzazione attuale come dimensione schermo", la dimensi
   </data>
   <data name="RemoteDesktopDisconnectReason_ReplacedByOtherConnection" xml:space="preserve">
     <value>La sessione è stata ripresa da un'altra connessione.</value>
+  </data>
+  <data name="Terminal" xml:space="preserve">
+    <value>Terminale</value>
+  </data>
+  <data name="ApplicationName_Terminal" xml:space="preserve">
+    <value>Terminale</value>
+  </data>
+  <data name="AddConsoleInTheSettingsDots" xml:space="preserve">
+    <value>Nessuna console trovata. Aggiungi una console nelle impostazioni...</value>
+  </data>
+  <data name="ConsoleProcessHasEnded" xml:space="preserve">
+    <value>Il processo della console è terminato!</value>
+  </data>
+  <data name="ApplyThemeToConsoles" xml:space="preserve">
+    <value>Applica tema alle console</value>
+  </data>
+  <data name="ConsoleColorCanBeChangedUnderSettingsAppearance" xml:space="preserve">
+    <value>I colori delle console possono essere modificati nel tema dell'applicazione in Impostazioni &gt; Aspetto</value>
+  </data>
+  <data name="HelpMessage_ApplyThemeToConsoles" xml:space="preserve">
+    <value>Se abiliti questa opzione, le impostazioni predefinite delle console (ad esempio PowerShell, Command Prompt, WSL) nel registro in HKCU:\Console verranno sovrascritte in modo che corrispondano al tema dell'applicazione. Si tratta di un'impostazione di sistema globale che potrebbe influire sull'aspetto delle normali finestre della console.
+
+Verranno modificate solo le console configurate nelle impostazioni di Terminale.
+
+Per maggiori dettagli fai clic nell'angolo in alto a destra sul pulsante 'Guida/Documentazione' (a sinistra del pulsante 'Riduci a icona') o accedi a https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance. Ecco i valori documentati che verranno adeguati.
+
+Se l'opzione viene nuovamente disabilitata, i valori non verranno più modificati. Tuttavia, NON verranno ripristinati i valori originali.</value>
+  </data>
+  <data name="NoValidConsolePath" xml:space="preserve">
+    <value>Il percorso deve terminare con "pwsh.exe", "powershell.exe", "wsl.exe" o "cmd.exe"!</value>
+  </data>
+  <data name="PowerShell" xml:space="preserve">
+    <value>PowerShell</value>
+  </data>
+  <data name="ConsoleWindowNotFoundMessage" xml:space="preserve">
+    <value>La finestra della console non è stata trovata. Controlla se la console si avvia al di fuori dell'applicazione.</value>
+  </data>
+  <data name="ConsoleXIsNotConfiguredMessage" xml:space="preserve">
+    <value>La console "{0}" non è configurata. Aggiungila nelle impostazioni o selezionane un'altra nel profilo o nel gruppo.</value>
+  </data>
+  <data name="Console" xml:space="preserve">
+    <value>Console</value>
+  </data>
+  <data name="Consoles" xml:space="preserve">
+    <value>Console</value>
+  </data>
+  <data name="NotConfigured" xml:space="preserve">
+    <value>(non configurata)</value>
+  </data>
+  <data name="AddConsole" xml:space="preserve">
+    <value>Aggiungi console</value>
+  </data>
+  <data name="EditConsole" xml:space="preserve">
+    <value>Modifica console</value>
+  </data>
+  <data name="DeleteConsole" xml:space="preserve">
+    <value>Elimina console</value>
+  </data>
+  <data name="DeleteConsoles" xml:space="preserve">
+    <value>Elimina console</value>
+  </data>
+  <data name="DeleteConsoleMessage" xml:space="preserve">
+    <value>La console selezionata verrà eliminata in modo permanente.</value>
+  </data>
+  <data name="DeleteConsolesMessage" xml:space="preserve">
+    <value>Le console selezionate verranno eliminate in modo permanente.</value>
+  </data>
+  <data name="DetectConsoles" xml:space="preserve">
+    <value>Rileva</value>
+  </data>
+  <data name="HelpMessage_DetectConsoles" xml:space="preserve">
+    <value>Aggiunge le console installate (PowerShell, Windows PowerShell, Command Prompt, WSL) che mancano nell'elenco.</value>
+  </data>
+  <data name="HelpMessage_PowerShellSettings" xml:space="preserve">
+    <value>Usato solo per PowerShell e Windows PowerShell. Gli argomenti delle altre console vengono impostati nell'elenco.</value>
+  </data>
+  <data name="NoMissingConsolesFound" xml:space="preserve">
+    <value>Tutte le console installate sono già nell'elenco.</value>
   </data>
 </root>
