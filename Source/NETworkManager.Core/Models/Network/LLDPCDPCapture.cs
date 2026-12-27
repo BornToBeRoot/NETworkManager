@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Diagnostics.Eventing.Reader;
 using System.IO;
 using System.Linq;
@@ -21,7 +22,12 @@ public static class LLDPCDPCapture
 {
     private static readonly ILog Log = LogManager.GetLogger(typeof(LLDPCDPCapture));
 
-    private const string SessionName = "NETworkManager_LLDPCDPCapture";
+    /// <summary>
+    ///     The name of a session contains the process ID, several instances of the application can be open.
+    /// </summary>
+    private const string SessionNamePrefix = "NETworkManager_LLDPCDPCapture_";
+
+    private static readonly string SessionName = SessionNamePrefix + Environment.ProcessId;
 
     /// <summary>
     ///     Keyword of the packets that were sent by this computer (Microsoft-Windows-NDIS-PacketCapture).
@@ -56,16 +62,17 @@ public static class LLDPCDPCapture
 
         var adapters = GetAdapters(runspace);
 
-        if (adapters.Count == 0)
+        // Virtual adapters (e.g. of Hyper-V or WSL) are always connected, also without a cable
+        if (!adapters.Any(x => x.IsHardware))
             return new LLDPCDPCaptureResult { IsAdapterMissing = true };
 
         var sessions = GetSessions(runspace);
-        var otherSessions = sessions.Where(x => x != SessionName).ToList();
+        var otherSessions = sessions.Where(x => !IsLeftoverSession(x, Environment.ProcessId, IsInstanceRunning)).ToList();
 
         if (otherSessions.Count > 0 && !removeOtherSessions)
             return new LLDPCDPCaptureResult { OtherSessions = otherSessions };
 
-        // Also the own one, e.g. if the application crashed while capturing
+        // Also the leftover ones, e.g. if the application crashed while capturing
         foreach (var session in sessions)
             RemoveSession(runspace, session);
 
@@ -106,9 +113,17 @@ public static class LLDPCDPCapture
     {
         List<LLDPCDPPackageInfo> packages = [];
 
+        var ownAddresses = adapters
+            .Where(x => !string.IsNullOrEmpty(x.MACAddress))
+            .Select(x => x.MACAddress.Replace("-", "").ToUpperInvariant())
+            .ToHashSet();
+
+        // A frame sent by an adapter of this computer can be received by another one
         var neighbors = frames
             .Where(x => LLDPCDPParser.GetProtocol(x.Data) != null)
-            .GroupBy(x => (x.InterfaceIndex, LLDPCDPParser.GetProtocol(x.Data), Convert.ToHexString(x.Data, 6, 6)));
+            .GroupBy(x => (x.InterfaceIndex, Protocol: LLDPCDPParser.GetProtocol(x.Data),
+                Source: Convert.ToHexString(x.Data, 6, 6)))
+            .Where(x => !ownAddresses.Contains(x.Key.Source));
 
         foreach (var neighbor in neighbors)
         {
@@ -116,10 +131,45 @@ public static class LLDPCDPCapture
 
             var infos = neighbor.Select(x => LLDPCDPParser.Parse(x.Data, adapter?.Name, adapter?.Description)).ToList();
 
-            packages.Add(infos.LastOrDefault(x => x.TimeToLive != "0") ?? infos[^1]);
+            var package = infos.LastOrDefault(x => x.TimeToLive != "0") ?? infos[^1];
+            package.LocalInterfaceIndex = neighbor.Key.InterfaceIndex;
+
+            packages.Add(package);
         }
 
         return packages;
+    }
+
+    /// <summary>
+    ///     Checks if a capture session was left by this application, e.g. after a crash, and can be removed without
+    ///     asking. The session of another instance that is still running can't.
+    /// </summary>
+    /// <param name="name">Name of the capture session.</param>
+    /// <param name="processId">ID of this process.</param>
+    /// <param name="isInstanceRunning">Checks if an instance of the application with the process ID is running.</param>
+    /// <returns>True if the capture session is a leftover.</returns>
+    public static bool IsLeftoverSession(string name, int processId, Func<int, bool> isInstanceRunning)
+    {
+        return name.StartsWith(SessionNamePrefix, StringComparison.Ordinal) &&
+               int.TryParse(name[SessionNamePrefix.Length..], out var id) &&
+               (id == processId || !isInstanceRunning(id));
+    }
+
+    private static bool IsInstanceRunning(int processId)
+    {
+        try
+        {
+            using var process = Process.GetProcessById(processId);
+            using var currentProcess = Process.GetCurrentProcess();
+
+            // The ID can be used by another program by now
+            return process.ProcessName == currentProcess.ProcessName;
+        }
+        // Not running (anymore)
+        catch (Exception ex) when (ex is ArgumentException or InvalidOperationException)
+        {
+            return false;
+        }
     }
 
     #region Capture session
@@ -148,7 +198,9 @@ public static class LLDPCDPCapture
             .Select(x => new LLDPCDPAdapter(
                 Convert.ToInt32(x.Properties["InterfaceIndex"].Value.ToString()),
                 x.Properties["Name"]?.Value?.ToString(),
-                x.Properties["InterfaceDescription"]?.Value?.ToString()))
+                x.Properties["InterfaceDescription"]?.Value?.ToString(),
+                x.Properties["MacAddress"]?.Value?.ToString(),
+                x.Properties["HardwareInterface"]?.Value is true))
             .ToList();
     }
 

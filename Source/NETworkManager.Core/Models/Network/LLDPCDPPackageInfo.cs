@@ -82,6 +82,11 @@ public class LLDPCDPPackageInfo : PropertyChangedBase
     public string LocalInterface { get; init; }
 
     /// <summary>
+    ///     Index of the local interface (not exported).
+    /// </summary>
+    public int LocalInterfaceIndex { get; set; }
+
+    /// <summary>
     ///     Gets or sets whether the details are shown in the list (state of the view, not exported).
     /// </summary>
     public bool IsExpanded
@@ -99,12 +104,17 @@ public class LLDPCDPPackageInfo : PropertyChangedBase
 
     /// <summary>
     ///     First address of the device or, if it sends none, of its management (IPv4 first), null if there is none.
+    ///     A link-local address gets the local interface as scope, otherwise Windows may use another one.
     /// </summary>
     private System.Net.IPAddress FirstAddress => $"{IPAddress};{Management}"
         .Split(';', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
         .Select(x => System.Net.IPAddress.TryParse(x, out var address) ? address : null)
         .Where(x => x != null)
         .OrderBy(x => x.AddressFamily)
+        .ThenBy(x => x.IsIPv6LinkLocal)
+        .Select(x => x.IsIPv6LinkLocal && LocalInterfaceIndex > 0
+            ? new System.Net.IPAddress(x.GetAddressBytes(), LocalInterfaceIndex)
+            : x)
         .FirstOrDefault();
 
     /// <summary>

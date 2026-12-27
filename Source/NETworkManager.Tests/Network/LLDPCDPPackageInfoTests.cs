@@ -20,6 +20,15 @@ public class LLDPCDPPackageInfoTests
         Assert.Equal(expected, target.GetValue(ApplicationName.PingMonitor, OpenInValue.Host));
     }
 
+    [Theory]
+    [InlineData("fe80::1", "fe80::1%20")]
+    [InlineData("fe80::1; 2001:db8::1", "2001:db8::1")]
+    public void OpenInTarget_LinkLocalAddress_HasTheInterface(string ipAddress, string expected)
+    {
+        Assert.Equal(expected,
+            new LLDPCDPPackageInfo { IPAddress = ipAddress, LocalInterfaceIndex = 20 }.OpenInTarget.IPAddress);
+    }
+
     [Fact]
     public void OpenInTarget_IsNullWithoutAnAddress()
     {

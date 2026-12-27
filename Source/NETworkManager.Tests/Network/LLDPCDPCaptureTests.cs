@@ -9,8 +9,8 @@ public class LLDPCDPCaptureTests
 {
     private static readonly LLDPCDPAdapter[] Adapters =
     [
-        new(20, "Ethernet", "Example Network Connection"),
-        new(21, "Ethernet 2", "Example Network Connection #2")
+        new(20, "Ethernet", "Example Network Connection", "02-00-00-00-00-AA", true),
+        new(21, "Ethernet 2", "Example Network Connection #2", null, true)
     ];
 
     /// <summary>
@@ -81,5 +81,33 @@ public class LLDPCDPCaptureTests
 
         Assert.Null(info.LocalConnection);
         Assert.Null(info.LocalInterface);
+    }
+
+    [Fact]
+    public void GetPackages_FramesOfThisComputer_AreIgnored()
+    {
+        Assert.Equal(["Ethernet 2|LLDP|1"], GetPackages(Lldp(21, 0xAA, "own"), Cdp(21, 0xAA, "own"), Lldp(21, 1, "1")));
+    }
+
+    [Fact]
+    public void GetPackages_HasTheInterfaceIndex()
+    {
+        Assert.Equal(21, Assert.Single(LLDPCDPCapture.GetPackages([Lldp(21, 1, "1")], Adapters)).LocalInterfaceIndex);
+    }
+
+    [Theory]
+    // Own process, crashed instance
+    [InlineData("NETworkManager_LLDPCDPCapture_100", true)]
+    [InlineData("NETworkManager_LLDPCDPCapture_300", true)]
+    // Running instance
+    [InlineData("NETworkManager_LLDPCDPCapture_200", false)]
+    // Other programs
+    [InlineData("NETworkManager_LLDPCDPCapture_", false)]
+    [InlineData("NETworkManager_LLDPCDPCapture_1a", false)]
+    [InlineData("Capture-637000000000000000", false)]
+    [InlineData("300", false)]
+    public void IsLeftoverSession_OnlyOfInstancesThatAreNotRunning(string name, bool expected)
+    {
+        Assert.Equal(expected, LLDPCDPCapture.IsLeftoverSession(name, 100, id => id == 200));
     }
 }
