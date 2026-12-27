@@ -1727,15 +1727,6 @@
   <data name="MaxWindowsThreads" xml:space="preserve">
     <value>Макс. одночасних потоків відомостей про хости Windows</value>
   </data>
-  <data name="PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
-  <data name="ConfigureThePathToPowerShellInTheSettingsDots" xml:space="preserve">
-    <value>Налаштуйте шлях до PowerShell у налаштуваннях...</value>
-  </data>
-  <data name="PowerShellProcessHasEnded" xml:space="preserve">
-    <value>Процес PowerShell завершився!</value>
-  </data>
   <data name="ExecutionPolicy" xml:space="preserve">
     <value>Політика виконання</value>
   </data>
@@ -2312,9 +2303,6 @@ URL: https://api.github.com/</value>
   <data name="ApplicationName_PortScanner" xml:space="preserve">
     <value>Сканер портів</value>
   </data>
-  <data name="ApplicationName_PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
   <data name="ApplicationName_PuTTY" xml:space="preserve">
     <value>PuTTY</value>
   </data>
@@ -2803,21 +2791,6 @@ URL: https://api.github.com/</value>
   <data name="Command" xml:space="preserve">
     <value>Команда</value>
   </data>
-  <data name="ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Застосувати тему до консолі PowerShell</value>
-  </data>
-  <data name="PowerShellConsoleColorCanBeChangedUnderSettingsGeneralApperance" xml:space="preserve">
-    <value>Колір консолі PowerShell можна змінити відповідно до теми програми в розділі Налаштування &gt; Загальні &gt; Вигляд</value>
-  </data>
-  <data name="HelpMessage_ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Якщо ввімкнути цей параметр, стандартні налаштування консолі PowerShell у реєстрі в HKCU:\Console буде перезаписано, щоб вікно консолі PowerShell відповідало темі програми. Це глобальне системне налаштування, яке може вплинути на вигляд звичайного вікна PowerShell.
-
-Змінюються лише консолі PowerShell, налаштовані в налаштуваннях PowerShell. Підтримуються як Windows PowerShell, так і PWSH (PowerShell 7 і новіші версії).
-
-Натисніть кнопку довідки / документації у верхньому правому куті (ліворуч від кнопки згортання) або перейдіть на сторінку https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance, щоб дізнатися більше. Там задокументовано значення, які буде змінено.
-
-Якщо параметр знову вимкнути, значення більше не змінюватимуться. Однак початкові значення НЕ буде відновлено.</value>
-  </data>
   <data name="InputCannotEndWithSemicolon" xml:space="preserve">
     <value>Введення не може закінчуватися символом ";"!</value>
   </data>
@@ -2883,9 +2856,6 @@ URL: https://api.github.com/</value>
   </data>
   <data name="ResolveIPAddressForThisHost" xml:space="preserve">
     <value>Визначити IP-адресу для цього хоста (перевага надається IPv4)</value>
-  </data>
-  <data name="NoValidPowerShellPath" xml:space="preserve">
-    <value>Дійсний шлях до PowerShell має закінчуватися на "pwsh.exe" або "powershell.exe"!</value>
   </data>
   <data name="NoValidPuTTYPath" xml:space="preserve">
     <value>Дійсний шлях до PuTTY має закінчуватися на "PuTTY.exe"!</value>
@@ -5895,41 +5865,119 @@ URL: http://ip-api.com/</value>
     <value>Magic-пакет надіслано на {0} ({1}).</value>
   </data>
   <data name="EnterValidScreenSize" xml:space="preserve">
-    <value>Enter a valid size (200 - 8192)!</value>
+    <value>Введіть дійсний розмір (200 - 8192)!</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_UnknownX" xml:space="preserve">
-    <value>Unknown disconnect reason (code {0}).</value>
+    <value>Невідома причина відключення (код {0}).</value>
   </data>
   <data name="NoOpenConnections" xml:space="preserve">
-    <value>No open connections</value>
+    <value>Немає відкритих підключень</value>
   </data>
   <data name="ConnectAsDots" xml:space="preserve">
-    <value>Connect as...</value>
+    <value>Підключитися як...</value>
   </data>
   <data name="HelpMessage_RemoteDesktopAdjustScreenAutomatically" xml:space="preserve">
-    <value>The screen size of the session follows the size of the view, e.g. when the window is resized.
+    <value>Розмір екрана сеансу відповідає розміру подання, напр. коли змінюється розмір вікна.
 
-With "Use the current view size as the screen size", the size is only set when connecting.</value>
+Якщо вибрано "Використовувати поточний розмір подання як розмір екрана", розмір задається лише під час підключення.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_NLARequired" xml:space="preserve">
-    <value>The remote computer requires Network Level Authentication (NLA). Enable "Credential Security Support Provider" (CredSSP) in the profile, group or settings.</value>
+    <value>Віддалений комп'ютер вимагає Network Level Authentication (NLA). Увімкніть "Credential Security Support Provider" (CredSSP) у профілі, групі або налаштуваннях.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ConnectionDenied" xml:space="preserve">
-    <value>The server denied the connection.</value>
+    <value>Сервер відхилив підключення.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_IdleTimeout" xml:space="preserve">
-    <value>The session was ended because the idle time limit was reached.</value>
+    <value>Сеанс завершено, оскільки досягнуто обмеження часу бездіяльності.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_InsufficientPrivileges" xml:space="preserve">
-    <value>The user is not allowed to log on through Remote Desktop.</value>
+    <value>Користувачеві не дозволено входити через Remote Desktop.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LicenseErrorX" xml:space="preserve">
-    <value>The connection was refused because of a problem with the Remote Desktop licenses (code {0}).</value>
+    <value>Підключення відхилено через проблему з ліцензіями Remote Desktop (код {0}).</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LogonTimeout" xml:space="preserve">
-    <value>The session was ended because the logon time limit was reached.</value>
+    <value>Сеанс завершено, оскільки досягнуто обмеження часу входу.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ReplacedByOtherConnection" xml:space="preserve">
-    <value>The session was taken over by another connection.</value>
+    <value>Сеанс перейняло інше підключення.</value>
+  </data>
+  <data name="Terminal" xml:space="preserve">
+    <value>Термінал</value>
+  </data>
+  <data name="ApplicationName_Terminal" xml:space="preserve">
+    <value>Термінал</value>
+  </data>
+  <data name="AddConsoleInTheSettingsDots" xml:space="preserve">
+    <value>Консоль не знайдено. Додайте консоль у налаштуваннях...</value>
+  </data>
+  <data name="ConsoleProcessHasEnded" xml:space="preserve">
+    <value>Процес консолі завершився!</value>
+  </data>
+  <data name="ApplyThemeToConsoles" xml:space="preserve">
+    <value>Застосувати тему до консолей</value>
+  </data>
+  <data name="ConsoleColorCanBeChangedUnderSettingsAppearance" xml:space="preserve">
+    <value>Кольори консолей можна змінити відповідно до теми програми в розділі Налаштування &gt; Вигляд</value>
+  </data>
+  <data name="HelpMessage_ApplyThemeToConsoles" xml:space="preserve">
+    <value>Якщо ввімкнути цей параметр, стандартні налаштування консолей (напр. PowerShell, Command Prompt, WSL) у реєстрі в HKCU:\Console буде перезаписано, щоб вони відповідали темі програми. Це глобальне системне налаштування, яке може вплинути на вигляд звичайних вікон консолі.
+
+Змінюються лише консолі, налаштовані в налаштуваннях Термінала.
+
+Натисніть кнопку довідки / документації у верхньому правому куті (ліворуч від кнопки згортання) або перейдіть на сторінку https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance, щоб дізнатися більше. Там задокументовано значення, які буде змінено.
+
+Якщо параметр знову вимкнути, значення більше не змінюватимуться. Однак початкові значення НЕ буде відновлено.</value>
+  </data>
+  <data name="NoValidConsolePath" xml:space="preserve">
+    <value>Шлях має закінчуватися на "pwsh.exe", "powershell.exe", "wsl.exe" або "cmd.exe"!</value>
+  </data>
+  <data name="PowerShell" xml:space="preserve">
+    <value>PowerShell</value>
+  </data>
+  <data name="ConsoleWindowNotFoundMessage" xml:space="preserve">
+    <value>Вікно консолі не знайдено. Перевірте, чи не запускається консоль поза програмою.</value>
+  </data>
+  <data name="ConsoleXIsNotConfiguredMessage" xml:space="preserve">
+    <value>Консоль "{0}" не налаштовано. Додайте її в налаштуваннях або виберіть іншу в профілі чи групі.</value>
+  </data>
+  <data name="Console" xml:space="preserve">
+    <value>Консоль</value>
+  </data>
+  <data name="Consoles" xml:space="preserve">
+    <value>Консолі</value>
+  </data>
+  <data name="NotConfigured" xml:space="preserve">
+    <value>(не налаштовано)</value>
+  </data>
+  <data name="AddConsole" xml:space="preserve">
+    <value>Додати консоль</value>
+  </data>
+  <data name="EditConsole" xml:space="preserve">
+    <value>Редагувати консоль</value>
+  </data>
+  <data name="DeleteConsole" xml:space="preserve">
+    <value>Видалити консоль</value>
+  </data>
+  <data name="DeleteConsoles" xml:space="preserve">
+    <value>Видалити консолі</value>
+  </data>
+  <data name="DeleteConsoleMessage" xml:space="preserve">
+    <value>Вибрану консоль буде остаточно видалено.</value>
+  </data>
+  <data name="DeleteConsolesMessage" xml:space="preserve">
+    <value>Вибрані консолі буде остаточно видалено.</value>
+  </data>
+  <data name="DetectConsoles" xml:space="preserve">
+    <value>Виявити</value>
+  </data>
+  <data name="HelpMessage_DetectConsoles" xml:space="preserve">
+    <value>Додає встановлені консолі (PowerShell, Windows PowerShell, Command Prompt, WSL), яких немає у списку.</value>
+  </data>
+  <data name="HelpMessage_PowerShellSettings" xml:space="preserve">
+    <value>Використовується лише для PowerShell і Windows PowerShell. Аргументи інших консолей задаються у списку.</value>
+  </data>
+  <data name="NoMissingConsolesFound" xml:space="preserve">
+    <value>Усі встановлені консолі вже є у списку.</value>
   </data>
 </root>
