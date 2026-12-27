@@ -24,6 +24,12 @@ Without administrator privileges, capturing is not available. Use the **Restart 
 
 ![LLDP / CDP Capture](../img/lldp-cdp-capture.png)
 
+### Capture
+
+Select the **Protocol** (`LLDP / CDP` (default), `LLDP` or `CDP`) and the **Duration (s)** (`15`, `30`, `60` (default), `90`, `120`), then press **Capture**. **Stop** ends the capture early and shows what was received so far.
+
+All connected wired network adapters are used, Wi-Fi is not supported. Windows allows only one capture session at a time: if another program has one, you are asked whether it should be stopped and removed.
+
 ### Toolbar
 
 | Button | Description |
@@ -41,6 +47,7 @@ Without administrator privileges, capturing is not available. Use the **Restart 
 | Key | Action |
 |-----|--------|
 | `F5` / `Enter` | Start capturing |
+| `Esc` | Stop capturing |
 
 ## Run command
 

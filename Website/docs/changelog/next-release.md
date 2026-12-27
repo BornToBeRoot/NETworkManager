@@ -82,6 +82,11 @@ Release date: **xx.xx.2026**
 
 - **Add profile...** also fills in the broadcast address for Wake on LAN. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
 
+**LLDP / CDP Capture**
+
+- A running capture can be stopped (`Esc`), the information received so far is shown. See [Capture](../application/lldp-cdp-capture.md#capture).
+- Before a capture session of another program is removed, you are asked.
+
 **Neighbor Table**
 
 - **Wake on LAN** in the context menu. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
@@ -242,6 +247,13 @@ Release date: **xx.xx.2026**
 - The MAC address `00:00:00:00:00:00` (e.g. of Samba servers) is no longer shown. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
 - Usernames with a space (e.g. `John Doe`) can be used for the Windows credentials. [#3839](https://github.com/BornToBeRoot/NETworkManager/pull/3839)
 
+**LLDP / CDP Capture**
+
+- VLAN, IP addresses, device and port are read correctly for more devices, and an invalid packet no longer blocks the capture. MAC addresses are shown and exported in the format of the application (e.g. `00:1A:2B:3C:4D:5E`).
+- Errors are shown right away instead of an endless progress, and "No LLDP or CDP packets received!" only after a successful capture.
+- Closing the application during a capture no longer leaves the capture session running in Windows.
+- Virtual and teamed network adapters are used, too.
+
 **Port Scanner**
 
 - **Export...** only offers **Selected** if rows are selected. Before, an empty file was written. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
@@ -311,6 +323,7 @@ Release date: **xx.xx.2026**
 
 - MahApps.Metro 3.0 (UI library). MahApps.Metro.SimpleChildWindow is no longer needed, the dialogs are part of MahApps.Metro now. Custom themes in the format of MahApps.Metro 2 still work.
 - The libraries of the application are merged into `NETworkManager.Core` (logic) and `NETworkManager.UI` (controls, converters, validators, themes): fewer files in the `lib` folder.
+- LLDP / CDP Capture no longer uses the PowerShell module PSDiscoveryProtocol.
 - Code cleanup & refactoring
 - Language files updated via [#transifex](https://github.com/BornToBeRoot/NETworkManager/pulls?q=author%3Aapp%2Ftransifex-integration)
 - Dependencies updated via [#dependabot](https://github.com/BornToBeRoot/NETworkManager/pulls?q=author%3Aapp%2Fdependabot)
