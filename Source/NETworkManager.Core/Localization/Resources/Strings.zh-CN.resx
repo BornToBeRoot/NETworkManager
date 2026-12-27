@@ -1727,15 +1727,6 @@
   <data name="MaxWindowsThreads" xml:space="preserve">
     <value>Windows 主机信息的最大并发线程数</value>
   </data>
-  <data name="PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
-  <data name="ConfigureThePathToPowerShellInTheSettingsDots" xml:space="preserve">
-    <value>在设置中配置 PowerShell 的路径…</value>
-  </data>
-  <data name="PowerShellProcessHasEnded" xml:space="preserve">
-    <value>PowerShell 进程已终止！</value>
-  </data>
   <data name="ExecutionPolicy" xml:space="preserve">
     <value>执行策略</value>
   </data>
@@ -2312,9 +2303,6 @@ URL: https://api.github.com/</value>
   <data name="ApplicationName_PortScanner" xml:space="preserve">
     <value>端口扫描器</value>
   </data>
-  <data name="ApplicationName_PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
   <data name="ApplicationName_PuTTY" xml:space="preserve">
     <value>PuTTY</value>
   </data>
@@ -2803,21 +2791,6 @@ URL: https://api.github.com/</value>
   <data name="Command" xml:space="preserve">
     <value>命令</value>
   </data>
-  <data name="ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>将主题应用到 PowerShell 控制台</value>
-  </data>
-  <data name="PowerShellConsoleColorCanBeChangedUnderSettingsGeneralApperance" xml:space="preserve">
-    <value>PowerShell控制台的颜色可以更改为“设置”&gt;“常规”&gt;“外观”下的应用程序主题</value>
-  </data>
-  <data name="HelpMessage_ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>如果启用此选项，将覆盖注册表 HKCU:\Console 下的默认 PowerShell 控制台设置，使 PowerShell 控制台窗口与应用程序主题相匹配。这是一项全局系统设置，可能会影响普通 PowerShell 窗口的外观。
-
-仅修改在 PowerShell 设置中配置的 PowerShell 控制台。同时支持 Windows PowerShell 和 PWSH（PowerShell 7 及更高版本）。
-
-点击右上角的帮助/文档按钮（最小化按钮左侧）或访问 https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance 了解更多详情。此处记录了将被调整的值。
-
-如果再次禁用此选项，将不再修改这些值。但是，不会恢复原始值。</value>
-  </data>
   <data name="InputCannotEndWithSemicolon" xml:space="preserve">
     <value>输入不能以“;”结束！</value>
   </data>
@@ -2883,9 +2856,6 @@ URL: https://api.github.com/</value>
   </data>
   <data name="ResolveIPAddressForThisHost" xml:space="preserve">
     <value>解析该主机的 IP 地址（首选 IPv4）</value>
-  </data>
-  <data name="NoValidPowerShellPath" xml:space="preserve">
-    <value>PowerShell 的有效路径应以“pwsh.exe”或“powershell.exe”结尾！</value>
   </data>
   <data name="NoValidPuTTYPath" xml:space="preserve">
     <value>PuTTY 的有效路径应以“PuTTY.exe”结尾！</value>
@@ -5895,41 +5865,119 @@ URL：http://ip-api.com/</value>
     <value>魔术包已发送到 {0} ({1})。</value>
   </data>
   <data name="EnterValidScreenSize" xml:space="preserve">
-    <value>Enter a valid size (200 - 8192)!</value>
+    <value>请输入有效的大小（200 - 8192）！</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_UnknownX" xml:space="preserve">
-    <value>Unknown disconnect reason (code {0}).</value>
+    <value>未知的断开连接原因（代码 {0}）。</value>
   </data>
   <data name="NoOpenConnections" xml:space="preserve">
-    <value>No open connections</value>
+    <value>没有打开的连接</value>
   </data>
   <data name="ConnectAsDots" xml:space="preserve">
-    <value>Connect as...</value>
+    <value>连接身份...</value>
   </data>
   <data name="HelpMessage_RemoteDesktopAdjustScreenAutomatically" xml:space="preserve">
-    <value>The screen size of the session follows the size of the view, e.g. when the window is resized.
+    <value>会话的屏幕大小会随视图大小而变化，例如调整窗口大小时。
 
-With "Use the current view size as the screen size", the size is only set when connecting.</value>
+使用“使用当前视图大小作为屏幕大小”时，仅在连接时设置大小。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_NLARequired" xml:space="preserve">
-    <value>The remote computer requires Network Level Authentication (NLA). Enable "Credential Security Support Provider" (CredSSP) in the profile, group or settings.</value>
+    <value>远程计算机要求 Network Level Authentication (NLA)。请在配置文件、组或设置中启用“凭据安全支持提供程序”(CredSSP)。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ConnectionDenied" xml:space="preserve">
-    <value>The server denied the connection.</value>
+    <value>服务器拒绝了连接。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_IdleTimeout" xml:space="preserve">
-    <value>The session was ended because the idle time limit was reached.</value>
+    <value>由于已达到空闲时间限制，会话已结束。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_InsufficientPrivileges" xml:space="preserve">
-    <value>The user is not allowed to log on through Remote Desktop.</value>
+    <value>不允许该用户通过远程桌面登录。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LicenseErrorX" xml:space="preserve">
-    <value>The connection was refused because of a problem with the Remote Desktop licenses (code {0}).</value>
+    <value>由于远程桌面许可证出现问题，连接被拒绝（代码 {0}）。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LogonTimeout" xml:space="preserve">
-    <value>The session was ended because the logon time limit was reached.</value>
+    <value>由于已达到登录时间限制，会话已结束。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ReplacedByOtherConnection" xml:space="preserve">
-    <value>The session was taken over by another connection.</value>
+    <value>会话已被另一个连接接管。</value>
+  </data>
+  <data name="Terminal" xml:space="preserve">
+    <value>终端</value>
+  </data>
+  <data name="ApplicationName_Terminal" xml:space="preserve">
+    <value>终端</value>
+  </data>
+  <data name="AddConsoleInTheSettingsDots" xml:space="preserve">
+    <value>未找到控制台。请在设置中添加控制台...</value>
+  </data>
+  <data name="ConsoleProcessHasEnded" xml:space="preserve">
+    <value>控制台进程已终止！</value>
+  </data>
+  <data name="ApplyThemeToConsoles" xml:space="preserve">
+    <value>将主题应用到控制台</value>
+  </data>
+  <data name="ConsoleColorCanBeChangedUnderSettingsAppearance" xml:space="preserve">
+    <value>可以在“设置”&gt;“外观”下将控制台的颜色更改为应用程序主题</value>
+  </data>
+  <data name="HelpMessage_ApplyThemeToConsoles" xml:space="preserve">
+    <value>如果启用此选项，将覆盖注册表 HKCU:\Console 下的默认控制台设置（例如 PowerShell、Command Prompt、WSL），使其与应用程序主题相匹配。这是一项全局系统设置，可能会影响普通控制台窗口的外观。
+
+仅修改在终端设置中配置的控制台。
+
+点击右上角的帮助/文档按钮（最小化按钮左侧）或访问 https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance 了解更多详情。此处记录了将被调整的值。
+
+如果再次禁用此选项，将不再修改这些值。但是，不会恢复原始值。</value>
+  </data>
+  <data name="NoValidConsolePath" xml:space="preserve">
+    <value>路径必须以“pwsh.exe”、“powershell.exe”、“wsl.exe”或“cmd.exe”结尾！</value>
+  </data>
+  <data name="PowerShell" xml:space="preserve">
+    <value>PowerShell</value>
+  </data>
+  <data name="ConsoleWindowNotFoundMessage" xml:space="preserve">
+    <value>未找到控制台的窗口。请检查控制台是否在应用程序外部启动。</value>
+  </data>
+  <data name="ConsoleXIsNotConfiguredMessage" xml:space="preserve">
+    <value>控制台“{0}”未配置。请在设置中添加，或在配置文件或组中选择其他控制台。</value>
+  </data>
+  <data name="Console" xml:space="preserve">
+    <value>控制台</value>
+  </data>
+  <data name="Consoles" xml:space="preserve">
+    <value>控制台</value>
+  </data>
+  <data name="NotConfigured" xml:space="preserve">
+    <value>（未配置）</value>
+  </data>
+  <data name="AddConsole" xml:space="preserve">
+    <value>添加控制台</value>
+  </data>
+  <data name="EditConsole" xml:space="preserve">
+    <value>编辑控制台</value>
+  </data>
+  <data name="DeleteConsole" xml:space="preserve">
+    <value>删除控制台</value>
+  </data>
+  <data name="DeleteConsoles" xml:space="preserve">
+    <value>删除控制台</value>
+  </data>
+  <data name="DeleteConsoleMessage" xml:space="preserve">
+    <value>所选控制台将被永久删除。</value>
+  </data>
+  <data name="DeleteConsolesMessage" xml:space="preserve">
+    <value>所选控制台将被永久删除。</value>
+  </data>
+  <data name="DetectConsoles" xml:space="preserve">
+    <value>检测</value>
+  </data>
+  <data name="HelpMessage_DetectConsoles" xml:space="preserve">
+    <value>添加列表中缺少的已安装控制台（PowerShell、Windows PowerShell、Command Prompt、WSL）。</value>
+  </data>
+  <data name="HelpMessage_PowerShellSettings" xml:space="preserve">
+    <value>仅用于 PowerShell 和 Windows PowerShell。其他控制台的参数在列表中设置。</value>
+  </data>
+  <data name="NoMissingConsolesFound" xml:space="preserve">
+    <value>所有已安装的控制台均已在列表中。</value>
   </data>
 </root>
