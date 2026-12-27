@@ -223,12 +223,7 @@ public class TerminalHostViewModel : ProfileHostViewModelBase
         }
         catch (Exception ex)
         {
-            ConfigurationManager.OnDialogOpen();
-
-            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, ex.Message,
-                ChildWindowIcon.Error);
-
-            ConfigurationManager.OnDialogClose();
+            await ShowError(ex.Message);
         }
     }
 
@@ -268,8 +263,23 @@ public class TerminalHostViewModel : ProfileHostViewModelBase
             Log.Warn("No console found. Install PowerShell or add a console in the settings.");
     }
 
+    private static async Task ShowError(string message)
+    {
+        ConfigurationManager.OnDialogOpen();
+
+        await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, message,
+            ChildWindowIcon.Error);
+
+        ConfigurationManager.OnDialogClose();
+    }
+
     private Task Connect(string host = null, ConsoleInfo console = null)
     {
+        // A host needs PowerShell, never start a local console instead
+        if (!string.IsNullOrEmpty(host) &&
+            ConsoleManager.GetDefault(SettingsManager.Current.Terminal_Consoles, true) == null)
+            return ShowError(string.Format(Strings.ConsoleXIsNotConfiguredMessage, "PowerShell"));
+
         var childWindow = new TerminalConnectChildWindow();
 
         var childWindowViewModel = new TerminalConnectViewModel(instance =>
@@ -321,16 +331,16 @@ public class TerminalHostViewModel : ProfileHostViewModelBase
     /// <param name="profileInfo">Profile to connect to.</param>
     public void ConnectProfile(ProfileInfo profileInfo)
     {
-        Connect(TerminalProfile.CreateSessionInfo(profileInfo), profileInfo.Name);
+        Connect(TerminalProfile.CreateSessionInfo(profileInfo), profileInfo);
     }
 
-    private void Connect(TerminalSessionInfo sessionInfo, string header = null)
+    private void Connect(TerminalSessionInfo sessionInfo, ProfileInfo profileInfo = null)
     {
         var tabId = Guid.NewGuid();
 
         TabItems.Add(new DragablzTabItem(
-            header ?? (sessionInfo.EnableRemoteConsole ? sessionInfo.Host : sessionInfo.ConsoleName),
-            new TerminalControl(tabId, sessionInfo), tabId));
+            profileInfo?.Name ?? (sessionInfo.EnableRemoteConsole ? sessionInfo.Host : sessionInfo.ConsoleName),
+            new TerminalControl(tabId, sessionInfo, profileInfo), tabId));
 
         // Select the added tab
         SelectedTabIndex = TabItems.Count - 1;

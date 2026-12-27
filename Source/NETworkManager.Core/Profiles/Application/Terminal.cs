@@ -21,8 +21,7 @@ public static class Terminal
         var isPowerShell = console is { IsPowerShell: true };
         var enableRemoteConsole = isPowerShell && profile.Terminal_EnableRemoteConsole;
 
-        // Another console than the one of the group doesn't know its arguments (e.g. WSL and "-NoProfile")
-        var useGroupCommandLine = isPowerShell || (group.Terminal_OverrideConsole && !profile.Terminal_OverrideConsole);
+        var useGroupCommandLine = IsCommandLineOfGroupSupported(group, console, settings.Terminal_Consoles);
 
         return new TerminalSessionInfo
         {
@@ -52,6 +51,30 @@ public static class Terminal
                     ? group.Terminal_ExecutionPolicy
                     : settings.Terminal_ExecutionPolicy
         };
+    }
+
+    /// <summary>
+    ///     Checks if the additional command line of a group is for the console of the session: another console doesn't
+    ///     know it (e.g. PowerShell and "-d Ubuntu", or WSL and "-NoProfile").
+    /// </summary>
+    /// <param name="group">Group of the profile.</param>
+    /// <param name="console">Console of the session, <c>null</c> if it isn't configured.</param>
+    /// <param name="consoles">Consoles of the settings.</param>
+    /// <returns><c>true</c> if the additional command line of the group can be used.</returns>
+    public static bool IsCommandLineOfGroupSupported(GroupInfo group, ConsoleInfo console,
+        IReadOnlyCollection<ConsoleInfo> consoles)
+    {
+        if (console == null)
+            return false;
+
+        // Without an own console, it is for PowerShell like the one of the settings
+        if (!group.Terminal_OverrideConsole)
+            return console.IsPowerShell;
+
+        var groupConsole = ConsoleManager.Find(consoles, group.Terminal_ConsoleId, group.Terminal_ConsoleName);
+
+        return groupConsole != null &&
+               (groupConsole.Id == console.Id || (groupConsole.IsPowerShell && console.IsPowerShell));
     }
 
     /// <summary>

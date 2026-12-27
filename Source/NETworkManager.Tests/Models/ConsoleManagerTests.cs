@@ -116,6 +116,24 @@ public class ConsoleManagerTests
     }
 
     [Fact]
+    public void GetsTheEditedConsole()
+    {
+        var consoles = All;
+        var wsl = consoles[3];
+        var edited = new ConsoleInfo(wsl.Id, "Ubuntu", @"D:\wsl.exe", "~ -d Ubuntu");
+        consoles[3] = edited;
+
+        Assert.Same(edited, ConsoleManager.GetCurrent(consoles, wsl));
+
+        // Deleted, or changed to PowerShell
+        consoles.RemoveAt(3);
+        Assert.Same(wsl, ConsoleManager.GetCurrent(consoles, wsl));
+
+        consoles.Add(new ConsoleInfo(wsl.Id, "WSL", @"C:\pwsh.exe"));
+        Assert.Same(wsl, ConsoleManager.GetCurrent(consoles, wsl));
+    }
+
+    [Fact]
     public void FindsByIdThenByName()
     {
         var consoles = All;

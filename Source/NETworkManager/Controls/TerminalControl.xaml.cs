@@ -12,9 +12,11 @@ using log4net;
 using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models.Terminal;
+using NETworkManager.Profiles;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
 using NETworkManager.Utilities.WPF;
+using TerminalProfile = NETworkManager.Profiles.Application.Terminal;
 
 namespace NETworkManager.Controls;
 
@@ -50,7 +52,8 @@ public partial class TerminalControl : UserControlBase, IDragablzTabItem, IEmbed
     private bool _closed;
 
     private readonly Guid _tabId;
-    private readonly TerminalSessionInfo _sessionInfo;
+    private readonly ProfileInfo _profile;
+    private TerminalSessionInfo _sessionInfo;
 
     private Process _process;
     private IntPtr _appWin;
@@ -125,10 +128,11 @@ public partial class TerminalControl : UserControlBase, IDragablzTabItem, IEmbed
 
     #region Constructor, load
 
-    public TerminalControl(Guid tabId, TerminalSessionInfo sessionInfo)
+    public TerminalControl(Guid tabId, TerminalSessionInfo sessionInfo, ProfileInfo profile = null)
     {
         _tabId = tabId;
         _sessionInfo = sessionInfo;
+        _profile = profile;
 
         InitializeComponent();
         DataContext = this;
@@ -181,6 +185,8 @@ public partial class TerminalControl : UserControlBase, IDragablzTabItem, IEmbed
     {
         if (_closed || IsConnecting || IsConnected)
             return;
+
+        UpdateConsole();
 
         // The console of the profile or group doesn't exist in the settings (never start another one instead)
         if (_sessionInfo.Console == null)
@@ -272,6 +278,32 @@ public partial class TerminalControl : UserControlBase, IDragablzTabItem, IEmbed
             EndProcess();
             SetDisconnected(ex.Message, StatusLevel.Error);
         }
+    }
+
+    /// <summary>
+    ///     Applies changes since the last connect, so a reconnect works after the user fixed the console.
+    /// </summary>
+    private void UpdateConsole()
+    {
+        if (_sessionInfo.Console != null)
+        {
+            // Edited in the settings, e.g. another path
+            _sessionInfo.Console =
+                ConsoleManager.GetCurrent(SettingsManager.Current.Terminal_Consoles, _sessionInfo.Console);
+            _sessionInfo.ConsoleName = _sessionInfo.Console.Name;
+        }
+        else
+        {
+            // Added in the settings, or another one selected in the profile or group. The other values of the session
+            // depend on the console.
+            var profile = ProfileManager.GetCurrentProfile(_profile);
+
+            // Not if the group was deleted or another profile file is loaded
+            if (profile != null && ProfileManager.FindGroup(profile) != null)
+                _sessionInfo = TerminalProfile.CreateSessionInfo(profile);
+        }
+
+        OnPropertyChanged(nameof(SessionName));
     }
 
     /// <summary>

@@ -31,8 +31,7 @@ public class TerminalConnectViewModel : ViewModelBase
         LoadSettings();
 
         // A host needs PowerShell, also if another console is the default
-        Console = console ?? ConsoleManager.GetDefault(Consoles, !string.IsNullOrEmpty(host)) ??
-            ConsoleManager.GetDefault(Consoles);
+        Console = console ?? ConsoleManager.GetDefault(Consoles, !string.IsNullOrEmpty(host));
     }
 
     public ICommand ConnectCommand { get; }

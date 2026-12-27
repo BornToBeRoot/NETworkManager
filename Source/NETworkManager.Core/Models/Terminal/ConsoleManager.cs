@@ -239,6 +239,18 @@ public static class ConsoleManager
     }
 
     /// <summary>
+    ///     Gets the current version of a console: it is replaced by a new object with the same ID when it is edited.
+    /// </summary>
+    /// <returns>
+    ///     Current console. The console itself if it was deleted, or changed from or to PowerShell (the arguments of the
+    ///     session don't fit anymore).
+    /// </returns>
+    public static ConsoleInfo GetCurrent(IReadOnlyCollection<ConsoleInfo> consoles, ConsoleInfo console)
+    {
+        return consoles.FirstOrDefault(x => x.Id == console.Id && x.IsPowerShell == console.IsPowerShell) ?? console;
+    }
+
+    /// <summary>
     ///     Gets the consoles that can be selected in a profile or group and the selected one. A console that isn't
     ///     configured on this computer is added without a path, so it isn't lost when the profile is saved.
     /// </summary>

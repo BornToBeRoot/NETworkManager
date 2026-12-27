@@ -75,6 +75,37 @@ public class TerminalSessionInfoTests
             TerminalProfile.GetConsole(Profile(), Group(ConsoleManager.WslId, command: true), Consoles).Console.Id);
     }
 
+    public static TheoryData<Guid?, Guid, bool> GroupCommandLines => new()
+    {
+        // Same console, also if the profile selects it itself
+        { ConsoleManager.WslId, ConsoleManager.WslId, true },
+        // Remote console or command of the profile, or its own console
+        { ConsoleManager.WslId, ConsoleManager.PowerShellId, false },
+        { ConsoleManager.WslId, ConsoleManager.CommandPromptId, false },
+        { ConsoleManager.PowerShellId, ConsoleManager.WslId, false },
+        // PowerShell and Windows PowerShell have the same arguments
+        { ConsoleManager.PowerShellId, ConsoleManager.WindowsPowerShellId, true },
+        // Group without an own console
+        { null, ConsoleManager.PowerShellId, true },
+        { null, ConsoleManager.WslId, false },
+        // Console of the group isn't configured
+        { new Guid("6f1c5a0e-3b0d-4a53-9a57-0d1c8f0e7aff"), ConsoleManager.PowerShellId, false }
+    };
+
+    [Theory]
+    [MemberData(nameof(GroupCommandLines))]
+    public void TheCommandLineOfAGroupIsOnlyUsedForItsConsole(Guid? groupConsole, Guid console, bool expected)
+    {
+        Assert.Equal(expected, TerminalProfile.IsCommandLineOfGroupSupported(Group(groupConsole),
+            ConsoleManager.Find(Consoles, console, null), Consoles));
+    }
+
+    [Fact]
+    public void TheCommandLineOfAGroupIsNotUsedWithoutAConsole()
+    {
+        Assert.False(TerminalProfile.IsCommandLineOfGroupSupported(Group(ConsoleManager.WslId), null, Consoles));
+    }
+
     [Fact]
     public void CopiesKeepTheConsole()
     {
