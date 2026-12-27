@@ -27,8 +27,8 @@ Release date: **xx.xx.2026**
 
 **Terminal** (previously **PowerShell**)
 
-- **PowerShell** is now named **Terminal**. Settings, profiles and groups are converted automatically, but previous versions can't read the converted settings and lose the PowerShell options of the profiles: update all devices that share settings or profile files. The names in the files changed from `PowerShell_*` to `Terminal_*` (and `Appearance_PowerShellModifyGlobalProfile` to `Appearance_TerminalModifyGlobalProfile`), `Terminal_Consoles` replaces `PowerShell_ApplicationFilePath`. [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360)
-- Quotes in a command no longer have to be escaped: change commands with `\"` to `"`. [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360)
+- **PowerShell** is now named **Terminal**. Settings, profiles and groups are converted automatically, but previous versions can't read the converted settings and lose the PowerShell options of the profiles: update all devices that share settings or profile files. The names in the files changed from `PowerShell_*` to `Terminal_*` (and `Appearance_PowerShellModifyGlobalProfile` to `Appearance_TerminalModifyGlobalProfile`), `Terminal_Consoles` replaces `PowerShell_ApplicationFilePath`. [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360) [#3840](https://github.com/BornToBeRoot/NETworkManager/pull/3840)
+- Quotes in a command no longer have to be escaped: change commands with `\"` to `"`. [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360) [#3840](https://github.com/BornToBeRoot/NETworkManager/pull/3840)
 
 ## What's new?
 
@@ -46,8 +46,8 @@ Release date: **xx.xx.2026**
 
 **Terminal** (previously **PowerShell**)
 
-- Several consoles can be used: PowerShell, Windows PowerShell, Command Prompt and WSL. The installed ones are added automatically, others (e.g. a specific WSL distribution) in the settings, where you can also set the default. Select a console in the connect dialog, a profile or a group. See [Consoles](../application/terminal.md#consoles). [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360)
-- Run command: `terminal wsl` starts a local console, `ps server-01 "Windows PowerShell"` connects with another PowerShell. See [Run command](../application/terminal.md#run-command). [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360)
+- Several consoles can be used: PowerShell, Windows PowerShell, Command Prompt and WSL. The installed ones are added automatically, others (e.g. a specific WSL distribution) in the settings, where you can also set the default. Select a console in the connect dialog, a profile or a group. See [Consoles](../application/terminal.md#consoles). [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360) [#3840](https://github.com/BornToBeRoot/NETworkManager/pull/3840)
+- Run command: `terminal wsl` starts a local console, `ps server-01 "Windows PowerShell"` connects with another PowerShell. See [Run command](../application/terminal.md#run-command). [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360) [#3840](https://github.com/BornToBeRoot/NETworkManager/pull/3840)
 
 **Wake on LAN**
 
@@ -110,8 +110,8 @@ Release date: **xx.xx.2026**
 
 **Terminal** (previously **PowerShell**)
 
-- The tab shows the state of the session and why it ended or could not be started, with **Cancel** and **Reconnect**. **Disconnect** is available in the context menu of the tab. [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360)
-- [Apply theme to consoles](../settings/appearance.md#apply-theme-to-consoles) also changes the colors of the Command Prompt and WSL. [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360)
+- The tab shows the state of the session and why it ended or could not be started, with **Cancel** and **Reconnect**. **Disconnect** is available in the context menu of the tab. [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360) [#3840](https://github.com/BornToBeRoot/NETworkManager/pull/3840)
+- [Apply theme to consoles](../settings/appearance.md#apply-theme-to-consoles) also changes the colors of the Command Prompt and WSL. [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360) [#3840](https://github.com/BornToBeRoot/NETworkManager/pull/3840)
 
 **Wake on LAN**
 
@@ -280,11 +280,11 @@ Release date: **xx.xx.2026**
 
 **Terminal** (previously **PowerShell**)
 
-- Fixed a crash if PowerShell 7 is not installed. [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360)
-- Closing a tab, also while it is connecting, ends all programs of the console, but not windows opened from it (e.g. an editor). [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360)
-- PowerShell from the Microsoft Store is still found after it was updated. [#3223](https://github.com/BornToBeRoot/NETworkManager/issues/3223)
-- **Connect external** shows an error instead of crashing if the console can't be started, and consoles start in the user folder instead of the folder of the application. [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360)
-- The console no longer takes the focus while you type somewhere else, or from another session if the tabs are split. [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360)
+- Fixed a crash if PowerShell 7 is not installed. [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360) [#3840](https://github.com/BornToBeRoot/NETworkManager/pull/3840)
+- Closing a tab, also while it is connecting, ends all programs of the console, but not windows opened from it (e.g. an editor). [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360) [#3840](https://github.com/BornToBeRoot/NETworkManager/pull/3840)
+- PowerShell from the Microsoft Store is still found after it was updated. [#3223](https://github.com/BornToBeRoot/NETworkManager/issues/3223) [#3840](https://github.com/BornToBeRoot/NETworkManager/pull/3840)
+- **Connect external** shows an error instead of crashing if the console can't be started, and consoles start in the user folder instead of the folder of the application. [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360) [#3840](https://github.com/BornToBeRoot/NETworkManager/pull/3840)
+- The console no longer takes the focus while you type somewhere else, or from another session if the tabs are split. [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360) [#3840](https://github.com/BornToBeRoot/NETworkManager/pull/3840)
 
 **Wake on LAN**
 
