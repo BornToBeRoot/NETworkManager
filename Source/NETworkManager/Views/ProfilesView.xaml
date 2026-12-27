@@ -451,9 +451,9 @@
                                                 Binding="{Binding (profiles:ProfileInfo.RemoteDesktop_Enabled)}"
                                                 SortMemberPath="RemoteDesktop_Enabled" MinWidth="80" Width="Auto" />
                         <DataGridCheckBoxColumn ElementStyle="{StaticResource MahApps.Styles.CheckBox.DataGrid}"
-                                                Header="{x:Static localization:Strings.PowerShell}"
-                                                Binding="{Binding (profiles:ProfileInfo.PowerShell_Enabled)}"
-                                                SortMemberPath="PowerShell_Enabled" MinWidth="80" Width="Auto" />
+                                                Header="{x:Static localization:Strings.Terminal}"
+                                                Binding="{Binding (profiles:ProfileInfo.Terminal_Enabled)}"
+                                                SortMemberPath="Terminal_Enabled" MinWidth="80" Width="Auto" />
                         <DataGridCheckBoxColumn ElementStyle="{StaticResource MahApps.Styles.CheckBox.DataGrid}"
                                                 Header="{x:Static localization:Strings.PuTTY}"
                                                 Binding="{Binding (profiles:ProfileInfo.PuTTY_Enabled)}"

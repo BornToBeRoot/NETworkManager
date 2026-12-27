@@ -1,4 +1,4 @@
-﻿namespace NETworkManager.Models.PowerShell;
+﻿namespace NETworkManager.Models.Terminal;
 
 /// <summary>
 ///     Represents the execution policy for the current PowerShell session.

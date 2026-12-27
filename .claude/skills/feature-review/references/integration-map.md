@@ -36,8 +36,8 @@ sort the hits into the categories below. Some names differ between places (e.g. 
 ## Tool shapes
 
 - **Host view with tabs + profiles** (`<Tool>HostView` + `<Tool>HostViewModel`, Dragablz tabs, profile panel):
-  DNS Lookup, IP Geolocation, IP Scanner, Lookup, Ping Monitor, Port Scanner, PowerShell, PuTTY, RDAP,
-  Remote Desktop, SNMP, SNTP Lookup, Subnet Calculator, TigerVNC, Traceroute, Web Console, Whois.
+  DNS Lookup, IP Geolocation, IP Scanner, Lookup, Ping Monitor, Port Scanner, PuTTY, RDAP,
+  Remote Desktop, SNMP, SNTP Lookup, Subnet Calculator, Terminal, TigerVNC, Traceroute, Web Console, Whois.
   Compare tab handling, profile context menu ("extra items"), tab title, "open in other tool".
 - **Single view** (`<Tool>View` only): Dashboard, Network Interface (with profiles), WiFi, Hosts File Editor,
   Firewall, LLDP / CDP Capture, mDNS Discovery, Wake on LAN (with profiles), Bit Calculator, Connections, Listeners,
@@ -52,7 +52,7 @@ Review one unit at a time. Tools:
 - **Network**: Dashboard (+ widgets: Network Connection, Latency, Speed Test, WiFi, IP Geolocation, DNS Resolver; see
   [dashboard.md](dashboard.md)), Network Interface, WiFi, IP Scanner, Port Scanner, Ping Monitor, Traceroute, DNS Lookup,
   LLDP / CDP Capture, mDNS Discovery, Wake on LAN, SNMP, SNTP Lookup
-- **Remote access**: Remote Desktop, PowerShell, PuTTY, TigerVNC, Web Console
+- **Remote access**: Remote Desktop, Terminal, PuTTY, TigerVNC, Web Console
 - **System**: Hosts File Editor, Firewall, Connections, Listeners, Neighbor Table
 - **Lookup / calculators**: Whois, RDAP, IP Geolocation, Lookup (OUI/port), Subnet Calculator, Bit Calculator
 

@@ -96,7 +96,7 @@ Glow of the accent color in the top left corner of the windows with a frame (mai
 
 Makes the main window, the windows of dragged-out tabs, the status window and the notifications transparent, so you
 can see what is behind them (e.g. to compare values with another window). The whole window becomes transparent,
-including the embedded tools (Remote Desktop, PuTTY, PowerShell, TigerVNC, Web Console). Popups (e.g. context menus,
+including the embedded tools (Remote Desktop, PuTTY, Terminal, TigerVNC, Web Console). Popups (e.g. context menus,
 drop-down lists, tooltips) stay opaque. Changes are applied immediately.
 
 **Type:** `Boolean`
@@ -170,24 +170,25 @@ This setting can be controlled by administrators using a system-wide policy. See
 
 </details>
 
-### Apply theme to PowerShell console
+### Apply theme to consoles
 
-Apply the current application theme to the PowerShell console global profile(s).
+Apply the current application theme to the global profiles of the consoles.
 
 **Type:** `Boolean`
 
 **Default:** `Disabled`
 
-If enabled, the PowerShell console global profile(s) are modified in the registry under `Computer\HKEY_CURRENT_USER\Console` (`HKCU:\Console`). This adjusts the background of the console and some other settings so that the console window integrates better with the NETworkManager application.
+If enabled, the global profiles of the consoles are modified in the registry under `Computer\HKEY_CURRENT_USER\Console` (`HKCU:\Console`). This adjusts the background of the console and some other settings so that the console window integrates better with the NETworkManager application.
 
-The profiles are changed for the PowerShell consoles configured in the PowerShell tools. Both Windows PowerShell and PowerShell 7 and later are supported.
+The profiles are changed for all [consoles](../application/terminal.md#consoles) configured in the Terminal settings (PowerShell, Windows PowerShell, Command Prompt and WSL).
 
 Example paths under `HKCU:\Console`:
 
-| PowerShell path                                             | Registry profile path                                         |
+| Path of the console                                         | Registry profile path                                         |
 | ----------------------------------------------------------- | ------------------------------------------------------------- |
 | `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe` | `%SystemRoot%_System32_WindowsPowerShell_v1.0_powershell.exe` |
 | `C:\Program Files\PowerShell\7\pwsh.exe`                    | `C:_Program Files_PowerShell_7_pwsh.exe`                      |
+| `C:\Windows\System32\cmd.exe`                               | `%SystemRoot%_System32_cmd.exe`                               |
 
 The following registry keys are created, modified or deleted in the registry profile path:
 
@@ -203,7 +204,7 @@ The following registry keys are created, modified or deleted in the registry pro
 | `REG_SZ`    | `Add/Modify` | `FaceName`          | `Consolas`                          | `String`    |
 | `REG_DWORD` | `Delete`     | `ScreenColors`      |                                     |             |
 
-If disabled, the Powershell console global profile(s) are no longer modified. But the original values are not restored.
+If disabled, the global profiles of the consoles are no longer modified. But the original values are not restored.
 
 :::note
 

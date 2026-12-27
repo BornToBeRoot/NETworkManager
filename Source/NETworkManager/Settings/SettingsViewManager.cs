@@ -64,7 +64,7 @@ public static class SettingsViewManager
             SettingsGroup.Application),
         new(SettingsName.RemoteDesktop, ApplicationIconManager.GetIcon(ApplicationName.RemoteDesktop),
             SettingsGroup.Application),
-        new(SettingsName.PowerShell, ApplicationIconManager.GetIcon(ApplicationName.PowerShell),
+        new(SettingsName.Terminal, ApplicationIconManager.GetIcon(ApplicationName.Terminal),
             SettingsGroup.Application),
         new(SettingsName.PuTTY, ApplicationIconManager.GetIcon(ApplicationName.PuTTY),
             SettingsGroup.Application),

@@ -17,18 +17,28 @@ public static class ApplicationHelper
     /// <returns>The full path to the application if found, otherwise `null`.</returns>
     public static string Find(string fileName)
     {
-        var path = Environment.GetEnvironmentVariable("PATH");
+        return Find(fileName, Environment.GetEnvironmentVariable("PATH"));
+    }
 
+    /// <summary>
+    /// Find an application in the folders of a PATH variable. Relative folders (also empty entries) are ignored: they
+    /// depend on the current folder, from which no application should be started.
+    /// </summary>
+    /// <param name="fileName">The name of the application to find (like `notepad` or `notepad.exe`).</param>
+    /// <param name="path">Folders separated by `;`, which can be in quotes.</param>
+    /// <returns>The full path to the application if found, otherwise `null`.</returns>
+    public static string Find(string fileName, string path)
+    {
         if (path == null)
             return null;
 
-        var directories = path.Split(';');
-
-        if (!fileName.EndsWith(".exe"))
+        if (!fileName.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
             fileName += ".exe";
 
-        return directories
-            .Select(dir => Path.Combine(dir, fileName))
+        return path.Split(';')
+            .Select(x => x.Trim().Trim('"'))
+            .Where(Path.IsPathFullyQualified)
+            .Select(x => Path.Combine(x, fileName))
             .FirstOrDefault(File.Exists);
     }
 }

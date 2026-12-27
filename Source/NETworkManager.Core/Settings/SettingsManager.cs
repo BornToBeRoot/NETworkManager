@@ -1,6 +1,7 @@
 ﻿using log4net;
 using NETworkManager.Models;
 using NETworkManager.Models.Network;
+using NETworkManager.Models.Terminal;
 using NETworkManager.Utilities;
 using System;
 using System.Collections.Generic;
@@ -275,6 +276,7 @@ public static class SettingsManager
         settings.DNSLookup_DNSServers = [.. DNSServer.GetDefaultList()];
         settings.SNMP_OidProfiles = [.. SNMPOIDProfile.GetDefaultList()];
         settings.SNTPLookup_SNTPServers = [.. SNTPServer.GetDefaultList()];
+        settings.Terminal_Consoles = [.. ConsoleManager.CreateInitialList(ConsoleManager.Detect())];
     }
 
     /// <summary>
@@ -531,6 +533,9 @@ public static class SettingsManager
     /// <exception cref="JsonException">The content is not valid or has no valid version (treated as damaged).</exception>
     public static SettingsInfo Deserialize(string jsonString)
     {
+        // TODO (2028): Remove with PowerShellRename (files of a version up to 2026.12.18.1)
+        jsonString = PowerShellRename.UpgradeJson(jsonString);
+
         var settings = JsonSerializer.Deserialize<SettingsInfo>(jsonString, JsonOptions) ??
                        throw new JsonException("The settings file contains no settings (null).");
 
@@ -972,6 +977,23 @@ public static class SettingsManager
             Log.Info("Welcome dialog not yet confirmed, set the default lists...");
 
             SetDefaultLists(Current);
+        }
+
+        // Terminal (PowerShell before): list of consoles instead of the path of PowerShell, which is the default now (the
+        // default lists above don't contain the path)
+        if (Current.WelcomeDialog_Show || Current.Terminal_Consoles.Count == 0)
+        {
+            Log.Info("Create the list of the consoles...");
+
+            // TODO (2028): Remove the old path with PowerShellRename (only the detected consoles)
+            var previousFilePath = ConsoleManager.ReplaceStorePath(Current.Terminal_ApplicationFilePath,
+                ConsoleManager.GetStoreAlias());
+
+            Current.Terminal_Consoles =
+            [
+                .. ConsoleManager.CreateInitialList(ConsoleManager.Detect(),
+                    File.Exists(previousFilePath) ? previousFilePath : null)
+            ];
         }
     }
     #endregion

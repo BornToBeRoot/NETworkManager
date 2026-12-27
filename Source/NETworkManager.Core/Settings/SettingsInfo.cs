@@ -4,7 +4,7 @@ using NETworkManager.Models;
 using NETworkManager.Models.Appearance;
 using NETworkManager.Models.Export;
 using NETworkManager.Models.Network;
-using NETworkManager.Models.PowerShell;
+using NETworkManager.Models.Terminal;
 using NETworkManager.Models.PuTTY;
 using NETworkManager.Models.RDAP;
 using NETworkManager.Models.RemoteDesktop;
@@ -411,7 +411,7 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = GlobalStaticConfiguration.Appearance_Animations;
 
-    public bool Appearance_PowerShellModifyGlobalProfile
+    public bool Appearance_TerminalModifyGlobalProfile
     {
         get;
         set
@@ -3724,9 +3724,9 @@ public class SettingsInfo : INotifyPropertyChanged
 
     #endregion
 
-    #region PowerShell
+    #region Terminal
 
-    public ObservableCollection<string> PowerShell_HostHistory
+    public ObservableCollection<string> Terminal_HostHistory
     {
         get;
         set
@@ -3740,7 +3740,28 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = [];
 
-    public string PowerShell_ApplicationFilePath
+    /// <summary>
+    ///     Consoles that can be selected, one of them is the default (<see cref="ConsoleInfo.IsDefault" />).
+    /// </summary>
+    public ObservableCollection<ConsoleInfo> Terminal_Consoles
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            UpdateCollectionChanged(field, value);
+            field = value;
+            OnPropertyChanged();
+        }
+    } = [];
+
+    /// <summary>
+    ///     Path of PowerShell up to version 2026.12.18.1, only read by the upgrade (<see cref="Terminal_Consoles" />).
+    /// </summary>
+    // TODO (2028): Remove with PowerShellRename (files of a version up to 2026.12.18.1)
+    public string Terminal_ApplicationFilePath
     {
         get;
         set
@@ -3753,7 +3774,7 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     }
 
-    public string PowerShell_Command
+    public string Terminal_Command
     {
         get;
         set
@@ -3764,9 +3785,9 @@ public class SettingsInfo : INotifyPropertyChanged
             field = value;
             OnPropertyChanged();
         }
-    } = GlobalStaticConfiguration.PowerShell_Command;
+    } = GlobalStaticConfiguration.Terminal_Command;
 
-    public string PowerShell_AdditionalCommandLine
+    public string Terminal_AdditionalCommandLine
     {
         get;
         set
@@ -3779,7 +3800,7 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     }
 
-    public ExecutionPolicy PowerShell_ExecutionPolicy
+    public ExecutionPolicy Terminal_ExecutionPolicy
     {
         get;
         set
@@ -3790,7 +3811,7 @@ public class SettingsInfo : INotifyPropertyChanged
             field = value;
             OnPropertyChanged();
         }
-    } = GlobalStaticConfiguration.PowerShell_ExecutionPolicy;
+    } = GlobalStaticConfiguration.Terminal_ExecutionPolicy;
 
     #endregion
 
@@ -5464,8 +5485,9 @@ public class SettingsInfo : INotifyPropertyChanged
         // Remote Desktop
         RemoteDesktop_HostHistory.CollectionChanged += CollectionChanged;
 
-        // PowerShell
-        PowerShell_HostHistory.CollectionChanged += CollectionChanged;
+        // Terminal
+        Terminal_HostHistory.CollectionChanged += CollectionChanged;
+        Terminal_Consoles.CollectionChanged += CollectionChanged;
 
         // PuTTY
         PuTTY_HostHistory.CollectionChanged += CollectionChanged;

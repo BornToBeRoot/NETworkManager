@@ -48,8 +48,8 @@ public static class DocumentationManager
         new DocumentationInfo(DocumentationIdentifier.ApplicationRemoteDesktop,
             @"docs/application/remote-desktop"),
 
-        new DocumentationInfo(DocumentationIdentifier.ApplicationPowerShell,
-            @"docs/application/powershell"),
+        new DocumentationInfo(DocumentationIdentifier.ApplicationTerminal,
+            @"docs/application/terminal"),
 
         new DocumentationInfo(DocumentationIdentifier.ApplicationPutty,
             @"docs/application/putty"),
@@ -217,7 +217,7 @@ public static class DocumentationManager
             ApplicationName.Traceroute => DocumentationIdentifier.ApplicationTraceroute,
             ApplicationName.DNSLookup => DocumentationIdentifier.ApplicationDnsLookup,
             ApplicationName.RemoteDesktop => DocumentationIdentifier.ApplicationRemoteDesktop,
-            ApplicationName.PowerShell => DocumentationIdentifier.ApplicationPowerShell,
+            ApplicationName.Terminal => DocumentationIdentifier.ApplicationTerminal,
             ApplicationName.PuTTY => DocumentationIdentifier.ApplicationPutty,
             ApplicationName.TigerVNC => DocumentationIdentifier.ApplicationTigerVNC,
             ApplicationName.WebConsole => DocumentationIdentifier.ApplicationWebConsole,
@@ -271,7 +271,7 @@ public static class DocumentationManager
             SettingsName.Traceroute => GetIdentifierByApplicationName(ApplicationName.Traceroute),
             SettingsName.DNSLookup => GetIdentifierByApplicationName(ApplicationName.DNSLookup),
             SettingsName.RemoteDesktop => GetIdentifierByApplicationName(ApplicationName.RemoteDesktop),
-            SettingsName.PowerShell => GetIdentifierByApplicationName(ApplicationName.PowerShell),
+            SettingsName.Terminal => GetIdentifierByApplicationName(ApplicationName.Terminal),
             SettingsName.PuTTY => GetIdentifierByApplicationName(ApplicationName.PuTTY),
             SettingsName.TigerVNC => GetIdentifierByApplicationName(ApplicationName.TigerVNC),
             SettingsName.WebConsole => GetIdentifierByApplicationName(ApplicationName.WebConsole),

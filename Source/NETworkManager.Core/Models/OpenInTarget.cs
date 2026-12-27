@@ -43,7 +43,7 @@ public sealed record OpenInTarget
         ApplicationName.IPScanner, ApplicationName.PortScanner, ApplicationName.PingMonitor,
         ApplicationName.Traceroute, ApplicationName.DNSLookup, ApplicationName.RDAP, ApplicationName.IPGeolocation,
         ApplicationName.SNMP,
-        ApplicationName.RemoteDesktop, ApplicationName.PowerShell, ApplicationName.PuTTY, ApplicationName.TigerVNC,
+        ApplicationName.RemoteDesktop, ApplicationName.Terminal, ApplicationName.PuTTY, ApplicationName.TigerVNC,
         ApplicationName.WebConsole
     ];
 

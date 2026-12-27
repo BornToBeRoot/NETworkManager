@@ -185,7 +185,7 @@ Select the entries to import and configure the options before clicking **Import*
 
 **Applications** (right panel)
 
-Select which applications to enable for the imported profiles. [Ping Monitor](./application/ping-monitor), [Remote Desktop](./application/remote-desktop), and [PowerShell](./application/powershell) are enabled by default.
+Select which applications to enable for the imported profiles. [Ping Monitor](./application/ping-monitor), [Remote Desktop](./application/remote-desktop), and [Terminal](./application/terminal) are enabled by default.
 
 **Options** (right panel)
 

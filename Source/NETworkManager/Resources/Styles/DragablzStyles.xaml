@@ -30,7 +30,7 @@
 
     <!--
         Parts of a tab header, used by the HeaderItemTemplate of DefaultTabablzControl and by the own tab headers of
-        Remote Desktop, PowerShell, PuTTY, TigerVNC and Web Console (host views and DragablzTabHostWindow, which only
+        Remote Desktop, Terminal, PuTTY, TigerVNC and Web Console (host views and DragablzTabHostWindow, which only
         differ in their context menu). Change the look of the tabs here.
     -->
     <!--

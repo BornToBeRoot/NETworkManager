@@ -25,6 +25,11 @@ Release date: **xx.xx.2026**
 
 - The endpoint of IPv6 servers has brackets (`[2001:db8::1]:123`), also `IPEndPoint` in the export. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 
+**Terminal** (previously **PowerShell**)
+
+- **PowerShell** is now named **Terminal**. Settings, profiles and groups are converted automatically, but previous versions can't read the converted settings and lose the PowerShell options of the profiles: update all devices that share settings or profile files. The names in the files changed from `PowerShell_*` to `Terminal_*` (and `Appearance_PowerShellModifyGlobalProfile` to `Appearance_TerminalModifyGlobalProfile`), `Terminal_Consoles` replaces `PowerShell_ApplicationFilePath`. [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360) [#3840](https://github.com/BornToBeRoot/NETworkManager/pull/3840)
+- Quotes in a command no longer have to be escaped: change commands with `\"` to `"`. [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360) [#3840](https://github.com/BornToBeRoot/NETworkManager/pull/3840)
+
 ## What's new?
 
 - New languages: Danish (`da-DK`), Finnish (`fi-FI`), Greek (`el-GR`), Indonesian (`id-ID`), Norwegian (`nb-NO`), Portuguese (Portugal) (`pt-PT`), Romanian (`ro-RO`), Slovak (`sk-SK`), Swedish (`sv-SE`), Turkish (`tr-TR`) and Vietnamese (`vi-VN`). [ba4cdd2](https://github.com/BornToBeRoot/NETworkManager/commit/ba4cdd29bae41306af667e55e242e2f25099bfd0)
@@ -38,6 +43,11 @@ Release date: **xx.xx.2026**
 - Servers can be entered directly (e.g. `10.0.0.1` or `Cloudflare; ntp.example.com:1123`), with a history, also in the run command (`sntp 10.0.0.1`), which suggests the SNTP server profiles. See [SNTP Lookup](../application/sntp-lookup.md). [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 - `[Windows NTP]` queries the time source of Windows (the configured NTP servers or a domain controller). [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 - New setting to show the times in local time instead of UTC. See [Show times in local time](../application/sntp-lookup.md#show-times-in-local-time-instead-of-utc). [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
+
+**Terminal** (previously **PowerShell**)
+
+- Several consoles can be used: PowerShell, Windows PowerShell, Command Prompt and WSL. The installed ones are added automatically, others (e.g. a specific WSL distribution) in the settings, where you can also set the default. Select a console in the connect dialog, a profile or a group. See [Consoles](../application/terminal.md#consoles). [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360) [#3840](https://github.com/BornToBeRoot/NETworkManager/pull/3840)
+- Run command: `terminal wsl` starts a local console, `ps server-01 "Windows PowerShell"` connects with another PowerShell. See [Run command](../application/terminal.md#run-command). [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360) [#3840](https://github.com/BornToBeRoot/NETworkManager/pull/3840)
 
 **Wake on LAN**
 
@@ -97,6 +107,11 @@ Release date: **xx.xx.2026**
 
 - New design of the results with the number of answers and errors, **Open in** and **Copy** for several servers. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 - A running query can be canceled (`Esc`), and errors are shown in the language of the application. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
+
+**Terminal** (previously **PowerShell**)
+
+- The tab shows the state of the session and why it ended or could not be started, with **Cancel** and **Reconnect**. **Disconnect** is available in the context menu of the tab. [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360) [#3840](https://github.com/BornToBeRoot/NETworkManager/pull/3840)
+- [Apply theme to consoles](../settings/appearance.md#apply-theme-to-consoles) also changes the colors of the Command Prompt and WSL. [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360) [#3840](https://github.com/BornToBeRoot/NETworkManager/pull/3840)
 
 **Wake on LAN**
 
@@ -262,6 +277,14 @@ Release date: **xx.xx.2026**
 - IPv6 addresses can be used in the connect dialog, **Connect as...** and the run command. [#3839](https://github.com/BornToBeRoot/NETworkManager/pull/3839)
 - If the remote computer requires Network Level Authentication (NLA), the tab shows which option to enable. [#3839](https://github.com/BornToBeRoot/NETworkManager/pull/3839)
 - The start page is shown if all sessions are in dragged-out windows. [#3839](https://github.com/BornToBeRoot/NETworkManager/pull/3839)
+
+**Terminal** (previously **PowerShell**)
+
+- Fixed a crash if PowerShell 7 is not installed. [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360) [#3840](https://github.com/BornToBeRoot/NETworkManager/pull/3840)
+- Closing a tab, also while it is connecting, ends all programs of the console, but not windows opened from it (e.g. an editor). [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360) [#3840](https://github.com/BornToBeRoot/NETworkManager/pull/3840)
+- PowerShell from the Microsoft Store is still found after it was updated. [#3223](https://github.com/BornToBeRoot/NETworkManager/issues/3223) [#3840](https://github.com/BornToBeRoot/NETworkManager/pull/3840)
+- **Connect external** shows an error instead of crashing if the console can't be started, and consoles start in the user folder instead of the folder of the application. [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360) [#3840](https://github.com/BornToBeRoot/NETworkManager/pull/3840)
+- The console no longer takes the focus while you type somewhere else, or from another session if the tabs are split. [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360) [#3840](https://github.com/BornToBeRoot/NETworkManager/pull/3840)
 
 **Wake on LAN**
 

@@ -224,18 +224,21 @@ public static class ProfileDialogManager
             RemoteDesktop_MenuAndWindowAnimation = instance.RemoteDesktop_MenuAndWindowAnimation,
             RemoteDesktop_VisualStyles = instance.RemoteDesktop_VisualStyles,
 
-            // PowerShell
-            PowerShell_Enabled = instance.PowerShell_Enabled,
-            PowerShell_EnableRemoteConsole = instance.PowerShell_EnableRemoteConsole,
-            PowerShell_InheritHost = instance.PowerShell_InheritHost,
-            PowerShell_Host =
-                instance.PowerShell_InheritHost ? instance.Host?.Trim() : instance.PowerShell_Host?.Trim(),
-            PowerShell_OverrideCommand = instance.PowerShell_OverrideCommand,
-            PowerShell_Command = instance.PowerShell_Command,
-            PowerShell_OverrideAdditionalCommandLine = instance.PowerShell_OverrideAdditionalCommandLine,
-            PowerShell_AdditionalCommandLine = instance.PowerShell_AdditionalCommandLine,
-            PowerShell_OverrideExecutionPolicy = instance.PowerShell_OverrideExecutionPolicy,
-            PowerShell_ExecutionPolicy = instance.PowerShell_ExecutionPolicy,
+            // Terminal
+            Terminal_Enabled = instance.Terminal_Enabled,
+            Terminal_EnableRemoteConsole = instance.Terminal_EnableRemoteConsole,
+            Terminal_InheritHost = instance.Terminal_InheritHost,
+            Terminal_Host =
+                instance.Terminal_InheritHost ? instance.Host?.Trim() : instance.Terminal_Host?.Trim(),
+            Terminal_OverrideConsole = instance.Terminal_OverrideConsole,
+            Terminal_ConsoleId = instance.Terminal_Console?.Id ?? Guid.Empty,
+            Terminal_ConsoleName = instance.Terminal_Console?.Name,
+            Terminal_OverrideCommand = instance.Terminal_OverrideCommand,
+            Terminal_Command = instance.Terminal_Command,
+            Terminal_OverrideAdditionalCommandLine = instance.Terminal_OverrideAdditionalCommandLine,
+            Terminal_AdditionalCommandLine = instance.Terminal_AdditionalCommandLine,
+            Terminal_OverrideExecutionPolicy = instance.Terminal_OverrideExecutionPolicy,
+            Terminal_ExecutionPolicy = instance.Terminal_ExecutionPolicy,
 
             // PuTTY
             PuTTY_Enabled = instance.PuTTY_Enabled,
@@ -495,13 +498,16 @@ public static class ProfileDialogManager
             RemoteDesktop_MenuAndWindowAnimation = instance.RemoteDesktop_MenuAndWindowAnimation,
             RemoteDesktop_VisualStyles = instance.RemoteDesktop_VisualStyles,
 
-            // PowerShell
-            PowerShell_OverrideCommand = instance.PowerShell_OverrideCommand,
-            PowerShell_Command = instance.PowerShell_Command,
-            PowerShell_OverrideAdditionalCommandLine = instance.PowerShell_OverrideAdditionalCommandLine,
-            PowerShell_AdditionalCommandLine = instance.PowerShell_AdditionalCommandLine,
-            PowerShell_OverrideExecutionPolicy = instance.PowerShell_OverrideExecutionPolicy,
-            PowerShell_ExecutionPolicy = instance.PowerShell_ExecutionPolicy,
+            // Terminal
+            Terminal_OverrideConsole = instance.Terminal_OverrideConsole,
+            Terminal_ConsoleId = instance.Terminal_Console?.Id ?? Guid.Empty,
+            Terminal_ConsoleName = instance.Terminal_Console?.Name,
+            Terminal_OverrideCommand = instance.Terminal_OverrideCommand,
+            Terminal_Command = instance.Terminal_Command,
+            Terminal_OverrideAdditionalCommandLine = instance.Terminal_OverrideAdditionalCommandLine,
+            Terminal_AdditionalCommandLine = instance.Terminal_AdditionalCommandLine,
+            Terminal_OverrideExecutionPolicy = instance.Terminal_OverrideExecutionPolicy,
+            Terminal_ExecutionPolicy = instance.Terminal_ExecutionPolicy,
 
             // PuTTY
             PuTTY_OverrideUsername = instance.PuTTY_OverrideUsername,

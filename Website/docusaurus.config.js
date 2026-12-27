@@ -62,7 +62,7 @@ const config = {
           priceCurrency: "USD",
         },
         description:
-          "A powerful open-source tool for managing networks and troubleshooting network problems. Features IP Scanner, Port Scanner, Ping Monitor, Traceroute, DNS Lookup, Remote Desktop, PowerShell, PuTTY (SSH), and more.",
+          "A powerful open-source tool for managing networks and troubleshooting network problems. Features IP Scanner, Port Scanner, Ping Monitor, Traceroute, DNS Lookup, Remote Desktop, Terminal (PowerShell, WSL), PuTTY (SSH), and more.",
         url: "https://borntoberoot.net/NETworkManager",
         downloadUrl: "https://borntoberoot.net/NETworkManager/download",
         author: {
@@ -280,6 +280,11 @@ const config = {
           {
             from: ["/docs/application/arp-table"],
             to: "/docs/application/neighbor-table",
+          },
+          // Redirect legacy PowerShell to Terminal
+          {
+            from: ["/docs/application/powershell"],
+            to: "/docs/application/terminal",
           },
           // Redirect legacy Discovery Protocol to LLDP / CDP Capture
           {

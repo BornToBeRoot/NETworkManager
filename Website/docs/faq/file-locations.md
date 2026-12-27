@@ -37,7 +37,7 @@ In addition, some files and settings, as well as the cache, are stored in the fo
 | ------------------- | -------------------------------------------------------------------- |
 | Local settings      | `%LocalAppData%\NETworkManager\LocalSettings.json`                   |
 | Log                 | `%LocalAppData%\NETworkManager\NETworkManager.log`                   |
-| PowerShell profiles | `HKCU:\Console\<PATH_OF_CONSOLE>`                                    |
+| Console profiles    | `HKCU:\Console\<PATH_OF_CONSOLE>`                                    |
 | PuTTY log           | `%LocalAppData%\NETworkManager\PuTTY_Log\*`                          |
 | PuTTY profile       | `HKCU:\Software\SimonTatham\PuTTY\Sessions\NETworkManager`           |
 | WebConsole cache    | `%LocalAppData%\NETworkManager\WebConsole_Cache\*`                   |

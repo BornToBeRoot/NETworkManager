@@ -144,7 +144,7 @@ public class ConfigurationInfo : PropertyChangedBase
         }
     }
 
-    public int PowerShellTabCount
+    public int TerminalTabCount
     {
         get;
         set
@@ -157,7 +157,7 @@ public class ConfigurationInfo : PropertyChangedBase
         }
     }
 
-    public bool IsPowerShellWindowDragging
+    public bool IsTerminalWindowDragging
     {
         get;
         set
@@ -360,6 +360,22 @@ public class ConfigurationInfo : PropertyChangedBase
             OnPropertyChanged();
         }
     } = string.Empty;
+
+    /// <summary>
+    ///     Indicates if the context menu of a tab of the Terminal is open (the console must not take the focus).
+    /// </summary>
+    public bool IsTerminalTabContextMenuOpen
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
 
     /// <summary>
     /// Indicates if a profile filter popup is open.

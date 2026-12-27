@@ -201,7 +201,7 @@ public sealed class ImportProfilesResultViewModel : ViewModelBase
             new ImportApplicationToggleItem(ProfileName.Traceroute),
             new ImportApplicationToggleItem(ProfileName.DNSLookup),
             new ImportApplicationToggleItem(ProfileName.RemoteDesktop, true),
-            new ImportApplicationToggleItem(ProfileName.PowerShell, true),
+            new ImportApplicationToggleItem(ProfileName.Terminal, true),
             new ImportApplicationToggleItem(ProfileName.PuTTY),
             new ImportApplicationToggleItem(ProfileName.TigerVNC),
             new ImportApplicationToggleItem(ProfileName.WebConsole),
@@ -240,9 +240,9 @@ public sealed class ImportProfilesResultViewModel : ViewModelBase
                 profile.RemoteDesktop_Enabled = true;
                 profile.RemoteDesktop_Host = profile.Host;
                 break;
-            case ProfileName.PowerShell:
-                profile.PowerShell_Enabled = true;
-                profile.PowerShell_Host = profile.Host;
+            case ProfileName.Terminal:
+                profile.Terminal_Enabled = true;
+                profile.Terminal_Host = profile.Host;
                 break;
             case ProfileName.PuTTY:
                 profile.PuTTY_Enabled = true;

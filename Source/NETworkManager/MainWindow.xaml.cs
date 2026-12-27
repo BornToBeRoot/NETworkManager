@@ -623,8 +623,8 @@ public sealed partial class MainWindow : INotifyPropertyChanged
                     instance.CheckIPApiIPGeolocation;
                 SettingsManager.Current.Dashboard_CheckIPApiDNSResolver = instance.CheckIPApiDNSResolver;
                 SettingsManager.Current.Traceroute_CheckIPApiIPGeolocation = instance.CheckIPApiIPGeolocation;
-                SettingsManager.Current.Appearance_PowerShellModifyGlobalProfile =
-                    instance.PowerShellModifyGlobalProfile;
+                SettingsManager.Current.Appearance_TerminalModifyGlobalProfile =
+                    instance.TerminalModifyGlobalProfile;
 
                 SettingsManager.Current.WelcomeDialog_Show = false;
 
@@ -826,7 +826,7 @@ public sealed partial class MainWindow : INotifyPropertyChanged
     private TracerouteHostView _tracerouteHostView;
     private DNSLookupHostView _dnsLookupHostView;
     private RemoteDesktopHostView _remoteDesktopHostView;
-    private PowerShellHostView _powerShellHostView;
+    private TerminalHostView _terminalHostView;
     private PuTTYHostView _puttyHostView;
     private TigerVNCHostView _tigerVNCHostView;
     private WebConsoleHostView _webConsoleHostView;
@@ -928,13 +928,16 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
                 ContentControlApplication.Content = _remoteDesktopHostView;
                 break;
-            case ApplicationName.PowerShell:
-                if (_powerShellHostView == null)
-                    _powerShellHostView = new PowerShellHostView();
+            case ApplicationName.Terminal:
+                if (_terminalHostView == null)
+                    _terminalHostView = new TerminalHostView();
                 else
-                    _powerShellHostView.OnViewVisible();
+                    _terminalHostView.OnViewVisible();
 
-                ContentControlApplication.Content = _powerShellHostView;
+                ContentControlApplication.Content = _terminalHostView;
+
+                // After the view is shown, otherwise a session of the previous tool is focused
+                FocusEmbeddedWindow();
                 break;
             case ApplicationName.PuTTY:
                 if (_puttyHostView == null)
@@ -943,6 +946,9 @@ public sealed partial class MainWindow : INotifyPropertyChanged
                     _puttyHostView.OnViewVisible();
 
                 ContentControlApplication.Content = _puttyHostView;
+
+                // After the view is shown, otherwise a session of the previous tool is focused
+                FocusEmbeddedWindow();
                 break;
             case ApplicationName.TigerVNC:
                 if (_tigerVNCHostView == null)
@@ -1125,8 +1131,8 @@ public sealed partial class MainWindow : INotifyPropertyChanged
             case ApplicationName.RemoteDesktop:
                 _remoteDesktopHostView?.OnViewHide();
                 break;
-            case ApplicationName.PowerShell:
-                _powerShellHostView?.OnViewHide();
+            case ApplicationName.Terminal:
+                _terminalHostView?.OnViewHide();
                 break;
             case ApplicationName.PuTTY:
                 _puttyHostView?.OnViewHide();
@@ -1257,7 +1263,7 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
         // Only open the application, unless the request shows a part of it (e.g. the port lookup)
         if (string.IsNullOrEmpty(request.Target) && request.Profile == null &&
-            request is not (LookupRequest or ShowTabRequest))
+            request is not (LookupRequest or ShowTabRequest or TerminalRequest))
             return;
 
         // Create a new tab / perform the action in the application (only if it is shown)
@@ -2066,8 +2072,8 @@ public sealed partial class MainWindow : INotifyPropertyChanged
         // Switch by name
         switch (SelectedApplication.Name)
         {
-            case ApplicationName.PowerShell:
-                _powerShellHostView?.FocusEmbeddedWindow();
+            case ApplicationName.Terminal:
+                _terminalHostView?.FocusEmbeddedWindow();
                 break;
             case ApplicationName.PuTTY:
                 _puttyHostView?.FocusEmbeddedWindow();

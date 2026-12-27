@@ -54,6 +54,11 @@ public enum RunCommandSuggestionKind
     Duration,
 
     /// <summary>
+    ///     Console of the Terminal (e.g. "PowerShell").
+    /// </summary>
+    Console,
+
+    /// <summary>
     ///     Command for a target typed without a command (e.g. "ping 10.0.0.1" for "10.0.0.1").
     /// </summary>
     Target,

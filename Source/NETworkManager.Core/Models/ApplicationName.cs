@@ -58,9 +58,9 @@ public enum ApplicationName
     RemoteDesktop,
 
     /// <summary>
-    ///     PowerShell application.
+    ///     Terminal application.
     /// </summary>
-    PowerShell,
+    Terminal,
 
     /// <summary>
     ///     PuTTY application.

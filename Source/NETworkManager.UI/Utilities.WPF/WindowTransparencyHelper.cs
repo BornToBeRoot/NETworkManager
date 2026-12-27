@@ -8,7 +8,7 @@ namespace NETworkManager.Utilities.WPF;
 /// <summary>
 /// Makes a whole window transparent (uniform alpha of a system layered window, applied by Windows / DWM). Unlike
 /// <see cref="Window.AllowsTransparency" /> (per-pixel transparency, rendered by WPF) it can be changed while the window
-/// is shown and keeps the embedded windows (Remote Desktop, PuTTY, PowerShell, TigerVNC, WebView2) visible - they become
+/// is shown and keeps the embedded windows (Remote Desktop, PuTTY, Terminal, TigerVNC, WebView2) visible - they become
 /// transparent too.
 /// </summary>
 /// <remarks>

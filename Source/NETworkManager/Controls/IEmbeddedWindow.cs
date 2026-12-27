@@ -1,7 +1,7 @@
 ﻿namespace NETworkManager.Controls;
 
 /// <summary>
-///     Interface for a user control that contains an embedded window like a <see cref="PowerShellControl" /> or
+///     Interface for a user control that contains an embedded window like a <see cref="TerminalControl" /> or
 ///     <see cref="PuTTYControl" />.
 /// </summary>
 public interface IEmbeddedWindow

@@ -1,4 +1,4 @@
-﻿<mah:ChildWindow x:Class="NETworkManager.Views.PowerShellConnectChildWindow"
+﻿<mah:ChildWindow x:Class="NETworkManager.Views.TerminalConnectChildWindow"
                                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                                xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
@@ -13,9 +13,8 @@
                                TitleBarCloseButtonCommand="{Binding Path=CancelCommand}"
                                Style="{StaticResource DefaultChildWindow}"                               
                                Loaded="ChildWindow_OnLoaded"
-                               mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:PowerShellConnectViewModel}">
+                               mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:TerminalConnectViewModel}">
     <mah:ChildWindow.Resources>
-        <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
     </mah:ChildWindow.Resources>
     <Grid Margin="10">
@@ -36,19 +35,24 @@
                 <ColumnDefinition Width="1*" />
                 <ColumnDefinition Width="34" />
             </Grid.ColumnDefinitions>
+            <!-- Gaps are margins of the controls: rows that only exist for PowerShell are hidden -->
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
-                <RowDefinition Height="10" />
                 <RowDefinition Height="Auto" />
-                <RowDefinition Height="10" />
                 <RowDefinition Height="Auto" />
-                <RowDefinition Height="10" />
+                <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
-            <TextBlock Grid.Column="0" Grid.Row="0" Text="{x:Static localization:Strings.RemoteConsole}" />
-            <mah:ToggleSwitch Grid.Column="2" Grid.Row="0" OffContent="" OnContent=""
-                       IsOn="{Binding EnableRemoteConsole}" />
-            <TextBlock Grid.Column="0" Grid.Row="2">
+            <TextBlock Grid.Column="0" Grid.Row="0" Text="{x:Static localization:Strings.Console}" />
+            <ComboBox Grid.Column="2" Grid.Row="0" ItemsSource="{Binding Consoles}" SelectedItem="{Binding Console}"
+                      DisplayMemberPath="Name" />
+            <TextBlock Grid.Column="0" Grid.Row="1" Text="{x:Static localization:Strings.RemoteConsole}" Margin="0,10,0,0"
+                       Visibility="{Binding IsPowerShell, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
+            <mah:ToggleSwitch Grid.Column="2" Grid.Row="1" OffContent="" OnContent="" Margin="0,10,0,0"
+                       IsOn="{Binding EnableRemoteConsole}"
+                       Visibility="{Binding IsPowerShell, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
+            <TextBlock Grid.Column="0" Grid.Row="2" Margin="0,10,0,0"
+                       Visibility="{Binding IsPowerShell, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
                 <TextBlock.Style>
                     <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource CenterTextBlock}">
                         <Setter Property="Text" Value="{x:Static localization:Strings.Command}" />
@@ -60,11 +64,11 @@
                     </Style>
                 </TextBlock.Style>
             </TextBlock>
-            <ComboBox x:Name="ComboBoxHost" Grid.Column="2" Grid.Row="2" ItemsSource="{Binding HostHistoryView}"
+            <ComboBox x:Name="ComboBoxHost" Grid.Column="2" Grid.Row="2" Margin="0,10,0,0" ItemsSource="{Binding HostHistoryView}"
                       wpfHelpers:PasteBehavior.ConvertUrlsToHosts="True"
                mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleHostname}" FontFamily="{StaticResource Fonts.Family.Mono}"
-               IsEnabled="{Binding EnableRemoteConsole}"
-               Visibility="{Binding EnableRemoteConsole, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
+               IsEnabled="{Binding UseRemoteConsole}"
+               Visibility="{Binding UseRemoteConsole, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
                Style="{StaticResource EditableComboBox}">
                 <ComboBox.Text>
                     <Binding Path="Host" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
@@ -77,14 +81,28 @@
             </ComboBox>
             <TextBox x:Name="TextBoxCommand" Grid.Column="2" Grid.Row="2"
               Text="{Binding Command, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-              Visibility="{Binding EnableRemoteConsole, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}"
-              Style="{StaticResource DefaultTextBox}" />
-            <TextBlock Grid.Column="0" Grid.Row="4" Text="{x:Static localization:Strings.AdditionalCommandLine}" />
-            <TextBox x:Name="TextBoxAdditionalCommandLine" Grid.Column="2" Grid.Row="4"
+              Margin="0,10,0,0">
+                <TextBox.Style>
+                    <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource DefaultTextBox}">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsPowerShell}" Value="True" />
+                                    <Condition Binding="{Binding EnableRemoteConsole}" Value="False" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Visibility" Value="Visible" />
+                            </MultiDataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBox.Style>
+            </TextBox>
+            <TextBlock Grid.Column="0" Grid.Row="3" Text="{x:Static localization:Strings.AdditionalCommandLine}" Margin="0,10,0,0" />
+            <TextBox x:Name="TextBoxAdditionalCommandLine" Margin="0,10,0,0" Grid.Column="2" Grid.Row="3"
               Text="{Binding AdditionalCommandLine, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
               Style="{StaticResource DefaultTextBox}" />
-            <Rectangle Width="24" Height="24" Grid.Column="3" Grid.Row="4"
-                       Style="{StaticResource HelpImageRectangle}" Margin="10,0,0,0">
+            <Rectangle Width="24" Height="24" Grid.Column="3" Grid.Row="3"
+                       Style="{StaticResource HelpImageRectangle}" Margin="10,10,0,0">
                 <Rectangle.ToolTip>
                     <ToolTip Style="{StaticResource DefaultToolTip}" MaxWidth="320">
                         <StackPanel>
@@ -128,9 +146,11 @@
                     </ToolTip>
                 </Rectangle.ToolTip>
             </Rectangle>
-            <TextBlock Grid.Column="0" Grid.Row="6" Text="{x:Static localization:Strings.ExecutionPolicy}" />
-            <ComboBox x:Name="ComboBoxTypes" Grid.Column="2" Grid.Row="6" ItemsSource="{Binding ExecutionPolicies}"
-               SelectedItem="{Binding ExecutionPolicy}" />
+            <TextBlock Grid.Column="0" Grid.Row="4" Text="{x:Static localization:Strings.ExecutionPolicy}" Margin="0,10,0,0"
+                       Visibility="{Binding IsPowerShell, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
+            <ComboBox x:Name="ComboBoxTypes" Grid.Column="2" Grid.Row="4" ItemsSource="{Binding ExecutionPolicies}"
+               SelectedItem="{Binding ExecutionPolicy}" Margin="0,10,0,0"
+               Visibility="{Binding IsPowerShell, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
         </Grid>
         <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
             <Button Content="{x:Static localization:Strings.Connect}" Command="{Binding ConnectCommand}"
@@ -141,7 +161,7 @@
                         <Style.Triggers>
                             <MultiDataTrigger>
                                 <MultiDataTrigger.Conditions>
-                                    <Condition Binding="{Binding EnableRemoteConsole}" Value="True" />
+                                    <Condition Binding="{Binding UseRemoteConsole}" Value="True" />
                                     <Condition Binding="{Binding Path=(Validation.HasError), ElementName=ComboBoxHost}"
                                         Value="True" />
                                 </MultiDataTrigger.Conditions>

@@ -181,7 +181,7 @@ public class SettingsAppearanceViewModel : ViewModelBase
     /// </summary>
     public bool IsAnimationsManagedByPolicy => PolicyManager.Current?.Appearance_Animations.HasValue == true;
 
-    public bool PowerShellModifyGlobalProfile
+    public bool TerminalModifyGlobalProfile
     {
         get;
         set
@@ -190,7 +190,7 @@ public class SettingsAppearanceViewModel : ViewModelBase
                 return;
 
             if (!_isLoading)
-                SettingsManager.Current.Appearance_PowerShellModifyGlobalProfile = value;
+                SettingsManager.Current.Appearance_TerminalModifyGlobalProfile = value;
 
             field = value;
             OnPropertyChanged();
@@ -232,7 +232,7 @@ public class SettingsAppearanceViewModel : ViewModelBase
         AnimationMode = PolicyManager.Current?.Appearance_Animations is { } animationsPolicy
             ? animationsPolicy ? AnimationMode.On : AnimationMode.Off
             : SettingsManager.Current.Appearance_Animations;
-        PowerShellModifyGlobalProfile = SettingsManager.Current.Appearance_PowerShellModifyGlobalProfile;
+        TerminalModifyGlobalProfile = SettingsManager.Current.Appearance_TerminalModifyGlobalProfile;
     }
 
     #endregion

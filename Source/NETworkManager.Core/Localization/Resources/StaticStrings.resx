@@ -300,6 +300,12 @@
   <data name="ExampleBits" xml:space="preserve">
     <value>1024</value>
   </data>
+  <data name="ExampleConsoleName" xml:space="preserve">
+    <value>Ubuntu</value>
+  </data>
+  <data name="ExampleConsoleArguments" xml:space="preserve">
+    <value>~ -d Ubuntu</value>
+  </data>
   <data name="ExamplePowerShellPath" xml:space="preserve">
     <value>C:\Program Files\PowerShell\7\pwsh.exe</value>
   </data>

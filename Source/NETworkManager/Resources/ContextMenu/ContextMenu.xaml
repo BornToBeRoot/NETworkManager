@@ -4,6 +4,7 @@
                     xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
                     xmlns:remoteDesktop="clr-namespace:NETworkManager.Models.RemoteDesktop;assembly=NETworkManager.Core"
                     xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
+                    xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Core"
                     xmlns:models="clr-namespace:NETworkManager.Models;assembly=NETworkManager.Core">
     <ContextMenu x:Key="CutCopyPasteContextMenu" MinWidth="150">
         <MenuItem Header="{x:Static localization:Strings.Cut}" Command="Cut">
@@ -354,6 +355,53 @@
             <MenuItem Header="{x:Static localization:Strings.RunDialog}"
                       Command="{Binding View.SendKeyCommand}"
                       CommandParameter="{x:Static remoteDesktop:Keystroke.RunDialog}" />
+        </MenuItem>
+    </ContextMenu>
+
+    <!-- Tab of a Terminal session, in the main window and in a dragged-out window (DataContext: DragablzTabItem). The
+         console must not take the focus while the menu is open. -->
+    <ContextMenu x:Key="TerminalTabContextMenu" x:Shared="False"
+                 IsOpen="{Binding Source={x:Static settings:ConfigurationManager.Current}, Path=IsTerminalTabContextMenuOpen, Mode=OneWayToSource}">
+        <ContextMenu.Resources>
+            <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
+        </ContextMenu.Resources>
+        <MenuItem Header="{x:Static localization:Strings.Reconnect}"
+                  Command="{Binding View.ReconnectCommand}">
+            <MenuItem.Icon>
+                <Rectangle Width="16" Height="16"
+                           Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                    <Rectangle.OpacityMask>
+                        <VisualBrush Stretch="Uniform"
+                                     Visual="{icons:Lucide Kind=RotateCcw}" />
+                    </Rectangle.OpacityMask>
+                </Rectangle>
+            </MenuItem.Icon>
+        </MenuItem>
+        <MenuItem Header="{x:Static localization:Strings.Disconnect}"
+                  Command="{Binding View.DisconnectCommand}"
+                  Visibility="{Binding View.IsConnected, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+            <MenuItem.Icon>
+                <Rectangle Width="16" Height="16"
+                           Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                    <Rectangle.OpacityMask>
+                        <VisualBrush Stretch="Uniform"
+                                     Visual="{icons:Lucide Kind=Unplug}" />
+                    </Rectangle.OpacityMask>
+                </Rectangle>
+            </MenuItem.Icon>
+        </MenuItem>
+        <Separator />
+        <MenuItem Header="{x:Static localization:Strings.Resize}"
+                  Command="{Binding View.ResizeWindowCommand}">
+            <MenuItem.Icon>
+                <Rectangle Width="16" Height="16"
+                           Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                    <Rectangle.OpacityMask>
+                        <VisualBrush Stretch="Uniform"
+                                     Visual="{icons:Lucide Kind=Maximize2}" />
+                    </Rectangle.OpacityMask>
+                </Rectangle>
+            </MenuItem.Icon>
         </MenuItem>
     </ContextMenu>
 </ResourceDictionary>

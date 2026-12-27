@@ -95,49 +95,16 @@
                                     </Setter>
                                 </DataTrigger.Setters>
                             </DataTrigger>
-                            <!-- Add ContextMenu for PowerShell -->
+                            <!-- Add ContextMenu for Terminal -->
                             <DataTrigger Binding="{Binding ApplicationName}"
-                                         Value="{x:Static models:ApplicationName.PowerShell}">
+                                         Value="{x:Static models:ApplicationName.Terminal}">
                                 <DataTrigger.Setters>
                                     <Setter Property="HeaderItemTemplate">
                                         <Setter.Value>
                                             <DataTemplate DataType="internalControls:DragablzTabItem">
                                                 <Border Style="{StaticResource DragablzTabHeaderBorder}">
-                                                    <Grid Height="36">
-                                                        <Grid.ContextMenu>
-                                                            <ContextMenu
-                                                                IsOpen="{Binding Data.HeaderContextMenuIsOpen, Source={StaticResource BindingProxy}, Mode=OneWayToSource}">
-                                                                <MenuItem
-                                                                    Header="{x:Static localization:Strings.Reconnect}"
-                                                                    Command="{Binding Data.PowerShell_ReconnectCommand, Source={StaticResource BindingProxy}}"
-                                                                    CommandParameter="{Binding View}">
-                                                                    <MenuItem.Icon>
-                                                                        <Rectangle Width="16" Height="16"
-                                                                                   Fill="{DynamicResource MahApps.Brushes.Gray3}">
-                                                                            <Rectangle.OpacityMask>
-                                                                                <VisualBrush Stretch="Uniform"
-                                                                                    Visual="{icons:Lucide Kind=RotateCcw}" />
-                                                                            </Rectangle.OpacityMask>
-                                                                        </Rectangle>
-                                                                    </MenuItem.Icon>
-                                                                </MenuItem>
-                                                                <Separator />
-                                                                <MenuItem
-                                                                    Header="{x:Static localization:Strings.Resize}"
-                                                                    Command="{Binding Data.PowerShell_ResizeWindowCommand, Source={StaticResource BindingProxy}}"
-                                                                    CommandParameter="{Binding View}">
-                                                                    <MenuItem.Icon>
-                                                                        <Rectangle Width="16" Height="16"
-                                                                                   Fill="{DynamicResource MahApps.Brushes.Gray3}">
-                                                                            <Rectangle.OpacityMask>
-                                                                                <VisualBrush Stretch="Uniform"
-                                                                                    Visual="{icons:Lucide Kind=Maximize2}" />
-                                                                            </Rectangle.OpacityMask>
-                                                                        </Rectangle>
-                                                                    </MenuItem.Icon>
-                                                                </MenuItem>
-                                                            </ContextMenu>
-                                                        </Grid.ContextMenu>
+                                                    <Grid Height="36"
+                                                          ContextMenu="{StaticResource ResourceKey=TerminalTabContextMenu}">
                                                         <Grid.InputBindings>
                                                             <MouseBinding
                                                                 Command="dragablz:TabablzControl.CloseItemCommand"

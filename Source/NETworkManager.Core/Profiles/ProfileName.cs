@@ -10,7 +10,7 @@ public enum ProfileName
     Traceroute,
     DNSLookup,
     RemoteDesktop,
-    PowerShell,
+    Terminal,
     PuTTY,
     TigerVNC,
     WebConsole,

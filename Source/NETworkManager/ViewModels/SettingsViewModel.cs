@@ -128,7 +128,7 @@ public class SettingsViewModel : ViewModelBase
     private TracerouteSettingsView _tracerouteSettingsView;
     private DNSLookupSettingsView _dnsLookupSettingsViewModel;
     private RemoteDesktopSettingsView _remoteDesktopSettingsView;
-    private PowerShellSettingsView _powerShellSettingsView;
+    private TerminalSettingsView _terminalSettingsView;
     private PuTTYSettingsView _puTTYSettingsView;
     private TigerVNCSettingsView _tigerVNCSettingsView;
     private WebConsoleSettingsView _webConsoleSettingsView;
@@ -312,10 +312,10 @@ public class SettingsViewModel : ViewModelBase
 
                 SettingsContent = _remoteDesktopSettingsView;
                 break;
-            case SettingsName.PowerShell:
-                _powerShellSettingsView ??= new PowerShellSettingsView();
+            case SettingsName.Terminal:
+                _terminalSettingsView ??= new TerminalSettingsView();
 
-                SettingsContent = _powerShellSettingsView;
+                SettingsContent = _terminalSettingsView;
                 break;
             case SettingsName.PuTTY:
                 _puTTYSettingsView ??= new PuTTYSettingsView();

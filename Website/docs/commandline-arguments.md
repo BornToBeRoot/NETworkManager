@@ -47,7 +47,7 @@ Start a specific application on startup.
 - `Traceroute`
 - `DNSLookup`
 - `RemoteDesktop`
-- `PowerShell`
+- `Terminal` (`PowerShell` still works)
 - `PuTTY`
 - `TigerVNC`
 - `WebConsole`
@@ -83,7 +83,7 @@ Starts the application in screenshot mode to take consistent screenshots, e.g. f
 - The saved window position and size are not loaded and not overwritten.
 - The default theme and accent (**Dark** / **Mint**, accent glow **Medium**) are used instead of your appearance settings (they are not changed).
 - The window always looks like an active window (accent glow), even if the screenshot tool takes the focus.
-- Embedded **PowerShell** and **PuTTY** windows don't take the focus automatically (e.g. when the window is activated or the tab is switched), so the screenshot tool keeps it. Click into the console to type.
+- Embedded **Terminal** and **PuTTY** windows don't take the focus automatically (e.g. when the window is activated or the tab is switched), so the screenshot tool keeps it. Click into the console to type.
 - The **Dashboard** shows sample data instead of your own IP addresses, hostnames, provider and location (network connection, IP geolocation, DNS resolver, speed test). It uses the address ranges and domains reserved for documentation (e.g. `203.0.113.0/24`, `2001:db8::/32`, `example.net`). The speed test shows a sample result without running a test.
 - **Network Interface** shows sample network adapters (a connected **Ethernet** adapter in the home network `192.168.1.0/24` and a disconnected **Wi-Fi** adapter) and a filled bandwidth chart instead of your adapters and a measurement. The configuration actions (e.g. **Apply**, **Release & Renew**) are available without administrator rights and only show their result, nothing is changed. The selected adapter is not saved. The profile dialog lists the sample adapters for **Bind to network interface**.
 - **LLDP / CDP Capture** shows a sample LLDP packet of a switch when it is opened and on **Capture**, without capturing (no administrator rights required).

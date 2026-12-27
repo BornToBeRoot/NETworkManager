@@ -6,6 +6,7 @@ using NETworkManager.Models.Lookup;
 using NETworkManager.Models.Network;
 using NETworkManager.Models.RDAP;
 using NETworkManager.Models.RunCommand;
+using NETworkManager.Models.Terminal;
 using NETworkManager.Navigation;
 using NETworkManager.Profiles;
 using NETworkManager.Settings;
@@ -63,7 +64,7 @@ public static class RunCommandManager
     private static readonly ApplicationName[] HostApplications =
     [
         ApplicationName.PingMonitor, ApplicationName.Traceroute, ApplicationName.DNSLookup,
-        ApplicationName.RemoteDesktop, ApplicationName.PuTTY, ApplicationName.PowerShell, ApplicationName.TigerVNC,
+        ApplicationName.RemoteDesktop, ApplicationName.PuTTY, ApplicationName.Terminal, ApplicationName.TigerVNC,
         ApplicationName.IPGeolocation, ApplicationName.Whois, ApplicationName.RDAP, ApplicationName.SNMP,
         ApplicationName.IPScanner
     ];
@@ -80,7 +81,7 @@ public static class RunCommandManager
         [RunCommandTargetKind.Hostname] =
         [
             ApplicationName.PingMonitor, ApplicationName.Traceroute, ApplicationName.DNSLookup,
-            ApplicationName.RemoteDesktop, ApplicationName.PuTTY, ApplicationName.PowerShell, ApplicationName.TigerVNC,
+            ApplicationName.RemoteDesktop, ApplicationName.PuTTY, ApplicationName.Terminal, ApplicationName.TigerVNC,
             ApplicationName.SNMP, ApplicationName.IPScanner
         ],
         [RunCommandTargetKind.Hosts] = [ApplicationName.PingMonitor, ApplicationName.DNSLookup, ApplicationName.IPScanner],
@@ -104,7 +105,7 @@ public static class RunCommandManager
     /// </summary>
     private static readonly HashSet<ApplicationName> ConnectDialogApplications =
     [
-        ApplicationName.RemoteDesktop, ApplicationName.PowerShell, ApplicationName.PuTTY, ApplicationName.TigerVNC,
+        ApplicationName.RemoteDesktop, ApplicationName.Terminal, ApplicationName.PuTTY, ApplicationName.TigerVNC,
         ApplicationName.WebConsole
     ];
 
@@ -402,11 +403,15 @@ public static class RunCommandManager
         if (result.Command.Application == ApplicationName.PingMonitor && result.Target != null)
             return ValidatePingMonitorTarget(result);
 
+        // Local console
+        if (IsConsoleCommand(result.Command))
+            return ValidateConsole(result.Target);
+
         ValidationRule targetValidator = result.Command.Application switch
         {
             ApplicationName.IPScanner or ApplicationName.PortScanner or ApplicationName.PingMonitor =>
                 new MultipleHostsRangeValidator(),
-            ApplicationName.Traceroute or ApplicationName.PowerShell or ApplicationName.PuTTY
+            ApplicationName.Traceroute or ApplicationName.Terminal or ApplicationName.PuTTY
                 or ApplicationName.TigerVNC => new IPAddressOrHostnameValidator(),
             ApplicationName.RemoteDesktop => new RemoteDesktopHostnameAndPortValidator(),
             ApplicationName.WebConsole => new HttpAndHttpsUriValidator(),
@@ -444,6 +449,7 @@ public static class RunCommandManager
                 RunCommandArgument.DNSServer => ValidateDNSServer(result.Argument),
                 RunCommandArgument.Subnet => ValidateSubnetArgument(result.Target, result.Argument),
                 RunCommandArgument.Duration => ValidateDuration(result.Argument),
+                RunCommandArgument.Console => ValidateConsole(result.Argument, true),
                 _ => Validate(argumentValidator, result.Argument)
             };
 
@@ -504,6 +510,36 @@ public static class RunCommandManager
             hostnameNeedsDomain: true).FirstOrDefault();
 
         return invalidEntry == null ? null : string.Format(Strings.UnknownArgumentX, invalidEntry);
+    }
+
+    /// <summary>
+    ///     Checks if the target of the command is a console (Terminal: "terminal wsl") and not a host.
+    /// </summary>
+    /// <param name="command">Command.</param>
+    /// <returns>True if the target is a console.</returns>
+    public static bool IsConsoleCommand(RunCommandDefinition command)
+    {
+        return command is { Application: ApplicationName.Terminal, TargetIsHost: false };
+    }
+
+    /// <summary>
+    ///     Gets the consoles of the Terminal.
+    /// </summary>
+    /// <param name="onlyPowerShell">Only the ones that can connect to a host.</param>
+    /// <returns>Consoles.</returns>
+    public static IEnumerable<ConsoleInfo> GetConsoles(bool onlyPowerShell = false)
+    {
+        return SettingsManager.Current.Terminal_Consoles.Where(x => !onlyPowerShell || x.IsPowerShell);
+    }
+
+    /// <summary>
+    ///     Validates the name of a console of the Terminal (case-insensitive).
+    /// </summary>
+    private static string ValidateConsole(string name, bool onlyPowerShell = false)
+    {
+        return ConsoleManager.Find([.. GetConsoles(onlyPowerShell)], Guid.Empty, name) != null
+            ? null
+            : string.Format(Strings.UnknownArgumentX, name);
     }
 
     /// <summary>
@@ -600,6 +636,9 @@ public static class RunCommandManager
             ApplicationName.SubnetCalculator => result.Argument != null && IsSubnetmaskOrCidr(result.Argument)
                 ? new SubnetCalculatorRequest { Target = result.Target, NewSubnetmask = result.Argument }
                 : new SubnetCalculatorRequest { Target = result.Target, Subnet2 = result.Argument },
+            ApplicationName.Terminal => IsConsoleCommand(result.Command)
+                ? new TerminalRequest { Console = result.Target }
+                : new TerminalRequest { Target = result.Target, Console = result.Argument },
             ApplicationName.Lookup => new LookupRequest { Target = result.Target, Type = LookupTypes[result.Type] },
             _ => new ApplicationRequest(result.Command.Application) { Target = result.Target }
         };
@@ -661,7 +700,8 @@ public static class RunCommandManager
                 new RunCommandSyntaxPart(RunCommandSyntaxPartKind.Target, Strings.Host,
                     $"<{Strings.Host}>[:<{Strings.Port}>]")
             ]),
-            ApplicationName.PowerShell => Create(name, ["ps", "pwsh"], [Target(Strings.Host)]),
+            ApplicationName.Terminal => Create(name, ["ps", "pwsh"], [Target(Strings.Host), Argument(Strings.Console)],
+                RunCommandArgument.Console, command: "powershell"),
             ApplicationName.PuTTY => Create(name, ["ssh"], [Target(Strings.Host)]),
             ApplicationName.TigerVNC => Create(name, ["vnc"], [Target(Strings.Host)]),
             ApplicationName.WebConsole => Create(name, ["web"], [Target(Strings.URL)]),
@@ -691,6 +731,11 @@ public static class RunCommandManager
             _ => Create(name, [], null)
         }).ToList();
 
+        // The Terminal has two commands: "powershell <host>" connects to a host, "terminal <console>" starts a local
+        // console. The first one is suggested for a host.
+        commands.Insert(commands.FindIndex(x => x.Application == ApplicationName.Terminal) + 1,
+            Create(ApplicationName.Terminal, [], [Target(Strings.Console)], targetIsHost: false));
+
         commands.Add(new RunCommandDefinition
         {
             Type = RunCommandType.Setting,
@@ -711,10 +756,13 @@ public static class RunCommandManager
     /// <param name="types">Type keywords.</param>
     /// <param name="supportsProfile">The application has profiles (default: if it accepts a target).</param>
     /// <param name="typeBeforeTarget">The type keyword comes before the target.</param>
+    /// <param name="typesWithKeywordArgument">Type keywords after which another one is the second argument.</param>
+    /// <param name="command">Command, if it isn't the name of the application.</param>
+    /// <param name="targetIsHost">Set to false if the target of a host tool isn't a host.</param>
     private static RunCommandDefinition Create(ApplicationName application, string[] aliases,
         RunCommandSyntaxPart[] syntaxParts, RunCommandArgument argument = RunCommandArgument.None,
         string[] types = null, bool? supportsProfile = null, bool typeBeforeTarget = false,
-        string[] typesWithKeywordArgument = null)
+        string[] typesWithKeywordArgument = null, string command = null, bool targetIsHost = true)
     {
         var supportsTarget = syntaxParts != null;
 
@@ -726,11 +774,11 @@ public static class RunCommandManager
         {
             Type = RunCommandType.Application,
             Application = application,
-            Command = application.ToString().ToLowerInvariant(),
+            Command = command ?? application.ToString().ToLowerInvariant(),
             Aliases = aliases,
             SupportsTarget = supportsTarget,
             // The target of the host tools (also the Port Scanner, which is not suggested for a host)
-            TargetIsHost = supportsTarget &&
+            TargetIsHost = supportsTarget && targetIsHost &&
                            (HostApplications.Contains(application) || application == ApplicationName.PortScanner),
             // The Ping Monitor checks http(s) URLs with HTTP(S)
             TargetKeepsHttpUrls = application == ApplicationName.PingMonitor,

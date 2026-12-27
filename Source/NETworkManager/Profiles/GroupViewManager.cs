@@ -19,7 +19,7 @@ public static class GroupViewManager
         new GroupViewInfo(GroupViewName.Traceroute, ApplicationIconManager.GetIcon(ApplicationName.Traceroute)),
         new GroupViewInfo(GroupViewName.DNSLookup, ApplicationIconManager.GetIcon(ApplicationName.DNSLookup)),
         new GroupViewInfo(GroupViewName.RemoteDesktop, ApplicationIconManager.GetIcon(ApplicationName.RemoteDesktop)),
-        new GroupViewInfo(GroupViewName.PowerShell, ApplicationIconManager.GetIcon(ApplicationName.PowerShell)),
+        new GroupViewInfo(GroupViewName.Terminal, ApplicationIconManager.GetIcon(ApplicationName.Terminal)),
         new GroupViewInfo(GroupViewName.PuTTY, ApplicationIconManager.GetIcon(ApplicationName.PuTTY)),
         new GroupViewInfo(GroupViewName.TigerVNC, ApplicationIconManager.GetIcon(ApplicationName.TigerVNC)),
         new GroupViewInfo(GroupViewName.SNMP, ApplicationIconManager.GetIcon(ApplicationName.SNMP)),

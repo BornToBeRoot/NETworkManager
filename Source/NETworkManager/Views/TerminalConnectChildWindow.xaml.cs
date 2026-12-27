@@ -5,9 +5,9 @@ using NETworkManager.Utilities.WPF;
 
 namespace NETworkManager.Views;
 
-public partial class PowerShellConnectChildWindow
+public partial class TerminalConnectChildWindow
 {
-    public PowerShellConnectChildWindow()
+    public TerminalConnectChildWindow()
     {
         InitializeComponent();
     }
@@ -18,8 +18,10 @@ public partial class PowerShellConnectChildWindow
         {
             if (ComboBoxHost.Visibility == Visibility.Visible)
                 FocusHelper.FocusAtEnd(ComboBoxHost);
-            else
+            else if (TextBoxCommand.Visibility == Visibility.Visible)
                 FocusHelper.FocusAtEnd(TextBoxCommand);
+            else
+                FocusHelper.FocusAtEnd(TextBoxAdditionalCommandLine);
         }));
     }
 }

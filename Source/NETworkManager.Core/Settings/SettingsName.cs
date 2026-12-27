@@ -22,7 +22,7 @@ public enum SettingsName
     Traceroute,
     DNSLookup,
     RemoteDesktop,
-    PowerShell,
+    Terminal,
     PuTTY,
     TigerVNC,
     WebConsole,
