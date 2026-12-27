@@ -1727,15 +1727,6 @@
   <data name="MaxWindowsThreads" xml:space="preserve">
     <value>최대 동시 Windows 호스트 정보 스레드 수</value>
   </data>
-  <data name="PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
-  <data name="ConfigureThePathToPowerShellInTheSettingsDots" xml:space="preserve">
-    <value>설정에서 PowerShell 경로 구성...</value>
-  </data>
-  <data name="PowerShellProcessHasEnded" xml:space="preserve">
-    <value>PowerShell 프로세스가 종료되었습니다!</value>
-  </data>
   <data name="ExecutionPolicy" xml:space="preserve">
     <value>실행 정책</value>
   </data>
@@ -2312,9 +2303,6 @@ URL: https://api.github.com/</value>
   <data name="ApplicationName_PortScanner" xml:space="preserve">
     <value>포트 스캐너</value>
   </data>
-  <data name="ApplicationName_PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
   <data name="ApplicationName_PuTTY" xml:space="preserve">
     <value>PuTTY</value>
   </data>
@@ -2803,21 +2791,6 @@ URL: https://api.github.com/</value>
   <data name="Command" xml:space="preserve">
     <value>명령</value>
   </data>
-  <data name="ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>PowerShell 콘솔에 테마 적용</value>
-  </data>
-  <data name="PowerShellConsoleColorCanBeChangedUnderSettingsGeneralApperance" xml:space="preserve">
-    <value>PowerShell 콘솔의 색상은 설정 &gt; 일반 &gt; 모양에서 응용 프로그램 테마로 변경할 수 있습니다.</value>
-  </data>
-  <data name="HelpMessage_ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>이 옵션을 사용하면 PowerShell 콘솔 창이 응용 프로그램 테마와 일치하도록 레지스트리의 HKCU:\Console 아래에 있는 기본 PowerShell 콘솔 설정을 덮어씁니다. 이는 전역 시스템 설정이므로 일반 PowerShell 창의 모양에도 영향을 줄 수 있습니다.
-
-PowerShell 설정에 구성된 PowerShell 콘솔만 수정됩니다. Windows PowerShell과 PWSH(PowerShell 7 이상)가 모두 지원됩니다.
-
-자세한 내용은 오른쪽 위의 도움말 / 설명서 단추(최소화 단추 왼쪽)를 클릭하거나 https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance 로 이동하세요. 여기에 조정되는 값이 설명되어 있습니다.
-
-옵션을 다시 사용하지 않도록 설정하면 값이 더 이상 수정되지 않습니다. 그러나 원래 값은 복원되지 않습니다.</value>
-  </data>
   <data name="InputCannotEndWithSemicolon" xml:space="preserve">
     <value>입력은 ";"로 끝날 수 없습니다!</value>
   </data>
@@ -2883,9 +2856,6 @@ PowerShell 설정에 구성된 PowerShell 콘솔만 수정됩니다. Windows Pow
   </data>
   <data name="ResolveIPAddressForThisHost" xml:space="preserve">
     <value>이 호스트의 IP 주소를 확인합니다 (IPv4 우선)</value>
-  </data>
-  <data name="NoValidPowerShellPath" xml:space="preserve">
-    <value>PowerShell의 유효한 경로는 "pwsh.exe" 또는 "powershell.exe"로 끝나야 합니다!</value>
   </data>
   <data name="NoValidPuTTYPath" xml:space="preserve">
     <value>PuTTY의 유효한 경로는 "PuTTY.exe"로 끝나야 합니다!</value>
@@ -5895,41 +5865,119 @@ Windows 설정 &gt; 개인 정보 및 보안 &gt; 위치를 열고 데스크톱 
     <value>매직 패킷을 {0}({1})에 보냈습니다.</value>
   </data>
   <data name="EnterValidScreenSize" xml:space="preserve">
-    <value>Enter a valid size (200 - 8192)!</value>
+    <value>유효한 크기를 입력하십시오 (200 - 8192)!</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_UnknownX" xml:space="preserve">
-    <value>Unknown disconnect reason (code {0}).</value>
+    <value>알 수 없는 연결 끊김 이유입니다(코드 {0}).</value>
   </data>
   <data name="NoOpenConnections" xml:space="preserve">
-    <value>No open connections</value>
+    <value>열려 있는 연결 없음</value>
   </data>
   <data name="ConnectAsDots" xml:space="preserve">
-    <value>Connect as...</value>
+    <value>다른 사용자로 연결...</value>
   </data>
   <data name="HelpMessage_RemoteDesktopAdjustScreenAutomatically" xml:space="preserve">
-    <value>The screen size of the session follows the size of the view, e.g. when the window is resized.
+    <value>세션의 화면 크기는 창 크기를 조정할 때 등 보기 크기에 따라 변경됩니다.
 
-With "Use the current view size as the screen size", the size is only set when connecting.</value>
+"현재 보기 크기를 화면 크기로 사용"을 선택하면 연결할 때만 크기가 설정됩니다.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_NLARequired" xml:space="preserve">
-    <value>The remote computer requires Network Level Authentication (NLA). Enable "Credential Security Support Provider" (CredSSP) in the profile, group or settings.</value>
+    <value>원격 컴퓨터에 Network Level Authentication(NLA)이 필요합니다. 프로필, 그룹 또는 설정에서 "자격 증명 보안 지원 공급자"(CredSSP)를 사용하도록 설정하세요.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ConnectionDenied" xml:space="preserve">
-    <value>The server denied the connection.</value>
+    <value>서버가 연결을 거부했습니다.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_IdleTimeout" xml:space="preserve">
-    <value>The session was ended because the idle time limit was reached.</value>
+    <value>유휴 시간 제한에 도달하여 세션이 종료되었습니다.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_InsufficientPrivileges" xml:space="preserve">
-    <value>The user is not allowed to log on through Remote Desktop.</value>
+    <value>사용자에게 원격 데스크톱을 통한 로그온이 허용되지 않습니다.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LicenseErrorX" xml:space="preserve">
-    <value>The connection was refused because of a problem with the Remote Desktop licenses (code {0}).</value>
+    <value>원격 데스크톱 라이선스 문제로 인해 연결이 거부되었습니다(코드 {0}).</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LogonTimeout" xml:space="preserve">
-    <value>The session was ended because the logon time limit was reached.</value>
+    <value>로그온 시간 제한에 도달하여 세션이 종료되었습니다.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ReplacedByOtherConnection" xml:space="preserve">
-    <value>The session was taken over by another connection.</value>
+    <value>다른 연결이 세션을 넘겨받았습니다.</value>
+  </data>
+  <data name="Terminal" xml:space="preserve">
+    <value>터미널</value>
+  </data>
+  <data name="ApplicationName_Terminal" xml:space="preserve">
+    <value>터미널</value>
+  </data>
+  <data name="AddConsoleInTheSettingsDots" xml:space="preserve">
+    <value>콘솔을 찾을 수 없습니다. 설정에서 콘솔을 추가하세요...</value>
+  </data>
+  <data name="ConsoleProcessHasEnded" xml:space="preserve">
+    <value>콘솔 프로세스가 종료되었습니다!</value>
+  </data>
+  <data name="ApplyThemeToConsoles" xml:space="preserve">
+    <value>콘솔에 테마 적용</value>
+  </data>
+  <data name="ConsoleColorCanBeChangedUnderSettingsAppearance" xml:space="preserve">
+    <value>콘솔의 색상은 설정 &gt; 모양에서 응용 프로그램 테마로 변경할 수 있습니다.</value>
+  </data>
+  <data name="HelpMessage_ApplyThemeToConsoles" xml:space="preserve">
+    <value>이 옵션을 사용하면 콘솔(예: PowerShell, Command Prompt, WSL)이 응용 프로그램 테마와 일치하도록 레지스트리의 HKCU:\Console 아래에 있는 기본 콘솔 설정을 덮어씁니다. 이는 전역 시스템 설정이므로 일반 콘솔 창의 모양에도 영향을 줄 수 있습니다.
+
+터미널 설정에 구성된 콘솔만 수정됩니다.
+
+자세한 내용은 오른쪽 위의 도움말 / 설명서 단추(최소화 단추 왼쪽)를 클릭하거나 https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance 로 이동하세요. 여기에 조정되는 값이 설명되어 있습니다.
+
+옵션을 다시 사용하지 않도록 설정하면 값이 더 이상 수정되지 않습니다. 그러나 원래 값은 복원되지 않습니다.</value>
+  </data>
+  <data name="NoValidConsolePath" xml:space="preserve">
+    <value>경로는 "pwsh.exe", "powershell.exe", "wsl.exe" 또는 "cmd.exe"로 끝나야 합니다!</value>
+  </data>
+  <data name="PowerShell" xml:space="preserve">
+    <value>PowerShell</value>
+  </data>
+  <data name="ConsoleWindowNotFoundMessage" xml:space="preserve">
+    <value>콘솔 창을 찾을 수 없습니다. 콘솔이 응용 프로그램 외부에서 시작되는지 확인하세요.</value>
+  </data>
+  <data name="ConsoleXIsNotConfiguredMessage" xml:space="preserve">
+    <value>콘솔 "{0}"이(가) 구성되지 않았습니다. 설정에서 추가하거나 프로필 또는 그룹에서 다른 콘솔을 선택하세요.</value>
+  </data>
+  <data name="Console" xml:space="preserve">
+    <value>콘솔</value>
+  </data>
+  <data name="Consoles" xml:space="preserve">
+    <value>콘솔</value>
+  </data>
+  <data name="NotConfigured" xml:space="preserve">
+    <value>(구성되지 않음)</value>
+  </data>
+  <data name="AddConsole" xml:space="preserve">
+    <value>콘솔 추가</value>
+  </data>
+  <data name="EditConsole" xml:space="preserve">
+    <value>콘솔 편집</value>
+  </data>
+  <data name="DeleteConsole" xml:space="preserve">
+    <value>콘솔 삭제</value>
+  </data>
+  <data name="DeleteConsoles" xml:space="preserve">
+    <value>콘솔 삭제</value>
+  </data>
+  <data name="DeleteConsoleMessage" xml:space="preserve">
+    <value>선택한 콘솔이 영구적으로 삭제됩니다.</value>
+  </data>
+  <data name="DeleteConsolesMessage" xml:space="preserve">
+    <value>선택한 콘솔이 영구적으로 삭제됩니다.</value>
+  </data>
+  <data name="DetectConsoles" xml:space="preserve">
+    <value>감지</value>
+  </data>
+  <data name="HelpMessage_DetectConsoles" xml:space="preserve">
+    <value>설치된 콘솔(PowerShell, Windows PowerShell, Command Prompt, WSL) 중 목록에 없는 콘솔을 추가합니다.</value>
+  </data>
+  <data name="HelpMessage_PowerShellSettings" xml:space="preserve">
+    <value>PowerShell 및 Windows PowerShell에만 사용됩니다. 다른 콘솔의 인수는 목록에서 설정합니다.</value>
+  </data>
+  <data name="NoMissingConsolesFound" xml:space="preserve">
+    <value>설치된 모든 콘솔이 이미 목록에 있습니다.</value>
   </data>
 </root>
