@@ -5895,41 +5895,41 @@ Verifica che il file e la relativa cartella siano accessibili (ad esempio non ap
     <value>Pacchetto magic inviato a {0} ({1}).</value>
   </data>
   <data name="EnterValidScreenSize" xml:space="preserve">
-    <value>Enter a valid size (200 - 8192)!</value>
+    <value>Inserisci una dimensione valida (200 - 8192)!</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_UnknownX" xml:space="preserve">
-    <value>Unknown disconnect reason (code {0}).</value>
+    <value>Motivo disconnessione sconosciuto (codice {0}).</value>
   </data>
   <data name="NoOpenConnections" xml:space="preserve">
-    <value>No open connections</value>
+    <value>Nessuna connessione aperta</value>
   </data>
   <data name="ConnectAsDots" xml:space="preserve">
-    <value>Connect as...</value>
+    <value>Connetti come...</value>
   </data>
   <data name="HelpMessage_RemoteDesktopAdjustScreenAutomatically" xml:space="preserve">
-    <value>The screen size of the session follows the size of the view, e.g. when the window is resized.
+    <value>La dimensione dello schermo della sessione segue la dimensione della visualizzazione, ad es. quando la finestra viene ridimensionata.
 
-With "Use the current view size as the screen size", the size is only set when connecting.</value>
+Con "Usa dimensione visualizzazione attuale come dimensione schermo", la dimensione viene impostata solo durante la connessione.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_NLARequired" xml:space="preserve">
-    <value>The remote computer requires Network Level Authentication (NLA). Enable "Credential Security Support Provider" (CredSSP) in the profile, group or settings.</value>
+    <value>Il computer remoto richiede l'autenticazione a livello di rete (NLA). Abilita  nel profilo "Credential Security Support Provider" (CredSSP), gruppo o impostazioni.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ConnectionDenied" xml:space="preserve">
-    <value>The server denied the connection.</value>
+    <value>Il server ha negato la connessione.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_IdleTimeout" xml:space="preserve">
-    <value>The session was ended because the idle time limit was reached.</value>
+    <value>La sessione è stata terminata perché è stato raggiunto il limite di tempo per inattività.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_InsufficientPrivileges" xml:space="preserve">
-    <value>The user is not allowed to log on through Remote Desktop.</value>
+    <value>All'utente non è consentito accedere tramite Desktop remoto.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LicenseErrorX" xml:space="preserve">
-    <value>The connection was refused because of a problem with the Remote Desktop licenses (code {0}).</value>
+    <value>La connessione è stata rifiutata a causa di un problema con le licenze  Desktop remoto licenses (codice {0}).</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LogonTimeout" xml:space="preserve">
-    <value>The session was ended because the logon time limit was reached.</value>
+    <value>La sessione è stata terminata perché è stato raggiunto il limite temporale di accesso.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ReplacedByOtherConnection" xml:space="preserve">
-    <value>The session was taken over by another connection.</value>
+    <value>La sessione è stata ripresa da un'altra connessione.</value>
   </data>
 </root>
