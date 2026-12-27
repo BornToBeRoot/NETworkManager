@@ -1727,15 +1727,6 @@ Profielbestanden worden niet beïnvloed!</value>
   <data name="MaxWindowsThreads" xml:space="preserve">
     <value>Max. gelijktijdige threads voor Windows-hostinformatie</value>
   </data>
-  <data name="PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
-  <data name="ConfigureThePathToPowerShellInTheSettingsDots" xml:space="preserve">
-    <value>Configureer het pad naar PowerShell in de instellingen...</value>
-  </data>
-  <data name="PowerShellProcessHasEnded" xml:space="preserve">
-    <value>PowerShell-proces is beëindigd!</value>
-  </data>
   <data name="ExecutionPolicy" xml:space="preserve">
     <value>Uitvoeringsbeleid</value>
   </data>
@@ -2312,9 +2303,6 @@ Als de ping en de controle van het openbare IP-adres zijn uitgeschakeld, wordt a
   <data name="ApplicationName_PortScanner" xml:space="preserve">
     <value>Poortscanner</value>
   </data>
-  <data name="ApplicationName_PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
   <data name="ApplicationName_PuTTY" xml:space="preserve">
     <value>PuTTY</value>
   </data>
@@ -2803,21 +2791,6 @@ Schakel versleuteling van het profielbestand in via Instellingen&gt;Profielen om
   <data name="Command" xml:space="preserve">
     <value>Opdracht</value>
   </data>
-  <data name="ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Thema toepassen op PowerShell-console</value>
-  </data>
-  <data name="PowerShellConsoleColorCanBeChangedUnderSettingsGeneralApperance" xml:space="preserve">
-    <value>De kleur van de PowerShell-console kan worden gewijzigd naar het toepassingsthema onder Instellingen &gt; Algemeen &gt; Vormgeving</value>
-  </data>
-  <data name="HelpMessage_ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Als je deze optie inschakelt, worden de standaardinstellingen van de PowerShell-console in het register onder HKCU:\Console overschreven, zodat het venster van de PowerShell-console overeenkomt met het toepassingsthema. Dit is een globale systeeminstelling die de vormgeving van het normale PowerShell-venster kan beïnvloeden.
-
-Alleen de PowerShell-consoles die in de PowerShell-instellingen zijn geconfigureerd, worden gewijzigd. Zowel Windows PowerShell als PWSH (PowerShell 7 en hoger) worden ondersteund.
-
-Klik rechtsboven op de knop Help / documentatie (links van de knop Minimaliseren) of ga naar https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance voor meer informatie. Daar zijn de waarden gedocumenteerd die worden aangepast.
-
-Als de optie weer wordt uitgeschakeld, worden de waarden niet meer gewijzigd. De oorspronkelijke waarden worden echter NIET hersteld.</value>
-  </data>
   <data name="InputCannotEndWithSemicolon" xml:space="preserve">
     <value>Invoer mag niet eindigen op een ";"!</value>
   </data>
@@ -2883,9 +2856,6 @@ Als de optie weer wordt uitgeschakeld, worden de waarden niet meer gewijzigd. De
   </data>
   <data name="ResolveIPAddressForThisHost" xml:space="preserve">
     <value>IP-adres voor deze host omzetten (IPv4 heeft de voorkeur)</value>
-  </data>
-  <data name="NoValidPowerShellPath" xml:space="preserve">
-    <value>Een geldig pad naar PowerShell moet eindigen op "pwsh.exe" of "powershell.exe"!</value>
   </data>
   <data name="NoValidPuTTYPath" xml:space="preserve">
     <value>Een geldig pad naar PuTTY moet eindigen op "PuTTY.exe"!</value>
@@ -5895,41 +5865,119 @@ Controleer of het bestand en de map toegankelijk zijn (bijv. niet geopend door e
     <value>Magic packet verzonden naar {0} ({1}).</value>
   </data>
   <data name="EnterValidScreenSize" xml:space="preserve">
-    <value>Enter a valid size (200 - 8192)!</value>
+    <value>Voer een geldige grootte in (200 - 8192)!</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_UnknownX" xml:space="preserve">
-    <value>Unknown disconnect reason (code {0}).</value>
+    <value>Onbekende reden voor de verbroken verbinding (code {0}).</value>
   </data>
   <data name="NoOpenConnections" xml:space="preserve">
-    <value>No open connections</value>
+    <value>Geen open verbindingen</value>
   </data>
   <data name="ConnectAsDots" xml:space="preserve">
-    <value>Connect as...</value>
+    <value>Verbinden als...</value>
   </data>
   <data name="HelpMessage_RemoteDesktopAdjustScreenAutomatically" xml:space="preserve">
-    <value>The screen size of the session follows the size of the view, e.g. when the window is resized.
+    <value>De schermgrootte van de sessie volgt de grootte van de weergave, bijv. wanneer de grootte van het venster wordt gewijzigd.
 
-With "Use the current view size as the screen size", the size is only set when connecting.</value>
+Met "De huidige weergavegrootte als schermgrootte gebruiken" wordt de grootte alleen bij het verbinden ingesteld.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_NLARequired" xml:space="preserve">
-    <value>The remote computer requires Network Level Authentication (NLA). Enable "Credential Security Support Provider" (CredSSP) in the profile, group or settings.</value>
+    <value>De externe computer vereist Network Level Authentication (NLA). Schakel "Credential Security Support Provider" (CredSSP) in het profiel, de groep of de instellingen in.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ConnectionDenied" xml:space="preserve">
-    <value>The server denied the connection.</value>
+    <value>De server heeft de verbinding geweigerd.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_IdleTimeout" xml:space="preserve">
-    <value>The session was ended because the idle time limit was reached.</value>
+    <value>De sessie is beëindigd omdat de tijdslimiet voor inactiviteit is bereikt.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_InsufficientPrivileges" xml:space="preserve">
-    <value>The user is not allowed to log on through Remote Desktop.</value>
+    <value>De gebruiker mag zich niet aanmelden via Remote Desktop.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LicenseErrorX" xml:space="preserve">
-    <value>The connection was refused because of a problem with the Remote Desktop licenses (code {0}).</value>
+    <value>De verbinding is geweigerd vanwege een probleem met de Remote Desktop-licenties (code {0}).</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LogonTimeout" xml:space="preserve">
-    <value>The session was ended because the logon time limit was reached.</value>
+    <value>De sessie is beëindigd omdat de tijdslimiet voor aanmelding is bereikt.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ReplacedByOtherConnection" xml:space="preserve">
-    <value>The session was taken over by another connection.</value>
+    <value>De sessie is overgenomen door een andere verbinding.</value>
+  </data>
+  <data name="Terminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+  <data name="ApplicationName_Terminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+  <data name="AddConsoleInTheSettingsDots" xml:space="preserve">
+    <value>Geen console gevonden. Voeg een console toe in de instellingen...</value>
+  </data>
+  <data name="ConsoleProcessHasEnded" xml:space="preserve">
+    <value>Het consoleproces is beëindigd!</value>
+  </data>
+  <data name="ApplyThemeToConsoles" xml:space="preserve">
+    <value>Thema toepassen op consoles</value>
+  </data>
+  <data name="ConsoleColorCanBeChangedUnderSettingsAppearance" xml:space="preserve">
+    <value>De kleuren van de consoles kunnen worden gewijzigd naar het toepassingsthema onder Instellingen &gt; Vormgeving</value>
+  </data>
+  <data name="HelpMessage_ApplyThemeToConsoles" xml:space="preserve">
+    <value>Als je deze optie inschakelt, worden de standaardinstellingen van de consoles (bijv. PowerShell, Command Prompt, WSL) in het register onder HKCU:\Console overschreven, zodat ze overeenkomen met het toepassingsthema. Dit is een globale systeeminstelling die de vormgeving van de normale consolevensters kan beïnvloeden.
+
+Alleen de consoles die in de Terminal-instellingen zijn geconfigureerd, worden gewijzigd.
+
+Klik rechtsboven op de knop Help / documentatie (links van de knop Minimaliseren) of ga naar https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance voor meer informatie. Daar zijn de waarden gedocumenteerd die worden aangepast.
+
+Als de optie weer wordt uitgeschakeld, worden de waarden niet meer gewijzigd. De oorspronkelijke waarden worden echter NIET hersteld.</value>
+  </data>
+  <data name="NoValidConsolePath" xml:space="preserve">
+    <value>Het pad moet eindigen op "pwsh.exe", "powershell.exe", "wsl.exe" of "cmd.exe"!</value>
+  </data>
+  <data name="PowerShell" xml:space="preserve">
+    <value>PowerShell</value>
+  </data>
+  <data name="ConsoleWindowNotFoundMessage" xml:space="preserve">
+    <value>Het venster van de console is niet gevonden. Controleer of de console buiten de toepassing wordt gestart.</value>
+  </data>
+  <data name="ConsoleXIsNotConfiguredMessage" xml:space="preserve">
+    <value>De console "{0}" is niet geconfigureerd. Voeg deze toe in de instellingen of selecteer een andere in het profiel of de groep.</value>
+  </data>
+  <data name="Console" xml:space="preserve">
+    <value>Console</value>
+  </data>
+  <data name="Consoles" xml:space="preserve">
+    <value>Consoles</value>
+  </data>
+  <data name="NotConfigured" xml:space="preserve">
+    <value>(niet geconfigureerd)</value>
+  </data>
+  <data name="AddConsole" xml:space="preserve">
+    <value>Console toevoegen</value>
+  </data>
+  <data name="EditConsole" xml:space="preserve">
+    <value>Console bewerken</value>
+  </data>
+  <data name="DeleteConsole" xml:space="preserve">
+    <value>Console verwijderen</value>
+  </data>
+  <data name="DeleteConsoles" xml:space="preserve">
+    <value>Consoles verwijderen</value>
+  </data>
+  <data name="DeleteConsoleMessage" xml:space="preserve">
+    <value>De geselecteerde console wordt definitief verwijderd.</value>
+  </data>
+  <data name="DeleteConsolesMessage" xml:space="preserve">
+    <value>De geselecteerde consoles worden definitief verwijderd.</value>
+  </data>
+  <data name="DetectConsoles" xml:space="preserve">
+    <value>Detecteren</value>
+  </data>
+  <data name="HelpMessage_DetectConsoles" xml:space="preserve">
+    <value>Voegt de geïnstalleerde consoles (PowerShell, Windows PowerShell, Command Prompt, WSL) toe die in de lijst ontbreken.</value>
+  </data>
+  <data name="HelpMessage_PowerShellSettings" xml:space="preserve">
+    <value>Alleen gebruikt voor PowerShell en Windows PowerShell. De argumenten van andere consoles worden in de lijst ingesteld.</value>
+  </data>
+  <data name="NoMissingConsolesFound" xml:space="preserve">
+    <value>Alle geïnstalleerde consoles staan al in de lijst.</value>
   </data>
 </root>
