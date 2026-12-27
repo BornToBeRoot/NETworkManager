@@ -1727,15 +1727,6 @@ Profilfiler påvirkes ikke!</value>
   <data name="MaxWindowsThreads" xml:space="preserve">
     <value>Maks. samtidige tråde til Windows-værtsoplysninger</value>
   </data>
-  <data name="PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
-  <data name="ConfigureThePathToPowerShellInTheSettingsDots" xml:space="preserve">
-    <value>Konfigurer stien til PowerShell i indstillingerne...</value>
-  </data>
-  <data name="PowerShellProcessHasEnded" xml:space="preserve">
-    <value>PowerShell-processen er afsluttet!</value>
-  </data>
   <data name="ExecutionPolicy" xml:space="preserve">
     <value>Udførelsespolitik</value>
   </data>
@@ -2312,9 +2303,6 @@ Hvis ping og kontrol af offentlig IP-adresse er deaktiveret, bruges kun den inte
   <data name="ApplicationName_PortScanner" xml:space="preserve">
     <value>Portscanner</value>
   </data>
-  <data name="ApplicationName_PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
   <data name="ApplicationName_PuTTY" xml:space="preserve">
     <value>PuTTY</value>
   </data>
@@ -2803,21 +2791,6 @@ Aktiver kryptering af profilfilen under Indstillinger &gt; Profiler for at gemme
   <data name="Command" xml:space="preserve">
     <value>Kommando</value>
   </data>
-  <data name="ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Anvend tema på PowerShell-konsollen</value>
-  </data>
-  <data name="PowerShellConsoleColorCanBeChangedUnderSettingsGeneralApperance" xml:space="preserve">
-    <value>Farven på PowerShell-konsollen kan ændres til programmets tema under Indstillinger &gt; Generelt &gt; Udseende</value>
-  </data>
-  <data name="HelpMessage_ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Hvis du aktiverer denne indstilling, overskrives standardindstillingerne for PowerShell-konsollen i registreringsdatabasen under HKCU:\Console, så PowerShell-konsolvinduet matcher programmets tema. Dette er en global systemindstilling der kan påvirke udseendet af det normale PowerShell-vindue.
-
-Kun de PowerShell-konsoller der er konfigureret i PowerShell-indstillingerne, ændres. Både Windows PowerShell og PWSH (PowerShell 7 og nyere) understøttes.
-
-Klik på knappen Hjælp / dokumentation i øverste højre hjørne (til venstre for knappen Minimer), eller gå til https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance for at få flere oplysninger. Her er de værdier dokumenteret som vil blive justeret.
-
-Hvis indstillingen deaktiveres igen, ændres værdierne ikke længere. De oprindelige værdier gendannes dog IKKE.</value>
-  </data>
   <data name="InputCannotEndWithSemicolon" xml:space="preserve">
     <value>Input må ikke slutte med et ";"!</value>
   </data>
@@ -2883,9 +2856,6 @@ Hvis indstillingen deaktiveres igen, ændres værdierne ikke længere. De oprind
   </data>
   <data name="ResolveIPAddressForThisHost" xml:space="preserve">
     <value>Opløs IP-adressen for denne vært (IPv4 foretrækkes)</value>
-  </data>
-  <data name="NoValidPowerShellPath" xml:space="preserve">
-    <value>En gyldig sti til PowerShell skal slutte med "pwsh.exe" eller "powershell.exe"!</value>
   </data>
   <data name="NoValidPuTTYPath" xml:space="preserve">
     <value>En gyldig sti til PuTTY skal slutte med "PuTTY.exe"!</value>
@@ -5895,41 +5865,119 @@ Kontroller at filen og dens mappe er tilgængelige (f.eks. ikke åbnet af et and
     <value>Magic packet sendt til {0} ({1}).</value>
   </data>
   <data name="EnterValidScreenSize" xml:space="preserve">
-    <value>Enter a valid size (200 - 8192)!</value>
+    <value>Angiv en gyldig størrelse (200 - 8192)!</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_UnknownX" xml:space="preserve">
-    <value>Unknown disconnect reason (code {0}).</value>
+    <value>Ukendt årsag til afbrydelsen (kode {0}).</value>
   </data>
   <data name="NoOpenConnections" xml:space="preserve">
-    <value>No open connections</value>
+    <value>Ingen åbne forbindelser</value>
   </data>
   <data name="ConnectAsDots" xml:space="preserve">
-    <value>Connect as...</value>
+    <value>Opret forbindelse som...</value>
   </data>
   <data name="HelpMessage_RemoteDesktopAdjustScreenAutomatically" xml:space="preserve">
-    <value>The screen size of the session follows the size of the view, e.g. when the window is resized.
+    <value>Sessionens skærmstørrelse følger visningens størrelse, f.eks. når vinduets størrelse ændres.
 
-With "Use the current view size as the screen size", the size is only set when connecting.</value>
+Med "Brug den aktuelle visningsstørrelse som skærmstørrelse" angives størrelsen kun når der oprettes forbindelse.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_NLARequired" xml:space="preserve">
-    <value>The remote computer requires Network Level Authentication (NLA). Enable "Credential Security Support Provider" (CredSSP) in the profile, group or settings.</value>
+    <value>Fjerncomputeren kræver Network Level Authentication (NLA). Aktiver "Credential Security Support Provider" (CredSSP) i profilen, gruppen eller indstillingerne.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ConnectionDenied" xml:space="preserve">
-    <value>The server denied the connection.</value>
+    <value>Serveren afviste forbindelsen.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_IdleTimeout" xml:space="preserve">
-    <value>The session was ended because the idle time limit was reached.</value>
+    <value>Sessionen blev afsluttet fordi tidsgrænsen for inaktivitet blev nået.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_InsufficientPrivileges" xml:space="preserve">
-    <value>The user is not allowed to log on through Remote Desktop.</value>
+    <value>Brugeren har ikke tilladelse til at logge på via Fjernskrivebord.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LicenseErrorX" xml:space="preserve">
-    <value>The connection was refused because of a problem with the Remote Desktop licenses (code {0}).</value>
+    <value>Forbindelsen blev afvist på grund af et problem med Fjernskrivebord-licenserne (kode {0}).</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LogonTimeout" xml:space="preserve">
-    <value>The session was ended because the logon time limit was reached.</value>
+    <value>Sessionen blev afsluttet fordi tidsgrænsen for logon blev nået.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ReplacedByOtherConnection" xml:space="preserve">
-    <value>The session was taken over by another connection.</value>
+    <value>Sessionen blev overtaget af en anden forbindelse.</value>
+  </data>
+  <data name="Terminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+  <data name="ApplicationName_Terminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+  <data name="AddConsoleInTheSettingsDots" xml:space="preserve">
+    <value>Ingen konsol fundet. Tilføj en konsol i indstillingerne...</value>
+  </data>
+  <data name="ConsoleProcessHasEnded" xml:space="preserve">
+    <value>Konsolprocessen er afsluttet!</value>
+  </data>
+  <data name="ApplyThemeToConsoles" xml:space="preserve">
+    <value>Anvend tema på konsoller</value>
+  </data>
+  <data name="ConsoleColorCanBeChangedUnderSettingsAppearance" xml:space="preserve">
+    <value>Farverne på konsollerne kan ændres til programmets tema under Indstillinger &gt; Udseende</value>
+  </data>
+  <data name="HelpMessage_ApplyThemeToConsoles" xml:space="preserve">
+    <value>Hvis du aktiverer denne indstilling, overskrives standardindstillingerne for konsollerne (f.eks. PowerShell, Command Prompt, WSL) i registreringsdatabasen under HKCU:\Console, så de matcher programmets tema. Dette er en global systemindstilling der kan påvirke udseendet af de normale konsolvinduer.
+
+Kun de konsoller der er konfigureret i Terminal-indstillingerne, ændres.
+
+Klik på knappen Hjælp / dokumentation i øverste højre hjørne (til venstre for knappen Minimer), eller gå til https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance for at få flere oplysninger. Her er de værdier dokumenteret som vil blive justeret.
+
+Hvis indstillingen deaktiveres igen, ændres værdierne ikke længere. De oprindelige værdier gendannes dog IKKE.</value>
+  </data>
+  <data name="NoValidConsolePath" xml:space="preserve">
+    <value>Stien skal slutte med "pwsh.exe", "powershell.exe", "wsl.exe" eller "cmd.exe"!</value>
+  </data>
+  <data name="PowerShell" xml:space="preserve">
+    <value>PowerShell</value>
+  </data>
+  <data name="ConsoleWindowNotFoundMessage" xml:space="preserve">
+    <value>Konsollens vindue blev ikke fundet. Kontroller om konsollen starter uden for programmet.</value>
+  </data>
+  <data name="ConsoleXIsNotConfiguredMessage" xml:space="preserve">
+    <value>Konsollen "{0}" er ikke konfigureret. Tilføj den i indstillingerne, eller vælg en anden i profilen eller gruppen.</value>
+  </data>
+  <data name="Console" xml:space="preserve">
+    <value>Konsol</value>
+  </data>
+  <data name="Consoles" xml:space="preserve">
+    <value>Konsoller</value>
+  </data>
+  <data name="NotConfigured" xml:space="preserve">
+    <value>(ikke konfigureret)</value>
+  </data>
+  <data name="AddConsole" xml:space="preserve">
+    <value>Tilføj konsol</value>
+  </data>
+  <data name="EditConsole" xml:space="preserve">
+    <value>Rediger konsol</value>
+  </data>
+  <data name="DeleteConsole" xml:space="preserve">
+    <value>Slet konsol</value>
+  </data>
+  <data name="DeleteConsoles" xml:space="preserve">
+    <value>Slet konsoller</value>
+  </data>
+  <data name="DeleteConsoleMessage" xml:space="preserve">
+    <value>Den valgte konsol vil blive slettet permanent.</value>
+  </data>
+  <data name="DeleteConsolesMessage" xml:space="preserve">
+    <value>De valgte konsoller vil blive slettet permanent.</value>
+  </data>
+  <data name="DetectConsoles" xml:space="preserve">
+    <value>Registrer</value>
+  </data>
+  <data name="HelpMessage_DetectConsoles" xml:space="preserve">
+    <value>Tilføjer de installerede konsoller (PowerShell, Windows PowerShell, Command Prompt, WSL) der mangler på listen.</value>
+  </data>
+  <data name="HelpMessage_PowerShellSettings" xml:space="preserve">
+    <value>Bruges kun til PowerShell og Windows PowerShell. Argumenterne for andre konsoller angives på listen.</value>
+  </data>
+  <data name="NoMissingConsolesFound" xml:space="preserve">
+    <value>Alle installerede konsoller er allerede på listen.</value>
   </data>
 </root>
