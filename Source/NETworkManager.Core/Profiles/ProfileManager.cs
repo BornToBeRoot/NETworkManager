@@ -1,4 +1,5 @@
 ﻿using log4net;
+using NETworkManager.Models.Terminal;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
 using System;
@@ -11,6 +12,7 @@ using System.Security;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Xml.Linq;
 using System.Xml.Serialization;
 
 namespace NETworkManager.Profiles;
@@ -1077,6 +1079,8 @@ public static class ProfileManager
     /// <param name="jsonString">JSON string to deserialize.</param>
     private static void DeserializeFromJson(string jsonString)
     {
+        jsonString = PowerShellRename.UpgradeJson(jsonString);
+
         try
         {
             var profileFileData = JsonSerializer.Deserialize<ProfileFileData>(jsonString, JsonOptions);
@@ -1120,7 +1124,12 @@ public static class ProfileManager
     {
         XmlSerializer xmlSerializer = new(typeof(List<GroupInfoSerializable>));
 
-        var groupsSerializable = xmlSerializer.Deserialize(stream) as List<GroupInfoSerializable>;
+        var document = XDocument.Load(stream);
+        PowerShellRename.UpgradeXml(document);
+
+        using var reader = document.CreateReader();
+
+        var groupsSerializable = xmlSerializer.Deserialize(reader) as List<GroupInfoSerializable>;
 
         if (groupsSerializable == null)
             throw new InvalidOperationException("Failed to deserialize XML profile file.");

@@ -3,11 +3,11 @@ using NETworkManager.ViewModels;
 
 namespace NETworkManager.Views;
 
-public partial class PowerShellSettingsView
+public partial class TerminalSettingsView
 {
-    private readonly PowerShellSettingsViewModel _viewModel = new();
+    private readonly TerminalSettingsViewModel _viewModel = new();
 
-    public PowerShellSettingsView()
+    public TerminalSettingsView()
     {
         InitializeComponent();
         DataContext = _viewModel;

@@ -7,14 +7,14 @@ using System.Linq;
 using log4net;
 using Microsoft.Win32;
 
-namespace NETworkManager.Models.PowerShell;
+namespace NETworkManager.Models.Terminal;
 
 /// <summary>
-///     Class with static methods for PowerShell.
+///     Class with static methods for the consoles of the Terminal.
 /// </summary>
-public static class PowerShell
+public static class Terminal
 {
-    private static readonly ILog Log = LogManager.GetLogger(typeof(PowerShell));
+    private static readonly ILog Log = LogManager.GetLogger(typeof(Terminal));
 
     /// <summary>
     /// Windows PowerShell file name.
@@ -220,11 +220,11 @@ public static class PowerShell
     private static int ToColorRef((byte R, byte G, byte B) color) => color.R | (color.G << 8) | (color.B << 16);
 
     /// <summary>
-    ///     Build command line arguments based on a <see cref="PowerShellSessionInfo" />.
+    ///     Build command line arguments based on a <see cref="TerminalSessionInfo" />.
     /// </summary>
-    /// <param name="sessionInfo">Instance of <see cref="PowerShellSessionInfo" />.</param>
+    /// <param name="sessionInfo">Instance of <see cref="TerminalSessionInfo" />.</param>
     /// <returns>Command line arguments like "-NoExit -ExecutionPolicy RemoteSigned ...".</returns>
-    public static string BuildCommandLine(PowerShellSessionInfo sessionInfo)
+    public static string BuildCommandLine(TerminalSessionInfo sessionInfo)
     {
         var command = $"-NoExit -ExecutionPolicy {sessionInfo.ExecutionPolicy} {sessionInfo.AdditionalCommandLine}";
 

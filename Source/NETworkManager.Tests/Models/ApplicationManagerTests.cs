@@ -9,7 +9,7 @@ public class ApplicationManagerTests
     [InlineData(ApplicationName.RemoteDesktop)]
     [InlineData(ApplicationName.PuTTY)]
     [InlineData(ApplicationName.TigerVNC)]
-    [InlineData(ApplicationName.PowerShell)]
+    [InlineData(ApplicationName.Terminal)]
     public void HostForApplicationResolvedViaWindowsWithoutTrailingDot(ApplicationName name)
     {
         Assert.Equal("gateway", ApplicationManager.GetHostForApplication(name, "gateway."));

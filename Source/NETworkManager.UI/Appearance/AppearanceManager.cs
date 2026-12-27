@@ -107,7 +107,7 @@ public static class AppearanceManager
     public const string SurfaceWindowInactiveBrushKey = "Brushes.Surface.Window.Inactive";
 
     /// <summary>
-    ///     Background of the consoles (PuTTY, PowerShell): the background of the boxes of the current theme.
+    ///     Background of the consoles (PuTTY, Terminal): the background of the boxes of the current theme.
     /// </summary>
     public static (byte R, byte G, byte B) ConsoleBackground { get; private set; } = (0x25, 0x25, 0x25);
 
@@ -123,7 +123,7 @@ public static class AppearanceManager
 
     /// <summary>
     ///     Raised after a theme change that changed the console colors, when all resources are set (to update the
-    ///     profiles of PuTTY / PowerShell).
+    ///     profiles of PuTTY / Terminal).
     /// </summary>
     public static event EventHandler ConsoleColorsChanged;
 
@@ -489,7 +489,7 @@ public static class AppearanceManager
         _accentColor = accent;
         ApplyWindowBrush();
 
-        // Consoles (PuTTY, PowerShell): background of the box around them, the text a bit muted (like before:
+        // Consoles (PuTTY, Terminal): background of the box around them, the text a bit muted (like before:
         // #BBBBBB on #252525), bold text in the foreground of the theme
         ConsoleBackground = ToRgb(background);
         ConsoleForeground =

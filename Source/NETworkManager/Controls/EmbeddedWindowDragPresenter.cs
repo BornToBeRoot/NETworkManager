@@ -8,7 +8,7 @@ using NETworkManager.Models;
 namespace NETworkManager.Controls;
 
 /// <summary>
-///     Hosts an embedded window (Remote Desktop, PowerShell, PuTTY, TigerVNC, WebView2) of a tab. While a window with
+///     Hosts an embedded window (Remote Desktop, Terminal, PuTTY, TigerVNC, WebView2) of a tab. While a window with
 ///     tabs of the application is dragged (<see cref="IsDragging" />, e.g. a tab is dragged out), the embedded window
 ///     is hidden: it is always drawn on top of WPF elements (airspace) and would cover the drop zones of Dragablz
 ///     (split the tabs). Instead of an empty area, a placeholder with the icon of the application and the title of the

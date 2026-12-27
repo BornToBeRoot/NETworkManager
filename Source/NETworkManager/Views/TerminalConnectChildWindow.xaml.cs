@@ -5,9 +5,9 @@ using NETworkManager.Utilities.WPF;
 
 namespace NETworkManager.Views;
 
-public partial class PowerShellConnectChildWindow
+public partial class TerminalConnectChildWindow
 {
-    public PowerShellConnectChildWindow()
+    public TerminalConnectChildWindow()
     {
         InitializeComponent();
     }

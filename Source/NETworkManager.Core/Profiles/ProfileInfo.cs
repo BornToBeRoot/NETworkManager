@@ -2,7 +2,7 @@
 using DnsClient;
 using NETworkManager.Models;
 using NETworkManager.Models.Network;
-using NETworkManager.Models.PowerShell;
+using NETworkManager.Models.Terminal;
 using NETworkManager.Models.PuTTY;
 using NETworkManager.Models.RDAP;
 using NETworkManager.Models.RemoteDesktop;
@@ -191,17 +191,17 @@ public class ProfileInfo
         RemoteDesktop_MenuAndWindowAnimation = profile.RemoteDesktop_MenuAndWindowAnimation;
         RemoteDesktop_VisualStyles = profile.RemoteDesktop_VisualStyles;
 
-        // PowerShell
-        PowerShell_Enabled = profile.PowerShell_Enabled;
-        PowerShell_EnableRemoteConsole = profile.PowerShell_EnableRemoteConsole;
-        PowerShell_InheritHost = profile.PowerShell_InheritHost;
-        PowerShell_Host = profile.PowerShell_Host;
-        PowerShell_OverrideCommand = profile.PowerShell_OverrideCommand;
-        PowerShell_Command = profile.PowerShell_Command;
-        PowerShell_OverrideAdditionalCommandLine = profile.PowerShell_OverrideAdditionalCommandLine;
-        PowerShell_AdditionalCommandLine = profile.PowerShell_AdditionalCommandLine;
-        PowerShell_OverrideExecutionPolicy = profile.PowerShell_OverrideExecutionPolicy;
-        PowerShell_ExecutionPolicy = profile.PowerShell_ExecutionPolicy;
+        // Terminal
+        Terminal_Enabled = profile.Terminal_Enabled;
+        Terminal_EnableRemoteConsole = profile.Terminal_EnableRemoteConsole;
+        Terminal_InheritHost = profile.Terminal_InheritHost;
+        Terminal_Host = profile.Terminal_Host;
+        Terminal_OverrideCommand = profile.Terminal_OverrideCommand;
+        Terminal_Command = profile.Terminal_Command;
+        Terminal_OverrideAdditionalCommandLine = profile.Terminal_OverrideAdditionalCommandLine;
+        Terminal_AdditionalCommandLine = profile.Terminal_AdditionalCommandLine;
+        Terminal_OverrideExecutionPolicy = profile.Terminal_OverrideExecutionPolicy;
+        Terminal_ExecutionPolicy = profile.Terminal_ExecutionPolicy;
 
         // PuTTY
         PuTTY_Enabled = profile.PuTTY_Enabled;
@@ -638,18 +638,18 @@ public class ProfileInfo
     public bool RemoteDesktop_MenuAndWindowAnimation { get; set; }
     public bool RemoteDesktop_VisualStyles { get; set; }
 
-    public bool PowerShell_Enabled { get; set; }
-    public bool PowerShell_EnableRemoteConsole { get; set; } = true;
-    public bool PowerShell_InheritHost { get; set; } = true;
-    public string PowerShell_Host { get; set; }
-    public bool PowerShell_OverrideCommand { get; set; }
-    public string PowerShell_Command { get; set; }
-    public bool PowerShell_OverrideAdditionalCommandLine { get; set; }
-    public string PowerShell_AdditionalCommandLine { get; set; }
-    public bool PowerShell_OverrideExecutionPolicy { get; set; }
+    public bool Terminal_Enabled { get; set; }
+    public bool Terminal_EnableRemoteConsole { get; set; } = true;
+    public bool Terminal_InheritHost { get; set; } = true;
+    public string Terminal_Host { get; set; }
+    public bool Terminal_OverrideCommand { get; set; }
+    public string Terminal_Command { get; set; }
+    public bool Terminal_OverrideAdditionalCommandLine { get; set; }
+    public string Terminal_AdditionalCommandLine { get; set; }
+    public bool Terminal_OverrideExecutionPolicy { get; set; }
 
-    public ExecutionPolicy PowerShell_ExecutionPolicy { get; set; } =
-        GlobalStaticConfiguration.PowerShell_ExecutionPolicy;
+    public ExecutionPolicy Terminal_ExecutionPolicy { get; set; } =
+        GlobalStaticConfiguration.Terminal_ExecutionPolicy;
 
     public bool PuTTY_Enabled { get; set; }
     public ConnectionMode PuTTY_ConnectionMode { get; set; }
@@ -743,7 +743,7 @@ public class ProfileInfo
             ApplicationName.Traceroute => Traceroute_Enabled,
             ApplicationName.DNSLookup => DNSLookup_Enabled,
             ApplicationName.RemoteDesktop => RemoteDesktop_Enabled,
-            ApplicationName.PowerShell => PowerShell_Enabled,
+            ApplicationName.Terminal => Terminal_Enabled,
             ApplicationName.PuTTY => PuTTY_Enabled,
             ApplicationName.TigerVNC => TigerVNC_Enabled,
             ApplicationName.WebConsole => WebConsole_Enabled,
@@ -775,7 +775,7 @@ public class ProfileInfo
             ApplicationName.Traceroute => Traceroute_Host,
             ApplicationName.DNSLookup => DNSLookup_Host,
             ApplicationName.RemoteDesktop => RemoteDesktop_Host,
-            ApplicationName.PowerShell => PowerShell_Host,
+            ApplicationName.Terminal => Terminal_Host,
             ApplicationName.PuTTY => PuTTY_HostOrSerialLine,
             ApplicationName.TigerVNC => TigerVNC_Host,
             ApplicationName.WebConsole => WebConsole_Url,

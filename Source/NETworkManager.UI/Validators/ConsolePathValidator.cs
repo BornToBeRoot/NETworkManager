@@ -6,7 +6,7 @@ using NETworkManager.Localization.Resources;
 
 namespace NETworkManager.Validators;
 
-public class PowerShellPathValidator : ValidationRule
+public class ConsolePathValidator : ValidationRule
 {
     private static readonly string[] fileNames = { "powershell.exe", "pwsh.exe" };
 
@@ -14,6 +14,6 @@ public class PowerShellPathValidator : ValidationRule
     {
         return fileNames.Contains(Path.GetFileName((string)value).ToLower())
             ? ValidationResult.ValidResult
-            : new ValidationResult(false, Strings.NoValidPowerShellPath);
+            : new ValidationResult(false, Strings.NoValidConsolePath);
     }
 }

@@ -3,7 +3,7 @@ using Lextm.SharpSnmpLib.Messaging;
 using NETworkManager.Models.Appearance;
 using NETworkManager.Models.Export;
 using NETworkManager.Models.Network;
-using NETworkManager.Models.PowerShell;
+using NETworkManager.Models.Terminal;
 using NETworkManager.Models.PuTTY;
 using NETworkManager.Models.RDAP;
 using NETworkManager.Models.RemoteDesktop;
@@ -425,9 +425,9 @@ public static class GlobalStaticConfiguration
     public static NetworkConnectionType RemoteDesktop_NetworkConnectionType =>
         NetworkConnectionType.DetectAutomatically;
 
-    // PowerShell
-    public static string PowerShell_Command => "Set-Location ~";
-    public static ExecutionPolicy PowerShell_ExecutionPolicy => ExecutionPolicy.RemoteSigned;
+    // Terminal
+    public static string Terminal_Command => "Set-Location ~";
+    public static ExecutionPolicy Terminal_ExecutionPolicy => ExecutionPolicy.RemoteSigned;
 
     // PuTTY
     public static ConnectionMode PuTTY_DefaultConnectionMode => ConnectionMode.SSH;

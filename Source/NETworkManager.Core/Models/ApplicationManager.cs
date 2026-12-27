@@ -31,7 +31,7 @@ public static class ApplicationManager
 
     /// <summary>
     ///     Gets the host to open in an application (e.g. the hostname of an IP Scanner result or the target of the run
-    ///     command): for an application that resolves it via Windows (Remote Desktop, PuTTY, TigerVNC, PowerShell)
+    ///     command): for an application that resolves it via Windows (Remote Desktop, PuTTY, TigerVNC, Terminal)
     ///     without the trailing dot (see <see cref="DNSClientHelper.SanitizeHostname" />). The other applications resolve
     ///     it via NETworkManager and keep the dot of a single-label name (see <see cref="DNSClientHelper.TrimTrailingDot" />).
     ///     Used by <c>NavigationManager.Open</c> for every request.
@@ -43,7 +43,7 @@ public static class ApplicationManager
     {
         // Not the Web Console: its target is a URL, created by WebConsoleUrlHelper (which also removes the dot)
         return name is ApplicationName.RemoteDesktop or ApplicationName.PuTTY or ApplicationName.TigerVNC
-            or ApplicationName.PowerShell
+            or ApplicationName.Terminal
             ? DNSClientHelper.SanitizeHostname(host)
             : host;
     }

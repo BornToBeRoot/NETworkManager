@@ -95,9 +95,9 @@
                                     </Setter>
                                 </DataTrigger.Setters>
                             </DataTrigger>
-                            <!-- Add ContextMenu for PowerShell -->
+                            <!-- Add ContextMenu for Terminal -->
                             <DataTrigger Binding="{Binding ApplicationName}"
-                                         Value="{x:Static models:ApplicationName.PowerShell}">
+                                         Value="{x:Static models:ApplicationName.Terminal}">
                                 <DataTrigger.Setters>
                                     <Setter Property="HeaderItemTemplate">
                                         <Setter.Value>
@@ -109,7 +109,7 @@
                                                                 IsOpen="{Binding Data.HeaderContextMenuIsOpen, Source={StaticResource BindingProxy}, Mode=OneWayToSource}">
                                                                 <MenuItem
                                                                     Header="{x:Static localization:Strings.Reconnect}"
-                                                                    Command="{Binding Data.PowerShell_ReconnectCommand, Source={StaticResource BindingProxy}}"
+                                                                    Command="{Binding Data.Terminal_ReconnectCommand, Source={StaticResource BindingProxy}}"
                                                                     CommandParameter="{Binding View}">
                                                                     <MenuItem.Icon>
                                                                         <Rectangle Width="16" Height="16"
@@ -124,7 +124,7 @@
                                                                 <Separator />
                                                                 <MenuItem
                                                                     Header="{x:Static localization:Strings.Resize}"
-                                                                    Command="{Binding Data.PowerShell_ResizeWindowCommand, Source={StaticResource BindingProxy}}"
+                                                                    Command="{Binding Data.Terminal_ResizeWindowCommand, Source={StaticResource BindingProxy}}"
                                                                     CommandParameter="{Binding View}">
                                                                     <MenuItem.Icon>
                                                                         <Rectangle Width="16" Height="16"

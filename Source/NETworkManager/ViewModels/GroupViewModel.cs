@@ -1,6 +1,6 @@
 using DnsClient;
 using NETworkManager.Models.Network;
-using NETworkManager.Models.PowerShell;
+using NETworkManager.Models.Terminal;
 using NETworkManager.Models.PuTTY;
 using NETworkManager.Models.RemoteDesktop;
 using NETworkManager.Profiles;
@@ -1375,9 +1375,9 @@ public class GroupViewModel : ViewModelBase
 
     #endregion
 
-    #region PowerShell
+    #region Terminal
 
-    public bool PowerShell_OverrideCommand
+    public bool Terminal_OverrideCommand
     {
         get;
         set
@@ -1390,7 +1390,7 @@ public class GroupViewModel : ViewModelBase
         }
     }
 
-    public string PowerShell_Command
+    public string Terminal_Command
     {
         get;
         set
@@ -1403,7 +1403,7 @@ public class GroupViewModel : ViewModelBase
         }
     }
 
-    public bool PowerShell_OverrideAdditionalCommandLine
+    public bool Terminal_OverrideAdditionalCommandLine
     {
         get;
         set
@@ -1416,7 +1416,7 @@ public class GroupViewModel : ViewModelBase
         }
     }
 
-    public string PowerShell_AdditionalCommandLine
+    public string Terminal_AdditionalCommandLine
     {
         get;
         set
@@ -1429,7 +1429,7 @@ public class GroupViewModel : ViewModelBase
         }
     }
 
-    public bool PowerShell_OverrideExecutionPolicy
+    public bool Terminal_OverrideExecutionPolicy
     {
         get;
         set
@@ -1442,9 +1442,9 @@ public class GroupViewModel : ViewModelBase
         }
     }
 
-    public IEnumerable<ExecutionPolicy> PowerShell_ExecutionPolicies { get; set; }
+    public IEnumerable<ExecutionPolicy> Terminal_ExecutionPolicies { get; set; }
 
-    public ExecutionPolicy PowerShell_ExecutionPolicy
+    public ExecutionPolicy Terminal_ExecutionPolicy
     {
         get;
         set
@@ -1953,15 +1953,15 @@ public class GroupViewModel : ViewModelBase
         RemoteDesktop_MenuAndWindowAnimation = groupInfo.RemoteDesktop_MenuAndWindowAnimation;
         RemoteDesktop_VisualStyles = groupInfo.RemoteDesktop_VisualStyles;
 
-        // PowerShell
-        PowerShell_OverrideCommand = groupInfo.PowerShell_OverrideCommand;
-        PowerShell_Command = groupInfo.PowerShell_Command;
-        PowerShell_OverrideAdditionalCommandLine = groupInfo.PowerShell_OverrideAdditionalCommandLine;
-        PowerShell_AdditionalCommandLine = groupInfo.PowerShell_AdditionalCommandLine;
-        PowerShell_OverrideExecutionPolicy = groupInfo.PowerShell_OverrideExecutionPolicy;
-        PowerShell_ExecutionPolicies = Enum.GetValues(typeof(ExecutionPolicy)).Cast<ExecutionPolicy>().ToList();
-        PowerShell_ExecutionPolicy =
-            PowerShell_ExecutionPolicies.FirstOrDefault(x => x == groupInfo.PowerShell_ExecutionPolicy);
+        // Terminal
+        Terminal_OverrideCommand = groupInfo.Terminal_OverrideCommand;
+        Terminal_Command = groupInfo.Terminal_Command;
+        Terminal_OverrideAdditionalCommandLine = groupInfo.Terminal_OverrideAdditionalCommandLine;
+        Terminal_AdditionalCommandLine = groupInfo.Terminal_AdditionalCommandLine;
+        Terminal_OverrideExecutionPolicy = groupInfo.Terminal_OverrideExecutionPolicy;
+        Terminal_ExecutionPolicies = Enum.GetValues(typeof(ExecutionPolicy)).Cast<ExecutionPolicy>().ToList();
+        Terminal_ExecutionPolicy =
+            Terminal_ExecutionPolicies.FirstOrDefault(x => x == groupInfo.Terminal_ExecutionPolicy);
 
         // PuTTY
         PuTTY_OverrideUsername = groupInfo.PuTTY_OverrideUsername;

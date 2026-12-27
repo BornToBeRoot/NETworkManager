@@ -63,7 +63,7 @@ public static class RunCommandManager
     private static readonly ApplicationName[] HostApplications =
     [
         ApplicationName.PingMonitor, ApplicationName.Traceroute, ApplicationName.DNSLookup,
-        ApplicationName.RemoteDesktop, ApplicationName.PuTTY, ApplicationName.PowerShell, ApplicationName.TigerVNC,
+        ApplicationName.RemoteDesktop, ApplicationName.PuTTY, ApplicationName.Terminal, ApplicationName.TigerVNC,
         ApplicationName.IPGeolocation, ApplicationName.Whois, ApplicationName.RDAP, ApplicationName.SNMP,
         ApplicationName.IPScanner
     ];
@@ -80,7 +80,7 @@ public static class RunCommandManager
         [RunCommandTargetKind.Hostname] =
         [
             ApplicationName.PingMonitor, ApplicationName.Traceroute, ApplicationName.DNSLookup,
-            ApplicationName.RemoteDesktop, ApplicationName.PuTTY, ApplicationName.PowerShell, ApplicationName.TigerVNC,
+            ApplicationName.RemoteDesktop, ApplicationName.PuTTY, ApplicationName.Terminal, ApplicationName.TigerVNC,
             ApplicationName.SNMP, ApplicationName.IPScanner
         ],
         [RunCommandTargetKind.Hosts] = [ApplicationName.PingMonitor, ApplicationName.DNSLookup, ApplicationName.IPScanner],
@@ -104,7 +104,7 @@ public static class RunCommandManager
     /// </summary>
     private static readonly HashSet<ApplicationName> ConnectDialogApplications =
     [
-        ApplicationName.RemoteDesktop, ApplicationName.PowerShell, ApplicationName.PuTTY, ApplicationName.TigerVNC,
+        ApplicationName.RemoteDesktop, ApplicationName.Terminal, ApplicationName.PuTTY, ApplicationName.TigerVNC,
         ApplicationName.WebConsole
     ];
 
@@ -406,7 +406,7 @@ public static class RunCommandManager
         {
             ApplicationName.IPScanner or ApplicationName.PortScanner or ApplicationName.PingMonitor =>
                 new MultipleHostsRangeValidator(),
-            ApplicationName.Traceroute or ApplicationName.PowerShell or ApplicationName.PuTTY
+            ApplicationName.Traceroute or ApplicationName.Terminal or ApplicationName.PuTTY
                 or ApplicationName.TigerVNC => new IPAddressOrHostnameValidator(),
             ApplicationName.RemoteDesktop => new RemoteDesktopHostnameAndPortValidator(),
             ApplicationName.WebConsole => new HttpAndHttpsUriValidator(),
@@ -661,7 +661,7 @@ public static class RunCommandManager
                 new RunCommandSyntaxPart(RunCommandSyntaxPartKind.Target, Strings.Host,
                     $"<{Strings.Host}>[:<{Strings.Port}>]")
             ]),
-            ApplicationName.PowerShell => Create(name, ["ps", "pwsh"], [Target(Strings.Host)]),
+            ApplicationName.Terminal => Create(name, ["ps", "pwsh"], [Target(Strings.Host)]),
             ApplicationName.PuTTY => Create(name, ["ssh"], [Target(Strings.Host)]),
             ApplicationName.TigerVNC => Create(name, ["vnc"], [Target(Strings.Host)]),
             ApplicationName.WebConsole => Create(name, ["web"], [Target(Strings.URL)]),

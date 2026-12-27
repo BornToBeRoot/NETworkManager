@@ -414,7 +414,7 @@ public abstract class ProfileHostViewModelBase : ViewModelBase, IProfileHostView
 
     /// <summary>
     ///     Called when a dialog in the <see cref="Profiles.ProfileManager" /> is opened. Virtual so tools with an
-    ///     embedded native window (e.g. PowerShell, PuTTY, RemoteDesktop, TigerVNC, WebConsole) can override it to
+    ///     embedded native window (e.g. Terminal, PuTTY, RemoteDesktop, TigerVNC, WebConsole) can override it to
     ///     enable <see cref="ConfigurationManager.FixAirspace" /> while the dialog is shown.
     /// </summary>
     public virtual void OnProfileManagerDialogOpen()

@@ -48,7 +48,7 @@ public static class ApplicationIconManager
             case ApplicationName.RemoteDesktop:
                 canvas.Children.Add(new LucideIcon { Kind = LucideIconKind.Monitor });
                 break;
-            case ApplicationName.PowerShell:
+            case ApplicationName.Terminal:
                 canvas.Children.Add(new LucideIcon { Kind = LucideIconKind.SquareChevronRight });
                 break;
             case ApplicationName.PuTTY:

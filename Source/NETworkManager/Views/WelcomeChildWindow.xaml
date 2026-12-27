@@ -129,10 +129,10 @@
                 <TextBlock Text="{x:Static Member=localization:Strings.Appearance}"
                            Style="{StaticResource ResourceKey=HeaderTextBlock}" />
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                    <mah:ToggleSwitch Header="{x:Static Member=localization:Strings.ApplyThemeToPowerShellConsole}"
-                                      IsOn="{Binding PowerShellModifyGlobalProfile}" />
+                    <mah:ToggleSwitch Header="{x:Static Member=localization:Strings.ApplyThemeToConsoles}"
+                                      IsOn="{Binding TerminalModifyGlobalProfile}" />
                     <Rectangle Width="24" Height="24"
-                               ToolTip="{x:Static Member=localization:Strings.HelpMessage_ApplyThemeToPowerShellConsole}"
+                               ToolTip="{x:Static Member=localization:Strings.HelpMessage_ApplyThemeToConsoles}"
                                Style="{StaticResource ResourceKey=HelpImageRectangle}" VerticalAlignment="Top"
                                Margin="10,0,0,0">
                         <Rectangle.Resources>

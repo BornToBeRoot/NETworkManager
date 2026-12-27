@@ -82,7 +82,7 @@ public class DragablzTabItem : ViewModelBase
     }
 
     /// <summary>
-    ///     Focuses the embedded window (e.g. PuTTY, PowerShell) of the selected tab in the first
+    ///     Focuses the embedded window (e.g. PuTTY, Terminal) of the selected tab in the first
     ///     <see cref="TabablzControl" /> of the window that has tabs.
     /// </summary>
     /// <param name="window">Window to search.</param>

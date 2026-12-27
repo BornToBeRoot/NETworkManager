@@ -3,7 +3,7 @@ using log4net;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
 using NETworkManager.Models.Network;
-using NETworkManager.Models.PowerShell;
+using NETworkManager.Models.Terminal;
 using NETworkManager.Models.PuTTY;
 using NETworkManager.Models.RDAP;
 using NETworkManager.Models.RemoteDesktop;
@@ -272,20 +272,20 @@ public class ProfileViewModel : ViewModelBase
         RemoteDesktop_MenuAndWindowAnimation = profileInfo.RemoteDesktop_MenuAndWindowAnimation;
         RemoteDesktop_VisualStyles = profileInfo.RemoteDesktop_VisualStyles;
 
-        // PowerShell
-        PowerShell_Enabled = editMode == ProfileEditMode.Add
-            ? applicationName == ApplicationName.PowerShell
-            : profileInfo.PowerShell_Enabled;
-        PowerShell_EnableRemoteConsole = profileInfo.PowerShell_EnableRemoteConsole;
-        PowerShell_InheritHost = profileInfo.PowerShell_InheritHost;
-        PowerShell_Host = profileInfo.PowerShell_Host;
-        PowerShell_OverrideCommand = profileInfo.PowerShell_OverrideCommand;
-        PowerShell_Command = profileInfo.PowerShell_Command;
-        PowerShell_OverrideAdditionalCommandLine = profileInfo.PowerShell_OverrideAdditionalCommandLine;
-        PowerShell_AdditionalCommandLine = profileInfo.PowerShell_AdditionalCommandLine;
-        PowerShell_ExecutionPolicies = Enum.GetValues(typeof(ExecutionPolicy)).Cast<ExecutionPolicy>().ToList();
-        PowerShell_OverrideExecutionPolicy = profileInfo.PowerShell_OverrideExecutionPolicy;
-        PowerShell_ExecutionPolicy = profileInfo.PowerShell_ExecutionPolicy;
+        // Terminal
+        Terminal_Enabled = editMode == ProfileEditMode.Add
+            ? applicationName == ApplicationName.Terminal
+            : profileInfo.Terminal_Enabled;
+        Terminal_EnableRemoteConsole = profileInfo.Terminal_EnableRemoteConsole;
+        Terminal_InheritHost = profileInfo.Terminal_InheritHost;
+        Terminal_Host = profileInfo.Terminal_Host;
+        Terminal_OverrideCommand = profileInfo.Terminal_OverrideCommand;
+        Terminal_Command = profileInfo.Terminal_Command;
+        Terminal_OverrideAdditionalCommandLine = profileInfo.Terminal_OverrideAdditionalCommandLine;
+        Terminal_AdditionalCommandLine = profileInfo.Terminal_AdditionalCommandLine;
+        Terminal_ExecutionPolicies = Enum.GetValues(typeof(ExecutionPolicy)).Cast<ExecutionPolicy>().ToList();
+        Terminal_OverrideExecutionPolicy = profileInfo.Terminal_OverrideExecutionPolicy;
+        Terminal_ExecutionPolicy = profileInfo.Terminal_ExecutionPolicy;
 
         // PuTTY
         PuTTY_Enabled = editMode == ProfileEditMode.Add
@@ -2418,9 +2418,9 @@ public class ProfileViewModel : ViewModelBase
 
     #endregion
 
-    #region PowerShell
+    #region Terminal
 
-    public bool PowerShell_Enabled
+    public bool Terminal_Enabled
     {
         get;
         set
@@ -2434,7 +2434,7 @@ public class ProfileViewModel : ViewModelBase
         }
     }
 
-    public bool PowerShell_EnableRemoteConsole
+    public bool Terminal_EnableRemoteConsole
     {
         get;
         set
@@ -2447,7 +2447,7 @@ public class ProfileViewModel : ViewModelBase
         }
     }
 
-    public bool PowerShell_InheritHost
+    public bool Terminal_InheritHost
     {
         get;
         set
@@ -2460,7 +2460,7 @@ public class ProfileViewModel : ViewModelBase
         }
     }
 
-    public string PowerShell_Host
+    public string Terminal_Host
     {
         get;
         set
@@ -2473,7 +2473,7 @@ public class ProfileViewModel : ViewModelBase
         }
     }
 
-    public bool PowerShell_OverrideCommand
+    public bool Terminal_OverrideCommand
     {
         get;
         set
@@ -2486,7 +2486,7 @@ public class ProfileViewModel : ViewModelBase
         }
     }
 
-    public string PowerShell_Command
+    public string Terminal_Command
     {
         get;
         set
@@ -2499,7 +2499,7 @@ public class ProfileViewModel : ViewModelBase
         }
     }
 
-    public bool PowerShell_OverrideAdditionalCommandLine
+    public bool Terminal_OverrideAdditionalCommandLine
     {
         get;
         set
@@ -2512,7 +2512,7 @@ public class ProfileViewModel : ViewModelBase
         }
     }
 
-    public string PowerShell_AdditionalCommandLine
+    public string Terminal_AdditionalCommandLine
     {
         get;
         set
@@ -2525,7 +2525,7 @@ public class ProfileViewModel : ViewModelBase
         }
     }
 
-    public List<ExecutionPolicy> PowerShell_ExecutionPolicies
+    public List<ExecutionPolicy> Terminal_ExecutionPolicies
     {
         get;
         private init
@@ -2538,7 +2538,7 @@ public class ProfileViewModel : ViewModelBase
         }
     } = new();
 
-    public bool PowerShell_OverrideExecutionPolicy
+    public bool Terminal_OverrideExecutionPolicy
     {
         get;
         set
@@ -2551,7 +2551,7 @@ public class ProfileViewModel : ViewModelBase
         }
     }
 
-    public ExecutionPolicy PowerShell_ExecutionPolicy
+    public ExecutionPolicy Terminal_ExecutionPolicy
     {
         get;
         set

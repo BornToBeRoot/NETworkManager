@@ -79,7 +79,7 @@ public sealed partial class DragablzTabHostWindow : INotifyPropertyChanged
 
     private readonly HashSet<ApplicationName> _embeddedWindowApplicationNames =
     [
-        ApplicationName.PowerShell,
+        ApplicationName.Terminal,
         ApplicationName.PuTTY
     ];
 
@@ -133,31 +133,31 @@ public sealed partial class DragablzTabHostWindow : INotifyPropertyChanged
         ((IDragablzTabItem)((DragablzTabItem)args.DragablzItem.Content).View).CloseTab();
     }
 
-    #region PowerShell commands
+    #region Terminal commands
 
-    private bool PowerShell_IsConnected_CanExecute(object view)
+    private bool Terminal_IsConnected_CanExecute(object view)
     {
-        if (view is PowerShellControl control)
+        if (view is TerminalControl control)
             return control.IsConnected;
 
         return false;
     }
 
-    public ICommand PowerShell_ReconnectCommand => new RelayCommand(PowerShell_ReconnectAction);
+    public ICommand Terminal_ReconnectCommand => new RelayCommand(Terminal_ReconnectAction);
 
-    private void PowerShell_ReconnectAction(object view)
+    private void Terminal_ReconnectAction(object view)
     {
-        if (view is PowerShellControl control)
+        if (view is TerminalControl control)
             if (control.ReconnectCommand.CanExecute(null))
                 control.ReconnectCommand.Execute(null);
     }
 
-    public ICommand PowerShell_ResizeWindowCommand =>
-        new RelayCommand(PowerShell_ResizeWindowAction, PowerShell_IsConnected_CanExecute);
+    public ICommand Terminal_ResizeWindowCommand =>
+        new RelayCommand(Terminal_ResizeWindowAction, Terminal_IsConnected_CanExecute);
 
-    private void PowerShell_ResizeWindowAction(object view)
+    private void Terminal_ResizeWindowAction(object view)
     {
-        if (view is PowerShellControl control)
+        if (view is TerminalControl control)
             control.ResizeEmbeddedWindow();
     }
 
@@ -253,8 +253,8 @@ public sealed partial class DragablzTabHostWindow : INotifyPropertyChanged
             case ApplicationName.RemoteDesktop:
                 ConfigurationManager.Current.IsRemoteDesktopWindowDragging = false;
                 break;
-            case ApplicationName.PowerShell:
-                ConfigurationManager.Current.IsPowerShellWindowDragging = false;
+            case ApplicationName.Terminal:
+                ConfigurationManager.Current.IsTerminalWindowDragging = false;
                 break;
             case ApplicationName.PuTTY:
                 ConfigurationManager.Current.IsPuTTYWindowDragging = false;
@@ -276,8 +276,8 @@ public sealed partial class DragablzTabHostWindow : INotifyPropertyChanged
             case ApplicationName.RemoteDesktop:
                 ConfigurationManager.Current.IsRemoteDesktopWindowDragging = e.NewValue;
                 break;
-            case ApplicationName.PowerShell:
-                ConfigurationManager.Current.IsPowerShellWindowDragging = e.NewValue;
+            case ApplicationName.Terminal:
+                ConfigurationManager.Current.IsTerminalWindowDragging = e.NewValue;
                 break;
             case ApplicationName.PuTTY:
                 ConfigurationManager.Current.IsPuTTYWindowDragging = e.NewValue;

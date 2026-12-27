@@ -6,14 +6,14 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 using NETworkManager.Localization.Resources;
-using NETworkManager.Models.PowerShell;
+using NETworkManager.Models.Terminal;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
 using NETworkManager.Utilities.WPF;
 
 namespace NETworkManager.Controls;
 
-public partial class PowerShellControl : UserControlBase, IDragablzTabItem, IEmbeddedWindow
+public partial class TerminalControl : UserControlBase, IDragablzTabItem, IEmbeddedWindow
 {
     #region Events
 
@@ -43,7 +43,7 @@ public partial class PowerShellControl : UserControlBase, IDragablzTabItem, IEmb
     private bool _closed;
 
     private readonly Guid _tabId;
-    private readonly PowerShellSessionInfo _sessionInfo;
+    private readonly TerminalSessionInfo _sessionInfo;
 
     private Process _process;
     private IntPtr _appWin;
@@ -78,12 +78,12 @@ public partial class PowerShellControl : UserControlBase, IDragablzTabItem, IEmb
 
     #region Constructor, load
 
-    public PowerShellControl(Guid tabId, PowerShellSessionInfo sessionInfo)
+    public TerminalControl(Guid tabId, TerminalSessionInfo sessionInfo)
     {
         InitializeComponent();
         DataContext = this;
 
-        ConfigurationManager.Current.PowerShellTabCount++;
+        ConfigurationManager.Current.TerminalTabCount++;
 
         _tabId = tabId;
         _sessionInfo = sessionInfo;
@@ -139,7 +139,7 @@ public partial class PowerShellControl : UserControlBase, IDragablzTabItem, IEmb
         var info = new ProcessStartInfo
         {
             FileName = _sessionInfo.ApplicationFilePath,
-            Arguments = PowerShell.BuildCommandLine(_sessionInfo)
+            Arguments = Terminal.BuildCommandLine(_sessionInfo)
         };
 
         try
@@ -271,7 +271,7 @@ public partial class PowerShellControl : UserControlBase, IDragablzTabItem, IEmb
         // Disconnect the session
         Disconnect();
 
-        ConfigurationManager.Current.PowerShellTabCount--;
+        ConfigurationManager.Current.TerminalTabCount--;
     }
 
     #endregion

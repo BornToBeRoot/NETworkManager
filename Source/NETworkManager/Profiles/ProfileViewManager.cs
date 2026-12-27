@@ -40,7 +40,7 @@ public static class ProfileViewManager
             ProfileGroup.Application),
         new(ProfileName.RemoteDesktop, ApplicationIconManager.GetIcon(ApplicationName.RemoteDesktop),
             ProfileGroup.Application),
-        new(ProfileName.PowerShell, ApplicationIconManager.GetIcon(ApplicationName.PowerShell),
+        new(ProfileName.Terminal, ApplicationIconManager.GetIcon(ApplicationName.Terminal),
             ProfileGroup.Application),
         new(ProfileName.PuTTY, ApplicationIconManager.GetIcon(ApplicationName.PuTTY),
             ProfileGroup.Application),

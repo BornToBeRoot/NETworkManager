@@ -610,6 +610,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No console found. Add a console in the settings....
+        /// </summary>
+        public static string AddConsoleInTheSettingsDots {
+            get {
+                return ResourceManager.GetString("AddConsoleInTheSettingsDots", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add custom command.
         /// </summary>
         public static string AddCustomCommand {
@@ -1222,15 +1231,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to PowerShell.
-        /// </summary>
-        public static string ApplicationName_PowerShell {
-            get {
-                return ResourceManager.GetString("ApplicationName_PowerShell", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to PuTTY.
         /// </summary>
         public static string ApplicationName_PuTTY {
@@ -1281,6 +1281,15 @@ namespace NETworkManager.Localization.Resources {
         public static string ApplicationName_SubnetCalculator {
             get {
                 return ResourceManager.GetString("ApplicationName_SubnetCalculator", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Terminal.
+        /// </summary>
+        public static string ApplicationName_Terminal {
+            get {
+                return ResourceManager.GetString("ApplicationName_Terminal", resourceCulture);
             }
         }
         
@@ -1375,11 +1384,11 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Apply theme to PowerShell console.
+        ///   Looks up a localized string similar to Apply theme to consoles.
         /// </summary>
-        public static string ApplyThemeToPowerShellConsole {
+        public static string ApplyThemeToConsoles {
             get {
-                return ResourceManager.GetString("ApplyThemeToPowerShellConsole", resourceCulture);
+                return ResourceManager.GetString("ApplyThemeToConsoles", resourceCulture);
             }
         }
         
@@ -2402,15 +2411,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Configure the path to PowerShell in the settings....
-        /// </summary>
-        public static string ConfigureThePathToPowerShellInTheSettingsDots {
-            get {
-                return ResourceManager.GetString("ConfigureThePathToPowerShellInTheSettingsDots", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Configure the path to PuTTY in the settings....
         /// </summary>
         public static string ConfigureThePathToPuTTYInTheSettingsDots {
@@ -2758,6 +2758,24 @@ namespace NETworkManager.Localization.Resources {
         public static string ConnectToXXX {
             get {
                 return ResourceManager.GetString("ConnectToXXX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The colors of the consoles can be changed to the application theme under Settings &gt; Appearance.
+        /// </summary>
+        public static string ConsoleColorCanBeChangedUnderSettingsAppearance {
+            get {
+                return ResourceManager.GetString("ConsoleColorCanBeChangedUnderSettingsAppearance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The console process has ended!.
+        /// </summary>
+        public static string ConsoleProcessHasEnded {
+            get {
+                return ResourceManager.GetString("ConsoleProcessHasEnded", resourceCulture);
             }
         }
         
@@ -6158,15 +6176,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to If you enable this option, the default PowerShell console settings in the registry under HKCU:\Console are overridden so that the PowerShell console window matches the application theme. This is a global system setting that may affect the appearance of the normal PowerShell window.
+        ///   Looks up a localized string similar to If you enable this option, the default settings of the consoles (e.g. PowerShell, Command Prompt, WSL) in the registry under HKCU:\Console are overridden so that they match the application theme. This is a global system setting that may affect the appearance of the normal console windows.
         ///
-        ///Only the PowerShell consoles configured in the PowerShell settings are modified. Both Windows PowerShell and PWSH (PowerShell 7 and higher) are supported.
+        ///Only the consoles configured in the Terminal settings are modified.
         ///
-        ///Click in the upper right corner on the help / documentation button ( [rest of string was truncated]&quot;;.
+        ///Click in the upper right corner on the help / documentation button (left of the minimize button) or navigate to https://borntoberoot.net/NETworkManager/ [rest of string was truncated]&quot;;.
         /// </summary>
-        public static string HelpMessage_ApplyThemeToPowerShellConsole {
+        public static string HelpMessage_ApplyThemeToConsoles {
             get {
-                return ResourceManager.GetString("HelpMessage_ApplyThemeToPowerShellConsole", resourceCulture);
+                return ResourceManager.GetString("HelpMessage_ApplyThemeToConsoles", resourceCulture);
             }
         }
         
@@ -6682,7 +6700,7 @@ namespace NETworkManager.Localization.Resources {
         /// <summary>
         ///   Looks up a localized string similar to The screen size of the session follows the size of the view, e.g. when the window is resized.
         ///
-        ///With "Use the current view size as the screen size", the size is only set when connecting..
+        ///With &quot;Use the current view size as the screen size&quot;, the size is only set when connecting..
         /// </summary>
         public static string HelpMessage_RemoteDesktopAdjustScreenAutomatically {
             get {
@@ -9985,11 +10003,11 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to A valid path to PowerShell should end with &quot;pwsh.exe&quot; or &quot;powershell.exe&quot;!.
+        ///   Looks up a localized string similar to The path must end with &quot;pwsh.exe&quot;, &quot;powershell.exe&quot;, &quot;wsl.exe&quot; or &quot;cmd.exe&quot;!.
         /// </summary>
-        public static string NoValidPowerShellPath {
+        public static string NoValidConsolePath {
             get {
-                return ResourceManager.GetString("NoValidPowerShellPath", resourceCulture);
+                return ResourceManager.GetString("NoValidConsolePath", resourceCulture);
             }
         }
         
@@ -10923,33 +10941,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to PowerShell.
-        /// </summary>
-        public static string PowerShell {
-            get {
-                return ResourceManager.GetString("PowerShell", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The color of the PowerShell console can be changed to the application theme under Settings &gt; General &gt; Appearance.
-        /// </summary>
-        public static string PowerShellConsoleColorCanBeChangedUnderSettingsGeneralApperance {
-            get {
-                return ResourceManager.GetString("PowerShellConsoleColorCanBeChangedUnderSettingsGeneralApperance", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to PowerShell process has ended!.
-        /// </summary>
-        public static string PowerShellProcessHasEnded {
-            get {
-                return ResourceManager.GetString("PowerShellProcessHasEnded", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Preferred protocol when resolving hostname:.
         /// </summary>
         public static string PreferredProtocolWhenResolvingHostname {
@@ -11078,7 +11069,7 @@ namespace NETworkManager.Localization.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Profile files are encrypted on disk using AES with a key size of 256 bits and a block size of 128 bits in CBC mode. The encryption key is derived from a master password using Rfc2898DeriveBytes (PBKDF2) with 1,000,000 iterations. At runtime, passwords are stored as SecureString once the profile file is loaded. For some functions, the password must be converted to a normal string and remains unencrypted in memory until the garbage collector cleans them up.
         ///
-        ///First make a backup copy of your profile files be [rest of string was truncated]&quot;;.
+        ///First make a backup copy of your profile files befo [rest of string was truncated]&quot;;.
         /// </summary>
         public static string ProfileEncryptionDisclaimer {
             get {
@@ -12535,7 +12526,7 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The remote computer requires Network Level Authentication (NLA). Enable "Credential Security Support Provider" (CredSSP) in the profile, group or settings..
+        ///   Looks up a localized string similar to The remote computer requires Network Level Authentication (NLA). Enable &quot;Credential Security Support Provider&quot; (CredSSP) in the profile, group or settings..
         /// </summary>
         public static string RemoteDesktopDisconnectReason_NLARequired {
             get {
@@ -15580,6 +15571,15 @@ namespace NETworkManager.Localization.Resources {
         public static string Terabytes {
             get {
                 return ResourceManager.GetString("Terabytes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Terminal.
+        /// </summary>
+        public static string Terminal {
+            get {
+                return ResourceManager.GetString("Terminal", resourceCulture);
             }
         }
         

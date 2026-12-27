@@ -109,7 +109,7 @@ public static class ConfigurationManager
         return Current.CurrentApplication switch
         {
             ApplicationName.RemoteDesktop => Current.RemoteDesktopTabCount > 0,
-            ApplicationName.PowerShell => Current.PowerShellTabCount > 0,
+            ApplicationName.Terminal => Current.TerminalTabCount > 0,
             ApplicationName.PuTTY => Current.PuTTYTabCount > 0,
             ApplicationName.TigerVNC => Current.TigerVNCTabCount > 0,
             ApplicationName.WebConsole => Current.WebConsoleTabCount > 0,

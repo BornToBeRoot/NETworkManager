@@ -560,7 +560,7 @@
                                     <ContentControl Grid.Column="3" Grid.Row="0" Width="24" Height="24" Content="{Binding}" Focusable="False" IsTabStop="False">
                                         <ContentControl.Style>
                                             <Style TargetType="{x:Type ContentControl}">
-                                                <!-- Default for pages without validation (e.g. PowerShell in the group dialog): no marker -
+                                                <!-- Default for pages without validation (e.g. Terminal in the group dialog): no marker -
                                                      without a template, the type name of the item would be shown -->
                                                 <Setter Property="ContentTemplate">
                                                     <Setter.Value>
@@ -1772,7 +1772,7 @@
                         </StackPanel>
                     </ScrollViewer>
                 </TabItem>
-                <TabItem Header="{x:Static localization:Strings.PowerShell}" Tag="{x:Static profiles:GroupViewName.PowerShell}">
+                <TabItem Header="{x:Static localization:Strings.Terminal}" Tag="{x:Static profiles:GroupViewName.Terminal}">
                     <ScrollViewer HorizontalScrollBarVisibility="Disabled">
                         <StackPanel Margin="0,0,0,20">
                             <Grid>
@@ -1804,19 +1804,19 @@
                                            Background="{DynamicResource Brushes.Surface.Border}" Margin="0,0,0,10" />
                                 <CheckBox Grid.Column="0" Grid.Row="4"
                                           Content="{x:Static localization:Strings.Command}"
-                                          IsChecked="{Binding PowerShell_OverrideCommand}"
+                                          IsChecked="{Binding Terminal_OverrideCommand}"
                                           Style="{StaticResource DefaultCheckBox}" />
                                 <TextBox Grid.Column="2" Grid.Row="4"
-                                         Text="{Binding PowerShell_Command, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                         IsEnabled="{Binding PowerShell_OverrideCommand}"
+                                         Text="{Binding Terminal_Command, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                         IsEnabled="{Binding Terminal_OverrideCommand}"
                                          Style="{StaticResource DefaultTextBox}" />
                                 <CheckBox Grid.Column="0" Grid.Row="6"
                                           Content="{x:Static localization:Strings.AdditionalCommandLine}"
-                                          IsChecked="{Binding PowerShell_OverrideAdditionalCommandLine}"
+                                          IsChecked="{Binding Terminal_OverrideAdditionalCommandLine}"
                                           Style="{StaticResource DefaultCheckBox}" />
                                 <TextBox Grid.Column="2" Grid.Row="6"
-                                         Text="{Binding PowerShell_AdditionalCommandLine, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                         IsEnabled="{Binding PowerShell_OverrideAdditionalCommandLine}"
+                                         Text="{Binding Terminal_AdditionalCommandLine, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                         IsEnabled="{Binding Terminal_OverrideAdditionalCommandLine}"
                                          Style="{StaticResource DefaultTextBox}" />
                                 <Rectangle Width="24" Height="24" Grid.Column="3" Grid.Row="6"
                                            Style="{StaticResource HelpImageRectangle}" Margin="10,0,0,0">
@@ -1865,12 +1865,12 @@
                                 </Rectangle>
                                 <CheckBox Grid.Column="0" Grid.Row="8"
                                           Content="{x:Static localization:Strings.ExecutionPolicy}"
-                                          IsChecked="{Binding PowerShell_OverrideExecutionPolicy}"
+                                          IsChecked="{Binding Terminal_OverrideExecutionPolicy}"
                                           Style="{StaticResource DefaultCheckBox}" />
                                 <ComboBox Grid.Column="2" Grid.Row="8"
-                                          ItemsSource="{Binding PowerShell_ExecutionPolicies}"
-                                          SelectedItem="{Binding PowerShell_ExecutionPolicy}"
-                                          IsEnabled="{Binding PowerShell_OverrideExecutionPolicy}" />
+                                          ItemsSource="{Binding Terminal_ExecutionPolicies}"
+                                          SelectedItem="{Binding Terminal_ExecutionPolicy}"
+                                          IsEnabled="{Binding Terminal_OverrideExecutionPolicy}" />
                             </Grid>
                         </StackPanel>
                     </ScrollViewer>

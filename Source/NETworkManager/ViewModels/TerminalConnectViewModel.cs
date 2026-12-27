@@ -4,16 +4,16 @@ using System.ComponentModel;
 using System.Linq;
 using System.Windows.Data;
 using System.Windows.Input;
-using NETworkManager.Models.PowerShell;
+using NETworkManager.Models.Terminal;
 using NETworkManager.Settings;
 using NETworkManager.Utilities.WPF;
 
 namespace NETworkManager.ViewModels;
 
-public class PowerShellConnectViewModel : ViewModelBase
+public class TerminalConnectViewModel : ViewModelBase
 {
-    public PowerShellConnectViewModel(Action<PowerShellConnectViewModel> connectCommand,
-        Action<PowerShellConnectViewModel> cancelHandler, string host = null)
+    public TerminalConnectViewModel(Action<TerminalConnectViewModel> connectCommand,
+        Action<TerminalConnectViewModel> cancelHandler, string host = null)
     {
         ConnectCommand = new RelayCommand(_ => connectCommand(this));
         CancelCommand = new RelayCommand(_ => cancelHandler(this));
@@ -24,7 +24,7 @@ public class PowerShellConnectViewModel : ViewModelBase
             EnableRemoteConsole = true;
         }
 
-        HostHistoryView = CollectionViewSource.GetDefaultView(SettingsManager.Current.PowerShell_HostHistory);
+        HostHistoryView = CollectionViewSource.GetDefaultView(SettingsManager.Current.Terminal_HostHistory);
 
         LoadSettings();
     }
@@ -114,11 +114,11 @@ public class PowerShellConnectViewModel : ViewModelBase
 
     private void LoadSettings()
     {
-        Command = SettingsManager.Current.PowerShell_Command;
-        AdditionalCommandLine = SettingsManager.Current.PowerShell_AdditionalCommandLine;
+        Command = SettingsManager.Current.Terminal_Command;
+        AdditionalCommandLine = SettingsManager.Current.Terminal_AdditionalCommandLine;
 
         ExecutionPolicies = Enum.GetValues(typeof(ExecutionPolicy)).Cast<ExecutionPolicy>().ToList();
         ExecutionPolicy =
-            ExecutionPolicies.FirstOrDefault(x => x == SettingsManager.Current.PowerShell_ExecutionPolicy);
+            ExecutionPolicies.FirstOrDefault(x => x == SettingsManager.Current.Terminal_ExecutionPolicy);
     }
 }

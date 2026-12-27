@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="NETworkManager.Views.PowerShellHostView"
+﻿<UserControl x:Class="NETworkManager.Views.TerminalHostView"
              wpfHelpers:ViewLayoutHelper.HasOwnBoxes="True"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -18,7 +18,7 @@
              xmlns:profiles="clr-namespace:NETworkManager.Profiles;assembly=NETworkManager.Core"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
              xmlns:networkManager="clr-namespace:NETworkManager"
-             mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:PowerShellHostViewModel}">
+             mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:TerminalHostViewModel}">
     <UserControl.Resources>
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
         <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
@@ -26,12 +26,12 @@
         <converters:IntZeroToVisibilityCollapsedConverter x:Key="IntZeroToVisibilityCollapsedConverter" />
         <converters:StringNullOrEmptyToBoolConverter x:Key="StringNullOrEmptyToBoolConverter" />
         <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />
-        <DataTemplate x:Key="PowerShellProfileItemTemplate" DataType="{x:Type profiles:ProfileInfo}">
+        <DataTemplate x:Key="TerminalProfileItemTemplate" DataType="{x:Type profiles:ProfileInfo}">
             <Grid Background="Transparent">
                 <Grid.ToolTip>
                     <ToolTip MinWidth="250">
                         <StackPanel Margin="10">
-                            <TextBlock Text="{Binding PowerShell_Host}"
+                            <TextBlock Text="{Binding Terminal_Host}"
                                        Style="{StaticResource DefaultTextBlock}" />
                             <Separator Background="{DynamicResource Brushes.Surface.Border}"
                                        Margin="0,10" />
@@ -44,7 +44,7 @@
                 <TextBlock Text="{Binding Name}" Style="{StaticResource CenterTextBlock}" />
             </Grid>
         </DataTemplate>
-        <x:Array x:Key="PowerShellProfileContextMenuExtraItems" Type="{x:Type MenuItem}">
+        <x:Array x:Key="TerminalProfileContextMenuExtraItems" Type="{x:Type MenuItem}">
             <MenuItem Header="{x:Static localization:Strings.Connect}"
                       Command="{Binding ConnectProfileCommand}">
                 <MenuItem.Icon>
@@ -213,7 +213,7 @@
                     </dockablz:Layout>
                     <Grid Grid.Column="0" Grid.Row="0"
                           VerticalAlignment="Center"
-                          Visibility="{Binding Source={x:Static settings:ConfigurationManager.Current}, Path=PowerShellTabCount, Converter={StaticResource IntZeroToVisibilityCollapsedConverter}}">
+                          Visibility="{Binding Source={x:Static settings:ConfigurationManager.Current}, Path=TerminalTabCount, Converter={StaticResource IntZeroToVisibilityCollapsedConverter}}">
                         <Button HorizontalAlignment="Center" Command="{Binding ConnectCommand}"
                                 Style="{StaticResource CleanButton}">
                             <Button.Content>
@@ -263,8 +263,8 @@
                           Focusable="False"
                           Style="{StaticResource VerticalGapGridSplitter}" />
             <internalControls:ProfileExpanderPanel Grid.Column="2" Grid.Row="0"
-                                                ProfileItemTemplate="{StaticResource ResourceKey=PowerShellProfileItemTemplate}"
-                                                ProfileContextMenuExtraItems="{StaticResource ResourceKey=PowerShellProfileContextMenuExtraItems}"
+                                                ProfileItemTemplate="{StaticResource ResourceKey=TerminalProfileItemTemplate}"
+                                                ProfileContextMenuExtraItems="{StaticResource ResourceKey=TerminalProfileContextMenuExtraItems}"
                                                 ProfileContextMenuIsOpen="{Binding ProfileContextMenuIsOpen, Mode=OneWayToSource}"
                                                 ProfileFilterPopupClosedCommand="{Binding ProfileFilterPopupClosedCommand}"
                                                 TextBoxSearchGotFocusCommand="{Binding TextBoxSearchGotFocusCommand}"
@@ -281,7 +281,7 @@
                     </Style.Triggers>
                 </Style>
             </StackPanel.Style>
-            <icons:EmptyStateMessage Icon="Settings" Text="{x:Static localization:Strings.ConfigureThePathToPowerShellInTheSettingsDots}" Margin="0,0,0,10" />
+            <icons:EmptyStateMessage Icon="Settings" Text="{x:Static localization:Strings.AddConsoleInTheSettingsDots}" Margin="0,0,0,10" />
             <Button HorizontalAlignment="Center" Command="{Binding OpenSettingsCommand}"
                     Style="{StaticResource ImageWithTextButton}">
                 <Button.Content>

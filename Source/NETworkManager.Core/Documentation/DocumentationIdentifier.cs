@@ -56,9 +56,9 @@ public enum DocumentationIdentifier
     ApplicationRemoteDesktop,
 
     /// <summary>
-    ///     PowerShell documentation page.
+    ///     Terminal documentation page.
     /// </summary>
-    ApplicationPowerShell,
+    ApplicationTerminal,
 
     /// <summary>
     ///     PuTTY documentation page.

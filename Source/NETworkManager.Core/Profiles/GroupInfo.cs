@@ -1,6 +1,6 @@
 ﻿using DnsClient;
 using NETworkManager.Models.Network;
-using NETworkManager.Models.PowerShell;
+using NETworkManager.Models.Terminal;
 using NETworkManager.Models.PuTTY;
 using NETworkManager.Models.RemoteDesktop;
 using NETworkManager.Settings;
@@ -157,13 +157,13 @@ public class GroupInfo
         RemoteDesktop_MenuAndWindowAnimation = group.RemoteDesktop_MenuAndWindowAnimation;
         RemoteDesktop_VisualStyles = group.RemoteDesktop_VisualStyles;
 
-        // PowerShell
-        PowerShell_OverrideCommand = group.PowerShell_OverrideCommand;
-        PowerShell_Command = group.PowerShell_Command;
-        PowerShell_OverrideAdditionalCommandLine = group.PowerShell_OverrideAdditionalCommandLine;
-        PowerShell_AdditionalCommandLine = group.PowerShell_AdditionalCommandLine;
-        PowerShell_OverrideExecutionPolicy = group.PowerShell_OverrideExecutionPolicy;
-        PowerShell_ExecutionPolicy = group.PowerShell_ExecutionPolicy;
+        // Terminal
+        Terminal_OverrideCommand = group.Terminal_OverrideCommand;
+        Terminal_Command = group.Terminal_Command;
+        Terminal_OverrideAdditionalCommandLine = group.Terminal_OverrideAdditionalCommandLine;
+        Terminal_AdditionalCommandLine = group.Terminal_AdditionalCommandLine;
+        Terminal_OverrideExecutionPolicy = group.Terminal_OverrideExecutionPolicy;
+        Terminal_ExecutionPolicy = group.Terminal_ExecutionPolicy;
 
         // PuTTY
         PuTTY_OverrideUsername = group.PuTTY_OverrideUsername;
@@ -464,14 +464,14 @@ public class GroupInfo
     public bool RemoteDesktop_MenuAndWindowAnimation { get; set; }
     public bool RemoteDesktop_VisualStyles { get; set; }
 
-    public bool PowerShell_OverrideCommand { get; set; }
-    public string PowerShell_Command { get; set; }
-    public bool PowerShell_OverrideAdditionalCommandLine { get; set; }
-    public string PowerShell_AdditionalCommandLine { get; set; }
-    public bool PowerShell_OverrideExecutionPolicy { get; set; }
+    public bool Terminal_OverrideCommand { get; set; }
+    public string Terminal_Command { get; set; }
+    public bool Terminal_OverrideAdditionalCommandLine { get; set; }
+    public string Terminal_AdditionalCommandLine { get; set; }
+    public bool Terminal_OverrideExecutionPolicy { get; set; }
 
-    public ExecutionPolicy PowerShell_ExecutionPolicy { get; set; } =
-        GlobalStaticConfiguration.PowerShell_ExecutionPolicy;
+    public ExecutionPolicy Terminal_ExecutionPolicy { get; set; } =
+        GlobalStaticConfiguration.Terminal_ExecutionPolicy;
 
     public bool PuTTY_OverrideUsername { get; set; }
     public string PuTTY_Username { get; set; }

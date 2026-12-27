@@ -8,14 +8,14 @@ using System.Windows.Forms;
 using System.Windows.Input;
 using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;
-using NETworkManager.Models.PowerShell;
+using NETworkManager.Models.Terminal;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
 using NETworkManager.Utilities.WPF;
 
 namespace NETworkManager.ViewModels;
 
-public class PowerShellSettingsViewModel : ViewModelBase
+public class TerminalSettingsViewModel : ViewModelBase
 {
     #region Variables
     private readonly bool _isLoading;
@@ -29,7 +29,7 @@ public class PowerShellSettingsViewModel : ViewModelBase
                 return;
 
             if (!_isLoading)
-                SettingsManager.Current.PowerShell_ApplicationFilePath = value;
+                SettingsManager.Current.Terminal_ApplicationFilePath = value;
 
             IsConfigured = !string.IsNullOrEmpty(value);
 
@@ -47,7 +47,7 @@ public class PowerShellSettingsViewModel : ViewModelBase
                 return;
 
             if (!_isLoading)
-                SettingsManager.Current.PowerShell_Command = value;
+                SettingsManager.Current.Terminal_Command = value;
 
             field = value;
             OnPropertyChanged();
@@ -63,7 +63,7 @@ public class PowerShellSettingsViewModel : ViewModelBase
                 return;
 
             if (!_isLoading)
-                SettingsManager.Current.PowerShell_AdditionalCommandLine = value;
+                SettingsManager.Current.Terminal_AdditionalCommandLine = value;
 
             field = value;
             OnPropertyChanged();
@@ -92,7 +92,7 @@ public class PowerShellSettingsViewModel : ViewModelBase
                 return;
 
             if (!_isLoading)
-                SettingsManager.Current.PowerShell_ExecutionPolicy = value;
+                SettingsManager.Current.Terminal_ExecutionPolicy = value;
 
             field = value;
             OnPropertyChanged();
@@ -116,7 +116,7 @@ public class PowerShellSettingsViewModel : ViewModelBase
 
     #region Contructor, load settings
 
-    public PowerShellSettingsViewModel()
+    public TerminalSettingsViewModel()
     {
         _isLoading = true;
 
@@ -127,10 +127,10 @@ public class PowerShellSettingsViewModel : ViewModelBase
 
     private void LoadSettings()
     {
-        ApplicationFilePath = SettingsManager.Current.PowerShell_ApplicationFilePath;
+        ApplicationFilePath = SettingsManager.Current.Terminal_ApplicationFilePath;
         IsConfigured = File.Exists(ApplicationFilePath);
-        Command = SettingsManager.Current.PowerShell_Command;
-        AdditionalCommandLine = SettingsManager.Current.PowerShell_AdditionalCommandLine;
+        Command = SettingsManager.Current.Terminal_Command;
+        AdditionalCommandLine = SettingsManager.Current.Terminal_AdditionalCommandLine;
 
         LoadExecutionPolicies();
     }
@@ -139,7 +139,7 @@ public class PowerShellSettingsViewModel : ViewModelBase
     {
         ExecutionPolicies = Enum.GetValues(typeof(ExecutionPolicy)).Cast<ExecutionPolicy>().ToList();
         ExecutionPolicy =
-            ExecutionPolicies.FirstOrDefault(x => x == SettingsManager.Current.PowerShell_ExecutionPolicy);
+            ExecutionPolicies.FirstOrDefault(x => x == SettingsManager.Current.Terminal_ExecutionPolicy);
     }
 
     #endregion
@@ -174,7 +174,7 @@ public class PowerShellSettingsViewModel : ViewModelBase
     {
         try
         {
-            Process.Start(SettingsManager.Current.PowerShell_ApplicationFilePath);
+            Process.Start(SettingsManager.Current.Terminal_ApplicationFilePath);
         }
         catch (Exception ex)
         {

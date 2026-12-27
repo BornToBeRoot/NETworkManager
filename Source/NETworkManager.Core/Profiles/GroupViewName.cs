@@ -9,7 +9,7 @@ public enum GroupViewName
     Traceroute,
     DNSLookup,
     RemoteDesktop,
-    PowerShell,
+    Terminal,
     PuTTY,
     TigerVNC,
     SNMP,

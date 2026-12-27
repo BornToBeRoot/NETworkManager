@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using NETworkManager.Models;
+using NETworkManager.Models.Terminal;
 
 namespace NETworkManager.Settings;
 
@@ -53,6 +54,11 @@ public static class CommandLineManager
                              name.Equals(value, StringComparison.OrdinalIgnoreCase)) is { } applicationName)
             {
                 info.Application = Enum.Parse<ApplicationName>(applicationName);
+            } // Old name of the Terminal (e.g. in a shortcut)
+            else if (param[0].Equals(ParameterApplication, StringComparison.InvariantCultureIgnoreCase) &&
+                     PowerShellRename.OldApplicationName.Equals(value, StringComparison.OrdinalIgnoreCase))
+            {
+                info.Application = ApplicationName.Terminal;
             } // Screenshot mode
             else if (param[0].Equals(ParameterScreenshot, StringComparison.InvariantCultureIgnoreCase))
             {

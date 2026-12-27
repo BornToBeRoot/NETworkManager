@@ -6,7 +6,7 @@ using NETworkManager.Controls;
 using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models;
-using NETworkManager.Models.PowerShell;
+using NETworkManager.Models.Terminal;
 using NETworkManager.Navigation;
 using NETworkManager.Profiles;
 using NETworkManager.Settings;
@@ -23,14 +23,14 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
-using PowerShellProfile = NETworkManager.Profiles.Application.PowerShell;
+using TerminalProfile = NETworkManager.Profiles.Application.Terminal;
 
 namespace NETworkManager.ViewModels;
 
-public class PowerShellHostViewModel : ProfileHostViewModelBase
+public class TerminalHostViewModel : ProfileHostViewModelBase
 {
     #region Variables
-    private static readonly ILog Log = LogManager.GetLogger(typeof(PowerShellHostViewModel));
+    private static readonly ILog Log = LogManager.GetLogger(typeof(TerminalHostViewModel));
 
     public IInterTabClient InterTabClient { get; }
 
@@ -112,7 +112,7 @@ public class PowerShellHostViewModel : ProfileHostViewModelBase
 
     #region Constructor, load settings
 
-    public PowerShellHostViewModel()
+    public TerminalHostViewModel()
     {
         // Check if PowerShell executable is configured
         CheckExecutable();
@@ -124,8 +124,8 @@ public class PowerShellHostViewModel : ProfileHostViewModelBase
 
         WriteDefaultProfileToRegistry();
 
-        InterTabClient = new DragablzInterTabClient(ApplicationName.PowerShell);
-        InterTabPartition = nameof(ApplicationName.PowerShell);
+        InterTabClient = new DragablzInterTabClient(ApplicationName.Terminal);
+        InterTabPartition = nameof(ApplicationName.Terminal);
 
         TabItems = [];
 
@@ -141,7 +141,7 @@ public class PowerShellHostViewModel : ProfileHostViewModelBase
 
     #region Profile host
 
-    protected override ApplicationName ApplicationName => ApplicationName.PowerShell;
+    protected override ApplicationName ApplicationName => ApplicationName.Terminal;
 
     /// <summary>
     /// Also mirrors the popup state into <see cref="ConfigurationManager"/> so the main window can suppress
@@ -202,7 +202,7 @@ public class PowerShellHostViewModel : ProfileHostViewModelBase
 
     private bool IsConnected_CanExecute(object view)
     {
-        if (view is PowerShellControl control)
+        if (view is TerminalControl control)
             return control.IsConnected;
 
         return false;
@@ -212,7 +212,7 @@ public class PowerShellHostViewModel : ProfileHostViewModelBase
 
     private void ReconnectAction(object view)
     {
-        if (view is not PowerShellControl control)
+        if (view is not TerminalControl control)
             return;
 
         if (control.ReconnectCommand.CanExecute(null))
@@ -223,7 +223,7 @@ public class PowerShellHostViewModel : ProfileHostViewModelBase
 
     private void ResizeWindowAction(object view)
     {
-        if (view is PowerShellControl control)
+        if (view is TerminalControl control)
             control.ResizeEmbeddedWindow();
     }
 
@@ -279,11 +279,11 @@ public class PowerShellHostViewModel : ProfileHostViewModelBase
     /// </summary>
     private void CheckExecutable()
     {
-        IsExecutableConfigured = !string.IsNullOrEmpty(SettingsManager.Current.PowerShell_ApplicationFilePath) &&
-                                 File.Exists(SettingsManager.Current.PowerShell_ApplicationFilePath);
+        IsExecutableConfigured = !string.IsNullOrEmpty(SettingsManager.Current.Terminal_ApplicationFilePath) &&
+                                 File.Exists(SettingsManager.Current.Terminal_ApplicationFilePath);
 
         if (IsExecutableConfigured)
-            Log.Info($"PowerShell executable found: \"{SettingsManager.Current.PowerShell_ApplicationFilePath}\"");
+            Log.Info($"PowerShell executable found: \"{SettingsManager.Current.Terminal_ApplicationFilePath}\"");
         else
             Log.Warn("PowerShell executable not found!");
     }
@@ -295,7 +295,7 @@ public class PowerShellHostViewModel : ProfileHostViewModelBase
     {
         Log.Info("Try to find PowerShell executable...");
 
-        var applicationFilePath = ApplicationHelper.Find(PowerShell.PwshFileName);
+        var applicationFilePath = ApplicationHelper.Find(Terminal.PwshFileName);
 
         // Workaround for: https://github.com/BornToBeRoot/NETworkManager/issues/3223
         if (applicationFilePath?.EndsWith("AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe") == true)
@@ -313,10 +313,10 @@ public class PowerShellHostViewModel : ProfileHostViewModelBase
         {
             Log.Warn("Failed to resolve pwsh.exe path. Falling back to Windows PowerShell.");
 
-            applicationFilePath = ApplicationHelper.Find(PowerShell.WindowsPowerShellFileName);
+            applicationFilePath = ApplicationHelper.Find(Terminal.WindowsPowerShellFileName);
         }
 
-        SettingsManager.Current.PowerShell_ApplicationFilePath = applicationFilePath;
+        SettingsManager.Current.Terminal_ApplicationFilePath = applicationFilePath;
 
         CheckExecutable();
 
@@ -388,16 +388,16 @@ public class PowerShellHostViewModel : ProfileHostViewModelBase
 
     private Task Connect(string host = null)
     {
-        var childWindow = new PowerShellConnectChildWindow();
+        var childWindow = new TerminalConnectChildWindow();
 
-        var childWindowViewModel = new PowerShellConnectViewModel(instance =>
+        var childWindowViewModel = new TerminalConnectViewModel(instance =>
         {
             childWindow.IsOpen = false;
 
             ConfigurationManager.OnDialogClose();
 
             // Create profile info
-            var sessionInfo = new PowerShellSessionInfo
+            var sessionInfo = new TerminalSessionInfo
             {
                 EnableRemoteConsole = instance.EnableRemoteConsole,
                 Host = instance.Host,
@@ -410,7 +410,7 @@ public class PowerShellHostViewModel : ProfileHostViewModelBase
             // Add to history
             // Note: The history can only be updated after the values have been read.
             //       Otherwise, in some cases, incorrect values are taken over.
-            ListHelper.Modify(SettingsManager.Current.PowerShell_HostHistory, instance.Host,
+            ListHelper.Modify(SettingsManager.Current.Terminal_HostHistory, instance.Host,
                 SettingsManager.Current.General_HistoryListEntries);
 
             Connect(sessionInfo);
@@ -436,30 +436,30 @@ public class PowerShellHostViewModel : ProfileHostViewModelBase
     /// <param name="profileInfo">Profile to connect to.</param>
     public void ConnectProfile(ProfileInfo profileInfo)
     {
-        Connect(PowerShellProfile.CreateSessionInfo(profileInfo), profileInfo.Name);
+        Connect(TerminalProfile.CreateSessionInfo(profileInfo), profileInfo.Name);
     }
 
     private void ConnectProfileExternal()
     {
         var sessionInfo =
-            PowerShellProfile.CreateSessionInfo(SelectedProfile);
+            TerminalProfile.CreateSessionInfo(SelectedProfile);
 
         Process.Start(new ProcessStartInfo
         {
-            FileName = SettingsManager.Current.PowerShell_ApplicationFilePath,
-            Arguments = PowerShell.BuildCommandLine(sessionInfo)
+            FileName = SettingsManager.Current.Terminal_ApplicationFilePath,
+            Arguments = Terminal.BuildCommandLine(sessionInfo)
         });
     }
 
-    private void Connect(PowerShellSessionInfo sessionInfo, string header = null)
+    private void Connect(TerminalSessionInfo sessionInfo, string header = null)
     {
-        sessionInfo.ApplicationFilePath = SettingsManager.Current.PowerShell_ApplicationFilePath;
+        sessionInfo.ApplicationFilePath = SettingsManager.Current.Terminal_ApplicationFilePath;
 
         var tabId = Guid.NewGuid();
 
         TabItems.Add(new DragablzTabItem(
-            header ?? (sessionInfo.EnableRemoteConsole ? sessionInfo.Host : Strings.PowerShell),
-            new PowerShellControl(tabId, sessionInfo), tabId));
+            header ?? (sessionInfo.EnableRemoteConsole ? sessionInfo.Host : Strings.Terminal),
+            new TerminalControl(tabId, sessionInfo), tabId));
 
         // Select the added tab
         SelectedTabIndex = TabItems.Count - 1;
@@ -515,7 +515,7 @@ public class PowerShellHostViewModel : ProfileHostViewModelBase
 
     private void WriteDefaultProfileToRegistry()
     {
-        if (!SettingsManager.Current.Appearance_PowerShellModifyGlobalProfile)
+        if (!SettingsManager.Current.Appearance_TerminalModifyGlobalProfile)
             return;
 
         if (!IsExecutableConfigured)
@@ -523,12 +523,12 @@ public class PowerShellHostViewModel : ProfileHostViewModelBase
 
         Log.Debug("Write PowerShell profile to registry...");
 
-        var powerShellPath = SettingsManager.Current.PowerShell_ApplicationFilePath;
+        var powerShellPath = SettingsManager.Current.Terminal_ApplicationFilePath;
 
         // Synchronously (only a few registry values), so a session started right after has the current colors
         try
         {
-            PowerShell.WriteDefaultProfileToRegistry(AppearanceManager.ConsoleBackground,
+            Terminal.WriteDefaultProfileToRegistry(AppearanceManager.ConsoleBackground,
                 AppearanceManager.ConsoleForeground, powerShellPath);
         }
         catch (Exception ex)
@@ -536,7 +536,7 @@ public class PowerShellHostViewModel : ProfileHostViewModelBase
             Log.Error("Could not write the PowerShell profile to the registry.", ex);
         }
 
-        if (!PowerShell.IsAppExecutionAlias(powerShellPath))
+        if (!Terminal.IsAppExecutionAlias(powerShellPath))
             return;
 
         // App Execution Alias (Microsoft Store): the alias is started once to resolve the real path, in the background.
@@ -551,14 +551,14 @@ public class PowerShellHostViewModel : ProfileHostViewModelBase
             {
                 lock (AliasProfileWriteLock)
                 {
-                    var realPath = PowerShell.ResolveAppExecutionAlias(powerShellPath);
+                    var realPath = Terminal.ResolveAppExecutionAlias(powerShellPath);
 
                     if (realPath == null)
                         return;
 
                     var colors = _aliasProfileColors;
 
-                    PowerShell.WriteDefaultProfileToRegistry(colors.Background, colors.Foreground, realPath);
+                    Terminal.WriteDefaultProfileToRegistry(colors.Background, colors.Foreground, realPath);
                 }
             }
             catch (Exception ex)
@@ -576,11 +576,11 @@ public class PowerShellHostViewModel : ProfileHostViewModelBase
     {
         switch (e.PropertyName)
         {
-            case nameof(SettingsInfo.PowerShell_ApplicationFilePath):
+            case nameof(SettingsInfo.Terminal_ApplicationFilePath):
                 CheckExecutable();
                 WriteDefaultProfileToRegistry();
                 break;
-            case nameof(SettingsInfo.Appearance_PowerShellModifyGlobalProfile):
+            case nameof(SettingsInfo.Appearance_TerminalModifyGlobalProfile):
                 WriteDefaultProfileToRegistry();
                 break;
         }

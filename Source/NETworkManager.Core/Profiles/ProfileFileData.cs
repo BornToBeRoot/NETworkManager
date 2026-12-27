@@ -57,9 +57,13 @@ public class ProfileFileData : INotifyPropertyChanged
     ///             uses its own option if <see cref="ProfileInfo.RemoteDesktop_OverrideAdminSession" /> is set. CredSSP
     ///             is on by default if it is overridden.
     ///         </item>
+    ///         <item>
+    ///             5: PowerShell was renamed to Terminal (see <see cref="Models.Terminal.PowerShellRename" />, before the
+    ///             file is read).
+    ///         </item>
     ///     </list>
     /// </summary>
-    public const int CurrentVersion = 4;
+    public const int CurrentVersion = 5;
 
     /// <summary>
     ///     Migrates the data from an older schema version to <see cref="CurrentVersion" />.

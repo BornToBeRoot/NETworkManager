@@ -4,11 +4,11 @@ using NETworkManager.ViewModels;
 
 namespace NETworkManager.Views;
 
-public partial class PowerShellHostView : IApplicationRequestHandler
+public partial class TerminalHostView : IApplicationRequestHandler
 {
-    private readonly PowerShellHostViewModel _viewModel = new();
+    private readonly TerminalHostViewModel _viewModel = new();
 
-    public PowerShellHostView()
+    public TerminalHostView()
     {
         InitializeComponent();
         DataContext = _viewModel;

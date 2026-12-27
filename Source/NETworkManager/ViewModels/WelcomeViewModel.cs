@@ -100,7 +100,7 @@ public class WelcomeViewModel : ViewModelBase
         }
     } = GlobalStaticConfiguration.Dashboard_CheckIPApiDNSResolver;
 
-    public bool PowerShellModifyGlobalProfile
+    public bool TerminalModifyGlobalProfile
     {
         get;
         set

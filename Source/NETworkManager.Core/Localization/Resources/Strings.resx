@@ -1727,15 +1727,6 @@ Profile files are not affected!</value>
   <data name="MaxWindowsThreads" xml:space="preserve">
     <value>Max. concurrent Windows host information threads</value>
   </data>
-  <data name="PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
-  <data name="ConfigureThePathToPowerShellInTheSettingsDots" xml:space="preserve">
-    <value>Configure the path to PowerShell in the settings...</value>
-  </data>
-  <data name="PowerShellProcessHasEnded" xml:space="preserve">
-    <value>PowerShell process has ended!</value>
-  </data>
   <data name="ExecutionPolicy" xml:space="preserve">
     <value>Execution Policy</value>
   </data>
@@ -2312,9 +2303,6 @@ If the ping and the public IP address check are disabled, only the internet conn
   <data name="ApplicationName_PortScanner" xml:space="preserve">
     <value>Port Scanner</value>
   </data>
-  <data name="ApplicationName_PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
   <data name="ApplicationName_PuTTY" xml:space="preserve">
     <value>PuTTY</value>
   </data>
@@ -2803,21 +2791,6 @@ Enable profile file encryption in Settings&gt;Profile to store credentials secur
   <data name="Command" xml:space="preserve">
     <value>Command</value>
   </data>
-  <data name="ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Apply theme to PowerShell console</value>
-  </data>
-  <data name="PowerShellConsoleColorCanBeChangedUnderSettingsGeneralApperance" xml:space="preserve">
-    <value>The color of the PowerShell console can be changed to the application theme under Settings &gt; General &gt; Appearance</value>
-  </data>
-  <data name="HelpMessage_ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>If you enable this option, the default PowerShell console settings in the registry under HKCU:\Console are overridden so that the PowerShell console window matches the application theme. This is a global system setting that may affect the appearance of the normal PowerShell window.
-
-Only the PowerShell consoles configured in the PowerShell settings are modified. Both Windows PowerShell and PWSH (PowerShell 7 and higher) are supported.
-
-Click in the upper right corner on the help / documentation button (left of the minimize button) or navigate to https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance for more details. Here are the values documented which will be adjusted.
-
-If the option is disabled again, the values are no longer modified. However, the original values are NOT restored.</value>
-  </data>
   <data name="InputCannotEndWithSemicolon" xml:space="preserve">
     <value>Input cannot end with a ";"!</value>
   </data>
@@ -2883,9 +2856,6 @@ If the option is disabled again, the values are no longer modified. However, the
   </data>
   <data name="ResolveIPAddressForThisHost" xml:space="preserve">
     <value>Resolve IP address for this host (IPv4 is preferred)</value>
-  </data>
-  <data name="NoValidPowerShellPath" xml:space="preserve">
-    <value>A valid path to PowerShell should end with "pwsh.exe" or "powershell.exe"!</value>
   </data>
   <data name="NoValidPuTTYPath" xml:space="preserve">
     <value>A valid path to PuTTY should end with "PuTTY.exe"!</value>
@@ -5931,5 +5901,35 @@ With "Use the current view size as the screen size", the size is only set when c
   </data>
   <data name="RemoteDesktopDisconnectReason_ReplacedByOtherConnection" xml:space="preserve">
     <value>The session was taken over by another connection.</value>
+  </data>
+  <data name="Terminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+  <data name="ApplicationName_Terminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+  <data name="AddConsoleInTheSettingsDots" xml:space="preserve">
+    <value>No console found. Add a console in the settings...</value>
+  </data>
+  <data name="ConsoleProcessHasEnded" xml:space="preserve">
+    <value>The console process has ended!</value>
+  </data>
+  <data name="ApplyThemeToConsoles" xml:space="preserve">
+    <value>Apply theme to consoles</value>
+  </data>
+  <data name="ConsoleColorCanBeChangedUnderSettingsAppearance" xml:space="preserve">
+    <value>The colors of the consoles can be changed to the application theme under Settings &gt; Appearance</value>
+  </data>
+  <data name="HelpMessage_ApplyThemeToConsoles" xml:space="preserve">
+    <value>If you enable this option, the default settings of the consoles (e.g. PowerShell, Command Prompt, WSL) in the registry under HKCU:\Console are overridden so that they match the application theme. This is a global system setting that may affect the appearance of the normal console windows.
+
+Only the consoles configured in the Terminal settings are modified.
+
+Click in the upper right corner on the help / documentation button (left of the minimize button) or navigate to https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance for more details. Here are the values documented which will be adjusted.
+
+If the option is disabled again, the values are no longer modified. However, the original values are NOT restored.</value>
+  </data>
+  <data name="NoValidConsolePath" xml:space="preserve">
+    <value>The path must end with "pwsh.exe", "powershell.exe", "wsl.exe" or "cmd.exe"!</value>
   </data>
 </root>

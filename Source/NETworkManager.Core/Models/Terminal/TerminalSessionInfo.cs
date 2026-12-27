@@ -1,9 +1,9 @@
-﻿namespace NETworkManager.Models.PowerShell;
+﻿namespace NETworkManager.Models.Terminal;
 
 /// <summary>
 ///     Class to store information's about a PowerShell session
 /// </summary>
-public class PowerShellSessionInfo
+public class TerminalSessionInfo
 {
     /// <summary>
     ///     Path to the PowerShell executable.

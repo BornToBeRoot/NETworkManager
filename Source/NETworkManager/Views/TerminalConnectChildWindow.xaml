@@ -1,4 +1,4 @@
-﻿<mah:ChildWindow x:Class="NETworkManager.Views.PowerShellConnectChildWindow"
+﻿<mah:ChildWindow x:Class="NETworkManager.Views.TerminalConnectChildWindow"
                                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                                xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
@@ -13,7 +13,7 @@
                                TitleBarCloseButtonCommand="{Binding Path=CancelCommand}"
                                Style="{StaticResource DefaultChildWindow}"                               
                                Loaded="ChildWindow_OnLoaded"
-                               mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:PowerShellConnectViewModel}">
+                               mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:TerminalConnectViewModel}">
     <mah:ChildWindow.Resources>
         <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />

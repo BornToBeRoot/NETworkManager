@@ -1,6 +1,7 @@
 ﻿using log4net;
 using NETworkManager.Models;
 using NETworkManager.Models.Network;
+using NETworkManager.Models.Terminal;
 using NETworkManager.Utilities;
 using System;
 using System.Collections.Generic;
@@ -531,7 +532,7 @@ public static class SettingsManager
     /// <exception cref="JsonException">The content is not valid or has no valid version (treated as damaged).</exception>
     public static SettingsInfo Deserialize(string jsonString)
     {
-        var settings = JsonSerializer.Deserialize<SettingsInfo>(jsonString, JsonOptions) ??
+        var settings = JsonSerializer.Deserialize<SettingsInfo>(PowerShellRename.UpgradeJson(jsonString), JsonOptions) ??
                        throw new JsonException("The settings file contains no settings (null).");
 
         // Otherwise asked to reset as settings of an old version ("from version .")

@@ -144,7 +144,7 @@ public class ConfigurationInfo : PropertyChangedBase
         }
     }
 
-    public int PowerShellTabCount
+    public int TerminalTabCount
     {
         get;
         set
@@ -157,7 +157,7 @@ public class ConfigurationInfo : PropertyChangedBase
         }
     }
 
-    public bool IsPowerShellWindowDragging
+    public bool IsTerminalWindowDragging
     {
         get;
         set
