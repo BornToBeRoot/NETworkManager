@@ -1727,15 +1727,6 @@ Súbory profilov nie sú ovplyvnené!</value>
   <data name="MaxWindowsThreads" xml:space="preserve">
     <value>Max. počet súbežných vlákien informácií o hostiteľoch Windows</value>
   </data>
-  <data name="PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
-  <data name="ConfigureThePathToPowerShellInTheSettingsDots" xml:space="preserve">
-    <value>Nakonfigurujte cestu k PowerShell v nastavení...</value>
-  </data>
-  <data name="PowerShellProcessHasEnded" xml:space="preserve">
-    <value>Proces PowerShell sa skončil!</value>
-  </data>
   <data name="ExecutionPolicy" xml:space="preserve">
     <value>Politika spúšťania</value>
   </data>
@@ -2312,9 +2303,6 @@ Ak sú ping aj kontrola verejnej adresy IP zakázané, použije sa iba pripojeni
   <data name="ApplicationName_PortScanner" xml:space="preserve">
     <value>Skener portov</value>
   </data>
-  <data name="ApplicationName_PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
   <data name="ApplicationName_PuTTY" xml:space="preserve">
     <value>PuTTY</value>
   </data>
@@ -2803,21 +2791,6 @@ Ak chcete bezpečne ukladať poverenia, povoľte šifrovanie súboru profilu v �
   <data name="Command" xml:space="preserve">
     <value>Príkaz</value>
   </data>
-  <data name="ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Použiť motív na konzolu PowerShell</value>
-  </data>
-  <data name="PowerShellConsoleColorCanBeChangedUnderSettingsGeneralApperance" xml:space="preserve">
-    <value>Farbu konzoly PowerShell môžete prispôsobiť motívu aplikácie v časti Nastavenie &gt; Všeobecné &gt; Vzhľad</value>
-  </data>
-  <data name="HelpMessage_ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Ak povolíte túto možnosť, predvolené nastavenia konzoly PowerShell v registri v HKCU:\Console sa prepíšu, aby okno konzoly PowerShell zodpovedalo motívu aplikácie. Ide o globálne nastavenie systému, ktoré môže ovplyvniť vzhľad bežného okna PowerShell.
-
-Upravia sa len konzoly PowerShell nakonfigurované v nastaveniach PowerShell. Podporované sú Windows PowerShell aj PWSH (PowerShell 7 a novší).
-
-Ďalšie podrobnosti nájdete po kliknutí na tlačidlo pomocníka / dokumentácie v pravom hornom rohu (naľavo od tlačidla minimalizovania) alebo na adrese https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance. Sú tam zdokumentované hodnoty, ktoré sa upravia.
-
-Ak sa možnosť znova zakáže, hodnoty sa už nebudú upravovať. Pôvodné hodnoty sa však NEOBNOVIA.</value>
-  </data>
   <data name="InputCannotEndWithSemicolon" xml:space="preserve">
     <value>Vstup nemôže končiť znakom ";"!</value>
   </data>
@@ -2883,9 +2856,6 @@ Ak sa možnosť znova zakáže, hodnoty sa už nebudú upravovať. Pôvodné hod
   </data>
   <data name="ResolveIPAddressForThisHost" xml:space="preserve">
     <value>Preložiť adresu IP pre tohto hostiteľa (uprednostňuje sa IPv4)</value>
-  </data>
-  <data name="NoValidPowerShellPath" xml:space="preserve">
-    <value>Platná cesta k PowerShell by mala končiť na "pwsh.exe" alebo "powershell.exe"!</value>
   </data>
   <data name="NoValidPuTTYPath" xml:space="preserve">
     <value>Platná cesta k PuTTY by mala končiť na "PuTTY.exe"!</value>
@@ -5895,41 +5865,119 @@ Skontrolujte, či sú súbor a jeho priečinok prístupné (napr. nie sú otvore
     <value>Magic packet odoslaný na {0} ({1}).</value>
   </data>
   <data name="EnterValidScreenSize" xml:space="preserve">
-    <value>Enter a valid size (200 - 8192)!</value>
+    <value>Zadajte platnú veľkosť (200 - 8192)!</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_UnknownX" xml:space="preserve">
-    <value>Unknown disconnect reason (code {0}).</value>
+    <value>Neznámy dôvod odpojenia (kód {0}).</value>
   </data>
   <data name="NoOpenConnections" xml:space="preserve">
-    <value>No open connections</value>
+    <value>Žiadne otvorené pripojenia</value>
   </data>
   <data name="ConnectAsDots" xml:space="preserve">
-    <value>Connect as...</value>
+    <value>Pripojiť ako...</value>
   </data>
   <data name="HelpMessage_RemoteDesktopAdjustScreenAutomatically" xml:space="preserve">
-    <value>The screen size of the session follows the size of the view, e.g. when the window is resized.
+    <value>Veľkosť obrazovky relácie sa riadi veľkosťou zobrazenia, napr. pri zmene veľkosti okna.
 
-With "Use the current view size as the screen size", the size is only set when connecting.</value>
+S možnosťou "Použiť aktuálnu veľkosť zobrazenia ako veľkosť obrazovky" sa veľkosť nastaví len pri pripojení.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_NLARequired" xml:space="preserve">
-    <value>The remote computer requires Network Level Authentication (NLA). Enable "Credential Security Support Provider" (CredSSP) in the profile, group or settings.</value>
+    <value>Vzdialený počítač vyžaduje Network Level Authentication (NLA). Povoľte "Credential Security Support Provider" (CredSSP) v profile, skupine alebo nastaveniach.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ConnectionDenied" xml:space="preserve">
-    <value>The server denied the connection.</value>
+    <value>Server odmietol pripojenie.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_IdleTimeout" xml:space="preserve">
-    <value>The session was ended because the idle time limit was reached.</value>
+    <value>Relácia sa ukončila, pretože sa dosiahol časový limit nečinnosti.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_InsufficientPrivileges" xml:space="preserve">
-    <value>The user is not allowed to log on through Remote Desktop.</value>
+    <value>Používateľ nemá povolenie prihlásiť sa cez Vzdialenú pracovnú plochu.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LicenseErrorX" xml:space="preserve">
-    <value>The connection was refused because of a problem with the Remote Desktop licenses (code {0}).</value>
+    <value>Pripojenie bolo odmietnuté pre problém s licenciami Vzdialenej pracovnej plochy (kód {0}).</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LogonTimeout" xml:space="preserve">
-    <value>The session was ended because the logon time limit was reached.</value>
+    <value>Relácia sa ukončila, pretože sa dosiahol časový limit prihlásenia.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ReplacedByOtherConnection" xml:space="preserve">
-    <value>The session was taken over by another connection.</value>
+    <value>Reláciu prevzalo iné pripojenie.</value>
+  </data>
+  <data name="Terminal" xml:space="preserve">
+    <value>Terminál</value>
+  </data>
+  <data name="ApplicationName_Terminal" xml:space="preserve">
+    <value>Terminál</value>
+  </data>
+  <data name="AddConsoleInTheSettingsDots" xml:space="preserve">
+    <value>Nenašla sa žiadna konzola. Pridajte konzolu v nastaveniach...</value>
+  </data>
+  <data name="ConsoleProcessHasEnded" xml:space="preserve">
+    <value>Proces konzoly sa skončil!</value>
+  </data>
+  <data name="ApplyThemeToConsoles" xml:space="preserve">
+    <value>Použiť motív na konzoly</value>
+  </data>
+  <data name="ConsoleColorCanBeChangedUnderSettingsAppearance" xml:space="preserve">
+    <value>Farby konzol môžete prispôsobiť motívu aplikácie v časti Nastavenie &gt; Vzhľad</value>
+  </data>
+  <data name="HelpMessage_ApplyThemeToConsoles" xml:space="preserve">
+    <value>Ak povolíte túto možnosť, predvolené nastavenia konzol (napr. PowerShell, Command Prompt, WSL) v registri v HKCU:\Console sa prepíšu, aby zodpovedali motívu aplikácie. Ide o globálne nastavenie systému, ktoré môže ovplyvniť vzhľad bežných okien konzoly.
+
+Upravia sa len konzoly nakonfigurované v nastaveniach Terminálu.
+
+Ďalšie podrobnosti nájdete po kliknutí na tlačidlo pomocníka / dokumentácie v pravom hornom rohu (naľavo od tlačidla minimalizovania) alebo na adrese https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance. Sú tam zdokumentované hodnoty, ktoré sa upravia.
+
+Ak sa možnosť znova zakáže, hodnoty sa už nebudú upravovať. Pôvodné hodnoty sa však NEOBNOVIA.</value>
+  </data>
+  <data name="NoValidConsolePath" xml:space="preserve">
+    <value>Cesta musí končiť na "pwsh.exe", "powershell.exe", "wsl.exe" alebo "cmd.exe"!</value>
+  </data>
+  <data name="PowerShell" xml:space="preserve">
+    <value>PowerShell</value>
+  </data>
+  <data name="ConsoleWindowNotFoundMessage" xml:space="preserve">
+    <value>Okno konzoly sa nenašlo. Skontrolujte, či sa konzola nespúšťa mimo aplikácie.</value>
+  </data>
+  <data name="ConsoleXIsNotConfiguredMessage" xml:space="preserve">
+    <value>Konzola "{0}" nie je nakonfigurovaná. Pridajte ju v nastaveniach alebo vyberte inú v profile alebo skupine.</value>
+  </data>
+  <data name="Console" xml:space="preserve">
+    <value>Konzola</value>
+  </data>
+  <data name="Consoles" xml:space="preserve">
+    <value>Konzoly</value>
+  </data>
+  <data name="NotConfigured" xml:space="preserve">
+    <value>(nenakonfigurované)</value>
+  </data>
+  <data name="AddConsole" xml:space="preserve">
+    <value>Pridať konzolu</value>
+  </data>
+  <data name="EditConsole" xml:space="preserve">
+    <value>Upraviť konzolu</value>
+  </data>
+  <data name="DeleteConsole" xml:space="preserve">
+    <value>Odstrániť konzolu</value>
+  </data>
+  <data name="DeleteConsoles" xml:space="preserve">
+    <value>Odstrániť konzoly</value>
+  </data>
+  <data name="DeleteConsoleMessage" xml:space="preserve">
+    <value>Vybraná konzola sa natrvalo odstráni.</value>
+  </data>
+  <data name="DeleteConsolesMessage" xml:space="preserve">
+    <value>Vybrané konzoly sa natrvalo odstránia.</value>
+  </data>
+  <data name="DetectConsoles" xml:space="preserve">
+    <value>Zistiť</value>
+  </data>
+  <data name="HelpMessage_DetectConsoles" xml:space="preserve">
+    <value>Pridá nainštalované konzoly (PowerShell, Windows PowerShell, Command Prompt, WSL), ktoré v zozname chýbajú.</value>
+  </data>
+  <data name="HelpMessage_PowerShellSettings" xml:space="preserve">
+    <value>Používa sa len pre PowerShell a Windows PowerShell. Argumenty ostatných konzol sa nastavujú v zozname.</value>
+  </data>
+  <data name="NoMissingConsolesFound" xml:space="preserve">
+    <value>Všetky nainštalované konzoly už sú v zozname.</value>
   </data>
 </root>
