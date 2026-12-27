@@ -1727,15 +1727,6 @@
   <data name="MaxWindowsThreads" xml:space="preserve">
     <value>Windows ホスト情報のスレッドの最大同時実行数</value>
   </data>
-  <data name="PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
-  <data name="ConfigureThePathToPowerShellInTheSettingsDots" xml:space="preserve">
-    <value>[設定] で PowerShell へのパスを設定してください...</value>
-  </data>
-  <data name="PowerShellProcessHasEnded" xml:space="preserve">
-    <value>PowerShell プロセスが終了しました!</value>
-  </data>
   <data name="ExecutionPolicy" xml:space="preserve">
     <value>実行ポリシー</value>
   </data>
@@ -2312,9 +2303,6 @@ ping とパブリック IP アドレスの確認が無効の場合は、Windows 
   <data name="ApplicationName_PortScanner" xml:space="preserve">
     <value>ポート スキャナー</value>
   </data>
-  <data name="ApplicationName_PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
   <data name="ApplicationName_PuTTY" xml:space="preserve">
     <value>PuTTY</value>
   </data>
@@ -2803,21 +2791,6 @@ ping とパブリック IP アドレスの確認が無効の場合は、Windows 
   <data name="Command" xml:space="preserve">
     <value>コマンド</value>
   </data>
-  <data name="ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>PowerShellコンソールにテーマを適用する</value>
-  </data>
-  <data name="PowerShellConsoleColorCanBeChangedUnderSettingsGeneralApperance" xml:space="preserve">
-    <value>PowerShellコンソールの色は、「設定」&gt;「全般」&gt;「外観」でアプリケーションテーマに変更できます。</value>
-  </data>
-  <data name="HelpMessage_ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>このオプションを有効にすると、レジストリの HKCU:\Console にある PowerShell コンソールの既定の設定が上書きされ、PowerShell コンソール ウィンドウがアプリケーションのテーマに合わせて表示されるようになります。これはシステム全体の設定であり、通常の PowerShell ウィンドウの外観にも影響を与える可能性があります。
-
-変更されるのは、PowerShell の設定で構成された PowerShell コンソールのみです。Windows PowerShell および PWSH (PowerShell 7 以降) の両方がサポートされています。
-
-詳細については、右上隅のヘルプ/ドキュメントボタン (最小化ボタンの左側)をクリックするか、https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance にアクセスしてください。そこには、調整される値が記載されています。
-
-このオプションを再度無効にすると、値は変更されなくなります。ただし、元の値は復元されません。</value>
-  </data>
   <data name="InputCannotEndWithSemicolon" xml:space="preserve">
     <value>入力は";"で終わることはできません!</value>
   </data>
@@ -2883,9 +2856,6 @@ ping とパブリック IP アドレスの確認が無効の場合は、Windows 
   </data>
   <data name="ResolveIPAddressForThisHost" xml:space="preserve">
     <value>このホストのIPアドレスを解決します (IPv4が優先されます)</value>
-  </data>
-  <data name="NoValidPowerShellPath" xml:space="preserve">
-    <value>PowerShell への有効なパスは、「pwsh.exe」または「powershell.exe」で終わる必要があります!</value>
   </data>
   <data name="NoValidPuTTYPath" xml:space="preserve">
     <value>PuTTY への有効なパスは「PuTTY.exe」で終わる必要があります!</value>
@@ -5895,41 +5865,119 @@ Windows の設定 &gt; プライバシーとセキュリティ &gt; 位置情報
     <value>マジックパケットを {0} ({1}) に送信しました。</value>
   </data>
   <data name="EnterValidScreenSize" xml:space="preserve">
-    <value>Enter a valid size (200 - 8192)!</value>
+    <value>有効なサイズを入力してください (200 - 8192)!</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_UnknownX" xml:space="preserve">
-    <value>Unknown disconnect reason (code {0}).</value>
+    <value>不明な切断理由 (コード {0})。</value>
   </data>
   <data name="NoOpenConnections" xml:space="preserve">
-    <value>No open connections</value>
+    <value>開いている接続はありません</value>
   </data>
   <data name="ConnectAsDots" xml:space="preserve">
-    <value>Connect as...</value>
+    <value>資格情報を指定して接続...</value>
   </data>
   <data name="HelpMessage_RemoteDesktopAdjustScreenAutomatically" xml:space="preserve">
-    <value>The screen size of the session follows the size of the view, e.g. when the window is resized.
+    <value>セッションの画面サイズは、ウィンドウのサイズを変更した場合など、表示のサイズに合わせて変わります。
 
-With "Use the current view size as the screen size", the size is only set when connecting.</value>
+「現在の表示サイズを画面サイズとして使用」では、サイズは接続時にのみ設定されます。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_NLARequired" xml:space="preserve">
-    <value>The remote computer requires Network Level Authentication (NLA). Enable "Credential Security Support Provider" (CredSSP) in the profile, group or settings.</value>
+    <value>リモート コンピューターには Network Level Authentication (NLA) が必要です。プロファイル、グループ、または設定で「資格情報セキュリティ サポート プロバイダー」(CredSSP) を有効にしてください。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ConnectionDenied" xml:space="preserve">
-    <value>The server denied the connection.</value>
+    <value>サーバーが接続を拒否しました。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_IdleTimeout" xml:space="preserve">
-    <value>The session was ended because the idle time limit was reached.</value>
+    <value>アイドル時間の制限に達したため、セッションが終了しました。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_InsufficientPrivileges" xml:space="preserve">
-    <value>The user is not allowed to log on through Remote Desktop.</value>
+    <value>このユーザーにはリモート デスクトップ経由でのログオンが許可されていません。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LicenseErrorX" xml:space="preserve">
-    <value>The connection was refused because of a problem with the Remote Desktop licenses (code {0}).</value>
+    <value>リモート デスクトップのライセンスに問題があるため、接続が拒否されました (コード {0})。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LogonTimeout" xml:space="preserve">
-    <value>The session was ended because the logon time limit was reached.</value>
+    <value>ログオン時間の制限に達したため、セッションが終了しました。</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ReplacedByOtherConnection" xml:space="preserve">
-    <value>The session was taken over by another connection.</value>
+    <value>セッションは別の接続に引き継がれました。</value>
+  </data>
+  <data name="Terminal" xml:space="preserve">
+    <value>ターミナル</value>
+  </data>
+  <data name="ApplicationName_Terminal" xml:space="preserve">
+    <value>ターミナル</value>
+  </data>
+  <data name="AddConsoleInTheSettingsDots" xml:space="preserve">
+    <value>コンソールが見つかりません。設定でコンソールを追加してください...</value>
+  </data>
+  <data name="ConsoleProcessHasEnded" xml:space="preserve">
+    <value>コンソール プロセスが終了しました!</value>
+  </data>
+  <data name="ApplyThemeToConsoles" xml:space="preserve">
+    <value>コンソールにテーマを適用する</value>
+  </data>
+  <data name="ConsoleColorCanBeChangedUnderSettingsAppearance" xml:space="preserve">
+    <value>コンソールの色は、「設定」&gt;「外観」でアプリケーションテーマに変更できます。</value>
+  </data>
+  <data name="HelpMessage_ApplyThemeToConsoles" xml:space="preserve">
+    <value>このオプションを有効にすると、レジストリの HKCU:\Console にあるコンソール (PowerShell、Command Prompt、WSL など) の既定の設定が上書きされ、アプリケーションのテーマに合わせて表示されるようになります。これはシステム全体の設定であり、通常のコンソール ウィンドウの外観にも影響を与える可能性があります。
+
+変更されるのは、ターミナルの設定で構成されたコンソールのみです。
+
+詳細については、右上隅のヘルプ/ドキュメントボタン (最小化ボタンの左側)をクリックするか、https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance にアクセスしてください。そこには、調整される値が記載されています。
+
+このオプションを再度無効にすると、値は変更されなくなります。ただし、元の値は復元されません。</value>
+  </data>
+  <data name="NoValidConsolePath" xml:space="preserve">
+    <value>パスは「pwsh.exe」、「powershell.exe」、「wsl.exe」、または「cmd.exe」で終わる必要があります!</value>
+  </data>
+  <data name="PowerShell" xml:space="preserve">
+    <value>PowerShell</value>
+  </data>
+  <data name="ConsoleWindowNotFoundMessage" xml:space="preserve">
+    <value>コンソールのウィンドウが見つかりませんでした。コンソールがアプリケーションの外部で起動していないか確認してください。</value>
+  </data>
+  <data name="ConsoleXIsNotConfiguredMessage" xml:space="preserve">
+    <value>コンソール「{0}」は構成されていません。設定で追加するか、プロファイルまたはグループで別のコンソールを選択してください。</value>
+  </data>
+  <data name="Console" xml:space="preserve">
+    <value>コンソール</value>
+  </data>
+  <data name="Consoles" xml:space="preserve">
+    <value>コンソール</value>
+  </data>
+  <data name="NotConfigured" xml:space="preserve">
+    <value>(未構成)</value>
+  </data>
+  <data name="AddConsole" xml:space="preserve">
+    <value>コンソールを追加</value>
+  </data>
+  <data name="EditConsole" xml:space="preserve">
+    <value>コンソールを編集</value>
+  </data>
+  <data name="DeleteConsole" xml:space="preserve">
+    <value>コンソールを削除</value>
+  </data>
+  <data name="DeleteConsoles" xml:space="preserve">
+    <value>コンソールを削除</value>
+  </data>
+  <data name="DeleteConsoleMessage" xml:space="preserve">
+    <value>選択したコンソールは完全に削除されます。</value>
+  </data>
+  <data name="DeleteConsolesMessage" xml:space="preserve">
+    <value>選択したコンソールは完全に削除されます。</value>
+  </data>
+  <data name="DetectConsoles" xml:space="preserve">
+    <value>検出</value>
+  </data>
+  <data name="HelpMessage_DetectConsoles" xml:space="preserve">
+    <value>インストールされているコンソール (PowerShell、Windows PowerShell、Command Prompt、WSL) のうち、一覧にないものを追加します。</value>
+  </data>
+  <data name="HelpMessage_PowerShellSettings" xml:space="preserve">
+    <value>PowerShell と Windows PowerShell にのみ使用されます。他のコンソールの引数は一覧で設定します。</value>
+  </data>
+  <data name="NoMissingConsolesFound" xml:space="preserve">
+    <value>インストールされているコンソールはすべて一覧に登録済みです。</value>
   </data>
 </root>
