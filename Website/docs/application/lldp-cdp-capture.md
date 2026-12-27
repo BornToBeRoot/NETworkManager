@@ -6,7 +6,7 @@ keywords: [NETworkManager, LLDP, CDP, discovery protocol, network discovery, swi
 
 # LLDP / CDP Capture
 
-With **LLDP / CDP Capture** you can capture LLDP (Link Layer Discovery Protocol) and CDP (Cisco Discovery Protocol) frames to see which switch or router your device is connected to. Device name, port, VLAN, and other information are shown in labeled fields.
+With **LLDP / CDP Capture** you can capture LLDP (Link Layer Discovery Protocol) and CDP (Cisco Discovery Protocol) frames to see which switch or router your device is connected to. Device name, port, VLAN, IP address and other information are shown in a list.
 
 :::info
 
@@ -30,17 +30,23 @@ Select the **Protocol** (`LLDP / CDP` (default), `LLDP` or `CDP`) and the **Dura
 
 All connected wired network adapters are used, Wi-Fi is not supported. Windows allows only one capture session at a time: if another program has one, you are asked whether it should be stopped and removed.
 
+### Result
+
+Every neighbor (e.g. a switch, router or VoIP phone) is one row, separately for each network adapter and protocol. The arrow shows the details, such as the description, model, chassis ID and local interface. If there is only one neighbor, its details are shown right away.
+
 ### Toolbar
 
 | Button | Description |
 |--------|-------------|
-| **Export...** | Exports the information to a CSV, XML, or JSON file |
+| **⋮** (Actions) | **Expand all** / **Collapse all** (details of the neighbors) and **Export...** (CSV, XML or JSON file) |
 
 ### Context menu
 
 | Action | Description |
 |--------|-------------|
-| **Copy** | Copies the selected information to the clipboard |
+| **Open in** | Opens the IP address of the device (IPv4 if available) in another tool, e.g. the Web Console. Disabled if the device sends no IP address |
+| **Copy...** | Copies a value of the selected neighbors (one per line) |
+| **Export...** | Exports all or the selected neighbors to a CSV, XML, or JSON file |
 
 ### Keyboard shortcuts
 
@@ -58,4 +64,4 @@ Open the tool with `lldpcdpcapture` (or `lldp`, `cdp`). The command accepts no t
 - Capturing requires administrator privileges.
 - The switch must send LLDP or CDP on the port (often disabled or limited to uplinks). LLDP is sent every 30 seconds, CDP every 60 seconds by default: select a duration longer than the interval, e.g. `90` seconds for CDP.
 - If you are using a hypervisor like Hyper-V with a virtual switch configured as "External network" which is shared with the host where NETworkManager is running, you may not receive any packets, because the virtual switch does not forward the LLDP or CDP frames to the host. Temporarily change the virtual switch to "Internal network" or "Private network", or verify the behavior with Wireshark.
-- Only the directly connected device is shown (LLDP / CDP frames are not forwarded by switches). A docking station, an unmanaged switch or a VoIP phone in between may hide the switch or show itself.
+- Only directly connected devices are shown (LLDP / CDP frames are not forwarded by switches). A docking station, an unmanaged switch or a VoIP phone in between may hide the switch or show itself.

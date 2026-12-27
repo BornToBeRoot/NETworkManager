@@ -1,12 +1,14 @@
 ﻿<UserControl x:Class="NETworkManager.Views.LLDPCDPCaptureView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:animations="clr-namespace:NETworkManager.Animations"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:networkManager="clr-namespace:NETworkManager"
              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
+             xmlns:internalControls="clr-namespace:NETworkManager.Controls"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
@@ -17,6 +19,60 @@
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
         <converters:LLDPCDPProtocolToStringConverter x:Key="LLDPCDPProtocolToStringConverter" />
         <converters:StringNullOrEmptyToStringConverter x:Key="StringNullOrEmptyToStringConverter" />
+        <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />
+        <ContextMenu x:Key="RowContextMenu" DataContext="{Binding Data, Source={StaticResource BindingProxy}}"
+                     MinWidth="150">
+            <internalControls:OpenInMenuItem Source="LLDPCDPCapture" Target="{Binding SelectedResult.OpenInTarget}" />
+            <Separator />
+            <MenuItem Header="{x:Static localization:Strings.CopyDots}">
+                <MenuItem.Icon>
+                    <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                        <Rectangle.OpacityMask>
+                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=Copy}" />
+                        </Rectangle.OpacityMask>
+                    </Rectangle>
+                </MenuItem.Icon>
+                <MenuItem Header="{x:Static localization:Strings.Device}"
+                          Command="{Binding CopySelectedResultsCommand}" CommandParameter="Device"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.Port}"
+                          Command="{Binding CopySelectedResultsCommand}" CommandParameter="Port"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.VLAN}"
+                          Command="{Binding CopySelectedResultsCommand}" CommandParameter="VLAN"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.IPAddress}"
+                          Command="{Binding CopySelectedResultsCommand}" CommandParameter="IPAddress"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.LocalConnection}"
+                          Command="{Binding CopySelectedResultsCommand}" CommandParameter="LocalConnection"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.DeviceDescription}"
+                          Command="{Binding CopySelectedResultsCommand}" CommandParameter="DeviceDescription"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.Model}"
+                          Command="{Binding CopySelectedResultsCommand}" CommandParameter="Model"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.Management}"
+                          Command="{Binding CopySelectedResultsCommand}" CommandParameter="Management"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.ChassisId}"
+                          Command="{Binding CopySelectedResultsCommand}" CommandParameter="ChassisId"
+                          Style="{StaticResource CopyMenuItem}" />
+                <MenuItem Header="{x:Static localization:Strings.PortDescription}"
+                          Command="{Binding CopySelectedResultsCommand}" CommandParameter="PortDescription"
+                          Style="{StaticResource CopyMenuItem}" />
+            </MenuItem>
+            <MenuItem Header="{x:Static localization:Strings.ExportDots}" Command="{Binding ExportCommand}">
+                <MenuItem.Icon>
+                    <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                        <Rectangle.OpacityMask>
+                            <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=FileOutput}" />
+                        </Rectangle.OpacityMask>
+                    </Rectangle>
+                </MenuItem.Icon>
+            </MenuItem>
+        </ContextMenu>
     </UserControl.Resources>
     <UserControl.InputBindings>
         <KeyBinding Key="F5" Command="{Binding StartCaptureCommand}" />
@@ -24,266 +80,352 @@
     <TabControl Style="{StaticResource DefaultTabControl}">
         <TabItem Header="{x:Static localization:Strings.LLDPCDPCapture}">
             <Grid Margin="10">
-                <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Style="{StaticResource HeaderTextBlock}"
+                           Text="{x:Static localization:Strings.Capture}" />
+                <Grid Grid.Row="1" Margin="0,0,0,20">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="*" />
-                        <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
-                        <TextBlock Grid.Row="2" Style="{StaticResource HeaderTextBlock}"
-                                   Text="{x:Static localization:Strings.Capture}" />
-                        <Grid Grid.Row="3">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="10" />
-                                <ColumnDefinition Width="1*" />
-                                <ColumnDefinition Width="10" />
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="10" />
-                                <ColumnDefinition Width="1*" />
-                                <ColumnDefinition Width="10" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" Style="{StaticResource CenterTextBlock}"
-                                       Text="{x:Static localization:Strings.Protocol}" />
-                            <ComboBox Grid.Column="2" ItemsSource="{Binding Protocols}"
-                                      SelectedItem="{Binding SelectedProtocol}"
-                                      IsReadOnly="{Binding IsCapturing}"
-                                      wpfHelpers:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
-                                      Style="{StaticResource DefaultComboBox}">
-                                <ComboBox.ItemTemplate>
-                                    <DataTemplate>
-                                        <TextBlock
-                                            Text="{Binding Converter={StaticResource LLDPCDPProtocolToStringConverter}}"
-                                            Style="{StaticResource DefaultTextBlock}" />
-                                    </DataTemplate>
-                                </ComboBox.ItemTemplate>
-                            </ComboBox>
-                            <TextBlock Grid.Column="4" Style="{StaticResource CenterTextBlock}"
-                                       Text="{x:Static localization:Strings.DurationS}" />
-                            <ComboBox Grid.Column="6" ItemsSource="{Binding Durations}"
-                                      SelectedItem="{Binding SelectedDuration}"
-                                      IsReadOnly="{Binding IsCapturing}"
-                                      wpfHelpers:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
-                                      Style="{StaticResource DefaultComboBox}" />
-                            <Button Grid.Column="8" Command="{Binding CaptureCommand}"
-                                    IsDefault="{Binding IsCapturing, Converter={StaticResource BooleanReverseConverter}}"
-                                    IsCancel="{Binding IsCapturing}"
-                                    wpfHelpers:PermissionToolTipHelper.Text="{x:Static localization:Strings.NetworkPacketsCaptureAdminMessage}"
-                                    wpfHelpers:PermissionToolTipHelper.HasPermission="{Binding CanCapture}"
-                                    Style="{StaticResource ImageWithTextButton}">
-                                <Button.Content>
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="*" />
-                                        </Grid.ColumnDefinitions>
-                                        <Rectangle>
-                                            <Rectangle.Resources>
-                                                <VisualBrush x:Key="VisualCapture" Stretch="Uniform"
-                                                             Visual="{icons:Lucide Kind=Timer}" />
-                                                <VisualBrush x:Key="VisualStop" Stretch="Uniform"
-                                                             Visual="{icons:Lucide Kind=X}" />
-                                            </Rectangle.Resources>
-                                            <Rectangle.Style>
-                                                <Style TargetType="{x:Type Rectangle}"
-                                                       BasedOn="{StaticResource ButtonWithImageRectangle}">
-                                                    <Setter Property="OpacityMask" Value="{StaticResource VisualCapture}" />
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding IsCapturing}" Value="True">
-                                                            <Setter Property="OpacityMask" Value="{StaticResource VisualStop}" />
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </Rectangle.Style>
-                                        </Rectangle>
-                                        <TextBlock Grid.Column="1">
-                                            <TextBlock.Style>
-                                                <Style TargetType="{x:Type TextBlock}"
-                                                       BasedOn="{StaticResource ButtonWithImageTextBlock}">
-                                                    <Setter Property="Text" Value="{x:Static localization:Strings.Capture}" />
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding IsCapturing}" Value="True">
-                                                            <Setter Property="Text" Value="{x:Static localization:Strings.Stop}" />
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </TextBlock.Style>
-                                        </TextBlock>
-                                    </Grid>
-                                </Button.Content>
-                            </Button>
-                        </Grid>
-                        <icons:StatusMessageText Level="{Binding StatusMessageLevel}" Grid.Column="0" Grid.Row="4"
-                                   Text="{Binding StatusMessage}"
-                                   Visibility="{Binding IsStatusMessageDisplayed, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
-                                   Margin="0,0,0,10" />
-                        <TextBlock Grid.Column="0" Grid.Row="5"
-                                   Text="{x:Static localization:Strings.Result}"
-                                   Visibility="{Binding FirstRun, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}"
-                                   Style="{StaticResource HeaderTextBlock}"
-                                   Margin="0,20,0,10" />
-                        <Grid Grid.Column="0" Grid.Row="6">
-                            <Grid.Style>
-                                <Style TargetType="{x:Type Grid}">
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding DiscoveryPackageReceived}" Value="False">
-                                            <Setter Property="Visibility" Value="Collapsed" />
-                                        </DataTrigger>
-                                        <DataTrigger Binding="{Binding IsCapturing}" Value="True">
-                                            <Setter Property="Visibility" Value="Collapsed" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Grid.Style>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="*" />
-                                <RowDefinition Height="10" />
-                                <RowDefinition Height="Auto" />
-                            </Grid.RowDefinitions>
-                            <ScrollViewer Grid.Column="0" Grid.Row="0">
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Style="{StaticResource CenterTextBlock}"
+                                   Text="{x:Static localization:Strings.Protocol}" />
+                        <ComboBox Grid.Column="2" ItemsSource="{Binding Protocols}"
+                                  SelectedItem="{Binding SelectedProtocol}"
+                                  IsReadOnly="{Binding IsCapturing}"
+                                  wpfHelpers:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
+                                  Style="{StaticResource DefaultComboBox}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Text="{Binding Converter={StaticResource LLDPCDPProtocolToStringConverter}}"
+                                        Style="{StaticResource DefaultTextBlock}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <TextBlock Grid.Column="4" Style="{StaticResource CenterTextBlock}"
+                                   Text="{x:Static localization:Strings.DurationS}" />
+                        <ComboBox Grid.Column="6" ItemsSource="{Binding Durations}"
+                                  SelectedItem="{Binding SelectedDuration}"
+                                  IsReadOnly="{Binding IsCapturing}"
+                                  wpfHelpers:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
+                                  Style="{StaticResource DefaultComboBox}" />
+                        <Button Grid.Column="8" Command="{Binding CaptureCommand}"
+                                IsDefault="{Binding IsCapturing, Converter={StaticResource BooleanReverseConverter}}"
+                                IsCancel="{Binding IsCapturing}"
+                                wpfHelpers:PermissionToolTipHelper.Text="{x:Static localization:Strings.NetworkPacketsCaptureAdminMessage}"
+                                wpfHelpers:PermissionToolTipHelper.HasPermission="{Binding CanCapture}"
+                                Style="{StaticResource ImageWithTextButton}">
+                            <Button.Content>
                                 <Grid>
-                                    <Grid.Resources>
-                                        <Style TargetType="{x:Type TextBlock}"
-                                               BasedOn="{StaticResource CenterTextBlock}" />
-                                        <Style TargetType="{x:Type TextBox}"
-                                               BasedOn="{StaticResource TextBlockAsTextBox}">
-                                            <Setter Property="ContextMenu" Value="{StaticResource CopyContextMenu}" />
-                                            <Setter Property="TextWrapping" Value="NoWrap" />
-                                        </Style>
-                                    </Grid.Resources>
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="1*" />
-                                        <ColumnDefinition Width="10" />
-                                        <ColumnDefinition Width="2*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                    </Grid.RowDefinitions>
-                                    <GridSplitter Grid.Column="1" Grid.RowSpan="13"
-                                                  Style="{StaticResource VerticalGridSplitter}"
-                                                  Background="Transparent" />
-                                    <TextBlock Grid.Column="0" Grid.Row="0"
-                                               Text="{x:Static localization:Strings.Device}" />
-                                    <TextBox Grid.Column="2" Grid.Row="0"
-                                             Text="{Binding DiscoveryPackage.Device, Mode=OneWay, Converter={StaticResource StringNullOrEmptyToStringConverter}}" />
-                                    <TextBlock Grid.Column="0" Grid.Row="1"
-                                               Text="{x:Static localization:Strings.DeviceDescription}" />
-                                    <TextBox Grid.Column="2" Grid.Row="1"
-                                             Text="{Binding DiscoveryPackage.DeviceDescription, Mode=OneWay, Converter={StaticResource StringNullOrEmptyToStringConverter}}" />
-                                    <TextBlock Grid.Column="0" Grid.Row="2" Text="{x:Static localization:Strings.Port}" />
-                                    <TextBox Grid.Column="2" Grid.Row="2"
-                                             Text="{Binding DiscoveryPackage.Port, Mode=OneWay, Converter={StaticResource StringNullOrEmptyToStringConverter}}" FontFamily="{StaticResource Fonts.Family.Mono}" />
-                                    <TextBlock Grid.Column="0" Grid.Row="3"
-                                               Text="{x:Static localization:Strings.PortDescription}" />
-                                    <TextBox Grid.Column="2" Grid.Row="3"
-                                             Text="{Binding DiscoveryPackage.PortDescription, Mode=OneWay, Converter={StaticResource StringNullOrEmptyToStringConverter}}" />
-                                    <TextBlock Grid.Column="0" Grid.Row="4"
-                                               Text="{x:Static localization:Strings.Model}" />
-                                    <TextBox Grid.Column="2" Grid.Row="4"
-                                             Text="{Binding DiscoveryPackage.Model, Mode=OneWay, Converter={StaticResource StringNullOrEmptyToStringConverter}}" />
-                                    <TextBlock Grid.Column="0" Grid.Row="5" Text="{x:Static localization:Strings.VLAN}" />
-                                    <TextBox Grid.Column="2" Grid.Row="5"
-                                             Text="{Binding DiscoveryPackage.VLAN, Mode=OneWay, Converter={StaticResource StringNullOrEmptyToStringConverter}}" />
-                                    <TextBlock Grid.Column="0" Grid.Row="6"
-                                               Text="{x:Static localization:Strings.IPAddress}" />
-                                    <TextBox Grid.Column="2" Grid.Row="6"
-                                             Text="{Binding DiscoveryPackage.IPAddress, Mode=OneWay, Converter={StaticResource StringNullOrEmptyToStringConverter}}" FontFamily="{StaticResource Fonts.Family.Mono}" />
-                                    <TextBlock Grid.Column="0" Grid.Row="7"
-                                               Text="{x:Static localization:Strings.Management}" />
-                                    <TextBox Grid.Column="2" Grid.Row="7"
-                                             Text="{Binding DiscoveryPackage.Management, Mode=OneWay, Converter={StaticResource StringNullOrEmptyToStringConverter}}" FontFamily="{StaticResource Fonts.Family.Mono}" />
-                                    <TextBlock Grid.Column="0" Grid.Row="8"
-                                               Text="{x:Static localization:Strings.ChassisId}" />
-                                    <TextBox Grid.Column="2" Grid.Row="8"
-                                             Text="{Binding DiscoveryPackage.ChassisId, Mode=OneWay, Converter={StaticResource StringNullOrEmptyToStringConverter}}" />
-                                    <TextBlock Grid.Column="0" Grid.Row="9"
-                                               Text="{x:Static localization:Strings.Protocol}" />
-                                    <TextBox Grid.Column="2" Grid.Row="9"
-                                             Text="{Binding DiscoveryPackage.Protocol, Mode=OneWay, Converter={StaticResource StringNullOrEmptyToStringConverter}}" />
-                                    <TextBlock Grid.Column="0" Grid.Row="10"
-                                               Text="{x:Static localization:Strings.TimeToLive}" />
-                                    <TextBox Grid.Column="2" Grid.Row="10"
-                                             Text="{Binding DiscoveryPackage.TimeToLive, Mode=OneWay, Converter={StaticResource StringNullOrEmptyToStringConverter}}" />
-                                    <TextBlock Grid.Column="0" Grid.Row="11"
-                                               Text="{x:Static localization:Strings.LocalConnection}" />
-                                    <TextBox Grid.Column="2" Grid.Row="11"
-                                             Text="{Binding DiscoveryPackage.LocalConnection, Mode=OneWay, Converter={StaticResource StringNullOrEmptyToStringConverter}}" />
-                                    <TextBlock Grid.Column="0" Grid.Row="12"
-                                               Text="{x:Static localization:Strings.LocalInterface}" />
-                                    <TextBox Grid.Column="2" Grid.Row="12"
-                                             Text="{Binding DiscoveryPackage.LocalInterface, Mode=OneWay, Converter={StaticResource StringNullOrEmptyToStringConverter}}" />
+                                    <Rectangle>
+                                        <Rectangle.Resources>
+                                            <VisualBrush x:Key="VisualCapture" Stretch="Uniform"
+                                                         Visual="{icons:Lucide Kind=Timer}" />
+                                            <VisualBrush x:Key="VisualStop" Stretch="Uniform"
+                                                         Visual="{icons:Lucide Kind=X}" />
+                                        </Rectangle.Resources>
+                                        <Rectangle.Style>
+                                            <Style TargetType="{x:Type Rectangle}"
+                                                   BasedOn="{StaticResource ButtonWithImageRectangle}">
+                                                <Setter Property="OpacityMask" Value="{StaticResource VisualCapture}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsCapturing}" Value="True">
+                                                        <Setter Property="OpacityMask" Value="{StaticResource VisualStop}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Rectangle.Style>
+                                    </Rectangle>
+                                    <TextBlock Grid.Column="1">
+                                        <TextBlock.Style>
+                                            <Style TargetType="{x:Type TextBlock}"
+                                                   BasedOn="{StaticResource ButtonWithImageTextBlock}">
+                                                <Setter Property="Text" Value="{x:Static localization:Strings.Capture}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsCapturing}" Value="True">
+                                                        <Setter Property="Text" Value="{x:Static localization:Strings.Stop}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
                                 </Grid>
-                            </ScrollViewer>
-                            <Button Grid.Column="0" Grid.Row="2"
-                                    Command="{Binding Path=ExportCommand}"
-                                    HorizontalAlignment="Right">
-                                <Button.Style>
-                                    <Style TargetType="{x:Type TypeName=Button}"
-                                           BasedOn="{StaticResource ResourceKey=ImageWithTextButton}" />
-                                </Button.Style>
-                                <Button.Content>
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="*" />
-                                        </Grid.ColumnDefinitions>
-                                        <Rectangle Grid.Column="0" Grid.Row="0"
-                                                   Style="{StaticResource ResourceKey=ButtonWithImageRectangle}">
+                            </Button.Content>
+                        </Button>
+                    </Grid>
+                    <!-- Progress of the duration (stopping: indeterminate) -->
+                    <mah:MetroProgressBar Grid.Row="1" Margin="0,10,0,0"
+                                          Maximum="{Binding CaptureDuration}"
+                                          animations:SmoothProgress.Value="{Binding SecondsElapsed}"
+                                          Visibility="{Binding IsCapturing, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                        <mah:MetroProgressBar.Style>
+                            <Style TargetType="{x:Type mah:MetroProgressBar}"
+                                   BasedOn="{StaticResource DefaultMetroProgressBar}">
+                                <Setter Property="IsIndeterminate" Value="False" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsCanceling}" Value="True">
+                                        <Setter Property="IsIndeterminate" Value="True" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </mah:MetroProgressBar.Style>
+                    </mah:MetroProgressBar>
+                    <icons:StatusMessageText Grid.Row="2" Margin="0,10,0,0"
+                                             Level="{Binding StatusMessageLevel}"
+                                             Text="{Binding StatusMessage}"
+                                             Visibility="{Binding IsStatusMessageDisplayed, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
+                </Grid>
+                <!-- Header of the result: number of neighbors (once a capture was started), last capture and actions -->
+                <icons:ResultHeaderPanel Grid.Row="2" Margin="0,0,0,10">
+                    <TextBlock icons:ResultHeaderPanel.Slot="Title"
+                               Style="{StaticResource HeaderTextBlock}"
+                               Text="{x:Static localization:Strings.Result}"
+                               Margin="0" />
+                    <TextBlock icons:ResultHeaderPanel.Slot="Summary"
+                               Style="{StaticResource DefaultTextBlock}"
+                               Foreground="{DynamicResource MahApps.Brushes.Gray5}"
+                               VerticalAlignment="Center"
+                               Visibility="{Binding IsCaptured, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                        <TextBlock.Text>
+                            <Binding Path="Results.Count" StringFormat="{x:Static localization:Strings.XNeighbors}" />
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <internalControls:RefreshStatusControl icons:ResultHeaderPanel.Slot="Fill"
+                                                           LastRefreshTime="{Binding LastCaptureTime}"
+                                                           LastRefreshFormat="{x:Static localization:Strings.LastCaptureAtX}"
+                                                           IsRefreshing="{Binding IsCapturing}"
+                                                           HorizontalAlignment="Right" />
+                    <!-- Actions on the whole list (the row context menu has the actions on the selected rows) -->
+                    <Button icons:ResultHeaderPanel.Slot="Tools"
+                            wpfHelpers:ContextMenuButtonHelper.OpenOnClick="True"
+                            Style="{StaticResource CleanButton}"
+                            ToolTip="{x:Static localization:Strings.Actions}"
+                            VerticalAlignment="Center">
+                        <Rectangle Style="{StaticResource ToolbarIconRectangle}">
+                            <Rectangle.OpacityMask>
+                                <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=EllipsisVertical}" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <Button.ContextMenu>
+                            <ContextMenu Style="{StaticResource DefaultContextMenu}" MinWidth="150"
+                                         DataContext="{Binding Data, Source={StaticResource BindingProxy}}">
+                                <MenuItem Header="{x:Static localization:Strings.ExpandAll}" Command="{Binding ExpandAllCommand}">
+                                    <MenuItem.Icon>
+                                        <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
                                             <Rectangle.OpacityMask>
-                                                <VisualBrush Stretch="Uniform"
-                                                             Visual="{icons:Lucide Kind=FileOutput}" />
+                                                <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=ListChevronsUpDown}" />
                                             </Rectangle.OpacityMask>
                                         </Rectangle>
-                                        <TextBlock Grid.Column="1" Grid.Row="0"
-                                                   Text="{x:Static Member=localization:Strings.ExportDots}"
-                                                   Style="{StaticResource ResourceKey=ButtonWithImageTextBlock}" />
-                                    </Grid>
-                                </Button.Content>
-                            </Button>
-                        </Grid>
-                        <icons:EmptyStateMessage Icon="ArrowLeftRight" Grid.Column="0" Grid.Row="6"
-                                   Text="{x:Static localization:Strings.CaptureNetworkPacketsToViewLLDPorCDPInformation}"
-                                   Visibility="{Binding FirstRun, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
-                        <icons:EmptyStateMessage Icon="ArrowLeftRight" Grid.Column="0" Grid.Row="6"
-                                   Text="{x:Static localization:Strings.NoLLDPOrCDPPacketsReceived}"
-                                   Visibility="{Binding IsNoPackageReceived, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
-                        <StackPanel Grid.Column="0" Grid.Row="6" VerticalAlignment="Center"
-                                    Visibility="{Binding IsCapturing, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
-                            <mah:ProgressRing IsActive="True" Style="{StaticResource ProgressRingLarge}" Margin="0,0,0,10" />
-                            <TextBlock Text="{x:Static localization:Strings.CapturingNetworkPackagesDots}"
-                                       Style="{StaticResource MessageTextBlock}" Margin="0,0,0,10" />
-                            <TextBlock Text="{Binding TimeRemainingMessage}" Style="{StaticResource DefaultTextBlock}"
-                                       Foreground="{DynamicResource MahApps.Brushes.Gray3}"
-                                       HorizontalAlignment="Center" />
-                        </StackPanel>
-
-                        <!-- Row 7: Admin note -->
-                        <icons:AdminNotice Text="{x:Static localization:Strings.NetworkPacketsCaptureAdminMessage}"
-                                           Command="{Binding RestartAsAdminCommand}"
-                                           Grid.Row="7"
-                                           Visibility="{Binding CanCapture, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}"
-                                           Margin="0,10,0,0" />
-                    </Grid>
+                                    </MenuItem.Icon>
+                                </MenuItem>
+                                <MenuItem Header="{x:Static localization:Strings.CollapseAll}" Command="{Binding CollapseAllCommand}">
+                                    <MenuItem.Icon>
+                                        <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                                            <Rectangle.OpacityMask>
+                                                <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=ListChevronsDownUp}" />
+                                            </Rectangle.OpacityMask>
+                                        </Rectangle>
+                                    </MenuItem.Icon>
+                                </MenuItem>
+                                <Separator />
+                                <MenuItem Header="{x:Static localization:Strings.ExportDots}" Command="{Binding ExportCommand}">
+                                    <MenuItem.Icon>
+                                        <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                                            <Rectangle.OpacityMask>
+                                                <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=FileOutput}" />
+                                            </Rectangle.OpacityMask>
+                                        </Rectangle>
+                                    </MenuItem.Icon>
+                                </MenuItem>
+                            </ContextMenu>
+                        </Button.ContextMenu>
+                    </Button>
+                </icons:ResultHeaderPanel>
+                <icons:MultiSelectDataGrid Grid.Row="3"
+                                           ItemsSource="{Binding ResultsView}"
+                                           Sorting="DataGrid_OnSorting"
+                                           SelectedItem="{Binding SelectedResult}"
+                                           SelectedItemsList="{Binding SelectedResults, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                           Style="{StaticResource ListDataGrid}"
+                                           VirtualizingPanel.ScrollUnit="Pixel"
+                                           wpfHelpers:DataGridHelper.FillRemainingWidth="True">
+                    <icons:MultiSelectDataGrid.RowStyle>
+                        <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource ListDataGridRow}">
+                            <Setter Property="ContextMenu" Value="{StaticResource RowContextMenu}" />
+                        </Style>
+                    </icons:MultiSelectDataGrid.RowStyle>
+                    <DataGrid.Columns>
+                        <!-- Details (a click on the row only selects it) -->
+                        <DataGridTemplateColumn Width="32" CanUserResize="False" CanUserSort="False">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <!-- UpdateSourceTrigger: a binding in a cell is part of the row's binding group and would only
+                                         update the neighbor when the row is committed (another row selected) -->
+                                    <ToggleButton IsChecked="{Binding IsExpanded, UpdateSourceTrigger=PropertyChanged}"
+                                                  Style="{StaticResource ListDataGridDetailsToggleButton}"
+                                                  ToolTip="{x:Static localization:Strings.Details}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="{x:Static localization:Strings.Device}"
+                                            Binding="{Binding Device}"
+                                            MinWidth="200" />
+                        <DataGridTextColumn Header="{x:Static localization:Strings.Port}"
+                                            Binding="{Binding Port}"
+                                            FontFamily="{StaticResource Fonts.Family.Mono}"
+                                            MinWidth="120" />
+                        <DataGridTextColumn Header="{x:Static localization:Strings.VLAN}"
+                                            Binding="{Binding VLAN}"
+                                            MinWidth="80" />
+                        <DataGridTextColumn Header="{x:Static localization:Strings.IPAddress}"
+                                            Binding="{Binding IPAddress}"
+                                            SortMemberPath="IPAddress"
+                                            FontFamily="{StaticResource Fonts.Family.Mono}"
+                                            MinWidth="150" />
+                        <DataGridTextColumn Header="{x:Static localization:Strings.Protocol}"
+                                            Binding="{Binding Protocol}"
+                                            MinWidth="100" />
+                        <!-- Fills the remaining width (last column) -->
+                        <DataGridTextColumn Header="{x:Static localization:Strings.LocalConnection}"
+                                            Binding="{Binding LocalConnection}"
+                                            MinWidth="150" />
+                    </DataGrid.Columns>
+                    <DataGrid.RowDetailsTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource ListDataGridDetailsBorder}"
+                                    Visibility="{Binding IsExpanded, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                                <Grid Style="{StaticResource ListDataGridDetailsGrid}">
+                                    <Grid.Resources>
+                                        <Style x:Key="DetailsMonoValue" TargetType="{x:Type TextBox}" BasedOn="{StaticResource ListDataGridDetailsValueTextBox}">
+                                            <Setter Property="FontFamily" Value="{StaticResource Fonts.Family.Mono}" />
+                                        </Style>
+                                    </Grid.Resources>
+                                    <!-- Device | Port -->
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1*" />
+                                        <ColumnDefinition Width="20" />
+                                        <ColumnDefinition Width="1*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="{x:Static localization:Strings.Device}" Style="{StaticResource ListDataGridDetailsSectionTextBlock}" />
+                                        <ListView Style="{StaticResource ListDataGridDetailsListView}">
+                                            <ListViewItem>
+                                                <HeaderedContentControl Header="{x:Static localization:Strings.Device}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                    <TextBox Style="{StaticResource ListDataGridDetailsValueTextBox}" Text="{Binding Device, Mode=OneWay, Converter={StaticResource StringNullOrEmptyToStringConverter}}" />
+                                                </HeaderedContentControl>
+                                            </ListViewItem>
+                                            <ListViewItem>
+                                                <HeaderedContentControl Header="{x:Static localization:Strings.DeviceDescription}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                    <TextBox Style="{StaticResource ListDataGridDetailsValueTextBox}" Text="{Binding DeviceDescription, Mode=OneWay, Converter={StaticResource StringNullOrEmptyToStringConverter}}" />
+                                                </HeaderedContentControl>
+                                            </ListViewItem>
+                                            <ListViewItem>
+                                                <HeaderedContentControl Header="{x:Static localization:Strings.Model}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                    <TextBox Style="{StaticResource ListDataGridDetailsValueTextBox}" Text="{Binding Model, Mode=OneWay, Converter={StaticResource StringNullOrEmptyToStringConverter}}" />
+                                                </HeaderedContentControl>
+                                            </ListViewItem>
+                                            <ListViewItem>
+                                                <HeaderedContentControl Header="{x:Static localization:Strings.IPAddress}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                    <TextBox Style="{StaticResource DetailsMonoValue}" Text="{Binding IPAddress, Mode=OneWay, Converter={StaticResource StringNullOrEmptyToStringConverter}}" />
+                                                </HeaderedContentControl>
+                                            </ListViewItem>
+                                            <ListViewItem>
+                                                <HeaderedContentControl Header="{x:Static localization:Strings.Management}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                    <TextBox Style="{StaticResource DetailsMonoValue}" Text="{Binding Management, Mode=OneWay, Converter={StaticResource StringNullOrEmptyToStringConverter}}" />
+                                                </HeaderedContentControl>
+                                            </ListViewItem>
+                                            <ListViewItem>
+                                                <HeaderedContentControl Header="{x:Static localization:Strings.ChassisId}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                    <TextBox Style="{StaticResource DetailsMonoValue}" Text="{Binding ChassisId, Mode=OneWay, Converter={StaticResource StringNullOrEmptyToStringConverter}}" />
+                                                </HeaderedContentControl>
+                                            </ListViewItem>
+                                        </ListView>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="{x:Static localization:Strings.Port}" Style="{StaticResource ListDataGridDetailsSectionTextBlock}" />
+                                        <ListView Style="{StaticResource ListDataGridDetailsListView}">
+                                            <ListViewItem>
+                                                <HeaderedContentControl Header="{x:Static localization:Strings.Port}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                    <TextBox Style="{StaticResource DetailsMonoValue}" Text="{Binding Port, Mode=OneWay, Converter={StaticResource StringNullOrEmptyToStringConverter}}" />
+                                                </HeaderedContentControl>
+                                            </ListViewItem>
+                                            <ListViewItem>
+                                                <HeaderedContentControl Header="{x:Static localization:Strings.PortDescription}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                    <TextBox Style="{StaticResource ListDataGridDetailsValueTextBox}" Text="{Binding PortDescription, Mode=OneWay, Converter={StaticResource StringNullOrEmptyToStringConverter}}" />
+                                                </HeaderedContentControl>
+                                            </ListViewItem>
+                                            <ListViewItem>
+                                                <HeaderedContentControl Header="{x:Static localization:Strings.VLAN}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                    <TextBox Style="{StaticResource ListDataGridDetailsValueTextBox}" Text="{Binding VLAN, Mode=OneWay, Converter={StaticResource StringNullOrEmptyToStringConverter}}" />
+                                                </HeaderedContentControl>
+                                            </ListViewItem>
+                                            <ListViewItem>
+                                                <HeaderedContentControl Header="{x:Static localization:Strings.TimeToLive}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                    <TextBox Style="{StaticResource ListDataGridDetailsValueTextBox}" Text="{Binding TimeToLive, Mode=OneWay, Converter={StaticResource StringNullOrEmptyToStringConverter}}" />
+                                                </HeaderedContentControl>
+                                            </ListViewItem>
+                                            <ListViewItem>
+                                                <HeaderedContentControl Header="{x:Static localization:Strings.LocalConnection}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                    <TextBox Style="{StaticResource ListDataGridDetailsValueTextBox}" Text="{Binding LocalConnection, Mode=OneWay, Converter={StaticResource StringNullOrEmptyToStringConverter}}" />
+                                                </HeaderedContentControl>
+                                            </ListViewItem>
+                                            <ListViewItem>
+                                                <HeaderedContentControl Header="{x:Static localization:Strings.LocalInterface}" Style="{StaticResource ListDataGridDetailsRow}">
+                                                    <TextBox Style="{StaticResource ListDataGridDetailsValueTextBox}" Text="{Binding LocalInterface, Mode=OneWay, Converter={StaticResource StringNullOrEmptyToStringConverter}}" />
+                                                </HeaderedContentControl>
+                                            </ListViewItem>
+                                        </ListView>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </DataGrid.RowDetailsTemplate>
+                </icons:MultiSelectDataGrid>
+                <!-- Before the first capture -->
+                <icons:EmptyStateMessage Grid.Row="3" Icon="ArrowLeftRight"
+                                         Text="{x:Static localization:Strings.CaptureNetworkPacketsToViewLLDPorCDPInformation}"
+                                         Visibility="{Binding IsCaptured, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}" />
+                <!-- After a capture without packets -->
+                <icons:EmptyStateMessage Grid.Row="3" Icon="ArrowLeftRight"
+                                         Text="{x:Static localization:Strings.NoLLDPOrCDPPacketsReceived}"
+                                         Visibility="{Binding IsNoPackageReceived, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
+                <!-- While capturing: the neighbors are shown at the end -->
+                <StackPanel Grid.Row="3" VerticalAlignment="Center"
+                            Visibility="{Binding IsCapturing, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
+                    <TextBlock Text="{x:Static localization:Strings.CapturingNetworkPackagesDots}"
+                               Style="{StaticResource MessageTextBlock}" Margin="0,0,0,10" />
+                    <TextBlock Text="{Binding TimeRemainingMessage}" Style="{StaticResource DefaultTextBlock}"
+                               Foreground="{DynamicResource MahApps.Brushes.Gray3}"
+                               HorizontalAlignment="Center" />
+                </StackPanel>
+                <icons:AdminNotice Grid.Row="4" Margin="0,10,0,0"
+                                   Text="{x:Static localization:Strings.NetworkPacketsCaptureAdminMessage}"
+                                   Command="{Binding RestartAsAdminCommand}"
+                                   Visibility="{Binding CanCapture, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}" />
             </Grid>
         </TabItem>
     </TabControl>

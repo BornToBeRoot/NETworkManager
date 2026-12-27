@@ -2223,7 +2223,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>No LLDP or CDP packets received!</value>
   </data>
   <data name="CapturingNetworkPackagesDots" xml:space="preserve">
-    <value>Capturing network packages...</value>
+    <value>Capturing network packets...</value>
   </data>
   <data name="LLDPCDPCapture" xml:space="preserve">
     <value>LLDP / CDP Capture</value>
@@ -5985,5 +5985,11 @@ If the option is disabled again, the values are no longer modified. However, the
   </data>
   <data name="NoConnectedWiredNetworkAdapterFound" xml:space="preserve">
     <value>No connected wired network adapter found!</value>
+  </data>
+  <data name="LastCaptureAtX" xml:space="preserve">
+    <value>Last capture at {0}</value>
+  </data>
+  <data name="XNeighbors" xml:space="preserve">
+    <value>{0} neighbors</value>
   </data>
 </root>

@@ -10,12 +10,15 @@ using NETworkManager.Utilities;
 using NETworkManager.Utilities.WPF;
 using NETworkManager.Views;
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Threading;
 
@@ -60,12 +63,12 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     private readonly Stopwatch _captureStopwatch = new();
 
     /// <summary>
-    /// Gets or sets a value indicating whether this is the first run.
+    /// Gets a value indicating whether a capture was started (the number of neighbors is shown).
     /// </summary>
-    public bool FirstRun
+    public bool IsCaptured
     {
         get;
-        set
+        private set
         {
             if (value == field)
                 return;
@@ -73,7 +76,55 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
             field = value;
             OnPropertyChanged();
         }
-    } = true;
+    }
+
+    /// <summary>
+    /// Gets the time of the last capture.
+    /// </summary>
+    public DateTime? LastCaptureTime
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets the seconds since the capture was started (progress bar).
+    /// </summary>
+    public double SecondsElapsed
+    {
+        get;
+        private set
+        {
+            if (value.Equals(field))
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// Gets the duration of the running capture in seconds (progress bar).
+    /// </summary>
+    public double CaptureDuration
+    {
+        get;
+        private set
+        {
+            if (value.Equals(field))
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
 
     /// <summary>
     /// Indicates if packets can be captured: requires administrator rights, except in the screenshot mode
@@ -248,22 +299,6 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether a discovery package has been received.
-    /// </summary>
-    public bool DiscoveryPackageReceived
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-            field = value;
-            OnPropertyChanged();
-        }
-    }
-
-    /// <summary>
     /// Gets a value indicating whether the capture worked, but no discovery package has been received.
     /// </summary>
     public bool IsNoPackageReceived
@@ -280,12 +315,22 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Gets the received discovery package.
+    /// Gets the neighbors that sent a packet.
     /// </summary>
-    public LLDPCDPPackageInfo DiscoveryPackage
+    public ObservableRangeCollection<LLDPCDPPackageInfo> Results { get; } = [];
+
+    /// <summary>
+    /// Gets the sorted view of the neighbors.
+    /// </summary>
+    public ICollectionView ResultsView { get; }
+
+    /// <summary>
+    /// Gets or sets the selected neighbor.
+    /// </summary>
+    public LLDPCDPPackageInfo SelectedResult
     {
         get;
-        private set
+        set
         {
             if (value == field)
                 return;
@@ -294,6 +339,22 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
             OnPropertyChanged();
         }
     }
+
+    /// <summary>
+    /// Gets or sets the selected neighbors.
+    /// </summary>
+    public IList SelectedResults
+    {
+        get;
+        set
+        {
+            if (Equals(value, field))
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = new ArrayList();
 
     #endregion
 
@@ -305,6 +366,8 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     public LLDPCDPCaptureViewModel()
     {
         _isLoading = true;
+
+        ResultsView = CollectionViewSource.GetDefaultView(Results);
 
         _remainingTimer = new DispatcherTimer
         {
@@ -387,10 +450,58 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     }
 
     /// <summary>
+    /// Gets the command to expand the details of all neighbors.
+    /// </summary>
+    public ICommand ExpandAllCommand => new RelayCommand(_ => SetIsExpanded(true));
+
+    /// <summary>
+    /// Gets the command to collapse the details of all neighbors.
+    /// </summary>
+    public ICommand CollapseAllCommand => new RelayCommand(_ => SetIsExpanded(false));
+
+    private void SetIsExpanded(bool isExpanded)
+    {
+        foreach (var result in Results)
+            result.IsExpanded = isExpanded;
+    }
+
+    /// <summary>
+    /// Gets the command to copy a value of all selected neighbors (one per line, in the order shown in the grid). The
+    /// parameter is the name of the property.
+    /// </summary>
+    public ICommand CopySelectedResultsCommand => new RelayCommand(CopySelectedResultsAction);
+
+    private void CopySelectedResultsAction(object parameter)
+    {
+        Func<LLDPCDPPackageInfo, string> selector = parameter switch
+        {
+            nameof(LLDPCDPPackageInfo.Device) => x => x.Device,
+            nameof(LLDPCDPPackageInfo.Port) => x => x.Port,
+            nameof(LLDPCDPPackageInfo.VLAN) => x => x.VLAN,
+            nameof(LLDPCDPPackageInfo.IPAddress) => x => x.IPAddress,
+            nameof(LLDPCDPPackageInfo.LocalConnection) => x => x.LocalConnection,
+            nameof(LLDPCDPPackageInfo.DeviceDescription) => x => x.DeviceDescription,
+            nameof(LLDPCDPPackageInfo.Model) => x => x.Model,
+            nameof(LLDPCDPPackageInfo.Management) => x => x.Management,
+            nameof(LLDPCDPPackageInfo.ChassisId) => x => x.ChassisId,
+            nameof(LLDPCDPPackageInfo.PortDescription) => x => x.PortDescription,
+            _ => null
+        };
+
+        if (selector == null)
+            return;
+
+        ClipboardHelper.SetClipboard(string.Join(Environment.NewLine,
+            ResultsView.GetSelectedItemsInViewOrder<LLDPCDPPackageInfo>(SelectedResults).Select(selector)
+                .Where(x => !string.IsNullOrEmpty(x)).Distinct()));
+    }
+
+    /// <summary>
     /// Gets the command to export the result.
     /// </summary>
-    public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); },
-        _ => !DialogHelper.IsAnyDialogOpen());
+    public ICommand ExportCommand => new RelayCommand(_ => { _ = ExportAction(); }, Export_CanExecute);
+
+    private bool Export_CanExecute(object _) => !DialogHelper.IsAnyDialogOpen() && Results.Count > 0;
 
     /// <summary>
     /// Action to export the result.
@@ -406,7 +517,7 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
             try
             {
                 ExportManager.Export(instance.FilePath, instance.FileType,
-                    [DiscoveryPackage]);
+                    ResultsView.GetItemsInViewOrder<LLDPCDPPackageInfo>(instance.ExportAll, SelectedResults));
             }
             catch (Exception ex)
             {
@@ -425,7 +536,7 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
         },
             [
                 ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
-            ], false, SettingsManager.Current.LLDPCDPCapture_ExportFileType,
+            ], SelectedResults.Count > 0, SettingsManager.Current.LLDPCDPCapture_ExportFileType,
             SettingsManager.Current.LLDPCDPCapture_ExportFilePath);
 
         childWindow.Title = Strings.Export;
@@ -444,10 +555,10 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     /// </summary>
     private async Task Capture()
     {
-        FirstRun = false;
+        IsCaptured = true;
         IsStatusMessageDisplayed = false;
-        DiscoveryPackageReceived = false;
         IsNoPackageReceived = false;
+        Results.Clear();
 
         try
         {
@@ -475,9 +586,10 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
                 return;
             }
 
-            DiscoveryPackage = result.Packages.FirstOrDefault();
-            DiscoveryPackageReceived = DiscoveryPackage != null;
-            IsNoPackageReceived = DiscoveryPackage == null;
+            ShowResults(result.Packages);
+
+            if (_cancellationTokenSource.IsCancellationRequested)
+                SetStatusMessage(Strings.CanceledByUserMessage, StatusLevel.None);
         }
         catch (Exception ex)
         {
@@ -485,6 +597,26 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
 
             SetStatusMessage(ex.Message, StatusLevel.Error);
         }
+        finally
+        {
+            LastCaptureTime = DateTime.Now;
+
+            // Export: the commands are only updated on the next input otherwise
+            CommandManager.InvalidateRequerySuggested();
+        }
+    }
+
+    /// <summary>
+    /// Shows the neighbors. The details of a single one are shown right away.
+    /// </summary>
+    private void ShowResults(IReadOnlyList<LLDPCDPPackageInfo> results)
+    {
+        if (results.Count == 1)
+            results[0].IsExpanded = true;
+
+        Results.ReplaceAll(results);
+
+        IsNoPackageReceived = results.Count == 0;
     }
 
     /// <summary>
@@ -498,13 +630,14 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
 
         IsCapturing = true;
 
+        CaptureDuration = (TimeSpan.FromSeconds(SelectedDuration) + AdditionalDuration).TotalSeconds;
         _captureStopwatch.Restart();
         UpdateTimeRemaining();
         _remainingTimer.Start();
 
         try
         {
-            _captureTask = LLDPCDPCapture.CaptureAsync(TimeSpan.FromSeconds(SelectedDuration) + AdditionalDuration,
+            _captureTask = LLDPCDPCapture.CaptureAsync(TimeSpan.FromSeconds(CaptureDuration),
                 SelectedProtocol, removeOtherSessions, _cancellationTokenSource.Token);
 
             return await _captureTask;
@@ -532,10 +665,10 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
 
     private void UpdateTimeRemaining()
     {
-        var remaining = TimeSpan.FromSeconds(SelectedDuration) + AdditionalDuration - _captureStopwatch.Elapsed;
+        SecondsElapsed = _captureStopwatch.Elapsed.TotalSeconds;
 
         TimeRemainingMessage = string.Format(Strings.XXSecondsRemainingDots,
-            Math.Clamp((int)Math.Ceiling(remaining.TotalSeconds), 0, SelectedDuration));
+            Math.Clamp((int)Math.Ceiling(CaptureDuration - SecondsElapsed), 0, SelectedDuration));
     }
 
     private void SetStatusMessage(string message, StatusLevel level)
@@ -551,11 +684,10 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     /// </summary>
     private void ShowScreenshotData()
     {
-        FirstRun = false;
-        IsStatusMessageDisplayed = false;
+        IsCaptured = true;
+        LastCaptureTime = DateTime.Now;
 
-        DiscoveryPackage = ScreenshotData.CreateLLDPCDPPackage();
-        DiscoveryPackageReceived = true;
+        ShowResults([ScreenshotData.CreateLLDPCDPPackage()]);
     }
 
     /// <summary>

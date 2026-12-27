@@ -1933,7 +1933,7 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Capturing network packages....
+        ///   Looks up a localized string similar to Capturing network packets....
         /// </summary>
         public static string CapturingNetworkPackagesDots {
             get {
@@ -8107,6 +8107,15 @@ namespace NETworkManager.Localization.Resources {
         public static string Last {
             get {
                 return ResourceManager.GetString("Last", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last capture at {0}.
+        /// </summary>
+        public static string LastCaptureAtX {
+            get {
+                return ResourceManager.GetString("LastCaptureAtX", resourceCulture);
             }
         }
         
@@ -17208,6 +17217,15 @@ namespace NETworkManager.Localization.Resources {
         public static string XMACChanged {
             get {
                 return ResourceManager.GetString("XMACChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} neighbors.
+        /// </summary>
+        public static string XNeighbors {
+            get {
+                return ResourceManager.GetString("XNeighbors", resourceCulture);
             }
         }
         
