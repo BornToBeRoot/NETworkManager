@@ -214,6 +214,22 @@ public static class ConsoleManager
     }
 
     /// <summary>
+    ///     Gets the ID of a console after it was edited: the same one, so profiles that reference the console still find it
+    ///     (also with a new name). The fixed ID of a detected console is only kept for the same program, otherwise e.g. a
+    ///     shared profile with WSL would start it.
+    /// </summary>
+    /// <param name="console">Console before it was edited.</param>
+    /// <param name="filePath">New path of the executable.</param>
+    /// <returns>ID of the edited console.</returns>
+    public static Guid GetEditedId(ConsoleInfo console, string filePath)
+    {
+        var isDetected = console.Id == PowerShellId || console.Id == WindowsPowerShellId ||
+                         console.Id == CommandPromptId || console.Id == WslId;
+
+        return isDetected && !HasFileName(filePath, GetFileName(console.FilePath)) ? Guid.NewGuid() : console.Id;
+    }
+
+    /// <summary>
     ///     Gets the detected consoles that are missing in the list (neither the ID nor the path without arguments).
     /// </summary>
     public static List<ConsoleInfo> GetMissing(IReadOnlyCollection<ConsoleInfo> consoles,

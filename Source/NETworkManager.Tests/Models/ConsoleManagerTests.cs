@@ -163,6 +163,22 @@ public class ConsoleManagerTests
     }
 
     [Fact]
+    public void AnEditedConsoleOnlyKeepsAFixedIdForTheSameProgram()
+    {
+        var consoles = All;
+        var wsl = consoles[3];
+        var custom = new ConsoleInfo(Guid.NewGuid(), "Custom", Wsl);
+
+        Assert.Equal(wsl.Id, ConsoleManager.GetEditedId(wsl, @"D:\WSL.exe"));
+        Assert.Equal(custom.Id, ConsoleManager.GetEditedId(custom, Cmd));
+
+        // Detected again after it was changed to another program
+        consoles[3] = new ConsoleInfo(ConsoleManager.GetEditedId(wsl, Cmd), "WSL", Cmd, "/k");
+        Assert.NotEqual(wsl.Id, consoles[3].Id);
+        Assert.Equal(ConsoleManager.WslId, Assert.Single(ConsoleManager.GetMissing(consoles, All)).Id);
+    }
+
+    [Fact]
     public void FindsByIdThenByName()
     {
         var consoles = All;

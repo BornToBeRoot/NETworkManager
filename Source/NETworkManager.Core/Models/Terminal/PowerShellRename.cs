@@ -78,6 +78,10 @@ public static class PowerShellRename
                         continue;
                     }
 
+                    // The names of the profile groups are the keys
+                    if (name == "Profiles_GroupExpandState")
+                        continue;
+
                     var newName = GetNewName(name);
 
                     if (newName != null)

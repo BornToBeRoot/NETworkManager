@@ -260,8 +260,8 @@ public class TerminalSettingsViewModel : ViewModelBase
 
             var consoles = SettingsManager.Current.Terminal_Consoles;
 
-            // Same ID, profiles that reference the console still find it (also with a new name)
-            var editedConsole = new ConsoleInfo(console.Id, instance.Name, instance.FilePath, instance.Arguments)
+            var editedConsole = new ConsoleInfo(ConsoleManager.GetEditedId(console, instance.FilePath), instance.Name,
+                instance.FilePath, instance.Arguments)
             {
                 IsDefault = console.IsDefault
             };

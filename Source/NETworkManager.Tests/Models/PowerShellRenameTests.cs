@@ -70,6 +70,7 @@ public class PowerShellRenameTests
     [InlineData("""{ "Terminal_Command": "ls" }""")]
     [InlineData("""{ "Name": "PowerShell", "IsDefault": true }""")]
     [InlineData("""[ { "Host": "PowerShell_01" } ]""")]
+    [InlineData("""{ "Profiles_GroupExpandState": { "Default.json": { "PowerShell_Servers": false } } }""")]
     public void ContentWithoutOldNamesIsNotChanged(string json)
     {
         Assert.Same(json, PowerShellRename.UpgradeJson(json));
