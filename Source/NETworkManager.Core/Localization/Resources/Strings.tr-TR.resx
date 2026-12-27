@@ -1727,15 +1727,6 @@ Profil dosyaları etkilenmedi!</value>
   <data name="MaxWindowsThreads" xml:space="preserve">
     <value>Maks. eş zamanlı Windows ana bilgisayar bilgisi iş parçacığı</value>
   </data>
-  <data name="PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
-  <data name="ConfigureThePathToPowerShellInTheSettingsDots" xml:space="preserve">
-    <value>Ayarlarda PowerShell yolunu yapılandırın...</value>
-  </data>
-  <data name="PowerShellProcessHasEnded" xml:space="preserve">
-    <value>PowerShell işlemi sona erdi!</value>
-  </data>
   <data name="ExecutionPolicy" xml:space="preserve">
     <value>Yürütme ilkesi</value>
   </data>
@@ -2312,9 +2303,6 @@ Ping ve genel IP adresi denetimi devre dışıysa yalnızca Windows'un bildirdi�
   <data name="ApplicationName_PortScanner" xml:space="preserve">
     <value>Bağlantı noktası tarayıcısı</value>
   </data>
-  <data name="ApplicationName_PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
   <data name="ApplicationName_PuTTY" xml:space="preserve">
     <value>PuTTY</value>
   </data>
@@ -2803,21 +2791,6 @@ Kimlik bilgilerini güvenli bir şekilde depolamak için Ayarlar &gt; Profiller 
   <data name="Command" xml:space="preserve">
     <value>Komut</value>
   </data>
-  <data name="ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Temayı PowerShell konsoluna uygula</value>
-  </data>
-  <data name="PowerShellConsoleColorCanBeChangedUnderSettingsGeneralApperance" xml:space="preserve">
-    <value>PowerShell konsolunun rengi Ayarlar &gt; Genel &gt; Görünüm altında uygulama temasına göre değiştirilebilir</value>
-  </data>
-  <data name="HelpMessage_ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Bu seçeneği etkinleştirirseniz, PowerShell konsol penceresinin uygulama temasıyla eşleşmesi için kayıt defterinde HKCU:\Console altındaki varsayılan PowerShell konsolu ayarlarının üzerine yazılır. Bu, normal PowerShell penceresinin görünümünü etkileyebilecek genel bir sistem ayarıdır.
-
-Yalnızca PowerShell ayarlarında yapılandırılan PowerShell konsolları değiştirilir. Hem Windows PowerShell hem de PWSH (PowerShell 7 ve üzeri) desteklenir.
-
-Daha fazla ayrıntı için sağ üst köşedeki yardım / belgeler düğmesine (simge durumuna küçült düğmesinin solunda) tıklayın veya https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance adresine gidin. Değiştirilecek değerler orada belgelenmiştir.
-
-Seçenek yeniden devre dışı bırakılırsa değerler artık değiştirilmez. Ancak özgün değerler geri YÜKLENMEZ.</value>
-  </data>
   <data name="InputCannotEndWithSemicolon" xml:space="preserve">
     <value>Giriş ";" ile bitemez!</value>
   </data>
@@ -2883,9 +2856,6 @@ Seçenek yeniden devre dışı bırakılırsa değerler artık değiştirilmez. 
   </data>
   <data name="ResolveIPAddressForThisHost" xml:space="preserve">
     <value>Bu ana bilgisayar için IP adresini çözümle (IPv4 tercih edilir)</value>
-  </data>
-  <data name="NoValidPowerShellPath" xml:space="preserve">
-    <value>PowerShell için geçerli bir yol "pwsh.exe" veya "powershell.exe" ile bitmelidir!</value>
   </data>
   <data name="NoValidPuTTYPath" xml:space="preserve">
     <value>PuTTY için geçerli bir yol "PuTTY.exe" ile bitmelidir!</value>
@@ -5895,41 +5865,119 @@ Dosyanın ve klasörünün erişilebilir olduğunu denetleyin (örn. başka bir 
     <value>Sihirli paket gönderildi: {0} ({1}).</value>
   </data>
   <data name="EnterValidScreenSize" xml:space="preserve">
-    <value>Enter a valid size (200 - 8192)!</value>
+    <value>Geçerli bir boyut girin (200 - 8192)!</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_UnknownX" xml:space="preserve">
-    <value>Unknown disconnect reason (code {0}).</value>
+    <value>Bilinmeyen bağlantı kesilme nedeni (kod {0}).</value>
   </data>
   <data name="NoOpenConnections" xml:space="preserve">
-    <value>No open connections</value>
+    <value>Açık bağlantı yok</value>
   </data>
   <data name="ConnectAsDots" xml:space="preserve">
-    <value>Connect as...</value>
+    <value>Farklı kullanıcı olarak bağlan...</value>
   </data>
   <data name="HelpMessage_RemoteDesktopAdjustScreenAutomatically" xml:space="preserve">
-    <value>The screen size of the session follows the size of the view, e.g. when the window is resized.
+    <value>Oturumun ekran boyutu, örn. pencere yeniden boyutlandırıldığında görünümün boyutunu izler.
 
-With "Use the current view size as the screen size", the size is only set when connecting.</value>
+"Geçerli görünüm boyutunu ekran boyutu olarak kullan" seçeneğiyle boyut yalnızca bağlanırken ayarlanır.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_NLARequired" xml:space="preserve">
-    <value>The remote computer requires Network Level Authentication (NLA). Enable "Credential Security Support Provider" (CredSSP) in the profile, group or settings.</value>
+    <value>Uzak bilgisayar Network Level Authentication (NLA) gerektiriyor. Profilde, grupta veya ayarlarda "Credential Security Support Provider" (CredSSP) seçeneğini etkinleştirin.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ConnectionDenied" xml:space="preserve">
-    <value>The server denied the connection.</value>
+    <value>Sunucu bağlantıyı reddetti.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_IdleTimeout" xml:space="preserve">
-    <value>The session was ended because the idle time limit was reached.</value>
+    <value>Boşta kalma süresi sınırına ulaşıldığı için oturum sonlandırıldı.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_InsufficientPrivileges" xml:space="preserve">
-    <value>The user is not allowed to log on through Remote Desktop.</value>
+    <value>Kullanıcının Uzak Masaüstü üzerinden oturum açmasına izin verilmiyor.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LicenseErrorX" xml:space="preserve">
-    <value>The connection was refused because of a problem with the Remote Desktop licenses (code {0}).</value>
+    <value>Bağlantı, Uzak Masaüstü lisanslarıyla ilgili bir sorun nedeniyle reddedildi (kod {0}).</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LogonTimeout" xml:space="preserve">
-    <value>The session was ended because the logon time limit was reached.</value>
+    <value>Oturum açma süresi sınırına ulaşıldığı için oturum sonlandırıldı.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ReplacedByOtherConnection" xml:space="preserve">
-    <value>The session was taken over by another connection.</value>
+    <value>Oturum başka bir bağlantı tarafından devralındı.</value>
+  </data>
+  <data name="Terminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+  <data name="ApplicationName_Terminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+  <data name="AddConsoleInTheSettingsDots" xml:space="preserve">
+    <value>Konsol bulunamadı. Ayarlarda bir konsol ekleyin...</value>
+  </data>
+  <data name="ConsoleProcessHasEnded" xml:space="preserve">
+    <value>Konsol işlemi sona erdi!</value>
+  </data>
+  <data name="ApplyThemeToConsoles" xml:space="preserve">
+    <value>Temayı konsollara uygula</value>
+  </data>
+  <data name="ConsoleColorCanBeChangedUnderSettingsAppearance" xml:space="preserve">
+    <value>Konsolların renkleri Ayarlar &gt; Görünüm altında uygulama temasına göre değiştirilebilir</value>
+  </data>
+  <data name="HelpMessage_ApplyThemeToConsoles" xml:space="preserve">
+    <value>Bu seçeneği etkinleştirirseniz, konsolların (örn. PowerShell, Command Prompt, WSL) uygulama temasıyla eşleşmesi için kayıt defterinde HKCU:\Console altındaki varsayılan ayarlarının üzerine yazılır. Bu, normal konsol pencerelerinin görünümünü etkileyebilecek genel bir sistem ayarıdır.
+
+Yalnızca Terminal ayarlarında yapılandırılan konsollar değiştirilir.
+
+Daha fazla ayrıntı için sağ üst köşedeki yardım / belgeler düğmesine (simge durumuna küçült düğmesinin solunda) tıklayın veya https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance adresine gidin. Değiştirilecek değerler orada belgelenmiştir.
+
+Seçenek yeniden devre dışı bırakılırsa değerler artık değiştirilmez. Ancak özgün değerler geri YÜKLENMEZ.</value>
+  </data>
+  <data name="NoValidConsolePath" xml:space="preserve">
+    <value>Yol "pwsh.exe", "powershell.exe", "wsl.exe" veya "cmd.exe" ile bitmelidir!</value>
+  </data>
+  <data name="PowerShell" xml:space="preserve">
+    <value>PowerShell</value>
+  </data>
+  <data name="ConsoleWindowNotFoundMessage" xml:space="preserve">
+    <value>Konsolun penceresi bulunamadı. Konsolun uygulamanın dışında başlatılıp başlatılmadığını denetleyin.</value>
+  </data>
+  <data name="ConsoleXIsNotConfiguredMessage" xml:space="preserve">
+    <value>"{0}" konsolu yapılandırılmamış. Ayarlarda ekleyin veya profilde ya da grupta başka bir konsol seçin.</value>
+  </data>
+  <data name="Console" xml:space="preserve">
+    <value>Konsol</value>
+  </data>
+  <data name="Consoles" xml:space="preserve">
+    <value>Konsollar</value>
+  </data>
+  <data name="NotConfigured" xml:space="preserve">
+    <value>(yapılandırılmadı)</value>
+  </data>
+  <data name="AddConsole" xml:space="preserve">
+    <value>Konsol ekle</value>
+  </data>
+  <data name="EditConsole" xml:space="preserve">
+    <value>Konsolu düzenle</value>
+  </data>
+  <data name="DeleteConsole" xml:space="preserve">
+    <value>Konsolu sil</value>
+  </data>
+  <data name="DeleteConsoles" xml:space="preserve">
+    <value>Konsolları sil</value>
+  </data>
+  <data name="DeleteConsoleMessage" xml:space="preserve">
+    <value>Seçili konsol kalıcı olarak silinecek.</value>
+  </data>
+  <data name="DeleteConsolesMessage" xml:space="preserve">
+    <value>Seçili konsollar kalıcı olarak silinecek.</value>
+  </data>
+  <data name="DetectConsoles" xml:space="preserve">
+    <value>Algıla</value>
+  </data>
+  <data name="HelpMessage_DetectConsoles" xml:space="preserve">
+    <value>Listede eksik olan yüklü konsolları (PowerShell, Windows PowerShell, Command Prompt, WSL) ekler.</value>
+  </data>
+  <data name="HelpMessage_PowerShellSettings" xml:space="preserve">
+    <value>Yalnızca PowerShell ve Windows PowerShell için kullanılır. Diğer konsolların bağımsız değişkenleri listede ayarlanır.</value>
+  </data>
+  <data name="NoMissingConsolesFound" xml:space="preserve">
+    <value>Yüklü tüm konsollar zaten listede.</value>
   </data>
 </root>
