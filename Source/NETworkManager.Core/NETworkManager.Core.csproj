@@ -43,7 +43,6 @@
         <None Remove="Documentation\Licenses\NETworkManager.txt" />
         <None Remove="Documentation\Licenses\Newtonsoft.Json.txt" />
         <None Remove="Documentation\Licenses\Octokit.txt" />
-        <None Remove="Documentation\Licenses\PSDiscoveryProtocol.txt" />
         <None Remove="Documentation\Licenses\SharpSnmpLib.txt" />
         <None Remove="Documentation\Licenses\log4net.txt" />
         <None Remove="Documentation\Licenses\nulastudio.NetBeauty.txt" />
@@ -100,9 +99,6 @@
         <Content Include="Documentation\Licenses\Octokit.txt" TargetPath="Licenses\Octokit.txt">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
-        <Content Include="Documentation\Licenses\PSDiscoveryProtocol.txt" TargetPath="Licenses\PSDiscoveryProtocol.txt">
-            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-        </Content>
         <Content Include="Documentation\Licenses\SharpSnmpLib.txt" TargetPath="Licenses\SharpSnmpLib.txt">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
@@ -142,13 +138,11 @@
     <ItemGroup>
         <None Remove="Models\Resources\OUI.xml" />
         <None Remove="Models\Resources\Ports.xml" />
-        <None Remove="Models\Resources\PSDiscoveryProtocol.psm1" />
         <None Remove="Models\Resources\PublicSuffixList.dat" />
         <None Remove="Models\Resources\RDAPStealthEndpoints.json" />
         <None Remove="Models\Resources\WhoisServers.xml" />
     </ItemGroup>
     <ItemGroup>
-        <EmbeddedResource Include="Models\Resources\PSDiscoveryProtocol.psm1" />
         <EmbeddedResource Include="Models\Resources\PublicSuffixList.dat" />
         <EmbeddedResource Include="Models\Resources\RDAPStealthEndpoints.json" />
     </ItemGroup>

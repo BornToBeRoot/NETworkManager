@@ -1915,6 +1915,24 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Another capture is running.
+        /// </summary>
+        public static string CaptureSessionExists {
+            get {
+                return ResourceManager.GetString("CaptureSessionExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Windows allows only one capture session at a time. Stop and remove the following session to capture LLDP and CDP packets?.
+        /// </summary>
+        public static string CaptureSessionExistsMessage {
+            get {
+                return ResourceManager.GetString("CaptureSessionExistsMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Capturing network packages....
         /// </summary>
         public static string CapturingNetworkPackagesDots {
@@ -8346,15 +8364,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Capture and parse CDP and LLDP packets on local or remote computers.
-        /// </summary>
-        public static string Library_PSDicoveryProtocol_Description {
-            get {
-                return ResourceManager.GetString("Library_PSDicoveryProtocol_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Sharp SNMP Library - Open Source SNMP for .NET and Mono.
         /// </summary>
         public static string Library_SharpSNMP_Description {
@@ -9881,6 +9890,15 @@ namespace NETworkManager.Localization.Resources {
         public static string NoAnswer {
             get {
                 return ResourceManager.GetString("NoAnswer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No connected wired network adapter found!.
+        /// </summary>
+        public static string NoConnectedWiredNetworkAdapterFound {
+            get {
+                return ResourceManager.GetString("NoConnectedWiredNetworkAdapterFound", resourceCulture);
             }
         }
         

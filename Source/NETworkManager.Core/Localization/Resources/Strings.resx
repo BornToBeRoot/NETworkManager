@@ -2618,9 +2618,6 @@ Error message:
   <data name="Library_Octokit_Description" xml:space="preserve">
     <value>A GitHub API client library for .NET</value>
   </data>
-  <data name="Library_PSDicoveryProtocol_Description" xml:space="preserve">
-    <value>Capture and parse CDP and LLDP packets on local or remote computers</value>
-  </data>
   <data name="Library_SharpSNMP_Description" xml:space="preserve">
     <value>Sharp SNMP Library - Open Source SNMP for .NET and Mono</value>
   </data>
@@ -5979,5 +5976,14 @@ If the option is disabled again, the values are no longer modified. However, the
   </data>
   <data name="NoMissingConsolesFound" xml:space="preserve">
     <value>All installed consoles are already in the list.</value>
+  </data>
+  <data name="CaptureSessionExists" xml:space="preserve">
+    <value>Another capture is running</value>
+  </data>
+  <data name="CaptureSessionExistsMessage" xml:space="preserve">
+    <value>Windows allows only one capture session at a time. Stop and remove the following session to capture LLDP and CDP packets?</value>
+  </data>
+  <data name="NoConnectedWiredNetworkAdapterFound" xml:space="preserve">
+    <value>No connected wired network adapter found!</value>
   </data>
 </root>

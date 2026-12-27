@@ -12,14 +12,14 @@
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:LLDPCDPCaptureViewModel}">
     <UserControl.Resources>
+        <converters:BooleanReverseConverter x:Key="BooleanReverseConverter" />
         <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
         <converters:LLDPCDPProtocolToStringConverter x:Key="LLDPCDPProtocolToStringConverter" />
         <converters:StringNullOrEmptyToStringConverter x:Key="StringNullOrEmptyToStringConverter" />
     </UserControl.Resources>
     <UserControl.InputBindings>
-        <KeyBinding Key="F5" Command="{Binding CaptureCommand}" />
-        <KeyBinding Key="Return" Command="{Binding CaptureCommand}" />
+        <KeyBinding Key="F5" Command="{Binding StartCaptureCommand}" />
     </UserControl.InputBindings>
     <TabControl Style="{StaticResource DefaultTabControl}">
         <TabItem Header="{x:Static localization:Strings.LLDPCDPCapture}">
@@ -52,7 +52,10 @@
                             <TextBlock Grid.Column="0" Style="{StaticResource CenterTextBlock}"
                                        Text="{x:Static localization:Strings.Protocol}" />
                             <ComboBox Grid.Column="2" ItemsSource="{Binding Protocols}"
-                                      SelectedItem="{Binding SelectedProtocol}">
+                                      SelectedItem="{Binding SelectedProtocol}"
+                                      IsReadOnly="{Binding IsCapturing}"
+                                      wpfHelpers:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
+                                      Style="{StaticResource DefaultComboBox}">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <TextBlock
@@ -64,8 +67,13 @@
                             <TextBlock Grid.Column="4" Style="{StaticResource CenterTextBlock}"
                                        Text="{x:Static localization:Strings.DurationS}" />
                             <ComboBox Grid.Column="6" ItemsSource="{Binding Durations}"
-                                      SelectedItem="{Binding SelectedDuration}" />
+                                      SelectedItem="{Binding SelectedDuration}"
+                                      IsReadOnly="{Binding IsCapturing}"
+                                      wpfHelpers:ComboBoxReadOnlyBehavior.PreventSelectionWhenReadOnly="True"
+                                      Style="{StaticResource DefaultComboBox}" />
                             <Button Grid.Column="8" Command="{Binding CaptureCommand}"
+                                    IsDefault="{Binding IsCapturing, Converter={StaticResource BooleanReverseConverter}}"
+                                    IsCancel="{Binding IsCapturing}"
                                     wpfHelpers:PermissionToolTipHelper.Text="{x:Static localization:Strings.NetworkPacketsCaptureAdminMessage}"
                                     wpfHelpers:PermissionToolTipHelper.HasPermission="{Binding CanCapture}"
                                     Style="{StaticResource ImageWithTextButton}">
@@ -75,14 +83,38 @@
                                             <ColumnDefinition Width="Auto" />
                                             <ColumnDefinition Width="*" />
                                         </Grid.ColumnDefinitions>
-                                        <Rectangle Style="{StaticResource ButtonWithImageRectangle}">
-                                            <Rectangle.OpacityMask>
-                                                <VisualBrush Stretch="Uniform"
+                                        <Rectangle>
+                                            <Rectangle.Resources>
+                                                <VisualBrush x:Key="VisualCapture" Stretch="Uniform"
                                                              Visual="{icons:Lucide Kind=Timer}" />
-                                            </Rectangle.OpacityMask>
+                                                <VisualBrush x:Key="VisualStop" Stretch="Uniform"
+                                                             Visual="{icons:Lucide Kind=X}" />
+                                            </Rectangle.Resources>
+                                            <Rectangle.Style>
+                                                <Style TargetType="{x:Type Rectangle}"
+                                                       BasedOn="{StaticResource ButtonWithImageRectangle}">
+                                                    <Setter Property="OpacityMask" Value="{StaticResource VisualCapture}" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsCapturing}" Value="True">
+                                                            <Setter Property="OpacityMask" Value="{StaticResource VisualStop}" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Rectangle.Style>
                                         </Rectangle>
-                                        <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.Capture}"
-                                                   Style="{StaticResource ButtonWithImageTextBlock}" />
+                                        <TextBlock Grid.Column="1">
+                                            <TextBlock.Style>
+                                                <Style TargetType="{x:Type TextBlock}"
+                                                       BasedOn="{StaticResource ButtonWithImageTextBlock}">
+                                                    <Setter Property="Text" Value="{x:Static localization:Strings.Capture}" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsCapturing}" Value="True">
+                                                            <Setter Property="Text" Value="{x:Static localization:Strings.Stop}" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
                                     </Grid>
                                 </Button.Content>
                             </Button>
@@ -233,25 +265,8 @@
                                    Text="{x:Static localization:Strings.CaptureNetworkPacketsToViewLLDPorCDPInformation}"
                                    Visibility="{Binding FirstRun, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
                         <icons:EmptyStateMessage Icon="ArrowLeftRight" Grid.Column="0" Grid.Row="6"
-                                   Text="{x:Static localization:Strings.NoLLDPOrCDPPacketsReceived}">
-                            <icons:EmptyStateMessage.Style>
-                                <Style TargetType="{x:Type icons:EmptyStateMessage}" BasedOn="{StaticResource DefaultEmptyStateMessage}">
-                                    <Setter Property="Visibility" Value="Collapsed" />
-                                    <Style.Triggers>
-                                        <MultiDataTrigger>
-                                            <MultiDataTrigger.Conditions>
-                                                <Condition Binding="{Binding DiscoveryPackageReceived}" Value="False" />
-                                                <Condition Binding="{Binding FirstRun}" Value="False" />
-                                                <Condition Binding="{Binding IsCapturing}" Value="False" />
-                                            </MultiDataTrigger.Conditions>
-                                            <MultiDataTrigger.Setters>
-                                                <Setter Property="Visibility" Value="Visible" />
-                                            </MultiDataTrigger.Setters>
-                                        </MultiDataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </icons:EmptyStateMessage.Style>
-                        </icons:EmptyStateMessage>
+                                   Text="{x:Static localization:Strings.NoLLDPOrCDPPacketsReceived}"
+                                   Visibility="{Binding IsNoPackageReceived, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
                         <StackPanel Grid.Column="0" Grid.Row="6" VerticalAlignment="Center"
                                     Visibility="{Binding IsCapturing, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
                             <mah:ProgressRing IsActive="True" Style="{StaticResource ProgressRingLarge}" Margin="0,0,0,10" />

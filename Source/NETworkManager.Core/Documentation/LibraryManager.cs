@@ -95,11 +95,7 @@ public static class LibraryManager
         new("Octokit", "https://github.com/octokit/octokit.net",
             Strings.Library_Octokit_Description,
             Strings.License_MITLicense,
-            "https://github.com/octokit/octokit.net/blob/master/LICENSE.txt"),
-        new("PSDiscoveryProtocol", "https://github.com/lahell/PSDiscoveryProtocol",
-            Strings.Library_PSDicoveryProtocol_Description,
-            Strings.License_MITLicense,
-            "https://github.com/lahell/PSDiscoveryProtocol/blob/master/LICENSE")
+            "https://github.com/octokit/octokit.net/blob/master/LICENSE.txt")
     ];
 
 

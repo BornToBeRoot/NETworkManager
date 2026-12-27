@@ -17,6 +17,11 @@ public partial class LLDPCDPCaptureView
         _viewModel.OnViewHide();
     }
 
+    public void OnClose()
+    {
+        _viewModel.OnClose();
+    }
+
     public void OnViewVisible()
     {
         _viewModel.OnViewVisible();

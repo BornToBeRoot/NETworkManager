@@ -222,6 +222,8 @@ public class LLDPCDPParserTests
     // IPv4 and IPv6 address
     [InlineData("05 01 C0A80102", "192.168.1.2")]
     [InlineData("05 02 FE800000000000000000000000000001", "fe80::1")]
+    // MAC address sent as text
+    [InlineData("07 30323A30303A35653A31303A30303A6162", "02:00:5E:10:00:AB")]
     // Text (locally assigned) and binary data sent as text
     [InlineData("07 7377312D31", "sw1-1")]
     [InlineData("07 02005E1000AB", "02:00:5E:10:00:AB")]

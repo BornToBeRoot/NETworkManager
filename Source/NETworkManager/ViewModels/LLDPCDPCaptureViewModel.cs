@@ -11,9 +11,10 @@ using NETworkManager.Utilities.WPF;
 using NETworkManager.Views;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
-using System.Timers;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
@@ -29,9 +30,19 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     private static readonly ILog Log = LogManager.GetLogger(typeof(LLDPCDPCaptureViewModel));
 
     /// <summary>
-    /// The LLDP / CDP capture instance.
+    /// Time a capture runs longer than selected, so a packet that is sent exactly every 30 or 60 seconds isn't missed.
     /// </summary>
-    private readonly LLDPCDPCapture _lldpCdpCapture = new();
+    private static readonly TimeSpan AdditionalDuration = TimeSpan.FromSeconds(2);
+
+    /// <summary>
+    /// Stops the running capture.
+    /// </summary>
+    private CancellationTokenSource _cancellationTokenSource;
+
+    /// <summary>
+    /// The running capture, see <see cref="OnClose" />.
+    /// </summary>
+    private Task<LLDPCDPCaptureResult> _captureTask;
 
     /// <summary>
     /// Indicates whether the view model is loading.
@@ -41,12 +52,12 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     /// <summary>
     /// The timer for the remaining time.
     /// </summary>
-    private readonly Timer _remainingTimer;
+    private readonly DispatcherTimer _remainingTimer;
 
     /// <summary>
-    /// The seconds remaining for the capture.
+    /// The time since the capture was started.
     /// </summary>
-    private int _secondsRemaining;
+    private readonly Stopwatch _captureStopwatch = new();
 
     /// <summary>
     /// Gets or sets a value indicating whether this is the first run.
@@ -157,6 +168,22 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     }
 
     /// <summary>
+    /// Gets a value indicating whether the capture is being stopped.
+    /// </summary>
+    public bool IsCanceling
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
     /// Gets the message for the remaining time.
     /// </summary>
     public string TimeRemainingMessage
@@ -237,6 +264,22 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     }
 
     /// <summary>
+    /// Gets a value indicating whether the capture worked, but no discovery package has been received.
+    /// </summary>
+    public bool IsNoPackageReceived
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
     /// Gets the received discovery package.
     /// </summary>
     public LLDPCDPPackageInfo DiscoveryPackage
@@ -259,22 +302,16 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     /// <summary>
     /// Initializes a new instance of the <see cref="LLDPCDPCaptureViewModel"/> class.
     /// </summary>
-    /// <param name="instance">The dialog coordinator instance.</param>
     public LLDPCDPCaptureViewModel()
     {
         _isLoading = true;
 
-        _lldpCdpCapture.PackageReceived += LLDPCDPCapture_PackageReceived;
-        _lldpCdpCapture.ErrorReceived += LLDPCDPCapture_ErrorReceived;
-        _lldpCdpCapture.WarningReceived += LLDPCDPCapture_WarningReceived;
-        _lldpCdpCapture.Complete += LLDPCDPCapture_Complete;
-
-        _remainingTimer = new Timer
+        _remainingTimer = new DispatcherTimer
         {
-            Interval = 1000
+            Interval = TimeSpan.FromMilliseconds(250)
         };
 
-        _remainingTimer.Elapsed += Timer_Elapsed;
+        _remainingTimer.Tick += (_, _) => UpdateTimeRemaining();
 
         LoadSettings();
 
@@ -294,7 +331,9 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
             .ToList();
         SelectedProtocol = Protocols.FirstOrDefault(x => x == SettingsManager.Current.LLDPCDPCapture_Protocol);
         Durations = new List<int> { 15, 30, 60, 90, 120 };
-        SelectedDuration = Durations.FirstOrDefault(x => x == SettingsManager.Current.LLDPCDPCapture_Duration);
+        SelectedDuration = Durations.Contains(SettingsManager.Current.LLDPCDPCapture_Duration)
+            ? SettingsManager.Current.LLDPCDPCapture_Duration
+            : GlobalStaticConfiguration.LLDPCDPCapture_Duration;
     }
 
     #endregion
@@ -323,53 +362,28 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Gets the command to start the capture.
+    /// Gets the command to start or stop the capture.
     /// </summary>
-    public ICommand CaptureCommand => new RelayCommand(parameter => { _ = CaptureAction(); }, Capture_CanExecute);
-
-    private bool Capture_CanExecute(object _) => !DialogHelper.IsAnyDialogOpen() && CanCapture && !IsCapturing;
+    public ICommand CaptureCommand => new RelayCommand(_ => CaptureAction(), Capture_CanExecute);
 
     /// <summary>
-    /// Action to start the capture.
+    /// Gets the command to start the capture (F5, doesn't stop a running one).
     /// </summary>
-    private async Task CaptureAction()
+    public ICommand StartCaptureCommand => new RelayCommand(_ => CaptureAction(), x => !IsCapturing && Capture_CanExecute(x));
+
+    private bool Capture_CanExecute(object _) => !DialogHelper.IsAnyDialogOpen() && CanCapture && !IsCanceling;
+
+    /// <summary>
+    /// Action to start or stop the capture.
+    /// </summary>
+    private void CaptureAction()
     {
-        if (ScreenshotData.IsEnabled)
-        {
+        if (IsCapturing)
+            Stop();
+        else if (ScreenshotData.IsEnabled)
             ShowScreenshotData();
-
-            return;
-        }
-
-        if (FirstRun)
-            FirstRun = false;
-
-        IsStatusMessageDisplayed = false;
-        StatusMessage = string.Empty;
-        StatusMessageLevel = StatusLevel.None;
-
-        DiscoveryPackageReceived = false;
-
-        IsCapturing = true;
-
-        var duration = SelectedDuration + 2; // Capture 2 seconds more than the user chose
-
-        _secondsRemaining = duration + 1; // Init powershell etc. takes some time... 
-
-        TimeRemainingMessage = string.Format(Strings.XXSecondsRemainingDots, _secondsRemaining);
-
-        _remainingTimer.Start();
-
-        try
-        {
-            _lldpCdpCapture.CaptureAsync(duration, SelectedProtocol);
-        }
-        catch (Exception ex)
-        {
-            Log.Error("Error while trying to capture", ex);
-
-            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, ex.Message, ChildWindowIcon.Error);
-        }
+        else
+            _ = Capture();
     }
 
     /// <summary>
@@ -426,18 +440,109 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     #region Methods
 
     /// <summary>
-    /// Handles the elapsed event of the remaining time timer.
+    /// Captures packets and shows the result.
     /// </summary>
-    private void Timer_Elapsed(object sender, ElapsedEventArgs e)
+    private async Task Capture()
     {
-        Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal, new Action(delegate
-        {
-            TimeRemainingMessage =
-                string.Format(Strings.XXSecondsRemainingDots, _secondsRemaining);
+        FirstRun = false;
+        IsStatusMessageDisplayed = false;
+        DiscoveryPackageReceived = false;
+        IsNoPackageReceived = false;
 
-            if (_secondsRemaining > 0)
-                _secondsRemaining--;
-        }));
+        try
+        {
+            var result = await RunCapture(false);
+
+            // Nothing to ask if the user has already stopped it
+            if (result.OtherSessions.Count > 0 && _cancellationTokenSource.IsCancellationRequested)
+                return;
+
+            if (result.OtherSessions.Count > 0)
+            {
+                if (!await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow,
+                        Strings.CaptureSessionExists,
+                        Strings.CaptureSessionExistsMessage + Environment.NewLine + Environment.NewLine +
+                        string.Join(Environment.NewLine, result.OtherSessions),
+                        ChildWindowIcon.Question, Strings.Capture))
+                    return;
+
+                result = await RunCapture(true);
+            }
+
+            if (result.IsAdapterMissing)
+            {
+                SetStatusMessage(Strings.NoConnectedWiredNetworkAdapterFound, StatusLevel.Warning);
+                return;
+            }
+
+            DiscoveryPackage = result.Packages.FirstOrDefault();
+            DiscoveryPackageReceived = DiscoveryPackage != null;
+            IsNoPackageReceived = DiscoveryPackage == null;
+        }
+        catch (Exception ex)
+        {
+            Log.Error("Error while capturing LLDP / CDP packets", ex);
+
+            SetStatusMessage(ex.Message, StatusLevel.Error);
+        }
+    }
+
+    /// <summary>
+    /// Runs a capture and shows the remaining time meanwhile.
+    /// </summary>
+    /// <param name="removeOtherSessions">Remove the capture sessions of other programs.</param>
+    private async Task<LLDPCDPCaptureResult> RunCapture(bool removeOtherSessions)
+    {
+        _cancellationTokenSource?.Dispose();
+        _cancellationTokenSource = new CancellationTokenSource();
+
+        IsCapturing = true;
+
+        _captureStopwatch.Restart();
+        UpdateTimeRemaining();
+        _remainingTimer.Start();
+
+        try
+        {
+            _captureTask = LLDPCDPCapture.CaptureAsync(TimeSpan.FromSeconds(SelectedDuration) + AdditionalDuration,
+                SelectedProtocol, removeOtherSessions, _cancellationTokenSource.Token);
+
+            return await _captureTask;
+        }
+        finally
+        {
+            _remainingTimer.Stop();
+
+            IsCapturing = false;
+            IsCanceling = false;
+
+            // The commands are only updated on the next input otherwise
+            CommandManager.InvalidateRequerySuggested();
+        }
+    }
+
+    /// <summary>
+    /// Stops the capture. The packets captured so far are shown.
+    /// </summary>
+    private void Stop()
+    {
+        IsCanceling = true;
+        _cancellationTokenSource?.Cancel();
+    }
+
+    private void UpdateTimeRemaining()
+    {
+        var remaining = TimeSpan.FromSeconds(SelectedDuration) + AdditionalDuration - _captureStopwatch.Elapsed;
+
+        TimeRemainingMessage = string.Format(Strings.XXSecondsRemainingDots,
+            Math.Clamp((int)Math.Ceiling(remaining.TotalSeconds), 0, SelectedDuration));
+    }
+
+    private void SetStatusMessage(string message, StatusLevel level)
+    {
+        StatusMessage = message;
+        StatusMessageLevel = level;
+        IsStatusMessageDisplayed = true;
     }
 
     /// <summary>
@@ -467,56 +572,27 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     {
     }
 
-    #endregion
-
-    #region Events
-
     /// <summary>
-    /// Handles the PackageReceived event of the LLDP / CDP capture.
+    /// Called when the application is closed: stops a running capture and waits until its session is removed from
+    /// Windows, otherwise it would continue.
     /// </summary>
-    private void LLDPCDPCapture_PackageReceived(object sender, LLDPCDPPackageArgs e)
+    public void OnClose()
     {
-        DiscoveryPackage = e.PackageInfo;
+        if (_captureTask is not { IsCompleted: false })
+            return;
 
-        DiscoveryPackageReceived = true;
-    }
+        Stop();
 
-    /// <summary>
-    /// Handles the WarningReceived event of the LLDP / CDP capture.
-    /// </summary>
-    private void LLDPCDPCapture_WarningReceived(object sender, LLDPCDPWarningArgs e)
-    {
-        if (!string.IsNullOrEmpty(StatusMessage))
-            StatusMessage += Environment.NewLine;
-
-        StatusMessage += e.Message;
-
-        StatusMessageLevel = StatusMessageLevel.MostSevere(StatusLevel.Warning);
-
-        IsStatusMessageDisplayed = true;
-    }
-
-    /// <summary>
-    /// Handles the ErrorReceived event of the LLDP / CDP capture.
-    /// </summary>
-    private void LLDPCDPCapture_ErrorReceived(object sender, LLDPCDPErrorArgs e)
-    {
-        if (!string.IsNullOrEmpty(StatusMessage))
-            StatusMessage += Environment.NewLine;
-
-        StatusMessage += e.Message;
-        StatusMessageLevel = StatusMessageLevel.MostSevere(StatusLevel.Error);
-
-        IsStatusMessageDisplayed = true;
-    }
-
-    /// <summary>
-    /// Handles the Complete event of the LLDP / CDP capture.
-    /// </summary>
-    private void LLDPCDPCapture_Complete(object sender, EventArgs e)
-    {
-        _remainingTimer.Stop();
-        IsCapturing = false;
+        try
+        {
+            // Doesn't need the UI thread
+            if (!_captureTask.Wait(TimeSpan.FromSeconds(10)))
+                Log.Warn("LLDP / CDP capture could not be stopped in time.");
+        }
+        catch (Exception ex)
+        {
+            Log.Error("Error while stopping the LLDP / CDP capture", ex);
+        }
     }
 
     #endregion

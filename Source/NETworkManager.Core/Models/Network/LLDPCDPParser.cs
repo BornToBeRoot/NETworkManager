@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Text;
+using NETworkManager.Utilities;
 
 namespace NETworkManager.Models.Network;
 
@@ -281,8 +282,11 @@ public static class LLDPCDPParser
         if (value[0] == networkAddressSubtype)
             return ReadIPAddress(id[0], id[1..]) ?? ToHex(id);
 
-        // Some devices send binary data (e.g. a MAC address) as a locally assigned ID
         var text = ReadText(id);
+
+        // Some devices send a MAC address as text (60:22:32:8b:da:19) or as binary data
+        if (text is { Length: 17 } && MACAddressHelper.IsMACAddress(text))
+            return MACAddressHelper.GetDefaultFormat(text);
 
         return text != null && text.Any(char.IsControl) ? ToHex(id) : text;
     }
