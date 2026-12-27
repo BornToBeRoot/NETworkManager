@@ -979,8 +979,9 @@ public static class SettingsManager
             SetDefaultLists(Current);
         }
 
-        // Terminal (PowerShell before): list of consoles instead of the path of PowerShell, which is the default now
-        if (Current.Terminal_Consoles.Count == 0)
+        // Terminal (PowerShell before): list of consoles instead of the path of PowerShell, which is the default now (the
+        // default lists above don't contain the path)
+        if (Current.WelcomeDialog_Show || Current.Terminal_Consoles.Count == 0)
         {
             Log.Info("Create the list of the consoles...");
 

@@ -95,16 +95,16 @@ public class TerminalSessionInfoTests
 
     [Theory]
     [MemberData(nameof(GroupCommandLines))]
-    public void TheOptionsOfAGroupAreOnlyUsedForItsConsole(Guid? groupConsole, Guid console, bool expected)
+    public void TheCommandLineOfAGroupIsOnlyUsedForItsConsole(Guid? groupConsole, Guid console, bool expected)
     {
-        Assert.Equal(expected, TerminalProfile.AreOptionsOfGroupSupported(Group(groupConsole),
+        Assert.Equal(expected, TerminalProfile.IsCommandLineOfGroupSupported(Group(groupConsole),
             ConsoleManager.Find(Consoles, console, null), Consoles));
     }
 
     [Fact]
-    public void TheOptionsOfAGroupAreNotUsedWithoutAConsole()
+    public void TheCommandLineOfAGroupIsNotUsedWithoutAConsole()
     {
-        Assert.False(TerminalProfile.AreOptionsOfGroupSupported(Group(ConsoleManager.WslId), null, Consoles));
+        Assert.False(TerminalProfile.IsCommandLineOfGroupSupported(Group(ConsoleManager.WslId), null, Consoles));
     }
 
     [Theory]
@@ -156,13 +156,15 @@ public class TerminalSessionInfoTests
     }
 
     [Theory]
-    [InlineData(false, "group", "-group", ExecutionPolicy.Bypass)]
+    [InlineData("Windows PowerShell", "group", "-group", ExecutionPolicy.Bypass)]
     // Disabled in a group with WSL, but still saved
-    [InlineData(true, "settings", "-settings", ExecutionPolicy.RemoteSigned)]
-    public void APowerShellSessionOnlyUsesTheOptionsOfAPowerShellGroup(bool isWslGroup, string command,
+    [InlineData("WSL", "settings", "-settings", ExecutionPolicy.RemoteSigned)]
+    // Not configured: can be PowerShell, but the arguments can also be for another console
+    [InlineData("Missing", "group", "-settings", ExecutionPolicy.Bypass)]
+    public void APowerShellSessionOnlyUsesTheOptionsOfAPowerShellGroup(string groupConsole, string command,
         string commandLine, ExecutionPolicy executionPolicy)
     {
-        var group = Group(isWslGroup ? ConsoleManager.WslId : ConsoleManager.WindowsPowerShellId, command: true);
+        var group = Group(Guid.NewGuid(), groupConsole, true);
         group.Terminal_Command = "group";
         group.Terminal_OverrideAdditionalCommandLine = true;
         group.Terminal_AdditionalCommandLine = "-group";

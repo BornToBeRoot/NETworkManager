@@ -293,6 +293,9 @@ public partial class TerminalControl : UserControlBase, IDragablzTabItem, IEmbed
             // Added in the settings, or another one selected in the profile or group. The other values of the session
             // depend on the console.
             _sessionInfo = TerminalProfile.CreateSessionInfo(profile);
+
+            // The profile can be renamed
+            DragablzTabItem.SetTabHeader(_tabId, profile.Name);
         }
         else if (_sessionInfo.Console != null)
         {
@@ -344,8 +347,11 @@ public partial class TerminalControl : UserControlBase, IDragablzTabItem, IEmbed
             if (_process == null || _process != sender)
                 return;
 
+            // Ended before the window was found, e.g. wrong arguments
+            var level = IsConnecting ? StatusLevel.Error : StatusLevel.None;
+
             EndProcess();
-            SetDisconnected(Strings.ConsoleProcessHasEnded, StatusLevel.None);
+            SetDisconnected(Strings.ConsoleProcessHasEnded, level);
 
             // After the command is enabled again (requery with the priority Background)
             if (CanTakeFocus())

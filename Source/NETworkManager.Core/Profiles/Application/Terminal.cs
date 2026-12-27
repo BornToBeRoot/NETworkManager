@@ -28,7 +28,12 @@ public static class Terminal
         var isPowerShell = console is { IsPowerShell: true };
         var enableRemoteConsole = isPowerShell && profile.Terminal_EnableRemoteConsole;
 
-        var useGroupOptions = AreOptionsOfGroupSupported(group, console, settings.Terminal_Consoles);
+        var useGroupCommandLine = IsCommandLineOfGroupSupported(group, console, settings.Terminal_Consoles);
+
+        // Disabled in a group with e.g. WSL, but still saved. A console that isn't configured can be PowerShell.
+        var useGroupPowerShellOptions = !group.Terminal_OverrideConsole ||
+                                        ConsoleManager.Find(settings.Terminal_Consoles, group.Terminal_ConsoleId,
+                                            group.Terminal_ConsoleName) is null or { IsPowerShell: true };
 
         // Without a selected console, the arguments are for PowerShell (another default doesn't know e.g. "-NoProfile")
         var useProfileCommandLine =
@@ -44,13 +49,13 @@ public static class Terminal
 
             Command = profile.Terminal_OverrideCommand
                 ? profile.Terminal_Command
-                : group.Terminal_OverrideCommand && useGroupOptions
+                : group.Terminal_OverrideCommand && useGroupPowerShellOptions
                     ? group.Terminal_Command
                     : settings.Terminal_Command,
             AdditionalCommandLine = PlaceholderHelper.Resolve(
                 profile.Terminal_OverrideAdditionalCommandLine && useProfileCommandLine
                     ? profile.Terminal_AdditionalCommandLine
-                    : group.Terminal_OverrideAdditionalCommandLine && useGroupOptions
+                    : group.Terminal_OverrideAdditionalCommandLine && useGroupCommandLine
                         ? group.Terminal_AdditionalCommandLine
                         : isPowerShell
                             ? settings.Terminal_AdditionalCommandLine
@@ -58,28 +63,27 @@ public static class Terminal
                 (PlaceholderHelper.Host, enableRemoteConsole ? profile.Terminal_Host : profile.Host)),
             ExecutionPolicy = profile.Terminal_OverrideExecutionPolicy
                 ? profile.Terminal_ExecutionPolicy
-                : group.Terminal_OverrideExecutionPolicy && useGroupOptions
+                : group.Terminal_OverrideExecutionPolicy && useGroupPowerShellOptions
                     ? group.Terminal_ExecutionPolicy
                     : settings.Terminal_ExecutionPolicy
         };
     }
 
     /// <summary>
-    ///     Checks if the command, additional command line and execution policy of a group are for the console of the
-    ///     session: another console doesn't know the arguments (e.g. PowerShell and "-d Ubuntu", or WSL and
-    ///     "-NoProfile"), and the options for PowerShell are disabled in a group with e.g. WSL, but still saved.
+    ///     Checks if the additional command line of a group is for the console of the session: another console doesn't
+    ///     know it (e.g. PowerShell and "-d Ubuntu", or WSL and "-NoProfile").
     /// </summary>
     /// <param name="group">Group of the profile.</param>
     /// <param name="console">Console of the session, <c>null</c> if it isn't configured.</param>
     /// <param name="consoles">Consoles of the settings.</param>
-    /// <returns><c>true</c> if the options of the group can be used.</returns>
-    public static bool AreOptionsOfGroupSupported(GroupInfo group, ConsoleInfo console,
+    /// <returns><c>true</c> if the additional command line of the group can be used.</returns>
+    public static bool IsCommandLineOfGroupSupported(GroupInfo group, ConsoleInfo console,
         IReadOnlyCollection<ConsoleInfo> consoles)
     {
         if (console == null)
             return false;
 
-        // Without an own console, they are for PowerShell like the ones of the settings
+        // Without an own console, it is for PowerShell like the one of the settings
         if (!group.Terminal_OverrideConsole)
             return console.IsPowerShell;
 
