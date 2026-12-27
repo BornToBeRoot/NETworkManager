@@ -298,7 +298,7 @@ public class PowerShellHostViewModel : ProfileHostViewModelBase
         var applicationFilePath = ApplicationHelper.Find(PowerShell.PwshFileName);
 
         // Workaround for: https://github.com/BornToBeRoot/NETworkManager/issues/3223
-        if (applicationFilePath.EndsWith("AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe"))
+        if (applicationFilePath?.EndsWith("AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe") == true)
         {
             Log.Info("Found pwsh.exe in AppData (Microsoft Store installation). Trying to resolve real path...");
 
