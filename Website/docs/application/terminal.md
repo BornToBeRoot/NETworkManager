@@ -163,6 +163,20 @@ Execution policy of the PowerShell console when it is started.
 
 Without the option [Console](#console-1), a profile uses the console of its group, otherwise the default console. If that is Command Prompt or WSL, a remote console or a command uses PowerShell instead. If the console of the group isn't configured on the computer, a message is shown.
 
+### Console
+
+Console to start. If the selected console isn't configured on a computer (e.g. a shared profile file), a message is shown when connecting. Select another console or add it in the [settings](#consoles).
+
+**Type:** `NETworkManager.Models.Terminal.ConsoleInfo`
+
+**Default:** Console of the group or the default console
+
+:::note
+
+[Remote console](#remote-console-1), [command](#command-1) and [execution policy](#execution-policy-1) are only available for PowerShell and Windows PowerShell. They are hidden if another console is selected.
+
+:::
+
 ### Remote console
 
 Connect to a remote computer via PowerShell Remoting.
@@ -199,20 +213,6 @@ Host name or IP address of the remote computer.
 :::note
 
 Only available if [Remote console](#remote-console-1) is enabled.
-
-:::
-
-### Console
-
-Console to start. If the selected console isn't configured on a computer (e.g. a shared profile file), a message is shown when connecting. Select another console or add it in the [settings](#consoles).
-
-**Type:** `NETworkManager.Models.Terminal.ConsoleInfo`
-
-**Default:** Console of the group or the default console
-
-:::note
-
-[Remote console](#remote-console-1), [command](#command-1) and [execution policy](#execution-policy-1) are only available for PowerShell and Windows PowerShell.
 
 :::
 
