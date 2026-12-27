@@ -1,17 +1,22 @@
 ﻿namespace NETworkManager.Models.Terminal;
 
 /// <summary>
-///     Class to store information's about a PowerShell session
+///     Class to store information about a session of the Terminal.
 /// </summary>
 public class TerminalSessionInfo
 {
     /// <summary>
-    ///     Path to the PowerShell executable.
+    ///     Console to start, <c>null</c> if the console of the profile or group isn't configured.
     /// </summary>
-    public string ApplicationFilePath { get; set; }
+    public ConsoleInfo Console { get; set; }
 
     /// <summary>
-    ///     Enable the remote console.
+    ///     Name of the console, also if it isn't configured.
+    /// </summary>
+    public string ConsoleName { get; set; }
+
+    /// <summary>
+    ///     Enable the remote console (PowerShell).
     /// </summary>
     public bool EnableRemoteConsole { get; set; }
 
@@ -21,7 +26,7 @@ public class TerminalSessionInfo
     public string Host { get; set; }
 
     /// <summary>
-    ///     Command to execute.
+    ///     Command to execute (PowerShell).
     /// </summary>
     public string Command { get; set; }
 
@@ -31,7 +36,7 @@ public class TerminalSessionInfo
     public string AdditionalCommandLine { get; set; }
 
     /// <summary>
-    ///     Execution policy to use.
+    ///     Execution policy to use (PowerShell).
     /// </summary>
     public ExecutionPolicy ExecutionPolicy { get; set; }
 }

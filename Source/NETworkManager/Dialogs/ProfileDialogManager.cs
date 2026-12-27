@@ -230,6 +230,9 @@ public static class ProfileDialogManager
             Terminal_InheritHost = instance.Terminal_InheritHost,
             Terminal_Host =
                 instance.Terminal_InheritHost ? instance.Host?.Trim() : instance.Terminal_Host?.Trim(),
+            Terminal_OverrideConsole = instance.Terminal_OverrideConsole,
+            Terminal_ConsoleId = instance.Terminal_Console?.Id ?? Guid.Empty,
+            Terminal_ConsoleName = instance.Terminal_Console?.Name,
             Terminal_OverrideCommand = instance.Terminal_OverrideCommand,
             Terminal_Command = instance.Terminal_Command,
             Terminal_OverrideAdditionalCommandLine = instance.Terminal_OverrideAdditionalCommandLine,
@@ -496,6 +499,9 @@ public static class ProfileDialogManager
             RemoteDesktop_VisualStyles = instance.RemoteDesktop_VisualStyles,
 
             // Terminal
+            Terminal_OverrideConsole = instance.Terminal_OverrideConsole,
+            Terminal_ConsoleId = instance.Terminal_Console?.Id ?? Guid.Empty,
+            Terminal_ConsoleName = instance.Terminal_Console?.Name,
             Terminal_OverrideCommand = instance.Terminal_OverrideCommand,
             Terminal_Command = instance.Terminal_Command,
             Terminal_OverrideAdditionalCommandLine = instance.Terminal_OverrideAdditionalCommandLine,

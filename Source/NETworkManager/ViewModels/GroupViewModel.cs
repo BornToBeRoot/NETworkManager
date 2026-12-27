@@ -1377,6 +1377,43 @@ public class GroupViewModel : ViewModelBase
 
     #region Terminal
 
+    public List<ConsoleInfo> Terminal_Consoles { get; }
+
+    public bool Terminal_OverrideConsole
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(Terminal_IsPowerShell));
+        }
+    }
+
+    public ConsoleInfo Terminal_Console
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(Terminal_IsPowerShell));
+        }
+    }
+
+    /// <summary>
+    /// Gets a value indicating whether the options for PowerShell can be used: no other console is selected (a console that
+    /// isn't configured on this computer can be PowerShell).
+    /// </summary>
+    public bool Terminal_IsPowerShell =>
+        !Terminal_OverrideConsole || Terminal_Console is null or { FilePath: null } or { IsPowerShell: true };
+
     public bool Terminal_OverrideCommand
     {
         get;
@@ -1954,6 +1991,9 @@ public class GroupViewModel : ViewModelBase
         RemoteDesktop_VisualStyles = groupInfo.RemoteDesktop_VisualStyles;
 
         // Terminal
+        Terminal_OverrideConsole = groupInfo.Terminal_OverrideConsole;
+        (Terminal_Consoles, Terminal_Console) = ConsoleManager.GetSelection(
+            SettingsManager.Current.Terminal_Consoles, groupInfo.Terminal_ConsoleId, groupInfo.Terminal_ConsoleName);
         Terminal_OverrideCommand = groupInfo.Terminal_OverrideCommand;
         Terminal_Command = groupInfo.Terminal_Command;
         Terminal_OverrideAdditionalCommandLine = groupInfo.Terminal_OverrideAdditionalCommandLine;

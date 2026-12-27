@@ -1,4 +1,4 @@
-﻿using System.Windows;
+﻿using System.Windows.Input;
 using NETworkManager.ViewModels;
 
 namespace NETworkManager.Views;
@@ -13,20 +13,9 @@ public partial class TerminalSettingsView
         DataContext = _viewModel;
     }
 
-    private void TextBoxApplicationFilePath_Drop(object sender, DragEventArgs e)
+    private void DataGridRow_MouseDoubleClick(object sender, MouseButtonEventArgs e)
     {
-        if (!e.Data.GetDataPresent(DataFormats.FileDrop))
-            return;
-
-        var files = (string[])e.Data.GetData(DataFormats.FileDrop);
-
-        if (files != null)
-            _viewModel.SetFilePathFromDragDrop(files[0]);
-    }
-
-    private void TextBoxApplicationFilePath_PreviewDragOver(object sender, DragEventArgs e)
-    {
-        e.Effects = DragDropEffects.Copy;
-        e.Handled = true;
+        if (_viewModel.EditConsoleCommand.CanExecute(null))
+            _viewModel.EditConsoleCommand.Execute(null);
     }
 }

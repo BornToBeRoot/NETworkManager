@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Diagnostics;
 using System.Linq;
+using System.Text.RegularExpressions;
 using log4net;
 using Microsoft.Win32;
 
@@ -27,7 +28,7 @@ public static class Terminal
     public const string PwshFileName = "pwsh.exe";
 
     /// <summary>
-    ///     Default SZ registry keys for the global PowerShell profile.
+    ///     Default SZ registry keys for the global console profile.
     /// </summary>
     private static readonly List<Tuple<string, string>> DefaultProfileRegkeysSzBase =
         [
@@ -35,7 +36,7 @@ public static class Terminal
         ];
 
     /// <summary>
-    ///     Default DWORD registry keys for the global PowerShell profile.
+    ///     Default DWORD registry keys for the global console profile.
     /// </summary>
     private static readonly List<Tuple<string, int>> DefaultProfileRegkeysDwordBase =
     [
@@ -46,7 +47,7 @@ public static class Terminal
     ];
 
     /// <summary>
-    ///     Default DWORD registry keys for the global PowerShell profile to delete.
+    ///     Default DWORD registry keys for the global console profile to delete.
     /// </summary>
     private static readonly List<string> DefaultProfileRegkeysDwordDelete = [
         "ScreenColors"
@@ -60,7 +61,7 @@ public static class Terminal
     private static readonly ConcurrentDictionary<string, Lazy<string>> ResolvedAliases = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
-    ///     Write default (global) PowerShell profile to registry: the console settings of Windows (conhost) in
+    ///     Write default (global) console profile to registry: the console settings of Windows (conhost) in
     ///     HKCU\Console\&lt;title&gt;, the title is the path of the started executable (\ replaced by _, the Windows
     ///     directory as %SystemRoot%).
     ///
@@ -72,11 +73,12 @@ public static class Terminal
     /// </summary>
     /// <param name="background">Background of the console (DefaultBackground, ColorTable00).</param>
     /// <param name="foreground">Text of the console (ColorTable07).</param>
-    /// <param name="powerShellPath">Path to the PowerShell executable.</param>
+    /// <param name="boldForeground">Bright white text of the console (ColorTable15), not readable on a light background.</param>
+    /// <param name="consolePath">Path of the console, e.g. PowerShell, cmd.exe or wsl.exe.</param>
     public static void WriteDefaultProfileToRegistry((byte R, byte G, byte B) background,
-        (byte R, byte G, byte B) foreground, string powerShellPath)
+        (byte R, byte G, byte B) foreground, (byte R, byte G, byte B) boldForeground, string consolePath)
     {
-        WriteProfile(background, foreground, powerShellPath);
+        WriteProfile(background, foreground, boldForeground, consolePath);
     }
 
     /// <summary>
@@ -179,20 +181,20 @@ public static class Terminal
     ///     Writes the profile for the console title of the executable path.
     /// </summary>
     private static void WriteProfile((byte R, byte G, byte B) background, (byte R, byte G, byte B) foreground,
-        string powerShellPath)
+        (byte R, byte G, byte B) boldForeground, string consolePath)
     {
         var registryPath = @"Console\";
 
         var systemRoot = Environment.ExpandEnvironmentVariables("%SystemRoot%");
 
         // Windows PowerShell --> HKCU:\Console\%SystemRoot%_System32_WindowsPowerShell_v1.0_powershell.exe
-        if (powerShellPath.StartsWith(systemRoot, StringComparison.OrdinalIgnoreCase))
-            registryPath += "%SystemRoot%" + powerShellPath.Substring(systemRoot.Length).Replace(@"\", "_");
+        if (consolePath.StartsWith(systemRoot, StringComparison.OrdinalIgnoreCase))
+            registryPath += "%SystemRoot%" + consolePath.Substring(systemRoot.Length).Replace(@"\", "_");
         // PWSH -->  HKCU:\Console\C:_Program Files_PowerShell_7_pwsh.exe
         else
-            registryPath += powerShellPath.Replace(@"\", "_");
+            registryPath += consolePath.Replace(@"\", "_");
 
-        Log.Info($"Registry path for PowerShell profile: \"{registryPath}\"");
+        Log.Info($"Registry path for console profile: \"{registryPath}\"");
 
         var registryKey = Registry.CurrentUser.OpenSubKey(registryPath, true);
 
@@ -207,6 +209,7 @@ public static class Terminal
             registryKey.SetValue("DefaultBackground", ToColorRef(background));
             registryKey.SetValue("ColorTable00", ToColorRef(background));
             registryKey.SetValue("ColorTable07", ToColorRef(foreground));
+            registryKey.SetValue("ColorTable15", ToColorRef(boldForeground));
 
             foreach (var item in DefaultProfileRegkeysSzBase)
                 registryKey.SetValue(item.Item1, item.Item2);
@@ -226,14 +229,49 @@ public static class Terminal
     /// <returns>Command line arguments like "-NoExit -ExecutionPolicy RemoteSigned ...".</returns>
     public static string BuildCommandLine(TerminalSessionInfo sessionInfo)
     {
-        var command = $"-NoExit -ExecutionPolicy {sessionInfo.ExecutionPolicy} {sessionInfo.AdditionalCommandLine}";
+        var isPowerShell = sessionInfo.Console.IsPowerShell;
 
-        // Connect to remote host or execute local command if configured
-        if (sessionInfo.EnableRemoteConsole)
-            command += $" -Command \"& {{Enter-PSSession -ComputerName {sessionInfo.Host}}}\"";
-        else if (!string.IsNullOrEmpty(sessionInfo.Command))
-            command += $" -Command \"& {{{sessionInfo.Command}}}\"";
+        // Executed in the scope of the prompt (dot sourcing), so its variables and functions can be used afterwards
+        var command = isPowerShell switch
+        {
+            true when sessionInfo.EnableRemoteConsole => $"Enter-PSSession -ComputerName {sessionInfo.Host}",
+            true when !string.IsNullOrWhiteSpace(sessionInfo.Command) => $". {{{sessionInfo.Command}}}",
+            _ => null
+        };
 
-        return command;
+        string[] arguments =
+        [
+            isPowerShell ? $"-NoExit -ExecutionPolicy {sessionInfo.ExecutionPolicy}" : null,
+            sessionInfo.Console.Arguments?.Trim(),
+            sessionInfo.AdditionalCommandLine?.Trim(),
+            command == null ? null : $"-Command \"{EscapeQuotes(command)}\""
+        ];
+
+        return string.Join(" ", arguments.Where(x => !string.IsNullOrEmpty(x)));
+    }
+
+    /// <summary>
+    ///     Creates the start info of the console of a session (its own window, in the user folder).
+    /// </summary>
+    /// <param name="sessionInfo">Session, <see cref="TerminalSessionInfo.Console" /> is set.</param>
+    /// <returns>Start info.</returns>
+    public static ProcessStartInfo CreateStartInfo(TerminalSessionInfo sessionInfo)
+    {
+        return new ProcessStartInfo
+        {
+            FileName = ConsoleManager.GetFilePath(sessionInfo.Console),
+            Arguments = BuildCommandLine(sessionInfo),
+            // Otherwise the folder of the application
+            WorkingDirectory = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)
+        };
+    }
+
+    /// <summary>
+    ///     Escapes the quotes of an argument, and the backslashes before them, for the command line.
+    /// </summary>
+    private static string EscapeQuotes(string argument)
+    {
+        return Regex.Replace(argument, @"(\\*)(""|$)", x => x.Groups[1].Value + x.Groups[1].Value +
+                                                          (x.Groups[2].Length > 0 ? "\\\"" : string.Empty));
     }
 }

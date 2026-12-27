@@ -935,6 +935,9 @@ public sealed partial class MainWindow : INotifyPropertyChanged
                     _terminalHostView.OnViewVisible();
 
                 ContentControlApplication.Content = _terminalHostView;
+
+                // After the view is shown, otherwise a session of the previous tool is focused
+                FocusEmbeddedWindow();
                 break;
             case ApplicationName.PuTTY:
                 if (_puttyHostView == null)
@@ -943,6 +946,9 @@ public sealed partial class MainWindow : INotifyPropertyChanged
                     _puttyHostView.OnViewVisible();
 
                 ContentControlApplication.Content = _puttyHostView;
+
+                // After the view is shown, otherwise a session of the previous tool is focused
+                FocusEmbeddedWindow();
                 break;
             case ApplicationName.TigerVNC:
                 if (_tigerVNCHostView == null)
@@ -1257,7 +1263,7 @@ public sealed partial class MainWindow : INotifyPropertyChanged
 
         // Only open the application, unless the request shows a part of it (e.g. the port lookup)
         if (string.IsNullOrEmpty(request.Target) && request.Profile == null &&
-            request is not (LookupRequest or ShowTabRequest))
+            request is not (LookupRequest or ShowTabRequest or TerminalRequest))
             return;
 
         // Create a new tab / perform the action in the application (only if it is shown)

@@ -455,10 +455,11 @@ public class RunCommandViewModel : ViewModelBase
                 Suggestions.FirstOrDefault(x => x.Kind == RunCommandSuggestionKind.Profile),
             RunCommandPosition.Target when _result.CurrentWord is { Length: > 0 } =>
                 Suggestions.FirstOrDefault(x => x.Kind is RunCommandSuggestionKind.ServiceTypeProfile
-                    or RunCommandSuggestionKind.SNTPServer),
+                    or RunCommandSuggestionKind.SNTPServer or RunCommandSuggestionKind.Console),
             RunCommandPosition.Argument when _result.CurrentWord.Length > 0 =>
                 Suggestions.FirstOrDefault(x => x.Kind is RunCommandSuggestionKind.DNSServer
                     or RunCommandSuggestionKind.PortProfile or RunCommandSuggestionKind.Duration
+                    or RunCommandSuggestionKind.Console
                     or RunCommandSuggestionKind.Type),
             _ => null
         });
@@ -667,6 +668,7 @@ public class RunCommandViewModel : ViewModelBase
             [
                 .. GetServiceTypeProfileSuggestions().Take(MaxSuggestions),
                 .. GetSNTPServerSuggestions().Take(MaxSuggestions),
+                .. GetConsoleSuggestions().Take(MaxSuggestions),
                 .. GetHistorySuggestions().Take(MaxCommandHistorySuggestions),
                 .. GetProfileSuggestions().Take(MaxSuggestions)
             ],
@@ -676,6 +678,7 @@ public class RunCommandViewModel : ViewModelBase
                 .. GetDNSServerSuggestions().Take(MaxSuggestions), .. GetPortProfileSuggestions().Take(MaxSuggestions),
                 .. GetPingMonitorPortProfileSuggestions().Take(MaxSuggestions),
                 .. GetDurationSuggestions().Take(MaxSuggestions),
+                .. GetPowerShellSuggestions().Take(MaxSuggestions),
                 .. GetTypeSuggestions().Take(MaxSuggestions), .. GetHistorySuggestions().Take(MaxSuggestions)
             ]
         };
@@ -1268,6 +1271,29 @@ public class RunCommandViewModel : ViewModelBase
         return GetValueSuggestions(InputSuggestions.GetSNTPLookupSNTPServers()
                 .Select(x => (x.Name, x.Description ?? Strings.SNTPServer)),
             RunCommandSuggestionKind.SNTPServer, Strings.SNTPServers, isList: true);
+    }
+
+    /// <summary>
+    ///     Consoles of the Terminal (e.g. "WSL") that contain the typed word, while the target is typed ("terminal wsl").
+    /// </summary>
+    private IEnumerable<RunCommandSuggestion> GetConsoleSuggestions()
+    {
+        if (!RunCommandManager.IsConsoleCommand(_result.Command) || _result.ProfileName != null)
+            return [];
+
+        return GetValueSuggestions(RunCommandManager.GetConsoles().Select(x => (x.Name, x.FilePath)),
+            RunCommandSuggestionKind.Console, Strings.Consoles, isList: false);
+    }
+
+    /// <summary>
+    ///     PowerShell consoles of the Terminal that contain the typed word, if no console was entered yet ("ps server01
+    ///     \"Windows PowerShell\"").
+    /// </summary>
+    private IEnumerable<RunCommandSuggestion> GetPowerShellSuggestions()
+    {
+        return GetArgumentValueSuggestions(RunCommandArgument.Console,
+            RunCommandManager.GetConsoles(true).Select(x => (x.Name, x.FilePath)), RunCommandSuggestionKind.Console,
+            Strings.Consoles);
     }
 
     /// <summary>

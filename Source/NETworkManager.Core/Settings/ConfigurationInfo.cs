@@ -362,6 +362,22 @@ public class ConfigurationInfo : PropertyChangedBase
     } = string.Empty;
 
     /// <summary>
+    ///     Indicates if the context menu of a tab of the Terminal is open (the console must not take the focus).
+    /// </summary>
+    public bool IsTerminalTabContextMenuOpen
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
     /// Indicates if a profile filter popup is open.
     /// </summary>
     public bool IsProfileFilterPopupOpen

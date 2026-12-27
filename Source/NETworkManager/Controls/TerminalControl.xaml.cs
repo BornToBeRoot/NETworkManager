@@ -2,9 +2,14 @@
 
 using System;
 using System.Diagnostics;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using System.Windows.Threading;
+using log4net;
+using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;
 using NETworkManager.Models.Terminal;
 using NETworkManager.Settings;
@@ -39,6 +44,8 @@ public partial class TerminalControl : UserControlBase, IDragablzTabItem, IEmbed
 
     #region Variables
 
+    private static readonly ILog Log = LogManager.GetLogger(typeof(TerminalControl));
+
     private bool _initialized;
     private bool _closed;
 
@@ -51,7 +58,47 @@ public partial class TerminalControl : UserControlBase, IDragablzTabItem, IEmbed
     public bool IsConnected
     {
         get;
-        set
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+
+            // Changed by the process, not by an input
+            CommandManager.InvalidateRequerySuggested();
+        }
+    }
+
+    public bool IsConnecting
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+
+            // Changed by the process, not by an input
+            CommandManager.InvalidateRequerySuggested();
+        }
+    }
+
+    /// <summary>
+    ///     Host of the remote console or name of the console.
+    /// </summary>
+    public string SessionName => _sessionInfo.EnableRemoteConsole ? _sessionInfo.Host : _sessionInfo.ConsoleName;
+
+    /// <summary>
+    ///     Level of the <see cref="DisconnectReason" />: an error or ended by the user.
+    /// </summary>
+    public StatusLevel DisconnectReasonLevel
+    {
+        get;
+        private set
         {
             if (value == field)
                 return;
@@ -61,10 +108,10 @@ public partial class TerminalControl : UserControlBase, IDragablzTabItem, IEmbed
         }
     }
 
-    public bool IsConnecting
+    public string DisconnectReason
     {
         get;
-        set
+        private set
         {
             if (value == field)
                 return;
@@ -80,13 +127,13 @@ public partial class TerminalControl : UserControlBase, IDragablzTabItem, IEmbed
 
     public TerminalControl(Guid tabId, TerminalSessionInfo sessionInfo)
     {
+        _tabId = tabId;
+        _sessionInfo = sessionInfo;
+
         InitializeComponent();
         DataContext = this;
 
         ConfigurationManager.Current.TerminalTabCount++;
-
-        _tabId = tabId;
-        _sessionInfo = sessionInfo;
 
         Dispatcher.ShutdownStarted += Dispatcher_ShutdownStarted;
     }
@@ -94,7 +141,7 @@ public partial class TerminalControl : UserControlBase, IDragablzTabItem, IEmbed
     private void UserControl_Loaded(object sender, RoutedEventArgs e)
     {
         // Connect after the control is drawn and only on the first init
-        if (_initialized)
+        if (_initialized || _closed)
             return;
 
         // Fix 1: The control is not visible by default, thus height and width is not set. If the values are not set, the size does not scale properly
@@ -118,15 +165,13 @@ public partial class TerminalControl : UserControlBase, IDragablzTabItem, IEmbed
 
     #region ICommands & Actions
 
-    public ICommand ReconnectCommand
-    {
-        get { return new RelayCommand(_ => ReconnectAction()); }
-    }
+    // Used by the buttons of the control and the context menu of the tab (TerminalTabContextMenu)
 
-    private void ReconnectAction()
-    {
-        Reconnect();
-    }
+    public ICommand ReconnectCommand => new RelayCommand(_ => Reconnect(), _ => !IsConnecting);
+
+    public ICommand DisconnectCommand => new RelayCommand(_ => Disconnect(), _ => IsConnected || IsConnecting);
+
+    public ICommand ResizeWindowCommand => new RelayCommand(_ => ResizeEmbeddedWindow(), _ => IsConnected);
 
     #endregion
 
@@ -134,95 +179,167 @@ public partial class TerminalControl : UserControlBase, IDragablzTabItem, IEmbed
 
     private async Task Connect()
     {
+        if (_closed || IsConnecting || IsConnected)
+            return;
+
+        // The console of the profile or group doesn't exist in the settings (never start another one instead)
+        if (_sessionInfo.Console == null)
+        {
+            SetDisconnected(string.Format(Strings.ConsoleXIsNotConfiguredMessage, _sessionInfo.ConsoleName),
+                StatusLevel.Error);
+
+            return;
+        }
+
         IsConnecting = true;
 
-        var info = new ProcessStartInfo
-        {
-            FileName = _sessionInfo.ApplicationFilePath,
-            Arguments = Terminal.BuildCommandLine(_sessionInfo)
-        };
+        Process process = null;
 
         try
         {
-            _process = Process.Start(info);
+            var info = Terminal.CreateStartInfo(_sessionInfo);
 
-            if (_process != null)
+            // Windows Terminal as default terminal doesn't take over a console that is started minimized (it couldn't be
+            // embedded). The window is maximized after it is embedded.
+            info.WindowStyle = ProcessWindowStyle.Minimized;
+
+            process = Process.Start(info) ?? throw new InvalidOperationException(Strings.ConsoleWindowNotFoundMessage);
+
+            _process = process;
+
+            process.Exited += Process_Exited;
+            process.EnableRaisingEvents = true;
+
+            var appWin = await WaitForWindow(process);
+
+            // Closed, disconnected or ended in the meantime
+            if (_process != process)
+                return;
+
+            if (appWin == IntPtr.Zero)
             {
-                _process.EnableRaisingEvents = true;
-                _process.Exited += Process_Exited;
+                var hasEnded = process.HasExited;
 
-                // Embed window into panel, remove border etc.
-                _appWin = _process.MainWindowHandle;
+                EndProcess();
+                SetDisconnected(hasEnded ? Strings.ConsoleProcessHasEnded : Strings.ConsoleWindowNotFoundMessage,
+                    StatusLevel.Error);
 
-                if (_appWin == IntPtr.Zero)
-                {
-                    var startTime = DateTime.Now;
-
-                    while ((DateTime.Now - startTime).TotalSeconds < 10)
-                    {
-                        _process.Refresh();
-
-                        if (_process.HasExited)
-                            break;
-
-
-                        _appWin = _process.MainWindowHandle;
-
-                        if (IntPtr.Zero != _appWin)
-                            break;
-
-                        await Task.Delay(100);
-                    }
-                }
-
-                if (_appWin != IntPtr.Zero)
-                {
-                    // Capture DPI before embedding to correct font scaling afterwards
-                    var initialWindowDpi = NativeMethods.GetDpiForWindow(_appWin);
-
-                    NativeMethods.SetParent(_appWin, WindowHost.Handle);
-
-                    // Show window before set style and resize
-                    NativeMethods.ShowWindow(_appWin, NativeMethods.WindowShowStyle.Maximize);
-
-                    // Remove border etc.
-                    long style = (int)NativeMethods.GetWindowLong(_appWin, NativeMethods.GWL_STYLE);
-                    style &= ~(NativeMethods.WS_CAPTION | NativeMethods.WS_POPUP | NativeMethods.WS_THICKFRAME);
-                    NativeMethods.SetWindowLongPtr(_appWin, NativeMethods.GWL_STYLE, new IntPtr(style));
-
-                    IsConnected = true;
-
-                    // Resize after short delay — not applied immediately
-                    await Task.Delay(250);
-
-                    ResizeEmbeddedWindow();
-
-                    // Correct font if conhost started at a different DPI than our panel
-                    var currentPanelDpi = NativeMethods.GetDpiForWindow(WindowHost.Handle);
-
-                    if (initialWindowDpi != currentPanelDpi)
-                        NativeMethods.TryRescaleConsoleFont((uint)_process.Id, (double)currentPanelDpi / initialWindowDpi);
-                }
+                return;
             }
-            else
-            {
-                throw new Exception("Process could not be started!");
-            }
+
+            _appWin = appWin;
+
+            // Capture DPI before embedding to correct font scaling afterwards
+            var initialWindowDpi = NativeMethods.GetDpiForWindow(_appWin);
+
+            NativeMethods.SetParent(_appWin, WindowHost.Handle);
+
+            // Show window before set style and resize
+            NativeMethods.ShowWindow(_appWin, NativeMethods.WindowShowStyle.Maximize);
+
+            // Remove border etc.
+            long style = (int)NativeMethods.GetWindowLong(_appWin, NativeMethods.GWL_STYLE);
+            style &= ~(NativeMethods.WS_CAPTION | NativeMethods.WS_POPUP | NativeMethods.WS_THICKFRAME);
+            NativeMethods.SetWindowLongPtr(_appWin, NativeMethods.GWL_STYLE, new IntPtr(style));
+
+            IsConnected = true;
+            IsConnecting = false;
+
+            // Resize after short delay — not applied immediately
+            await Task.Delay(250);
+
+            if (_process != process)
+                return;
+
+            ResizeEmbeddedWindow();
+
+            // Correct font if conhost started at a different DPI than our panel
+            var currentPanelDpi = NativeMethods.GetDpiForWindow(WindowHost.Handle);
+
+            if (initialWindowDpi != currentPanelDpi)
+                NativeMethods.TryRescaleConsoleFont((uint)process.Id, (double)currentPanelDpi / initialWindowDpi);
+
+            FocusNewSession();
         }
         catch (Exception ex)
         {
-            if (!_closed)
-                // Use built-in message box because we have visual issues in the dragablz window
-                MessageBox.Show(ex.Message, Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
+            // Closed, disconnected or ended in the meantime
+            if (process != null && _process != process)
+                return;
+
+            Log.Error($"Could not start the console \"{_sessionInfo.ConsoleName}\"!", ex);
+
+            EndProcess();
+            SetDisconnected(ex.Message, StatusLevel.Error);
+        }
+    }
+
+    /// <summary>
+    ///     Waits for the window of the console (up to 10 seconds).
+    /// </summary>
+    /// <returns>Handle of the window, <see cref="IntPtr.Zero" /> if there is none.</returns>
+    private async Task<IntPtr> WaitForWindow(Process process)
+    {
+        for (var i = 0; i < 100 && _process == process; i++)
+        {
+            process.Refresh();
+
+            if (process.HasExited)
+                break;
+
+            if (process.MainWindowHandle != IntPtr.Zero)
+                return process.MainWindowHandle;
+
+            await Task.Delay(100);
         }
 
+        return IntPtr.Zero;
+    }
+
+    private void SetDisconnected(string reason, StatusLevel level)
+    {
+        DisconnectReason = reason;
+        DisconnectReasonLevel = level;
+        IsConnected = false;
         IsConnecting = false;
     }
 
     private void Process_Exited(object sender, EventArgs e)
     {
-        // This happens when the user exit the process
-        IsConnected = false;
+        // Raised by a thread of the thread pool
+        Dispatcher.BeginInvoke(() =>
+        {
+            // Not the process of a previous connection
+            if (_process == null || _process != sender)
+                return;
+
+            EndProcess();
+            SetDisconnected(Strings.ConsoleProcessHasEnded, StatusLevel.None);
+
+            // After the command is enabled again (requery with the priority Background)
+            if (CanTakeFocus())
+                Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, () => ButtonReconnect.Focus());
+        });
+    }
+
+    /// <summary>
+    ///     Checks if this tab is shown in the active window and the user doesn't type somewhere else (e.g. in the profile
+    ///     search or a dialog).
+    /// </summary>
+    private bool CanTakeFocus()
+    {
+        return !_closed && IsVisible && Window.GetWindow(this) is { IsActive: true } &&
+               !ConfigurationManager.IsDialogOpen && !DialogHelper.IsAnyDialogOpen() &&
+               Keyboard.FocusedElement is not TextBoxBase;
+    }
+
+    /// <summary>
+    ///     Focuses the console after it was started (a minimized window doesn't take the focus itself).
+    /// </summary>
+    private void FocusNewSession()
+    {
+        if (CanTakeFocus())
+            FocusEmbeddedWindow();
     }
 
     public void FocusEmbeddedWindow()
@@ -232,26 +349,103 @@ public partial class TerminalControl : UserControlBase, IDragablzTabItem, IEmbed
             return;
 
         if (IsConnected)
-            NativeMethods.SetForegroundWindow(_process.MainWindowHandle);
+            NativeMethods.SetForegroundWindow(_appWin);
     }
 
     public void ResizeEmbeddedWindow()
     {
         if (IsConnected)
-            NativeMethods.SetWindowPos(_process.MainWindowHandle, IntPtr.Zero, 0, 0, WindowHost.ClientSize.Width,
+            NativeMethods.SetWindowPos(_appWin, IntPtr.Zero, 0, 0, WindowHost.ClientSize.Width,
                 WindowHost.ClientSize.Height, NativeMethods.SWP_NOZORDER | NativeMethods.SWP_NOACTIVATE);
     }
 
+    /// <summary>
+    ///     Ends the process of the session, also while it is connecting. The window is closed, which ends all programs that
+    ///     run in the console (e.g. WSL), but no windows that were opened from it (e.g. an editor).
+    /// </summary>
+    private void EndProcess()
+    {
+        var process = _process;
+        var appWin = _appWin;
+
+        _process = null;
+        _appWin = IntPtr.Zero;
+
+        if (process == null)
+            return;
+
+        process.Exited -= Process_Exited;
+
+        try
+        {
+            if (process.HasExited)
+            {
+                process.Dispose();
+
+                return;
+            }
+
+            if (appWin == IntPtr.Zero)
+            {
+                process.Kill();
+                process.Dispose();
+
+                return;
+            }
+
+            // Not a child of the tab any more, which is released
+            NativeMethods.ShowWindow(appWin, NativeMethods.WindowShowStyle.Hide);
+            NativeMethods.SetParent(appWin, IntPtr.Zero);
+            NativeMethods.PostMessage(appWin, (uint)NativeMethods.WM.CLOSE, IntPtr.Zero, IntPtr.Zero);
+
+            _ = KillIfStillRunning(process);
+        }
+        catch (Exception ex)
+        {
+            Log.Warn("Could not end the process of the console!", ex);
+        }
+    }
+
+    private static async Task KillIfStillRunning(Process process)
+    {
+        try
+        {
+            using var cancellationTokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+
+            await process.WaitForExitAsync(cancellationTokenSource.Token).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException)
+        {
+            try
+            {
+                process.Kill();
+            }
+            catch (Exception ex)
+            {
+                Log.Warn("Could not end the process of the console!", ex);
+            }
+        }
+        finally
+        {
+            process.Dispose();
+        }
+    }
+
+    /// <summary>
+    ///     Ends the session or cancels connecting.
+    /// </summary>
     private void Disconnect()
     {
-        if (IsConnected)
-            _process.Kill();
+        if (_closed || (!IsConnected && !IsConnecting))
+            return;
+
+        EndProcess();
+        SetDisconnected(null, StatusLevel.None);
     }
 
     private void Reconnect()
     {
-        if (IsConnected)
-            Disconnect();
+        Disconnect();
 
         _ = Connect();
     }
@@ -264,12 +458,17 @@ public partial class TerminalControl : UserControlBase, IDragablzTabItem, IEmbed
 
         _closed = true;
 
-        // Detach the app-lifetime handler so this transient tab control can be collected
-        // after the tab is closed (the process itself is released by Disconnect()).
+        // Detach the events, nothing may touch the released host
         Dispatcher.ShutdownStarted -= Dispatcher_ShutdownStarted;
+        TerminalHost.DpiChanged -= WindowsFormsHost_DpiChanged;
 
-        // Disconnect the session
-        Disconnect();
+        EndProcess();
+
+        IsConnected = false;
+        IsConnecting = false;
+
+        // Release the embedded window (and its memory)
+        WindowsFormsHostHelper.Release(TerminalHost);
 
         ConfigurationManager.Current.TerminalTabCount--;
     }

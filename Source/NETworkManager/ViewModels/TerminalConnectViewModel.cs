@@ -13,7 +13,7 @@ namespace NETworkManager.ViewModels;
 public class TerminalConnectViewModel : ViewModelBase
 {
     public TerminalConnectViewModel(Action<TerminalConnectViewModel> connectCommand,
-        Action<TerminalConnectViewModel> cancelHandler, string host = null)
+        Action<TerminalConnectViewModel> cancelHandler, string host = null, ConsoleInfo console = null)
     {
         ConnectCommand = new RelayCommand(_ => connectCommand(this));
         CancelCommand = new RelayCommand(_ => cancelHandler(this));
@@ -24,13 +24,53 @@ public class TerminalConnectViewModel : ViewModelBase
             EnableRemoteConsole = true;
         }
 
+        Consoles = [.. SettingsManager.Current.Terminal_Consoles];
+
         HostHistoryView = CollectionViewSource.GetDefaultView(SettingsManager.Current.Terminal_HostHistory);
 
         LoadSettings();
+
+        // A host needs PowerShell, also if another console is the default
+        Console = console ?? ConsoleManager.GetDefault(Consoles, !string.IsNullOrEmpty(host)) ??
+            ConsoleManager.GetDefault(Consoles);
     }
 
     public ICommand ConnectCommand { get; }
     public ICommand CancelCommand { get; }
+
+    public List<ConsoleInfo> Consoles { get; }
+
+    /// <summary>
+    ///     Selected console. Remote console, command and execution policy are only available for PowerShell.
+    /// </summary>
+    public ConsoleInfo Console
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            // The additional command line of the settings is for PowerShell, keep a changed one
+            if (value is { IsPowerShell: false } &&
+                AdditionalCommandLine == SettingsManager.Current.Terminal_AdditionalCommandLine)
+                AdditionalCommandLine = null;
+            else if (value is { IsPowerShell: true } && string.IsNullOrEmpty(AdditionalCommandLine))
+                AdditionalCommandLine = SettingsManager.Current.Terminal_AdditionalCommandLine;
+
+            field = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(IsPowerShell));
+            OnPropertyChanged(nameof(UseRemoteConsole));
+        }
+    }
+
+    public bool IsPowerShell => Console is { IsPowerShell: true };
+
+    /// <summary>
+    ///     The remote console is enabled and supported by the selected console.
+    /// </summary>
+    public bool UseRemoteConsole => EnableRemoteConsole && IsPowerShell;
 
     public bool EnableRemoteConsole
     {
@@ -42,6 +82,7 @@ public class TerminalConnectViewModel : ViewModelBase
 
             field = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(UseRemoteConsole));
         }
     }
 

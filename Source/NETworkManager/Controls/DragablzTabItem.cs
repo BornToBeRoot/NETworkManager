@@ -82,15 +82,18 @@ public class DragablzTabItem : ViewModelBase
     }
 
     /// <summary>
-    ///     Focuses the embedded window (e.g. PuTTY, Terminal) of the selected tab in the first
-    ///     <see cref="TabablzControl" /> of the window that has tabs.
+    ///     Focuses the embedded window (e.g. PuTTY, Terminal) of the selected tab. Not with a split layout: the window
+    ///     doesn't know in which part the user clicked, the focus would move to the wrong session.
     /// </summary>
     /// <param name="window">Window to search.</param>
     public static void FocusSelectedEmbeddedWindow(DependencyObject window)
     {
-        var tabablzControl = VisualTreeHelper.FindVisualChildren<TabablzControl>(window)
-            .FirstOrDefault(x => x.Items.Count > 0);
+        var tabablzControls = VisualTreeHelper.FindVisualChildren<TabablzControl>(window)
+            .Where(x => x.Items.Count > 0).Take(2).ToList();
 
-        ((tabablzControl?.SelectedItem as DragablzTabItem)?.View as IEmbeddedWindow)?.FocusEmbeddedWindow();
+        if (tabablzControls.Count != 1)
+            return;
+
+        ((tabablzControls[0].SelectedItem as DragablzTabItem)?.View as IEmbeddedWindow)?.FocusEmbeddedWindow();
     }
 }

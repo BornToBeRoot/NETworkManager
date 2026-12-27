@@ -18,8 +18,10 @@ public partial class TerminalConnectChildWindow
         {
             if (ComboBoxHost.Visibility == Visibility.Visible)
                 FocusHelper.FocusAtEnd(ComboBoxHost);
-            else
+            else if (TextBoxCommand.Visibility == Visibility.Visible)
                 FocusHelper.FocusAtEnd(TextBoxCommand);
+            else
+                FocusHelper.FocusAtEnd(TextBoxAdditionalCommandLine);
         }));
     }
 }

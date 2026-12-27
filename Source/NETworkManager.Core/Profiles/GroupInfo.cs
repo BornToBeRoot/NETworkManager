@@ -1,4 +1,5 @@
-﻿using DnsClient;
+﻿using System;
+using DnsClient;
 using NETworkManager.Models.Network;
 using NETworkManager.Models.Terminal;
 using NETworkManager.Models.PuTTY;
@@ -158,6 +159,9 @@ public class GroupInfo
         RemoteDesktop_VisualStyles = group.RemoteDesktop_VisualStyles;
 
         // Terminal
+        Terminal_OverrideConsole = group.Terminal_OverrideConsole;
+        Terminal_ConsoleId = group.Terminal_ConsoleId;
+        Terminal_ConsoleName = group.Terminal_ConsoleName;
         Terminal_OverrideCommand = group.Terminal_OverrideCommand;
         Terminal_Command = group.Terminal_Command;
         Terminal_OverrideAdditionalCommandLine = group.Terminal_OverrideAdditionalCommandLine;
@@ -463,6 +467,14 @@ public class GroupInfo
     public bool RemoteDesktop_ShowWindowContentsWhileDragging { get; set; }
     public bool RemoteDesktop_MenuAndWindowAnimation { get; set; }
     public bool RemoteDesktop_VisualStyles { get; set; }
+
+    public bool Terminal_OverrideConsole { get; set; }
+    public Guid Terminal_ConsoleId { get; set; }
+
+    /// <summary>
+    ///     Name of the console, to find it if the ID is unknown (e.g. on another computer) and for the message.
+    /// </summary>
+    public string Terminal_ConsoleName { get; set; }
 
     public bool Terminal_OverrideCommand { get; set; }
     public string Terminal_Command { get; set; }

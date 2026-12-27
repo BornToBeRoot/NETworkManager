@@ -1,4 +1,5 @@
-﻿//using System.Collections.Generic;
+﻿using System;
+//using System.Collections.Generic;
 using DnsClient;
 using NETworkManager.Models;
 using NETworkManager.Models.Network;
@@ -196,6 +197,9 @@ public class ProfileInfo
         Terminal_EnableRemoteConsole = profile.Terminal_EnableRemoteConsole;
         Terminal_InheritHost = profile.Terminal_InheritHost;
         Terminal_Host = profile.Terminal_Host;
+        Terminal_OverrideConsole = profile.Terminal_OverrideConsole;
+        Terminal_ConsoleId = profile.Terminal_ConsoleId;
+        Terminal_ConsoleName = profile.Terminal_ConsoleName;
         Terminal_OverrideCommand = profile.Terminal_OverrideCommand;
         Terminal_Command = profile.Terminal_Command;
         Terminal_OverrideAdditionalCommandLine = profile.Terminal_OverrideAdditionalCommandLine;
@@ -642,6 +646,14 @@ public class ProfileInfo
     public bool Terminal_EnableRemoteConsole { get; set; } = true;
     public bool Terminal_InheritHost { get; set; } = true;
     public string Terminal_Host { get; set; }
+    public bool Terminal_OverrideConsole { get; set; }
+    public Guid Terminal_ConsoleId { get; set; }
+
+    /// <summary>
+    ///     Name of the console, to find it if the ID is unknown (e.g. on another computer) and for the message.
+    /// </summary>
+    public string Terminal_ConsoleName { get; set; }
+
     public bool Terminal_OverrideCommand { get; set; }
     public string Terminal_Command { get; set; }
     public bool Terminal_OverrideAdditionalCommandLine { get; set; }

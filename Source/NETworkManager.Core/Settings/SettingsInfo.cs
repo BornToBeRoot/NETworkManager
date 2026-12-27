@@ -3740,6 +3740,26 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = [];
 
+    /// <summary>
+    ///     Consoles that can be selected, one of them is the default (<see cref="ConsoleInfo.IsDefault" />).
+    /// </summary>
+    public ObservableCollection<ConsoleInfo> Terminal_Consoles
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            UpdateCollectionChanged(field, value);
+            field = value;
+            OnPropertyChanged();
+        }
+    } = [];
+
+    /// <summary>
+    ///     Path of PowerShell up to version 2026.12.18.0, only read by the upgrade (<see cref="Terminal_Consoles" />).
+    /// </summary>
     public string Terminal_ApplicationFilePath
     {
         get;
@@ -5466,6 +5486,7 @@ public class SettingsInfo : INotifyPropertyChanged
 
         // Terminal
         Terminal_HostHistory.CollectionChanged += CollectionChanged;
+        Terminal_Consoles.CollectionChanged += CollectionChanged;
 
         // PuTTY
         PuTTY_HostHistory.CollectionChanged += CollectionChanged;

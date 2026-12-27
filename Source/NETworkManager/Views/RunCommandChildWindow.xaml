@@ -45,6 +45,8 @@
         <!-- Like the duration of the LLDP / CDP Capture -->
         <VisualBrush x:Key="RunCommandDurationIcon" Stretch="Uniform"
                      Visual="{icons:Lucide Kind=Timer}" />
+        <VisualBrush x:Key="RunCommandConsoleIcon" Stretch="Uniform"
+                     Visual="{icons:Lucide Kind=Terminal}" />
         <!-- Key of the key hints (e.g. "Enter") -->
         <Style x:Key="RunCommandKeyBorder" TargetType="{x:Type Border}">
             <Setter Property="BorderBrush" Value="{DynamicResource Brushes.Surface.Border}" />
@@ -303,6 +305,11 @@
                                                      Value="{x:Static runCommand:RunCommandSuggestionKind.Duration}">
                                             <Setter Property="OpacityMask"
                                                     Value="{StaticResource RunCommandDurationIcon}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Kind}"
+                                                     Value="{x:Static runCommand:RunCommandSuggestionKind.Console}">
+                                            <Setter Property="OpacityMask"
+                                                    Value="{StaticResource RunCommandConsoleIcon}" />
                                         </DataTrigger>
                                         <DataTrigger Binding="{Binding Kind}"
                                                      Value="{x:Static runCommand:RunCommandSuggestionKind.SNTPServer}">

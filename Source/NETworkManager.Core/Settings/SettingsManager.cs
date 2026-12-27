@@ -276,6 +276,7 @@ public static class SettingsManager
         settings.DNSLookup_DNSServers = [.. DNSServer.GetDefaultList()];
         settings.SNMP_OidProfiles = [.. SNMPOIDProfile.GetDefaultList()];
         settings.SNTPLookup_SNTPServers = [.. SNTPServer.GetDefaultList()];
+        settings.Terminal_Consoles = [.. ConsoleManager.CreateInitialList(ConsoleManager.Detect())];
     }
 
     /// <summary>
@@ -973,6 +974,18 @@ public static class SettingsManager
             Log.Info("Welcome dialog not yet confirmed, set the default lists...");
 
             SetDefaultLists(Current);
+        }
+
+        // Terminal (PowerShell before): list of consoles instead of the path of PowerShell, which is the default now
+        if (Current.Terminal_Consoles.Count == 0)
+        {
+            Log.Info("Create the list of the consoles...");
+
+            Current.Terminal_Consoles =
+            [
+                .. ConsoleManager.CreateInitialList(ConsoleManager.Detect(),
+                    File.Exists(Current.Terminal_ApplicationFilePath) ? Current.Terminal_ApplicationFilePath : null)
+            ];
         }
     }
     #endregion

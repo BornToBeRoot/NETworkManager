@@ -279,6 +279,9 @@ public class ProfileViewModel : ViewModelBase
         Terminal_EnableRemoteConsole = profileInfo.Terminal_EnableRemoteConsole;
         Terminal_InheritHost = profileInfo.Terminal_InheritHost;
         Terminal_Host = profileInfo.Terminal_Host;
+        Terminal_OverrideConsole = profileInfo.Terminal_OverrideConsole;
+        (Terminal_Consoles, Terminal_Console) = ConsoleManager.GetSelection(
+            SettingsManager.Current.Terminal_Consoles, profileInfo.Terminal_ConsoleId, profileInfo.Terminal_ConsoleName);
         Terminal_OverrideCommand = profileInfo.Terminal_OverrideCommand;
         Terminal_Command = profileInfo.Terminal_Command;
         Terminal_OverrideAdditionalCommandLine = profileInfo.Terminal_OverrideAdditionalCommandLine;
@@ -2444,6 +2447,8 @@ public class ProfileViewModel : ViewModelBase
 
             field = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(Terminal_UseRemoteConsole));
+            OnPropertyChanged(nameof(Terminal_UseCommand));
         }
     }
 
@@ -2472,6 +2477,51 @@ public class ProfileViewModel : ViewModelBase
             OnPropertyChanged();
         }
     }
+
+    public List<ConsoleInfo> Terminal_Consoles { get; }
+
+    public bool Terminal_OverrideConsole
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(Terminal_IsPowerShell));
+            OnPropertyChanged(nameof(Terminal_UseRemoteConsole));
+            OnPropertyChanged(nameof(Terminal_UseCommand));
+        }
+    }
+
+    public ConsoleInfo Terminal_Console
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(Terminal_IsPowerShell));
+            OnPropertyChanged(nameof(Terminal_UseRemoteConsole));
+            OnPropertyChanged(nameof(Terminal_UseCommand));
+        }
+    }
+
+    /// <summary>
+    /// Gets a value indicating whether the options for PowerShell can be used: no other console is selected (a console that
+    /// isn't configured on this computer can be PowerShell).
+    /// </summary>
+    public bool Terminal_IsPowerShell =>
+        !Terminal_OverrideConsole || Terminal_Console is null or { FilePath: null } or { IsPowerShell: true };
+
+    public bool Terminal_UseRemoteConsole => Terminal_IsPowerShell && Terminal_EnableRemoteConsole;
+
+    public bool Terminal_UseCommand => Terminal_IsPowerShell && !Terminal_EnableRemoteConsole;
 
     public bool Terminal_OverrideCommand
     {

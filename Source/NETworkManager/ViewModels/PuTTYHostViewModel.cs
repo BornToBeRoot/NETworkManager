@@ -440,13 +440,6 @@ public class PuTTYHostViewModel : ProfileHostViewModelBase
         DragablzTabItem.FocusSelectedEmbeddedWindow(window);
     }
 
-    public override void OnViewVisible()
-    {
-        base.OnViewVisible();
-
-        FocusEmbeddedWindow();
-    }
-
     private void WriteDefaultProfileToRegistry()
     {
         if (!IsExecutableConfigured)

@@ -133,6 +133,24 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to -d Ubuntu ~.
+        /// </summary>
+        public static string ExampleConsoleArguments {
+            get {
+                return ResourceManager.GetString("ExampleConsoleArguments", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ubuntu.
+        /// </summary>
+        public static string ExampleConsoleName {
+            get {
+                return ResourceManager.GetString("ExampleConsoleName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Windows-Testuser.
         /// </summary>
         public static string ExampleCredentialName {

@@ -14,10 +14,10 @@ using NETworkManager.Utilities;
 using NETworkManager.Utilities.WPF;
 using NETworkManager.Views;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Diagnostics;
-using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
@@ -49,7 +49,10 @@ public class TerminalHostViewModel : ProfileHostViewModelBase
 
     public ObservableCollection<DragablzTabItem> TabItems { get; }
 
-    public bool IsExecutableConfigured
+    /// <summary>
+    /// Gets a value indicating whether at least one console is configured.
+    /// </summary>
+    public bool HasConsoles
     {
         get;
         set
@@ -63,19 +66,6 @@ public class TerminalHostViewModel : ProfileHostViewModelBase
     }
 
     public int SelectedTabIndex
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-            field = value;
-            OnPropertyChanged();
-        }
-    }
-
-    public bool HeaderContextMenuIsOpen
     {
         get;
         set
@@ -114,15 +104,14 @@ public class TerminalHostViewModel : ProfileHostViewModelBase
 
     public TerminalHostViewModel()
     {
-        // Check if PowerShell executable is configured
-        CheckExecutable();
+        // None was found on the first start: PowerShell can be installed since then
+        if (SettingsManager.Current.Terminal_Consoles.Count == 0)
+            foreach (var console in ConsoleManager.CreateInitialList(ConsoleManager.Detect()))
+                SettingsManager.Current.Terminal_Consoles.Add(console);
 
-        // Try to find PowerShell executable
+        CheckConsoles();
 
-        if (!IsExecutableConfigured)
-            TryFindExecutable();
-
-        WriteDefaultProfileToRegistry();
+        WriteDefaultProfilesToRegistry();
 
         InterTabClient = new DragablzInterTabClient(ApplicationName.Terminal);
         InterTabPartition = nameof(ApplicationName.Terminal);
@@ -132,9 +121,14 @@ public class TerminalHostViewModel : ProfileHostViewModelBase
         InitializeProfileHost();
 
         SettingsManager.Current.PropertyChanged += SettingsManager_PropertyChanged;
+        SettingsManager.Current.Terminal_Consoles.CollectionChanged += (_, _) =>
+        {
+            CheckConsoles();
+            WriteDefaultProfilesToRegistry();
+        };
 
         // Colors of the theme (also custom themes): the console blends into the application
-        AppearanceManager.ConsoleColorsChanged += (_, _) => WriteDefaultProfileToRegistry();
+        AppearanceManager.ConsoleColorsChanged += (_, _) => WriteDefaultProfilesToRegistry();
     }
 
     #endregion
@@ -190,7 +184,7 @@ public class TerminalHostViewModel : ProfileHostViewModelBase
 
     private bool Connect_CanExecute(object obj)
     {
-        return !DialogHelper.IsAnyDialogOpen() && IsExecutableConfigured;
+        return !DialogHelper.IsAnyDialogOpen() && HasConsoles;
     }
 
     public ICommand ConnectCommand => new RelayCommand(_ => ConnectAction(), Connect_CanExecute);
@@ -198,33 +192,6 @@ public class TerminalHostViewModel : ProfileHostViewModelBase
     private void ConnectAction()
     {
         _ = Connect();
-    }
-
-    private bool IsConnected_CanExecute(object view)
-    {
-        if (view is TerminalControl control)
-            return control.IsConnected;
-
-        return false;
-    }
-
-    public ICommand ReconnectCommand => new RelayCommand(ReconnectAction);
-
-    private void ReconnectAction(object view)
-    {
-        if (view is not TerminalControl control)
-            return;
-
-        if (control.ReconnectCommand.CanExecute(null))
-            control.ReconnectCommand.Execute(null);
-    }
-
-    public ICommand ResizeWindowCommand => new RelayCommand(ResizeWindowAction, IsConnected_CanExecute);
-
-    private void ResizeWindowAction(object view)
-    {
-        if (view is TerminalControl control)
-            control.ResizeEmbeddedWindow();
     }
 
     public ICommand ConnectProfileCommand => new RelayCommand(_ => ConnectProfileAction(), ConnectProfile_CanExecute);
@@ -239,11 +206,30 @@ public class TerminalHostViewModel : ProfileHostViewModelBase
         ConnectProfile(SelectedProfile);
     }
 
-    public ICommand ConnectProfileExternalCommand => new RelayCommand(_ => ConnectProfileExternalAction());
+    public ICommand ConnectProfileExternalCommand =>
+        new RelayCommand(_ => ConnectProfileExternalAction(), ConnectProfile_CanExecute);
 
-    private void ConnectProfileExternalAction()
+    private async void ConnectProfileExternalAction()
     {
-        ConnectProfileExternal();
+        try
+        {
+            var sessionInfo = TerminalProfile.CreateSessionInfo(SelectedProfile);
+
+            if (sessionInfo.Console == null)
+                throw new InvalidOperationException(string.Format(Strings.ConsoleXIsNotConfiguredMessage,
+                    sessionInfo.ConsoleName));
+
+            Process.Start(Terminal.CreateStartInfo(sessionInfo))?.Dispose();
+        }
+        catch (Exception ex)
+        {
+            ConfigurationManager.OnDialogOpen();
+
+            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, ex.Message,
+                ChildWindowIcon.Error);
+
+            ConfigurationManager.OnDialogClose();
+        }
     }
 
     public ICommand TextBoxSearchGotFocusCommand
@@ -274,119 +260,15 @@ public class TerminalHostViewModel : ProfileHostViewModelBase
 
     #region Methods
 
-    /// <summary>
-    /// Check if the executable is configured and exists.
-    /// </summary>
-    private void CheckExecutable()
+    private void CheckConsoles()
     {
-        IsExecutableConfigured = !string.IsNullOrEmpty(SettingsManager.Current.Terminal_ApplicationFilePath) &&
-                                 File.Exists(SettingsManager.Current.Terminal_ApplicationFilePath);
+        HasConsoles = SettingsManager.Current.Terminal_Consoles.Count > 0;
 
-        if (IsExecutableConfigured)
-            Log.Info($"PowerShell executable found: \"{SettingsManager.Current.Terminal_ApplicationFilePath}\"");
-        else
-            Log.Warn("PowerShell executable not found!");
+        if (!HasConsoles)
+            Log.Warn("No console found. Install PowerShell or add a console in the settings.");
     }
 
-    /// <summary>
-    /// Try to find executable.
-    /// </summary>
-    private void TryFindExecutable()
-    {
-        Log.Info("Try to find PowerShell executable...");
-
-        var applicationFilePath = ApplicationHelper.Find(Terminal.PwshFileName);
-
-        // Workaround for: https://github.com/BornToBeRoot/NETworkManager/issues/3223
-        if (applicationFilePath?.EndsWith("AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe") == true)
-        {
-            Log.Info("Found pwsh.exe in AppData (Microsoft Store installation). Trying to resolve real path...");
-
-            var realPwshPath = FindRealPwshPath(applicationFilePath);
-
-            if (realPwshPath != null)
-                applicationFilePath = realPwshPath;
-        }
-
-        // Fallback to Windows PowerShell
-        if (string.IsNullOrEmpty(applicationFilePath))
-        {
-            Log.Warn("Failed to resolve pwsh.exe path. Falling back to Windows PowerShell.");
-
-            applicationFilePath = ApplicationHelper.Find(Terminal.WindowsPowerShellFileName);
-        }
-
-        SettingsManager.Current.Terminal_ApplicationFilePath = applicationFilePath;
-
-        CheckExecutable();
-
-        if (!IsExecutableConfigured)
-            Log.Warn("Install PowerShell or configure the path in the settings.");
-    }
-
-    /// <summary>
-    /// Resolves the actual installation path of a PowerShell executable that was installed via the
-    /// Microsoft Store / WindowsApps and therefore appears as a proxy stub in the user's AppData.
-    ///
-    /// Typical input is a path like:
-    /// <c>C:\Users\{USERNAME}\AppData\Local\Microsoft\WindowsApps\pwsh.exe</c>
-    ///
-    /// This helper attempts to locate the corresponding real executable under the Program Files
-    /// WindowsApps package layout, e.g.:
-    /// <c>C:\Program Files\WindowsApps\Microsoft.PowerShell_7.*_8wekyb3d8bbwe\pwsh.exe</c>.
-    ///
-    /// Workaround for: https://github.com/BornToBeRoot/NETworkManager/issues/3223
-    /// </summary>
-    /// <param name="path">Path to the pwsh proxy stub, typically located under the current user's <c>%LocalAppData%\Microsoft\WindowsApps\pwsh.exe</c>.</param>
-    /// <returns>Full path to the real pwsh executable under Program Files WindowsApps when found; otherwise null.</returns>
-    private string FindRealPwshPath(string path)
-    {
-        try
-        {
-            var command = "(Get-Command pwsh).Source";
-
-            ProcessStartInfo psi = new()
-            {
-                FileName = path,
-                Arguments = $"-NoProfile -ExecutionPolicy Bypass -Command \"{command}\"",
-                RedirectStandardOutput = true,
-                UseShellExecute = false,
-                CreateNoWindow = true
-            };
-
-            using Process process = Process.Start(psi);
-
-            string output = process.StandardOutput.ReadToEnd();
-
-            if (!process.WaitForExit(10000))
-            {
-                process.Kill();
-                Log.Warn("Timeout while trying to resolve real pwsh path.");
-
-                return null;
-            }
-
-            if (string.IsNullOrEmpty(output))
-                return null;
-
-            output = output.Replace(@"\\", @"\")
-                           .Replace(@"\r", string.Empty)
-                           .Replace(@"\n", string.Empty)
-                           .Replace("\r\n", string.Empty)
-                           .Replace("\n", string.Empty)
-                           .Replace("\r", string.Empty);
-
-            return output.Trim();
-        }
-        catch (Exception ex)
-        {
-            Log.Error($"Failed to resolve real pwsh path: {ex.Message}");
-
-            return null;
-        }
-    }
-
-    private Task Connect(string host = null)
+    private Task Connect(string host = null, ConsoleInfo console = null)
     {
         var childWindow = new TerminalConnectChildWindow();
 
@@ -399,19 +281,22 @@ public class TerminalHostViewModel : ProfileHostViewModelBase
             // Create profile info
             var sessionInfo = new TerminalSessionInfo
             {
-                EnableRemoteConsole = instance.EnableRemoteConsole,
+                Console = instance.Console,
+                ConsoleName = instance.Console.Name,
+                EnableRemoteConsole = instance.UseRemoteConsole,
                 Host = instance.Host,
                 Command = instance.Command,
                 AdditionalCommandLine = PlaceholderHelper.Resolve(instance.AdditionalCommandLine,
-                    (PlaceholderHelper.Host, instance.Host)),
+                    (PlaceholderHelper.Host, instance.UseRemoteConsole ? instance.Host : null)),
                 ExecutionPolicy = instance.ExecutionPolicy
             };
 
             // Add to history
             // Note: The history can only be updated after the values have been read.
             //       Otherwise, in some cases, incorrect values are taken over.
-            ListHelper.Modify(SettingsManager.Current.Terminal_HostHistory, instance.Host,
-                SettingsManager.Current.General_HistoryListEntries);
+            if (instance.UseRemoteConsole)
+                ListHelper.Modify(SettingsManager.Current.Terminal_HostHistory, instance.Host,
+                    SettingsManager.Current.General_HistoryListEntries);
 
             Connect(sessionInfo);
         }, _ =>
@@ -419,7 +304,7 @@ public class TerminalHostViewModel : ProfileHostViewModelBase
             childWindow.IsOpen = false;
 
             ConfigurationManager.OnDialogClose();
-        }, host);
+        }, host, console);
 
         childWindow.Title = Strings.Connect;
 
@@ -439,26 +324,12 @@ public class TerminalHostViewModel : ProfileHostViewModelBase
         Connect(TerminalProfile.CreateSessionInfo(profileInfo), profileInfo.Name);
     }
 
-    private void ConnectProfileExternal()
-    {
-        var sessionInfo =
-            TerminalProfile.CreateSessionInfo(SelectedProfile);
-
-        Process.Start(new ProcessStartInfo
-        {
-            FileName = SettingsManager.Current.Terminal_ApplicationFilePath,
-            Arguments = Terminal.BuildCommandLine(sessionInfo)
-        });
-    }
-
     private void Connect(TerminalSessionInfo sessionInfo, string header = null)
     {
-        sessionInfo.ApplicationFilePath = SettingsManager.Current.Terminal_ApplicationFilePath;
-
         var tabId = Guid.NewGuid();
 
         TabItems.Add(new DragablzTabItem(
-            header ?? (sessionInfo.EnableRemoteConsole ? sessionInfo.Host : Strings.Terminal),
+            header ?? (sessionInfo.EnableRemoteConsole ? sessionInfo.Host : sessionInfo.ConsoleName),
             new TerminalControl(tabId, sessionInfo), tabId));
 
         // Select the added tab
@@ -468,12 +339,25 @@ public class TerminalHostViewModel : ProfileHostViewModelBase
         Application.Current.Dispatcher.BeginInvoke(ConfigurationManager.OnTabOpened, DispatcherPriority.ContextIdle);
     }
 
-    public void AddTab(string host)
+    /// <summary>
+    ///     Opens the connect dialog for a host, or starts a local console without a host.
+    /// </summary>
+    /// <param name="host">Host of the remote console.</param>
+    /// <param name="consoleName">Name of the console, <c>null</c> for the default.</param>
+    public void Open(string host, string consoleName)
     {
-        _ = Connect(host);
+        // The view shows how to add one
+        if (!HasConsoles)
+            return;
+
+        var console = ConsoleManager.Find(SettingsManager.Current.Terminal_Consoles, Guid.Empty, consoleName);
+
+        if (!string.IsNullOrEmpty(host))
+            _ = Connect(host, console);
+        else if (console != null)
+            Connect(TerminalProfile.CreateSessionInfo(console));
     }
 
-    // Modify history list
     public void FocusEmbeddedWindow()
     {
         /* Don't continue if
@@ -481,7 +365,7 @@ public class TerminalHostViewModel : ProfileHostViewModelBase
            - Header ContextMenu is opened
            - Profile ContextMenu is opened
         */
-        if (_textBoxSearchIsFocused || HeaderContextMenuIsOpen || ProfileContextMenuIsOpen)
+        if (_textBoxSearchIsFocused || ConfigurationManager.Current.IsTerminalTabContextMenuOpen || ProfileContextMenuIsOpen)
             return;
 
         var window = Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.IsActive);
@@ -492,78 +376,78 @@ public class TerminalHostViewModel : ProfileHostViewModelBase
         DragablzTabItem.FocusSelectedEmbeddedWindow(window);
     }
 
-    public override void OnViewVisible()
-    {
-        base.OnViewVisible();
-
-        FocusEmbeddedWindow();
-    }
-
     /// <summary>
-    ///     Serializes the background writes of the profile for the real path of an App Execution Alias (see
-    ///     <see cref="WriteDefaultProfileToRegistry" />).
+    ///     Serializes the background writes of the profiles for the real paths of App Execution Aliases (see
+    ///     <see cref="WriteDefaultProfilesToRegistry" />).
     /// </summary>
     private static readonly object AliasProfileWriteLock = new();
 
     /// <summary>
-    ///     Console colors for the background write (see <see cref="WriteDefaultProfileToRegistry" />): set on the UI
+    ///     Console colors for the background write (see <see cref="WriteDefaultProfilesToRegistry" />): set on the UI
     ///     thread, read by the task as one reference (the color tuples could be read half written otherwise).
     /// </summary>
-    private sealed record AliasProfileColors((byte R, byte G, byte B) Background, (byte R, byte G, byte B) Foreground);
-
-    private static volatile AliasProfileColors _aliasProfileColors;
-
-    private void WriteDefaultProfileToRegistry()
+    private sealed record ConsoleColors((byte R, byte G, byte B) Background, (byte R, byte G, byte B) Foreground,
+        (byte R, byte G, byte B) BoldForeground)
     {
-        if (!SettingsManager.Current.Appearance_TerminalModifyGlobalProfile)
+        public void Write(string consolePath)
+        {
+            try
+            {
+                Terminal.WriteDefaultProfileToRegistry(Background, Foreground, BoldForeground, consolePath);
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"Could not write the profile of the console \"{consolePath}\" to the registry.", ex);
+            }
+        }
+    }
+
+    private static volatile ConsoleColors _aliasProfileColors;
+
+    /// <summary>
+    ///     Writes the colors of the theme for all consoles in the list.
+    /// </summary>
+    private void WriteDefaultProfilesToRegistry()
+    {
+        if (!SettingsManager.Current.Appearance_TerminalModifyGlobalProfile || !HasConsoles)
             return;
 
-        if (!IsExecutableConfigured)
-            return;
+        Log.Debug("Write profiles of the consoles to registry...");
 
-        Log.Debug("Write PowerShell profile to registry...");
+        var colors = new ConsoleColors(AppearanceManager.ConsoleBackground, AppearanceManager.ConsoleForeground,
+            AppearanceManager.ConsoleBoldForeground);
 
-        var powerShellPath = SettingsManager.Current.Terminal_ApplicationFilePath;
+        List<string> consolePaths =
+        [
+            .. SettingsManager.Current.Terminal_Consoles.Select(ConsoleManager.GetFilePath)
+                .Where(x => !string.IsNullOrEmpty(x)).Distinct(StringComparer.OrdinalIgnoreCase)
+        ];
 
         // Synchronously (only a few registry values), so a session started right after has the current colors
-        try
-        {
-            Terminal.WriteDefaultProfileToRegistry(AppearanceManager.ConsoleBackground,
-                AppearanceManager.ConsoleForeground, powerShellPath);
-        }
-        catch (Exception ex)
-        {
-            Log.Error("Could not write the PowerShell profile to the registry.", ex);
-        }
+        foreach (var consolePath in consolePaths)
+            colors.Write(consolePath);
 
-        if (!Terminal.IsAppExecutionAlias(powerShellPath))
+        List<string> aliasPaths = [.. consolePaths.Where(Terminal.IsAppExecutionAlias)];
+
+        if (aliasPaths.Count == 0)
             return;
 
         // App Execution Alias (Microsoft Store): the alias is started once to resolve the real path, in the background.
         // One write at a time with the current colors, so the last write always has the latest values (e.g. after
         // several theme changes) - not the values of a task that was started earlier
-        _aliasProfileColors = new AliasProfileColors(AppearanceManager.ConsoleBackground,
-            AppearanceManager.ConsoleForeground);
+        _aliasProfileColors = colors;
 
         Task.Run(() =>
         {
-            try
+            lock (AliasProfileWriteLock)
             {
-                lock (AliasProfileWriteLock)
+                foreach (var aliasPath in aliasPaths)
                 {
-                    var realPath = Terminal.ResolveAppExecutionAlias(powerShellPath);
+                    var realPath = Terminal.ResolveAppExecutionAlias(aliasPath);
 
-                    if (realPath == null)
-                        return;
-
-                    var colors = _aliasProfileColors;
-
-                    Terminal.WriteDefaultProfileToRegistry(colors.Background, colors.Foreground, realPath);
+                    if (realPath != null)
+                        _aliasProfileColors.Write(realPath);
                 }
-            }
-            catch (Exception ex)
-            {
-                Log.Error("Could not write the PowerShell profile of the App Execution Alias to the registry.", ex);
             }
         });
     }
@@ -576,12 +460,8 @@ public class TerminalHostViewModel : ProfileHostViewModelBase
     {
         switch (e.PropertyName)
         {
-            case nameof(SettingsInfo.Terminal_ApplicationFilePath):
-                CheckExecutable();
-                WriteDefaultProfileToRegistry();
-                break;
             case nameof(SettingsInfo.Appearance_TerminalModifyGlobalProfile):
-                WriteDefaultProfileToRegistry();
+                WriteDefaultProfilesToRegistry();
                 break;
         }
     }

@@ -42,6 +42,7 @@ public class NativeMethods
 
     public enum WM : uint
     {
+        CLOSE = 0x0010,
         SYSCOMMAND = 0x0112
     }
 
@@ -104,6 +105,9 @@ public class NativeMethods
 
     [DllImport("user32.dll", CharSet = CharSet.Auto)]
     public static extern IntPtr SendMessage(IntPtr hWnd, uint Msg, IntPtr wParam, IntPtr lParam);
+
+    [DllImport("user32.dll", SetLastError = true)]
+    public static extern bool PostMessage(IntPtr hWnd, uint Msg, IntPtr wParam, IntPtr lParam);
 
     [DllImport("user32.dll")]
     public static extern bool ShowWindow(IntPtr hWnd, WindowShowStyle nCmdShow);

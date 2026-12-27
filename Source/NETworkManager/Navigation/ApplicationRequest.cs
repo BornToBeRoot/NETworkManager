@@ -51,6 +51,17 @@ public sealed record DNSLookupRequest() : ApplicationRequest(ApplicationName.DNS
 }
 
 /// <summary>
+///     Request to open the Terminal: a remote console (target) or a local console (without a target).
+/// </summary>
+public sealed record TerminalRequest() : ApplicationRequest(ApplicationName.Terminal)
+{
+    /// <summary>
+    ///     Name of the console to use. If null, the default console is used.
+    /// </summary>
+    public string Console { get; init; }
+}
+
+/// <summary>
 ///     Request to open the Port Scanner.
 /// </summary>
 public sealed record PortScannerRequest() : ApplicationRequest(ApplicationName.PortScanner)

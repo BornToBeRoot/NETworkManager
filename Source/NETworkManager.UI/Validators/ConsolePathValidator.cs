@@ -1,18 +1,18 @@
 ﻿using System.Globalization;
-using System.IO;
-using System.Linq;
 using System.Windows.Controls;
 using NETworkManager.Localization.Resources;
+using NETworkManager.Models.Terminal;
 
 namespace NETworkManager.Validators;
 
+/// <summary>
+///     Validates that the file is a console that can be embedded (PowerShell, Windows PowerShell, Command Prompt, WSL).
+/// </summary>
 public class ConsolePathValidator : ValidationRule
 {
-    private static readonly string[] fileNames = { "powershell.exe", "pwsh.exe" };
-
     public override ValidationResult Validate(object value, CultureInfo cultureInfo)
     {
-        return fileNames.Contains(Path.GetFileName((string)value).ToLower())
+        return ConsoleManager.IsSupported(value as string)
             ? ValidationResult.ValidResult
             : new ValidationResult(false, Strings.NoValidConsolePath);
     }

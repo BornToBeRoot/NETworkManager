@@ -5932,4 +5932,52 @@ If the option is disabled again, the values are no longer modified. However, the
   <data name="NoValidConsolePath" xml:space="preserve">
     <value>The path must end with "pwsh.exe", "powershell.exe", "wsl.exe" or "cmd.exe"!</value>
   </data>
+  <data name="PowerShell" xml:space="preserve">
+    <value>PowerShell</value>
+  </data>
+  <data name="ConsoleWindowNotFoundMessage" xml:space="preserve">
+    <value>The window of the console was not found. Check whether the console starts outside of the application.</value>
+  </data>
+  <data name="ConsoleXIsNotConfiguredMessage" xml:space="preserve">
+    <value>The console "{0}" is not configured. Add it in the settings or select another one in the profile or group.</value>
+  </data>
+  <data name="Console" xml:space="preserve">
+    <value>Console</value>
+  </data>
+  <data name="Consoles" xml:space="preserve">
+    <value>Consoles</value>
+  </data>
+  <data name="NotConfigured" xml:space="preserve">
+    <value>(not configured)</value>
+  </data>
+  <data name="AddConsole" xml:space="preserve">
+    <value>Add console</value>
+  </data>
+  <data name="EditConsole" xml:space="preserve">
+    <value>Edit console</value>
+  </data>
+  <data name="DeleteConsole" xml:space="preserve">
+    <value>Delete console</value>
+  </data>
+  <data name="DeleteConsoles" xml:space="preserve">
+    <value>Delete consoles</value>
+  </data>
+  <data name="DeleteConsoleMessage" xml:space="preserve">
+    <value>The selected console will be deleted permanently.</value>
+  </data>
+  <data name="DeleteConsolesMessage" xml:space="preserve">
+    <value>The selected consoles will be deleted permanently.</value>
+  </data>
+  <data name="DetectConsoles" xml:space="preserve">
+    <value>Detect</value>
+  </data>
+  <data name="HelpMessage_DetectConsoles" xml:space="preserve">
+    <value>Adds the installed consoles (PowerShell, Windows PowerShell, Command Prompt, WSL) that are missing in the list.</value>
+  </data>
+  <data name="HelpMessage_PowerShellSettings" xml:space="preserve">
+    <value>Only used for PowerShell and Windows PowerShell. The arguments of other consoles are set in the list.</value>
+  </data>
+  <data name="NoMissingConsolesFound" xml:space="preserve">
+    <value>All installed consoles are already in the list.</value>
+  </data>
 </root>

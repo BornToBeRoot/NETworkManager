@@ -610,6 +610,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add console.
+        /// </summary>
+        public static string AddConsole {
+            get {
+                return ResourceManager.GetString("AddConsole", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No console found. Add a console in the settings....
         /// </summary>
         public static string AddConsoleInTheSettingsDots {
@@ -2762,6 +2771,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Console.
+        /// </summary>
+        public static string Console {
+            get {
+                return ResourceManager.GetString("Console", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The colors of the consoles can be changed to the application theme under Settings &gt; Appearance.
         /// </summary>
         public static string ConsoleColorCanBeChangedUnderSettingsAppearance {
@@ -2776,6 +2794,33 @@ namespace NETworkManager.Localization.Resources {
         public static string ConsoleProcessHasEnded {
             get {
                 return ResourceManager.GetString("ConsoleProcessHasEnded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Consoles.
+        /// </summary>
+        public static string Consoles {
+            get {
+                return ResourceManager.GetString("Consoles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The window of the console was not found. Check whether the console starts outside of the application..
+        /// </summary>
+        public static string ConsoleWindowNotFoundMessage {
+            get {
+                return ResourceManager.GetString("ConsoleWindowNotFoundMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The console &quot;{0}&quot; is not configured. Add it in the settings or select another one in the profile or group..
+        /// </summary>
+        public static string ConsoleXIsNotConfiguredMessage {
+            get {
+                return ResourceManager.GetString("ConsoleXIsNotConfiguredMessage", resourceCulture);
             }
         }
         
@@ -3351,6 +3396,42 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Delete console.
+        /// </summary>
+        public static string DeleteConsole {
+            get {
+                return ResourceManager.GetString("DeleteConsole", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The selected console will be deleted permanently..
+        /// </summary>
+        public static string DeleteConsoleMessage {
+            get {
+                return ResourceManager.GetString("DeleteConsoleMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete consoles.
+        /// </summary>
+        public static string DeleteConsoles {
+            get {
+                return ResourceManager.GetString("DeleteConsoles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The selected consoles will be deleted permanently..
+        /// </summary>
+        public static string DeleteConsolesMessage {
+            get {
+                return ResourceManager.GetString("DeleteConsolesMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Delete custom command.
         /// </summary>
         public static string DeleteCustomCommand {
@@ -3735,6 +3816,15 @@ namespace NETworkManager.Localization.Resources {
         public static string Details {
             get {
                 return ResourceManager.GetString("Details", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Detect.
+        /// </summary>
+        public static string DetectConsoles {
+            get {
+                return ResourceManager.GetString("DetectConsoles", resourceCulture);
             }
         }
         
@@ -4169,6 +4259,15 @@ namespace NETworkManager.Localization.Resources {
         public static string DynamicTarget {
             get {
                 return ResourceManager.GetString("DynamicTarget", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit console.
+        /// </summary>
+        public static string EditConsole {
+            get {
+                return ResourceManager.GetString("EditConsole", resourceCulture);
             }
         }
         
@@ -6302,6 +6401,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Adds the installed consoles (PowerShell, Windows PowerShell, Command Prompt, WSL) that are missing in the list..
+        /// </summary>
+        public static string HelpMessage_DetectConsoles {
+            get {
+                return ResourceManager.GetString("HelpMessage_DetectConsoles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Only when the lookup is repeated automatically (&quot;Query every&quot;): one notification per lookup with the changes since the previous lookup (new or gone records, e.g. a changed DNS record that was propagated)..
         /// </summary>
         public static string HelpMessage_DNSLookupChangesNotification {
@@ -6583,6 +6691,15 @@ namespace NETworkManager.Localization.Resources {
         public static string HelpMessage_PortScannerMaxThreads {
             get {
                 return ResourceManager.GetString("HelpMessage_PortScannerMaxThreads", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only used for PowerShell and Windows PowerShell. The arguments of other consoles are set in the list..
+        /// </summary>
+        public static string HelpMessage_PowerShellSettings {
+            get {
+                return ResourceManager.GetString("HelpMessage_PowerShellSettings", resourceCulture);
             }
         }
         
@@ -9822,6 +9939,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to All installed consoles are already in the list..
+        /// </summary>
+        public static string NoMissingConsolesFound {
+            get {
+                return ResourceManager.GetString("NoMissingConsolesFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No open connections.
         /// </summary>
         public static string NoOpenConnections {
@@ -9900,6 +10026,15 @@ namespace NETworkManager.Localization.Resources {
         public static string NotChanged {
             get {
                 return ResourceManager.GetString("NotChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to (not configured).
+        /// </summary>
+        public static string NotConfigured {
+            get {
+                return ResourceManager.GetString("NotConfigured", resourceCulture);
             }
         }
         
@@ -10937,6 +11072,15 @@ namespace NETworkManager.Localization.Resources {
         public static string Position {
             get {
                 return ResourceManager.GetString("Position", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PowerShell.
+        /// </summary>
+        public static string PowerShell {
+            get {
+                return ResourceManager.GetString("PowerShell", resourceCulture);
             }
         }
         

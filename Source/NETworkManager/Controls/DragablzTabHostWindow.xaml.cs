@@ -50,7 +50,7 @@ public sealed partial class DragablzTabHostWindow : INotifyPropertyChanged
         /* Don't continue if
            - Header ContextMenu is opened
         */
-        if (HeaderContextMenuIsOpen)
+        if (HeaderContextMenuIsOpen || ConfigurationManager.Current.IsTerminalTabContextMenuOpen)
             return;
 
         // Return if the application is not an embedded window
@@ -132,36 +132,6 @@ public sealed partial class DragablzTabHostWindow : INotifyPropertyChanged
     {
         ((IDragablzTabItem)((DragablzTabItem)args.DragablzItem.Content).View).CloseTab();
     }
-
-    #region Terminal commands
-
-    private bool Terminal_IsConnected_CanExecute(object view)
-    {
-        if (view is TerminalControl control)
-            return control.IsConnected;
-
-        return false;
-    }
-
-    public ICommand Terminal_ReconnectCommand => new RelayCommand(Terminal_ReconnectAction);
-
-    private void Terminal_ReconnectAction(object view)
-    {
-        if (view is TerminalControl control)
-            if (control.ReconnectCommand.CanExecute(null))
-                control.ReconnectCommand.Execute(null);
-    }
-
-    public ICommand Terminal_ResizeWindowCommand =>
-        new RelayCommand(Terminal_ResizeWindowAction, Terminal_IsConnected_CanExecute);
-
-    private void Terminal_ResizeWindowAction(object view)
-    {
-        if (view is TerminalControl control)
-            control.ResizeEmbeddedWindow();
-    }
-
-    #endregion
 
     #region PuTTY commands
 
