@@ -312,6 +312,8 @@ Additional command line arguments to pass to the console when it is started.
 
 `{{Host}}` can be used to insert the profile's host.
 
+Only used for the console of the group. If no [console](#console-2) is selected in the group, it is only used for PowerShell and Windows PowerShell. To start e.g. a specific WSL distribution, also select WSL as console.
+
 :::
 
 ### Execution policy
