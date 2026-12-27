@@ -224,15 +224,11 @@ const config = {
             to: "/docs/changelog/2026-12-18-0",
           },
           // Redirect pre-versions to the corresponding new versions
-          /*
           {
-            from: [
-              "/docs/changelog/202x-xx-xx-0",          
-            ],
+            from: ["/docs/changelog/2026-12-27-0"],
             to: "/docs/changelog/next-release",
           },
-          */
-         {
+          {
             from: [
               "/docs/changelog/2026-11-22-0",
               "/docs/changelog/2026-12-13-0",
