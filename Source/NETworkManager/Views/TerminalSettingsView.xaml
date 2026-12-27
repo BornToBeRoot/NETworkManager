@@ -5,7 +5,6 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
-             xmlns:terminal="clr-namespace:NETworkManager.Models.Terminal;assembly=NETworkManager.Core"
              xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
@@ -88,9 +87,10 @@
                     </MenuItem>
                 </ContextMenu>
             </DataGrid.Resources>
+            <!-- Not "(terminal:ConsoleInfo.Name)": this syntax throws for a class with INotifyPropertyChanged -->
             <DataGrid.Columns>
                 <DataGridTextColumn Header="{x:Static localization:Strings.Name}"
-                                    Binding="{Binding (terminal:ConsoleInfo.Name)}"
+                                    Binding="{Binding Name}"
                                     SortMemberPath="Name"
                                     MinWidth="150" Width="Auto" />
                 <DataGridTemplateColumn Header="{x:Static localization:Strings.Default}" SortMemberPath="IsDefault"
@@ -108,11 +108,11 @@
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
                 <DataGridTextColumn Header="{x:Static localization:Strings.Arguments}"
-                                    Binding="{Binding (terminal:ConsoleInfo.Arguments)}"
+                                    Binding="{Binding Arguments}"
                                     SortMemberPath="Arguments"
                                     MinWidth="100" Width="Auto" />
                 <DataGridTextColumn Header="{x:Static localization:Strings.FilePath}"
-                                    Binding="{Binding (terminal:ConsoleInfo.FilePath)}"
+                                    Binding="{Binding FilePath}"
                                     SortMemberPath="FilePath"
                                     MinWidth="200" />
             </DataGrid.Columns>
