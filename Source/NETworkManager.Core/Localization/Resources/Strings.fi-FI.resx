@@ -1727,15 +1727,6 @@ Tämä ei vaikuta profiilitiedostoihin!</value>
   <data name="MaxWindowsThreads" xml:space="preserve">
     <value>Samanaikaisten Windows-isäntätietosäikeiden enimmäismäärä</value>
   </data>
-  <data name="PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
-  <data name="ConfigureThePathToPowerShellInTheSettingsDots" xml:space="preserve">
-    <value>Määritä PowerShellin polku asetuksissa...</value>
-  </data>
-  <data name="PowerShellProcessHasEnded" xml:space="preserve">
-    <value>PowerShell-prosessi on päättynyt!</value>
-  </data>
   <data name="ExecutionPolicy" xml:space="preserve">
     <value>Suorituskäytäntö</value>
   </data>
@@ -2312,9 +2303,6 @@ Jos ping ja julkisen IP-osoitteen tarkistus ovat poissa käytöstä, käytetää
   <data name="ApplicationName_PortScanner" xml:space="preserve">
     <value>Porttiskanneri</value>
   </data>
-  <data name="ApplicationName_PowerShell" xml:space="preserve">
-    <value>PowerShell</value>
-  </data>
   <data name="ApplicationName_PuTTY" xml:space="preserve">
     <value>PuTTY</value>
   </data>
@@ -2803,21 +2791,6 @@ Ota profiilitiedoston salaus käyttöön kohdassa Asetukset &gt; Profiilit, jott
   <data name="Command" xml:space="preserve">
     <value>Komento</value>
   </data>
-  <data name="ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Käytä teemaa PowerShell-konsolissa</value>
-  </data>
-  <data name="PowerShellConsoleColorCanBeChangedUnderSettingsGeneralApperance" xml:space="preserve">
-    <value>PowerShell-konsolin värin voi vaihtaa sovelluksen teemaan kohdassa Asetukset &gt; Yleiset &gt; Ulkoasu</value>
-  </data>
-  <data name="HelpMessage_ApplyThemeToPowerShellConsole" xml:space="preserve">
-    <value>Jos otat tämän asetuksen käyttöön, rekisterin kohdassa HKCU:\Console olevat PowerShell-konsolin oletusasetukset korvataan, jotta PowerShell-konsoli-ikkuna vastaa sovelluksen teemaa. Tämä on järjestelmänlaajuinen asetus, joka voi vaikuttaa tavallisen PowerShell-ikkunan ulkoasuun.
-
-Vain PowerShell-asetuksissa määritettyjä PowerShell-konsoleita muutetaan. Sekä Windows PowerShell että PWSH (PowerShell 7 ja uudemmat) ovat tuettuja.
-
-Lisätietoja saat napsauttamalla oikeassa yläkulmassa olevaa ohje- / dokumentaatiopainiketta (pienennä-painikkeen vasemmalla puolella) tai siirtymällä osoitteeseen https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance. Siellä on dokumentoitu arvot, joita muutetaan.
-
-Jos asetus poistetaan jälleen käytöstä, arvoja ei enää muuteta. Alkuperäisiä arvoja EI kuitenkaan palauteta.</value>
-  </data>
   <data name="InputCannotEndWithSemicolon" xml:space="preserve">
     <value>Syöte ei voi päättyä merkkiin ";"!</value>
   </data>
@@ -2883,9 +2856,6 @@ Jos asetus poistetaan jälleen käytöstä, arvoja ei enää muuteta. Alkuperäi
   </data>
   <data name="ResolveIPAddressForThisHost" xml:space="preserve">
     <value>Selvitä tämän isännän IP-osoite (IPv4 on ensisijainen)</value>
-  </data>
-  <data name="NoValidPowerShellPath" xml:space="preserve">
-    <value>Kelvollisen PowerShell-polun on päätyttävä tiedostonimeen "pwsh.exe" tai "powershell.exe"!</value>
   </data>
   <data name="NoValidPuTTYPath" xml:space="preserve">
     <value>Kelvollisen PuTTY-polun on päätyttävä tiedostonimeen "PuTTY.exe"!</value>
@@ -5895,41 +5865,119 @@ Tarkista, että tiedosto ja sen kansio ovat käytettävissä (esim. ei avattuna 
     <value>Magic packet lähetetty osoitteeseen {0} ({1}).</value>
   </data>
   <data name="EnterValidScreenSize" xml:space="preserve">
-    <value>Enter a valid size (200 - 8192)!</value>
+    <value>Anna kelvollinen koko (200 - 8192)!</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_UnknownX" xml:space="preserve">
-    <value>Unknown disconnect reason (code {0}).</value>
+    <value>Tuntematon yhteyden katkeamisen syy (koodi {0}).</value>
   </data>
   <data name="NoOpenConnections" xml:space="preserve">
-    <value>No open connections</value>
+    <value>Ei avoimia yhteyksiä</value>
   </data>
   <data name="ConnectAsDots" xml:space="preserve">
-    <value>Connect as...</value>
+    <value>Yhdistä käyttäjänä...</value>
   </data>
   <data name="HelpMessage_RemoteDesktopAdjustScreenAutomatically" xml:space="preserve">
-    <value>The screen size of the session follows the size of the view, e.g. when the window is resized.
+    <value>Istunnon näytön koko seuraa näkymän kokoa, esim. kun ikkunan kokoa muutetaan.
 
-With "Use the current view size as the screen size", the size is only set when connecting.</value>
+Kun "Käytä nykyistä näkymän kokoa näytön kokona" on käytössä, koko määritetään vain yhdistettäessä.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_NLARequired" xml:space="preserve">
-    <value>The remote computer requires Network Level Authentication (NLA). Enable "Credential Security Support Provider" (CredSSP) in the profile, group or settings.</value>
+    <value>Etätietokone edellyttää Network Level Authentication (NLA) -todennusta. Ota "Credential Security Support Provider" (CredSSP) käyttöön profiilissa, ryhmässä tai asetuksissa.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ConnectionDenied" xml:space="preserve">
-    <value>The server denied the connection.</value>
+    <value>Palvelin hylkäsi yhteyden.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_IdleTimeout" xml:space="preserve">
-    <value>The session was ended because the idle time limit was reached.</value>
+    <value>Istunto päätettiin, koska käyttämättömyyden aikaraja saavutettiin.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_InsufficientPrivileges" xml:space="preserve">
-    <value>The user is not allowed to log on through Remote Desktop.</value>
+    <value>Käyttäjällä ei ole oikeutta kirjautua sisään Etätyöpöydän kautta.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LicenseErrorX" xml:space="preserve">
-    <value>The connection was refused because of a problem with the Remote Desktop licenses (code {0}).</value>
+    <value>Yhteys hylättiin Etätyöpöydän käyttöoikeuksien ongelman vuoksi (koodi {0}).</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_LogonTimeout" xml:space="preserve">
-    <value>The session was ended because the logon time limit was reached.</value>
+    <value>Istunto päätettiin, koska sisäänkirjautumisen aikaraja saavutettiin.</value>
   </data>
   <data name="RemoteDesktopDisconnectReason_ReplacedByOtherConnection" xml:space="preserve">
-    <value>The session was taken over by another connection.</value>
+    <value>Toinen yhteys otti istunnon haltuunsa.</value>
+  </data>
+  <data name="Terminal" xml:space="preserve">
+    <value>Pääte</value>
+  </data>
+  <data name="ApplicationName_Terminal" xml:space="preserve">
+    <value>Pääte</value>
+  </data>
+  <data name="AddConsoleInTheSettingsDots" xml:space="preserve">
+    <value>Konsolia ei löytynyt. Lisää konsoli asetuksissa...</value>
+  </data>
+  <data name="ConsoleProcessHasEnded" xml:space="preserve">
+    <value>Konsoliprosessi on päättynyt!</value>
+  </data>
+  <data name="ApplyThemeToConsoles" xml:space="preserve">
+    <value>Käytä teemaa konsoleissa</value>
+  </data>
+  <data name="ConsoleColorCanBeChangedUnderSettingsAppearance" xml:space="preserve">
+    <value>Konsolien värit voi vaihtaa sovelluksen teemaan kohdassa Asetukset &gt; Ulkoasu</value>
+  </data>
+  <data name="HelpMessage_ApplyThemeToConsoles" xml:space="preserve">
+    <value>Jos otat tämän asetuksen käyttöön, rekisterin kohdassa HKCU:\Console olevat konsolien (esim. PowerShell, Command Prompt, WSL) oletusasetukset korvataan, jotta ne vastaavat sovelluksen teemaa. Tämä on järjestelmänlaajuinen asetus, joka voi vaikuttaa tavallisten konsoli-ikkunoiden ulkoasuun.
+
+Vain Pääte-asetuksissa määritettyjä konsoleita muutetaan.
+
+Lisätietoja saat napsauttamalla oikeassa yläkulmassa olevaa ohje- / dokumentaatiopainiketta (pienennä-painikkeen vasemmalla puolella) tai siirtymällä osoitteeseen https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance. Siellä on dokumentoitu arvot, joita muutetaan.
+
+Jos asetus poistetaan jälleen käytöstä, arvoja ei enää muuteta. Alkuperäisiä arvoja EI kuitenkaan palauteta.</value>
+  </data>
+  <data name="NoValidConsolePath" xml:space="preserve">
+    <value>Polun on päätyttävä tiedostonimeen "pwsh.exe", "powershell.exe", "wsl.exe" tai "cmd.exe"!</value>
+  </data>
+  <data name="PowerShell" xml:space="preserve">
+    <value>PowerShell</value>
+  </data>
+  <data name="ConsoleWindowNotFoundMessage" xml:space="preserve">
+    <value>Konsolin ikkunaa ei löytynyt. Tarkista, käynnistyykö konsoli sovelluksen ulkopuolella.</value>
+  </data>
+  <data name="ConsoleXIsNotConfiguredMessage" xml:space="preserve">
+    <value>Konsolia "{0}" ei ole määritetty. Lisää se asetuksissa tai valitse toinen profiilissa tai ryhmässä.</value>
+  </data>
+  <data name="Console" xml:space="preserve">
+    <value>Konsoli</value>
+  </data>
+  <data name="Consoles" xml:space="preserve">
+    <value>Konsolit</value>
+  </data>
+  <data name="NotConfigured" xml:space="preserve">
+    <value>(ei määritetty)</value>
+  </data>
+  <data name="AddConsole" xml:space="preserve">
+    <value>Lisää konsoli</value>
+  </data>
+  <data name="EditConsole" xml:space="preserve">
+    <value>Muokkaa konsolia</value>
+  </data>
+  <data name="DeleteConsole" xml:space="preserve">
+    <value>Poista konsoli</value>
+  </data>
+  <data name="DeleteConsoles" xml:space="preserve">
+    <value>Poista konsolit</value>
+  </data>
+  <data name="DeleteConsoleMessage" xml:space="preserve">
+    <value>Valittu konsoli poistetaan pysyvästi.</value>
+  </data>
+  <data name="DeleteConsolesMessage" xml:space="preserve">
+    <value>Valitut konsolit poistetaan pysyvästi.</value>
+  </data>
+  <data name="DetectConsoles" xml:space="preserve">
+    <value>Tunnista</value>
+  </data>
+  <data name="HelpMessage_DetectConsoles" xml:space="preserve">
+    <value>Lisää asennetut konsolit (PowerShell, Windows PowerShell, Command Prompt, WSL), jotka puuttuvat luettelosta.</value>
+  </data>
+  <data name="HelpMessage_PowerShellSettings" xml:space="preserve">
+    <value>Käytetään vain PowerShellille ja Windows PowerShellille. Muiden konsolien argumentit määritetään luettelossa.</value>
+  </data>
+  <data name="NoMissingConsolesFound" xml:space="preserve">
+    <value>Kaikki asennetut konsolit ovat jo luettelossa.</value>
   </data>
 </root>
