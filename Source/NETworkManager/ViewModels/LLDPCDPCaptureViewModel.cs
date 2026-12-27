@@ -38,6 +38,11 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     private static readonly TimeSpan AdditionalDuration = TimeSpan.FromSeconds(2);
 
     /// <summary>
+    /// Number of neighbors up to which the details are shown right away.
+    /// </summary>
+    private const int MaxExpandedResults = 3;
+
+    /// <summary>
     /// Stops the running capture.
     /// </summary>
     private CancellationTokenSource _cancellationTokenSource;
@@ -607,14 +612,13 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Shows the neighbors. The details of a single one are shown right away.
+    /// Shows the neighbors. The details are shown right away if there are only a few.
     /// </summary>
     private void ShowResults(IReadOnlyList<LLDPCDPPackageInfo> results)
     {
-        if (results.Count == 1)
-            results[0].IsExpanded = true;
-
         Results.ReplaceAll(results);
+
+        SetIsExpanded(results.Count <= MaxExpandedResults);
 
         IsNoPackageReceived = results.Count == 0;
     }

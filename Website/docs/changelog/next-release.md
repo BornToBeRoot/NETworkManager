@@ -84,7 +84,7 @@ Release date: **xx.xx.2026**
 
 **LLDP / CDP Capture**
 
-- New design of the result: all neighbors are shown in a list, e.g. with several network adapters or a VoIP phone in front of the switch. **Expand all**, **Collapse all** and **Export...** are available in the actions menu (⋮) above the list.
+- New design of the result: all neighbors are shown in a list, e.g. with several network adapters or if a switch sends LLDP and CDP. **Expand all**, **Collapse all** and **Export...** are available in the actions menu (⋮) above the list.
 - **Open in** opens the IP address of a device in another tool, and **Copy** works for several neighbors.
 - A running capture can be stopped (`Esc`), the information received so far is shown. See [Capture](../application/lldp-cdp-capture.md#capture).
 - Before a capture session of another program is removed, you are asked.

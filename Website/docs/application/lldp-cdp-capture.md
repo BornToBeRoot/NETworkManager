@@ -32,7 +32,7 @@ All connected wired network adapters are used, Wi-Fi is not supported. Windows a
 
 ### Result
 
-Every neighbor (e.g. a switch, router or VoIP phone) is one row, separately for each network adapter and protocol. The arrow shows the details, such as the description, model, chassis ID and local interface. If there is only one neighbor, its details are shown right away.
+Usually this is one row: the switch the computer is connected to. There are several rows with several network adapters, or if a switch sends LLDP and CDP. The arrow shows the details, such as the description, model, chassis ID and local interface. With up to three rows, the details are shown right away.
 
 ### Toolbar
 
