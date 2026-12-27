@@ -298,8 +298,8 @@ public partial class TerminalControl : UserControlBase, IDragablzTabItem, IEmbed
             // depend on the console.
             var profile = ProfileManager.GetCurrentProfile(_profile);
 
-            // Not if the group was deleted or another profile file is loaded
-            if (profile != null && ProfileManager.FindGroup(profile) != null)
+            // Not if the profile was deleted or another profile file is loaded (it can have a group with the same name)
+            if (profile != null && ProfileManager.FindGroup(profile)?.Profiles.Contains(profile) == true)
                 _sessionInfo = TerminalProfile.CreateSessionInfo(profile);
         }
 

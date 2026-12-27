@@ -125,12 +125,19 @@ public class ConsoleManagerTests
 
         Assert.Same(edited, ConsoleManager.GetCurrent(consoles, wsl));
 
-        // Deleted, or changed to PowerShell
+        // Deleted, or changed to another program
         consoles.RemoveAt(3);
         Assert.Same(wsl, ConsoleManager.GetCurrent(consoles, wsl));
 
-        consoles.Add(new ConsoleInfo(wsl.Id, "WSL", @"C:\pwsh.exe"));
-        Assert.Same(wsl, ConsoleManager.GetCurrent(consoles, wsl));
+        foreach (var filePath in new[] { @"C:\pwsh.exe", @"C:\cmd.exe" })
+        {
+            var other = new ConsoleInfo(wsl.Id, "WSL", filePath);
+            Assert.Same(wsl, ConsoleManager.GetCurrent([other], wsl));
+        }
+
+        // PowerShell and Windows PowerShell have the same arguments
+        var windowsPowerShell = new ConsoleInfo(consoles[0].Id, "PowerShell", @"C:\powershell.exe");
+        Assert.Same(windowsPowerShell, ConsoleManager.GetCurrent([windowsPowerShell], consoles[0]));
     }
 
     [Fact]

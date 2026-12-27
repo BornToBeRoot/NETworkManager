@@ -242,12 +242,23 @@ public static class ConsoleManager
     ///     Gets the current version of a console: it is replaced by a new object with the same ID when it is edited.
     /// </summary>
     /// <returns>
-    ///     Current console. The console itself if it was deleted, or changed from or to PowerShell (the arguments of the
-    ///     session don't fit anymore).
+    ///     Current console. The console itself if it was deleted, or changed to another program, e.g. from Command Prompt
+    ///     to WSL (the arguments of the session don't fit anymore).
     /// </returns>
     public static ConsoleInfo GetCurrent(IReadOnlyCollection<ConsoleInfo> consoles, ConsoleInfo console)
     {
-        return consoles.FirstOrDefault(x => x.Id == console.Id && x.IsPowerShell == console.IsPowerShell) ?? console;
+        return consoles.FirstOrDefault(x => x.Id == console.Id && IsSameProgram(x.FilePath, console.FilePath)) ?? console;
+    }
+
+    /// <summary>
+    ///     Checks if both paths are the same program (by the file name). PowerShell and Windows PowerShell have the same
+    ///     arguments.
+    /// </summary>
+    private static bool IsSameProgram(string filePath, string otherFilePath)
+    {
+        return (IsPowerShell(filePath) && IsPowerShell(otherFilePath)) ||
+               (HasFileName(filePath, CommandPromptFileName) && HasFileName(otherFilePath, CommandPromptFileName)) ||
+               (HasFileName(filePath, WslFileName) && HasFileName(otherFilePath, WslFileName));
     }
 
     /// <summary>
