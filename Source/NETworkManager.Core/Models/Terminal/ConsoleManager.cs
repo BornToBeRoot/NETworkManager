@@ -139,16 +139,11 @@ public static class ConsoleManager
     /// </summary>
     /// <param name="detectedConsoles">Installed consoles.</param>
     /// <param name="previousFilePath">Path that was used before, <c>null</c> if there is none or it doesn't exist.</param>
-    /// <param name="storeAlias">Alias of PowerShell 7 of the Microsoft Store, <c>null</c> if there is none.</param>
     /// <returns>Consoles with one default: the previous one, PowerShell or the first.</returns>
     public static List<ConsoleInfo> CreateInitialList(IEnumerable<ConsoleInfo> detectedConsoles,
-        string previousFilePath = null, string storeAlias = null)
+        string previousFilePath = null)
     {
         List<ConsoleInfo> consoles = [.. detectedConsoles];
-
-        // The real path contains the version, it is gone after every update of the Microsoft Store
-        if (storeAlias != null && IsStorePowerShell(previousFilePath))
-            previousFilePath = storeAlias;
 
         ConsoleInfo defaultConsole = null;
 
@@ -169,6 +164,19 @@ public static class ConsoleManager
         SetDefault(consoles, defaultConsole);
 
         return consoles;
+    }
+
+    /// <summary>
+    ///     Replaces the real path of PowerShell 7 of the Microsoft Store by its alias: the real path contains the version,
+    ///     it is gone after every update.
+    /// </summary>
+    /// <param name="filePath">Path of PowerShell, can be gone already.</param>
+    /// <param name="storeAlias">Alias, <c>null</c> if there is none.</param>
+    /// <returns>Alias, or the path if it isn't from the Microsoft Store.</returns>
+    // TODO (2028): Remove with PowerShellRename (only for the path of an old settings file)
+    public static string ReplaceStorePath(string filePath, string storeAlias)
+    {
+        return storeAlias != null && IsStorePowerShell(filePath) ? storeAlias : filePath;
     }
 
     /// <summary>

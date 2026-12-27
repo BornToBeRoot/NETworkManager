@@ -285,22 +285,21 @@ public partial class TerminalControl : UserControlBase, IDragablzTabItem, IEmbed
     /// </summary>
     private void UpdateConsole()
     {
-        if (_sessionInfo.Console != null)
+        var profile = ProfileManager.GetCurrentProfile(_profile);
+
+        // Not if the profile was deleted or another profile file is loaded (it can have a group with the same name)
+        if (profile != null && ProfileManager.FindGroup(profile)?.Profiles.Contains(profile) == true)
+        {
+            // Added in the settings, or another one selected in the profile or group. The other values of the session
+            // depend on the console.
+            _sessionInfo = TerminalProfile.CreateSessionInfo(profile);
+        }
+        else if (_sessionInfo.Console != null)
         {
             // Edited in the settings, e.g. another path
             _sessionInfo.Console =
                 ConsoleManager.GetCurrent(SettingsManager.Current.Terminal_Consoles, _sessionInfo.Console);
             _sessionInfo.ConsoleName = _sessionInfo.Console.Name;
-        }
-        else
-        {
-            // Added in the settings, or another one selected in the profile or group. The other values of the session
-            // depend on the console.
-            var profile = ProfileManager.GetCurrentProfile(_profile);
-
-            // Not if the profile was deleted or another profile file is loaded (it can have a group with the same name)
-            if (profile != null && ProfileManager.FindGroup(profile)?.Profiles.Contains(profile) == true)
-                _sessionInfo = TerminalProfile.CreateSessionInfo(profile);
         }
 
         OnPropertyChanged(nameof(SessionName));

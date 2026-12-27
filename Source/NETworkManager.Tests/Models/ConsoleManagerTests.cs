@@ -82,10 +82,20 @@ public class ConsoleManagerTests
     public void InitialListReplacesTheVersionedPathOfTheStore()
     {
         var consoles = ConsoleManager.CreateInitialList(ConsoleManager.Create(PwshAlias, WindowsPowerShell, Cmd, null),
-            PwshStore, PwshAlias);
+            ConsoleManager.ReplaceStorePath(PwshStore, PwshAlias));
 
         Assert.Equal(3, consoles.Count);
         Assert.Equal(PwshAlias, Assert.Single(consoles, x => x.IsDefault).FilePath);
+    }
+
+    // TODO (2028): Remove with PowerShellRename
+    [Theory]
+    [InlineData(Pwsh)]
+    [InlineData(PwshAlias)]
+    [InlineData(null)]
+    public void OnlyThePathOfTheStoreIsReplaced(string filePath)
+    {
+        Assert.Equal(filePath, ConsoleManager.ReplaceStorePath(filePath, PwshAlias));
     }
 
     // TODO (2028): Remove with PowerShellRename
@@ -94,7 +104,7 @@ public class ConsoleManagerTests
     [InlineData(null, PwshStore)]
     public void InitialListKeepsTheStoreNextToAnotherInstallation(string storeAlias, string expected)
     {
-        var consoles = ConsoleManager.CreateInitialList(All, PwshStore, storeAlias);
+        var consoles = ConsoleManager.CreateInitialList(All, ConsoleManager.ReplaceStorePath(PwshStore, storeAlias));
 
         Assert.Equal(5, consoles.Count);
         Assert.Equal(expected, Assert.Single(consoles, x => x.IsDefault).FilePath);

@@ -161,7 +161,7 @@ Execution policy of the PowerShell console when it is started.
 
 ## Profile
 
-Without the option [Console](#console-1), a profile uses the console of its group, otherwise the default console. A remote console or a command always uses PowerShell.
+Without the option [Console](#console-1), a profile uses the console of its group, otherwise the default console. If that is Command Prompt or WSL, a remote console or a command uses PowerShell instead. If the console of the group isn't configured on the computer, a message is shown.
 
 ### Remote console
 
@@ -249,6 +249,8 @@ Additional command line arguments to pass to the console when it is started.
 :::note
 
 `{{Host}}` can be used to insert the profile's host.
+
+If no [console](#console-1) is selected in the profile or group, it is only used for PowerShell and Windows PowerShell.
 
 :::
 

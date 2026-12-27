@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using NETworkManager.Models.Terminal;
 using NETworkManager.Profiles;
+using NETworkManager.Settings;
 using Xunit;
 using TerminalProfile = NETworkManager.Profiles.Application.Terminal;
 
@@ -94,16 +95,85 @@ public class TerminalSessionInfoTests
 
     [Theory]
     [MemberData(nameof(GroupCommandLines))]
-    public void TheCommandLineOfAGroupIsOnlyUsedForItsConsole(Guid? groupConsole, Guid console, bool expected)
+    public void TheOptionsOfAGroupAreOnlyUsedForItsConsole(Guid? groupConsole, Guid console, bool expected)
     {
-        Assert.Equal(expected, TerminalProfile.IsCommandLineOfGroupSupported(Group(groupConsole),
+        Assert.Equal(expected, TerminalProfile.AreOptionsOfGroupSupported(Group(groupConsole),
             ConsoleManager.Find(Consoles, console, null), Consoles));
     }
 
     [Fact]
-    public void TheCommandLineOfAGroupIsNotUsedWithoutAConsole()
+    public void TheOptionsOfAGroupAreNotUsedWithoutAConsole()
     {
-        Assert.False(TerminalProfile.IsCommandLineOfGroupSupported(Group(ConsoleManager.WslId), null, Consoles));
+        Assert.False(TerminalProfile.AreOptionsOfGroupSupported(Group(ConsoleManager.WslId), null, Consoles));
+    }
+
+    [Theory]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    public void AMissingConsoleOfTheGroupIsNotReplacedByPowerShell(bool remote, bool command)
+    {
+        Assert.Equal((null, "Ubuntu"), TerminalProfile.GetConsole(Profile(remote: remote, command: command),
+            Group(Guid.NewGuid(), "Ubuntu"), Consoles));
+    }
+
+    private static SettingsInfo Settings(Guid defaultConsole)
+    {
+        var consoles = ConsoleManager.Create(@"C:\pwsh.exe", @"C:\powershell.exe", @"C:\cmd.exe", @"C:\wsl.exe");
+        ConsoleManager.SetDefault(consoles, ConsoleManager.Find(consoles, defaultConsole, null));
+
+        return new SettingsInfo
+        {
+            Terminal_Consoles = [.. consoles],
+            Terminal_Command = "settings",
+            Terminal_AdditionalCommandLine = "-settings",
+            Terminal_ExecutionPolicy = ExecutionPolicy.RemoteSigned
+        };
+    }
+
+    public static TheoryData<Guid, Guid?, Guid?, bool, string> ProfileCommandLines => new()
+    {
+        // Default, console of the group, console of the profile, remote console
+        { ConsoleManager.PowerShellId, null, null, false, "-profile" },
+        // For PowerShell if no console is selected
+        { ConsoleManager.WslId, null, null, false, null },
+        { ConsoleManager.WslId, null, null, true, "-profile" },
+        // For the selected console
+        { ConsoleManager.PowerShellId, ConsoleManager.WslId, null, false, "-profile" },
+        { ConsoleManager.PowerShellId, null, ConsoleManager.WslId, false, "-profile" }
+    };
+
+    [Theory]
+    [MemberData(nameof(ProfileCommandLines))]
+    public void TheCommandLineOfAProfileIsOnlyUsedForItsConsole(Guid defaultConsole, Guid? groupConsole,
+        Guid? profileConsole, bool remote, string expected)
+    {
+        var profile = Profile(profileConsole, remote: remote);
+        profile.Terminal_OverrideAdditionalCommandLine = true;
+        profile.Terminal_AdditionalCommandLine = "-profile";
+
+        Assert.Equal(expected, TerminalProfile.CreateSessionInfo(profile, Group(groupConsole), Settings(defaultConsole))
+            .AdditionalCommandLine);
+    }
+
+    [Theory]
+    [InlineData(false, "group", "-group", ExecutionPolicy.Bypass)]
+    // Disabled in a group with WSL, but still saved
+    [InlineData(true, "settings", "-settings", ExecutionPolicy.RemoteSigned)]
+    public void APowerShellSessionOnlyUsesTheOptionsOfAPowerShellGroup(bool isWslGroup, string command,
+        string commandLine, ExecutionPolicy executionPolicy)
+    {
+        var group = Group(isWslGroup ? ConsoleManager.WslId : ConsoleManager.WindowsPowerShellId, command: true);
+        group.Terminal_Command = "group";
+        group.Terminal_OverrideAdditionalCommandLine = true;
+        group.Terminal_AdditionalCommandLine = "-group";
+        group.Terminal_OverrideExecutionPolicy = true;
+        group.Terminal_ExecutionPolicy = ExecutionPolicy.Bypass;
+
+        var sessionInfo = TerminalProfile.CreateSessionInfo(Profile(ConsoleManager.PowerShellId), group,
+            Settings(ConsoleManager.WslId));
+
+        Assert.Equal((command, commandLine, executionPolicy),
+            (sessionInfo.Command, sessionInfo.AdditionalCommandLine, sessionInfo.ExecutionPolicy));
     }
 
     [Fact]

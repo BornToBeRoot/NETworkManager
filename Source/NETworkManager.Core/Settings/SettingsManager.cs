@@ -985,11 +985,13 @@ public static class SettingsManager
             Log.Info("Create the list of the consoles...");
 
             // TODO (2028): Remove the old path with PowerShellRename (only the detected consoles)
+            var previousFilePath = ConsoleManager.ReplaceStorePath(Current.Terminal_ApplicationFilePath,
+                ConsoleManager.GetStoreAlias());
+
             Current.Terminal_Consoles =
             [
                 .. ConsoleManager.CreateInitialList(ConsoleManager.Detect(),
-                    File.Exists(Current.Terminal_ApplicationFilePath) ? Current.Terminal_ApplicationFilePath : null,
-                    ConsoleManager.GetStoreAlias())
+                    File.Exists(previousFilePath) ? previousFilePath : null)
             ];
         }
     }
