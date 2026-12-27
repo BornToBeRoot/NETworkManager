@@ -533,7 +533,10 @@ public static class SettingsManager
     /// <exception cref="JsonException">The content is not valid or has no valid version (treated as damaged).</exception>
     public static SettingsInfo Deserialize(string jsonString)
     {
-        var settings = JsonSerializer.Deserialize<SettingsInfo>(PowerShellRename.UpgradeJson(jsonString), JsonOptions) ??
+        // TODO (2028): Remove with PowerShellRename (files of a version up to 2026.12.18.1)
+        jsonString = PowerShellRename.UpgradeJson(jsonString);
+
+        var settings = JsonSerializer.Deserialize<SettingsInfo>(jsonString, JsonOptions) ??
                        throw new JsonException("The settings file contains no settings (null).");
 
         // Otherwise asked to reset as settings of an old version ("from version .")
@@ -981,6 +984,7 @@ public static class SettingsManager
         {
             Log.Info("Create the list of the consoles...");
 
+            // TODO (2028): Remove the old path with PowerShellRename (only the detected consoles)
             Current.Terminal_Consoles =
             [
                 .. ConsoleManager.CreateInitialList(ConsoleManager.Detect(),

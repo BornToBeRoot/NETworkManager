@@ -166,6 +166,7 @@ public static class ConsoleManager
     /// <summary>
     ///     PowerShell 7 of the Microsoft Store: ...\WindowsApps\Microsoft.PowerShell_7.x.x.x_x64__8wekyb3d8bbwe\pwsh.exe.
     /// </summary>
+    // TODO (2028): Remove with PowerShellRename (only for the path of an old settings file)
     private static bool IsStorePowerShell(string filePath)
     {
         return HasFileName(filePath, Terminal.PwshFileName) &&

@@ -54,7 +54,8 @@ public static class CommandLineManager
                              name.Equals(value, StringComparison.OrdinalIgnoreCase)) is { } applicationName)
             {
                 info.Application = Enum.Parse<ApplicationName>(applicationName);
-            } // Old name of the Terminal (e.g. in a shortcut)
+            }
+            // TODO (2028): Remove with PowerShellRename (files of a version up to 2026.12.18.1): old name of the tool, e.g. in a shortcut
             else if (param[0].Equals(ParameterApplication, StringComparison.InvariantCultureIgnoreCase) &&
                      PowerShellRename.OldApplicationName.Equals(value, StringComparison.OrdinalIgnoreCase))
             {

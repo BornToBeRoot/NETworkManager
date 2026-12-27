@@ -1079,6 +1079,7 @@ public static class ProfileManager
     /// <param name="jsonString">JSON string to deserialize.</param>
     private static void DeserializeFromJson(string jsonString)
     {
+        // TODO (2028): Remove with PowerShellRename (files of a version up to 2026.12.18.1)
         jsonString = PowerShellRename.UpgradeJson(jsonString);
 
         try
@@ -1125,6 +1126,7 @@ public static class ProfileManager
         XmlSerializer xmlSerializer = new(typeof(List<GroupInfoSerializable>));
 
         var document = XDocument.Load(stream);
+        // TODO (2028): Remove with PowerShellRename (files of a version up to 2026.12.18.1)
         PowerShellRename.UpgradeXml(document);
 
         using var reader = document.CreateReader();

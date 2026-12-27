@@ -54,6 +54,7 @@ public class ConsoleManagerTests
         Assert.Empty(ConsoleManager.CreateInitialList([]));
     }
 
+    // TODO (2028): Remove with PowerShellRename
     [Fact]
     public void InitialListKeepsThePreviousConsoleAsDefault()
     {
@@ -63,6 +64,7 @@ public class ConsoleManagerTests
         Assert.Equal(ConsoleManager.WindowsPowerShellId, Assert.Single(consoles, x => x.IsDefault).Id);
     }
 
+    // TODO (2028): Remove with PowerShellRename
     [Fact]
     public void InitialListAddsAPreviousConsoleInAnotherFolder()
     {
@@ -75,6 +77,7 @@ public class ConsoleManagerTests
         Assert.NotEqual(Guid.Empty, defaultConsole.Id);
     }
 
+    // TODO (2028): Remove with PowerShellRename
     [Fact]
     public void InitialListReplacesTheVersionedPathOfTheStore()
     {

@@ -8,6 +8,7 @@ using Xunit;
 
 namespace NETworkManager.Tests.Models;
 
+// TODO (2028): Remove with PowerShellRename
 public class PowerShellRenameTests
 {
     [Fact]

@@ -6,9 +6,14 @@ using System.Xml.Linq;
 namespace NETworkManager.Models.Terminal;
 
 /// <summary>
-///     The tool "Terminal" was named "PowerShell" up to version 2026.12.18.0: renames the old names in the content of
+///     The tool "Terminal" was named "PowerShell" up to version 2026.12.18.1: renames the old names in the content of
 ///     settings and profile files before they are read (otherwise the values are lost and the settings can't be read).
 /// </summary>
+// TODO (2028): Remove the upgrade of PowerShell to Terminal (files of a version up to 2026.12.18.1): this class, its use in
+// SettingsManager.Deserialize, ProfileManager (DeserializeFromJson, DeserializeFromXmlStream) and CommandLineManager,
+// SettingsInfo.Terminal_ApplicationFilePath, the parameter previousFilePath of ConsoleManager.CreateInitialList (with
+// IsStorePowerShell) and the tests. The Terminal settings of files that old are then lost, and a settings file with
+// PowerShell in the application list can't be read.
 public static class PowerShellRename
 {
     /// <summary>

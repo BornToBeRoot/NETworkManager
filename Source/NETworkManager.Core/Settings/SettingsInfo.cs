@@ -3758,8 +3758,9 @@ public class SettingsInfo : INotifyPropertyChanged
     } = [];
 
     /// <summary>
-    ///     Path of PowerShell up to version 2026.12.18.0, only read by the upgrade (<see cref="Terminal_Consoles" />).
+    ///     Path of PowerShell up to version 2026.12.18.1, only read by the upgrade (<see cref="Terminal_Consoles" />).
     /// </summary>
+    // TODO (2028): Remove with PowerShellRename (files of a version up to 2026.12.18.1)
     public string Terminal_ApplicationFilePath
     {
         get;
