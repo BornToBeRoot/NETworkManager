@@ -304,7 +304,7 @@
     <value>Ubuntu</value>
   </data>
   <data name="ExampleConsoleArguments" xml:space="preserve">
-    <value>-d Ubuntu ~</value>
+    <value>~ -d Ubuntu</value>
   </data>
   <data name="ExamplePowerShellPath" xml:space="preserve">
     <value>C:\Program Files\PowerShell\7\pwsh.exe</value>

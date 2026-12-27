@@ -65,7 +65,7 @@ Run a Linux distribution directly in a tab.
 
 - Console: `WSL` (default distribution)
 
-For another distribution, add a console with the path of `wsl.exe` and the arguments `-d <DISTRIBUTION> ~` in the [settings](../application/terminal.md#consoles).
+For another distribution, add a console with the path of `wsl.exe` and the arguments `~ -d <DISTRIBUTION>` in the [settings](../application/terminal.md#consoles).
 
 :::note
 

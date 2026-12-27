@@ -133,7 +133,7 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to -d Ubuntu ~.
+        ///   Looks up a localized string similar to ~ -d Ubuntu.
         /// </summary>
         public static string ExampleConsoleArguments {
             get {

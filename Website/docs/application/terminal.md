@@ -344,7 +344,7 @@ Consoles that can be used. The installed ones are added on the first start.
 | ------------- | ------------------------------------------------------------------------------------------------------------- |
 | **Name**      | Name of the console, must be unique.                                                                          |
 | **File path** | Path to `pwsh.exe`, `powershell.exe`, `cmd.exe` or `wsl.exe`. Other consoles can't be embedded.             |
-| **Arguments** | Arguments that are always passed to the console, e.g. `-d Ubuntu ~` to start a specific distribution of WSL. |
+| **Arguments** | Arguments that are always passed to the console, e.g. `~ -d Ubuntu` to start a specific distribution of WSL. |
 
 Right-click a console to set it as default, edit, configure (opens the console in its own window, e.g. to change its font) or delete it. The default console is used if no other is selected.
 
