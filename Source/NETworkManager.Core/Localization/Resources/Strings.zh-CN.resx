@@ -5894,4 +5894,42 @@ URL：http://ip-api.com/</value>
   <data name="MagicPacketSentToXMessage" xml:space="preserve">
     <value>魔术包已发送到 {0} ({1})。</value>
   </data>
+  <data name="EnterValidScreenSize" xml:space="preserve">
+    <value>Enter a valid size (200 - 8192)!</value>
+  </data>
+  <data name="RemoteDesktopDisconnectReason_UnknownX" xml:space="preserve">
+    <value>Unknown disconnect reason (code {0}).</value>
+  </data>
+  <data name="NoOpenConnections" xml:space="preserve">
+    <value>No open connections</value>
+  </data>
+  <data name="ConnectAsDots" xml:space="preserve">
+    <value>Connect as...</value>
+  </data>
+  <data name="HelpMessage_RemoteDesktopAdjustScreenAutomatically" xml:space="preserve">
+    <value>The screen size of the session follows the size of the view, e.g. when the window is resized.
+
+With "Use the current view size as the screen size", the size is only set when connecting.</value>
+  </data>
+  <data name="RemoteDesktopDisconnectReason_NLARequired" xml:space="preserve">
+    <value>The remote computer requires Network Level Authentication (NLA). Enable "Credential Security Support Provider" (CredSSP) in the profile, group or settings.</value>
+  </data>
+  <data name="RemoteDesktopDisconnectReason_ConnectionDenied" xml:space="preserve">
+    <value>The server denied the connection.</value>
+  </data>
+  <data name="RemoteDesktopDisconnectReason_IdleTimeout" xml:space="preserve">
+    <value>The session was ended because the idle time limit was reached.</value>
+  </data>
+  <data name="RemoteDesktopDisconnectReason_InsufficientPrivileges" xml:space="preserve">
+    <value>The user is not allowed to log on through Remote Desktop.</value>
+  </data>
+  <data name="RemoteDesktopDisconnectReason_LicenseErrorX" xml:space="preserve">
+    <value>The connection was refused because of a problem with the Remote Desktop licenses (code {0}).</value>
+  </data>
+  <data name="RemoteDesktopDisconnectReason_LogonTimeout" xml:space="preserve">
+    <value>The session was ended because the logon time limit was reached.</value>
+  </data>
+  <data name="RemoteDesktopDisconnectReason_ReplacedByOtherConnection" xml:space="preserve">
+    <value>The session was taken over by another connection.</value>
+  </data>
 </root>
