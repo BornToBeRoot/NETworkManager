@@ -15,7 +15,7 @@ const tools = [
   { name: "Traceroute", to: "/docs/application/traceroute" },
   { name: "DNS Lookup", to: "/docs/application/dns-lookup" },
   { name: "Remote Desktop", to: "/docs/application/remote-desktop" },
-  { name: "PowerShell", to: "/docs/application/powershell" },
+  { name: "Terminal", to: "/docs/application/terminal" },
   { name: "PuTTY", to: "/docs/application/putty", note: "Requires PuTTY" },
   { name: "TigerVNC", to: "/docs/application/tigervnc", note: "Requires TigerVNC" },
   { name: "Web Console", to: "/docs/application/web-console" },

@@ -1,5 +1,5 @@
 ---
-description: "Learn how to extend NETworkManager's PowerShell integration to run command-line applications like WSL, K9s, iPerf, and AWS SSM using profiles."
+description: "Learn how to extend NETworkManager's Terminal to run command-line applications like K9s, iPerf, and AWS SSM using profiles."
 keywords: [NETworkManager, PowerShell, command-line apps, WSL, K9s, iPerf, AWS SSM, CLI applications, local console, profiles]
 ---
 
@@ -7,7 +7,7 @@ keywords: [NETworkManager, PowerShell, command-line apps, WSL, K9s, iPerf, AWS S
 
 ### How do I run a command-line application in PowerShell?
 
-You can extend the [PowerShell](../application/powershell) integration of NETworkManager to run almost any command-line application — or PowerShell module — with your own configuration. Save the configuration as a profile (or apply it globally or to a group) to make it reusable across sessions.
+You can use the [Terminal](../application/terminal) of NETworkManager with PowerShell to run almost any command-line application — or PowerShell module — with your own configuration. Save the configuration as a profile (or apply it globally or to a group) to make it reusable across sessions.
 
 ![PowerShell with command-line applications](../img/powershell-profile-cmd-apps.png)
 
@@ -61,14 +61,11 @@ Create a separate profile for each Kubernetes cluster by passing a specific cont
 
 #### WSL (Windows Subsystem for Linux)
 
-Run a Linux distribution directly inside a PowerShell tab.
+Run a Linux distribution directly in a tab.
 
-- Remote console: `False`
-- Command: `wsl -d <DISTRIBUTION>`
+- Console: `WSL` (default distribution)
 
-```powershell
-wsl -d <DISTRIBUTION>
-```
+For another distribution, add a console with the path of `wsl.exe` and the arguments `-d <DISTRIBUTION> ~` in the [settings](../application/terminal.md#consoles).
 
 :::note
 

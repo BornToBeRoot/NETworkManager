@@ -27,7 +27,7 @@ body:
         - Traceroute
         - DNS Lookup
         - Remote Desktop
-        - PowerShell
+        - Terminal (PowerShell)
         - PuTTY
         - TigerVNC
         - Web Console

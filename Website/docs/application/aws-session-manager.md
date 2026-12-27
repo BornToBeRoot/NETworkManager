@@ -12,7 +12,7 @@ This feature has been removed! NETworkManager **2025.10.18.0** will be the last 
 
 The [AWS Session Manager Plugin](https://github.com/aws/session-manager-plugin) is not actively maintained and contains several bugs (e.g. German / Spain keyboard layout issues). The current code base was also difficult to maintain and extend, and I currently have no test environment.
 
-You can still use AWS Session Manager within NETworkManager with the [PowerShell](./powershell.md) feature by using the `aws ssm start-session --target <instance-id>` command.
+You can still use AWS Session Manager within NETworkManager with the [Terminal](./terminal.md) feature by using the `aws ssm start-session --target <instance-id>` command.
 
 :::
 

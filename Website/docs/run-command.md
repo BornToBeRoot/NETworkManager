@@ -37,7 +37,8 @@ The input is validated like the input field of the feature (e.g. a valid host or
 | [`traceroute`](./application/traceroute.md#run-command)              | `trace`, `tracert` | `<host> [trace\|continuous]`        | `trace borntoberoot.net`, `trace 1.1.1.1 continuous` |
 | [`dnslookup`](./application/dns-lookup.md#run-command)               | `dns`, `nslookup`  | `<hosts> [server] [type]`           | `dns borntoberoot.net 1.1.1.1 aaaa`      |
 | [`remotedesktop`](./application/remote-desktop.md#run-command)       | `rdp`, `mstsc`     | `<host[:port]>`                     | `rdp server-01`                          |
-| [`powershell`](./application/powershell.md#run-command)              | `ps`, `pwsh`       | `<host>`                            | `ps server-01`                           |
+| [`terminal`](./application/terminal.md#run-command)                  |                    | `<console>`                         | `terminal wsl`                           |
+| [`powershell`](./application/terminal.md#run-command)                | `ps`, `pwsh`       | `<host> [console]`                  | `ps server-01`                           |
 | [`putty`](./application/putty.md#run-command)                        | `ssh`              | `<host>`                            | `ssh server-01`                          |
 | [`tigervnc`](./application/tigervnc.md#run-command)                  | `vnc`              | `<host>`                            | `vnc server-01`                          |
 | [`webconsole`](./application/web-console.md#run-command)             | `web`              | `<url>`                             | `web https://borntoberoot.net`           |

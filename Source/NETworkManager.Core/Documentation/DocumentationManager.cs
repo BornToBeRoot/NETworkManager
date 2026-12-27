@@ -49,7 +49,7 @@ public static class DocumentationManager
             @"docs/application/remote-desktop"),
 
         new DocumentationInfo(DocumentationIdentifier.ApplicationTerminal,
-            @"docs/application/powershell"),
+            @"docs/application/terminal"),
 
         new DocumentationInfo(DocumentationIdentifier.ApplicationPutty,
             @"docs/application/putty"),

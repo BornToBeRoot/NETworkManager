@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
@@ -183,6 +184,14 @@ public class TerminalSettingsViewModel : ViewModelBase
         _ = EditConsole();
     }
 
+    public ICommand ConfigureConsoleCommand =>
+        new RelayCommand(_ => ConfigureConsoleAction(), SingleConsole_CanExecute);
+
+    private void ConfigureConsoleAction()
+    {
+        _ = ConfigureConsole();
+    }
+
     public ICommand SetDefaultConsoleCommand =>
         new RelayCommand(_ => SetDefaultConsoleAction(), SingleConsole_CanExecute);
 
@@ -263,6 +272,22 @@ public class TerminalSettingsViewModel : ViewModelBase
         }, _ => childWindow.IsOpen = false, console);
 
         return Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
+    }
+
+    /// <summary>
+    /// Starts the console in its own window, to change its properties (e.g. the font).
+    /// </summary>
+    private async Task ConfigureConsole()
+    {
+        try
+        {
+            Process.Start(ConsoleManager.GetFilePath(SelectedConsole))?.Dispose();
+        }
+        catch (Exception ex)
+        {
+            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error, ex.Message,
+                ChildWindowIcon.Error);
+        }
     }
 
     /// <summary>

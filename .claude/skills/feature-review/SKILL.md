@@ -50,7 +50,7 @@ instead of guessing.
 
 Choose 2–3 features that are closest in shape (e.g. IP Scanner ↔ Port Scanner ↔ Ping Monitor for scanners;
 Hosts File Editor ↔ Firewall ↔ Neighbor Table for "edit system state with admin rights"; Remote Desktop ↔
-PuTTY ↔ PowerShell for tabbed remote connections). Consistency findings come from comparing against
+PuTTY ↔ Terminal for tabbed remote connections). Consistency findings come from comparing against
 these, not from personal taste. When the features differ, decide which one is the better pattern and
 say which one should be aligned — sometimes it's the reviewed feature that is right.
 

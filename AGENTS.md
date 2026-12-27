@@ -1,7 +1,7 @@
 # NETworkManager - Repository Guide for AI Agents
 
 **NETworkManager** is a network management and troubleshooting application for Windows (C#, .NET 10, WPF with
-`MahApps.Metro`): remote access (Remote Desktop, PuTTY, PowerShell, TigerVNC, Web Console), scanners (IP Scanner, Port
+`MahApps.Metro`): remote access (Remote Desktop, PuTTY, Terminal, TigerVNC, Web Console), scanners (IP Scanner, Port
 Scanner, WiFi), diagnostics (Ping Monitor, Traceroute, DNS Lookup, ...) and system tools (Firewall, Hosts File Editor,
 ...), with profiles for hosts and groups.
 
@@ -183,7 +183,7 @@ transitions when switching tools; check `AppearanceManager.AnimationsEnabled` wh
 `ChildWindowAnimation`, `SelectionIndicatorAnimation`, `ExpanderAnimation`, `SmoothProgress`, notification slide-in, tab
 reorder slide (Dragablz `StackOrganiser`, `Canvas.Left`, switch set in `App.xaml.cs`). Short color / opacity fades
 (hover layers, tooltip, overlay) are always shown. The accent glow is only in the window frame. Native windows (Remote
-Desktop, PuTTY, PowerShell, TigerVNC, WebView2) can't be animated, clipped or put in per-pixel transparent windows
+Desktop, PuTTY, Terminal, TigerVNC, WebView2) can't be animated, clipped or put in per-pixel transparent windows
 (`AllowsTransparency`); the whole window can be transparent (`WindowTransparencyHelper`, uniform alpha).
 
 ## Architecture
@@ -217,8 +217,12 @@ Desktop, PuTTY, PowerShell, TigerVNC, WebView2) can't be animated, clipped or pu
   of their file version (`REINSTALLMODE=amus`, otherwise a library with a lower file version is missing afterwards). The
   installation folder is found by the component GUID of `NETworkManager.exe` - never change it. `DESKTOPSHORTCUT=0` is saved in
   `HKLM\SOFTWARE\NETworkManager`.
-- **Embedded tools**: Remote Desktop (`AxMSTSCLib`, `WindowsFormsHost`), PuTTY, PowerShell and TigerVNC (process
+- **Embedded tools**: Remote Desktop (`AxMSTSCLib`, `WindowsFormsHost`), PuTTY, Terminal and TigerVNC (process
   window embedding with `WindowsFormsHost`), Web Console (WebView2).
+- **Terminal** (named PowerShell up to 2026.12.18.1, old files are upgraded by `PowerShellRename`): the consoles of the
+  settings (`Terminal_Consoles`, `ConsoleManager`; only `pwsh`, `powershell`, `cmd` and `wsl`, others can't be embedded).
+  Detected consoles have fixed IDs - never change them. Remote console, command and execution policy only exist for
+  PowerShell; a console that isn't configured shows a message, never another console.
 - **Dashboard**: widgets `<Name>WidgetView` + `<Name>WidgetViewModel` in `Views/DashboardView.xaml(.cs)`. Privacy:
   anything that sends the IP address to a web service or runs continuously is opt-in. Rules for showing / checking,
   sizes and layout and adding a widget: `.claude/skills/feature-review/references/dashboard.md`.
