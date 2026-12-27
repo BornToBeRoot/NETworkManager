@@ -56,9 +56,13 @@ public static class ConsoleManager
 
     private static bool HasFileName(string filePath, string fileName)
     {
+        return string.Equals(GetFileName(filePath), fileName, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static string GetFileName(string filePath)
+    {
         // Not Path.GetFileName: it depends on the platform (unit tests)
-        return filePath != null && filePath[(filePath.LastIndexOfAny(['\\', '/']) + 1)..].Trim()
-            .Equals(fileName, StringComparison.OrdinalIgnoreCase);
+        return filePath?[(filePath.LastIndexOfAny(['\\', '/']) + 1)..].Trim();
     }
 
     /// <summary>
@@ -135,19 +139,23 @@ public static class ConsoleManager
     /// </summary>
     /// <param name="detectedConsoles">Installed consoles.</param>
     /// <param name="previousFilePath">Path that was used before, <c>null</c> if there is none or it doesn't exist.</param>
+    /// <param name="storeAlias">Alias of PowerShell 7 of the Microsoft Store, <c>null</c> if there is none.</param>
     /// <returns>Consoles with one default: the previous one, PowerShell or the first.</returns>
     public static List<ConsoleInfo> CreateInitialList(IEnumerable<ConsoleInfo> detectedConsoles,
-        string previousFilePath = null)
+        string previousFilePath = null, string storeAlias = null)
     {
         List<ConsoleInfo> consoles = [.. detectedConsoles];
+
+        // The real path contains the version, it is gone after every update of the Microsoft Store
+        if (storeAlias != null && IsStorePowerShell(previousFilePath))
+            previousFilePath = storeAlias;
 
         ConsoleInfo defaultConsole = null;
 
         if (IsPowerShell(previousFilePath))
         {
             defaultConsole = consoles.FirstOrDefault(x =>
-                x.FilePath.Equals(previousFilePath, StringComparison.OrdinalIgnoreCase) ||
-                (x.Id == PowerShellId && IsStorePowerShell(previousFilePath)));
+                x.FilePath.Equals(previousFilePath, StringComparison.OrdinalIgnoreCase));
 
             if (defaultConsole == null)
             {
@@ -161,6 +169,17 @@ public static class ConsoleManager
         SetDefault(consoles, defaultConsole);
 
         return consoles;
+    }
+
+    /// <summary>
+    ///     Gets the alias of PowerShell 7 of the Microsoft Store.
+    /// </summary>
+    /// <returns>Path, <c>null</c> if it doesn't exist.</returns>
+    // TODO (2028): Remove with PowerShellRename (only for the path of an old settings file)
+    public static string GetStoreAlias()
+    {
+        return GetExistingFile(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "Microsoft", "WindowsApps", Terminal.PwshFileName));
     }
 
     /// <summary>
@@ -257,8 +276,7 @@ public static class ConsoleManager
     private static bool IsSameProgram(string filePath, string otherFilePath)
     {
         return (IsPowerShell(filePath) && IsPowerShell(otherFilePath)) ||
-               (HasFileName(filePath, CommandPromptFileName) && HasFileName(otherFilePath, CommandPromptFileName)) ||
-               (HasFileName(filePath, WslFileName) && HasFileName(otherFilePath, WslFileName));
+               HasFileName(filePath, GetFileName(otherFilePath));
     }
 
     /// <summary>
@@ -290,7 +308,7 @@ public static class ConsoleManager
 
     /// <summary>
     ///     Gets the path of a console that exists on this computer: a detected console can be installed in another folder
-    ///     (e.g. shared settings).
+    ///     (e.g. shared settings). Not if its path was changed to another program.
     /// </summary>
     /// <returns>Path, the configured one if none exists.</returns>
     public static string GetFilePath(ConsoleInfo console)
@@ -298,6 +316,8 @@ public static class ConsoleManager
         if (File.Exists(console.FilePath))
             return console.FilePath;
 
-        return Detect().FirstOrDefault(x => x.Id == console.Id)?.FilePath ?? console.FilePath;
+        return Detect().FirstOrDefault(x => x.Id == console.Id &&
+                                            HasFileName(x.FilePath, GetFileName(console.FilePath)))?.FilePath ??
+               console.FilePath;
     }
 }

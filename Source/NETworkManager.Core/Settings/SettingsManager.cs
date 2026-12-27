@@ -988,7 +988,8 @@ public static class SettingsManager
             Current.Terminal_Consoles =
             [
                 .. ConsoleManager.CreateInitialList(ConsoleManager.Detect(),
-                    File.Exists(Current.Terminal_ApplicationFilePath) ? Current.Terminal_ApplicationFilePath : null)
+                    File.Exists(Current.Terminal_ApplicationFilePath) ? Current.Terminal_ApplicationFilePath : null,
+                    ConsoleManager.GetStoreAlias())
             ];
         }
     }

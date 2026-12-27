@@ -54,7 +54,8 @@ public class TerminalConnectViewModel : ViewModelBase
             if (value is { IsPowerShell: false } &&
                 AdditionalCommandLine == SettingsManager.Current.Terminal_AdditionalCommandLine)
                 AdditionalCommandLine = null;
-            else if (value is { IsPowerShell: true } && string.IsNullOrEmpty(AdditionalCommandLine))
+            else if (value is { IsPowerShell: true } && field is not { IsPowerShell: true } &&
+                     string.IsNullOrEmpty(AdditionalCommandLine))
                 AdditionalCommandLine = SettingsManager.Current.Terminal_AdditionalCommandLine;
 
             field = value;
