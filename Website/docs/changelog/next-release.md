@@ -87,7 +87,6 @@ Release date: **xx.xx.2026**
 - New design of the result: all neighbors are shown in a list, e.g. with several network adapters or if a switch sends LLDP and CDP. **Expand all**, **Collapse all** and **Export...** are available in the actions menu (⋮) above the list.
 - **Open in** opens the IP address of a device in another tool, and **Copy** works for several neighbors.
 - A running capture can be stopped (`Esc`), the information received so far is shown. See [Capture](../application/lldp-cdp-capture.md#capture).
-- Before a capture session of another program is removed, you are asked.
 
 **Neighbor Table**
 
@@ -253,8 +252,9 @@ Release date: **xx.xx.2026**
 
 - VLAN, IP addresses, device and port are read correctly for more devices, and an invalid packet no longer blocks the capture. MAC addresses are shown and exported in the format of the application (e.g. `00:1A:2B:3C:4D:5E`).
 - Errors are shown right away instead of an endless progress, and "No LLDP or CDP packets received!" only after a successful capture.
-- Closing the application during a capture no longer leaves the capture session running in Windows.
+- Closing the application during a capture no longer leaves the capture running in Windows.
 - Virtual and teamed network adapters are used, too.
+- Packets are also received if the network adapter is shared with an external Hyper-V switch.
 
 **Port Scanner**
 

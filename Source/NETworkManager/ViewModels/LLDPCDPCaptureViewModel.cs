@@ -560,9 +560,6 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     /// </summary>
     private async Task Capture()
     {
-        var previousState = (IsCaptured, IsNoPackageReceived, LastCaptureTime);
-        var previousResults = Results.ToList();
-
         IsCaptured = true;
         IsStatusMessageDisplayed = false;
         IsNoPackageReceived = false;
@@ -570,30 +567,7 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
 
         try
         {
-            List<string> sessionsToRemove = [];
-
-            var result = await RunCapture(sessionsToRemove);
-
-            // Asked again if there is another one after the question
-            while (result.OtherSessions.Count > 0)
-            {
-                if (!await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow,
-                        Strings.CaptureSessionExists,
-                        Strings.CaptureSessionExistsMessage + Environment.NewLine + Environment.NewLine +
-                        string.Join(Environment.NewLine, result.OtherSessions),
-                        ChildWindowIcon.Question, Strings.Capture))
-                {
-                    // Nothing was captured
-                    Results.ReplaceAll(previousResults);
-                    (IsCaptured, IsNoPackageReceived, LastCaptureTime) = previousState;
-
-                    return;
-                }
-
-                sessionsToRemove.AddRange(result.OtherSessions);
-
-                result = await RunCapture(sessionsToRemove);
-            }
+            var result = await RunCapture();
 
             LastCaptureTime = DateTime.Now;
 
@@ -603,11 +577,15 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
                 return;
             }
 
+            if (result.IsPacketMonitorInUse)
+            {
+                SetStatusMessage(Strings.PacketMonitorInUseMessage, StatusLevel.Warning);
+                return;
+            }
+
             ShowResults(result.Packages);
 
-            if (result.Warnings.Count > 0)
-                SetStatusMessage(string.Join(Environment.NewLine, result.Warnings), StatusLevel.Warning);
-            else if (_cancellationTokenSource.IsCancellationRequested)
+            if (_cancellationTokenSource.IsCancellationRequested)
                 SetStatusMessage(Strings.CanceledByUserMessage, StatusLevel.None);
         }
         catch (Exception ex)
@@ -639,8 +617,7 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     /// <summary>
     /// Runs a capture and shows the remaining time meanwhile.
     /// </summary>
-    /// <param name="sessionsToRemove">Capture sessions of other programs that can be removed.</param>
-    private async Task<LLDPCDPCaptureResult> RunCapture(IReadOnlyCollection<string> sessionsToRemove)
+    private async Task<LLDPCDPCaptureResult> RunCapture()
     {
         _cancellationTokenSource?.Dispose();
         _cancellationTokenSource = new CancellationTokenSource();
@@ -655,7 +632,7 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
         try
         {
             _captureTask = LLDPCDPCapture.CaptureAsync(TimeSpan.FromSeconds(CaptureDuration),
-                SelectedProtocol, sessionsToRemove, _cancellationTokenSource.Token);
+                SelectedProtocol, _cancellationTokenSource.Token);
 
             return await _captureTask;
         }
@@ -722,8 +699,8 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Called when the application is closed: stops a running capture and waits until its session is removed from
-    /// Windows, otherwise it would continue.
+    /// Called when the application is closed: stops a running capture and waits until the Packet
+    /// Monitor of Windows is reset, otherwise it would continue.
     /// </summary>
     public void OnClose()
     {

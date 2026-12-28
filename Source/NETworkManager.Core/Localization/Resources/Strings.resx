@@ -5977,14 +5977,11 @@ If the option is disabled again, the values are no longer modified. However, the
   <data name="NoMissingConsolesFound" xml:space="preserve">
     <value>All installed consoles are already in the list.</value>
   </data>
-  <data name="CaptureSessionExists" xml:space="preserve">
-    <value>Another capture is running</value>
-  </data>
-  <data name="CaptureSessionExistsMessage" xml:space="preserve">
-    <value>Windows allows only one capture session at a time. Stop and remove the following session to capture LLDP and CDP packets?</value>
-  </data>
   <data name="NoConnectedWiredNetworkAdapterFound" xml:space="preserve">
     <value>No connected wired network adapter found!</value>
+  </data>
+  <data name="PacketMonitorInUseMessage" xml:space="preserve">
+    <value>The Packet Monitor of Windows (pktmon) is already in use. Stop it with "pktmon stop", remove its filters with "pktmon filter remove" and try again.</value>
   </data>
   <data name="LastCaptureAtX" xml:space="preserve">
     <value>Last capture at {0}</value>

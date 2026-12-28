@@ -1915,24 +1915,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Another capture is running.
-        /// </summary>
-        public static string CaptureSessionExists {
-            get {
-                return ResourceManager.GetString("CaptureSessionExists", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Windows allows only one capture session at a time. Stop and remove the following session to capture LLDP and CDP packets?.
-        /// </summary>
-        public static string CaptureSessionExistsMessage {
-            get {
-                return ResourceManager.GetString("CaptureSessionExistsMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Capturing network packets....
         /// </summary>
         public static string CapturingNetworkPackagesDots {
@@ -10602,6 +10584,15 @@ namespace NETworkManager.Localization.Resources {
         public static string PacketLoss {
             get {
                 return ResourceManager.GetString("PacketLoss", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Packet Monitor of Windows (pktmon) is already in use. Stop it with &quot;pktmon stop&quot;, remove its filters with &quot;pktmon filter remove&quot; and try again..
+        /// </summary>
+        public static string PacketMonitorInUseMessage {
+            get {
+                return ResourceManager.GetString("PacketMonitorInUseMessage", resourceCulture);
             }
         }
         

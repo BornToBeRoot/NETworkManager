@@ -18,12 +18,8 @@ public class LLDPCDPCaptureResult
     public bool IsAdapterMissing { get; init; }
 
     /// <summary>
-    ///     Nothing was captured, because these capture sessions of other programs exist (Windows allows only one).
+    ///     Nothing was captured, because the Packet Monitor of Windows is used by another program or another instance of
+    ///     the application.
     /// </summary>
-    public IReadOnlyList<string> OtherSessions { get; init; } = [];
-
-    /// <summary>
-    ///     Errors of single network adapters that couldn't be captured (the others were).
-    /// </summary>
-    public IReadOnlyList<string> Warnings { get; init; } = [];
+    public bool IsPacketMonitorInUse { get; init; }
 }

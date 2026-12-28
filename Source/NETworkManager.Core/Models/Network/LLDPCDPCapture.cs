@@ -1,10 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Diagnostics.Eventing.Reader;
 using System.IO;
 using System.Linq;
-using System.Management.Automation;
 using System.Management.Automation.Runspaces;
 using System.Threading;
 using System.Threading.Tasks;
@@ -14,77 +12,55 @@ using SMA = System.Management.Automation;
 namespace NETworkManager.Models.Network;
 
 /// <summary>
-///     Captures LLDP and CDP packets with a capture session of Windows (NetEventPacketCapture), which is controlled by
-///     PowerShell. The packets are written to a temporary file and read after the capture. Requires administrator
-///     rights.
+///     Captures LLDP and CDP packets with the Packet Monitor of Windows (<see cref="LLDPCDPPacketMonitor" />). The
+///     packets are written to a temporary file and read after the capture. Requires administrator rights.
 /// </summary>
 public static class LLDPCDPCapture
 {
     private static readonly ILog Log = LogManager.GetLogger(typeof(LLDPCDPCapture));
 
     /// <summary>
-    ///     The name of a session contains the process ID, several instances of the application can be open.
+    ///     The name of the filters contains the process ID, several instances of the application can be open.
     /// </summary>
-    private const string SessionNamePrefix = "NETworkManager_LLDPCDPCapture_";
+    private const string FilterNamePrefix = "NETworkManager_LLDPCDPCapture_";
 
-    private static readonly string SessionName = SessionNamePrefix + Environment.ProcessId;
-
-    /// <summary>
-    ///     Keyword of the packets that were sent by this computer (Microsoft-Windows-NDIS-PacketCapture).
-    /// </summary>
-    private const long KeywordSendPath = 0x100000000;
+    private static readonly string FilterName = FilterNamePrefix + Environment.ProcessId;
 
     /// <summary>
     ///     Captures packets until the duration is over or the capture is stopped. The packets captured so far are
-    ///     returned in both cases. The capture session and the temporary file are always removed.
+    ///     returned in both cases. The Packet Monitor is always stopped and the temporary file removed.
     /// </summary>
     /// <param name="duration">Duration of the capture.</param>
     /// <param name="protocol">Protocol to capture.</param>
-    /// <param name="sessionsToRemove">
-    ///     Capture sessions of other programs that can be removed. Nothing is captured if there are others (see
-    ///     <see cref="LLDPCDPCaptureResult.OtherSessions" />).
-    /// </param>
     /// <param name="stopToken">Stops the capture.</param>
     /// <returns>Result of the capture. The task doesn't need the thread of the caller to complete.</returns>
     public static Task<LLDPCDPCaptureResult> CaptureAsync(TimeSpan duration, LLDPCDPProtocol protocol,
-        IReadOnlyCollection<string> sessionsToRemove, CancellationToken stopToken)
+        CancellationToken stopToken)
     {
-        return Task.Run(() => Capture(duration, protocol, sessionsToRemove, stopToken), CancellationToken.None);
+        return Task.Run(() => Capture(duration, protocol, stopToken), CancellationToken.None);
     }
 
     private static async Task<LLDPCDPCaptureResult> Capture(TimeSpan duration, LLDPCDPProtocol protocol,
-        IReadOnlyCollection<string> sessionsToRemove, CancellationToken stopToken)
+        CancellationToken stopToken)
     {
-        using var runspace = RunspaceFactory.CreateRunspace();
-        runspace.Open();
-
-        Initialize(runspace);
-
-        var adapters = GetAdapters(runspace);
+        var adapters = GetAdapters();
 
         // Virtual adapters (e.g. of Hyper-V or WSL) are always connected, also without a cable
         if (!adapters.Any(x => x.IsHardware))
             return new LLDPCDPCaptureResult { IsAdapterMissing = true };
 
-        var sessions = GetSessions(runspace);
-        var otherSessions = sessions.Where(x => !IsLeftoverSession(x, Environment.ProcessId, IsInstanceRunning)).ToList();
-
         // Stopped while PowerShell was started: don't change anything
         if (stopToken.IsCancellationRequested)
             return new LLDPCDPCaptureResult();
 
-        if (otherSessions.Except(sessionsToRemove).Any())
-            return new LLDPCDPCaptureResult { OtherSessions = otherSessions };
+        if (LLDPCDPPacketMonitor.IsInUse(x => IsLeftover(x, Environment.ProcessId, IsInstanceRunning)))
+            return new LLDPCDPCaptureResult { IsPacketMonitorInUse = true };
 
-        // Also the leftover ones, e.g. if the application crashed while capturing
-        foreach (var session in sessions)
-            RemoveSession(runspace, session);
-
-        var filePath = Path.Combine(Path.GetTempPath(), $"{SessionName}_{Guid.NewGuid():N}.etl");
+        var filePath = Path.Combine(Path.GetTempPath(), $"{FilterName}_{Guid.NewGuid():N}.etl");
 
         try
         {
-            var warnings = StartSession(runspace, filePath, protocol, adapters);
+            LLDPCDPPacketMonitor.Start(FilterName, filePath, GetDestinationAddresses(protocol));
 
             try
             {
@@ -95,17 +71,25 @@ public static class LLDPCDPCapture
                 // Stopped: return the packets captured so far
             }
 
-            Invoke(runspace, "param($Name) Stop-NetEventSession -Name $Name", ("Name", SessionName));
+            LLDPCDPPacketMonitor.Stop();
 
             return new LLDPCDPCaptureResult
             {
-                Packages = GetPackages(ReadFrames(filePath), adapters),
-                Warnings = warnings
+                Packages = GetPackages(LLDPCDPPacketMonitor.ReadFrames(filePath, adapters), adapters)
             };
         }
         finally
         {
-            Cleanup(runspace, filePath);
+            LLDPCDPPacketMonitor.Reset();
+
+            try
+            {
+                File.Delete(filePath);
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"Capture file \"{filePath}\" could not be deleted", ex);
+            }
         }
     }
 
@@ -149,17 +133,17 @@ public static class LLDPCDPCapture
     }
 
     /// <summary>
-    ///     Checks if a capture session was left by this application, e.g. after a crash, and can be removed without
-    ///     asking. The session of another instance that is still running can't.
+    ///     Checks if a filter of the Packet Monitor was left by this application, e.g. after a crash. The filter of
+    ///     another instance that is still running wasn't.
     /// </summary>
-    /// <param name="name">Name of the capture session.</param>
+    /// <param name="name">Name of the filter.</param>
     /// <param name="processId">ID of this process.</param>
     /// <param name="isInstanceRunning">Checks if an instance of the application with the process ID is running.</param>
-    /// <returns>True if the capture session is a leftover.</returns>
-    public static bool IsLeftoverSession(string name, int processId, Func<int, bool> isInstanceRunning)
+    /// <returns>True if the filter is a leftover.</returns>
+    public static bool IsLeftover(string name, int processId, Func<int, bool> isInstanceRunning)
     {
-        return name.StartsWith(SessionNamePrefix, StringComparison.Ordinal) &&
-               int.TryParse(name[SessionNamePrefix.Length..], out var id) &&
+        return name.StartsWith(FilterNamePrefix, StringComparison.Ordinal) &&
+               int.TryParse(name[FilterNamePrefix.Length..], out var id) &&
                (id == processId || !isInstanceRunning(id));
     }
 
@@ -180,92 +164,6 @@ public static class LLDPCDPCapture
         }
     }
 
-    #region Capture session
-
-    private static void Initialize(Runspace runspace)
-    {
-        // Fails if the execution policy is set by a group policy. The modules of Windows can usually be loaded anyway.
-        try
-        {
-            Invoke(runspace, "Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process");
-        }
-        catch (Exception ex)
-        {
-            Log.Warn($"Execution policy could not be set: {ex.Message}");
-        }
-
-        Invoke(runspace, "Import-Module NetAdapter, NetEventPacketCapture -ErrorAction Stop");
-    }
-
-    /// <summary>
-    ///     Gets the connected Ethernet adapters, also virtual ones (e.g. teamed adapters, Hyper-V).
-    /// </summary>
-    private static List<LLDPCDPAdapter> GetAdapters(Runspace runspace)
-    {
-        // Select-Object: some properties (e.g. MacAddress) are scripts, which can only be read while the pipeline runs
-        return Invoke(runspace,
-                "Get-NetAdapter | Where-Object { $_.Status -eq 'Up' -and $_.InterfaceType -eq 6 } | " +
-                "Select-Object InterfaceIndex, Name, InterfaceDescription, MacAddress, HardwareInterface")
-            .Select(x => new LLDPCDPAdapter(
-                Convert.ToInt32(x.Properties["InterfaceIndex"].Value.ToString()),
-                x.Properties["Name"]?.Value?.ToString(),
-                x.Properties["InterfaceDescription"]?.Value?.ToString(),
-                x.Properties["MacAddress"]?.Value?.ToString(),
-                x.Properties["HardwareInterface"]?.Value is true))
-            .ToList();
-    }
-
-    private static List<string> GetSessions(Runspace runspace)
-    {
-        return Invoke(runspace, "Get-NetEventSession | ForEach-Object { $_.Name }").Select(x => x.ToString()).ToList();
-    }
-
-    /// <summary>
-    ///     Creates and starts the capture session.
-    /// </summary>
-    /// <returns>Errors of the network adapters that can't be captured.</returns>
-    private static List<string> StartSession(Runspace runspace, string filePath, LLDPCDPProtocol protocol,
-        IReadOnlyList<LLDPCDPAdapter> adapters)
-    {
-        Invoke(runspace,
-            "param($Name, $Path) New-NetEventSession -Name $Name -LocalFilePath $Path -CaptureMode SaveToFile | Out-Null",
-            ("Name", SessionName), ("Path", filePath));
-
-        Invoke(runspace,
-            "param($Name, $Addresses) Add-NetEventPacketCaptureProvider -SessionName $Name -TruncationLength 0 " +
-            "-CaptureType Physical -LinkLayerAddress $Addresses | Out-Null",
-            ("Name", SessionName), ("Addresses", GetDestinationAddresses(protocol)));
-
-        List<string> errors = [];
-        var isHardwareAdded = false;
-
-        foreach (var adapter in adapters)
-        {
-            try
-            {
-                Invoke(runspace, "param($Name) Add-NetEventNetworkAdapter -Name $Name -PromiscuousMode $true | Out-Null",
-                    ("Name", adapter.Name));
-
-                isHardwareAdded |= adapter.IsHardware;
-            }
-            // The others can still be used
-            catch (Exception ex)
-            {
-                Log.Warn($"Network adapter \"{adapter.Name}\" can't be captured: {ex.Message}");
-
-                errors.Add($"{adapter.Name}: {ex.Message}");
-            }
-        }
-
-        // The packets of the switch are not received with virtual adapters only
-        if (!isHardwareAdded)
-            throw new InvalidOperationException(string.Join(Environment.NewLine, errors));
-
-        Invoke(runspace, "param($Name) Start-NetEventSession -Name $Name", ("Name", SessionName));
-
-        return errors;
-    }
-
     /// <summary>
     ///     Gets the destination addresses the protocols are sent to.
     /// </summary>
@@ -282,52 +180,46 @@ public static class LLDPCDPCapture
         };
     }
 
-    private static void RemoveSession(Runspace runspace, string name)
-    {
-        Invoke(runspace,
-            "param($Name) Get-NetEventSession | Where-Object { $_.Name -eq $Name } | ForEach-Object { " +
-            "if ($_.SessionStatus -eq 'Running') { $_ | Stop-NetEventSession }; $_ | Remove-NetEventSession }",
-            ("Name", name));
-    }
-
     /// <summary>
-    ///     Removes the capture session and the file. An error is only logged, so it doesn't replace the result or the
-    ///     error of the capture.
+    ///     Gets the connected Ethernet adapters, also virtual ones (e.g. teamed adapters, Hyper-V).
     /// </summary>
-    private static void Cleanup(Runspace runspace, string filePath)
+    private static List<LLDPCDPAdapter> GetAdapters()
     {
+        using var runspace = RunspaceFactory.CreateRunspace();
+        runspace.Open();
+
+        // Fails if the execution policy is set by a group policy. The modules of Windows can usually be loaded anyway.
         try
         {
-            RemoveSession(runspace, SessionName);
+            Invoke(runspace, "Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process");
         }
         catch (Exception ex)
         {
-            Log.Error("Capture session could not be removed", ex);
+            Log.Warn($"Execution policy could not be set: {ex.Message}");
         }
 
-        try
-        {
-            File.Delete(filePath);
-        }
-        catch (Exception ex)
-        {
-            Log.Error($"Capture file \"{filePath}\" could not be deleted", ex);
-        }
+        // Select-Object: some properties (e.g. MacAddress) are scripts, which can only be read while the pipeline runs
+        return Invoke(runspace,
+                "Import-Module NetAdapter -ErrorAction Stop; " +
+                "Get-NetAdapter | Where-Object { $_.Status -eq 'Up' -and $_.InterfaceType -eq 6 } | " +
+                "Select-Object InterfaceIndex, Name, InterfaceDescription, MacAddress, HardwareInterface")
+            .Select(x => new LLDPCDPAdapter(
+                Convert.ToInt32(x.Properties["InterfaceIndex"].Value.ToString()),
+                x.Properties["Name"]?.Value?.ToString(),
+                x.Properties["InterfaceDescription"]?.Value?.ToString(),
+                x.Properties["MacAddress"]?.Value?.ToString(),
+                x.Properties["HardwareInterface"]?.Value is true))
+            .ToList();
     }
 
     /// <summary>
-    ///     Runs a script and throws an exception with all errors. The values are passed as parameters, not as part of the
-    ///     script.
+    ///     Runs a script and throws an exception with all errors.
     /// </summary>
-    private static ICollection<PSObject> Invoke(Runspace runspace, string script,
-        params (string Name, object Value)[] parameters)
+    private static ICollection<SMA.PSObject> Invoke(Runspace runspace, string script)
     {
         using var ps = SMA.PowerShell.Create();
         ps.Runspace = runspace;
         ps.AddScript(script, true);
-
-        foreach (var (name, value) in parameters)
-            ps.AddParameter(name, value);
 
         var results = ps.Invoke();
 
@@ -336,42 +228,4 @@ public static class LLDPCDPCapture
 
         return results;
     }
-
-    #endregion
-
-    #region Capture file
-
-    /// <summary>
-    ///     Reads the received frames of a capture file.
-    /// </summary>
-    private static List<LLDPCDPFrame> ReadFrames(string filePath)
-    {
-        List<LLDPCDPFrame> frames = [];
-
-        // Event 1001: captured packet
-        using var reader = new EventLogReader(new EventLogQuery(filePath, PathType.FilePath, "*[System[EventID=1001]]"));
-
-        using var selector = new EventLogPropertySelector([
-            "Event/EventData/Data[@Name='MiniportIfIndex']",
-            "Event/EventData/Data[@Name='Fragment']"
-        ]);
-
-        while (reader.ReadEvent() is { } record)
-        {
-            using (record)
-            {
-                if ((record.Keywords & KeywordSendPath) != 0)
-                    continue;
-
-                var values = ((EventLogRecord)record).GetPropertyValues(selector);
-
-                if (values[1] is byte[] data)
-                    frames.Add(new LLDPCDPFrame(Convert.ToInt32(values[0]), data));
-            }
-        }
-
-        return frames;
-    }
-
-    #endregion
 }

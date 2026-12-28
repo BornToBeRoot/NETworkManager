@@ -106,8 +106,8 @@ public class LLDPCDPCaptureTests
     [InlineData("NETworkManager_LLDPCDPCapture_1a", false)]
     [InlineData("Capture-637000000000000000", false)]
     [InlineData("300", false)]
-    public void IsLeftoverSession_OnlyOfInstancesThatAreNotRunning(string name, bool expected)
+    public void IsLeftover_OnlyOfInstancesThatAreNotRunning(string name, bool expected)
     {
-        Assert.Equal(expected, LLDPCDPCapture.IsLeftoverSession(name, 100, id => id == 200));
+        Assert.Equal(expected, LLDPCDPCapture.IsLeftover(name, 100, id => id == 200));
     }
 }
