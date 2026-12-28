@@ -84,9 +84,8 @@ Release date: **xx.xx.2026**
 
 **LLDP / CDP Capture**
 
-- New design of the result: all neighbors are shown in a list, e.g. with several network adapters or if a switch sends LLDP and CDP. **Expand all**, **Collapse all** and **Export...** are available in the actions menu (⋮) above the list.
-- **Open in** opens the IP address of a device in another tool, and **Copy** works for several neighbors.
-- A running capture can be stopped (`Esc`), the information received so far is shown. See [Capture](../application/lldp-cdp-capture.md#capture).
+- New design: all neighbors are shown in a list, and **Open in** opens the IP address of a device in another tool. [#3844](https://github.com/BornToBeRoot/NETworkManager/pull/3844)
+- A running capture can be stopped (`Esc`), the information received so far is shown. See [Capture](../application/lldp-cdp-capture.md#capture). [#3844](https://github.com/BornToBeRoot/NETworkManager/pull/3844)
 
 **Neighbor Table**
 
@@ -250,11 +249,9 @@ Release date: **xx.xx.2026**
 
 **LLDP / CDP Capture**
 
-- VLAN, IP addresses, device and port are read correctly for more devices, and an invalid packet no longer blocks the capture. MAC addresses are shown and exported in the format of the application (e.g. `00:1A:2B:3C:4D:5E`).
-- Errors are shown right away instead of an endless progress, and "No LLDP or CDP packets received!" only after a successful capture.
-- Closing the application during a capture no longer leaves the capture running in Windows.
-- Virtual and teamed network adapters are used, too.
-- Packets are also received if the network adapter is shared with an external Hyper-V switch.
+- Packets are also received if the network adapter is shared with an external Hyper-V switch or part of a team. [#3844](https://github.com/BornToBeRoot/NETworkManager/pull/3844)
+- VLAN, IP addresses, device and port are read correctly for more devices. MAC addresses are shown and exported in the format of the application (e.g. `00:1A:2B:3C:4D:5E`). [#3844](https://github.com/BornToBeRoot/NETworkManager/pull/3844)
+- Errors are shown right away instead of an endless progress, and closing the application also ends a running capture. [#3844](https://github.com/BornToBeRoot/NETworkManager/pull/3844)
 
 **Port Scanner**
 
@@ -325,7 +322,7 @@ Release date: **xx.xx.2026**
 
 - MahApps.Metro 3.0 (UI library). MahApps.Metro.SimpleChildWindow is no longer needed, the dialogs are part of MahApps.Metro now. Custom themes in the format of MahApps.Metro 2 still work.
 - The libraries of the application are merged into `NETworkManager.Core` (logic) and `NETworkManager.UI` (controls, converters, validators, themes): fewer files in the `lib` folder.
-- LLDP / CDP Capture no longer uses the PowerShell module PSDiscoveryProtocol.
+- LLDP / CDP Capture uses the Packet Monitor of Windows (`pktmon`) instead of the PowerShell module PSDiscoveryProtocol. [#3844](https://github.com/BornToBeRoot/NETworkManager/pull/3844)
 - Code cleanup & refactoring
 - Language files updated via [#transifex](https://github.com/BornToBeRoot/NETworkManager/pulls?q=author%3Aapp%2Ftransifex-integration)
 - Dependencies updated via [#dependabot](https://github.com/BornToBeRoot/NETworkManager/pulls?q=author%3Aapp%2Fdependabot)
