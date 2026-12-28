@@ -24,11 +24,11 @@ public static partial class LLDPCDPPacketMonitor
     private const int EventPacket = 160;
 
     /// <summary>
-    ///     Event with a binary property of a component (e.g. a network adapter), written when the capture is stopped.
+    ///     Event with a number that describes a component (e.g. a network adapter), written when the capture is stopped.
     /// </summary>
-    private const int EventComponentProperty = 70;
+    private const int EventComponentProperty = 30;
 
-    private const int PropertyMACAddress = 6;
+    private const int PropertyInterfaceIndex = 1;
 
     private const int DirectionReceived = 3;
 
@@ -151,7 +151,7 @@ public static partial class LLDPCDPPacketMonitor
     public static List<LLDPCDPFrame> ReadFrames(string filePath, IReadOnlyList<LLDPCDPAdapter> adapters)
     {
         List<(int ComponentId, byte[] Data)> packets = [];
-        Dictionary<int, string> macAddresses = [];
+        Dictionary<int, int> interfaceIndexes = [];
 
         using var reader = new EventLogReader(new EventLogQuery(filePath, PathType.FilePath,
             $"*[System[EventID={EventPacket} or EventID={EventComponentProperty}]]"));
@@ -181,47 +181,42 @@ public static partial class LLDPCDPPacketMonitor
                     if (Convert.ToInt32(values[1]) == DirectionReceived && values[2] is byte[] data)
                         packets.Add((Convert.ToInt32(values[0]), data));
                 }
-                else if (Convert.ToInt32(values[1]) == PropertyMACAddress && values[2] is byte[] macAddress)
+                else if (Convert.ToInt32(values[1]) == PropertyInterfaceIndex)
                 {
-                    macAddresses[Convert.ToInt32(values[0])] = Convert.ToHexString(macAddress);
+                    interfaceIndexes[Convert.ToInt32(values[0])] = Convert.ToInt32(values[2]);
                 }
             }
         }
 
-        return GetFrames(packets, macAddresses, adapters);
+        return GetFrames(packets, interfaceIndexes, adapters);
     }
 
     /// <summary>
-    ///     Assigns the packets to the network adapters. A packet is captured at several components, only the ones of the
-    ///     network adapters are used.
+    ///     Assigns the packets to the network adapters. A packet can also be captured at a virtual adapter behind the
+    ///     physical one (e.g. external Hyper-V switch, team), only the physical one is used then.
     /// </summary>
     /// <param name="packets">Received packets with the component they were captured at.</param>
-    /// <param name="macAddresses">MAC addresses of the components, without separators.</param>
+    /// <param name="interfaceIndexes">Interface indexes of the components.</param>
     /// <param name="adapters">Network adapters whose frames are returned.</param>
     /// <returns>Frames of the network adapters.</returns>
     public static List<LLDPCDPFrame> GetFrames(IReadOnlyList<(int ComponentId, byte[] Data)> packets,
-        IReadOnlyDictionary<int, string> macAddresses, IReadOnlyList<LLDPCDPAdapter> adapters)
+        IReadOnlyDictionary<int, int> interfaceIndexes, IReadOnlyList<LLDPCDPAdapter> adapters)
     {
-        // The virtual adapter of an external Hyper-V switch has the MAC address of the physical one
-        var interfaceIndexes = adapters
-            .Where(x => !string.IsNullOrEmpty(x.MACAddress))
-            .OrderByDescending(x => x.IsHardware)
-            .DistinctBy(x => x.MACAddress)
-            .ToDictionary(x => x.MACAddress.Replace("-", "").ToUpperInvariant(), x => x.InterfaceIndex);
-
-        List<LLDPCDPFrame> frames = [];
-
-        foreach (var (componentId, data) in packets)
-        {
-            if (macAddresses.TryGetValue(componentId, out var macAddress) &&
-                interfaceIndexes.TryGetValue(macAddress, out var interfaceIndex))
-                frames.Add(new LLDPCDPFrame(interfaceIndex, data));
-        }
+        var frames = packets
+            .Select(x => (Adapter: adapters.FirstOrDefault(y =>
+                interfaceIndexes.TryGetValue(x.ComponentId, out var index) && y.InterfaceIndex == index), x.Data))
+            .Where(x => x.Adapter != null)
+            .ToList();
 
         if (packets.Count > 0 && frames.Count == 0)
             Log.Warn($"{packets.Count} packets of the Packet Monitor don't belong to a used network adapter.");
 
-        return frames;
+        var hardwareData = frames.Where(x => x.Adapter.IsHardware).Select(x => Convert.ToHexString(x.Data)).ToHashSet();
+
+        return frames
+            .Where(x => x.Adapter.IsHardware || !hardwareData.Contains(Convert.ToHexString(x.Data)))
+            .Select(x => new LLDPCDPFrame(x.Adapter.InterfaceIndex, x.Data))
+            .ToList();
     }
 
     /// <summary>

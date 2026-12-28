@@ -4,6 +4,8 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Management.Automation.Runspaces;
+using System.Net;
+using System.Net.Sockets;
 using System.Threading;
 using System.Threading.Tasks;
 using log4net;
@@ -60,9 +62,12 @@ public static class LLDPCDPCapture
             return new LLDPCDPCaptureResult { IsPacketMonitorInUse = true };
 
         var isRunning = true;
+        List<Socket> sockets = [];
 
         try
         {
+            EnablePromiscuousMode(adapters, sockets);
+
             try
             {
                 await Task.Delay(duration, stopToken);
@@ -82,6 +87,8 @@ public static class LLDPCDPCapture
         }
         finally
         {
+            sockets.ForEach(x => x.Dispose());
+
             // Once stopped, another program can use it
             if (isRunning)
                 LLDPCDPPacketMonitor.Reset();
@@ -184,6 +191,41 @@ public static class LLDPCDPCapture
             LLDPCDPProtocol.Cdp => cdp,
             _ => [.. lldp, .. cdp]
         };
+    }
+
+    /// <summary>
+    ///     Enables the promiscuous mode of the network adapters as long as the sockets are open. Otherwise, a network
+    ///     adapter can drop packets that Windows doesn't expect (CDP, or LLDP without the LLDP driver). A physical
+    ///     adapter of a Hyper-V switch has no IP address and is skipped, it is controlled by the switch.
+    /// </summary>
+    private static void EnablePromiscuousMode(IReadOnlyList<LLDPCDPAdapter> adapters, List<Socket> sockets)
+    {
+        foreach (var networkInterface in System.Net.NetworkInformation.NetworkInterface
+                     .GetAllNetworkInterfaces()
+                     .Where(x => adapters.Any(y => y.Name == x.Name)))
+        {
+            try
+            {
+                // IPv4 first
+                var address = networkInterface.GetIPProperties().UnicastAddresses.Select(x => x.Address)
+                    .OrderBy(x => x.AddressFamily).FirstOrDefault();
+
+                if (address == null)
+                    continue;
+
+                var socket = new Socket(address.AddressFamily, SocketType.Raw,
+                    address.AddressFamily == AddressFamily.InterNetwork ? ProtocolType.IP : ProtocolType.IPv6);
+                sockets.Add(socket);
+
+                socket.Bind(new IPEndPoint(address, 0));
+                socket.IOControl(IOControlCode.ReceiveAll, BitConverter.GetBytes(1), new byte[4]);
+            }
+            // LLDP can usually be received anyway
+            catch (Exception ex)
+            {
+                Log.Warn($"Promiscuous mode of \"{networkInterface.Name}\" could not be enabled", ex);
+            }
+        }
     }
 
     /// <summary>

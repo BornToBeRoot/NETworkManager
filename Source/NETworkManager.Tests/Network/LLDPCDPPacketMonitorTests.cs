@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using NETworkManager.Models.Network;
 using Xunit;
 
@@ -26,26 +28,38 @@ public class LLDPCDPPacketMonitorTests
         return LLDPCDPPacketMonitor.IsInUse(filterList, status, x => x == "Leftover");
     }
 
-    /// <summary>
-    ///     External Hyper-V switch: the virtual adapter has the MAC address of the physical one, and the packet is also
-    ///     captured at components that aren't network adapters.
-    /// </summary>
-    [Fact]
-    public void GetFrames_SharedAdapter_BelongsToThePhysicalOne()
+    private static readonly LLDPCDPAdapter[] Adapters =
+    [
+        new(17, "vEthernet", null, "02-00-00-00-00-AA", false),
+        new(20, "Ethernet", null, "02-00-00-00-00-AA", true),
+        new(21, "Ethernet 2", null, "02-00-00-00-00-AA", true)
+    ];
+
+    private static string[] GetFrames(params (int ComponentId, byte[] Data)[] packets)
     {
-        LLDPCDPAdapter[] adapters =
-        [
-            new(17, "vEthernet", null, "02-00-00-00-00-AA", false),
-            new(20, "Ethernet", null, "02-00-00-00-00-AA", true),
-            new(38, "vSwitch", null, null, false)
-        ];
+        // Component 4 has no interface index, the adapter of component 5 isn't used (e.g. Wi-Fi)
+        var interfaceIndexes = new Dictionary<int, int> { [1] = 20, [2] = 21, [3] = 17, [5] = 99 };
 
-        var macAddresses = new Dictionary<int, string> { [2] = "0200000000AA", [11] = "0200000000BB" };
+        return LLDPCDPPacketMonitor.GetFrames(packets, interfaceIndexes, Adapters)
+            .Select(x => $"{x.InterfaceIndex}|{Convert.ToHexString(x.Data)}").ToArray();
+    }
 
-        var frame = Assert.Single(LLDPCDPPacketMonitor.GetFrames([(2, [1]), (3, [2]), (11, [3])], macAddresses, adapters));
+    [Fact]
+    public void GetFrames_AdaptersWithTheSameMACAddress_AreSeparated()
+    {
+        Assert.Equal(["20|01", "21|02", "21|01"], GetFrames((1, [1]), (2, [2]), (2, [1])));
+    }
 
-        Assert.Equal(20, frame.InterfaceIndex);
-        Assert.Equal([1], frame.Data);
+    [Fact]
+    public void GetFrames_VirtualAdapter_OnlyIfThePhysicalOneDidNotReceiveThePacket()
+    {
+        Assert.Equal(["20|01", "17|02"], GetFrames((3, [1]), (1, [1]), (3, [2])));
+    }
+
+    [Fact]
+    public void GetFrames_UnknownComponentOrAdapter_IsIgnored()
+    {
+        Assert.Empty(GetFrames((4, [1]), (5, [2])));
     }
 
     [Fact]
