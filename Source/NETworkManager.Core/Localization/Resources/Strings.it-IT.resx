@@ -5912,7 +5912,7 @@ Con "Usa dimensione visualizzazione attuale come dimensione schermo", la dimensi
     <value>Nessuna console trovata. Aggiungi una console nelle impostazioni...</value>
   </data>
   <data name="ConsoleProcessHasEnded" xml:space="preserve">
-    <value>Il processo della console è terminato!</value>
+    <value>Il processo della console è stato terminato!</value>
   </data>
   <data name="ApplyThemeToConsoles" xml:space="preserve">
     <value>Applica tema alle console</value>
@@ -5923,9 +5923,9 @@ Con "Usa dimensione visualizzazione attuale come dimensione schermo", la dimensi
   <data name="HelpMessage_ApplyThemeToConsoles" xml:space="preserve">
     <value>Se abiliti questa opzione, le impostazioni predefinite delle console (ad esempio PowerShell, Command Prompt, WSL) nel registro in HKCU:\Console verranno sovrascritte in modo che corrispondano al tema dell'applicazione. Si tratta di un'impostazione di sistema globale che potrebbe influire sull'aspetto delle normali finestre della console.
 
-Verranno modificate solo le console configurate nelle impostazioni di Terminale.
+Verranno modificate solo le console configurate nelle impostazioni del  Terminale.
 
-Per maggiori dettagli fai clic nell'angolo in alto a destra sul pulsante 'Guida/Documentazione' (a sinistra del pulsante 'Riduci a icona') o accedi a https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance. Ecco i valori documentati che verranno adeguati.
+Per maggiori dettagli fai clic nell'angolo in alto a destra su  'Guida/Documentazione' (a sinistra del pulsante 'Riduci a icona') o accedi a https://borntoberoot.net/NETworkManager/Documentation/Settings/Appearance. Questi sono i valori documentati che verranno adeguati.
 
 Se l'opzione viene nuovamente disabilitata, i valori non verranno più modificati. Tuttavia, NON verranno ripristinati i valori originali.</value>
   </data>
@@ -5936,7 +5936,7 @@ Se l'opzione viene nuovamente disabilitata, i valori non verranno più modificat
     <value>PowerShell</value>
   </data>
   <data name="ConsoleWindowNotFoundMessage" xml:space="preserve">
-    <value>La finestra della console non è stata trovata. Controlla se la console si avvia al di fuori dell'applicazione.</value>
+    <value>Impossibile trovare la finestra della console. Controlla se la console si avvia al di fuori dell'applicazione.</value>
   </data>
   <data name="ConsoleXIsNotConfiguredMessage" xml:space="preserve">
     <value>La console "{0}" non è configurata. Aggiungila nelle impostazioni o selezionane un'altra nel profilo o nel gruppo.</value>
