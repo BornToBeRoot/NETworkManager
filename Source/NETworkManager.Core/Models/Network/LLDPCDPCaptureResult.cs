@@ -21,4 +21,9 @@ public class LLDPCDPCaptureResult
     ///     Nothing was captured, because these capture sessions of other programs exist (Windows allows only one).
     /// </summary>
     public IReadOnlyList<string> OtherSessions { get; init; } = [];
+
+    /// <summary>
+    ///     Errors of single network adapters that couldn't be captured (the others were).
+    /// </summary>
+    public IReadOnlyList<string> Warnings { get; init; } = [];
 }

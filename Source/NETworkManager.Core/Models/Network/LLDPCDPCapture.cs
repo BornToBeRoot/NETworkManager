@@ -40,20 +40,20 @@ public static class LLDPCDPCapture
     /// </summary>
     /// <param name="duration">Duration of the capture.</param>
     /// <param name="protocol">Protocol to capture.</param>
-    /// <param name="removeOtherSessions">
-    ///     Removes capture sessions of other programs. Otherwise, nothing is captured if there are any (see
+    /// <param name="sessionsToRemove">
+    ///     Capture sessions of other programs that can be removed. Nothing is captured if there are others (see
     ///     <see cref="LLDPCDPCaptureResult.OtherSessions" />).
     /// </param>
     /// <param name="stopToken">Stops the capture.</param>
     /// <returns>Result of the capture. The task doesn't need the thread of the caller to complete.</returns>
     public static Task<LLDPCDPCaptureResult> CaptureAsync(TimeSpan duration, LLDPCDPProtocol protocol,
-        bool removeOtherSessions, CancellationToken stopToken)
+        IReadOnlyCollection<string> sessionsToRemove, CancellationToken stopToken)
     {
-        return Task.Run(() => Capture(duration, protocol, removeOtherSessions, stopToken), CancellationToken.None);
+        return Task.Run(() => Capture(duration, protocol, sessionsToRemove, stopToken), CancellationToken.None);
     }
 
     private static async Task<LLDPCDPCaptureResult> Capture(TimeSpan duration, LLDPCDPProtocol protocol,
-        bool removeOtherSessions, CancellationToken stopToken)
+        IReadOnlyCollection<string> sessionsToRemove, CancellationToken stopToken)
     {
         using var runspace = RunspaceFactory.CreateRunspace();
         runspace.Open();
@@ -69,7 +69,11 @@ public static class LLDPCDPCapture
         var sessions = GetSessions(runspace);
         var otherSessions = sessions.Where(x => !IsLeftoverSession(x, Environment.ProcessId, IsInstanceRunning)).ToList();
 
-        if (otherSessions.Count > 0 && !removeOtherSessions)
+        // Stopped while PowerShell was started: don't change anything
+        if (stopToken.IsCancellationRequested)
+            return new LLDPCDPCaptureResult();
+
+        if (otherSessions.Except(sessionsToRemove).Any())
             return new LLDPCDPCaptureResult { OtherSessions = otherSessions };
 
         // Also the leftover ones, e.g. if the application crashed while capturing
@@ -80,7 +84,7 @@ public static class LLDPCDPCapture
 
         try
         {
-            StartSession(runspace, filePath, protocol, adapters);
+            var warnings = StartSession(runspace, filePath, protocol, adapters);
 
             try
             {
@@ -93,7 +97,11 @@ public static class LLDPCDPCapture
 
             Invoke(runspace, "param($Name) Stop-NetEventSession -Name $Name", ("Name", SessionName));
 
-            return new LLDPCDPCaptureResult { Packages = GetPackages(ReadFrames(filePath), adapters) };
+            return new LLDPCDPCaptureResult
+            {
+                Packages = GetPackages(ReadFrames(filePath), adapters),
+                Warnings = warnings
+            };
         }
         finally
         {
@@ -194,7 +202,10 @@ public static class LLDPCDPCapture
     /// </summary>
     private static List<LLDPCDPAdapter> GetAdapters(Runspace runspace)
     {
-        return Invoke(runspace, "Get-NetAdapter | Where-Object { $_.Status -eq 'Up' -and $_.InterfaceType -eq 6 }")
+        // Select-Object: some properties (e.g. MacAddress) are scripts, which can only be read while the pipeline runs
+        return Invoke(runspace,
+                "Get-NetAdapter | Where-Object { $_.Status -eq 'Up' -and $_.InterfaceType -eq 6 } | " +
+                "Select-Object InterfaceIndex, Name, InterfaceDescription, MacAddress, HardwareInterface")
             .Select(x => new LLDPCDPAdapter(
                 Convert.ToInt32(x.Properties["InterfaceIndex"].Value.ToString()),
                 x.Properties["Name"]?.Value?.ToString(),
@@ -209,7 +220,11 @@ public static class LLDPCDPCapture
         return Invoke(runspace, "Get-NetEventSession | ForEach-Object { $_.Name }").Select(x => x.ToString()).ToList();
     }
 
-    private static void StartSession(Runspace runspace, string filePath, LLDPCDPProtocol protocol,
+    /// <summary>
+    ///     Creates and starts the capture session.
+    /// </summary>
+    /// <returns>Errors of the network adapters that can't be captured.</returns>
+    private static List<string> StartSession(Runspace runspace, string filePath, LLDPCDPProtocol protocol,
         IReadOnlyList<LLDPCDPAdapter> adapters)
     {
         Invoke(runspace,
@@ -221,7 +236,8 @@ public static class LLDPCDPCapture
             "-CaptureType Physical -LinkLayerAddress $Addresses | Out-Null",
             ("Name", SessionName), ("Addresses", GetDestinationAddresses(protocol)));
 
-        var addedAdapters = 0;
+        List<string> errors = [];
+        var isHardwareAdded = false;
 
         foreach (var adapter in adapters)
         {
@@ -230,16 +246,24 @@ public static class LLDPCDPCapture
                 Invoke(runspace, "param($Name) Add-NetEventNetworkAdapter -Name $Name -PromiscuousMode $true | Out-Null",
                     ("Name", adapter.Name));
 
-                addedAdapters++;
+                isHardwareAdded |= adapter.IsHardware;
             }
-            // Only an error if it was the last one, the others can still be used
-            catch (Exception ex) when (addedAdapters > 0 || adapter != adapters[^1])
+            // The others can still be used
+            catch (Exception ex)
             {
                 Log.Warn($"Network adapter \"{adapter.Name}\" can't be captured: {ex.Message}");
+
+                errors.Add($"{adapter.Name}: {ex.Message}");
             }
         }
 
+        // The packets of the switch are not received with virtual adapters only
+        if (!isHardwareAdded)
+            throw new InvalidOperationException(string.Join(Environment.NewLine, errors));
+
         Invoke(runspace, "param($Name) Start-NetEventSession -Name $Name", ("Name", SessionName));
+
+        return errors;
     }
 
     /// <summary>

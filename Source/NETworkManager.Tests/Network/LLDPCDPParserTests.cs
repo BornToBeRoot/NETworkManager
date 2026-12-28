@@ -227,6 +227,10 @@ public class LLDPCDPParserTests
     // Text (locally assigned) and binary data sent as text
     [InlineData("07 7377312D31", "sw1-1")]
     [InlineData("07 02005E1000AB", "02:00:5E:10:00:AB")]
+    [InlineData("07 0026B94567A1", "00:26:B9:45:67:A1")]
+    [InlineData("07 F826B94567A1", "F8:26:B9:45:67:A1")]
+    [InlineData("07 7377312D310D0A00", "sw1-1")]
+    [InlineData("07 42FC726F2D31 31", "Büro-11")]
     // Without a value
     [InlineData("04", null)]
     public void Parse_LldpChassisId(string value, string expected)

@@ -560,6 +560,9 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     /// </summary>
     private async Task Capture()
     {
+        var previousState = (IsCaptured, IsNoPackageReceived, LastCaptureTime);
+        var previousResults = Results.ToList();
+
         IsCaptured = true;
         IsStatusMessageDisplayed = false;
         IsNoPackageReceived = false;
@@ -567,23 +570,32 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
 
         try
         {
-            var result = await RunCapture(false);
+            List<string> sessionsToRemove = [];
 
-            // Nothing to ask if the user has already stopped it
-            if (result.OtherSessions.Count > 0 && _cancellationTokenSource.IsCancellationRequested)
-                return;
+            var result = await RunCapture(sessionsToRemove);
 
-            if (result.OtherSessions.Count > 0)
+            // Asked again if there is another one after the question
+            while (result.OtherSessions.Count > 0)
             {
                 if (!await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow,
                         Strings.CaptureSessionExists,
                         Strings.CaptureSessionExistsMessage + Environment.NewLine + Environment.NewLine +
                         string.Join(Environment.NewLine, result.OtherSessions),
                         ChildWindowIcon.Question, Strings.Capture))
-                    return;
+                {
+                    // Nothing was captured
+                    Results.ReplaceAll(previousResults);
+                    (IsCaptured, IsNoPackageReceived, LastCaptureTime) = previousState;
 
-                result = await RunCapture(true);
+                    return;
+                }
+
+                sessionsToRemove.AddRange(result.OtherSessions);
+
+                result = await RunCapture(sessionsToRemove);
             }
+
+            LastCaptureTime = DateTime.Now;
 
             if (result.IsAdapterMissing)
             {
@@ -593,19 +605,20 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
 
             ShowResults(result.Packages);
 
-            if (_cancellationTokenSource.IsCancellationRequested)
+            if (result.Warnings.Count > 0)
+                SetStatusMessage(string.Join(Environment.NewLine, result.Warnings), StatusLevel.Warning);
+            else if (_cancellationTokenSource.IsCancellationRequested)
                 SetStatusMessage(Strings.CanceledByUserMessage, StatusLevel.None);
         }
         catch (Exception ex)
         {
             Log.Error("Error while capturing LLDP / CDP packets", ex);
 
+            LastCaptureTime = DateTime.Now;
             SetStatusMessage(ex.Message, StatusLevel.Error);
         }
         finally
         {
-            LastCaptureTime = DateTime.Now;
-
             // Export: the commands are only updated on the next input otherwise
             CommandManager.InvalidateRequerySuggested();
         }
@@ -626,8 +639,8 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     /// <summary>
     /// Runs a capture and shows the remaining time meanwhile.
     /// </summary>
-    /// <param name="removeOtherSessions">Remove the capture sessions of other programs.</param>
-    private async Task<LLDPCDPCaptureResult> RunCapture(bool removeOtherSessions)
+    /// <param name="sessionsToRemove">Capture sessions of other programs that can be removed.</param>
+    private async Task<LLDPCDPCaptureResult> RunCapture(IReadOnlyCollection<string> sessionsToRemove)
     {
         _cancellationTokenSource?.Dispose();
         _cancellationTokenSource = new CancellationTokenSource();
@@ -642,7 +655,7 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
         try
         {
             _captureTask = LLDPCDPCapture.CaptureAsync(TimeSpan.FromSeconds(CaptureDuration),
-                SelectedProtocol, removeOtherSessions, _cancellationTokenSource.Token);
+                SelectedProtocol, sessionsToRemove, _cancellationTokenSource.Token);
 
             return await _captureTask;
         }

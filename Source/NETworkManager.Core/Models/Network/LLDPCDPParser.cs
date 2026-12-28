@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Text;
+using System.Text.Unicode;
 using NETworkManager.Utilities;
 
 namespace NETworkManager.Models.Network;
@@ -282,13 +283,32 @@ public static class LLDPCDPParser
         if (value[0] == networkAddressSubtype)
             return ReadIPAddress(id[0], id[1..]) ?? ToHex(id);
 
+        // Some devices send binary data, e.g. a MAC address
+        if (IsBinary(id))
+            return ToHex(id);
+
         var text = ReadText(id);
 
-        // Some devices send a MAC address as text (60:22:32:8b:da:19) or as binary data
+        // ... or a MAC address as text (60:22:32:8b:da:19)
         if (text is { Length: 17 } && MACAddressHelper.IsMACAddress(text))
             return MACAddressHelper.GetDefaultFormat(text);
 
-        return text != null && text.Any(char.IsControl) ? ToHex(id) : text;
+        return text;
+    }
+
+    /// <summary>
+    ///     Checks if an ID isn't a text: it contains control characters (except at the end) or has the length of a MAC
+    ///     address and isn't valid UTF-8.
+    /// </summary>
+    private static bool IsBinary(ReadOnlySpan<byte> id)
+    {
+        foreach (var value in id.TrimEnd("\0 \t\r\n"u8))
+        {
+            if (value is < 0x20 or 0x7F)
+                return true;
+        }
+
+        return id.Length == 6 && !Utf8.IsValid(id);
     }
 
     /// <summary>
