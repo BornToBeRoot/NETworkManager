@@ -560,6 +560,10 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     /// </summary>
     private async Task Capture()
     {
+        var previousState = (IsCaptured, IsNoPackageReceived);
+        var previousResults = Results.ToList();
+        var hasResult = false;
+
         IsCaptured = true;
         IsStatusMessageDisplayed = false;
         IsNoPackageReceived = false;
@@ -568,8 +572,6 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
         try
         {
             var result = await RunCapture();
-
-            LastCaptureTime = DateTime.Now;
 
             if (result.IsAdapterMissing)
             {
@@ -583,20 +585,35 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
                 return;
             }
 
+            if (_cancellationTokenSource.IsCancellationRequested)
+            {
+                SetStatusMessage(Strings.CanceledByUserMessage, StatusLevel.None);
+
+                // The switch may just not have sent a packet yet
+                if (result.Packages.Count == 0)
+                    return;
+            }
+
+            LastCaptureTime = DateTime.Now;
             ShowResults(result.Packages);
 
-            if (_cancellationTokenSource.IsCancellationRequested)
-                SetStatusMessage(Strings.CanceledByUserMessage, StatusLevel.None);
+            hasResult = true;
         }
         catch (Exception ex)
         {
             Log.Error("Error while capturing LLDP / CDP packets", ex);
 
-            LastCaptureTime = DateTime.Now;
             SetStatusMessage(ex.Message, StatusLevel.Error);
         }
         finally
         {
+            // Keep the result of the last capture (with its time)
+            if (!hasResult)
+            {
+                Results.ReplaceAll(previousResults);
+                (IsCaptured, IsNoPackageReceived) = previousState;
+            }
+
             // Export: the commands are only updated on the next input otherwise
             CommandManager.InvalidateRequerySuggested();
         }

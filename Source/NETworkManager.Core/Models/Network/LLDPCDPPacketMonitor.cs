@@ -62,31 +62,42 @@ public static partial class LLDPCDPPacketMonitor
     }
 
     /// <summary>
-    ///     Checks if the Packet Monitor is used by another program or another instance of the application.
-    /// </summary>
-    /// <param name="isLeftover">Checks if a filter with the name was left by this application, e.g. after a crash.</param>
-    /// <returns>True if the Packet Monitor can't be used.</returns>
-    public static bool IsInUse(Func<string, bool> isLeftover)
-    {
-        return IsInUse(Run("filter", "list"), Run("status"), isLeftover);
-    }
-
-    /// <summary>
-    ///     Starts the capture. <see cref="Reset" /> must be called afterwards, also if it fails.
+    ///     Starts the capture, if the Packet Monitor isn't used by another program or another instance of the
+    ///     application. <see cref="Stop" /> and <see cref="RemoveFilters" /> (or <see cref="Reset" />) must be called
+    ///     afterwards.
     /// </summary>
     /// <param name="name">Name of the filters.</param>
     /// <param name="filePath">File the packets are written to.</param>
     /// <param name="destinationAddresses">Destination MAC addresses of the packets.</param>
-    public static void Start(string name, string filePath, IEnumerable<string> destinationAddresses)
+    /// <param name="isLeftover">Checks if a filter with the name was left by this application, e.g. after a crash.</param>
+    /// <returns>False if the Packet Monitor is in use, it isn't changed then.</returns>
+    public static bool TryStart(string name, string filePath, IEnumerable<string> destinationAddresses,
+        Func<string, bool> isLeftover)
     {
-        // Left by this application, see IsInUse
-        if (FilterRegex().IsMatch(Run("filter", "list")))
+        var filterList = Run("filter", "list");
+
+        if (IsInUse(filterList, Run("status"), isLeftover))
+            return false;
+
+        // Left by this application
+        if (FilterRegex().IsMatch(filterList))
             Reset();
 
-        foreach (var address in destinationAddresses)
-            Run("filter", "add", name, "-m", address);
+        try
+        {
+            foreach (var address in destinationAddresses)
+                Run("filter", "add", name, "-m", address);
 
-        Run("start", "--capture", "--comp", "nics", "--pkt-size", "0", "--file-name", filePath);
+            Run("start", "--capture", "--comp", "nics", "--pkt-size", "0", "--file-name", filePath);
+        }
+        catch
+        {
+            // Don't stop it, another program may have started it in the meantime
+            RemoveFilters();
+            throw;
+        }
+
+        return true;
     }
 
     /// <summary>
@@ -113,6 +124,14 @@ public static partial class LLDPCDPPacketMonitor
             Log.Error("Packet Monitor could not be stopped", ex);
         }
 
+        RemoveFilters();
+    }
+
+    /// <summary>
+    ///     Removes all filters. An error is only logged.
+    /// </summary>
+    public static void RemoveFilters()
+    {
         try
         {
             Run("filter", "remove");

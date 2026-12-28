@@ -53,15 +53,16 @@ public static class LLDPCDPCapture
         if (stopToken.IsCancellationRequested)
             return new LLDPCDPCaptureResult();
 
-        if (LLDPCDPPacketMonitor.IsInUse(x => IsLeftover(x, Environment.ProcessId, IsInstanceRunning)))
+        var filePath = Path.Combine(Path.GetTempPath(), $"{FilterName}_{Guid.NewGuid():N}.etl");
+
+        if (!LLDPCDPPacketMonitor.TryStart(FilterName, filePath, GetDestinationAddresses(protocol),
+                x => IsLeftover(x, Environment.ProcessId, IsInstanceRunning)))
             return new LLDPCDPCaptureResult { IsPacketMonitorInUse = true };
 
-        var filePath = Path.Combine(Path.GetTempPath(), $"{FilterName}_{Guid.NewGuid():N}.etl");
+        var isRunning = true;
 
         try
         {
-            LLDPCDPPacketMonitor.Start(FilterName, filePath, GetDestinationAddresses(protocol));
-
             try
             {
                 await Task.Delay(duration, stopToken);
@@ -72,6 +73,7 @@ public static class LLDPCDPCapture
             }
 
             LLDPCDPPacketMonitor.Stop();
+            isRunning = false;
 
             return new LLDPCDPCaptureResult
             {
@@ -80,7 +82,11 @@ public static class LLDPCDPCapture
         }
         finally
         {
-            LLDPCDPPacketMonitor.Reset();
+            // Once stopped, another program can use it
+            if (isRunning)
+                LLDPCDPPacketMonitor.Reset();
+            else
+                LLDPCDPPacketMonitor.RemoveFilters();
 
             try
             {

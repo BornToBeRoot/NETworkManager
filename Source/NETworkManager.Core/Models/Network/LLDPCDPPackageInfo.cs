@@ -109,7 +109,8 @@ public class LLDPCDPPackageInfo : PropertyChangedBase
     private System.Net.IPAddress FirstAddress => $"{IPAddress};{Management}"
         .Split(';', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
         .Select(x => System.Net.IPAddress.TryParse(x, out var address) ? address : null)
-        .Where(x => x != null)
+        // Some devices send 0.0.0.0 if no address is configured
+        .Where(x => x != null && !x.Equals(System.Net.IPAddress.Any) && !x.Equals(System.Net.IPAddress.IPv6Any))
         .OrderBy(x => x.AddressFamily)
         .ThenBy(x => x.IsIPv6LinkLocal)
         .Select(x => x.IsIPv6LinkLocal && LocalInterfaceIndex > 0
