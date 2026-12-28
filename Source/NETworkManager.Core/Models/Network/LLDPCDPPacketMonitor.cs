@@ -47,12 +47,17 @@ public static partial class LLDPCDPPacketMonitor
     /// <returns>True if the Packet Monitor can't be used.</returns>
     public static bool IsInUse(string filterList, string status, Func<string, bool> isLeftover)
     {
-        var filters = FilterRegex().Matches(filterList).Select(x => x.Groups[1].Value).ToList();
+        var filters = GetFilterNames(filterList);
 
-        if (filters.Count > 0)
-            return !filters.All(isLeftover);
+        if (filters.Count == 0)
+            return IsRunning(status);
 
-        return IsRunning(status);
+        return !filters.All(isLeftover) || (IsRunning(status) && IsOtherCapture(status, filters[0]));
+    }
+
+    private static List<string> GetFilterNames(string filterList)
+    {
+        return FilterRegex().Matches(filterList).Select(x => x.Groups[1].Value).ToList();
     }
 
     private static bool IsRunning(string status)
@@ -62,26 +67,44 @@ public static partial class LLDPCDPPacketMonitor
     }
 
     /// <summary>
+    ///     Checks if the running capture was started by someone else: its file is shown, the name of our files starts
+    ///     with the name of the filters.
+    /// </summary>
+    /// <param name="status">Output of "pktmon status".</param>
+    /// <param name="name">Name of the filters.</param>
+    /// <returns>True if the file of the capture is another one.</returns>
+    public static bool IsOtherCapture(string status, string name)
+    {
+        return status.Contains(".etl", StringComparison.OrdinalIgnoreCase) &&
+               !status.Contains(name + "_", StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
     ///     Starts the capture, if the Packet Monitor isn't used by another program or another instance of the
-    ///     application. <see cref="Stop" /> and <see cref="RemoveFilters" /> (or <see cref="Reset" />) must be called
-    ///     afterwards.
+    ///     application. <see cref="Stop" /> must be called afterwards.
     /// </summary>
     /// <param name="name">Name of the filters.</param>
-    /// <param name="filePath">File the packets are written to.</param>
+    /// <param name="filePath">File the packets are written to, its name must start with the name of the filters and "_".</param>
     /// <param name="destinationAddresses">Destination MAC addresses of the packets.</param>
     /// <param name="isLeftover">Checks if a filter with the name was left by this application, e.g. after a crash.</param>
     /// <returns>False if the Packet Monitor is in use, it isn't changed then.</returns>
     public static bool TryStart(string name, string filePath, IEnumerable<string> destinationAddresses,
         Func<string, bool> isLeftover)
     {
-        var filterList = Run("filter", "list");
+        var filters = Run("filter", "list");
+        var status = Run("status");
 
-        if (IsInUse(filterList, Run("status"), isLeftover))
+        if (IsInUse(filters, status, isLeftover))
             return false;
 
         // Left by this application
-        if (FilterRegex().IsMatch(filterList))
-            Reset();
+        if (GetFilterNames(filters).Count > 0)
+        {
+            if (IsRunning(status))
+                Run("stop");
+
+            Run("filter", "remove");
+        }
 
         try
         {
@@ -93,7 +116,7 @@ public static partial class LLDPCDPPacketMonitor
         catch
         {
             // Don't stop it, another program may have started it in the meantime
-            RemoveFilters();
+            RemoveFilters(name);
             throw;
         }
 
@@ -101,40 +124,36 @@ public static partial class LLDPCDPPacketMonitor
     }
 
     /// <summary>
-    ///     Stops the capture, the file can be read afterwards.
+    ///     Stops the capture and removes the filters, the file can be read afterwards. Nothing is stopped if it was
+    ///     already stopped by someone else.
     /// </summary>
-    public static void Stop()
-    {
-        Run("stop");
-    }
-
-    /// <summary>
-    ///     Stops the capture, if it is still running, and removes all filters. Errors are only logged, so they don't
-    ///     replace the result or the error of the capture.
-    /// </summary>
-    public static void Reset()
+    /// <param name="name">Name of the filters.</param>
+    public static void Stop(string name)
     {
         try
         {
-            if (IsRunning(Run("status")))
-                Stop();
-        }
-        catch (Exception ex)
-        {
-            Log.Error("Packet Monitor could not be stopped", ex);
-        }
+            var status = Run("status");
 
-        RemoveFilters();
+            if (IsRunning(status) && !IsOtherCapture(status, name))
+                Run("stop");
+        }
+        finally
+        {
+            RemoveFilters(name);
+        }
     }
 
     /// <summary>
-    ///     Removes all filters. An error is only logged.
+    ///     Removes the filters, if there are no others (only all can be removed). An error is only logged.
     /// </summary>
-    public static void RemoveFilters()
+    private static void RemoveFilters(string name)
     {
         try
         {
-            Run("filter", "remove");
+            var filters = GetFilterNames(Run("filter", "list"));
+
+            if (filters.Count > 0 && filters.All(x => x == name))
+                Run("filter", "remove");
         }
         catch (Exception ex)
         {

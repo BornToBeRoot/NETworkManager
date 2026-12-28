@@ -61,24 +61,26 @@ public static class LLDPCDPCapture
                 x => IsLeftover(x, Environment.ProcessId, IsInstanceRunning)))
             return new LLDPCDPCaptureResult { IsPacketMonitorInUse = true };
 
-        var isRunning = true;
-        List<Socket> sockets = [];
-
         try
         {
-            EnablePromiscuousMode(adapters, sockets);
+            List<Socket> sockets = [];
 
             try
             {
+                EnablePromiscuousMode(adapters, sockets);
+
                 await Task.Delay(duration, stopToken);
             }
             catch (OperationCanceledException)
             {
                 // Stopped: return the packets captured so far
             }
+            finally
+            {
+                sockets.ForEach(x => x.Dispose());
 
-            LLDPCDPPacketMonitor.Stop();
-            isRunning = false;
+                LLDPCDPPacketMonitor.Stop(FilterName);
+            }
 
             return new LLDPCDPCaptureResult
             {
@@ -87,14 +89,6 @@ public static class LLDPCDPCapture
         }
         finally
         {
-            sockets.ForEach(x => x.Dispose());
-
-            // Once stopped, another program can use it
-            if (isRunning)
-                LLDPCDPPacketMonitor.Reset();
-            else
-                LLDPCDPPacketMonitor.RemoveFilters();
-
             try
             {
                 File.Delete(filePath);
@@ -204,26 +198,29 @@ public static class LLDPCDPCapture
                      .GetAllNetworkInterfaces()
                      .Where(x => adapters.Any(y => y.Name == x.Name)))
         {
-            try
+            // IPv4 first. An address can't be used right after the cable was connected, one is enough.
+            foreach (var address in networkInterface.GetIPProperties().UnicastAddresses.Select(x => x.Address)
+                         .OrderBy(x => x.AddressFamily))
             {
-                // IPv4 first
-                var address = networkInterface.GetIPProperties().UnicastAddresses.Select(x => x.Address)
-                    .OrderBy(x => x.AddressFamily).FirstOrDefault();
+                Socket socket = null;
 
-                if (address == null)
-                    continue;
+                try
+                {
+                    socket = new Socket(address.AddressFamily, SocketType.Raw,
+                        address.AddressFamily == AddressFamily.InterNetwork ? ProtocolType.IP : ProtocolType.IPv6);
+                    socket.Bind(new IPEndPoint(address, 0));
+                    socket.IOControl(IOControlCode.ReceiveAll, BitConverter.GetBytes(1), new byte[4]);
 
-                var socket = new Socket(address.AddressFamily, SocketType.Raw,
-                    address.AddressFamily == AddressFamily.InterNetwork ? ProtocolType.IP : ProtocolType.IPv6);
-                sockets.Add(socket);
+                    sockets.Add(socket);
+                    break;
+                }
+                // LLDP can usually be received anyway
+                catch (Exception ex)
+                {
+                    socket?.Dispose();
 
-                socket.Bind(new IPEndPoint(address, 0));
-                socket.IOControl(IOControlCode.ReceiveAll, BitConverter.GetBytes(1), new byte[4]);
-            }
-            // LLDP can usually be received anyway
-            catch (Exception ex)
-            {
-                Log.Warn($"Promiscuous mode of \"{networkInterface.Name}\" could not be enabled", ex);
+                    Log.Warn($"Promiscuous mode of \"{networkInterface.Name}\" could not be enabled with {address}", ex);
+                }
             }
         }
     }
