@@ -22,9 +22,10 @@ public static class LLDPCDPCapture
     private static readonly ILog Log = LogManager.GetLogger(typeof(LLDPCDPCapture));
 
     /// <summary>
-    ///     The name of the filters contains the process ID, several instances of the application can be open.
+    ///     The name of the filters contains the process ID, several instances of the application can be open. It must be
+    ///     short: "pktmon filter list" cuts off names with more than about 24 characters.
     /// </summary>
-    private const string FilterNamePrefix = "NETworkManager_LLDPCDPCapture_";
+    private const string FilterNamePrefix = "NETworkManager_";
 
     private static readonly string FilterName = FilterNamePrefix + Environment.ProcessId;
 

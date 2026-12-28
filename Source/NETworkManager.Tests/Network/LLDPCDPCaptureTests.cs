@@ -97,13 +97,15 @@ public class LLDPCDPCaptureTests
 
     [Theory]
     // Own process, crashed instance
-    [InlineData("NETworkManager_LLDPCDPCapture_100", true)]
-    [InlineData("NETworkManager_LLDPCDPCapture_300", true)]
+    [InlineData("NETworkManager_100", true)]
+    [InlineData("NETworkManager_300", true)]
     // Running instance
-    [InlineData("NETworkManager_LLDPCDPCapture_200", false)]
+    [InlineData("NETworkManager_200", false)]
     // Other programs
-    [InlineData("NETworkManager_LLDPCDPCapture_", false)]
-    [InlineData("NETworkManager_LLDPCDPCapture_1a", false)]
+    [InlineData("NETworkManager_", false)]
+    [InlineData("NETworkManager_1a", false)]
+    // Cut off by "pktmon filter list"
+    [InlineData("NETworkManager_LLDPCDPCa...", false)]
     [InlineData("Capture-637000000000000000", false)]
     [InlineData("300", false)]
     public void IsLeftover_OnlyOfInstancesThatAreNotRunning(string name, bool expected)
