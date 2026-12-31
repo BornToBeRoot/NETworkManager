@@ -137,6 +137,7 @@ Release date: **xx.xx.2026**
 - A custom installation folder is kept on an update. Before, a silent update installed to `Program Files` and the system-wide policies (`config.json`) in the old folder were no longer applied. [#3829](https://github.com/BornToBeRoot/NETworkManager/pull/3829)
 - The x64 and ARM64 setup of the same version replace each other instead of being installed twice, and a failed update restores the old version. The installed apps show the full version. [#3829](https://github.com/BornToBeRoot/NETworkManager/pull/3829)
 - Opening NETworkManager from the start menu no longer starts a repair for other users of the computer. [#3829](https://github.com/BornToBeRoot/NETworkManager/pull/3829)
+- NETworkManager keeps its taskbar icon after an update. If you pinned it before this update, unpin it and pin it again from the start menu. [b05aa14](https://github.com/BornToBeRoot/NETworkManager/commit/b05aa148f1b4df49742c3a0bc67dcdfcc5ad49b0)
 - NETworkManager saves and closes when a setup closes it, so later updates no longer need a restart of Windows. Close NETworkManager before you update to this version. [#3829](https://github.com/BornToBeRoot/NETworkManager/pull/3829)
 - The Chocolatey package no longer uninstalls another product with a similar name, and stops with a clear message on 32-bit Windows or if version 2024.4.21.0 or older is still installed. [#3829](https://github.com/BornToBeRoot/NETworkManager/pull/3829)
 
