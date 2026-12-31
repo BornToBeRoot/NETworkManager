@@ -1,10 +1,9 @@
 ﻿<Project Sdk="WixToolset.Sdk/6.0.2">
     <PropertyGroup>
-        <!-- Desktop shortcut:
-             ICE69: its component has a registry value as key path (so it can be disabled with DESKTOPSHORTCUT=0), but the
-             shortcut targets the exe file of another component. Both are in the same feature - safe to ignore.
-             ICE38, ICE43, ICE57: expect a key path in HKCU for a folder of the user, but the setup is always per-machine
-             (the shortcut is created on the public desktop) and HKCU starts a repair for every other user. -->
+        <!-- ICE69: the desktop shortcut is in a separate component so it can be disabled with DESKTOPSHORTCUT=0.
+             Its target is the exe file of another component in the same feature.
+             ICE38, ICE43, ICE57: the setup installs both shortcuts for all users, so their key paths are also
+             per-machine (the exe file and a registry value in HKLM). -->
         <SuppressIces>ICE38;ICE43;ICE57;ICE69</SuppressIces>
     </PropertyGroup>
     <ItemGroup>
