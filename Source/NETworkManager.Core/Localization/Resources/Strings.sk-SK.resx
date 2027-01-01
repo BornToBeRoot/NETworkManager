@@ -1078,9 +1078,6 @@ Súbory profilov nie sú ovplyvnené!</value>
   <data name="TheFollowingParametersCanNotBeProcesses" xml:space="preserve">
     <value>Nasledujúce parametre nemožno spracovať:</value>
   </data>
-  <data name="TheProcessCanTakeUpSomeTimeAndResources" xml:space="preserve">
-    <value>Proces môže trvať dlhšie a spotrebovať prostriedky (CPU / RAM).</value>
-  </data>
   <data name="TimeoutOnSNMPQuery" xml:space="preserve">
     <value>Vypršal časový limit dotazu SNMP. Hostiteľ možno nie je dostupný alebo je nesprávna komunita / heslo.</value>
   </data>
@@ -1705,12 +1702,6 @@ Súbory profilov nie sú ovplyvnené!</value>
   </data>
   <data name="Design" xml:space="preserve">
     <value>Dizajn</value>
-  </data>
-  <data name="EnterSubnetsToCreateAWideSubnet" xml:space="preserve">
-    <value>Zadajte podsiete na vytvorenie širokej podsiete...</value>
-  </data>
-  <data name="WideSubnet" xml:space="preserve">
-    <value>Široká podsieť</value>
   </data>
   <data name="AddIPv4AddressDots" xml:space="preserve">
     <value>Pridať adresu IPv4...</value>
@@ -2617,9 +2608,6 @@ Chybové hlásenie:
   </data>
   <data name="Library_Octokit_Description" xml:space="preserve">
     <value>Klientska knižnica rozhrania GitHub API pre .NET</value>
-  </data>
-  <data name="Library_PSDicoveryProtocol_Description" xml:space="preserve">
-    <value>Zachytávanie a analýza paketov CDP a LLDP na lokálnych alebo vzdialených počítačoch</value>
   </data>
   <data name="Library_SharpSNMP_Description" xml:space="preserve">
     <value>Sharp SNMP Library - SNMP s otvoreným zdrojovým kódom pre .NET a Mono</value>
@@ -5979,5 +5967,40 @@ Ak sa možnosť znova zakáže, hodnoty sa už nebudú upravovať. Pôvodné hod
   </data>
   <data name="NoMissingConsolesFound" xml:space="preserve">
     <value>Všetky nainštalované konzoly už sú v zozname.</value>
+  </data>
+  <data name="SubnettingManySubnetsMessage" xml:space="preserve">
+    <value>Vytvoria sa podsiete: {0}. Môže to chvíľu trvať a vyžaduje si to veľa pamäte.
+
+Chcete ich vytvoriť?</value>
+  </data>
+  <data name="SubnettingTooManySubnetsMessage" xml:space="preserve">
+    <value>Nie je možné naraz vytvoriť toľko podsietí: {0} (maximum: {1}). Zadajte CIDR bližší k CIDR podsiete.</value>
+  </data>
+  <data name="EnterSubnetsToCreateASupernetDots" xml:space="preserve">
+    <value>Zadajte podsiete na vytvorenie nadsiete...</value>
+  </data>
+  <data name="Supernetting" xml:space="preserve">
+    <value>Zlúčenie do nadsiete</value>
+  </data>
+  <data name="XSubnets" xml:space="preserve">
+    <value>Podsiete: {0}</value>
+  </data>
+  <data name="SubnetsMustBeBothIPv4OrBothIPv6" xml:space="preserve">
+    <value>Obe podsiete musia byť IPv4 alebo obe musia byť IPv6.</value>
+  </data>
+  <data name="AddATabToCalculateSplitOrCombineSubnets" xml:space="preserve">
+    <value>Pridajte kartu na výpočet, rozdelenie alebo zlúčenie podsietí...</value>
+  </data>
+  <data name="NoConnectedWiredNetworkAdapterFound" xml:space="preserve">
+    <value>Nenašiel sa žiadny pripojený káblový sieťový adaptér!</value>
+  </data>
+  <data name="PacketMonitorInUseMessage" xml:space="preserve">
+    <value>Packet Monitor systému Windows (pktmon) sa už používa. Zastavte ho pomocou "pktmon stop", odstráňte jeho filtre pomocou "pktmon filter remove" a skúste to znova.</value>
+  </data>
+  <data name="LastCaptureAtX" xml:space="preserve">
+    <value>Posledné zachytávanie: {0}</value>
+  </data>
+  <data name="XNeighbors" xml:space="preserve">
+    <value>Susedia: {0}</value>
   </data>
 </root>
