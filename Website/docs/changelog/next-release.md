@@ -242,6 +242,7 @@ Release date: **xx.xx.2026**
 - **Wake on LAN** uses the broadcast address of the network of the host. Before, the magic packet could be sent to another network. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
 - The MAC address `00:00:00:00:00:00` (e.g. of Samba servers) is no longer shown. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
 - Usernames with a space (e.g. `John Doe`) can be used for the Windows credentials. [#3839](https://github.com/BornToBeRoot/NETworkManager/pull/3839)
+- Leading zeros in an IP range or subnet are decimal (e.g. `010.0.0.0/24` is `10.0.0.0/24`). Before, another network was scanned, or the application crashed for `08` and `09`.
 
 **Port Scanner**
 
@@ -249,11 +250,13 @@ Release date: **xx.xx.2026**
 - Invalid ports (e.g. `80 81`, in port profiles also `1-2-3`) are no longer accepted. Before, other ports were scanned. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
 - A space in a host (e.g. `server1 server2`) is shown as invalid. Before, it was removed and another host was scanned. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
 - The saved ports of a host are also restored if it is selected from the history with `Up` / `Down` or the mouse wheel. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
+- Leading zeros in an IP range or subnet are decimal (e.g. `010.0.0.0/24` is `10.0.0.0/24`). Before, another network was scanned, or the application crashed for `08` and `09`.
 
 **Ping Monitor**
 
 - A space in a host (e.g. `server1 server2`) is shown as invalid. Before, it was removed and another host was pinged. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
 - The saved protocol and port of a host are also restored if it is selected from the history with `Up` / `Down` or the mouse wheel. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
+- Leading zeros in an IP range or subnet are decimal (e.g. `010.0.0.0/24` is `10.0.0.0/24`). Before, another network was pinged, or the application crashed for `08` and `09`.
 
 **Traceroute**
 
@@ -264,6 +267,11 @@ Release date: **xx.xx.2026**
 
 - **Export...** only offers **Selected** if rows are selected. Before, an empty file was written. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
 - The saved DNS server and type of a host are also restored if it is selected from the history with `Up` / `Down` or the mouse wheel. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
+
+**Subnet Calculator**
+
+- Leading zeros in a subnet are decimal (e.g. `010.0.0.0/24` is `10.0.0.0/24`), also in the run command. Before, another subnet was calculated, or the application crashed for `08` and `09`.
+- `0.0.0.0/0` can be calculated.
 
 **Remote Desktop**
 
