@@ -5101,9 +5101,12 @@ public class SettingsInfo : INotifyPropertyChanged
     ///     <see cref="SubnetCalculator_Supernetting_Subnet1" />).
     /// </summary>
     // TODO (2028): Remove with the upgrade in SettingsManager (files of a version up to 2026.12.27.0)
+    // Not written as null: a previous version that reads the file would use null instead of its empty list and crash
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ObservableCollection<string> SubnetCalculator_WideSubnet_Subnet1 { get; set; }
 
     /// <inheritdoc cref="SubnetCalculator_WideSubnet_Subnet1" />
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public ObservableCollection<string> SubnetCalculator_WideSubnet_Subnet2 { get; set; }
 
     public ObservableCollection<string> SubnetCalculator_Supernetting_Subnet1

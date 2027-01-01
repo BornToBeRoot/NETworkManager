@@ -124,6 +124,20 @@ public class SettingsManagerTests : IDisposable
         Assert.Equal(@"D:\Profiles", deserialized.Profiles_FolderLocation);
     }
 
+    [Fact]
+    public void OldSubnetCalculatorHistoryIsReadButNotWrittenAsNull()
+    {
+        // A previous version that reads the upgraded file would use null instead of its empty list and crash
+        Assert.DoesNotContain("SubnetCalculator_WideSubnet_",
+            SettingsManager.Serialize(new SettingsInfo { Version = "2027.1.1.0" }));
+
+        // Still read for the upgrade
+        var settings = SettingsManager.Deserialize(
+            "{ \"Version\": \"2026.12.27.0\", \"SubnetCalculator_WideSubnet_Subnet1\": [ \"10.0.0.0/24\" ] }");
+
+        Assert.Equal(["10.0.0.0/24"], settings.SubnetCalculator_WideSubnet_Subnet1);
+    }
+
     [Theory]
     [InlineData("")]
     [InlineData("null")]
