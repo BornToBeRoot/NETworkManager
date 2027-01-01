@@ -1078,9 +1078,6 @@ Profilfilene påvirkes ikke!</value>
   <data name="TheFollowingParametersCanNotBeProcesses" xml:space="preserve">
     <value>Følgende parametere kan ikke behandles:</value>
   </data>
-  <data name="TheProcessCanTakeUpSomeTimeAndResources" xml:space="preserve">
-    <value>Prosessen kan ta litt tid og ressurser (CPU / RAM).</value>
-  </data>
   <data name="TimeoutOnSNMPQuery" xml:space="preserve">
     <value>Tidsavbrudd for SNMP-spørringen. Kanskje verten ikke kan nås, eller fellesskapet / passordet er feil.</value>
   </data>
@@ -1705,12 +1702,6 @@ Profilfilene påvirkes ikke!</value>
   </data>
   <data name="Design" xml:space="preserve">
     <value>Design</value>
-  </data>
-  <data name="EnterSubnetsToCreateAWideSubnet" xml:space="preserve">
-    <value>Angi delnett for å opprette et samlet delnett...</value>
-  </data>
-  <data name="WideSubnet" xml:space="preserve">
-    <value>Bredt delnett</value>
   </data>
   <data name="AddIPv4AddressDots" xml:space="preserve">
     <value>Legg til IPv4-adresse...</value>
@@ -2617,9 +2608,6 @@ Feilmelding:
   </data>
   <data name="Library_Octokit_Description" xml:space="preserve">
     <value>Et klientbibliotek for GitHub-API-et for .NET</value>
-  </data>
-  <data name="Library_PSDicoveryProtocol_Description" xml:space="preserve">
-    <value>Samle inn og analyser CDP- og LLDP-pakker på lokale eller eksterne datamaskiner</value>
   </data>
   <data name="Library_SharpSNMP_Description" xml:space="preserve">
     <value>Sharp SNMP Library - SNMP med åpen kildekode for .NET og Mono</value>
@@ -5979,5 +5967,40 @@ Hvis alternativet deaktiveres igjen, endres ikke verdiene lenger. De opprinnelig
   </data>
   <data name="NoMissingConsolesFound" xml:space="preserve">
     <value>Alle installerte konsoller er allerede i listen.</value>
+  </data>
+  <data name="SubnettingManySubnetsMessage" xml:space="preserve">
+    <value>{0} delnett blir opprettet. Dette kan ta litt tid og krever mye minne.
+
+Vil du opprette dem?</value>
+  </data>
+  <data name="SubnettingTooManySubnetsMessage" xml:space="preserve">
+    <value>{0} delnett kan ikke opprettes samtidig (maksimalt {1}). Angi en CIDR som er nærmere delnettets.</value>
+  </data>
+  <data name="EnterSubnetsToCreateASupernetDots" xml:space="preserve">
+    <value>Angi delnett for å opprette et supernett...</value>
+  </data>
+  <data name="Supernetting" xml:space="preserve">
+    <value>Supernettdanning</value>
+  </data>
+  <data name="XSubnets" xml:space="preserve">
+    <value>Delnett: {0}</value>
+  </data>
+  <data name="SubnetsMustBeBothIPv4OrBothIPv6" xml:space="preserve">
+    <value>Begge delnettene må være IPv4, eller begge må være IPv6.</value>
+  </data>
+  <data name="AddATabToCalculateSplitOrCombineSubnets" xml:space="preserve">
+    <value>Legg til en fane for å beregne, dele opp eller slå sammen delnett...</value>
+  </data>
+  <data name="NoConnectedWiredNetworkAdapterFound" xml:space="preserve">
+    <value>Fant ikke noe tilkoblet kablet nettverkskort!</value>
+  </data>
+  <data name="PacketMonitorInUseMessage" xml:space="preserve">
+    <value>Packet Monitor i Windows (pktmon) er allerede i bruk. Stopp den med "pktmon stop", fjern filtrene med "pktmon filter remove", og prøv på nytt.</value>
+  </data>
+  <data name="LastCaptureAtX" xml:space="preserve">
+    <value>Siste innsamling: {0}</value>
+  </data>
+  <data name="XNeighbors" xml:space="preserve">
+    <value>Naboer: {0}</value>
   </data>
 </root>
