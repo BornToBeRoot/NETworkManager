@@ -17,25 +17,22 @@
                 <File Id="NETworkManagerExecutable"
                       Source="$(var.NETworkManager.TargetDir)NETworkManager.exe"
                       KeyPath="yes">
-                    <!-- Start menu shortcut -->
+                    <!-- Start menu shortcut. Both shortcuts use the icon from NETworkManager.exe. A shortcut pinned to
+                         the taskbar would keep the path to the MSI icon even after an update removes it. -->
                     <Shortcut Name="NETworkManager"
                               Directory="ProgramMenuFolder"
-                              Advertise="true"
-                              Icon="icon.ico"
                               Description="A powerful open-source tool for managing networks and troubleshooting network problems!"/>
                 </File>
                 <!-- Saved for the next upgrade (empty = default) -->
                 <RegistryValue Root="HKLM" Key="SOFTWARE\NETworkManager" Name="DesktopShortcut" Value="[DESKTOPSHORTCUT]"/>
             </Component>
 
-            <!-- Desktop shortcut (disabled with DESKTOPSHORTCUT=0). The key path is in HKLM: with HKCU it is missing for
-                 every other user, which starts a repair when they open the start menu shortcut. -->
+            <!-- Desktop shortcut (disabled with DESKTOPSHORTCUT=0) -->
             <Component Directory="DesktopFolder" Condition="DESKTOPSHORTCUT &lt;&gt; &quot;0&quot;">
                 <RegistryValue Root="HKLM" Key="SOFTWARE\NETworkManager" Name="DesktopShortcutEnabled" Value="1" KeyPath="yes"/>
                 <Shortcut Name="NETworkManager"
                           Directory="DesktopFolder"
                           Target="[#NETworkManagerExecutable]"
-                          Icon="icon.ico"
                           Description="A powerful open-source tool for managing networks and troubleshooting network problems!"/>
             </Component>
         </ComponentGroup>

@@ -14,6 +14,7 @@ List of all contributors.
 - mdawsonuk
 - labre_rdc
 - Tyrix
+- guowenju
 
 ## Translators / reviewers on Transifex
 
