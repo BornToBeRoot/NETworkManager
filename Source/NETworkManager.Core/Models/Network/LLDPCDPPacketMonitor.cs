@@ -87,30 +87,47 @@ public static partial class LLDPCDPPacketMonitor
     /// <param name="filePath">File the packets are written to, its name must start with the name of the filters and "_".</param>
     /// <param name="destinationAddresses">Destination MAC addresses of the packets.</param>
     /// <param name="isLeftover">Checks if a filter with the name was left by this application, e.g. after a crash.</param>
-    /// <returns>False if the Packet Monitor is in use, it isn't changed then.</returns>
+    /// <param name="stopToken">Ends waiting for another instance that is just starting a capture.</param>
+    /// <returns>False if the Packet Monitor is in use or the capture was stopped before, it isn't changed then.</returns>
     public static bool TryStart(string name, string filePath, IEnumerable<string> destinationAddresses,
-        Func<string, bool> isLeftover)
+        Func<string, bool> isLeftover, CancellationToken stopToken)
     {
         // Another instance must not start between the check and the start
         using var mutex = new Mutex(false, @"Global\NETworkManager_PacketMonitor");
 
-        try
-        {
-            if (!mutex.WaitOne(TimeSpan.FromSeconds(10)))
-                return false;
-        }
-        catch (AbandonedMutexException)
-        {
-            // The other instance was closed meanwhile, the mutex is ours now
-        }
+        if (!Wait(mutex, stopToken))
+            return false;
 
         try
         {
-            return CheckAndStart(name, filePath, destinationAddresses, isLeftover);
+            return !stopToken.IsCancellationRequested &&
+                   CheckAndStart(name, filePath, destinationAddresses, isLeftover);
         }
         finally
         {
             mutex.ReleaseMutex();
+        }
+    }
+
+    /// <summary>
+    ///     Waits up to 10 seconds for the mutex, usually the other instance only needs a moment.
+    /// </summary>
+    private static bool Wait(Mutex mutex, CancellationToken stopToken)
+    {
+        try
+        {
+            for (var i = 0; i < 100 && !stopToken.IsCancellationRequested; i++)
+            {
+                if (mutex.WaitOne(100))
+                    return true;
+            }
+
+            return false;
+        }
+        catch (AbandonedMutexException)
+        {
+            // The other instance was closed meanwhile, the mutex is ours now
+            return true;
         }
     }
 
@@ -275,7 +292,7 @@ public static partial class LLDPCDPPacketMonitor
 
     /// <summary>
     ///     Assigns the packets to the network adapters. A packet can also be captured at a virtual adapter behind the
-    ///     physical one (e.g. external Hyper-V switch, team), only the physical one is used then.
+    ///     physical one (e.g. external Hyper-V switch, team), maybe without its VLAN tag. Only the physical one is used then.
     /// </summary>
     /// <param name="packets">Received packets with the component they were captured at.</param>
     /// <param name="interfaceIndexes">Interface indexes of the components.</param>
@@ -293,12 +310,14 @@ public static partial class LLDPCDPPacketMonitor
         if (packets.Count > 0 && frames.Count == 0)
             Log.Warn($"{packets.Count} packets of the Packet Monitor don't belong to a used network adapter.");
 
-        var hardwareData = frames.Where(x => x.Adapter.IsHardware).Select(x => Convert.ToHexString(x.Data)).ToHashSet();
+        var hardwareData = frames.Where(x => x.Adapter.IsHardware).Select(x => GetKey(x.Data)).ToHashSet();
 
         return frames
-            .Where(x => x.Adapter.IsHardware || !hardwareData.Contains(Convert.ToHexString(x.Data)))
+            .Where(x => x.Adapter.IsHardware || !hardwareData.Contains(GetKey(x.Data)))
             .Select(x => new LLDPCDPFrame(x.Adapter.InterfaceIndex, x.Data))
             .ToList();
+
+        static string GetKey(byte[] data) => Convert.ToHexString(LLDPCDPParser.RemoveVlanTags(data));
     }
 
     /// <summary>

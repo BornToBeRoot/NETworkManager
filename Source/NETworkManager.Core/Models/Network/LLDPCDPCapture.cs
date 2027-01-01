@@ -62,8 +62,8 @@ public static class LLDPCDPCapture
         try
         {
             if (!LLDPCDPPacketMonitor.TryStart(FilterName, filePath, GetDestinationAddresses(protocol),
-                    x => IsLeftover(x, Environment.ProcessId, IsInstanceRunning)))
-                return new LLDPCDPCaptureResult { IsPacketMonitorInUse = true };
+                    x => IsLeftover(x, Environment.ProcessId, IsInstanceRunning), stopToken))
+                return new LLDPCDPCaptureResult { IsPacketMonitorInUse = !stopToken.IsCancellationRequested };
 
             List<Socket> sockets = [];
 
@@ -107,6 +107,7 @@ public static class LLDPCDPCapture
     /// <summary>
     ///     Gets the neighbors from the captured frames: one per network adapter, protocol and source address. The latest
     ///     frame of a neighbor is used, but not one that ends LLDP (time to live 0, without details) if there is another.
+    ///     Frames with a VLAN tag are only used if there are no others: a device can also send them for its VLAN interfaces.
     /// </summary>
     /// <param name="frames">Captured frames, oldest first.</param>
     /// <param name="adapters">Network adapters used for the capture.</param>
@@ -132,7 +133,10 @@ public static class LLDPCDPCapture
         {
             var adapter = adapters.FirstOrDefault(x => x.InterfaceIndex == neighbor.Key.InterfaceIndex);
 
-            var infos = neighbor.Select(x => LLDPCDPParser.Parse(x.Data, adapter?.Name, adapter?.Description)).ToList();
+            var untagged = neighbor.Where(x => !LLDPCDPParser.HasVlanTag(x.Data)).ToList();
+
+            var infos = (untagged.Count > 0 ? untagged : neighbor.ToList())
+                .Select(x => LLDPCDPParser.Parse(x.Data, adapter?.Name, adapter?.Description)).ToList();
 
             var package = infos.LastOrDefault(x => x.TimeToLive != "0") ?? infos[^1];
             package.LocalInterfaceIndex = adapter == null

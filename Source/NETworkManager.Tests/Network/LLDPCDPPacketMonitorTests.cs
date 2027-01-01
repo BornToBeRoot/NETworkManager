@@ -57,6 +57,18 @@ public class LLDPCDPPacketMonitorTests
     }
 
     [Fact]
+    public void GetFrames_VirtualAdapterWithoutVlanTag_IsTheSamePacket()
+    {
+        const string addresses = "0180C200000E020000000001", data = "88CC0000";
+
+        var tagged = Convert.FromHexString(addresses + "81000001" + data);
+        var untagged = Convert.FromHexString(addresses + data);
+
+        Assert.Equal([$"20|{addresses}81000001{data}"], GetFrames((1, tagged), (3, untagged)));
+        Assert.Equal([$"20|{addresses}{data}"], GetFrames((1, untagged), (3, tagged)));
+    }
+
+    [Fact]
     public void GetFrames_UnknownComponentOrAdapter_IsIgnored()
     {
         Assert.Empty(GetFrames((4, [1]), (5, [2])));

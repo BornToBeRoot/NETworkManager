@@ -90,6 +90,22 @@ public static class LLDPCDPParser
         return frame;
     }
 
+    /// <summary>
+    ///     Checks if a frame has a VLAN tag.
+    /// </summary>
+    public static bool HasVlanTag(ReadOnlySpan<byte> frame)
+    {
+        return SkipVlanTags(frame).Length != frame.Length;
+    }
+
+    /// <summary>
+    ///     Gets a frame without its VLAN tags, e.g. to compare it.
+    /// </summary>
+    public static byte[] RemoveVlanTags(byte[] frame)
+    {
+        return HasVlanTag(frame) ? [.. frame.AsSpan(0, 12), .. SkipVlanTags(frame)[12..]] : frame;
+    }
+
     private static LLDPCDPPackageInfo ParseLldp(ReadOnlySpan<byte> frame, string localConnection,
         string localInterface)
     {

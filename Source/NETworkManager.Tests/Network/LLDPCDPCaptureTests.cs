@@ -69,6 +69,16 @@ public class LLDPCDPCaptureTests
     }
 
     [Fact]
+    public void GetPackages_FrameWithVlanTag_OnlyIfThereIsNoOther()
+    {
+        var vlan = Lldp(20, 1, "vlan10");
+        vlan = vlan with { Data = [.. vlan.Data[..12], 0x81, 0x00, 0x00, 0x0A, .. vlan.Data[12..]] };
+
+        Assert.Equal(["Ethernet|LLDP|ether5"], GetPackages(Lldp(20, 1, "ether5"), vlan));
+        Assert.Equal(["Ethernet|LLDP|vlan10"], GetPackages(vlan));
+    }
+
+    [Fact]
     public void GetPackages_OtherFrames_AreIgnored()
     {
         Assert.Empty(GetPackages(new LLDPCDPFrame(20, []), new LLDPCDPFrame(20, new byte[60])));
