@@ -114,8 +114,16 @@ public static partial class LLDPCDPPacketMonitor
         }
         catch
         {
-            // Don't stop it, another program may have started it in the meantime
-            RemoveFilters(name);
+            // Another program may have started a capture in the meantime, only ours is stopped
+            try
+            {
+                Stop(name);
+            }
+            catch (Exception ex)
+            {
+                Log.Error("Capture of the Packet Monitor could not be stopped", ex);
+            }
+
             throw;
         }
 
@@ -131,7 +139,20 @@ public static partial class LLDPCDPPacketMonitor
     public static void Stop(string name)
     {
         if (IsOwnCaptureRunning(name))
-            Run("stop");
+        {
+            try
+            {
+                Run("stop");
+            }
+            catch (Exception ex)
+            {
+                if (IsOwnCaptureRunning(name))
+                    throw;
+
+                // E.g. stopped by someone else in the meantime
+                Log.Warn("Capture of the Packet Monitor was already stopped", ex);
+            }
+        }
 
         RemoveFilters(name);
     }

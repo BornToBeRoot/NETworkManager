@@ -58,12 +58,12 @@ public static class LLDPCDPCapture
 
         var filePath = Path.Combine(Path.GetTempPath(), $"{FilterName}_{Guid.NewGuid():N}.etl");
 
-        if (!LLDPCDPPacketMonitor.TryStart(FilterName, filePath, GetDestinationAddresses(protocol),
-                x => IsLeftover(x, Environment.ProcessId, IsInstanceRunning)))
-            return new LLDPCDPCaptureResult { IsPacketMonitorInUse = true };
-
         try
         {
+            if (!LLDPCDPPacketMonitor.TryStart(FilterName, filePath, GetDestinationAddresses(protocol),
+                    x => IsLeftover(x, Environment.ProcessId, IsInstanceRunning)))
+                return new LLDPCDPCaptureResult { IsPacketMonitorInUse = true };
+
             List<Socket> sockets = [];
 
             try
