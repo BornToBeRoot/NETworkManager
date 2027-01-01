@@ -33,22 +33,22 @@
                     <RowDefinition Height="Auto" SharedSizeGroup="SubnetCalculatorInput" />
                 </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
                     <!-- Mode, see SubnetCalculatorView -->
                     <ColumnDefinition Width="Auto" SharedSizeGroup="SubnetCalculatorMode" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="10" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="10" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="10" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="10" />
-                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" SharedSizeGroup="SubnetCalculatorButton" />
                 </Grid.ColumnDefinitions>
-                <TextBlock Grid.Column="1" Grid.Row="0"
+                <TextBlock Grid.Column="0" Grid.Row="0"
                            Style="{StaticResource CenterTextBlock}"
                            Text="{x:Static localization:Strings.Subnet1}" />
-                <ComboBox Grid.Column="3" Grid.Row="0"
+                <ComboBox Grid.Column="2" Grid.Row="0"
                           x:Name="ComboBoxSubnet1"
                           ItemsSource="{Binding Subnet1HistoryView}"
                           IsReadOnly="{Binding IsRunning}"
@@ -64,10 +64,10 @@
                         </Binding>
                     </ComboBox.Text>
                 </ComboBox>
-                <TextBlock Grid.Column="5" Grid.Row="0"
+                <TextBlock Grid.Column="4" Grid.Row="0"
                            Style="{StaticResource CenterTextBlock}"
                            Text="{x:Static localization:Strings.Subnet2}" />
-                <ComboBox Grid.Column="7" Grid.Row="0"
+                <ComboBox Grid.Column="6" Grid.Row="0"
                           x:Name="ComboBoxSubnet2"
                           ItemsSource="{Binding Subnet2HistoryView}"
                           IsReadOnly="{Binding IsRunning}"

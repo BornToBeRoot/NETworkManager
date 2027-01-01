@@ -27,19 +27,19 @@
                 <RowDefinition Height="Auto" SharedSizeGroup="SubnetCalculatorInput" />
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
-                <!-- Mode, see SubnetCalculatorView -->
-                <ColumnDefinition Width="Auto" SharedSizeGroup="SubnetCalculatorMode" />
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="10" />
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="10" />
-                <ColumnDefinition Width="Auto" />
+                <!-- Mode, see SubnetCalculatorView -->
+                <ColumnDefinition Width="Auto" SharedSizeGroup="SubnetCalculatorMode" />
+                <ColumnDefinition Width="Auto" SharedSizeGroup="SubnetCalculatorButton" />
             </Grid.ColumnDefinitions>
-            <TextBlock Grid.Column="1"
+            <TextBlock Grid.Column="0"
                        Text="{x:Static localization:Strings.Subnet}"
                        Style="{DynamicResource DefaultTextBlock}"
                        VerticalAlignment="Center" />
-            <ComboBox Grid.Column="3"
+            <ComboBox Grid.Column="2"
                       x:Name="ComboBoxSubnet"
                       ItemsSource="{Binding SubnetHistoryView}"
                       IsReadOnly="{Binding IsRunning}"

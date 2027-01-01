@@ -36,8 +36,6 @@
                     <RowDefinition Height="Auto" SharedSizeGroup="SubnetCalculatorInput" />
                 </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
-                    <!-- Mode, see SubnetCalculatorView -->
-                    <ColumnDefinition Width="Auto" SharedSizeGroup="SubnetCalculatorMode" />
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="10" />
                     <ColumnDefinition Width="2*" />
@@ -46,12 +44,14 @@
                     <ColumnDefinition Width="10" />
                     <ColumnDefinition Width="1*" />
                     <ColumnDefinition Width="10" />
-                    <ColumnDefinition Width="Auto" />
+                    <!-- Mode, see SubnetCalculatorView -->
+                    <ColumnDefinition Width="Auto" SharedSizeGroup="SubnetCalculatorMode" />
+                    <ColumnDefinition Width="Auto" SharedSizeGroup="SubnetCalculatorButton" />
                 </Grid.ColumnDefinitions>
-                <TextBlock Grid.Column="1" Grid.Row="0"
+                <TextBlock Grid.Column="0" Grid.Row="0"
                            Style="{StaticResource CenterTextBlock}"
                            Text="{x:Static localization:Strings.Subnet}" />
-                <ComboBox Grid.Column="3" Grid.Row="0"
+                <ComboBox Grid.Column="2" Grid.Row="0"
                           x:Name="ComboBoxSubnet"
                           Height="{Binding ElementName=ComboBoxNewSubnetmask, Path=ActualHeight}"
                           ItemsSource="{Binding SubnetHistoryView}"
@@ -67,10 +67,10 @@
                         </Binding>
                     </ComboBox.Text>
                 </ComboBox>
-                <TextBlock Grid.Column="5" Grid.Row="0"
+                <TextBlock Grid.Column="4" Grid.Row="0"
                            Style="{StaticResource CenterTextBlock}"
                            Text="{x:Static localization:Strings.NewSubnetMask}" />
-                <ComboBox Grid.Column="7" Grid.Row="0"
+                <ComboBox Grid.Column="6" Grid.Row="0"
                           x:Name="ComboBoxNewSubnetmask"
                           ItemsSource="{Binding NewSubnetmaskHistoryView}"
                           IsReadOnly="{Binding IsRunning}"

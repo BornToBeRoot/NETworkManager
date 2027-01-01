@@ -19,12 +19,14 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <TextBlock Grid.Row="0" Style="{StaticResource HeaderTextBlock}" Text="{x:Static localization:Strings.Subnet}" />
-        <!-- The mode is in the same row as the inputs of the views: they keep the space free with an empty column of the
-             same size (SubnetCalculatorMode), the height of the row is shared too (SubnetCalculatorInput) -->
+        <!-- The mode is between the inputs and the button of the views: they keep the space free with an empty column of
+             the same size (SubnetCalculatorMode), the width of the button (SubnetCalculatorButton) and the height of the
+             row (SubnetCalculatorInput) are shared too -->
         <Grid Grid.Row="1" Grid.IsSharedSizeScope="True">
-            <Grid Panel.ZIndex="1" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <Grid Panel.ZIndex="1" HorizontalAlignment="Right" VerticalAlignment="Top">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" SharedSizeGroup="SubnetCalculatorMode" />
+                    <ColumnDefinition Width="Auto" SharedSizeGroup="SubnetCalculatorButton" />
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" SharedSizeGroup="SubnetCalculatorInput" />
