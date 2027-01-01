@@ -24,6 +24,8 @@ public class RunCommandTargetTests
     [InlineData("10.0.0.0/24", RunCommandTargetKind.Subnet)]
     [InlineData("10.0.0.0/255.255.255.0", RunCommandTargetKind.Subnet)]
     [InlineData("2001:db8::/32", RunCommandTargetKind.Subnet)]
+    [InlineData("0.0.0.0/0", RunCommandTargetKind.Subnet)]
+    [InlineData("10.0.0.08/24", RunCommandTargetKind.Subnet)]
     [InlineData("00:11:22:33:44:55", RunCommandTargetKind.MACAddress)]
     [InlineData("00-11-22-33-44-55", RunCommandTargetKind.MACAddress)]
     [InlineData("001122334455", RunCommandTargetKind.MACAddress)]

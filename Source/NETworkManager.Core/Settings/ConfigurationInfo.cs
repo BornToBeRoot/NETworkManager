@@ -274,6 +274,19 @@ public class ConfigurationInfo : PropertyChangedBase
         }
     }
 
+    public int SubnetCalculatorTabCount
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
     public int RDAPTabCount
     {
         get;

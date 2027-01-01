@@ -1013,6 +1013,9 @@ public class DNSLookupViewModel : ViewModelBase
 
         var childWindow = new ExportChildWindow();
 
+        // A repeated lookup can be completed while the dialog is open, which replaces the rows
+        var selectedResults = ResultsView.GetSelectedItemsInViewOrder<DNSLookupRecordInfo>(SelectedResults);
+
         var childWindowViewModel = new ExportViewModel(async instance =>
         {
             childWindow.IsOpen = false;
@@ -1021,7 +1024,9 @@ public class DNSLookupViewModel : ViewModelBase
             {
                 // The rows shown in the grid (search / filter) in the order shown (sorting). Copied on the UI thread,
                 // exported in the background
-                var results = ResultsView.GetItemsInViewOrder<DNSLookupRecordInfo>(instance.ExportAll, SelectedResults);
+                var results = instance.ExportAll
+                    ? ResultsView.GetItemsInViewOrder<DNSLookupRecordInfo>()
+                    : selectedResults;
 
                 await Task.Run(() => ExportManager.Export(instance.FilePath, instance.FileType, results));
             }
@@ -1042,7 +1047,7 @@ public class DNSLookupViewModel : ViewModelBase
         },
             [
                 ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
-            ], SelectedResults is { Count: > 0 },
+            ], selectedResults.Count > 0,
             SettingsManager.Current.DNSLookup_ExportFileType, SettingsManager.Current.DNSLookup_ExportFilePath);
 
         childWindow.Title = Strings.Export;

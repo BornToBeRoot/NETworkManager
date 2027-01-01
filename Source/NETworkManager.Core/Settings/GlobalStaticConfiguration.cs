@@ -497,7 +497,14 @@ public static class GlobalStaticConfiguration
     public static int WakeOnLAN_Port => 9;
 
     // Subnet Calculator
+    public static SubnetCalculatorMode SubnetCalculator_Mode => SubnetCalculatorMode.Calculator; // last used mode is the default
+
+    // Number of subnets (Subnetting) that must be confirmed / that can be created at once
+    public static int SubnetCalculator_ConfirmSubnetCount => 65536;
+    public static int SubnetCalculator_MaxSubnetCount => 262144;
+    public static ExportFileType SubnetCalculator_Calculator_ExportFileType => ExportFileType.Csv;
     public static ExportFileType SubnetCalculator_Subnetting_ExportFileType => ExportFileType.Csv;
+    public static ExportFileType SubnetCalculator_Supernetting_ExportFileType => ExportFileType.Csv;
 
     // Bit Calculator
     public static BitCaluclatorUnit BitCalculator_Unit => BitCaluclatorUnit.Bytes;

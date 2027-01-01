@@ -84,9 +84,7 @@ public static class RunCommandTarget
         // Subnet with CIDR or subnet mask (e.g. 10.0.0.0/24, 10.0.0.0/255.255.255.0, 2001:db8::/32), like the input
         // validation of the tools
         if (target.Contains('/'))
-            return RegexHelper.IPv4AddressCidrRegex().IsMatch(target) ||
-                   RegexHelper.IPv4AddressSubnetmaskRegex().IsMatch(target) ||
-                   Regex.IsMatch(target, RegexHelper.IPv6AddressCidrRegex)
+            return IPAddressHelper.TryParseSubnet(target, out _)
                 ? RunCommandTargetKind.Subnet
                 : RunCommandTargetKind.None;
 

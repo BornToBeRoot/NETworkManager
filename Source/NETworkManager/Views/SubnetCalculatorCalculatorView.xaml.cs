@@ -1,19 +1,14 @@
-﻿using NETworkManager.ViewModels;
+﻿using NETworkManager.Controls;
 
 namespace NETworkManager.Views;
 
 public partial class SubnetCalculatorCalculatorView
 {
-    private readonly SubnetCalculatorCalculatorViewModel _viewModel = new();
-
     public SubnetCalculatorCalculatorView()
     {
         InitializeComponent();
-        DataContext = _viewModel;
-    }
 
-    public void Calculate(string subnet, bool start)
-    {
-        _viewModel.Calculate(subnet, start);
+        // Invalid subnet: it is not kept when the mode is changed
+        InputErrorTracker.Track(this);
     }
 }

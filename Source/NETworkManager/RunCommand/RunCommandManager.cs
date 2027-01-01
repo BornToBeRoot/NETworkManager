@@ -556,20 +556,28 @@ public static class RunCommandManager
 
     /// <summary>
     ///     Validates the second argument of the Subnet Calculator: a new subnet mask or CIDR (Subnetting), which must be
-    ///     between the CIDR of the subnet and the maximum of the address family, or a second subnet (Wide Subnet, IPv4
-    ///     only like in the application).
+    ///     between the CIDR of the subnet and the maximum of the address family, or a second subnet of the same address
+    ///     family (Supernetting).
     /// </summary>
     private static string ValidateSubnetArgument(string subnet, string argument)
     {
+        if (!IPAddressHelper.TryParseSubnet(subnet, out var network))
+            return Strings.EnterValidSubnet;
+
         if (!IsSubnetmaskOrCidr(argument))
-            return Validate(new IPv4SubnetValidator(), subnet) ?? Validate(new IPv4SubnetValidator(), argument);
+        {
+            if (!IPAddressHelper.TryParseSubnet(argument, out var network2))
+                return Strings.EnterValidSubnet;
 
-        var (minCidr, maxCidr) = Subnetmask.GetSubnettingCidrRange(IPNetwork2.Parse(subnet.Trim()));
-        var newCidr = Subnetmask.ConvertSubnetmaskOrCidrToCidr(argument);
+            return network.AddressFamily == network2.AddressFamily ? null : Strings.SubnetsMustBeBothIPv4OrBothIPv6;
+        }
 
-        return newCidr >= minCidr && newCidr <= maxCidr
-            ? null
-            : string.Format(Strings.EnterSubnetmaskOrCIDRBetweenXAndY, minCidr, maxCidr);
+        if (Subnetmask.TryGetNewCidr(network, argument, out _))
+            return null;
+
+        var (minCidr, maxCidr) = Subnetmask.GetSubnettingCidrRange(network);
+
+        return string.Format(Strings.EnterSubnetmaskOrCIDRBetweenXAndY, minCidr, maxCidr);
     }
 
     private static bool IsSubnetmaskOrCidr(string value)
@@ -632,8 +640,9 @@ public static class RunCommandManager
                 Target = result.Target,
                 Mode = result.Type != null ? TracerouteModeTypes[result.Type] : TracerouteMode.Trace
             },
-            // The argument is a new subnet mask (Subnetting) or a second subnet (Wide Subnet).
-            ApplicationName.SubnetCalculator => result.Argument != null && IsSubnetmaskOrCidr(result.Argument)
+            // The argument is a new subnet mask (Subnetting) or a second subnet (Supernetting).
+            ApplicationName.SubnetCalculator => SubnetCalculatorModeHelper.GetMode(result.Target, result.Argument) ==
+                                                SubnetCalculatorMode.Subnetting
                 ? new SubnetCalculatorRequest { Target = result.Target, NewSubnetmask = result.Argument }
                 : new SubnetCalculatorRequest { Target = result.Target, Subnet2 = result.Argument },
             ApplicationName.Terminal => IsConsoleCommand(result.Command)

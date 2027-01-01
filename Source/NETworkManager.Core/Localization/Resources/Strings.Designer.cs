@@ -529,6 +529,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add a tab to calculate, split or combine subnets....
+        /// </summary>
+        public static string AddATabToCalculateSplitOrCombineSubnets {
+            get {
+                return ResourceManager.GetString("AddATabToCalculateSplitOrCombineSubnets", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add a tab to perform a DNS lookup....
         /// </summary>
         public static string AddATabToPerformADNSLookup {
@@ -4707,11 +4716,11 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Enter subnets to create a wide subnet....
+        ///   Looks up a localized string similar to Enter subnets to create a supernet....
         /// </summary>
-        public static string EnterSubnetsToCreateAWideSubnet {
+        public static string EnterSubnetsToCreateASupernetDots {
             get {
-                return ResourceManager.GetString("EnterSubnetsToCreateAWideSubnet", resourceCulture);
+                return ResourceManager.GetString("EnterSubnetsToCreateASupernetDots", resourceCulture);
             }
         }
         
@@ -15467,11 +15476,40 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Both subnets must be IPv4 or both must be IPv6..
+        /// </summary>
+        public static string SubnetsMustBeBothIPv4OrBothIPv6 {
+            get {
+                return ResourceManager.GetString("SubnetsMustBeBothIPv4OrBothIPv6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Subnetting.
         /// </summary>
         public static string Subnetting {
             get {
                 return ResourceManager.GetString("Subnetting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} subnets will be created. This can take some time and needs a lot of memory.
+        ///
+        ///Do you want to create them?.
+        /// </summary>
+        public static string SubnettingManySubnetsMessage {
+            get {
+                return ResourceManager.GetString("SubnettingManySubnetsMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} subnets cannot be created at once (maximum {1}). Enter a CIDR closer to the one of the subnet..
+        /// </summary>
+        public static string SubnettingTooManySubnetsMessage {
+            get {
+                return ResourceManager.GetString("SubnettingTooManySubnetsMessage", resourceCulture);
             }
         }
         
@@ -15508,6 +15546,15 @@ namespace NETworkManager.Localization.Resources {
         public static string SuggestTheClipboardAsTarget {
             get {
                 return ResourceManager.GetString("SuggestTheClipboardAsTarget", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Supernetting.
+        /// </summary>
+        public static string Supernetting {
+            get {
+                return ResourceManager.GetString("Supernetting", resourceCulture);
             }
         }
         
@@ -15877,15 +15924,6 @@ namespace NETworkManager.Localization.Resources {
         public static string Theme_Steel {
             get {
                 return ResourceManager.GetString("Theme_Steel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The process can take up some time and resources (CPU / RAM)..
-        /// </summary>
-        public static string TheProcessCanTakeUpSomeTimeAndResources {
-            get {
-                return ResourceManager.GetString("TheProcessCanTakeUpSomeTimeAndResources", resourceCulture);
             }
         }
         
@@ -16857,15 +16895,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Wide Subnet.
-        /// </summary>
-        public static string WideSubnet {
-            get {
-                return ResourceManager.GetString("WideSubnet", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Width.
         /// </summary>
         public static string Width {
@@ -17298,6 +17327,15 @@ namespace NETworkManager.Localization.Resources {
         public static string XRequestsFailedAndWereSkippedMessage {
             get {
                 return ResourceManager.GetString("XRequestsFailedAndWereSkippedMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} subnets.
+        /// </summary>
+        public static string XSubnets {
+            get {
+                return ResourceManager.GetString("XSubnets", resourceCulture);
             }
         }
         

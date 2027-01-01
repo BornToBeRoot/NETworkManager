@@ -403,24 +403,6 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to 192.168.178.0/24 or 192.168.178.0/255.255.255.0.
-        /// </summary>
-        public static string ExampleIPv4Subnet {
-            get {
-                return ResourceManager.GetString("ExampleIPv4Subnet", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 192.168.179.0/24 or 192.168.179.0/255.255.255.0.
-        /// </summary>
-        public static string ExampleIPv4Subnet2 {
-            get {
-                return ResourceManager.GetString("ExampleIPv4Subnet2", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to 255.255.255.0.
         /// </summary>
         public static string ExampleIPv4Subnetmask {

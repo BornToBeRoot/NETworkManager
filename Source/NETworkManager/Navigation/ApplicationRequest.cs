@@ -108,8 +108,8 @@ public sealed record RDAPRequest() : ApplicationRequest(ApplicationName.RDAP)
 }
 
 /// <summary>
-///     Request to open the Subnet Calculator. <see cref="ApplicationRequest.Target" /> is the subnet, which is calculated
-///     (or subnetted / combined with <see cref="NewSubnetmask" /> / <see cref="Subnet2" />).
+///     Request to open the Subnet Calculator in a new tab. <see cref="ApplicationRequest.Target" /> is the subnet, which
+///     is calculated (or subnetted / combined with <see cref="NewSubnetmask" /> / <see cref="Subnet2" />).
 /// </summary>
 public sealed record SubnetCalculatorRequest() : ApplicationRequest(ApplicationName.SubnetCalculator)
 {
@@ -119,7 +119,7 @@ public sealed record SubnetCalculatorRequest() : ApplicationRequest(ApplicationN
     public string NewSubnetmask { get; init; }
 
     /// <summary>
-    ///     Second subnet to calculate the wide subnet with (Wide Subnet).
+    ///     Second subnet to calculate the supernet with (Supernetting).
     /// </summary>
     public string Subnet2 { get; init; }
 }

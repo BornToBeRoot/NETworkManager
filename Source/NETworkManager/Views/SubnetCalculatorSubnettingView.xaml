@@ -17,23 +17,24 @@
         <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
         <converters:IPAddressToStringConverter x:Key="IPAddressToStringConverter" />
-        <converters:ValidateSubnetCalculatorSubnettingConverter x:Key="ValidateSubnetCalculatorSubnettingConverter" />
         <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />
     </UserControl.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <TextBlock Grid.Row="0" Style="{StaticResource HeaderTextBlock}" Text="{x:Static localization:Strings.Subnet}" />
-        <Grid Grid.Row="1" Margin="0,0,0,20">
+        <Grid Grid.Row="0" Margin="0,0,0,20">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
-            <Grid Grid.Row="0" Margin="0,0,0,10">
+            <Grid Grid.Row="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" SharedSizeGroup="SubnetCalculatorInput" />
+                </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="10" />
@@ -43,7 +44,9 @@
                     <ColumnDefinition Width="10" />
                     <ColumnDefinition Width="1*" />
                     <ColumnDefinition Width="10" />
-                    <ColumnDefinition Width="Auto" />
+                    <!-- Mode, see SubnetCalculatorView -->
+                    <ColumnDefinition Width="Auto" SharedSizeGroup="SubnetCalculatorMode" />
+                    <ColumnDefinition Width="Auto" SharedSizeGroup="SubnetCalculatorButton" />
                 </Grid.ColumnDefinitions>
                 <TextBlock Grid.Column="0" Grid.Row="0"
                            Style="{StaticResource CenterTextBlock}"
@@ -56,7 +59,7 @@
                           mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleIPv4IPv6Subnet}" FontFamily="{StaticResource Fonts.Family.Mono}"
                           Style="{StaticResource HistoryComboBox}">
                     <ComboBox.Text>
-                        <Binding Path="Subnet" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                        <Binding Path="Subnet" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" NotifyOnValidationError="True">
                             <Binding.ValidationRules>
                                 <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
                                 <validators:IPv4IPv6SubnetValidator ValidatesOnTargetUpdated="True" />
@@ -82,23 +85,19 @@
                         </Binding>
                     </ComboBox.Text>
                 </ComboBox>
-                <Button Grid.Column="8" Grid.Row="0"
+                <Button Grid.Column="9" Grid.Row="0"
                         Command="{Binding CalculateCommand}"
                         IsDefault="True"
                         HorizontalAlignment="Right">
                     <Button.Style>
                         <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageWithTextButton}">
                             <Style.Triggers>
-                                <DataTrigger Value="False">
-                                    <DataTrigger.Binding>
-                                        <MultiBinding
-                                            Converter="{StaticResource ValidateSubnetCalculatorSubnettingConverter}">
-                                            <Binding ElementName="ComboBoxSubnet" Path="(Validation.HasError)" />
-                                            <Binding ElementName="ComboBoxNewSubnetmask" Path="(Validation.HasError)" />
-                                            <Binding Path="Subnet" />
-                                            <Binding Path="NewSubnetmask" />
-                                        </MultiBinding>
-                                    </DataTrigger.Binding>
+                                <DataTrigger Binding="{Binding ElementName=ComboBoxSubnet, Path=(Validation.HasError)}"
+                                             Value="True">
+                                    <Setter Property="IsEnabled" Value="False" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding ElementName=ComboBoxNewSubnetmask, Path=(Validation.HasError)}"
+                                             Value="True">
                                     <Setter Property="IsEnabled" Value="False" />
                                 </DataTrigger>
                                 <DataTrigger Binding="{Binding IsRunning}" Value="True">
@@ -136,64 +135,88 @@
                     </Style>
                 </mah:MetroProgressBar.Style>
             </mah:MetroProgressBar>
+            <icons:StatusMessageText Level="{Binding StatusMessageLevel}" Grid.Row="2"
+                                     Text="{Binding StatusMessage}"
+                                     Visibility="{Binding IsStatusMessageDisplayed, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
+                                     Margin="0,10,0,0" />
         </Grid>
-        <TextBlock Grid.Row="2"
-                   Visibility="{Binding IsResultVisible, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
-                   Text="{x:Static localization:Strings.Result}" Style="{StaticResource HeaderTextBlock}" />
+        <!-- Header of the result: number of subnets and actions -->
+        <icons:ResultHeaderPanel Grid.Row="1" Margin="0,0,0,10">
+            <TextBlock icons:ResultHeaderPanel.Slot="Title"
+                       Style="{StaticResource HeaderTextBlock}"
+                       Text="{x:Static localization:Strings.Result}"
+                       Margin="0" />
+            <TextBlock icons:ResultHeaderPanel.Slot="Summary"
+                       Style="{StaticResource DefaultTextBlock}"
+                       Foreground="{DynamicResource MahApps.Brushes.Gray5}"
+                       VerticalAlignment="Center"
+                       Text="{Binding Results.Count, StringFormat={x:Static localization:Strings.XSubnets}}"
+                       Visibility="{Binding IsResultVisible, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
+            <Button icons:ResultHeaderPanel.Slot="Tools"
+                    wpfHelpers:ContextMenuButtonHelper.OpenOnClick="True"
+                    Style="{StaticResource CleanButton}"
+                    ToolTip="{x:Static localization:Strings.Actions}"
+                    VerticalAlignment="Center">
+                <Rectangle Style="{StaticResource ToolbarIconRectangle}">
+                    <Rectangle.OpacityMask>
+                        <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=EllipsisVertical}" />
+                    </Rectangle.OpacityMask>
+                </Rectangle>
+                <Button.ContextMenu>
+                    <ContextMenu Style="{StaticResource DefaultContextMenu}" MinWidth="150">
+                        <MenuItem Header="{x:Static localization:Strings.ExportDots}" Command="{Binding ExportCommand}">
+                            <MenuItem.Icon>
+                                <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
+                                    <Rectangle.OpacityMask>
+                                        <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=FileOutput}" />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                            </MenuItem.Icon>
+                        </MenuItem>
+                    </ContextMenu>
+                </Button.ContextMenu>
+            </Button>
+        </icons:ResultHeaderPanel>
         <icons:MultiSelectDataGrid x:Name="DataGridResults"
-                                      Grid.Row="3" ItemsSource="{Binding ResultsView}"
-                                      Visibility="{Binding IsResultVisible, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
-                                      SelectedItem="{Binding SelectedResult}"
-                                      SelectedItemsList="{Binding SelectedResults, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                      wpfHelpers:DataGridHelper.FillRemainingWidth="True">
+                                   Grid.Row="2"
+                                   Style="{StaticResource ListDataGrid}"
+                                   CanUserSortColumns="True"
+                                   VirtualizingPanel.ScrollUnit="Pixel"
+                                   Sorting="DataGrid_OnSorting"
+                                   ItemsSource="{Binding ResultsView}"
+                                   Visibility="{Binding IsResultVisible, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
+                                   SelectedItem="{Binding SelectedResult}"
+                                   SelectedItemsList="{Binding SelectedResults, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                   wpfHelpers:DataGridHelper.FillRemainingWidth="True">
             <icons:MultiSelectDataGrid.Resources>
+                <!-- For one or several selected rows -->
                 <ContextMenu x:Key="RowContextMenu" DataContext="{Binding Data, Source={StaticResource BindingProxy}}" MinWidth="150">
-                    <MenuItem Header="{x:Static Member=localization:Strings.CopyDots}"
-                              Style="{StaticResource ResourceKey=CopyMenuItem}">
-                        <MenuItem Header="{x:Static Member=localization:Strings.NetworkAddress}"
-                                  Command="{Binding Path=CopyDataToClipboardCommand}"
-                                  CommandParameter="{Binding Path=SelectedResult.Network, Converter={StaticResource ResourceKey=IPAddressToStringConverter}}"
-                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
-                        <MenuItem Header="{x:Static Member=localization:Strings.Broadcast}"
-                                  Command="{Binding Path=CopyDataToClipboardCommand}"
-                                  CommandParameter="{Binding Path=SelectedResult.Broadcast, Converter={StaticResource ResourceKey=IPAddressToStringConverter}}"
-                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
-                        <MenuItem Header="{x:Static Member=localization:Strings.IPAddresses}"
-                                  Command="{Binding Path=CopyDataToClipboardCommand}"
-                                  CommandParameter="{Binding Path=SelectedResult.Total, Converter={StaticResource ResourceKey=BigIntegerToStringConverter}}"
-                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
-                        <MenuItem Header="{x:Static Member=localization:Strings.SubnetMask}"
-                                  Command="{Binding Path=CopyDataToClipboardCommand}"
-                                  CommandParameter="{Binding Path=SelectedResult.Netmask, Converter={StaticResource ResourceKey=IPAddressToStringConverter}}"
-                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
-                        <MenuItem Header="{x:Static Member=localization:Strings.CIDR}"
-                                  Command="{Binding Path=CopyDataToClipboardCommand}"
-                                  CommandParameter="{Binding Path=SelectedResult.Cidr}"
-                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
-                        <MenuItem Header="{x:Static Member=localization:Strings.FirstUsableIPAddress}"
-                                  Command="{Binding Path=CopyDataToClipboardCommand}"
-                                  CommandParameter="{Binding Path=SelectedResult.FirstUsable, Converter={StaticResource ResourceKey=IPAddressToStringConverter}}"
-                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
-                        <MenuItem Header="{x:Static Member=localization:Strings.LastUsableIPAddress}"
-                                  Command="{Binding Path=CopyDataToClipboardCommand}"
-                                  CommandParameter="{Binding Path=SelectedResult.LastUsable, Converter={StaticResource ResourceKey=IPAddressToStringConverter}}"
-                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
-                        <MenuItem Header="{x:Static Member=localization:Strings.Hosts}"
-                                  Command="{Binding Path=CopyDataToClipboardCommand}"
-                                  CommandParameter="{Binding Path=SelectedResult.Usable, Converter={StaticResource ResourceKey=BigIntegerToStringConverter}}"
-                                  Style="{StaticResource ResourceKey=CopyMenuItem}" />
+                    <MenuItem Header="{x:Static localization:Strings.CopyDots}" Style="{StaticResource CopyMenuItem}">
+                        <MenuItem Header="{x:Static localization:Strings.NetworkAddress}"
+                                  Command="{Binding CopySelectedResultsCommand}" CommandParameter="Network"
+                                  Style="{StaticResource CopyMenuItem}" />
+                        <MenuItem Header="{x:Static localization:Strings.Broadcast}"
+                                  Command="{Binding CopySelectedResultsCommand}" CommandParameter="Broadcast"
+                                  Style="{StaticResource CopyMenuItem}" />
+                        <MenuItem Header="{x:Static localization:Strings.IPAddresses}"
+                                  Command="{Binding CopySelectedResultsCommand}" CommandParameter="Total"
+                                  Style="{StaticResource CopyMenuItem}" />
+                        <MenuItem Header="{x:Static localization:Strings.SubnetMask}"
+                                  Command="{Binding CopySelectedResultsCommand}" CommandParameter="Netmask"
+                                  Style="{StaticResource CopyMenuItem}" />
+                        <MenuItem Header="{x:Static localization:Strings.CIDR}"
+                                  Command="{Binding CopySelectedResultsCommand}" CommandParameter="Cidr"
+                                  Style="{StaticResource CopyMenuItem}" />
+                        <MenuItem Header="{x:Static localization:Strings.FirstUsableIPAddress}"
+                                  Command="{Binding CopySelectedResultsCommand}" CommandParameter="FirstUsable"
+                                  Style="{StaticResource CopyMenuItem}" />
+                        <MenuItem Header="{x:Static localization:Strings.LastUsableIPAddress}"
+                                  Command="{Binding CopySelectedResultsCommand}" CommandParameter="LastUsable"
+                                  Style="{StaticResource CopyMenuItem}" />
+                        <MenuItem Header="{x:Static localization:Strings.Hosts}"
+                                  Command="{Binding CopySelectedResultsCommand}" CommandParameter="Usable"
+                                  Style="{StaticResource CopyMenuItem}" />
                     </MenuItem>
-                    <MenuItem Header="{x:Static localization:Strings.ExportDots}" Command="{Binding ExportCommand}">
-                        <MenuItem.Icon>
-                            <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
-                                <Rectangle.OpacityMask>
-                                    <VisualBrush Stretch="Uniform" Visual="{icons:Lucide Kind=FileOutput}" />
-                                </Rectangle.OpacityMask>
-                            </Rectangle>
-                        </MenuItem.Icon>
-                    </MenuItem>
-                </ContextMenu>
-                <ContextMenu x:Key="MultiRowContextMenu" DataContext="{Binding Data, Source={StaticResource BindingProxy}}" MinWidth="150">
                     <MenuItem Header="{x:Static localization:Strings.ExportDots}" Command="{Binding ExportCommand}">
                         <MenuItem.Icon>
                             <Rectangle Width="16" Height="16" Fill="{DynamicResource MahApps.Brushes.Gray3}">
@@ -206,59 +229,48 @@
                 </ContextMenu>
             </icons:MultiSelectDataGrid.Resources>
             <icons:MultiSelectDataGrid.RowStyle>
-                <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource MahApps.Styles.DataGridRow}">
-                    <Setter Property="ContextMenu" Value="{StaticResource MultiRowContextMenu}" />
-                    <Style.Triggers>
-                        <DataTrigger
-                            Binding="{Binding SelectedItems.Count,RelativeSource={RelativeSource FindAncestor,AncestorType={x:Type DataGrid}}}"
-                            Value="1">
-                            <Setter Property="ContextMenu" Value="{StaticResource RowContextMenu}" />
-                        </DataTrigger>
-                    </Style.Triggers>
+                <Style TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource ListDataGridRow}">
+                    <Setter Property="ContextMenu" Value="{StaticResource RowContextMenu}" />
                 </Style>
             </icons:MultiSelectDataGrid.RowStyle>
             <icons:MultiSelectDataGrid.Columns>
                 <DataGridTextColumn Header="{x:Static localization:Strings.NetworkAddress}" FontFamily="{StaticResource Fonts.Family.Mono}"
                                     Binding="{Binding (network:IPNetworkInfo.Network), Converter={StaticResource IPAddressToStringConverter}}"
-                                    SortMemberPath="NetworkInt32"
+                                    SortMemberPath="Network"
                                     MinWidth="150" />
                 <DataGridTextColumn Header="{x:Static localization:Strings.Broadcast}" FontFamily="{StaticResource Fonts.Family.Mono}"
                                     Binding="{Binding (network:IPNetworkInfo.Broadcast), Converter={StaticResource IPAddressToStringConverter}}"
-                                    SortMemberPath="BroadcastInt32"
+                                    SortMemberPath="Broadcast"
                                     MinWidth="150" />
                 <DataGridTextColumn Header="{x:Static localization:Strings.IPAddresses}"
-                                    Binding="{Binding (network:IPNetworkInfo.Total), Converter={StaticResource BigIntegerToStringConverter}}"
-                                    SortMemberPath="Total" MinWidth="150" />
+                                    Binding="{Binding (network:IPNetworkInfo.Total), StringFormat={}{0:N0}}"
+                                    ClipboardContentBinding="{Binding (network:IPNetworkInfo.Total), Converter={StaticResource BigIntegerToStringConverter}}"
+                                    SortMemberPath="Total"
+                                    MinWidth="150" />
                 <DataGridTextColumn Header="{x:Static localization:Strings.SubnetMask}" FontFamily="{StaticResource Fonts.Family.Mono}"
                                     Binding="{Binding (network:IPNetworkInfo.Netmask), Converter={StaticResource IPAddressToStringConverter}}"
-                                    SortMemberPath="NetmaskInt32" MinWidth="150" />
+                                    SortMemberPath="Netmask"
+                                    MinWidth="150" />
                 <DataGridTextColumn Header="{x:Static localization:Strings.CIDR}" FontFamily="{StaticResource Fonts.Family.Mono}"
-                                    Binding="{Binding (network:IPNetworkInfo.Cidr)}"
+                                    Binding="{Binding (network:IPNetworkInfo.Cidr), StringFormat='/{0}'}"
                                     SortMemberPath="Cidr"
                                     MinWidth="80" />
                 <DataGridTextColumn Header="{x:Static localization:Strings.FirstUsableIPAddress}" FontFamily="{StaticResource Fonts.Family.Mono}"
                                     Binding="{Binding (network:IPNetworkInfo.FirstUsable), Converter={StaticResource IPAddressToStringConverter}}"
-                                    SortMemberPath="FirstUsableInt32"
+                                    SortMemberPath="FirstUsable"
                                     MinWidth="150" />
                 <DataGridTextColumn Header="{x:Static localization:Strings.LastUsableIPAddress}" FontFamily="{StaticResource Fonts.Family.Mono}"
                                     Binding="{Binding (network:IPNetworkInfo.LastUsable), Converter={StaticResource IPAddressToStringConverter}}"
-                                    SortMemberPath="LastUsableInt32"
+                                    SortMemberPath="LastUsable"
                                     MinWidth="150" />
                 <DataGridTextColumn Header="{x:Static localization:Strings.Hosts}"
-                                    Binding="{Binding (network:IPNetworkInfo.Usable), Converter={StaticResource BigIntegerToStringConverter}}"
+                                    Binding="{Binding (network:IPNetworkInfo.Usable), StringFormat={}{0:N0}}"
+                                    ClipboardContentBinding="{Binding (network:IPNetworkInfo.Usable), Converter={StaticResource BigIntegerToStringConverter}}"
                                     SortMemberPath="Usable"
                                     MinWidth="80" />
             </icons:MultiSelectDataGrid.Columns>
         </icons:MultiSelectDataGrid>
-        <TextBlock Grid.Column="0" Grid.Row="3"
-                   Foreground="{DynamicResource MahApps.Brushes.Gray3}"
-                   Text="{x:Static localization:Strings.EnterSubnetAndANewSubnetmaskToCreateSubnets}"
-                   Visibility="{Binding IsResultVisible, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}"
-                   Style="{StaticResource HeaderTextBlock}"
-                   VerticalAlignment="Center"
-                   HorizontalAlignment="Center"
-                   TextWrapping="Wrap"
-                   TextAlignment="Center"
-                   Margin="10,0" />
+        <icons:EmptyStateMessage Grid.Row="2" Icon="Calculator" Text="{x:Static localization:Strings.EnterSubnetAndANewSubnetmaskToCreateSubnets}"
+                                 Visibility="{Binding IsResultVisible, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}" />
     </Grid>
 </UserControl>

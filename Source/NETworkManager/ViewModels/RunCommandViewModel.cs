@@ -766,6 +766,35 @@ public class RunCommandViewModel : ViewModelBase
             return;
         }
 
+        // Subnet Calculator: the mode follows from the second value, e.g. "subnet 10.0.0.0/16 /24" =
+        // "Subnet: 10.0.0.0/16 · New subnet mask: /24 · Mode: Subnetting" (not for an invalid input)
+        if (command.Application == ApplicationName.SubnetCalculator &&
+            SubnetCalculatorModeHelper.GetMode(_result.Target, _result.Argument) is { } subnetCalculatorMode)
+        {
+            Chips = subnetCalculatorMode switch
+            {
+                SubnetCalculatorMode.Subnetting =>
+                [
+                    new RunCommandChip(Strings.Subnet, _result.Target),
+                    new RunCommandChip(Strings.NewSubnetMask, _result.Argument),
+                    new RunCommandChip(Strings.Mode, Strings.Subnetting)
+                ],
+                SubnetCalculatorMode.Supernetting =>
+                [
+                    new RunCommandChip(Strings.Subnet1, _result.Target),
+                    new RunCommandChip(Strings.Subnet2, _result.Argument),
+                    new RunCommandChip(Strings.Mode, Strings.Supernetting)
+                ],
+                _ =>
+                [
+                    new RunCommandChip(Strings.Subnet, _result.Target),
+                    new RunCommandChip(Strings.Mode, Strings.Calculator)
+                ]
+            };
+
+            return;
+        }
+
         var chips = new List<RunCommandChip>();
 
         foreach (var part in command.SyntaxParts)

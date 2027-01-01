@@ -78,6 +78,8 @@ public class HostRangeHelperExclusionTests
     [InlineData("10.0.[10-0].1", HostRangeInputKind.Invalid)]
     [InlineData("10.0.[10-0,5].1", HostRangeInputKind.Invalid)]
     [InlineData("10.0.0.0/33", HostRangeInputKind.Invalid)]
+    [InlineData("10.0.0.1/0", HostRangeInputKind.Invalid)]
+    [InlineData("10.0.0.08", HostRangeInputKind.IPAddress)]
     [InlineData("-invalid-", HostRangeInputKind.Invalid)]
     public void Parse_Kind(string input, HostRangeInputKind expected)
     {
@@ -89,6 +91,12 @@ public class HostRangeHelperExclusionTests
     [InlineData("10.0.0.0/255.255.255.252", "10.0.0.0", "10.0.0.3")]
     [InlineData("10.0.0.1-100", "10.0.0.1", "10.0.0.100")]
     [InlineData("10.0.0.200-10.0.1.5", "10.0.0.200", "10.0.1.5")]
+    // Leading zeros are decimal, not octal (8.0.0.0) or an exception
+    [InlineData("010.0.0.0/24", "10.0.0.0", "10.0.0.255")]
+    [InlineData("10.0.0.08/24", "10.0.0.0", "10.0.0.255")]
+    [InlineData("10.0.0.08/255.255.255.0", "10.0.0.0", "10.0.0.255")]
+    [InlineData("10.0.0.08-020", "10.0.0.8", "10.0.0.20")]
+    [InlineData("10.0.0.08-10.0.0.020", "10.0.0.8", "10.0.0.20")]
     public void Parse_IPv4Range(string input, string start, string end)
     {
         var range = HostRangeHelper.Parse(input);

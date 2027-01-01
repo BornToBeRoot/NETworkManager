@@ -4992,6 +4992,19 @@ public class SettingsInfo : INotifyPropertyChanged
 
     #region Subnet Calculator
 
+    public SubnetCalculatorMode SubnetCalculator_Mode
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.SubnetCalculator_Mode;
+
     #region Calculator
 
     public ObservableCollection<string> SubnetCalculator_Calculator_SubnetHistory
@@ -5007,6 +5020,32 @@ public class SettingsInfo : INotifyPropertyChanged
             OnPropertyChanged();
         }
     } = [];
+
+    public string SubnetCalculator_Calculator_ExportFilePath
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public ExportFileType SubnetCalculator_Calculator_ExportFileType
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.SubnetCalculator_Calculator_ExportFileType;
 
     #endregion
 
@@ -5068,9 +5107,22 @@ public class SettingsInfo : INotifyPropertyChanged
 
     #endregion
 
-    #region WideSubnet
+    #region Supernetting
 
-    public ObservableCollection<string> SubnetCalculator_WideSubnet_Subnet1
+    /// <summary>
+    ///     Input history of the Supernetting up to version 2026.12.27.0 (named Wide Subnet), only read by the upgrade (see
+    ///     <see cref="SubnetCalculator_Supernetting_Subnet1" />).
+    /// </summary>
+    // TODO (2028): Remove with the upgrade in SettingsManager (files of a version up to 2026.12.27.0)
+    // Not written as null: a previous version that reads the file would use null instead of its empty list and crash
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ObservableCollection<string> SubnetCalculator_WideSubnet_Subnet1 { get; set; }
+
+    /// <inheritdoc cref="SubnetCalculator_WideSubnet_Subnet1" />
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ObservableCollection<string> SubnetCalculator_WideSubnet_Subnet2 { get; set; }
+
+    public ObservableCollection<string> SubnetCalculator_Supernetting_Subnet1
     {
         get;
         set
@@ -5084,7 +5136,7 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = [];
 
-    public ObservableCollection<string> SubnetCalculator_WideSubnet_Subnet2
+    public ObservableCollection<string> SubnetCalculator_Supernetting_Subnet2
     {
         get;
         set
@@ -5097,6 +5149,32 @@ public class SettingsInfo : INotifyPropertyChanged
             OnPropertyChanged();
         }
     } = [];
+
+    public string SubnetCalculator_Supernetting_ExportFilePath
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public ExportFileType SubnetCalculator_Supernetting_ExportFileType
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.SubnetCalculator_Supernetting_ExportFileType;
 
     #endregion
 
@@ -5540,8 +5618,8 @@ public class SettingsInfo : INotifyPropertyChanged
         SubnetCalculator_Subnetting_NewSubnetmaskHistory.CollectionChanged += CollectionChanged;
 
         // Subnet Calculator > Supernetting
-        SubnetCalculator_WideSubnet_Subnet1.CollectionChanged += CollectionChanged;
-        SubnetCalculator_WideSubnet_Subnet2.CollectionChanged += CollectionChanged;
+        SubnetCalculator_Supernetting_Subnet1.CollectionChanged += CollectionChanged;
+        SubnetCalculator_Supernetting_Subnet2.CollectionChanged += CollectionChanged;
 
         // Bit Calculator
         BitCalculator_InputHistory.CollectionChanged += CollectionChanged;

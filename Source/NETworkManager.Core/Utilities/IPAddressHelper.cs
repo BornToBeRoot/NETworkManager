@@ -3,6 +3,8 @@ using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Net.Sockets;
+using System.Text.RegularExpressions;
+using NETworkManager.Models.Network;
 
 namespace NETworkManager.Utilities;
 
@@ -59,6 +61,37 @@ public static class IPAddressHelper
     }
 
     /// <summary>
+    ///     Parses a subnet: an IPv4 address with a CIDR (0-32) or subnet mask, or an IPv6 address with a CIDR (0-128).
+    ///     Spaces around it are ignored and leading zeros of an IPv4 address are decimal (see
+    ///     <see cref="TryParseIPv4Address" />). Used by the validation and the calculation, so a valid input can always
+    ///     be calculated.
+    /// </summary>
+    /// <param name="text">Text to parse, e.g. "10.0.0.0/24", "10.0.0.0/255.255.255.0" or "2001:db8::/32".</param>
+    /// <param name="network">Subnet, null if the text isn't valid.</param>
+    /// <returns>True if the text is a subnet.</returns>
+    public static bool TryParseSubnet(string text, out IPNetwork2 network)
+    {
+        network = null;
+
+        var value = text?.Trim() ?? string.Empty;
+
+        if (Regex.IsMatch(value, RegexHelper.IPv6AddressCidrRegex))
+            return IPNetwork2.TryParse(value, out network);
+
+        var parts = value.Split('/');
+
+        if (parts.Length != 2 || !TryParseIPv4Address(parts[0], out var ipAddress))
+            return false;
+
+        // The regex of the CIDR starts at 1 (a /0 is not a range for the scanners)
+        if (parts[1] != "0" && !RegexHelper.IPv4AddressCidrRegex().IsMatch(value) &&
+            !RegexHelper.IPv4AddressSubnetmaskRegex().IsMatch(value))
+            return false;
+
+        return IPNetwork2.TryParse($"{ipAddress}/{Subnetmask.ConvertSubnetmaskOrCidrToCidr(parts[1])}", out network);
+    }
+
+    /// <summary>
     ///     Test if an IP address is a private address.
     /// </summary>
     /// <param name="ipAddress">IP address.</param>
@@ -95,13 +128,16 @@ public static class IPAddressHelper
     }
 
     /// <summary>
-    ///     Compare two IP addresses.
+    ///     Compare two IP addresses. A missing IP address (null) is after all others.
     /// </summary>
     /// <param name="x">First IP address.</param>
     /// <param name="y">Second IP address.</param>
     /// <returns>0 if the IP addresses are equal, otherwise a negative or positive value.</returns>
     public static int CompareIPAddresses(IPAddress x, IPAddress y)
     {
+        if (x is null || y is null)
+            return (x is null).CompareTo(y is null);
+
         // Write the bytes to the stack instead of allocating two arrays per call (GetAddressBytes),
         // this is called very often when sorting large lists (e.g. the hosts of an IP Scanner range)
         Span<byte> xBytes = stackalloc byte[16];
