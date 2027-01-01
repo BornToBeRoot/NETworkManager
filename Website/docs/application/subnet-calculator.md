@@ -8,9 +8,11 @@ keywords: [NETworkManager, subnet calculator, subnetting, supernetting, CIDR cal
 
 With the **Subnet Calculator** you can [calculate a subnet](#calculator), [split subnets](#subnetting) and combine two subnets into a [supernet](#supernetting). Both IPv4 and IPv6 are supported.
 
+Select the **Mode** in front of the input. The subnet is kept when you change the mode, e.g. to split a calculated subnet. A new tab starts with the last used mode, and several calculations can be open at once.
+
 ## Calculator
 
-On the **Calculator** tab, you can calculate a subnet by entering the IP address and the subnet mask. The subnet mask can be entered in CIDR notation.
+With the mode **Calculator**, you can calculate a subnet by entering the IP address and the subnet mask. The subnet mask can be entered in CIDR notation.
 
 Example inputs:
 
@@ -28,7 +30,7 @@ Right-click on a value to copy it. **Export...** is available in the actions men
 
 ## Subnetting
 
-On the **Subnetting** tab, you can split a subnet into smaller subnets. The subnet mask can be entered in CIDR notation.
+With the mode **Subnetting**, you can split a subnet into smaller subnets. The subnet mask can be entered in CIDR notation.
 
 Example inputs:
 
@@ -48,7 +50,7 @@ Right-click on the selected subnets to copy or export the information. **Export.
 
 ## Supernetting
 
-On the **Supernetting** tab, you can create a supernet: the smallest subnet that includes both given subnets. It can also include addresses of neither (e.g. `10.0.0.0/16` and `10.2.0.0/16` result in `10.0.0.0/14`). The subnet mask can be entered in CIDR notation.
+With the mode **Supernetting**, you can create a supernet: the smallest subnet that includes both given subnets. It can also include addresses of neither (e.g. `10.0.0.0/16` and `10.2.0.0/16` result in `10.0.0.0/14`). The subnet mask can be entered in CIDR notation.
 
 Example inputs:
 
@@ -68,7 +70,7 @@ Right-click on a value to copy it. **Export...** is available in the actions men
 
 ## Run command
 
-Open the tool with `subnetcalculator`, `subnet` or `ipcalc`. Add a subnet (validated like the input), optionally followed by a second value, which selects the tab:
+Open the tool with `subnetcalculator`, `subnet` or `ipcalc`. Add a subnet (validated like the input), optionally followed by a second value, which selects the mode. The command opens a new tab:
 
 - Only a subnet: calculated in [Calculator](#calculator).
 - A new subnet mask or CIDR (e.g. `/26`, `26` or `255.255.255.192`): the subnet is split in [Subnetting](#subnetting). The new mask must be between the CIDR of the subnet and `/32` (IPv4) or `/128` (IPv6).
@@ -83,7 +85,7 @@ subnet 10.0.0.0/24 10.0.1.0/24
 subnet 2001:db8::/48 2001:db8:1::/48
 ```
 
-With `Shift+Enter` (only fill in), the values are filled in without calculating. While a subnetting is running, the command is ignored. This tool has no profiles (`@profile`).
+With `Shift+Enter` (only fill in), the values are filled in without calculating. This tool has no profiles (`@profile`).
 
 ## Troubleshooting and limits
 
