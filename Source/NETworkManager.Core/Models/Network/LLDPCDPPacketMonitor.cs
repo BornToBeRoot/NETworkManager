@@ -5,6 +5,7 @@ using System.Diagnostics.Eventing.Reader;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+using System.Threading;
 using log4net;
 
 namespace NETworkManager.Models.Network;
@@ -88,6 +89,32 @@ public static partial class LLDPCDPPacketMonitor
     /// <param name="isLeftover">Checks if a filter with the name was left by this application, e.g. after a crash.</param>
     /// <returns>False if the Packet Monitor is in use, it isn't changed then.</returns>
     public static bool TryStart(string name, string filePath, IEnumerable<string> destinationAddresses,
+        Func<string, bool> isLeftover)
+    {
+        // Another instance must not start between the check and the start
+        using var mutex = new Mutex(false, @"Global\NETworkManager_PacketMonitor");
+
+        try
+        {
+            if (!mutex.WaitOne(TimeSpan.FromSeconds(10)))
+                return false;
+        }
+        catch (AbandonedMutexException)
+        {
+            // The other instance was closed meanwhile, the mutex is ours now
+        }
+
+        try
+        {
+            return CheckAndStart(name, filePath, destinationAddresses, isLeftover);
+        }
+        finally
+        {
+            mutex.ReleaseMutex();
+        }
+    }
+
+    private static bool CheckAndStart(string name, string filePath, IEnumerable<string> destinationAddresses,
         Func<string, bool> isLeftover)
     {
         var filters = Run("filter", "list");
