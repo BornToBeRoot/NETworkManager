@@ -1078,9 +1078,6 @@ Profile files are not affected!</value>
   <data name="TheFollowingParametersCanNotBeProcesses" xml:space="preserve">
     <value>The following parameters can not be processed:</value>
   </data>
-  <data name="TheProcessCanTakeUpSomeTimeAndResources" xml:space="preserve">
-    <value>The process can take up some time and resources (CPU / RAM).</value>
-  </data>
   <data name="TimeoutOnSNMPQuery" xml:space="preserve">
     <value>Timeout on SNMP query. Maybe the host is not reachable or the community / password is wrong.</value>
   </data>
@@ -5979,5 +5976,13 @@ If the option is disabled again, the values are no longer modified. However, the
   </data>
   <data name="NoMissingConsolesFound" xml:space="preserve">
     <value>All installed consoles are already in the list.</value>
+  </data>
+  <data name="SubnettingManySubnetsMessage" xml:space="preserve">
+    <value>{0} subnets will be created. This can take some time and needs a lot of memory.
+
+Do you want to create them?</value>
+  </data>
+  <data name="SubnettingTooManySubnetsMessage" xml:space="preserve">
+    <value>{0} subnets cannot be created at once (maximum {1}). Enter a CIDR closer to the one of the subnet.</value>
   </data>
 </root>

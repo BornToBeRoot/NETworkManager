@@ -15458,6 +15458,26 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} subnets will be created. This can take some time and needs a lot of memory.
+        ///
+        ///Do you want to create them?.
+        /// </summary>
+        public static string SubnettingManySubnetsMessage {
+            get {
+                return ResourceManager.GetString("SubnettingManySubnetsMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} subnets cannot be created at once (maximum {1}). Enter a CIDR closer to the one of the subnet..
+        /// </summary>
+        public static string SubnettingTooManySubnetsMessage {
+            get {
+                return ResourceManager.GetString("SubnettingTooManySubnetsMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Success!.
         /// </summary>
         public static string Success {
@@ -15859,15 +15879,6 @@ namespace NETworkManager.Localization.Resources {
         public static string Theme_Steel {
             get {
                 return ResourceManager.GetString("Theme_Steel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The process can take up some time and resources (CPU / RAM)..
-        /// </summary>
-        public static string TheProcessCanTakeUpSomeTimeAndResources {
-            get {
-                return ResourceManager.GetString("TheProcessCanTakeUpSomeTimeAndResources", resourceCulture);
             }
         }
         

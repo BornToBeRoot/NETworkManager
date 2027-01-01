@@ -10,15 +10,12 @@ using NETworkManager.Utilities.WPF;
 using NETworkManager.Views;
 using System;
 using System.Collections;
-using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
-using System.Net;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Data;
 using System.Windows.Input;
-using System.Windows.Threading;
 
 namespace NETworkManager.ViewModels;
 
@@ -101,18 +98,7 @@ public class SubnetCalculatorSubnettingViewModel : ViewModelBase
         }
     }
 
-    public ObservableCollection<IPNetworkInfo> Results
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-            field = value;
-            OnPropertyChanged();
-        }
-    } = new();
+    public ObservableRangeCollection<IPNetworkInfo> Results { get; } = [];
 
     public ICollectionView ResultsView { get; }
 
@@ -142,6 +128,48 @@ public class SubnetCalculatorSubnettingViewModel : ViewModelBase
             OnPropertyChanged();
         }
     } = new ArrayList();
+
+    public bool IsStatusMessageDisplayed
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public string StatusMessage
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    ///     Gets the level of the status message (icon and color).
+    /// </summary>
+    public StatusLevel StatusMessageLevel
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
 
     #endregion
 
@@ -228,58 +256,73 @@ public class SubnetCalculatorSubnettingViewModel : ViewModelBase
 
     private async Task Calculate()
     {
-        if (!IPAddressHelper.TryParseSubnet(Subnet, out var ipNetwork))
+        IsStatusMessageDisplayed = false;
+
+        if (!IPAddressHelper.TryParseSubnet(Subnet, out var network))
+        {
+            ShowStatusMessage(Strings.EnterValidSubnet);
+
             return;
+        }
+
+        // The new subnet mask must split the subnet (e.g. /24 into /26)
+        if (!Subnetmask.TryGetNewCidr(network, NewSubnetmask, out var newCidr))
+        {
+            var (minCidr, maxCidr) = Subnetmask.GetSubnettingCidrRange(network);
+
+            ShowStatusMessage(string.Format(Strings.EnterSubnetmaskOrCIDRBetweenXAndY, minCidr, maxCidr));
+
+            return;
+        }
+
+        var subnetCount = Subnetmask.GetSubnetCount(network, newCidr);
+
+        if (subnetCount > GlobalStaticConfiguration.SubnetCalculator_MaxSubnetCount)
+        {
+            ShowStatusMessage(string.Format(Strings.SubnettingTooManySubnetsMessage, subnetCount.ToString("N0"),
+                GlobalStaticConfiguration.SubnetCalculator_MaxSubnetCount.ToString("N0")));
+
+            return;
+        }
 
         IsRunning = true;
 
-        Results.Clear();
-
-        var subnet = Subnet.Trim();
-        var newSubnetmaskOrCidr = NewSubnetmask.Trim();
-
-        var (minCidr, baseCidr) = Subnetmask.GetSubnettingCidrRange(ipNetwork);
-
-        // The new subnet mask must split the subnet (e.g. /24 into /26), otherwise the subnetting fails.
-        if (!Subnetmask.TryGetNewCidr(ipNetwork, newSubnetmaskOrCidr, out var newCidr))
+        try
         {
-            await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error,
-                string.Format(Strings.EnterSubnetmaskOrCIDRBetweenXAndY, minCidr, baseCidr),
-                ChildWindowIcon.Error);
-
-            IsRunning = false;
-
-            return;
-        }
-
-        // Ask the user if there is a large calculation...
-
-        if (65535 < Math.Pow(2, baseCidr - ipNetwork.Cidr) / Math.Pow(2, baseCidr - newCidr))
-        {
-            if (!await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow, Strings.AreYouSure, Strings.TheProcessCanTakeUpSomeTimeAndResources))
-            {
-                IsRunning = false;
-
+            if (subnetCount > GlobalStaticConfiguration.SubnetCalculator_ConfirmSubnetCount &&
+                !await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow, Strings.Subnetting,
+                    string.Format(Strings.SubnettingManySubnetsMessage, subnetCount.ToString("N0")),
+                    ChildWindowIcon.Warn, Strings.Calculate))
                 return;
-            }
+
+            // Created in the background and added at once, the previous results are shown until then
+            Results.ReplaceAll(await Task.Run(() =>
+                network.Subnet((byte)newCidr).Select(x => new IPNetworkInfo(x)).ToList()));
+
+            IsResultVisible = true;
+
+            ListHelper.Modify(SettingsManager.Current.SubnetCalculator_Subnetting_SubnetHistory, Subnet.Trim(),
+                SettingsManager.Current.General_HistoryListEntries);
+            ListHelper.Modify(SettingsManager.Current.SubnetCalculator_Subnetting_NewSubnetmaskHistory,
+                NewSubnetmask.Trim(), SettingsManager.Current.General_HistoryListEntries);
         }
-
-        // This still slows the application / freezes the ui... there are to many updates to the ui thread...
-        await Task.Run(() =>
+        catch (Exception ex)
         {
-            foreach (var network in ipNetwork.Subnet((byte)newCidr))
-                Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal,
-                    new Action(delegate { Results.Add(new IPNetworkInfo(network)); }));
-        });
+            Log.Error($"Error while splitting {network} into /{newCidr}", ex);
 
-        IsResultVisible = true;
+            ShowStatusMessage(ex.Message);
+        }
+        finally
+        {
+            IsRunning = false;
+        }
+    }
 
-        ListHelper.Modify(SettingsManager.Current.SubnetCalculator_Subnetting_SubnetHistory, subnet,
-            SettingsManager.Current.General_HistoryListEntries);
-        ListHelper.Modify(SettingsManager.Current.SubnetCalculator_Subnetting_NewSubnetmaskHistory, newSubnetmaskOrCidr,
-            SettingsManager.Current.General_HistoryListEntries);
-
-        IsRunning = false;
+    private void ShowStatusMessage(string message)
+    {
+        StatusMessage = message;
+        StatusMessageLevel = StatusLevel.Error;
+        IsStatusMessageDisplayed = true;
     }
 
     public void OnShutdown()
