@@ -995,6 +995,21 @@ public static class SettingsManager
                     File.Exists(previousFilePath) ? previousFilePath : null)
             ];
         }
+
+        // Subnet Calculator: Supernetting was named Wide Subnet, keep the input history (only once, the old lists are
+        // removed)
+        // TODO (2028): Remove with SettingsInfo.SubnetCalculator_WideSubnet_Subnet1 / _Subnet2
+        if (Current.SubnetCalculator_WideSubnet_Subnet1 != null)
+        {
+            Current.SubnetCalculator_Supernetting_Subnet1 = Current.SubnetCalculator_WideSubnet_Subnet1;
+            Current.SubnetCalculator_WideSubnet_Subnet1 = null;
+        }
+
+        if (Current.SubnetCalculator_WideSubnet_Subnet2 != null)
+        {
+            Current.SubnetCalculator_Supernetting_Subnet2 = Current.SubnetCalculator_WideSubnet_Subnet2;
+            Current.SubnetCalculator_WideSubnet_Subnet2 = null;
+        }
     }
     #endregion
 }

@@ -4707,11 +4707,11 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Enter subnets to create a wide subnet....
+        ///   Looks up a localized string similar to Enter subnets to create a supernet....
         /// </summary>
-        public static string EnterSubnetsToCreateAWideSubnet {
+        public static string EnterSubnetsToCreateASupernetDots {
             get {
-                return ResourceManager.GetString("EnterSubnetsToCreateAWideSubnet", resourceCulture);
+                return ResourceManager.GetString("EnterSubnetsToCreateASupernetDots", resourceCulture);
             }
         }
         
@@ -15514,6 +15514,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Supernetting.
+        /// </summary>
+        public static string Supernetting {
+            get {
+                return ResourceManager.GetString("Supernetting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Support this project with a donation..
         /// </summary>
         public static string SupportThisProjectWithADonation {
@@ -16846,15 +16855,6 @@ namespace NETworkManager.Localization.Resources {
         public static string WhoisTimeoutAfterXSeconds {
             get {
                 return ResourceManager.GetString("WhoisTimeoutAfterXSeconds", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Wide Subnet.
-        /// </summary>
-        public static string WideSubnet {
-            get {
-                return ResourceManager.GetString("WideSubnet", resourceCulture);
             }
         }
         

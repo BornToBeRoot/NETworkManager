@@ -556,7 +556,7 @@ public static class RunCommandManager
 
     /// <summary>
     ///     Validates the second argument of the Subnet Calculator: a new subnet mask or CIDR (Subnetting), which must be
-    ///     between the CIDR of the subnet and the maximum of the address family, or a second subnet (Wide Subnet, IPv4
+    ///     between the CIDR of the subnet and the maximum of the address family, or a second subnet (Supernetting, IPv4
     ///     only like in the application).
     /// </summary>
     private static string ValidateSubnetArgument(string subnet, string argument)
@@ -635,7 +635,7 @@ public static class RunCommandManager
                 Target = result.Target,
                 Mode = result.Type != null ? TracerouteModeTypes[result.Type] : TracerouteMode.Trace
             },
-            // The argument is a new subnet mask (Subnetting) or a second subnet (Wide Subnet).
+            // The argument is a new subnet mask (Subnetting) or a second subnet (Supernetting).
             ApplicationName.SubnetCalculator => result.Argument != null && IsSubnetmaskOrCidr(result.Argument)
                 ? new SubnetCalculatorRequest { Target = result.Target, NewSubnetmask = result.Argument }
                 : new SubnetCalculatorRequest { Target = result.Target, Subnet2 = result.Argument },

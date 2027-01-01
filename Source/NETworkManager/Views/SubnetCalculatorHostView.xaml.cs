@@ -24,8 +24,8 @@ public partial class SubnetCalculatorHostView : IApplicationRequestHandler
         }
         else if (subnetCalculatorRequest?.Subnet2 != null)
         {
-            TabItemWideSubnet.IsSelected = true;
-            WideSubnetView.Calculate(request.Target, subnetCalculatorRequest.Subnet2, request.Start);
+            TabItemSupernetting.IsSelected = true;
+            SupernettingView.Calculate(request.Target, subnetCalculatorRequest.Subnet2, request.Start);
         }
         else
         {

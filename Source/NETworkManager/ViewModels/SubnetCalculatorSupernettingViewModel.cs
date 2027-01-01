@@ -12,17 +12,17 @@ using NETworkManager.Utilities.WPF;
 
 namespace NETworkManager.ViewModels;
 
-public class SubnetCalculatorWideSubnetViewModel : ViewModelBase
+public class SubnetCalculatorSupernettingViewModel : ViewModelBase
 {
     #region Constructor, load settings
 
-    public SubnetCalculatorWideSubnetViewModel()
+    public SubnetCalculatorSupernettingViewModel()
     {
         // Set collection view
         Subnet1HistoryView =
-            CollectionViewSource.GetDefaultView(SettingsManager.Current.SubnetCalculator_WideSubnet_Subnet1);
+            CollectionViewSource.GetDefaultView(SettingsManager.Current.SubnetCalculator_Supernetting_Subnet1);
         Subnet2HistoryView =
-            CollectionViewSource.GetDefaultView(SettingsManager.Current.SubnetCalculator_WideSubnet_Subnet2);
+            CollectionViewSource.GetDefaultView(SettingsManager.Current.SubnetCalculator_Supernetting_Subnet2);
     }
 
     #endregion
@@ -120,11 +120,11 @@ public class SubnetCalculatorWideSubnetViewModel : ViewModelBase
     #region Methods
 
     /// <summary>
-    ///     Calculates the wide subnet of two subnets (e.g. from the run command).
+    ///     Calculates the supernet of two subnets (e.g. from the run command).
     /// </summary>
     /// <param name="subnet1">First subnet (e.g. 10.0.0.0/24).</param>
     /// <param name="subnet2">Second subnet (e.g. 10.0.1.0/24).</param>
-    /// <param name="start">Calculates the wide subnet. If false, the subnets are only filled in.</param>
+    /// <param name="start">Calculates the supernet. If false, the subnets are only filled in.</param>
     public void Calculate(string subnet1, string subnet2, bool start = true)
     {
         Subnet1 = subnet1;
@@ -153,9 +153,9 @@ public class SubnetCalculatorWideSubnetViewModel : ViewModelBase
 
         IsResultVisible = true;
 
-        ListHelper.Modify(SettingsManager.Current.SubnetCalculator_WideSubnet_Subnet1, subnet1,
+        ListHelper.Modify(SettingsManager.Current.SubnetCalculator_Supernetting_Subnet1, subnet1,
             SettingsManager.Current.General_HistoryListEntries);
-        ListHelper.Modify(SettingsManager.Current.SubnetCalculator_WideSubnet_Subnet2, subnet2,
+        ListHelper.Modify(SettingsManager.Current.SubnetCalculator_Supernetting_Subnet2, subnet2,
             SettingsManager.Current.General_HistoryListEntries);
 
         IsRunning = false;

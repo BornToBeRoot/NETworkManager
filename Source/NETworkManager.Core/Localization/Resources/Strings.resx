@@ -1703,12 +1703,6 @@ Profile files are not affected!</value>
   <data name="Design" xml:space="preserve">
     <value>Design</value>
   </data>
-  <data name="EnterSubnetsToCreateAWideSubnet" xml:space="preserve">
-    <value>Enter subnets to create a wide subnet...</value>
-  </data>
-  <data name="WideSubnet" xml:space="preserve">
-    <value>Wide Subnet</value>
-  </data>
   <data name="AddIPv4AddressDots" xml:space="preserve">
     <value>Add IPv4 address...</value>
   </data>
@@ -5984,5 +5978,11 @@ Do you want to create them?</value>
   </data>
   <data name="SubnettingTooManySubnetsMessage" xml:space="preserve">
     <value>{0} subnets cannot be created at once (maximum {1}). Enter a CIDR closer to the one of the subnet.</value>
+  </data>
+  <data name="EnterSubnetsToCreateASupernetDots" xml:space="preserve">
+    <value>Enter subnets to create a supernet...</value>
+  </data>
+  <data name="Supernetting" xml:space="preserve">
+    <value>Supernetting</value>
   </data>
 </root>

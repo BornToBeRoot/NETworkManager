@@ -119,7 +119,7 @@ public sealed record SubnetCalculatorRequest() : ApplicationRequest(ApplicationN
     public string NewSubnetmask { get; init; }
 
     /// <summary>
-    ///     Second subnet to calculate the wide subnet with (Wide Subnet).
+    ///     Second subnet to calculate the supernet with (Supernetting).
     /// </summary>
     public string Subnet2 { get; init; }
 }

@@ -5068,9 +5068,19 @@ public class SettingsInfo : INotifyPropertyChanged
 
     #endregion
 
-    #region WideSubnet
+    #region Supernetting
 
-    public ObservableCollection<string> SubnetCalculator_WideSubnet_Subnet1
+    /// <summary>
+    ///     Input history of the Supernetting up to version 2026.12.27.0 (named Wide Subnet), only read by the upgrade (see
+    ///     <see cref="SubnetCalculator_Supernetting_Subnet1" />).
+    /// </summary>
+    // TODO (2028): Remove with the upgrade in SettingsManager (files of a version up to 2026.12.27.0)
+    public ObservableCollection<string> SubnetCalculator_WideSubnet_Subnet1 { get; set; }
+
+    /// <inheritdoc cref="SubnetCalculator_WideSubnet_Subnet1" />
+    public ObservableCollection<string> SubnetCalculator_WideSubnet_Subnet2 { get; set; }
+
+    public ObservableCollection<string> SubnetCalculator_Supernetting_Subnet1
     {
         get;
         set
@@ -5084,7 +5094,7 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = [];
 
-    public ObservableCollection<string> SubnetCalculator_WideSubnet_Subnet2
+    public ObservableCollection<string> SubnetCalculator_Supernetting_Subnet2
     {
         get;
         set
@@ -5540,8 +5550,8 @@ public class SettingsInfo : INotifyPropertyChanged
         SubnetCalculator_Subnetting_NewSubnetmaskHistory.CollectionChanged += CollectionChanged;
 
         // Subnet Calculator > Supernetting
-        SubnetCalculator_WideSubnet_Subnet1.CollectionChanged += CollectionChanged;
-        SubnetCalculator_WideSubnet_Subnet2.CollectionChanged += CollectionChanged;
+        SubnetCalculator_Supernetting_Subnet1.CollectionChanged += CollectionChanged;
+        SubnetCalculator_Supernetting_Subnet2.CollectionChanged += CollectionChanged;
 
         // Bit Calculator
         BitCalculator_InputHistory.CollectionChanged += CollectionChanged;

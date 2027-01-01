@@ -3,11 +3,11 @@ using NETworkManager.ViewModels;
 
 namespace NETworkManager.Views;
 
-public partial class SubnetCalculatorWideSubnetView
+public partial class SubnetCalculatorSupernettingView
 {
-    private readonly SubnetCalculatorWideSubnetViewModel _viewModel = new();
+    private readonly SubnetCalculatorSupernettingViewModel _viewModel = new();
 
-    public SubnetCalculatorWideSubnetView()
+    public SubnetCalculatorSupernettingView()
     {
         InitializeComponent();
         DataContext = _viewModel;

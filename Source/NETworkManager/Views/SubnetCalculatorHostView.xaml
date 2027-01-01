@@ -14,8 +14,8 @@
         <TabItem x:Name="TabItemSubnetting" Header="{x:Static Member=localization:Strings.Subnetting}">
             <views:SubnetCalculatorSubnettingView x:Name="SubnettingView" Margin="10" />
         </TabItem>
-        <TabItem x:Name="TabItemWideSubnet" Header="{x:Static Member=localization:Strings.WideSubnet}">
-            <views:SubnetCalculatorWideSubnetView x:Name="WideSubnetView" Margin="10" />
+        <TabItem x:Name="TabItemSupernetting" Header="{x:Static Member=localization:Strings.Supernetting}">
+            <views:SubnetCalculatorSupernettingView x:Name="SupernettingView" Margin="10" />
         </TabItem>
     </TabControl>
 </UserControl>
