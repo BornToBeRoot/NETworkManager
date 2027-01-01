@@ -564,7 +564,10 @@ public static class RunCommandManager
         if (!IsSubnetmaskOrCidr(argument))
             return Validate(new IPv4SubnetValidator(), subnet) ?? Validate(new IPv4SubnetValidator(), argument);
 
-        var (minCidr, maxCidr) = Subnetmask.GetSubnettingCidrRange(IPNetwork2.Parse(subnet.Trim()));
+        if (!IPAddressHelper.TryParseSubnet(subnet, out var network))
+            return Strings.EnterValidSubnet;
+
+        var (minCidr, maxCidr) = Subnetmask.GetSubnettingCidrRange(network);
         var newCidr = Subnetmask.ConvertSubnetmaskOrCidrToCidr(argument);
 
         return newCidr >= minCidr && newCidr <= maxCidr
