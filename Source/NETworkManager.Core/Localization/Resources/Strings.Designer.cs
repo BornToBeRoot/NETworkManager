@@ -1915,7 +1915,7 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Capturing network packages....
+        ///   Looks up a localized string similar to Capturing network packets....
         /// </summary>
         public static string CapturingNetworkPackagesDots {
             get {
@@ -8093,6 +8093,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Last capture at {0}.
+        /// </summary>
+        public static string LastCaptureAtX {
+            get {
+                return ResourceManager.GetString("LastCaptureAtX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Last checked.
         /// </summary>
         public static string LastChecked {
@@ -8342,15 +8351,6 @@ namespace NETworkManager.Localization.Resources {
         public static string Library_PowerShellSDK_Description {
             get {
                 return ResourceManager.GetString("Library_PowerShellSDK_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Capture and parse CDP and LLDP packets on local or remote computers.
-        /// </summary>
-        public static string Library_PSDicoveryProtocol_Description {
-            get {
-                return ResourceManager.GetString("Library_PSDicoveryProtocol_Description", resourceCulture);
             }
         }
         
@@ -9885,6 +9885,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No connected wired network adapter found!.
+        /// </summary>
+        public static string NoConnectedWiredNetworkAdapterFound {
+            get {
+                return ResourceManager.GetString("NoConnectedWiredNetworkAdapterFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No DNS record found for &quot;{0}&quot;! Check your input and the settings..
         /// </summary>
         public static string NoDNSRecordFoundCheckYourInputAndSettings {
@@ -10575,6 +10584,15 @@ namespace NETworkManager.Localization.Resources {
         public static string PacketLoss {
             get {
                 return ResourceManager.GetString("PacketLoss", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Packet Monitor of Windows (pktmon) is already in use. Stop it with &quot;pktmon stop&quot;, remove its filters with &quot;pktmon filter remove&quot; and try again..
+        /// </summary>
+        public static string PacketMonitorInUseMessage {
+            get {
+                return ResourceManager.GetString("PacketMonitorInUseMessage", resourceCulture);
             }
         }
         
@@ -17190,6 +17208,15 @@ namespace NETworkManager.Localization.Resources {
         public static string XMACChanged {
             get {
                 return ResourceManager.GetString("XMACChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} neighbors.
+        /// </summary>
+        public static string XNeighbors {
+            get {
+                return ResourceManager.GetString("XNeighbors", resourceCulture);
             }
         }
         

@@ -224,7 +224,7 @@ public static class ScreenshotData
             VLAN = "10",
             IPAddress = switchIPv4,
             Management = switchIPv4,
-            ChassisId = "02005E1000AB",
+            ChassisId = "02:00:5E:10:00:AB",
             Protocol = "LLDP",
             TimeToLive = "120",
             LocalConnection = "Ethernet",
