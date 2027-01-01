@@ -82,7 +82,8 @@ public class LLDPCDPPackageInfo : PropertyChangedBase
     public string LocalInterface { get; init; }
 
     /// <summary>
-    ///     Index of the local interface (not exported).
+    ///     Index of the local interface Windows uses for IP (not exported). With an external Hyper-V switch, it is the
+    ///     virtual adapter, not <see cref="LocalInterface" />.
     /// </summary>
     public int LocalInterfaceIndex { get; set; }
 

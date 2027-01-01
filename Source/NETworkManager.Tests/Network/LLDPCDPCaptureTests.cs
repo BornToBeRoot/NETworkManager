@@ -95,6 +95,22 @@ public class LLDPCDPCaptureTests
         Assert.Equal(21, Assert.Single(LLDPCDPCapture.GetPackages([Lldp(21, 1, "1")], Adapters)).LocalInterfaceIndex);
     }
 
+    [Fact]
+    public void GetPackages_SharedAdapter_HasTheInterfaceIndexOfTheVirtualOne()
+    {
+        LLDPCDPAdapter[] adapters =
+        [
+            new(10, "vEthernet (Default Switch)", null, "02-00-00-00-00-BB", false),
+            new(17, "vEthernet (External)", null, "02-00-00-00-00-AA", false),
+            .. Adapters
+        ];
+
+        var package = Assert.Single(LLDPCDPCapture.GetPackages([Lldp(20, 1, "1")], adapters));
+
+        Assert.Equal("Ethernet", package.LocalConnection);
+        Assert.Equal(17, package.LocalInterfaceIndex);
+    }
+
     [Theory]
     // Own process, crashed instance
     [InlineData("NETworkManager_100", true)]

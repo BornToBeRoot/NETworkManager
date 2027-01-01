@@ -132,7 +132,9 @@ public static class LLDPCDPCapture
             var infos = neighbor.Select(x => LLDPCDPParser.Parse(x.Data, adapter?.Name, adapter?.Description)).ToList();
 
             var package = infos.LastOrDefault(x => x.TimeToLive != "0") ?? infos[^1];
-            package.LocalInterfaceIndex = neighbor.Key.InterfaceIndex;
+            package.LocalInterfaceIndex = adapter == null
+                ? neighbor.Key.InterfaceIndex
+                : GetIPAdapter(adapter, adapters).InterfaceIndex;
 
             packages.Add(package);
         }
