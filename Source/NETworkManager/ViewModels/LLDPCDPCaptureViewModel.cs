@@ -642,14 +642,13 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
         IsCapturing = true;
 
         CaptureDuration = (TimeSpan.FromSeconds(SelectedDuration) + AdditionalDuration).TotalSeconds;
-        _captureStopwatch.Restart();
+        _captureStopwatch.Reset();
         UpdateTimeRemaining();
-        _remainingTimer.Start();
 
         try
         {
-            _captureTask = LLDPCDPCapture.CaptureAsync(TimeSpan.FromSeconds(CaptureDuration),
-                SelectedProtocol, _cancellationTokenSource.Token);
+            _captureTask = LLDPCDPCapture.CaptureAsync(TimeSpan.FromSeconds(CaptureDuration), SelectedProtocol,
+                () => Application.Current.Dispatcher.BeginInvoke(StartTimeRemaining), _cancellationTokenSource.Token);
 
             return await _captureTask;
         }
@@ -672,6 +671,19 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     {
         IsCanceling = true;
         _cancellationTokenSource?.Cancel();
+    }
+
+    /// <summary>
+    /// Starts the countdown. PowerShell and the Packet Monitor need some time before the capture begins.
+    /// </summary>
+    private void StartTimeRemaining()
+    {
+        // Already stopped
+        if (!IsCapturing)
+            return;
+
+        _captureStopwatch.Restart();
+        _remainingTimer.Start();
     }
 
     private void UpdateTimeRemaining()

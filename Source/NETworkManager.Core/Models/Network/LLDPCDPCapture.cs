@@ -35,16 +35,17 @@ public static class LLDPCDPCapture
     /// </summary>
     /// <param name="duration">Duration of the capture.</param>
     /// <param name="protocol">Protocol to capture.</param>
+    /// <param name="started">Called when the capture was started and the duration begins (not on the thread of the caller).</param>
     /// <param name="stopToken">Stops the capture.</param>
     /// <returns>Result of the capture. The task doesn't need the thread of the caller to complete.</returns>
     public static Task<LLDPCDPCaptureResult> CaptureAsync(TimeSpan duration, LLDPCDPProtocol protocol,
-        CancellationToken stopToken)
+        Action started, CancellationToken stopToken)
     {
-        return Task.Run(() => Capture(duration, protocol, stopToken), CancellationToken.None);
+        return Task.Run(() => Capture(duration, protocol, started, stopToken), CancellationToken.None);
     }
 
     private static async Task<LLDPCDPCaptureResult> Capture(TimeSpan duration, LLDPCDPProtocol protocol,
-        CancellationToken stopToken)
+        Action started, CancellationToken stopToken)
     {
         var adapters = GetAdapters();
 
@@ -69,6 +70,8 @@ public static class LLDPCDPCapture
             try
             {
                 EnablePromiscuousMode(adapters, sockets);
+
+                started();
 
                 await Task.Delay(duration, stopToken);
             }
