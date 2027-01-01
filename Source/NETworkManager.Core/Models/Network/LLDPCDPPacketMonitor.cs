@@ -124,21 +124,35 @@ public static partial class LLDPCDPPacketMonitor
 
     /// <summary>
     ///     Stops the capture and removes the filters, the file can be read afterwards. Nothing is stopped if it was
-    ///     already stopped by someone else.
+    ///     already stopped by someone else. If the status is unknown, it is stopped: it would continue in Windows otherwise.
     /// </summary>
     /// <param name="name">Name of the filters.</param>
     public static void Stop(string name)
     {
         try
         {
-            var status = Run("status");
-
-            if (IsRunning(status) && !IsOtherCapture(status, name))
+            if (IsOwnCaptureRunning(name))
                 Run("stop");
         }
         finally
         {
             RemoveFilters(name);
+        }
+    }
+
+    private static bool IsOwnCaptureRunning(string name)
+    {
+        try
+        {
+            var status = Run("status");
+
+            return IsRunning(status) && !IsOtherCapture(status, name);
+        }
+        catch (Exception ex)
+        {
+            Log.Warn("Status of the Packet Monitor could not be read", ex);
+
+            return true;
         }
     }
 
