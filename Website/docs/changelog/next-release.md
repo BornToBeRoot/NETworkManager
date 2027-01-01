@@ -287,7 +287,7 @@ Release date: **xx.xx.2026**
 
 **DNS Lookup**
 
-- **Export...** only offers **Selected** if rows are selected. Before, an empty file was written. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824)
+- **Export...** only offers **Selected** if rows are selected. Before, an empty file was written, also if a repeated lookup was completed while the dialog was open. [#3824](https://github.com/BornToBeRoot/NETworkManager/pull/3824) [#3849](https://github.com/BornToBeRoot/NETworkManager/pull/3849)
 - The saved DNS server and type of a host are also restored if it is selected from the history with `Up` / `Down` or the mouse wheel. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
 
 **Subnet Calculator**
