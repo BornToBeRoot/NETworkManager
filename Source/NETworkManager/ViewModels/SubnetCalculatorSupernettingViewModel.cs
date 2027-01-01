@@ -5,6 +5,7 @@ using System.Windows;
 using System.Windows.Data;
 using System.Windows.Input;
 using NETworkManager.Dialogs;
+using NETworkManager.Localization.Resources;
 using NETworkManager.Models.Network;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
@@ -99,6 +100,48 @@ public class SubnetCalculatorSupernettingViewModel : ViewModelBase
         }
     }
 
+    public bool IsStatusMessageDisplayed
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public string StatusMessage
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    ///     Gets the level of the status message (icon and color).
+    /// </summary>
+    public StatusLevel StatusMessageLevel
+    {
+        get;
+        private set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
     #endregion
 
     #region ICommands & Actions
@@ -140,9 +183,20 @@ public class SubnetCalculatorSupernettingViewModel : ViewModelBase
 
     private void Calculate()
     {
+        IsStatusMessageDisplayed = false;
+
         if (!IPAddressHelper.TryParseSubnet(Subnet1, out var ipNetwork1) ||
             !IPAddressHelper.TryParseSubnet(Subnet2, out var ipNetwork2))
             return;
+
+        if (ipNetwork1.AddressFamily != ipNetwork2.AddressFamily)
+        {
+            StatusMessage = Strings.SubnetsMustBeBothIPv4OrBothIPv6;
+            StatusMessageLevel = StatusLevel.Error;
+            IsStatusMessageDisplayed = true;
+
+            return;
+        }
 
         IsRunning = true;
 

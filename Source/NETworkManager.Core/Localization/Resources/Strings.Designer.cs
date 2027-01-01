@@ -15449,6 +15449,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Both subnets must be IPv4 or both must be IPv6..
+        /// </summary>
+        public static string SubnetsMustBeBothIPv4OrBothIPv6 {
+            get {
+                return ResourceManager.GetString("SubnetsMustBeBothIPv4OrBothIPv6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Subnetting.
         /// </summary>
         public static string Subnetting {

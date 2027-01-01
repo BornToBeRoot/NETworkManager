@@ -48,14 +48,14 @@
                           x:Name="ComboBoxSubnet1"
                           ItemsSource="{Binding Subnet1HistoryView}"
                           IsReadOnly="{Binding IsRunning}"
-                          mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleIPv4Subnet}" FontFamily="{StaticResource Fonts.Family.Mono}"
+                          mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleIPv4IPv6Subnet}" FontFamily="{StaticResource Fonts.Family.Mono}"
                           Style="{StaticResource HistoryComboBox}"
                           Height="{Binding ElementName=ComboBoxSubnet2, Path=ActualHeight}">
                     <ComboBox.Text>
                         <Binding Path="Subnet1" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                             <Binding.ValidationRules>
                                 <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
-                                <validators:IPv4SubnetValidator ValidatesOnTargetUpdated="True" />
+                                <validators:IPv4IPv6SubnetValidator ValidatesOnTargetUpdated="True" />
                             </Binding.ValidationRules>
                         </Binding>
                     </ComboBox.Text>
@@ -67,13 +67,13 @@
                           x:Name="ComboBoxSubnet2"
                           ItemsSource="{Binding Subnet2HistoryView}"
                           IsReadOnly="{Binding IsRunning}"
-                          mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleIPv4Subnet2}" FontFamily="{StaticResource Fonts.Family.Mono}"
+                          mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleIPv4IPv6Subnet2}" FontFamily="{StaticResource Fonts.Family.Mono}"
                           Style="{StaticResource HistoryComboBox}">
                     <ComboBox.Text>
                         <Binding Path="Subnet2" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
                             <Binding.ValidationRules>
                                 <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
-                                <validators:IPv4SubnetValidator ValidatesOnTargetUpdated="True" />
+                                <validators:IPv4IPv6SubnetValidator ValidatesOnTargetUpdated="True" />
                             </Binding.ValidationRules>
                         </Binding>
                     </ComboBox.Text>
@@ -130,6 +130,10 @@
                     </Button.Content>
                 </Button>
             </Grid>
+            <icons:StatusMessageText Level="{Binding StatusMessageLevel}" Grid.Row="1"
+                                     Text="{Binding StatusMessage}"
+                                     Visibility="{Binding IsStatusMessageDisplayed, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
+                                     Margin="0,10,0,0" />
         </Grid>
         <TextBlock Grid.Row="2" Style="{StaticResource HeaderTextBlock}" Text="{x:Static localization:Strings.Result}" />
         <views:SubnetCalculatorResultView Grid.Row="3"

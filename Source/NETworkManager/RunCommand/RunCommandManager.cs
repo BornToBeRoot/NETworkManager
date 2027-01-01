@@ -556,16 +556,21 @@ public static class RunCommandManager
 
     /// <summary>
     ///     Validates the second argument of the Subnet Calculator: a new subnet mask or CIDR (Subnetting), which must be
-    ///     between the CIDR of the subnet and the maximum of the address family, or a second subnet (Supernetting, IPv4
-    ///     only like in the application).
+    ///     between the CIDR of the subnet and the maximum of the address family, or a second subnet of the same address
+    ///     family (Supernetting).
     /// </summary>
     private static string ValidateSubnetArgument(string subnet, string argument)
     {
-        if (!IsSubnetmaskOrCidr(argument))
-            return Validate(new IPv4SubnetValidator(), subnet) ?? Validate(new IPv4SubnetValidator(), argument);
-
         if (!IPAddressHelper.TryParseSubnet(subnet, out var network))
             return Strings.EnterValidSubnet;
+
+        if (!IsSubnetmaskOrCidr(argument))
+        {
+            if (!IPAddressHelper.TryParseSubnet(argument, out var network2))
+                return Strings.EnterValidSubnet;
+
+            return network.AddressFamily == network2.AddressFamily ? null : Strings.SubnetsMustBeBothIPv4OrBothIPv6;
+        }
 
         if (Subnetmask.TryGetNewCidr(network, argument, out _))
             return null;

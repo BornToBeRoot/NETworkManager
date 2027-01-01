@@ -168,12 +168,6 @@
   <data name="ExampleIPv4IPv6Subnet2" xml:space="preserve">
     <value>10.0.0.14/255.255.255.0 or 2001:0db9::/64</value>
   </data>
-  <data name="ExampleIPv4Subnet" xml:space="preserve">
-    <value>192.168.178.0/24 or 192.168.178.0/255.255.255.0</value>
-  </data>
-  <data name="ExampleIPv4Subnet2" xml:space="preserve">
-    <value>192.168.179.0/24 or 192.168.179.0/255.255.255.0</value>
-  </data>
   <data name="ExampleIPv4Subnetmask" xml:space="preserve">
     <value>255.255.255.0</value>
   </data>

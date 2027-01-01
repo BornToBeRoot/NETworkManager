@@ -5988,4 +5988,7 @@ Do you want to create them?</value>
   <data name="XSubnets" xml:space="preserve">
     <value>{0} subnets</value>
   </data>
+  <data name="SubnetsMustBeBothIPv4OrBothIPv6" xml:space="preserve">
+    <value>Both subnets must be IPv4 or both must be IPv6.</value>
+  </data>
 </root>
