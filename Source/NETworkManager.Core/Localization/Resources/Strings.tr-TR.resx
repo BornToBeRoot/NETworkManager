@@ -1078,9 +1078,6 @@ Profil dosyaları etkilenmedi!</value>
   <data name="TheFollowingParametersCanNotBeProcesses" xml:space="preserve">
     <value>Aşağıdaki parametreler işlenemiyor:</value>
   </data>
-  <data name="TheProcessCanTakeUpSomeTimeAndResources" xml:space="preserve">
-    <value>İşlem biraz zaman ve kaynak (CPU / RAM) gerektirebilir.</value>
-  </data>
   <data name="TimeoutOnSNMPQuery" xml:space="preserve">
     <value>SNMP sorgusu zaman aşımına uğradı. Ana bilgisayara ulaşılamıyor veya topluluk / parola yanlış olabilir.</value>
   </data>
@@ -1705,12 +1702,6 @@ Profil dosyaları etkilenmedi!</value>
   </data>
   <data name="Design" xml:space="preserve">
     <value>Tasarım</value>
-  </data>
-  <data name="EnterSubnetsToCreateAWideSubnet" xml:space="preserve">
-    <value>Geniş bir alt ağ oluşturmak için alt ağları girin...</value>
-  </data>
-  <data name="WideSubnet" xml:space="preserve">
-    <value>Geniş alt ağ</value>
   </data>
   <data name="AddIPv4AddressDots" xml:space="preserve">
     <value>IPv4 adresi ekle...</value>
@@ -2617,9 +2608,6 @@ Hata iletisi:
   </data>
   <data name="Library_Octokit_Description" xml:space="preserve">
     <value>.NET için bir GitHub API istemci kitaplığı</value>
-  </data>
-  <data name="Library_PSDicoveryProtocol_Description" xml:space="preserve">
-    <value>Yerel veya uzak bilgisayarlarda CDP ve LLDP paketlerini yakalama ve ayrıştırma</value>
   </data>
   <data name="Library_SharpSNMP_Description" xml:space="preserve">
     <value>Sharp SNMP Library - .NET ve Mono için açık kaynaklı SNMP</value>
@@ -5979,5 +5967,40 @@ Seçenek yeniden devre dışı bırakılırsa değerler artık değiştirilmez. 
   </data>
   <data name="NoMissingConsolesFound" xml:space="preserve">
     <value>Yüklü tüm konsollar zaten listede.</value>
+  </data>
+  <data name="SubnettingManySubnetsMessage" xml:space="preserve">
+    <value>{0} alt ağ oluşturulacak. Bu işlem biraz zaman alabilir ve çok bellek gerektirir.
+
+Bunları oluşturmak istiyor musunuz?</value>
+  </data>
+  <data name="SubnettingTooManySubnetsMessage" xml:space="preserve">
+    <value>{0} alt ağ tek seferde oluşturulamaz (en fazla {1}). Alt ağınkine daha yakın bir CIDR girin.</value>
+  </data>
+  <data name="EnterSubnetsToCreateASupernetDots" xml:space="preserve">
+    <value>Üst ağ oluşturmak için alt ağları girin...</value>
+  </data>
+  <data name="Supernetting" xml:space="preserve">
+    <value>Üst ağda birleştirme</value>
+  </data>
+  <data name="XSubnets" xml:space="preserve">
+    <value>Alt ağ: {0}</value>
+  </data>
+  <data name="SubnetsMustBeBothIPv4OrBothIPv6" xml:space="preserve">
+    <value>Her iki alt ağ da IPv4 veya her ikisi de IPv6 olmalıdır.</value>
+  </data>
+  <data name="AddATabToCalculateSplitOrCombineSubnets" xml:space="preserve">
+    <value>Alt ağları hesaplamak, bölmek veya birleştirmek için bir sekme ekleyin...</value>
+  </data>
+  <data name="NoConnectedWiredNetworkAdapterFound" xml:space="preserve">
+    <value>Bağlı kablolu ağ bağdaştırıcısı bulunamadı!</value>
+  </data>
+  <data name="PacketMonitorInUseMessage" xml:space="preserve">
+    <value>Windows Packet Monitor (pktmon) zaten kullanılıyor. "pktmon stop" ile durdurun, "pktmon filter remove" ile filtrelerini kaldırın ve yeniden deneyin.</value>
+  </data>
+  <data name="LastCaptureAtX" xml:space="preserve">
+    <value>Son yakalama: {0}</value>
+  </data>
+  <data name="XNeighbors" xml:space="preserve">
+    <value>Komşu: {0}</value>
   </data>
 </root>
