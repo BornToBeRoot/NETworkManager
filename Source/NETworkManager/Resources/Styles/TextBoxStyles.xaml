@@ -2,6 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
                     xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
+                    xmlns:wpfHelpers="clr-namespace:NETworkManager.Utilities.WPF;assembly=NETworkManager.UI"
                     xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core">
     <Style x:Key="DefaultTextBox" TargetType="{x:Type TextBox}" BasedOn="{StaticResource MahApps.Styles.TextBox}">
         <Style.Resources>
@@ -83,6 +84,7 @@
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="IsTabStop" Value="False" />
         <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="wpfHelpers:SelectAllOnContextMenuBehavior.IsEnabled" Value="True" />
     </Style>
 
     <Style x:Key="BrowseFolderTextBox" TargetType="{x:Type TextBox}"
