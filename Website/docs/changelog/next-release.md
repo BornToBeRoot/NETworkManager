@@ -114,7 +114,7 @@ Release date: **xx.xx.2026**
 
 **Subnet Calculator**
 
-- Several calculations can be open in tabs. Select the mode (**Calculator**, **Subnetting** or **Supernetting**) in front of the input, the run command opens a new tab. See [Subnet Calculator](../application/subnet-calculator.md).
+- Several calculations can be open in tabs. Select the mode (**Calculator**, **Subnetting** or **Supernetting**) next to the input. The run command opens a new tab and shows the mode that follows from the input. See [Subnet Calculator](../application/subnet-calculator.md).
 - New design of the results, with the number of subnets in **Subnetting** and **Export...** in the actions menu (⋮), now also in **Calculator** and **Supernetting**. **Copy** works for several subnets.
 - **Supernetting** supports IPv6, also in the run command. See [Supernetting](../application/subnet-calculator.md#supernetting).
 

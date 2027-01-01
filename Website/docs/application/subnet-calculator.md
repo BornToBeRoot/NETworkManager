@@ -8,7 +8,7 @@ keywords: [NETworkManager, subnet calculator, subnetting, supernetting, CIDR cal
 
 With the **Subnet Calculator** you can [calculate a subnet](#calculator), [split subnets](#subnetting) and combine two subnets into a [supernet](#supernetting). Both IPv4 and IPv6 are supported.
 
-Select the **Mode** in front of the input. The subnet is kept when you change the mode, e.g. to split a calculated subnet. A new tab starts with the last used mode, and several calculations can be open at once.
+Select the **Mode** next to the input. The subnet is kept when you change the mode, e.g. to split a calculated subnet. A new tab starts with the last used mode, and several calculations can be open at once.
 
 ## Calculator
 
@@ -70,7 +70,7 @@ Right-click on a value to copy it. **Export...** is available in the actions men
 
 ## Run command
 
-Open the tool with `subnetcalculator`, `subnet` or `ipcalc`. Add a subnet (validated like the input), optionally followed by a second value, which selects the mode. The command opens a new tab:
+Open the tool with `subnetcalculator`, `subnet` or `ipcalc`. Add a subnet (validated like the input), optionally followed by a second value, which selects the mode. The mode is shown below the input, and the command opens a new tab:
 
 - Only a subnet: calculated in [Calculator](#calculator).
 - A new subnet mask or CIDR (e.g. `/26`, `26` or `255.255.255.192`): the subnet is split in [Subnetting](#subnetting). The new mask must be between the CIDR of the subnet and `/32` (IPv4) or `/128` (IPv6).
