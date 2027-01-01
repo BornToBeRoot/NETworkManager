@@ -124,20 +124,16 @@ public static partial class LLDPCDPPacketMonitor
 
     /// <summary>
     ///     Stops the capture and removes the filters, the file can be read afterwards. Nothing is stopped if it was
-    ///     already stopped by someone else. If the status is unknown, it is stopped: it would continue in Windows otherwise.
+    ///     already stopped by someone else. If it can't be stopped, the filters are kept: the next capture recognizes it
+    ///     by them and stops it.
     /// </summary>
     /// <param name="name">Name of the filters.</param>
     public static void Stop(string name)
     {
-        try
-        {
-            if (IsOwnCaptureRunning(name))
-                Run("stop");
-        }
-        finally
-        {
-            RemoveFilters(name);
-        }
+        if (IsOwnCaptureRunning(name))
+            Run("stop");
+
+        RemoveFilters(name);
     }
 
     private static bool IsOwnCaptureRunning(string name)
@@ -152,7 +148,8 @@ public static partial class LLDPCDPPacketMonitor
         {
             Log.Warn("Status of the Packet Monitor could not be read", ex);
 
-            return true;
+            // It would continue in Windows otherwise. The filters are others if someone else uses it by now.
+            return HasOnlyFilters(name);
         }
     }
 
@@ -163,15 +160,20 @@ public static partial class LLDPCDPPacketMonitor
     {
         try
         {
-            var filters = GetFilterNames(Run("filter", "list"));
-
-            if (filters.Count > 0 && filters.All(x => x == name))
+            if (HasOnlyFilters(name))
                 Run("filter", "remove");
         }
         catch (Exception ex)
         {
             Log.Error("Filters of the Packet Monitor could not be removed", ex);
         }
+    }
+
+    private static bool HasOnlyFilters(string name)
+    {
+        var filters = GetFilterNames(Run("filter", "list"));
+
+        return filters.Count > 0 && filters.All(x => x == name);
     }
 
     /// <summary>
