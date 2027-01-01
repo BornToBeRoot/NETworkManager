@@ -63,8 +63,11 @@ public static class HostRangeHelper
     {
         switch (host)
         {
-            // 192.168.0.1 or 2001:db8:85a3::8a2e:370:7334
-            case var _ when RegexHelper.IPv4AddressRegex().IsMatch(host):
+            // 192.168.0.1 (leading zeros are decimal, see TryParseIPv4Address)
+            case var _ when IPAddressHelper.TryParseIPv4Address(host, out var ipv4Address):
+                return new HostRangeInput(HostRangeInputKind.IPAddress, IPAddress: ipv4Address);
+
+            // 2001:db8:85a3::8a2e:370:7334
             case var _ when Regex.IsMatch(host, RegexHelper.IPv6AddressRegex):
                 // The regex also matches addresses that can't be parsed (e.g. a zone id that is not an interface).
                 // No exception: the validation of the input calls this on every key press.
@@ -75,22 +78,22 @@ public static class HostRangeHelper
             // 192.168.0.0/24 or 192.168.0.0/255.255.255.0
             case var _ when RegexHelper.IPv4AddressCidrRegex().IsMatch(host):
             case var _ when RegexHelper.IPv4AddressSubnetmaskRegex().IsMatch(host):
-                var network = IPNetwork2.Parse(host);
-
-                return CreateIPv4Range(network.Network, network.Broadcast);
+                return IPAddressHelper.TryParseSubnet(host, out var network)
+                    ? CreateIPv4Range(network.Network, network.Broadcast)
+                    : new HostRangeInput(HostRangeInputKind.Invalid);
 
             // 192.168.0.1-100
             case var _ when RegexHelper.IPv4AddressShortRangeRegex().IsMatch(host):
                 var shortRange = host.Split('-');
                 var shortBase = shortRange[0][..shortRange[0].LastIndexOf('.')];
 
-                return CreateIPv4Range(IPAddress.Parse(shortRange[0]), IPAddress.Parse($"{shortBase}.{shortRange[1]}"));
+                return CreateIPv4Range(shortRange[0], $"{shortBase}.{shortRange[1]}");
 
             // 192.168.0.0 - 192.168.0.100
             case var _ when RegexHelper.IPv4AddressRangeRegex().IsMatch(host):
                 var range = host.Split('-');
 
-                return CreateIPv4Range(IPAddress.Parse(range[0]), IPAddress.Parse(range[1]));
+                return CreateIPv4Range(range[0], range[1]);
 
             // 192.168.[50-100].1
             case var _ when RegexHelper.IPv4AddressSpecialRangeRegex().IsMatch(host):
@@ -115,6 +118,17 @@ public static class HostRangeHelper
             default:
                 return new HostRangeInput(HostRangeInputKind.Invalid);
         }
+    }
+
+    /// <summary>
+    ///     Creates the parsed input of an IPv4 range from its first and last address (leading zeros are decimal).
+    /// </summary>
+    private static HostRangeInput CreateIPv4Range(string start, string end)
+    {
+        return IPAddressHelper.TryParseIPv4Address(start, out var startAddress) &&
+               IPAddressHelper.TryParseIPv4Address(end, out var endAddress)
+            ? CreateIPv4Range(startAddress, endAddress)
+            : new HostRangeInput(HostRangeInputKind.Invalid);
     }
 
     /// <summary>
