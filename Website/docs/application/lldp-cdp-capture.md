@@ -45,7 +45,7 @@ Usually this is one row: the switch the computer is connected to. There are seve
 | Action | Description |
 |--------|-------------|
 | **Open in** | Opens the IP address of the device (IPv4 if available) in another tool, e.g. the Web Console. Disabled if the device sends no IP address, not available with several selected neighbors |
-| **Copy...** | Copies a value of the selected neighbors (one per line) |
+| **Copy...** | Copies a value of the selected neighbors (one per line, without duplicates) |
 | **Export...** | Exports all or the selected neighbors to a CSV, XML, or JSON file |
 
 ### Keyboard shortcuts
