@@ -674,7 +674,7 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Starts the countdown. PowerShell and the Packet Monitor need some time before the capture begins.
+    /// Starts the countdown. The Packet Monitor needs some time before the capture begins.
     /// </summary>
     private void StartTimeRemaining()
     {
@@ -702,8 +702,7 @@ public class LLDPCDPCaptureViewModel : ViewModelBase
     }
 
     /// <summary>
-    ///     Screenshot mode (<c>--screenshot</c>): shows a sample packet instead of a capture (no PowerShell, no
-    ///     progress).
+    ///     Screenshot mode (<c>--screenshot</c>): shows a sample packet instead of a capture (no progress).
     /// </summary>
     private void ShowScreenshotData()
     {

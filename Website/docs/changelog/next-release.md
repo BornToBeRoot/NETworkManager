@@ -323,7 +323,7 @@ Release date: **xx.xx.2026**
 
 - MahApps.Metro 3.0 (UI library). MahApps.Metro.SimpleChildWindow is no longer needed, the dialogs are part of MahApps.Metro now. Custom themes in the format of MahApps.Metro 2 still work.
 - The libraries of the application are merged into `NETworkManager.Core` (logic) and `NETworkManager.UI` (controls, converters, validators, themes): fewer files in the `lib` folder.
-- LLDP / CDP Capture uses the Packet Monitor of Windows (`pktmon`) instead of the PowerShell module PSDiscoveryProtocol. [#3844](https://github.com/BornToBeRoot/NETworkManager/pull/3844)
+- LLDP / CDP Capture uses the Packet Monitor of Windows (`pktmon`) instead of the PowerShell module PSDiscoveryProtocol, and a capture starts faster. [#3844](https://github.com/BornToBeRoot/NETworkManager/pull/3844) [#3850](https://github.com/BornToBeRoot/NETworkManager/pull/3850)
 - Code cleanup & refactoring
 - Language files updated via [#transifex](https://github.com/BornToBeRoot/NETworkManager/pulls?q=author%3Aapp%2Ftransifex-integration)
 - Dependencies updated via [#dependabot](https://github.com/BornToBeRoot/NETworkManager/pulls?q=author%3Aapp%2Fdependabot)

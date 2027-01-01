@@ -3,13 +3,11 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Management.Automation.Runspaces;
 using System.Net;
 using System.Net.Sockets;
 using System.Threading;
 using System.Threading.Tasks;
 using log4net;
-using SMA = System.Management.Automation;
 
 namespace NETworkManager.Models.Network;
 
@@ -47,13 +45,13 @@ public static class LLDPCDPCapture
     private static async Task<LLDPCDPCaptureResult> Capture(TimeSpan duration, LLDPCDPProtocol protocol,
         Action started, CancellationToken stopToken)
     {
-        var adapters = GetAdapters();
+        var adapters = InterfaceTable.GetConnectedEthernetAdapters();
 
         // Virtual adapters (e.g. of Hyper-V or WSL) are always connected, also without a cable
         if (!adapters.Any(x => x.IsHardware))
             return new LLDPCDPCaptureResult { IsAdapterMissing = true };
 
-        // Stopped while PowerShell was started: don't change anything
+        // Already stopped: don't change anything
         if (stopToken.IsCancellationRequested)
             return new LLDPCDPCaptureResult();
 
@@ -262,54 +260,5 @@ public static class LLDPCDPCapture
             return adapter;
 
         return adapters.FirstOrDefault(x => !x.IsHardware && x.MACAddress == adapter.MACAddress) ?? adapter;
-    }
-
-    /// <summary>
-    ///     Gets the connected Ethernet adapters, also virtual ones (e.g. teamed adapters, Hyper-V).
-    /// </summary>
-    private static List<LLDPCDPAdapter> GetAdapters()
-    {
-        using var runspace = RunspaceFactory.CreateRunspace();
-        runspace.Open();
-
-        // Fails if the execution policy is set by a group policy. The modules of Windows can usually be loaded anyway.
-        try
-        {
-            Invoke(runspace, "Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process");
-        }
-        catch (Exception ex)
-        {
-            Log.Warn($"Execution policy could not be set: {ex.Message}");
-        }
-
-        // Select-Object: some properties (e.g. MacAddress) are scripts, which can only be read while the pipeline runs
-        return Invoke(runspace,
-                "Import-Module NetAdapter -ErrorAction Stop; " +
-                "Get-NetAdapter | Where-Object { $_.Status -eq 'Up' -and $_.InterfaceType -eq 6 } | " +
-                "Select-Object InterfaceIndex, Name, InterfaceDescription, MacAddress, HardwareInterface")
-            .Select(x => new LLDPCDPAdapter(
-                Convert.ToInt32(x.Properties["InterfaceIndex"].Value.ToString()),
-                x.Properties["Name"]?.Value?.ToString(),
-                x.Properties["InterfaceDescription"]?.Value?.ToString(),
-                x.Properties["MacAddress"]?.Value?.ToString(),
-                x.Properties["HardwareInterface"]?.Value is true))
-            .ToList();
-    }
-
-    /// <summary>
-    ///     Runs a script and throws an exception with all errors.
-    /// </summary>
-    private static ICollection<SMA.PSObject> Invoke(Runspace runspace, string script)
-    {
-        using var ps = SMA.PowerShell.Create();
-        ps.Runspace = runspace;
-        ps.AddScript(script, true);
-
-        var results = ps.Invoke();
-
-        if (ps.Streams.Error.Count > 0)
-            throw new InvalidOperationException(string.Join(Environment.NewLine, ps.Streams.Error.Select(x => x.ToString())));
-
-        return results;
     }
 }
