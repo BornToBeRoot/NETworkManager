@@ -1078,9 +1078,6 @@
   <data name="TheFollowingParametersCanNotBeProcesses" xml:space="preserve">
     <value>以下參數無法處理：</value>
   </data>
-  <data name="TheProcessCanTakeUpSomeTimeAndResources" xml:space="preserve">
-    <value>此過程可能會佔用較長時間及系統資源（CPU／RAM）。</value>
-  </data>
   <data name="TimeoutOnSNMPQuery" xml:space="preserve">
     <value>SNMP 查詢逾時。可能主機無法連線，或社群字串／密碼錯誤。</value>
   </data>
@@ -1705,12 +1702,6 @@
   </data>
   <data name="Design" xml:space="preserve">
     <value>設計</value>
-  </data>
-  <data name="EnterSubnetsToCreateAWideSubnet" xml:space="preserve">
-    <value>輸入子網路以建立廣域子網路...</value>
-  </data>
-  <data name="WideSubnet" xml:space="preserve">
-    <value>廣域子網路</value>
   </data>
   <data name="AddIPv4AddressDots" xml:space="preserve">
     <value>新增 IPv4 位址...</value>
@@ -2617,9 +2608,6 @@
   </data>
   <data name="Library_Octokit_Description" xml:space="preserve">
     <value>用於 .NET 的 GitHub API 用戶端函式庫</value>
-  </data>
-  <data name="Library_PSDicoveryProtocol_Description" xml:space="preserve">
-    <value>擷取並解析本機或遠端電腦上的 CDP 與 LLDP 封包</value>
   </data>
   <data name="Library_SharpSNMP_Description" xml:space="preserve">
     <value>Sharp SNMP 函式庫 — 供 .NET 與 Mono 使用的開源 SNMP</value>
@@ -5979,5 +5967,40 @@ URL：http://ip-api.com/</value>
   </data>
   <data name="NoMissingConsolesFound" xml:space="preserve">
     <value>所有已安裝的主控台都已在清單中。</value>
+  </data>
+  <data name="SubnettingManySubnetsMessage" xml:space="preserve">
+    <value>將建立 {0} 個子網路。此過程可能需要一些時間且佔用大量記憶體。
+
+您要建立嗎？</value>
+  </data>
+  <data name="SubnettingTooManySubnetsMessage" xml:space="preserve">
+    <value>無法一次建立 {0} 個子網路（最多 {1} 個）。請輸入更接近該子網路 CIDR 的 CIDR。</value>
+  </data>
+  <data name="EnterSubnetsToCreateASupernetDots" xml:space="preserve">
+    <value>輸入子網路以建立超網路...</value>
+  </data>
+  <data name="Supernetting" xml:space="preserve">
+    <value>超網路合併</value>
+  </data>
+  <data name="XSubnets" xml:space="preserve">
+    <value>{0} 個子網路</value>
+  </data>
+  <data name="SubnetsMustBeBothIPv4OrBothIPv6" xml:space="preserve">
+    <value>兩個子網路必須同為 IPv4 或同為 IPv6。</value>
+  </data>
+  <data name="AddATabToCalculateSplitOrCombineSubnets" xml:space="preserve">
+    <value>新增一個分頁來計算、分割或合併子網路...</value>
+  </data>
+  <data name="NoConnectedWiredNetworkAdapterFound" xml:space="preserve">
+    <value>找不到已連線的有線網路介面卡！</value>
+  </data>
+  <data name="PacketMonitorInUseMessage" xml:space="preserve">
+    <value>Windows 的 Packet Monitor (pktmon) 已在使用中。請使用「pktmon stop」將其停止，使用「pktmon filter remove」移除其篩選器，然後再試一次。</value>
+  </data>
+  <data name="LastCaptureAtX" xml:space="preserve">
+    <value>上次擷取時間：{0}</value>
+  </data>
+  <data name="XNeighbors" xml:space="preserve">
+    <value>{0} 個鄰居</value>
   </data>
 </root>
