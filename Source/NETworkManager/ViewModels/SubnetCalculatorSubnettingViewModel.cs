@@ -361,9 +361,5 @@ public class SubnetCalculatorSubnettingViewModel : ViewModelBase
         IsStatusMessageDisplayed = true;
     }
 
-    public void OnShutdown()
-    {
-    }
-
     #endregion
 }
