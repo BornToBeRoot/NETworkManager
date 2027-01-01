@@ -67,16 +67,15 @@ public static partial class LLDPCDPPacketMonitor
     }
 
     /// <summary>
-    ///     Checks if the running capture was started by someone else: its file is shown, the name of our files starts
-    ///     with the name of the filters.
+    ///     Checks if the running capture was started by someone else. Ours always shows its file, whose name starts with
+    ///     the name of the filters (others may have no file, e.g. in real-time mode).
     /// </summary>
     /// <param name="status">Output of "pktmon status".</param>
     /// <param name="name">Name of the filters.</param>
-    /// <returns>True if the file of the capture is another one.</returns>
+    /// <returns>True if the capture doesn't write to a file with the name.</returns>
     public static bool IsOtherCapture(string status, string name)
     {
-        return status.Contains(".etl", StringComparison.OrdinalIgnoreCase) &&
-               !status.Contains(name + "_", StringComparison.OrdinalIgnoreCase);
+        return !status.Contains(name + "_", StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>

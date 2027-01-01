@@ -85,7 +85,6 @@ public class LLDPCDPPacketMonitorTests
     public void IsInUse_OnlyLeftoverFilters_False()
     {
         Assert.False(IsInUse(Filters("Leftover", "Leftover"), Running + "    Log file: C:\\Temp\\Leftover_1a.etl\r\n"));
-        Assert.False(IsInUse(Filters("Leftover"), Running));
         Assert.False(IsInUse(Filters("Leftover"), NotRunning));
     }
 
@@ -93,14 +92,16 @@ public class LLDPCDPPacketMonitorTests
     public void IsInUse_LeftoverFiltersButOtherCapture_True()
     {
         Assert.True(IsInUse(Filters("Leftover"), Running + "    Log file: C:\\Temp\\PktMon.etl\r\n"));
+        // Without a file (real-time mode)
+        Assert.True(IsInUse(Filters("Leftover"), Running));
     }
 
     [Theory]
     [InlineData("C:\\Temp\\Name_1_1a.etl", false)]
     [InlineData("C:\\Temp\\Name_12_1a.etl", true)]
     [InlineData("C:\\Temp\\PktMon.etl", true)]
-    // Without a file (e.g. only counters)
-    [InlineData("", false)]
+    // Without a file (e.g. real-time mode)
+    [InlineData("", true)]
     public void IsOtherCapture_ByTheNameOfTheFile(string filePath, bool expected)
     {
         Assert.Equal(expected, LLDPCDPPacketMonitor.IsOtherCapture(Running + filePath, "Name_1"));
