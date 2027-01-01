@@ -759,6 +759,9 @@ public sealed partial class MainWindow : INotifyPropertyChanged
             }
         }
 
+        // Stop a running capture (its session would continue in Windows)
+        _lldpCdpCaptureView?.OnClose();
+
         // Unregister HotKeys
         if (_registeredHotKeys.Count > 0)
             UnregisterHotKeys();

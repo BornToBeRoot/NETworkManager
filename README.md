@@ -217,7 +217,6 @@ A huge thank you to our supporters and contributors who make NETworkManager poss
   - [Lucide](https://lucide.dev/) - Beautiful & consistent icons.
   - [MahApps.Metro](https://mahapps.github.io/mahapps.com/) - UI toolkit for WPF applications.
   - [NetBeauty2](https://github.com/nulastudio/NetBeauty2) - Move .NET app runtime components and dependencies into a sub-directory.
-  - [PSDiscoveryProtocol](https://github.com/lahell/PSDiscoveryProtocol) - PowerShell module for LLDP/CDP discovery.
 
 Star these projects to show your support!
 

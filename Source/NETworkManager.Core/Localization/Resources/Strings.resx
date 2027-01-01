@@ -2214,7 +2214,7 @@ If the ping and the public IP address check are disabled, only the internet conn
     <value>No LLDP or CDP packets received!</value>
   </data>
   <data name="CapturingNetworkPackagesDots" xml:space="preserve">
-    <value>Capturing network packages...</value>
+    <value>Capturing network packets...</value>
   </data>
   <data name="LLDPCDPCapture" xml:space="preserve">
     <value>LLDP / CDP Capture</value>
@@ -2608,9 +2608,6 @@ Error message:
   </data>
   <data name="Library_Octokit_Description" xml:space="preserve">
     <value>A GitHub API client library for .NET</value>
-  </data>
-  <data name="Library_PSDicoveryProtocol_Description" xml:space="preserve">
-    <value>Capture and parse CDP and LLDP packets on local or remote computers</value>
   </data>
   <data name="Library_SharpSNMP_Description" xml:space="preserve">
     <value>Sharp SNMP Library - Open Source SNMP for .NET and Mono</value>
@@ -5993,5 +5990,17 @@ Do you want to create them?</value>
   </data>
   <data name="AddATabToCalculateSplitOrCombineSubnets" xml:space="preserve">
     <value>Add a tab to calculate, split or combine subnets...</value>
+  </data>
+  <data name="NoConnectedWiredNetworkAdapterFound" xml:space="preserve">
+    <value>No connected wired network adapter found!</value>
+  </data>
+  <data name="PacketMonitorInUseMessage" xml:space="preserve">
+    <value>The Packet Monitor of Windows (pktmon) is already in use. Stop it with "pktmon stop", remove its filters with "pktmon filter remove" and try again.</value>
+  </data>
+  <data name="LastCaptureAtX" xml:space="preserve">
+    <value>Last capture at {0}</value>
+  </data>
+  <data name="XNeighbors" xml:space="preserve">
+    <value>{0} neighbors</value>
   </data>
 </root>
