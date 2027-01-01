@@ -317,6 +317,25 @@ public class LLDPCDPParserTests
 
     #region Invalid frames
 
+    [Theory]
+    [InlineData("8100 0001")]
+    // Priority tag, two tags
+    [InlineData("8100 E000")]
+    [InlineData("88A8 0064 8100 0001")]
+    public void Parse_VlanTag_IsSkipped(string tag)
+    {
+        var lldp = Lldp(LldpTlv(5, Text("switch")));
+        var cdp = Cdp(CdpTlv(1, Text("switch")), CdpTlv(3, Text("Gi1/0/12")));
+
+        var lldpInfo = LLDPCDPParser.Parse([.. lldp[..12], .. Hex(tag), .. lldp[12..]]);
+        var cdpInfo = LLDPCDPParser.Parse([.. cdp[..12], .. Hex(tag), .. cdp[12..], 0, 0, 0, 0]);
+
+        Assert.Equal(("LLDP", "switch", "gi1/0/12", "120"),
+            (lldpInfo?.Protocol, lldpInfo?.Device, lldpInfo?.Port, lldpInfo?.TimeToLive));
+        Assert.Equal(("CDP", "switch", "Gi1/0/12", "180"),
+            (cdpInfo?.Protocol, cdpInfo?.Device, cdpInfo?.Port, cdpInfo?.TimeToLive));
+    }
+
     [Fact]
     public void Parse_CutFrames_DontThrow()
     {

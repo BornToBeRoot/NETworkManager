@@ -44,6 +44,8 @@ public static class LLDPCDPParser
     /// <returns><see cref="LLDPCDPProtocol.Lldp" />, <see cref="LLDPCDPProtocol.Cdp" /> or null for other frames.</returns>
     public static LLDPCDPProtocol? GetProtocol(ReadOnlySpan<byte> frame)
     {
+        frame = SkipVlanTags(frame);
+
         if (frame.Length < EthernetHeaderLength)
             return null;
 
@@ -65,12 +67,27 @@ public static class LLDPCDPParser
     public static LLDPCDPPackageInfo Parse(ReadOnlySpan<byte> frame, string localConnection = null,
         string localInterface = null)
     {
+        frame = SkipVlanTags(frame);
+
         return GetProtocol(frame) switch
         {
             LLDPCDPProtocol.Lldp => ParseLldp(frame, localConnection, localInterface),
             LLDPCDPProtocol.Cdp => ParseCdp(frame, localConnection, localInterface),
             _ => null
         };
+    }
+
+    /// <summary>
+    ///     Skips the VLAN tags (802.1Q, 802.1ad), e.g. of a trunk port: everything from the EtherType / length on is at the
+    ///     same position as without them. The addresses before it are not valid anymore.
+    /// </summary>
+    private static ReadOnlySpan<byte> SkipVlanTags(ReadOnlySpan<byte> frame)
+    {
+        while (frame.Length >= EthernetHeaderLength + 4 &&
+               BinaryPrimitives.ReadUInt16BigEndian(frame[12..]) is 0x8100 or 0x88A8)
+            frame = frame[4..];
+
+        return frame;
     }
 
     private static LLDPCDPPackageInfo ParseLldp(ReadOnlySpan<byte> frame, string localConnection,
