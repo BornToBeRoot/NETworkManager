@@ -190,18 +190,36 @@ public static class LLDPCDPCapture
 
     /// <summary>
     ///     Enables the promiscuous mode of the network adapters as long as the sockets are open. Otherwise, a network
-    ///     adapter can drop packets that Windows doesn't expect (CDP, or LLDP without the LLDP driver). A physical
-    ///     adapter of a Hyper-V switch has no IP address and is skipped, it is controlled by the switch.
+    ///     adapter can drop packets that Windows doesn't expect (CDP, or LLDP without the LLDP driver). An IP address is
+    ///     required. A physical adapter of a Hyper-V switch has none, it is controlled by the switch.
     /// </summary>
     private static void EnablePromiscuousMode(IReadOnlyList<LLDPCDPAdapter> adapters, List<Socket> sockets)
     {
-        foreach (var networkInterface in System.Net.NetworkInformation.NetworkInterface
-                     .GetAllNetworkInterfaces()
-                     .Where(x => adapters.Any(y => y.Name == x.Name)))
+        System.Net.NetworkInformation.NetworkInterface[] networkInterfaces;
+
+        try
         {
-            // IPv4 first. An address can't be used right after the cable was connected, one is enough.
-            foreach (var address in networkInterface.GetIPProperties().UnicastAddresses.Select(x => x.Address)
-                         .OrderBy(x => x.AddressFamily))
+            networkInterfaces = System.Net.NetworkInformation.NetworkInterface.GetAllNetworkInterfaces();
+        }
+        // LLDP can usually be received anyway
+        catch (Exception ex)
+        {
+            Log.Warn("Promiscuous mode could not be enabled", ex);
+            return;
+        }
+
+        foreach (var adapter in adapters)
+        {
+            // IPv4 first
+            var addresses = networkInterfaces.FirstOrDefault(x => x.Name == adapter.Name)?.GetIPProperties()
+                .UnicastAddresses.Select(x => x.Address).OrderBy(x => x.AddressFamily).ToList() ?? [];
+
+            if (addresses.Count == 0 && GetIPAdapter(adapter, adapters) == adapter)
+                Log.Warn($"Promiscuous mode of \"{adapter.Name}\" could not be enabled without an IP address, " +
+                         "packets (e.g. CDP) may be missing.");
+
+            // An address can't be used right after the cable was connected, one is enough
+            foreach (var address in addresses)
             {
                 Socket socket = null;
 
@@ -220,10 +238,22 @@ public static class LLDPCDPCapture
                 {
                     socket?.Dispose();
 
-                    Log.Warn($"Promiscuous mode of \"{networkInterface.Name}\" could not be enabled with {address}", ex);
+                    Log.Warn($"Promiscuous mode of \"{adapter.Name}\" could not be enabled with {address}", ex);
                 }
             }
         }
+    }
+
+    /// <summary>
+    ///     Gets the adapter Windows uses for IP: the virtual one with the same MAC address if a physical adapter is shared
+    ///     with an external Hyper-V switch or part of a team, otherwise the adapter itself.
+    /// </summary>
+    private static LLDPCDPAdapter GetIPAdapter(LLDPCDPAdapter adapter, IReadOnlyList<LLDPCDPAdapter> adapters)
+    {
+        if (!adapter.IsHardware || string.IsNullOrEmpty(adapter.MACAddress))
+            return adapter;
+
+        return adapters.FirstOrDefault(x => !x.IsHardware && x.MACAddress == adapter.MACAddress) ?? adapter;
     }
 
     /// <summary>
