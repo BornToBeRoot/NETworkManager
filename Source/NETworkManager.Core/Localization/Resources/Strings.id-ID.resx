@@ -1078,9 +1078,6 @@ File profil tidak terpengaruh!</value>
   <data name="TheFollowingParametersCanNotBeProcesses" xml:space="preserve">
     <value>Parameter berikut tidak dapat diproses:</value>
   </data>
-  <data name="TheProcessCanTakeUpSomeTimeAndResources" xml:space="preserve">
-    <value>Proses ini dapat memakan waktu dan sumber daya (CPU / RAM).</value>
-  </data>
   <data name="TimeoutOnSNMPQuery" xml:space="preserve">
     <value>Waktu kueri SNMP habis. Mungkin host tidak dapat dijangkau atau komunitas / kata sandi salah.</value>
   </data>
@@ -1705,12 +1702,6 @@ File profil tidak terpengaruh!</value>
   </data>
   <data name="Design" xml:space="preserve">
     <value>Desain</value>
-  </data>
-  <data name="EnterSubnetsToCreateAWideSubnet" xml:space="preserve">
-    <value>Masukkan subnet untuk membuat subnet lebar...</value>
-  </data>
-  <data name="WideSubnet" xml:space="preserve">
-    <value>Subnet lebar</value>
   </data>
   <data name="AddIPv4AddressDots" xml:space="preserve">
     <value>Tambahkan alamat IPv4...</value>
@@ -2617,9 +2608,6 @@ Pesan kesalahan:
   </data>
   <data name="Library_Octokit_Description" xml:space="preserve">
     <value>Pustaka klien API GitHub untuk .NET</value>
-  </data>
-  <data name="Library_PSDicoveryProtocol_Description" xml:space="preserve">
-    <value>Tangkap dan urai paket CDP dan LLDP di komputer lokal atau jarak jauh</value>
   </data>
   <data name="Library_SharpSNMP_Description" xml:space="preserve">
     <value>Sharp SNMP Library - SNMP open source untuk .NET dan Mono</value>
@@ -5979,5 +5967,40 @@ Jika opsi ini dinonaktifkan lagi, nilai-nilai tersebut tidak lagi diubah. Namun,
   </data>
   <data name="NoMissingConsolesFound" xml:space="preserve">
     <value>Semua konsol yang terinstal sudah ada dalam daftar.</value>
+  </data>
+  <data name="SubnettingManySubnetsMessage" xml:space="preserve">
+    <value>Subnet yang akan dibuat: {0}. Ini dapat memakan waktu beberapa saat dan membutuhkan banyak memori.
+
+Apakah Anda ingin membuatnya?</value>
+  </data>
+  <data name="SubnettingTooManySubnetsMessage" xml:space="preserve">
+    <value>{0} subnet tidak dapat dibuat sekaligus (maksimum {1}). Masukkan CIDR yang lebih dekat dengan CIDR subnet.</value>
+  </data>
+  <data name="EnterSubnetsToCreateASupernetDots" xml:space="preserve">
+    <value>Masukkan subnet untuk membuat supernet...</value>
+  </data>
+  <data name="Supernetting" xml:space="preserve">
+    <value>Supernetting</value>
+  </data>
+  <data name="XSubnets" xml:space="preserve">
+    <value>Subnet: {0}</value>
+  </data>
+  <data name="SubnetsMustBeBothIPv4OrBothIPv6" xml:space="preserve">
+    <value>Kedua subnet harus IPv4 atau keduanya harus IPv6.</value>
+  </data>
+  <data name="AddATabToCalculateSplitOrCombineSubnets" xml:space="preserve">
+    <value>Tambahkan tab untuk menghitung, membagi, atau menggabungkan subnet...</value>
+  </data>
+  <data name="NoConnectedWiredNetworkAdapterFound" xml:space="preserve">
+    <value>Tidak ada adaptor jaringan kabel terhubung yang ditemukan!</value>
+  </data>
+  <data name="PacketMonitorInUseMessage" xml:space="preserve">
+    <value>Packet Monitor Windows (pktmon) sudah digunakan. Hentikan dengan "pktmon stop", hapus filternya dengan "pktmon filter remove", lalu coba lagi.</value>
+  </data>
+  <data name="LastCaptureAtX" xml:space="preserve">
+    <value>Penangkapan terakhir pada {0}</value>
+  </data>
+  <data name="XNeighbors" xml:space="preserve">
+    <value>Tetangga: {0}</value>
   </data>
 </root>
