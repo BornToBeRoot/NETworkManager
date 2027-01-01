@@ -115,7 +115,6 @@ public class SubnetCalculatorSubnettingViewModel : ViewModelBase
         }
     }
 
-
     public IList SelectedResults
     {
         get;
@@ -187,8 +186,41 @@ public class SubnetCalculatorSubnettingViewModel : ViewModelBase
         _ = Calculate();
     }
 
-    public ICommand ExportCommand => new RelayCommand(parameter => { _ = ExportAction(); },
-        _ => !DialogHelper.IsAnyDialogOpen());
+    /// <summary>
+    ///     Gets the command to copy a column of the selected results, one line per result (parameter: name of the column).
+    /// </summary>
+    public ICommand CopySelectedResultsCommand => new RelayCommand(CopySelectedResultsAction, CopySelectedResults_CanExecute);
+
+    // IPv6 has no broadcast address
+    private bool CopySelectedResults_CanExecute(object parameter) =>
+        parameter is not nameof(IPNetworkInfo.Broadcast) || SelectedResult?.Broadcast != null;
+
+    private void CopySelectedResultsAction(object parameter)
+    {
+        // Like in the grid, but the numbers without grouping
+        Func<IPNetworkInfo, string> selector = parameter switch
+        {
+            nameof(IPNetworkInfo.Network) => x => x.Network.ToString(),
+            nameof(IPNetworkInfo.Broadcast) => x => x.Broadcast?.ToString(),
+            nameof(IPNetworkInfo.Total) => x => x.Total.ToString(),
+            nameof(IPNetworkInfo.Netmask) => x => x.Netmask.ToString(),
+            nameof(IPNetworkInfo.Cidr) => x => $"/{x.Cidr}",
+            nameof(IPNetworkInfo.FirstUsable) => x => x.FirstUsable.ToString(),
+            nameof(IPNetworkInfo.LastUsable) => x => x.LastUsable.ToString(),
+            nameof(IPNetworkInfo.Usable) => x => x.Usable.ToString(),
+            _ => null
+        };
+
+        if (selector == null)
+            return;
+
+        ClipboardHelper.SetClipboard(string.Join(Environment.NewLine,
+            ResultsView.GetSelectedItemsInViewOrder<IPNetworkInfo>(SelectedResults).Select(selector)));
+    }
+
+    public ICommand ExportCommand => new RelayCommand(_ => { _ = ExportAction(); }, Export_CanExecute);
+
+    private bool Export_CanExecute(object parameter) => !DialogHelper.IsAnyDialogOpen() && !ResultsView.IsEmpty;
 
     private Task ExportAction()
     {
@@ -222,7 +254,7 @@ public class SubnetCalculatorSubnettingViewModel : ViewModelBase
             childWindow.IsOpen = false;
         }, [
             ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
-        ], true, SettingsManager.Current.SubnetCalculator_Subnetting_ExportFileType,
+        ], SelectedResults is { Count: > 0 }, SettingsManager.Current.SubnetCalculator_Subnetting_ExportFileType,
         SettingsManager.Current.SubnetCalculator_Subnetting_ExportFilePath);
 
         childWindow.Title = Strings.Export;

@@ -5985,4 +5985,7 @@ Do you want to create them?</value>
   <data name="Supernetting" xml:space="preserve">
     <value>Supernetting</value>
   </data>
+  <data name="XSubnets" xml:space="preserve">
+    <value>{0} subnets</value>
+  </data>
 </root>

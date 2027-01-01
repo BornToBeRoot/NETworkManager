@@ -17286,6 +17286,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} subnets.
+        /// </summary>
+        public static string XSubnets {
+            get {
+                return ResourceManager.GetString("XSubnets", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0} Timed out.
         /// </summary>
         public static string XTimedOut {
