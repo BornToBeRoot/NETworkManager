@@ -179,7 +179,9 @@ public class SubnetCalculatorSubnettingViewModel : SubnetCalculatorViewModelBase
 
     public ICommand ExportCommand => new RelayCommand(_ => { _ = ExportAction(); }, Export_CanExecute);
 
-    private bool Export_CanExecute(object parameter) => !DialogHelper.IsAnyDialogOpen() && !ResultsView.IsEmpty;
+    // Not while a calculation is running: it replaces the results (and the selection) while the dialog is open
+    private bool Export_CanExecute(object parameter) =>
+        !IsRunning && !DialogHelper.IsAnyDialogOpen() && !ResultsView.IsEmpty;
 
     private Task ExportAction()
     {
