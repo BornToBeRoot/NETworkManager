@@ -17,7 +17,6 @@
         <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
         <converters:IPAddressToStringConverter x:Key="IPAddressToStringConverter" />
-        <converters:ValidateSubnetCalculatorSubnettingConverter x:Key="ValidateSubnetCalculatorSubnettingConverter" />
         <wpfHelpers:BindingProxy x:Key="BindingProxy" Data="{Binding}" />
     </UserControl.Resources>
     <Grid>
@@ -89,16 +88,12 @@
                     <Button.Style>
                         <Style TargetType="{x:Type Button}" BasedOn="{StaticResource ImageWithTextButton}">
                             <Style.Triggers>
-                                <DataTrigger Value="False">
-                                    <DataTrigger.Binding>
-                                        <MultiBinding
-                                            Converter="{StaticResource ValidateSubnetCalculatorSubnettingConverter}">
-                                            <Binding ElementName="ComboBoxSubnet" Path="(Validation.HasError)" />
-                                            <Binding ElementName="ComboBoxNewSubnetmask" Path="(Validation.HasError)" />
-                                            <Binding Path="Subnet" />
-                                            <Binding Path="NewSubnetmask" />
-                                        </MultiBinding>
-                                    </DataTrigger.Binding>
+                                <DataTrigger Binding="{Binding ElementName=ComboBoxSubnet, Path=(Validation.HasError)}"
+                                             Value="True">
+                                    <Setter Property="IsEnabled" Value="False" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding ElementName=ComboBoxNewSubnetmask, Path=(Validation.HasError)}"
+                                             Value="True">
                                     <Setter Property="IsEnabled" Value="False" />
                                 </DataTrigger>
                                 <DataTrigger Binding="{Binding IsRunning}" Value="True">

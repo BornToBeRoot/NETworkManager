@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Net;
 using System.Net.Sockets;
+using System.Numerics;
 using NETworkManager.Utilities;
 
 namespace NETworkManager.Models.Network;
@@ -64,5 +65,54 @@ public static class Subnetmask
         return RegexHelper.SubnetmaskRegex().IsMatch(subnetmaskOrCidr)
             ? ConvertSubnetmaskToCidr(IPAddress.Parse(subnetmaskOrCidr))
             : int.Parse(subnetmaskOrCidr.TrimStart('/'));
+    }
+
+    /// <summary>
+    ///     Gets the CIDR a subnet is split into (Subnetting). It must be in the range of
+    ///     <see cref="GetSubnettingCidrRange" />, a subnet mask (e.g. 255.255.255.0) is only valid for IPv4.
+    /// </summary>
+    /// <param name="network">Subnet to split.</param>
+    /// <param name="subnetmaskOrCidr">New subnet mask or CIDR (see IPv4IPv6SubnetmaskOrCIDRValidator).</param>
+    /// <param name="newCidr">New CIDR, 0 if it isn't valid.</param>
+    /// <returns>True if the subnet can be split.</returns>
+    public static bool TryGetNewCidr(IPNetwork2 network, string subnetmaskOrCidr, out int newCidr)
+    {
+        newCidr = 0;
+
+        var value = subnetmaskOrCidr?.Trim() ?? string.Empty;
+
+        int cidr;
+
+        if (RegexHelper.SubnetmaskRegex().IsMatch(value))
+        {
+            if (network.AddressFamily != AddressFamily.InterNetwork)
+                return false;
+
+            cidr = ConvertSubnetmaskToCidr(IPAddress.Parse(value));
+        }
+        else if (!int.TryParse(value.TrimStart('/'), out cidr))
+        {
+            return false;
+        }
+
+        var (min, max) = GetSubnettingCidrRange(network);
+
+        if (cidr < min || cidr > max)
+            return false;
+
+        newCidr = cidr;
+
+        return true;
+    }
+
+    /// <summary>
+    ///     Gets the number of subnets if a subnet is split.
+    /// </summary>
+    /// <param name="network">Subnet to split.</param>
+    /// <param name="newCidr">New CIDR (see <see cref="TryGetNewCidr" />).</param>
+    /// <returns>Number of subnets (up to 2^128 for IPv6).</returns>
+    public static BigInteger GetSubnetCount(IPNetwork2 network, int newCidr)
+    {
+        return BigInteger.One << (newCidr - network.Cidr);
     }
 }

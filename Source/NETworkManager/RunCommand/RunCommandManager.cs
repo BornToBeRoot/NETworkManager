@@ -567,12 +567,12 @@ public static class RunCommandManager
         if (!IPAddressHelper.TryParseSubnet(subnet, out var network))
             return Strings.EnterValidSubnet;
 
-        var (minCidr, maxCidr) = Subnetmask.GetSubnettingCidrRange(network);
-        var newCidr = Subnetmask.ConvertSubnetmaskOrCidrToCidr(argument);
+        if (Subnetmask.TryGetNewCidr(network, argument, out _))
+            return null;
 
-        return newCidr >= minCidr && newCidr <= maxCidr
-            ? null
-            : string.Format(Strings.EnterSubnetmaskOrCIDRBetweenXAndY, minCidr, maxCidr);
+        var (minCidr, maxCidr) = Subnetmask.GetSubnettingCidrRange(network);
+
+        return string.Format(Strings.EnterSubnetmaskOrCIDRBetweenXAndY, minCidr, maxCidr);
     }
 
     private static bool IsSubnetmaskOrCidr(string value)

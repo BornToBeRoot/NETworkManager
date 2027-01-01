@@ -238,13 +238,10 @@ public class SubnetCalculatorSubnettingViewModel : ViewModelBase
         var subnet = Subnet.Trim();
         var newSubnetmaskOrCidr = NewSubnetmask.Trim();
 
-        // Subnet mask (e.g. 255.255.255.0) or CIDR (e.g. /24)
-        var newCidr = Subnetmask.ConvertSubnetmaskOrCidrToCidr(newSubnetmaskOrCidr);
-
         var (minCidr, baseCidr) = Subnetmask.GetSubnettingCidrRange(ipNetwork);
 
         // The new subnet mask must split the subnet (e.g. /24 into /26), otherwise the subnetting fails.
-        if (newCidr < minCidr || newCidr > baseCidr)
+        if (!Subnetmask.TryGetNewCidr(ipNetwork, newSubnetmaskOrCidr, out var newCidr))
         {
             await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error,
                 string.Format(Strings.EnterSubnetmaskOrCIDRBetweenXAndY, minCidr, baseCidr),
