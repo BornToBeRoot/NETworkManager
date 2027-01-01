@@ -25,6 +25,10 @@ Release date: **xx.xx.2026**
 
 - The endpoint of IPv6 servers has brackets (`[2001:db8::1]:123`), also `IPEndPoint` in the export. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 
+**Subnet Calculator**
+
+- **Wide Subnet** is now named **Supernetting**. The input history is kept, the names in the settings changed from `SubnetCalculator_WideSubnet_*` to `SubnetCalculator_Supernetting_*`.
+
 **Terminal** (previously **PowerShell**)
 
 - **PowerShell** is now named **Terminal**. Settings, profiles and groups are converted automatically, but previous versions can't read the converted settings and lose the PowerShell options of the profiles: update all devices that share settings or profile files. The names in the files changed from `PowerShell_*` to `Terminal_*` (and `Appearance_PowerShellModifyGlobalProfile` to `Appearance_TerminalModifyGlobalProfile`), `Terminal_Consoles` replaces `PowerShell_ApplicationFilePath`. [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360) [#3840](https://github.com/BornToBeRoot/NETworkManager/pull/3840)
@@ -108,6 +112,11 @@ Release date: **xx.xx.2026**
 - New design of the results with the number of answers and errors, **Open in** and **Copy** for several servers. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 - A running query can be canceled (`Esc`), and errors are shown in the language of the application. [#3818](https://github.com/BornToBeRoot/NETworkManager/pull/3818)
 
+**Subnet Calculator**
+
+- New design of the results, with the number of subnets in **Subnetting** and **Export...** in the actions menu (⋮), now also in **Calculator** and **Supernetting**. **Copy** works for several subnets.
+- **Supernetting** supports IPv6, also in the run command. See [Supernetting](../application/subnet-calculator.md#supernetting).
+
 **Terminal** (previously **PowerShell**)
 
 - The tab shows the state of the session and why it ended or could not be started, with **Cancel** and **Reconnect**. **Disconnect** is available in the context menu of the tab. [#1360](https://github.com/BornToBeRoot/NETworkManager/issues/1360) [#3840](https://github.com/BornToBeRoot/NETworkManager/pull/3840)
@@ -129,6 +138,7 @@ Release date: **xx.xx.2026**
 - Closing a dragged-out tab window with an open dialog no longer blocks buttons in the main window (e.g. **Scan**). [#3819](https://github.com/BornToBeRoot/NETworkManager/pull/3819)
 - Dialogs always focus the first input when opened (e.g. **Connect as...** of Remote Desktop, or PuTTY with a serial line), with the cursor after a pre-filled host. [#3820](https://github.com/BornToBeRoot/NETworkManager/pull/3820)
 - Dialogs and the run command are no longer hidden behind an embedded window (e.g. Remote Desktop, PuTTY) when the tool is switched or a session is opened while they are open. [#3839](https://github.com/BornToBeRoot/NETworkManager/pull/3839)
+- **Copy** in the context menu of a value (e.g. Subnet Calculator, IP Geolocation or the details in a list) works without selecting it first.
 - The profile panel expands to the width it was last resized to, also after it was collapsed by dragging the splitter.
 
 **Setup**
@@ -272,6 +282,14 @@ Release date: **xx.xx.2026**
 
 - Leading zeros in a subnet are decimal (e.g. `010.0.0.0/24` is `10.0.0.0/24`), also in the run command. Before, another subnet was calculated, or the application crashed for `08` and `09`.
 - `0.0.0.0/0` can be calculated.
+- **Subnetting** no longer freezes the application: many subnets are added at once, and more than `262,144` are refused. The previous result is kept until the new one is ready.
+- Addresses are sorted by value, also IPv6 and above `128.0.0.0`.
+- The result can be scrolled in a small window.
+- **Subnetting** shows why a new subnet mask is invalid. Before, the button was disabled, or a subnet mask was used for IPv6.
+
+**Bit Calculator**
+
+- The result can be scrolled in a small window.
 
 **Remote Desktop**
 
