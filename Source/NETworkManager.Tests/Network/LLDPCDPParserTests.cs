@@ -272,6 +272,17 @@ public class LLDPCDPParserTests
         Assert.Equal("Gi0/1", info.Port);
     }
 
+    [Theory]
+    // IPv4 and IPv6 with the type of the other one
+    [InlineData("02 01 CC 0004 C0A80103")]
+    [InlineData("01 08 AAAA0300000086DD 0010 FE800000000000000000000000000002")]
+    public void Parse_CdpAddressWithWrongProtocolType_IsSkipped(string address)
+    {
+        var info = LLDPCDPParser.Parse(Cdp(CdpTlv(2, Hex("00000002" + address + CdpIPv4))));
+
+        Assert.Equal("192.168.1.2", info.IPAddress);
+    }
+
     [Fact]
     public void Parse_CdpUnknownAddress_IsSkipped()
     {

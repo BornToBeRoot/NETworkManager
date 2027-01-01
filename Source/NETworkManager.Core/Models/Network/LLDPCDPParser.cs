@@ -274,6 +274,8 @@ public static class LLDPCDPParser
 
         for (uint i = 0; i < count && value.Length >= 2; i++)
         {
+            // 1 = NLPID (IPv4), 2 = 802.2 (IPv6)
+            var protocolType = value[0];
             var protocolLength = value[1];
 
             if (value.Length < 2 + protocolLength + 2)
@@ -290,8 +292,8 @@ public static class LLDPCDPParser
             var address = value.Slice(2, addressLength);
             value = value[(2 + addressLength)..];
 
-            var isIPv4 = protocol is [0xCC] && addressLength == 4;
-            var isIPv6 = protocol.SequenceEqual(CdpProtocolIPv6) && addressLength == 16;
+            var isIPv4 = protocolType == 1 && protocol is [0xCC] && addressLength == 4;
+            var isIPv6 = protocolType == 2 && protocol.SequenceEqual(CdpProtocolIPv6) && addressLength == 16;
 
             if (isIPv4 || isIPv6)
                 addresses.Add(new IPAddress(address).ToString());

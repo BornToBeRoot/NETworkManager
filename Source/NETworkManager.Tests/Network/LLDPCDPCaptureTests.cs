@@ -76,6 +76,8 @@ public class LLDPCDPCaptureTests
 
         Assert.Equal(["Ethernet|LLDP|ether5"], GetPackages(Lldp(20, 1, "ether5"), vlan));
         Assert.Equal(["Ethernet|LLDP|vlan10"], GetPackages(vlan));
+        // The other one only ends LLDP
+        Assert.Equal(["Ethernet|LLDP|vlan10"], GetPackages(vlan, Lldp(20, 1, "end", 0)));
     }
 
     [Fact]

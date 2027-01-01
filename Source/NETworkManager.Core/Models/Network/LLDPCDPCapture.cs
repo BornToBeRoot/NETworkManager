@@ -107,7 +107,7 @@ public static class LLDPCDPCapture
     /// <summary>
     ///     Gets the neighbors from the captured frames: one per network adapter, protocol and source address. The latest
     ///     frame of a neighbor is used, but not one that ends LLDP (time to live 0, without details) if there is another.
-    ///     Frames with a VLAN tag are only used if there are no others: a device can also send them for its VLAN interfaces.
+    ///     Frames with a VLAN tag are only used if there are no others with details: a device can also send them for its VLAN interfaces.
     /// </summary>
     /// <param name="frames">Captured frames, oldest first.</param>
     /// <param name="adapters">Network adapters used for the capture.</param>
@@ -133,9 +133,8 @@ public static class LLDPCDPCapture
         {
             var adapter = adapters.FirstOrDefault(x => x.InterfaceIndex == neighbor.Key.InterfaceIndex);
 
-            var untagged = neighbor.Where(x => !LLDPCDPParser.HasVlanTag(x.Data)).ToList();
-
-            var infos = (untagged.Count > 0 ? untagged : neighbor.ToList())
+            // The last one is preferred: frames without a VLAN tag at the end
+            var infos = neighbor.OrderByDescending(x => LLDPCDPParser.HasVlanTag(x.Data))
                 .Select(x => LLDPCDPParser.Parse(x.Data, adapter?.Name, adapter?.Description)).ToList();
 
             var package = infos.LastOrDefault(x => x.TimeToLive != "0") ?? infos[^1];
