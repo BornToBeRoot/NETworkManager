@@ -1078,9 +1078,6 @@
   <data name="TheFollowingParametersCanNotBeProcesses" xml:space="preserve">
     <value>다음 매개변수를 처리할 수 없습니다:</value>
   </data>
-  <data name="TheProcessCanTakeUpSomeTimeAndResources" xml:space="preserve">
-    <value>프로세스에는 시간과 리소스 (CPU / RAM)가 다소 소요될 수 있습니다.</value>
-  </data>
   <data name="TimeoutOnSNMPQuery" xml:space="preserve">
     <value>SNMP 쿼리에서 시간 초과. 호스트에 연결할 수 없거나 Community / 암호가 잘못되었을 수 있습니다.</value>
   </data>
@@ -1706,12 +1703,6 @@
   <data name="Design" xml:space="preserve">
     <value>디자인</value>
   </data>
-  <data name="EnterSubnetsToCreateAWideSubnet" xml:space="preserve">
-    <value>와이드 서브넷을 만들려면 서브넷을 입력하십시오...</value>
-  </data>
-  <data name="WideSubnet" xml:space="preserve">
-    <value>와이드 서브넷</value>
-  </data>
   <data name="AddIPv4AddressDots" xml:space="preserve">
     <value>IPv4 주소 추가...</value>
   </data>
@@ -2223,7 +2214,7 @@ URL: https://api.github.com/</value>
     <value>수신된 LLDP 또는 CDP 패킷이 없습니다.</value>
   </data>
   <data name="CapturingNetworkPackagesDots" xml:space="preserve">
-    <value>네트워크 패키지 캡처 중...</value>
+    <value>네트워크 패킷 캡처 중...</value>
   </data>
   <data name="LLDPCDPCapture" xml:space="preserve">
     <value>LLDP / CDP 캡처</value>
@@ -2617,9 +2608,6 @@ URL: https://api.github.com/</value>
   </data>
   <data name="Library_Octokit_Description" xml:space="preserve">
     <value>.NET용 GitHub API 클라이언트 라이브러리</value>
-  </data>
-  <data name="Library_PSDicoveryProtocol_Description" xml:space="preserve">
-    <value>로컬 또는 원격 시스템에서 CDP 및 LLDP 패킷 캡처 및 구문 분석</value>
   </data>
   <data name="Library_SharpSNMP_Description" xml:space="preserve">
     <value>Sharp SNMP 라이브러리 - .NET 및 Mono용 오픈 소스 SNMP</value>
@@ -5979,5 +5967,40 @@ Windows 설정 &gt; 개인 정보 및 보안 &gt; 위치를 열고 데스크톱 
   </data>
   <data name="NoMissingConsolesFound" xml:space="preserve">
     <value>설치된 모든 콘솔이 이미 목록에 있습니다.</value>
+  </data>
+  <data name="SubnettingManySubnetsMessage" xml:space="preserve">
+    <value>서브넷 {0}개를 만듭니다. 시간이 다소 걸리고 메모리를 많이 사용할 수 있습니다.
+
+만드시겠습니까?</value>
+  </data>
+  <data name="SubnettingTooManySubnetsMessage" xml:space="preserve">
+    <value>서브넷 {0}개를 한 번에 만들 수 없습니다(최대 {1}개). 서브넷의 CIDR에 더 가까운 CIDR을 입력하세요.</value>
+  </data>
+  <data name="EnterSubnetsToCreateASupernetDots" xml:space="preserve">
+    <value>슈퍼넷을 만들 서브넷을 입력하세요...</value>
+  </data>
+  <data name="Supernetting" xml:space="preserve">
+    <value>슈퍼넷팅</value>
+  </data>
+  <data name="XSubnets" xml:space="preserve">
+    <value>서브넷 {0}개</value>
+  </data>
+  <data name="SubnetsMustBeBothIPv4OrBothIPv6" xml:space="preserve">
+    <value>두 서브넷이 모두 IPv4이거나 모두 IPv6이어야 합니다.</value>
+  </data>
+  <data name="AddATabToCalculateSplitOrCombineSubnets" xml:space="preserve">
+    <value>서브넷을 계산, 분할 또는 결합하려면 탭을 추가하세요...</value>
+  </data>
+  <data name="NoConnectedWiredNetworkAdapterFound" xml:space="preserve">
+    <value>연결된 유선 네트워크 어댑터를 찾을 수 없습니다.</value>
+  </data>
+  <data name="PacketMonitorInUseMessage" xml:space="preserve">
+    <value>Windows의 Packet Monitor(pktmon)가 이미 사용 중입니다. "pktmon stop"으로 중지하고 "pktmon filter remove"로 필터를 제거한 다음 다시 시도하세요.</value>
+  </data>
+  <data name="LastCaptureAtX" xml:space="preserve">
+    <value>마지막 캡처: {0}</value>
+  </data>
+  <data name="XNeighbors" xml:space="preserve">
+    <value>인접 장치 {0}개</value>
   </data>
 </root>

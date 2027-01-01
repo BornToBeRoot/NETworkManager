@@ -1078,9 +1078,6 @@ Profielbestanden worden niet beïnvloed!</value>
   <data name="TheFollowingParametersCanNotBeProcesses" xml:space="preserve">
     <value>De volgende parameters kunnen niet worden verwerkt:</value>
   </data>
-  <data name="TheProcessCanTakeUpSomeTimeAndResources" xml:space="preserve">
-    <value>Het proces kan enige tijd en bronnen (CPU / RAM) in beslag nemen.</value>
-  </data>
   <data name="TimeoutOnSNMPQuery" xml:space="preserve">
     <value>Time-out bij SNMP-query. Mogelijk is de host niet bereikbaar of is de gemeenschap / het wachtwoord onjuist.</value>
   </data>
@@ -1705,12 +1702,6 @@ Profielbestanden worden niet beïnvloed!</value>
   </data>
   <data name="Design" xml:space="preserve">
     <value>Ontwerp</value>
-  </data>
-  <data name="EnterSubnetsToCreateAWideSubnet" xml:space="preserve">
-    <value>Voer subnetten in om een breed subnet te maken...</value>
-  </data>
-  <data name="WideSubnet" xml:space="preserve">
-    <value>Breed subnet</value>
   </data>
   <data name="AddIPv4AddressDots" xml:space="preserve">
     <value>IPv4-adres toevoegen...</value>
@@ -2617,9 +2608,6 @@ Foutmelding:
   </data>
   <data name="Library_Octokit_Description" xml:space="preserve">
     <value>Een GitHub API-clientbibliotheek voor .NET</value>
-  </data>
-  <data name="Library_PSDicoveryProtocol_Description" xml:space="preserve">
-    <value>CDP- en LLDP-pakketten vastleggen en parseren op lokale of externe computers</value>
   </data>
   <data name="Library_SharpSNMP_Description" xml:space="preserve">
     <value>Sharp SNMP Library - opensource SNMP voor .NET en Mono</value>
@@ -5979,5 +5967,40 @@ Als de optie weer wordt uitgeschakeld, worden de waarden niet meer gewijzigd. De
   </data>
   <data name="NoMissingConsolesFound" xml:space="preserve">
     <value>Alle geïnstalleerde consoles staan al in de lijst.</value>
+  </data>
+  <data name="SubnettingManySubnetsMessage" xml:space="preserve">
+    <value>Er worden {0} subnetten gemaakt. Dit kan enige tijd duren en vereist veel geheugen.
+
+Wil je ze maken?</value>
+  </data>
+  <data name="SubnettingTooManySubnetsMessage" xml:space="preserve">
+    <value>Er kunnen geen {0} subnetten tegelijk worden gemaakt (maximaal {1}). Voer een CIDR in die dichter bij die van het subnet ligt.</value>
+  </data>
+  <data name="EnterSubnetsToCreateASupernetDots" xml:space="preserve">
+    <value>Voer subnetten in om een supernet te maken...</value>
+  </data>
+  <data name="Supernetting" xml:space="preserve">
+    <value>Supernetting</value>
+  </data>
+  <data name="XSubnets" xml:space="preserve">
+    <value>Subnetten: {0}</value>
+  </data>
+  <data name="SubnetsMustBeBothIPv4OrBothIPv6" xml:space="preserve">
+    <value>Beide subnetten moeten IPv4 zijn of beide moeten IPv6 zijn.</value>
+  </data>
+  <data name="AddATabToCalculateSplitOrCombineSubnets" xml:space="preserve">
+    <value>Voeg een tabblad toe om subnetten te berekenen, te splitsen of samen te voegen...</value>
+  </data>
+  <data name="NoConnectedWiredNetworkAdapterFound" xml:space="preserve">
+    <value>Geen verbonden bekabelde netwerkadapter gevonden!</value>
+  </data>
+  <data name="PacketMonitorInUseMessage" xml:space="preserve">
+    <value>De Packet Monitor van Windows (pktmon) is al in gebruik. Stop deze met "pktmon stop", verwijder de filters met "pktmon filter remove" en probeer het opnieuw.</value>
+  </data>
+  <data name="LastCaptureAtX" xml:space="preserve">
+    <value>Laatste vastlegging om {0}</value>
+  </data>
+  <data name="XNeighbors" xml:space="preserve">
+    <value>Buren: {0}</value>
   </data>
 </root>

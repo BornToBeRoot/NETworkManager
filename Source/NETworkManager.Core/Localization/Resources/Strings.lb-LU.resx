@@ -1078,9 +1078,6 @@ Profildateie sinn net betraff!</value>
   <data name="TheFollowingParametersCanNotBeProcesses" xml:space="preserve">
     <value>Déi folgend Parameter kënnen net verschafft ginn:</value>
   </data>
-  <data name="TheProcessCanTakeUpSomeTimeAndResources" xml:space="preserve">
-    <value>De Virgang ka bëssen Zäit a Ressourcen an Usproch huelen (CPU / RAM).</value>
-  </data>
   <data name="TimeoutOnSNMPQuery" xml:space="preserve">
     <value>Zäitiwwerschreidung bei der SNMP-Ufro. De Host ass méiglecherweis net erreechbar oder d'Community / d'Passwuert ass falsch.</value>
   </data>
@@ -1705,12 +1702,6 @@ Profildateie sinn net betraff!</value>
   </data>
   <data name="Design" xml:space="preserve">
     <value>Design</value>
-  </data>
-  <data name="EnterSubnetsToCreateAWideSubnet" xml:space="preserve">
-    <value>Gitt Subnete an fir e Wide Subnet ze erstellen...</value>
-  </data>
-  <data name="WideSubnet" xml:space="preserve">
-    <value>Wide Subnet</value>
   </data>
   <data name="AddIPv4AddressDots" xml:space="preserve">
     <value>IPv4-Adress bäifügen...</value>
@@ -2617,9 +2608,6 @@ Feelermeldung:
   </data>
   <data name="Library_Octokit_Description" xml:space="preserve">
     <value>Eng GitHub-API-Client-Bibliothéik fir .NET</value>
-  </data>
-  <data name="Library_PSDicoveryProtocol_Description" xml:space="preserve">
-    <value>CDP- an LLDP-Päck op lokalen oder Remote-Computeren erfaassen an analyséieren</value>
   </data>
   <data name="Library_SharpSNMP_Description" xml:space="preserve">
     <value>Sharp SNMP Library - Open Source SNMP fir .NET a Mono</value>
@@ -5979,5 +5967,40 @@ Wann d'Optioun erëm deaktivéiert gëtt, ginn d'Wäerter net méi geännert. D�
   </data>
   <data name="NoMissingConsolesFound" xml:space="preserve">
     <value>All installéiert Konsole si schonn an der Lëscht.</value>
+  </data>
+  <data name="SubnettingManySubnetsMessage" xml:space="preserve">
+    <value>Et ginn {0} Subnetter erstallt. Dat kann eng Zäit daueren a brauch vill Aarbechtsspäicher.
+
+Wëllt Dir se erstellen?</value>
+  </data>
+  <data name="SubnettingTooManySubnetsMessage" xml:space="preserve">
+    <value>{0} Subnetter kënnen net op eemol erstallt ginn (maximal {1}). Gitt eng CIDR an, déi méi no un där vum Subnet ass.</value>
+  </data>
+  <data name="EnterSubnetsToCreateASupernetDots" xml:space="preserve">
+    <value>Gitt Subnetter an fir e Supernet ze erstellen...</value>
+  </data>
+  <data name="Supernetting" xml:space="preserve">
+    <value>Supernetting</value>
+  </data>
+  <data name="XSubnets" xml:space="preserve">
+    <value>{0} Subnetter</value>
+  </data>
+  <data name="SubnetsMustBeBothIPv4OrBothIPv6" xml:space="preserve">
+    <value>Béid Subnetter mussen IPv4 oder béid mussen IPv6 sinn.</value>
+  </data>
+  <data name="AddATabToCalculateSplitOrCombineSubnets" xml:space="preserve">
+    <value>E Tab bäifügen fir Subnetter ze berechnen, opzedeelen oder zesummenzeféieren...</value>
+  </data>
+  <data name="NoConnectedWiredNetworkAdapterFound" xml:space="preserve">
+    <value>Kee verbonnene kabelgebonnene Netzwierkadapter fonnt!</value>
+  </data>
+  <data name="PacketMonitorInUseMessage" xml:space="preserve">
+    <value>De Packet Monitor vu Windows (pktmon) gëtt scho benotzt. Stoppt e mat "pktmon stop", läscht seng Filtere mat "pktmon filter remove" a probéiert et nach eng Kéier.</value>
+  </data>
+  <data name="LastCaptureAtX" xml:space="preserve">
+    <value>Lescht Opnam ëm {0}</value>
+  </data>
+  <data name="XNeighbors" xml:space="preserve">
+    <value>{0} Noperen</value>
   </data>
 </root>

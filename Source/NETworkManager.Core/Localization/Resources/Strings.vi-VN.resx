@@ -1078,9 +1078,6 @@ Các tệp hồ sơ không bị ảnh hưởng!</value>
   <data name="TheFollowingParametersCanNotBeProcesses" xml:space="preserve">
     <value>Không thể xử lý các tham số sau:</value>
   </data>
-  <data name="TheProcessCanTakeUpSomeTimeAndResources" xml:space="preserve">
-    <value>Quá trình này có thể mất một chút thời gian và tài nguyên (CPU / RAM).</value>
-  </data>
   <data name="TimeoutOnSNMPQuery" xml:space="preserve">
     <value>Hết thời gian chờ khi truy vấn SNMP. Có thể không truy cập được máy chủ hoặc chuỗi cộng đồng / mật khẩu không đúng.</value>
   </data>
@@ -1705,12 +1702,6 @@ Các tệp hồ sơ không bị ảnh hưởng!</value>
   </data>
   <data name="Design" xml:space="preserve">
     <value>Thiết kế</value>
-  </data>
-  <data name="EnterSubnetsToCreateAWideSubnet" xml:space="preserve">
-    <value>Nhập các mạng con để tạo mạng con rộng...</value>
-  </data>
-  <data name="WideSubnet" xml:space="preserve">
-    <value>Mạng con rộng</value>
   </data>
   <data name="AddIPv4AddressDots" xml:space="preserve">
     <value>Thêm địa chỉ IPv4...</value>
@@ -2617,9 +2608,6 @@ Thông báo lỗi:
   </data>
   <data name="Library_Octokit_Description" xml:space="preserve">
     <value>Thư viện máy khách API GitHub dành cho .NET</value>
-  </data>
-  <data name="Library_PSDicoveryProtocol_Description" xml:space="preserve">
-    <value>Thu thập và phân tích gói CDP và LLDP trên máy tính cục bộ hoặc từ xa</value>
   </data>
   <data name="Library_SharpSNMP_Description" xml:space="preserve">
     <value>Sharp SNMP Library - SNMP mã nguồn mở dành cho .NET và Mono</value>
@@ -5979,5 +5967,40 @@ Nếu tùy chọn được tắt lại, các giá trị sẽ không còn bị s�
   </data>
   <data name="NoMissingConsolesFound" xml:space="preserve">
     <value>Tất cả console đã cài đặt đều đã có trong danh sách.</value>
+  </data>
+  <data name="SubnettingManySubnetsMessage" xml:space="preserve">
+    <value>Số mạng con sẽ được tạo: {0}. Việc này có thể mất một chút thời gian và cần nhiều bộ nhớ.
+
+Bạn có muốn tạo chúng không?</value>
+  </data>
+  <data name="SubnettingTooManySubnetsMessage" xml:space="preserve">
+    <value>Không thể tạo {0} mạng con cùng lúc (tối đa {1}). Nhập CIDR gần hơn với CIDR của mạng con.</value>
+  </data>
+  <data name="EnterSubnetsToCreateASupernetDots" xml:space="preserve">
+    <value>Nhập các mạng con để tạo siêu mạng...</value>
+  </data>
+  <data name="Supernetting" xml:space="preserve">
+    <value>Gộp thành siêu mạng</value>
+  </data>
+  <data name="XSubnets" xml:space="preserve">
+    <value>Mạng con: {0}</value>
+  </data>
+  <data name="SubnetsMustBeBothIPv4OrBothIPv6" xml:space="preserve">
+    <value>Cả hai mạng con phải là IPv4 hoặc cả hai phải là IPv6.</value>
+  </data>
+  <data name="AddATabToCalculateSplitOrCombineSubnets" xml:space="preserve">
+    <value>Thêm tab để tính toán, chia hoặc gộp mạng con...</value>
+  </data>
+  <data name="NoConnectedWiredNetworkAdapterFound" xml:space="preserve">
+    <value>Không tìm thấy bộ điều hợp mạng có dây nào đang kết nối!</value>
+  </data>
+  <data name="PacketMonitorInUseMessage" xml:space="preserve">
+    <value>Packet Monitor của Windows (pktmon) đang được sử dụng. Dừng bằng "pktmon stop", xóa các bộ lọc bằng "pktmon filter remove" rồi thử lại.</value>
+  </data>
+  <data name="LastCaptureAtX" xml:space="preserve">
+    <value>Lần thu thập gần nhất lúc {0}</value>
+  </data>
+  <data name="XNeighbors" xml:space="preserve">
+    <value>Láng giềng: {0}</value>
   </data>
 </root>

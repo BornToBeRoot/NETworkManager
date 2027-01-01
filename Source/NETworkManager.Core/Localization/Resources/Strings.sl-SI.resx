@@ -1078,9 +1078,6 @@ Datoteke profila niso prizadete!</value>
   <data name="TheFollowingParametersCanNotBeProcesses" xml:space="preserve">
     <value>Naslednjih parametrov ni mogoče obdelati:</value>
   </data>
-  <data name="TheProcessCanTakeUpSomeTimeAndResources" xml:space="preserve">
-    <value>Proces lahko vzame nekaj časa in virov (CPE/RAM).</value>
-  </data>
   <data name="TimeoutOnSNMPQuery" xml:space="preserve">
     <value>Časovna omejitev pri poizvedbi SNMP. Morda gostitelj ni dosegljiv ali pa je skupnost/geslo napačno.</value>
   </data>
@@ -1705,12 +1702,6 @@ Datoteke profila niso prizadete!</value>
   </data>
   <data name="Design" xml:space="preserve">
     <value>Oblikovanje</value>
-  </data>
-  <data name="EnterSubnetsToCreateAWideSubnet" xml:space="preserve">
-    <value>Vnesite podomrežja, da ustvarite široko podomrežje...</value>
-  </data>
-  <data name="WideSubnet" xml:space="preserve">
-    <value>Široko podomrežje</value>
   </data>
   <data name="AddIPv4AddressDots" xml:space="preserve">
     <value>Dodaj naslov IPv4...</value>
@@ -2617,9 +2608,6 @@ Sporočilo o napaki:
   </data>
   <data name="Library_Octokit_Description" xml:space="preserve">
     <value>Odjemalska knjižnica API GitHub za .NET</value>
-  </data>
-  <data name="Library_PSDicoveryProtocol_Description" xml:space="preserve">
-    <value>Zajeme in razčleni pakete CDP in LLDP na lokalnih ali oddaljenih računalnikih</value>
   </data>
   <data name="Library_SharpSNMP_Description" xml:space="preserve">
     <value>Sharp SNMP knjižnica – odprtokodni SNMP za .NET in Mono</value>
@@ -5979,5 +5967,40 @@ Za več podrobnosti kliknite gumb za pomoč / dokumentacijo v zgornjem desnem ko
   </data>
   <data name="NoMissingConsolesFound" xml:space="preserve">
     <value>Vse nameščene konzole so že na seznamu.</value>
+  </data>
+  <data name="SubnettingManySubnetsMessage" xml:space="preserve">
+    <value>Število podomrežij za ustvarjanje: {0}. To lahko traja nekaj časa in porabi veliko pomnilnika.
+
+Ali jih želite ustvariti?</value>
+  </data>
+  <data name="SubnettingTooManySubnetsMessage" xml:space="preserve">
+    <value>Toliko podomrežij ni mogoče ustvariti naenkrat: {0} (največ {1}). Vnesite CIDR, ki je bližje CIDR-ju podomrežja.</value>
+  </data>
+  <data name="EnterSubnetsToCreateASupernetDots" xml:space="preserve">
+    <value>Vnesite podomrežja, da ustvarite nadomrežje...</value>
+  </data>
+  <data name="Supernetting" xml:space="preserve">
+    <value>Nadomreženje</value>
+  </data>
+  <data name="XSubnets" xml:space="preserve">
+    <value>Podomrežja: {0}</value>
+  </data>
+  <data name="SubnetsMustBeBothIPv4OrBothIPv6" xml:space="preserve">
+    <value>Obe podomrežji morata biti IPv4 ali obe IPv6.</value>
+  </data>
+  <data name="AddATabToCalculateSplitOrCombineSubnets" xml:space="preserve">
+    <value>Dodajte zavihek za izračun, razdelitev ali združitev podomrežij...</value>
+  </data>
+  <data name="NoConnectedWiredNetworkAdapterFound" xml:space="preserve">
+    <value>Ni bila najdena nobena povezana žična omrežna kartica!</value>
+  </data>
+  <data name="PacketMonitorInUseMessage" xml:space="preserve">
+    <value>Packet Monitor sistema Windows (pktmon) je že v uporabi. Ustavite ga z ukazom "pktmon stop", odstranite njegove filtre z ukazom "pktmon filter remove" in poskusite znova.</value>
+  </data>
+  <data name="LastCaptureAtX" xml:space="preserve">
+    <value>Zadnji zajem: {0}</value>
+  </data>
+  <data name="XNeighbors" xml:space="preserve">
+    <value>Sosedje: {0}</value>
   </data>
 </root>

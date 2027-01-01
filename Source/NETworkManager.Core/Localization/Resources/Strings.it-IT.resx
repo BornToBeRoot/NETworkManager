@@ -1078,9 +1078,6 @@ I file profilo non sono interessati dal problema!</value>
   <data name="TheFollowingParametersCanNotBeProcesses" xml:space="preserve">
     <value>I seguenti parametri non possono essere elaborati:</value>
   </data>
-  <data name="TheProcessCanTakeUpSomeTimeAndResources" xml:space="preserve">
-    <value>Il processo può richiedere del tempo e delle risorse (CPU / RAM).</value>
-  </data>
   <data name="TimeoutOnSNMPQuery" xml:space="preserve">
     <value>Timeout sulla query SNMP. Forse l'host non è raggiungibile oppure la comunità / password è sbagliata.</value>
   </data>
@@ -1705,12 +1702,6 @@ I file profilo non sono interessati dal problema!</value>
   </data>
   <data name="Design" xml:space="preserve">
     <value>Design</value>
-  </data>
-  <data name="EnterSubnetsToCreateAWideSubnet" xml:space="preserve">
-    <value>Per creare una sottorete ampia inserisci le sottoreti...</value>
-  </data>
-  <data name="WideSubnet" xml:space="preserve">
-    <value>Sottorete ampia</value>
   </data>
   <data name="AddIPv4AddressDots" xml:space="preserve">
     <value>Aggiungi indirizzo IPv4...</value>
@@ -2617,9 +2608,6 @@ Messaggio di errore:
   </data>
   <data name="Library_Octokit_Description" xml:space="preserve">
     <value>Una libreria client API GitHub per .NET</value>
-  </data>
-  <data name="Library_PSDicoveryProtocol_Description" xml:space="preserve">
-    <value>Cattura e analizza i pacchetti CDP e LLDP in computer locali o remoti</value>
   </data>
   <data name="Library_SharpSNMP_Description" xml:space="preserve">
     <value>Libreria Sharp SNMP - SNMP open source per .NET e Mono</value>
@@ -5979,5 +5967,40 @@ Se l'opzione viene nuovamente disabilitata, i valori non verranno più modificat
   </data>
   <data name="NoMissingConsolesFound" xml:space="preserve">
     <value>Tutte le console installate sono già nell'elenco.</value>
+  </data>
+  <data name="SubnettingManySubnetsMessage" xml:space="preserve">
+    <value>Verranno create {0} sottoreti. Questo può richiedere del tempo e ha bisogno di molta memoria.
+
+Vuoi crearle?</value>
+  </data>
+  <data name="SubnettingTooManySubnetsMessage" xml:space="preserve">
+    <value>Non è possibile creare {0} sottoreti in una sola volta (massimo {1}). Inserisci un CIDR più vicino a quello della sottorete.</value>
+  </data>
+  <data name="EnterSubnetsToCreateASupernetDots" xml:space="preserve">
+    <value>Per creare una superrete inserisci le sottoreti...</value>
+  </data>
+  <data name="Supernetting" xml:space="preserve">
+    <value>Gestione superreti</value>
+  </data>
+  <data name="XSubnets" xml:space="preserve">
+    <value>{0} sottoreti</value>
+  </data>
+  <data name="SubnetsMustBeBothIPv4OrBothIPv6" xml:space="preserve">
+    <value>Entrambe le sottoreti devono essere IPv4 o entrambe devono essere IPv6.</value>
+  </data>
+  <data name="AddATabToCalculateSplitOrCombineSubnets" xml:space="preserve">
+    <value>Per calcolare, dividere o combinare sottoreti aggiungi una scheda...</value>
+  </data>
+  <data name="NoConnectedWiredNetworkAdapterFound" xml:space="preserve">
+    <value>Non è stata trovata alcuna scheda di rete cablata connessa!</value>
+  </data>
+  <data name="PacketMonitorInUseMessage" xml:space="preserve">
+    <value>Il Packet Monitor di Windows (pktmon) è già in uso. Arrestalo con "pktmon stop", rimuovi i suoi filtri con "pktmon filter remove" e riprova.</value>
+  </data>
+  <data name="LastCaptureAtX" xml:space="preserve">
+    <value>Ultima cattura: {0}</value>
+  </data>
+  <data name="XNeighbors" xml:space="preserve">
+    <value>{0} vicini</value>
   </data>
 </root>

@@ -1078,9 +1078,6 @@
   <data name="TheFollowingParametersCanNotBeProcesses" xml:space="preserve">
     <value>Следующие параметры не могут быть обработаны:</value>
   </data>
-  <data name="TheProcessCanTakeUpSomeTimeAndResources" xml:space="preserve">
-    <value>Процесс может занять некоторое время и ресурсы (CPU / RAM).</value>
-  </data>
   <data name="TimeoutOnSNMPQuery" xml:space="preserve">
     <value>Тайм-аут SNMP-запроса. Возможно, хост недоступен или неверно указаны community / пароль.</value>
   </data>
@@ -1705,12 +1702,6 @@
   </data>
   <data name="Design" xml:space="preserve">
     <value>Дизайн</value>
-  </data>
-  <data name="EnterSubnetsToCreateAWideSubnet" xml:space="preserve">
-    <value>Введите подсети, чтобы создать широкую подсеть...</value>
-  </data>
-  <data name="WideSubnet" xml:space="preserve">
-    <value>Широкая подсеть</value>
   </data>
   <data name="AddIPv4AddressDots" xml:space="preserve">
     <value>Добавить IPv4-адрес...</value>
@@ -2617,9 +2608,6 @@ URL: https://api.github.com/</value>
   </data>
   <data name="Library_Octokit_Description" xml:space="preserve">
     <value>Клиентская библиотека GitHub API для .NET</value>
-  </data>
-  <data name="Library_PSDicoveryProtocol_Description" xml:space="preserve">
-    <value>Захват и анализ пакетов CDP и LLDP на локальных или удаленных компьютерах</value>
   </data>
   <data name="Library_SharpSNMP_Description" xml:space="preserve">
     <value>Sharp SNMP Library — SNMP с открытым исходным кодом для .NET и Mono</value>
@@ -5979,5 +5967,40 @@ URL: http://ip-api.com/</value>
   </data>
   <data name="NoMissingConsolesFound" xml:space="preserve">
     <value>Все установленные консоли уже есть в списке.</value>
+  </data>
+  <data name="SubnettingManySubnetsMessage" xml:space="preserve">
+    <value>Будет создано подсетей: {0}. Это может занять некоторое время и потребовать большого объема памяти.
+
+Создать их?</value>
+  </data>
+  <data name="SubnettingTooManySubnetsMessage" xml:space="preserve">
+    <value>Невозможно создать столько подсетей за один раз: {0} (максимум: {1}). Введите CIDR ближе к CIDR подсети.</value>
+  </data>
+  <data name="EnterSubnetsToCreateASupernetDots" xml:space="preserve">
+    <value>Введите подсети для создания суперсети...</value>
+  </data>
+  <data name="Supernetting" xml:space="preserve">
+    <value>Объединение в суперсеть</value>
+  </data>
+  <data name="XSubnets" xml:space="preserve">
+    <value>Подсетей: {0}</value>
+  </data>
+  <data name="SubnetsMustBeBothIPv4OrBothIPv6" xml:space="preserve">
+    <value>Обе подсети должны быть IPv4 или обе должны быть IPv6.</value>
+  </data>
+  <data name="AddATabToCalculateSplitOrCombineSubnets" xml:space="preserve">
+    <value>Добавьте вкладку, чтобы рассчитать, разделить или объединить подсети...</value>
+  </data>
+  <data name="NoConnectedWiredNetworkAdapterFound" xml:space="preserve">
+    <value>Подключенный проводной сетевой адаптер не найден!</value>
+  </data>
+  <data name="PacketMonitorInUseMessage" xml:space="preserve">
+    <value>Packet Monitor в Windows (pktmon) уже используется. Остановите его командой "pktmon stop", удалите его фильтры командой "pktmon filter remove" и повторите попытку.</value>
+  </data>
+  <data name="LastCaptureAtX" xml:space="preserve">
+    <value>Последний захват: {0}</value>
+  </data>
+  <data name="XNeighbors" xml:space="preserve">
+    <value>Соседей: {0}</value>
   </data>
 </root>

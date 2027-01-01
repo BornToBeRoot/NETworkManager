@@ -1078,9 +1078,6 @@ Profilfiler påvirkes ikke!</value>
   <data name="TheFollowingParametersCanNotBeProcesses" xml:space="preserve">
     <value>Følgende parametre kan ikke behandles:</value>
   </data>
-  <data name="TheProcessCanTakeUpSomeTimeAndResources" xml:space="preserve">
-    <value>Processen kan tage noget tid og bruge ressourcer (CPU / RAM).</value>
-  </data>
   <data name="TimeoutOnSNMPQuery" xml:space="preserve">
     <value>Timeout ved SNMP-forespørgsel. Måske kan værten ikke nås, eller fællesskabet / adgangskoden er forkert.</value>
   </data>
@@ -1705,12 +1702,6 @@ Profilfiler påvirkes ikke!</value>
   </data>
   <data name="Design" xml:space="preserve">
     <value>Design</value>
-  </data>
-  <data name="EnterSubnetsToCreateAWideSubnet" xml:space="preserve">
-    <value>Angiv undernet for at oprette et samlet undernet...</value>
-  </data>
-  <data name="WideSubnet" xml:space="preserve">
-    <value>Bredt undernet</value>
   </data>
   <data name="AddIPv4AddressDots" xml:space="preserve">
     <value>Tilføj IPv4-adresse...</value>
@@ -2617,9 +2608,6 @@ Fejlmeddelelse:
   </data>
   <data name="Library_Octokit_Description" xml:space="preserve">
     <value>Et GitHub API-klientbibliotek til .NET</value>
-  </data>
-  <data name="Library_PSDicoveryProtocol_Description" xml:space="preserve">
-    <value>Opsaml og fortolk CDP- og LLDP-pakker på lokale eller eksterne computere</value>
   </data>
   <data name="Library_SharpSNMP_Description" xml:space="preserve">
     <value>Sharp SNMP Library - open source SNMP til .NET og Mono</value>
@@ -5979,5 +5967,40 @@ Hvis indstillingen deaktiveres igen, ændres værdierne ikke længere. De oprind
   </data>
   <data name="NoMissingConsolesFound" xml:space="preserve">
     <value>Alle installerede konsoller er allerede på listen.</value>
+  </data>
+  <data name="SubnettingManySubnetsMessage" xml:space="preserve">
+    <value>{0} undernet vil blive oprettet. Det kan tage nogen tid og kræver meget hukommelse.
+
+Vil du oprette dem?</value>
+  </data>
+  <data name="SubnettingTooManySubnetsMessage" xml:space="preserve">
+    <value>{0} undernet kan ikke oprettes på én gang (maksimum {1}). Angiv en CIDR, der er tættere på undernettets.</value>
+  </data>
+  <data name="EnterSubnetsToCreateASupernetDots" xml:space="preserve">
+    <value>Angiv undernet for at oprette et supernet...</value>
+  </data>
+  <data name="Supernetting" xml:space="preserve">
+    <value>Supernetdannelse</value>
+  </data>
+  <data name="XSubnets" xml:space="preserve">
+    <value>Undernet: {0}</value>
+  </data>
+  <data name="SubnetsMustBeBothIPv4OrBothIPv6" xml:space="preserve">
+    <value>Begge undernet skal være IPv4, eller begge skal være IPv6.</value>
+  </data>
+  <data name="AddATabToCalculateSplitOrCombineSubnets" xml:space="preserve">
+    <value>Tilføj en fane for at beregne, opdele eller sammenlægge undernet...</value>
+  </data>
+  <data name="NoConnectedWiredNetworkAdapterFound" xml:space="preserve">
+    <value>Der blev ikke fundet noget tilsluttet kabelforbundet netværkskort!</value>
+  </data>
+  <data name="PacketMonitorInUseMessage" xml:space="preserve">
+    <value>Packet Monitor i Windows (pktmon) er allerede i brug. Stop den med "pktmon stop", fjern dens filtre med "pktmon filter remove", og prøv igen.</value>
+  </data>
+  <data name="LastCaptureAtX" xml:space="preserve">
+    <value>Seneste opsamling: {0}</value>
+  </data>
+  <data name="XNeighbors" xml:space="preserve">
+    <value>Naboer: {0}</value>
   </data>
 </root>

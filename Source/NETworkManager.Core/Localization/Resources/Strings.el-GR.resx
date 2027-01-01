@@ -1078,9 +1078,6 @@
   <data name="TheFollowingParametersCanNotBeProcesses" xml:space="preserve">
     <value>Δεν είναι δυνατή η επεξεργασία των παρακάτω παραμέτρων:</value>
   </data>
-  <data name="TheProcessCanTakeUpSomeTimeAndResources" xml:space="preserve">
-    <value>Η διαδικασία μπορεί να διαρκέσει αρκετό χρόνο και να καταναλώσει πόρους (CPU / RAM).</value>
-  </data>
   <data name="TimeoutOnSNMPQuery" xml:space="preserve">
     <value>Λήξη χρονικού ορίου στο ερώτημα SNMP. Ίσως ο κεντρικός υπολογιστής δεν είναι προσβάσιμος ή η κοινότητα / ο κωδικός πρόσβασης είναι λάθος.</value>
   </data>
@@ -1705,12 +1702,6 @@
   </data>
   <data name="Design" xml:space="preserve">
     <value>Σχεδίαση</value>
-  </data>
-  <data name="EnterSubnetsToCreateAWideSubnet" xml:space="preserve">
-    <value>Εισαγάγετε υποδίκτυα για να δημιουργήσετε ένα ευρύ υποδίκτυο...</value>
-  </data>
-  <data name="WideSubnet" xml:space="preserve">
-    <value>Ευρύ υποδίκτυο</value>
   </data>
   <data name="AddIPv4AddressDots" xml:space="preserve">
     <value>Προσθήκη διεύθυνσης IPv4...</value>
@@ -2617,9 +2608,6 @@ URL: https://api.github.com/</value>
   </data>
   <data name="Library_Octokit_Description" xml:space="preserve">
     <value>Μια βιβλιοθήκη προγράμματος-πελάτη για το GitHub API για .NET</value>
-  </data>
-  <data name="Library_PSDicoveryProtocol_Description" xml:space="preserve">
-    <value>Καταγραφή και ανάλυση πακέτων CDP και LLDP σε τοπικούς ή απομακρυσμένους υπολογιστές</value>
   </data>
   <data name="Library_SharpSNMP_Description" xml:space="preserve">
     <value>Sharp SNMP Library - SNMP ανοιχτού κώδικα για .NET και Mono</value>
@@ -5979,5 +5967,40 @@ URL: http://ip-api.com/</value>
   </data>
   <data name="NoMissingConsolesFound" xml:space="preserve">
     <value>Όλες οι εγκατεστημένες κονσόλες βρίσκονται ήδη στη λίστα.</value>
+  </data>
+  <data name="SubnettingManySubnetsMessage" xml:space="preserve">
+    <value>Θα δημιουργηθούν {0} υποδίκτυα. Αυτό μπορεί να διαρκέσει κάποιο χρόνο και απαιτεί πολλή μνήμη.
+
+Θέλετε να δημιουργηθούν;</value>
+  </data>
+  <data name="SubnettingTooManySubnetsMessage" xml:space="preserve">
+    <value>Δεν είναι δυνατή η δημιουργία {0} υποδικτύων ταυτόχρονα (μέγιστο {1}). Εισαγάγετε ένα CIDR πιο κοντά σε αυτό του υποδικτύου.</value>
+  </data>
+  <data name="EnterSubnetsToCreateASupernetDots" xml:space="preserve">
+    <value>Εισαγάγετε υποδίκτυα για να δημιουργήσετε ένα υπερδίκτυο...</value>
+  </data>
+  <data name="Supernetting" xml:space="preserve">
+    <value>Υπερδικτύωση</value>
+  </data>
+  <data name="XSubnets" xml:space="preserve">
+    <value>Υποδίκτυα: {0}</value>
+  </data>
+  <data name="SubnetsMustBeBothIPv4OrBothIPv6" xml:space="preserve">
+    <value>Και τα δύο υποδίκτυα πρέπει να είναι IPv4 ή και τα δύο IPv6.</value>
+  </data>
+  <data name="AddATabToCalculateSplitOrCombineSubnets" xml:space="preserve">
+    <value>Προσθέστε μια καρτέλα για να υπολογίσετε, να διαιρέσετε ή να συνδυάσετε υποδίκτυα...</value>
+  </data>
+  <data name="NoConnectedWiredNetworkAdapterFound" xml:space="preserve">
+    <value>Δεν βρέθηκε συνδεδεμένος ενσύρματος προσαρμογέας δικτύου!</value>
+  </data>
+  <data name="PacketMonitorInUseMessage" xml:space="preserve">
+    <value>Το Packet Monitor των Windows (pktmon) χρησιμοποιείται ήδη. Διακόψτε το με "pktmon stop", καταργήστε τα φίλτρα του με "pktmon filter remove" και δοκιμάστε ξανά.</value>
+  </data>
+  <data name="LastCaptureAtX" xml:space="preserve">
+    <value>Τελευταία καταγραφή: {0}</value>
+  </data>
+  <data name="XNeighbors" xml:space="preserve">
+    <value>Γείτονες: {0}</value>
   </data>
 </root>

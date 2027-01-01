@@ -1078,9 +1078,6 @@ Tämä ei vaikuta profiilitiedostoihin!</value>
   <data name="TheFollowingParametersCanNotBeProcesses" xml:space="preserve">
     <value>Seuraavia parametreja ei voi käsitellä:</value>
   </data>
-  <data name="TheProcessCanTakeUpSomeTimeAndResources" xml:space="preserve">
-    <value>Toiminto voi viedä jonkin aikaa ja resursseja (CPU / RAM).</value>
-  </data>
   <data name="TimeoutOnSNMPQuery" xml:space="preserve">
     <value>SNMP-kysely aikakatkaistiin. Isäntä ei ehkä ole tavoitettavissa tai yhteisö / salasana on väärä.</value>
   </data>
@@ -1705,12 +1702,6 @@ Tämä ei vaikuta profiilitiedostoihin!</value>
   </data>
   <data name="Design" xml:space="preserve">
     <value>Muotoilu</value>
-  </data>
-  <data name="EnterSubnetsToCreateAWideSubnet" xml:space="preserve">
-    <value>Anna aliverkot laajan aliverkon luomiseksi...</value>
-  </data>
-  <data name="WideSubnet" xml:space="preserve">
-    <value>Laaja aliverkko</value>
   </data>
   <data name="AddIPv4AddressDots" xml:space="preserve">
     <value>Lisää IPv4-osoite...</value>
@@ -2617,9 +2608,6 @@ Virhesanoma:
   </data>
   <data name="Library_Octokit_Description" xml:space="preserve">
     <value>GitHub API -asiakaskirjasto .NETille</value>
-  </data>
-  <data name="Library_PSDicoveryProtocol_Description" xml:space="preserve">
-    <value>CDP- ja LLDP-pakettien kaappaus ja jäsentäminen paikallisissa tai etätietokoneissa</value>
   </data>
   <data name="Library_SharpSNMP_Description" xml:space="preserve">
     <value>Sharp SNMP Library - avoimen lähdekoodin SNMP .NETille ja Monolle</value>
@@ -5979,5 +5967,40 @@ Jos asetus poistetaan jälleen käytöstä, arvoja ei enää muuteta. Alkuperäi
   </data>
   <data name="NoMissingConsolesFound" xml:space="preserve">
     <value>Kaikki asennetut konsolit ovat jo luettelossa.</value>
+  </data>
+  <data name="SubnettingManySubnetsMessage" xml:space="preserve">
+    <value>Luotavia aliverkkoja: {0}. Tämä voi kestää jonkin aikaa ja vaatii paljon muistia.
+
+Haluatko luoda ne?</value>
+  </data>
+  <data name="SubnettingTooManySubnetsMessage" xml:space="preserve">
+    <value>Näin montaa aliverkkoa ei voi luoda kerralla: {0} (enintään {1}). Anna CIDR, joka on lähempänä aliverkon CIDR-arvoa.</value>
+  </data>
+  <data name="EnterSubnetsToCreateASupernetDots" xml:space="preserve">
+    <value>Anna aliverkot yliverkon luomiseksi...</value>
+  </data>
+  <data name="Supernetting" xml:space="preserve">
+    <value>Yliverkottaminen</value>
+  </data>
+  <data name="XSubnets" xml:space="preserve">
+    <value>Aliverkot: {0}</value>
+  </data>
+  <data name="SubnetsMustBeBothIPv4OrBothIPv6" xml:space="preserve">
+    <value>Molempien aliverkkojen on oltava IPv4 tai molempien IPv6.</value>
+  </data>
+  <data name="AddATabToCalculateSplitOrCombineSubnets" xml:space="preserve">
+    <value>Lisää välilehti aliverkkojen laskemista, jakamista tai yhdistämistä varten...</value>
+  </data>
+  <data name="NoConnectedWiredNetworkAdapterFound" xml:space="preserve">
+    <value>Yhdistettyä langallista verkkosovitinta ei löytynyt!</value>
+  </data>
+  <data name="PacketMonitorInUseMessage" xml:space="preserve">
+    <value>Windowsin Packet Monitor (pktmon) on jo käytössä. Pysäytä se komennolla "pktmon stop", poista sen suodattimet komennolla "pktmon filter remove" ja yritä uudelleen.</value>
+  </data>
+  <data name="LastCaptureAtX" xml:space="preserve">
+    <value>Viimeisin kaappaus: {0}</value>
+  </data>
+  <data name="XNeighbors" xml:space="preserve">
+    <value>Naapurit: {0}</value>
   </data>
 </root>

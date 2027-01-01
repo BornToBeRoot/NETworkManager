@@ -1078,9 +1078,6 @@ A profilfájlokat ez nem érinti!</value>
   <data name="TheFollowingParametersCanNotBeProcesses" xml:space="preserve">
     <value>A következő paramétereket nem sikerült feldolgozni:</value>
   </data>
-  <data name="TheProcessCanTakeUpSomeTimeAndResources" xml:space="preserve">
-    <value>A folyamat eltarthat egy ideig, és erőforrásokat (CPU / RAM) igényelhet.</value>
-  </data>
   <data name="TimeoutOnSNMPQuery" xml:space="preserve">
     <value>Időtúllépés történt az SNMP-lekérdezés során. Lehet, hogy a gazdagép nem érhető el, vagy a közösség / jelszó helytelen.</value>
   </data>
@@ -1705,12 +1702,6 @@ A profilfájlokat ez nem érinti!</value>
   </data>
   <data name="Design" xml:space="preserve">
     <value>Kialakítás</value>
-  </data>
-  <data name="EnterSubnetsToCreateAWideSubnet" xml:space="preserve">
-    <value>Adjon meg alhálózatokat egy átfogó alhálózat létrehozásához...</value>
-  </data>
-  <data name="WideSubnet" xml:space="preserve">
-    <value>Széles alhálózat</value>
   </data>
   <data name="AddIPv4AddressDots" xml:space="preserve">
     <value>IPv4-cím hozzáadása...</value>
@@ -2617,9 +2608,6 @@ Hibaüzenet:
   </data>
   <data name="Library_Octokit_Description" xml:space="preserve">
     <value>GitHub API-ügyfélkódtár .NET-hez</value>
-  </data>
-  <data name="Library_PSDicoveryProtocol_Description" xml:space="preserve">
-    <value>CDP- és LLDP-csomagok rögzítése és elemzése helyi vagy távoli számítógépeken</value>
   </data>
   <data name="Library_SharpSNMP_Description" xml:space="preserve">
     <value>Sharp SNMP Library - nyílt forráskódú SNMP a .NET és a Mono számára</value>
@@ -5979,5 +5967,40 @@ Ha a beállítást ismét letiltja, az értékek többé nem módosulnak. Az ere
   </data>
   <data name="NoMissingConsolesFound" xml:space="preserve">
     <value>Már minden telepített konzol szerepel a listában.</value>
+  </data>
+  <data name="SubnettingManySubnetsMessage" xml:space="preserve">
+    <value>Létrehozandó alhálózatok: {0}. Ez eltarthat egy ideig, és sok memóriát igényel.
+
+Létrehozza őket?</value>
+  </data>
+  <data name="SubnettingTooManySubnetsMessage" xml:space="preserve">
+    <value>Nem hozható létre egyszerre ennyi alhálózat: {0} (maximum: {1}). Adjon meg az alhálózatéhoz közelebbi CIDR-t.</value>
+  </data>
+  <data name="EnterSubnetsToCreateASupernetDots" xml:space="preserve">
+    <value>Adjon meg alhálózatokat egy szuperhálózat létrehozásához...</value>
+  </data>
+  <data name="Supernetting" xml:space="preserve">
+    <value>Szuperhálózat-képzés</value>
+  </data>
+  <data name="XSubnets" xml:space="preserve">
+    <value>Alhálózatok: {0}</value>
+  </data>
+  <data name="SubnetsMustBeBothIPv4OrBothIPv6" xml:space="preserve">
+    <value>Mindkét alhálózatnak IPv4-nek vagy mindkettőnek IPv6-nak kell lennie.</value>
+  </data>
+  <data name="AddATabToCalculateSplitOrCombineSubnets" xml:space="preserve">
+    <value>Adjon hozzá egy lapot alhálózatok kiszámításához, felosztásához vagy egyesítéséhez...</value>
+  </data>
+  <data name="NoConnectedWiredNetworkAdapterFound" xml:space="preserve">
+    <value>Nem található csatlakoztatott vezetékes hálózati adapter!</value>
+  </data>
+  <data name="PacketMonitorInUseMessage" xml:space="preserve">
+    <value>A Windows Packet Monitor (pktmon) már használatban van. Állítsa le a "pktmon stop" paranccsal, távolítsa el a szűrőit a "pktmon filter remove" paranccsal, és próbálja újra.</value>
+  </data>
+  <data name="LastCaptureAtX" xml:space="preserve">
+    <value>Utolsó rögzítés: {0}</value>
+  </data>
+  <data name="XNeighbors" xml:space="preserve">
+    <value>Szomszédok: {0}</value>
   </data>
 </root>

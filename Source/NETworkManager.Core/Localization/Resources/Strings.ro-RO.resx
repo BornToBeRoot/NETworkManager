@@ -1078,9 +1078,6 @@ Fișierele de profil nu sunt afectate!</value>
   <data name="TheFollowingParametersCanNotBeProcesses" xml:space="preserve">
     <value>Următorii parametri nu pot fi procesați:</value>
   </data>
-  <data name="TheProcessCanTakeUpSomeTimeAndResources" xml:space="preserve">
-    <value>Procesul poate dura ceva timp și poate consuma resurse (CPU / RAM).</value>
-  </data>
   <data name="TimeoutOnSNMPQuery" xml:space="preserve">
     <value>Timpul interogării SNMP a expirat. Probabil gazda nu este accesibilă sau comunitatea / parola este greșită.</value>
   </data>
@@ -1705,12 +1702,6 @@ Fișierele de profil nu sunt afectate!</value>
   </data>
   <data name="Design" xml:space="preserve">
     <value>Design</value>
-  </data>
-  <data name="EnterSubnetsToCreateAWideSubnet" xml:space="preserve">
-    <value>Introduceți subrețele pentru a crea o subrețea extinsă...</value>
-  </data>
-  <data name="WideSubnet" xml:space="preserve">
-    <value>Subrețea extinsă</value>
   </data>
   <data name="AddIPv4AddressDots" xml:space="preserve">
     <value>Adăugare adresă IPv4...</value>
@@ -2617,9 +2608,6 @@ Mesaj de eroare:
   </data>
   <data name="Library_Octokit_Description" xml:space="preserve">
     <value>O bibliotecă client pentru API-ul GitHub pentru .NET</value>
-  </data>
-  <data name="Library_PSDicoveryProtocol_Description" xml:space="preserve">
-    <value>Captura și analiza pachetelor CDP și LLDP pe computere locale sau la distanță</value>
   </data>
   <data name="Library_SharpSNMP_Description" xml:space="preserve">
     <value>Sharp SNMP Library - SNMP open source pentru .NET și Mono</value>
@@ -5979,5 +5967,40 @@ Dacă opțiunea este dezactivată din nou, valorile nu mai sunt modificate. Totu
   </data>
   <data name="NoMissingConsolesFound" xml:space="preserve">
     <value>Toate consolele instalate sunt deja în listă.</value>
+  </data>
+  <data name="SubnettingManySubnetsMessage" xml:space="preserve">
+    <value>Subrețele de creat: {0}. Acest lucru poate dura ceva timp și necesită multă memorie.
+
+Doriți să le creați?</value>
+  </data>
+  <data name="SubnettingTooManySubnetsMessage" xml:space="preserve">
+    <value>Nu se pot crea atât de multe subrețele simultan: {0} (maximum {1}). Introduceți un CIDR mai apropiat de cel al subrețelei.</value>
+  </data>
+  <data name="EnterSubnetsToCreateASupernetDots" xml:space="preserve">
+    <value>Introduceți subrețele pentru a crea o superrețea...</value>
+  </data>
+  <data name="Supernetting" xml:space="preserve">
+    <value>Combinare în superrețele</value>
+  </data>
+  <data name="XSubnets" xml:space="preserve">
+    <value>Subrețele: {0}</value>
+  </data>
+  <data name="SubnetsMustBeBothIPv4OrBothIPv6" xml:space="preserve">
+    <value>Ambele subrețele trebuie să fie IPv4 sau ambele trebuie să fie IPv6.</value>
+  </data>
+  <data name="AddATabToCalculateSplitOrCombineSubnets" xml:space="preserve">
+    <value>Adăugați o filă pentru a calcula, împărți sau combina subrețele...</value>
+  </data>
+  <data name="NoConnectedWiredNetworkAdapterFound" xml:space="preserve">
+    <value>Nu s-a găsit niciun adaptor de rețea cu fir conectat!</value>
+  </data>
+  <data name="PacketMonitorInUseMessage" xml:space="preserve">
+    <value>Packet Monitor din Windows (pktmon) este deja utilizat. Opriți-l cu "pktmon stop", eliminați filtrele cu "pktmon filter remove" și încercați din nou.</value>
+  </data>
+  <data name="LastCaptureAtX" xml:space="preserve">
+    <value>Ultima captură la {0}</value>
+  </data>
+  <data name="XNeighbors" xml:space="preserve">
+    <value>Vecini: {0}</value>
   </data>
 </root>
