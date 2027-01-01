@@ -641,7 +641,8 @@ public static class RunCommandManager
                 Mode = result.Type != null ? TracerouteModeTypes[result.Type] : TracerouteMode.Trace
             },
             // The argument is a new subnet mask (Subnetting) or a second subnet (Supernetting).
-            ApplicationName.SubnetCalculator => result.Argument != null && IsSubnetmaskOrCidr(result.Argument)
+            ApplicationName.SubnetCalculator => SubnetCalculatorModeHelper.GetMode(result.Target, result.Argument) ==
+                                                SubnetCalculatorMode.Subnetting
                 ? new SubnetCalculatorRequest { Target = result.Target, NewSubnetmask = result.Argument }
                 : new SubnetCalculatorRequest { Target = result.Target, Subnet2 = result.Argument },
             ApplicationName.Terminal => IsConsoleCommand(result.Command)
