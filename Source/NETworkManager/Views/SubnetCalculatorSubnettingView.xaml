@@ -142,6 +142,7 @@
                    Text="{x:Static localization:Strings.Result}" Style="{StaticResource HeaderTextBlock}" />
         <icons:MultiSelectDataGrid x:Name="DataGridResults"
                                       Grid.Row="3" ItemsSource="{Binding ResultsView}"
+                                      Sorting="DataGrid_OnSorting"
                                       Visibility="{Binding IsResultVisible, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}"
                                       SelectedItem="{Binding SelectedResult}"
                                       SelectedItemsList="{Binding SelectedResults, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
@@ -220,29 +221,29 @@
             <icons:MultiSelectDataGrid.Columns>
                 <DataGridTextColumn Header="{x:Static localization:Strings.NetworkAddress}" FontFamily="{StaticResource Fonts.Family.Mono}"
                                     Binding="{Binding (network:IPNetworkInfo.Network), Converter={StaticResource IPAddressToStringConverter}}"
-                                    SortMemberPath="NetworkInt32"
+                                    SortMemberPath="Network"
                                     MinWidth="150" />
                 <DataGridTextColumn Header="{x:Static localization:Strings.Broadcast}" FontFamily="{StaticResource Fonts.Family.Mono}"
                                     Binding="{Binding (network:IPNetworkInfo.Broadcast), Converter={StaticResource IPAddressToStringConverter}}"
-                                    SortMemberPath="BroadcastInt32"
+                                    SortMemberPath="Broadcast"
                                     MinWidth="150" />
                 <DataGridTextColumn Header="{x:Static localization:Strings.IPAddresses}"
                                     Binding="{Binding (network:IPNetworkInfo.Total), Converter={StaticResource BigIntegerToStringConverter}}"
                                     SortMemberPath="Total" MinWidth="150" />
                 <DataGridTextColumn Header="{x:Static localization:Strings.SubnetMask}" FontFamily="{StaticResource Fonts.Family.Mono}"
                                     Binding="{Binding (network:IPNetworkInfo.Netmask), Converter={StaticResource IPAddressToStringConverter}}"
-                                    SortMemberPath="NetmaskInt32" MinWidth="150" />
+                                    SortMemberPath="Netmask" MinWidth="150" />
                 <DataGridTextColumn Header="{x:Static localization:Strings.CIDR}" FontFamily="{StaticResource Fonts.Family.Mono}"
                                     Binding="{Binding (network:IPNetworkInfo.Cidr)}"
                                     SortMemberPath="Cidr"
                                     MinWidth="80" />
                 <DataGridTextColumn Header="{x:Static localization:Strings.FirstUsableIPAddress}" FontFamily="{StaticResource Fonts.Family.Mono}"
                                     Binding="{Binding (network:IPNetworkInfo.FirstUsable), Converter={StaticResource IPAddressToStringConverter}}"
-                                    SortMemberPath="FirstUsableInt32"
+                                    SortMemberPath="FirstUsable"
                                     MinWidth="150" />
                 <DataGridTextColumn Header="{x:Static localization:Strings.LastUsableIPAddress}" FontFamily="{StaticResource Fonts.Family.Mono}"
                                     Binding="{Binding (network:IPNetworkInfo.LastUsable), Converter={StaticResource IPAddressToStringConverter}}"
-                                    SortMemberPath="LastUsableInt32"
+                                    SortMemberPath="LastUsable"
                                     MinWidth="150" />
                 <DataGridTextColumn Header="{x:Static localization:Strings.Hosts}"
                                     Binding="{Binding (network:IPNetworkInfo.Usable), Converter={StaticResource BigIntegerToStringConverter}}"

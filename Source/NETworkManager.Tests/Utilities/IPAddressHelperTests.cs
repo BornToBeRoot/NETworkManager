@@ -102,4 +102,22 @@ public class IPAddressHelperTests
         Assert.False(IPAddressHelper.TryParseSubnet(text, out var network));
         Assert.Null(network);
     }
+
+    [Theory]
+    [InlineData("10.0.0.1", "10.0.0.1", 0)]
+    [InlineData("10.0.0.2", "10.0.0.10", -1)]
+    // Unsigned: 128.0.0.0 and higher are not before 0.0.0.0
+    [InlineData("0.0.0.0", "128.0.0.0", -1)]
+    [InlineData("2001:db8::ffff", "2001:db8:1::", -1)]
+    // A missing address (e.g. no broadcast address for IPv6) is the last one
+    [InlineData(null, "10.0.0.1", 1)]
+    [InlineData("10.0.0.1", null, -1)]
+    [InlineData(null, null, 0)]
+    public void CompareIPAddresses(string x, string y, int expected)
+    {
+        var result = IPAddressHelper.CompareIPAddresses(x == null ? null : IPAddress.Parse(x),
+            y == null ? null : IPAddress.Parse(y));
+
+        Assert.Equal(expected, System.Math.Sign(result));
+    }
 }

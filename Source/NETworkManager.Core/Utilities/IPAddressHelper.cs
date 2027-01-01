@@ -128,13 +128,16 @@ public static class IPAddressHelper
     }
 
     /// <summary>
-    ///     Compare two IP addresses.
+    ///     Compare two IP addresses. A missing IP address (null) is after all others.
     /// </summary>
     /// <param name="x">First IP address.</param>
     /// <param name="y">Second IP address.</param>
     /// <returns>0 if the IP addresses are equal, otherwise a negative or positive value.</returns>
     public static int CompareIPAddresses(IPAddress x, IPAddress y)
     {
+        if (x is null || y is null)
+            return (x is null).CompareTo(y is null);
+
         // Write the bytes to the stack instead of allocating two arrays per call (GetAddressBytes),
         // this is called very often when sorting large lists (e.g. the hosts of an IP Scanner range)
         Span<byte> xBytes = stackalloc byte[16];
