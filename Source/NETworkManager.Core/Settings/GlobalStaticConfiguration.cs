@@ -500,7 +500,9 @@ public static class GlobalStaticConfiguration
     // Number of subnets (Subnetting) that must be confirmed / that can be created at once
     public static int SubnetCalculator_ConfirmSubnetCount => 65536;
     public static int SubnetCalculator_MaxSubnetCount => 262144;
+    public static ExportFileType SubnetCalculator_Calculator_ExportFileType => ExportFileType.Csv;
     public static ExportFileType SubnetCalculator_Subnetting_ExportFileType => ExportFileType.Csv;
+    public static ExportFileType SubnetCalculator_Supernetting_ExportFileType => ExportFileType.Csv;
 
     // Bit Calculator
     public static BitCaluclatorUnit BitCalculator_Unit => BitCaluclatorUnit.Bytes;

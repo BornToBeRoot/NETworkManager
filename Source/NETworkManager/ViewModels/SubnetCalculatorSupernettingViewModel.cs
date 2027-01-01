@@ -1,15 +1,20 @@
-using System.ComponentModel;
-using System.Linq;
-using System.Net;
-using System.Windows;
-using System.Windows.Data;
-using System.Windows.Input;
+using log4net;
+using MahApps.Metro.Controls;
 using NETworkManager.Dialogs;
 using NETworkManager.Localization.Resources;
+using NETworkManager.Models.Export;
 using NETworkManager.Models.Network;
 using NETworkManager.Settings;
 using NETworkManager.Utilities;
 using NETworkManager.Utilities.WPF;
+using NETworkManager.Views;
+using System;
+using System.ComponentModel;
+using System.Net;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Data;
+using System.Windows.Input;
 
 namespace NETworkManager.ViewModels;
 
@@ -29,6 +34,8 @@ public class SubnetCalculatorSupernettingViewModel : ViewModelBase
     #endregion
 
     #region Variables
+
+    private static readonly ILog Log = LogManager.GetLogger(typeof(SubnetCalculatorSupernettingViewModel));
 
     public string Subnet1
     {
@@ -80,7 +87,6 @@ public class SubnetCalculatorSupernettingViewModel : ViewModelBase
         {
             if (value == field)
                 return;
-
 
             field = value;
             OnPropertyChanged();
@@ -158,6 +164,48 @@ public class SubnetCalculatorSupernettingViewModel : ViewModelBase
         Calculate();
     }
 
+    public ICommand ExportCommand => new RelayCommand(_ => { _ = ExportAction(); }, Export_CanExecute);
+
+    private bool Export_CanExecute(object parameter) => !DialogHelper.IsAnyDialogOpen() && Result != null;
+
+    private Task ExportAction()
+    {
+        var childWindow = new ExportChildWindow();
+
+        var childWindowViewModel = new ExportViewModel(async instance =>
+        {
+            childWindow.IsOpen = false;
+
+            try
+            {
+                ExportManager.Export(instance.FilePath, instance.FileType, [Result]);
+            }
+            catch (Exception ex)
+            {
+                Log.Error("Error while exporting data as " + instance.FileType, ex);
+
+                await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error,
+                    Strings.AnErrorOccurredWhileExportingTheData + Environment.NewLine +
+                    Environment.NewLine + ex.Message, ChildWindowIcon.Error);
+            }
+
+            SettingsManager.Current.SubnetCalculator_Supernetting_ExportFileType = instance.FileType;
+            SettingsManager.Current.SubnetCalculator_Supernetting_ExportFilePath = instance.FilePath;
+        }, _ =>
+        {
+            childWindow.IsOpen = false;
+        }, [
+            ExportFileType.Csv, ExportFileType.Xml, ExportFileType.Json
+        ], false, SettingsManager.Current.SubnetCalculator_Supernetting_ExportFileType,
+        SettingsManager.Current.SubnetCalculator_Supernetting_ExportFilePath);
+
+        childWindow.Title = Strings.Export;
+
+        childWindow.DataContext = childWindowViewModel;
+
+        return Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
+    }
+
     #endregion
 
     #region Methods
@@ -213,10 +261,6 @@ public class SubnetCalculatorSupernettingViewModel : ViewModelBase
             SettingsManager.Current.General_HistoryListEntries);
 
         IsRunning = false;
-    }
-
-    public void OnShutdown()
-    {
     }
 
     #endregion

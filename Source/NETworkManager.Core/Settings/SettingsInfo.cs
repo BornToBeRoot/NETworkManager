@@ -5008,6 +5008,32 @@ public class SettingsInfo : INotifyPropertyChanged
         }
     } = [];
 
+    public string SubnetCalculator_Calculator_ExportFilePath
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public ExportFileType SubnetCalculator_Calculator_ExportFileType
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.SubnetCalculator_Calculator_ExportFileType;
+
     #endregion
 
     #region Subnetting
@@ -5107,6 +5133,32 @@ public class SettingsInfo : INotifyPropertyChanged
             OnPropertyChanged();
         }
     } = [];
+
+    public string SubnetCalculator_Supernetting_ExportFilePath
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public ExportFileType SubnetCalculator_Supernetting_ExportFileType
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.SubnetCalculator_Supernetting_ExportFileType;
 
     #endregion
 
