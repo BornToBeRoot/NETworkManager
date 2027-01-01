@@ -136,13 +136,14 @@ public class SubnetCalculatorWideSubnetViewModel : ViewModelBase
 
     private void Calculate()
     {
+        if (!IPAddressHelper.TryParseSubnet(Subnet1, out var ipNetwork1) ||
+            !IPAddressHelper.TryParseSubnet(Subnet2, out var ipNetwork2))
+            return;
+
         IsRunning = true;
 
         var subnet1 = Subnet1.Trim();
         var subnet2 = Subnet2.Trim();
-
-        var ipNetwork1 = IPNetwork2.Parse(subnet1);
-        var ipNetwork2 = IPNetwork2.Parse(subnet2);
 
         Result = new IPNetworkInfo(IPNetwork2.WideSubnet([ipNetwork1, ipNetwork2]));
 

@@ -59,4 +59,47 @@ public class IPAddressHelperTests
         Assert.False(IPAddressHelper.TryParseIPv4Address(text, out var ipAddress));
         Assert.Null(ipAddress);
     }
+
+    [Theory]
+    [InlineData("10.0.0.0/24", "10.0.0.0/24")]
+    [InlineData(" 10.0.0.5/24 ", "10.0.0.0/24")]
+    [InlineData("10.0.0.0/255.255.255.0", "10.0.0.0/24")]
+    // Leading zeros are decimal, not octal (8.0.0.0) or invalid
+    [InlineData("010.0.0.0/24", "10.0.0.0/24")]
+    [InlineData("192.168.08.0/24", "192.168.8.0/24")]
+    [InlineData("192.168.08.0/255.255.255.0", "192.168.8.0/24")]
+    [InlineData("0.0.0.0/0", "0.0.0.0/0")]
+    [InlineData("10.0.0.1/0", "0.0.0.0/0")]
+    [InlineData("0.0.0.0/0.0.0.0", "0.0.0.0/0")]
+    [InlineData("10.0.0.1/32", "10.0.0.1/32")]
+    [InlineData("::/0", "::/0")]
+    [InlineData("2001:db8::1/32", "2001:db8::/32")]
+    [InlineData("::ffff:192.168.0.1/96", "::ffff:0:0/96")]
+    public void TryParseSubnet_Valid(string text, string expected)
+    {
+        Assert.True(IPAddressHelper.TryParseSubnet(text, out var network));
+        Assert.Equal(IPNetwork2.Parse(expected), network);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("10.0.0.0")]
+    [InlineData("10.0.0.0/")]
+    [InlineData("10.0.0.0/33")]
+    [InlineData("10.0.0.0/+24")]
+    [InlineData("10.0.0.0/024")]
+    [InlineData("10.0.0.0/255.0.255.0")]
+    [InlineData("10.0.0.0/24/24")]
+    [InlineData("10.0.0/24")]
+    [InlineData("10.0.0.256/24")]
+    [InlineData("2001:db8::/129")]
+    [InlineData("2001:db8::/255.255.255.0")]
+    [InlineData("fe80::1%3/64")]
+    [InlineData("server/24")]
+    public void TryParseSubnet_Invalid(string text)
+    {
+        Assert.False(IPAddressHelper.TryParseSubnet(text, out var network));
+        Assert.Null(network);
+    }
 }

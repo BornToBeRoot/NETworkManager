@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Globalization;
 using System.Net;
-using System.Net.Sockets;
 using System.Windows.Data;
 using NETworkManager.Models.Network;
 using NETworkManager.Utilities;
@@ -23,20 +22,8 @@ public sealed class ValidateSubnetCalculatorSubnettingConverter : IMultiValueCon
         if (string.IsNullOrEmpty(subnet) || string.IsNullOrEmpty(newSubnetmaskOrCidr))
             return false;
 
-        // Get the cidr to compare...
-        var subnetData = subnet.Split('/');
-
-        var ipAddress = IPAddress.Parse(subnetData[0]);
-        var subnetmaskOrCidr = subnetData[1];
-
-        var cidr = ipAddress.AddressFamily switch
-        {
-            AddressFamily.InterNetwork when subnetmaskOrCidr.Length < 3 => int.Parse(
-                subnetmaskOrCidr),
-            AddressFamily.InterNetwork => Subnetmask.ConvertSubnetmaskToCidr(
-                IPAddress.Parse(subnetmaskOrCidr)),
-            _ => int.Parse(subnetmaskOrCidr)
-        };
+        if (!IPAddressHelper.TryParseSubnet(subnet, out var network))
+            return false;
 
         // Support subnetmask like 255.255.255.0
         int newCidr = RegexHelper.SubnetmaskRegex().IsMatch(newSubnetmaskOrCidr)
@@ -44,7 +31,7 @@ public sealed class ValidateSubnetCalculatorSubnettingConverter : IMultiValueCon
             : System.Convert.ToByte(newSubnetmaskOrCidr.TrimStart('/'));
 
         // Compare
-        return newCidr > cidr;
+        return newCidr > network.Cidr;
     }
 
     public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture)

@@ -228,14 +228,15 @@ public class SubnetCalculatorSubnettingViewModel : ViewModelBase
 
     private async Task Calculate()
     {
+        if (!IPAddressHelper.TryParseSubnet(Subnet, out var ipNetwork))
+            return;
+
         IsRunning = true;
 
         Results.Clear();
 
         var subnet = Subnet.Trim();
         var newSubnetmaskOrCidr = NewSubnetmask.Trim();
-
-        var ipNetwork = IPNetwork2.Parse(Subnet.Trim());
 
         // Subnet mask (e.g. 255.255.255.0) or CIDR (e.g. /24)
         var newCidr = Subnetmask.ConvertSubnetmaskOrCidrToCidr(newSubnetmaskOrCidr);

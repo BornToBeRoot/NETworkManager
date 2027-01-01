@@ -116,11 +116,14 @@ public class SubnetCalculatorCalculatorViewModel : ViewModelBase
 
     private void Calculate()
     {
+        if (!IPAddressHelper.TryParseSubnet(Subnet, out var network))
+            return;
+
         IsRunning = true;
 
         var subnet = Subnet.Trim();
 
-        Result = new IPNetworkInfo(IPNetwork2.Parse(subnet));
+        Result = new IPNetworkInfo(network);
 
         IsResultVisible = true;
 
