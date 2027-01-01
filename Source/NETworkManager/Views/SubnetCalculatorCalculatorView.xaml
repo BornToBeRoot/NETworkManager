@@ -7,17 +7,17 @@
              xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
              xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
              xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+             xmlns:views="clr-namespace:NETworkManager.Views"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
              xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:SubnetCalculatorCalculatorViewModel}">
     <UserControl.Resources>
-        <converters:BigIntegerToStringConverter x:Key="BigIntegerToStringConverter" />
         <converters:BooleanReverseToVisibilityCollapsedConverter x:Key="BooleanReverseToVisibilityCollapsedConverter" />
         <converters:BooleanToVisibilityCollapsedConverter x:Key="BooleanToVisibilityCollapsedConverter" />
-        <converters:IPAddressToStringConverter x:Key="IPAddressToStringConverter" />
     </UserControl.Resources>
     <Grid>
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
@@ -81,66 +81,10 @@
                 </Button.Style>
             </Button>
         </Grid>
-
-        <StackPanel Grid.Row="2"
-                    Visibility="{Binding IsResultVisible, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}">
-            <TextBlock Style="{StaticResource HeaderTextBlock}" Text="{x:Static localization:Strings.Result}" />
-            <ScrollViewer>
-                <Grid>
-                    <Grid.Resources>
-                        <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource DefaultTextBlock}" />
-                        <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource TextBlockAsTextBox}">
-                            <Setter Property="ContextMenu" Value="{StaticResource CopyContextMenu}" />
-                        </Style>
-                    </Grid.Resources>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="1*" />
-                        <ColumnDefinition Width="10" />
-                        <ColumnDefinition Width="2*" />
-                    </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <GridSplitter Grid.Column="1" Grid.RowSpan="14"
-                                  Style="{StaticResource VerticalGridSplitter}"
-                                  Background="Transparent" />
-                    <TextBlock Grid.Column="0" Grid.Row="0" Text="{x:Static localization:Strings.NetworkAddress}" />
-                    <TextBox Grid.Column="2" Grid.Row="0"
-                             Text="{Binding Result.Network, Converter={StaticResource IPAddressToStringConverter}}" FontFamily="{StaticResource Fonts.Family.Mono}" />
-                    <TextBlock Grid.Column="0" Grid.Row="1" Text="{x:Static localization:Strings.Broadcast}" />
-                    <TextBox Grid.Column="2" Grid.Row="1"
-                             Text="{Binding Result.Broadcast, Converter={StaticResource IPAddressToStringConverter}}" FontFamily="{StaticResource Fonts.Family.Mono}" />
-                    <TextBlock Grid.Column="0" Grid.Row="2" Text="{x:Static localization:Strings.IPAddresses}" />
-                    <TextBox Grid.Column="2" Grid.Row="2"
-                             Text="{Binding Result.Total, Converter={StaticResource BigIntegerToStringConverter}}" />
-                    <TextBlock Grid.Column="0" Grid.Row="3" Text="{x:Static localization:Strings.SubnetMask}" />
-                    <TextBox Grid.Column="2" Grid.Row="3"
-                             Text="{Binding Result.Netmask, Converter={StaticResource IPAddressToStringConverter}}" FontFamily="{StaticResource Fonts.Family.Mono}" />
-                    <TextBlock Grid.Column="0" Grid.Row="4" Text="{x:Static localization:Strings.CIDR}" />
-                    <TextBox Grid.Column="2" Grid.Row="4" Text="{Binding Result.Cidr, StringFormat='/{0}'}" FontFamily="{StaticResource Fonts.Family.Mono}" />
-                    <TextBlock Grid.Column="0" Grid.Row="5" Text="{x:Static localization:Strings.FirstUsableIPAddress}" />
-                    <TextBox Grid.Column="2" Grid.Row="5"
-                             Text="{Binding Result.FirstUsable, Converter={StaticResource IPAddressToStringConverter}}" FontFamily="{StaticResource Fonts.Family.Mono}" />
-                    <TextBlock Grid.Column="0" Grid.Row="6" Text="{x:Static localization:Strings.LastUsableIPAddress}" />
-                    <TextBox Grid.Column="2" Grid.Row="6"
-                             Text="{Binding Result.LastUsable, Converter={StaticResource IPAddressToStringConverter}}" FontFamily="{StaticResource Fonts.Family.Mono}" />
-                    <TextBlock Grid.Column="0" Grid.Row="7" Text="{x:Static localization:Strings.Hosts}" />
-                    <TextBox Grid.Column="2" Grid.Row="7"
-                             Text="{Binding Result.Usable, Converter={StaticResource BigIntegerToStringConverter}}" />
-                </Grid>
-            </ScrollViewer>
-        </StackPanel>
-        <TextBlock Grid.Row="2" Foreground="{DynamicResource MahApps.Brushes.Gray3}"
-                   Text="{x:Static localization:Strings.EnterASubnetToCalculateItDots}"
-                   Visibility="{Binding IsResultVisible, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}"
-                   Style="{StaticResource HeaderTextBlock}" VerticalAlignment="Center" HorizontalAlignment="Center"
-                   TextWrapping="Wrap" TextAlignment="Center" Margin="10,0" />
+        <TextBlock Grid.Row="2" Style="{StaticResource HeaderTextBlock}" Text="{x:Static localization:Strings.Result}" />
+        <views:SubnetCalculatorResultView Grid.Row="3"
+                                          Visibility="{Binding IsResultVisible, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
+        <icons:EmptyStateMessage Grid.Row="3" Icon="Calculator" Text="{x:Static localization:Strings.EnterASubnetToCalculateItDots}"
+                                 Visibility="{Binding IsResultVisible, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}" />
     </Grid>
 </UserControl>

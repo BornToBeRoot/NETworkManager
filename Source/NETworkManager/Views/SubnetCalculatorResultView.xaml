@@ -1,0 +1,72 @@
+<UserControl x:Class="NETworkManager.Views.SubnetCalculatorResultView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
+             xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
+             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
+             mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:SubnetCalculatorCalculatorViewModel}">
+    <!-- Calculated subnet (Result of the view model) of the Calculator and Supernetting -->
+    <UserControl.Resources>
+        <converters:IPAddressToStringConverter x:Key="IPAddressToStringConverter" />
+    </UserControl.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Border Style="{StaticResource CardBorder}" Padding="14,12" VerticalAlignment="Top">
+            <StackPanel Grid.IsSharedSizeScope="True">
+                <HeaderedContentControl Header="{x:Static localization:Strings.NetworkAddress}" Style="{StaticResource ListDataGridDetailsRow}">
+                    <TextBox Text="{Binding Result.Network, Converter={StaticResource IPAddressToStringConverter}, Mode=OneWay}"
+                             Style="{StaticResource ListDataGridDetailsValueTextBox}" FontFamily="{StaticResource Fonts.Family.Mono}" />
+                </HeaderedContentControl>
+                <HeaderedContentControl Header="{x:Static localization:Strings.Broadcast}" Style="{StaticResource ListDataGridDetailsRow}">
+                    <TextBox Text="{Binding Result.Broadcast, Converter={StaticResource IPAddressToStringConverter}, Mode=OneWay}"
+                             Style="{StaticResource ListDataGridDetailsValueTextBox}" FontFamily="{StaticResource Fonts.Family.Mono}" />
+                </HeaderedContentControl>
+                <HeaderedContentControl Header="{x:Static localization:Strings.IPAddresses}" Style="{StaticResource ListDataGridDetailsRow}">
+                    <!-- Grouped digits, copied without them -->
+                    <TextBox Text="{Binding Result.Total, StringFormat={}{0:N0}, Mode=OneWay}"
+                             Style="{StaticResource ListDataGridDetailsValueTextBox}">
+                        <TextBox.ContextMenu>
+                            <ContextMenu Style="{StaticResource DefaultContextMenu}" MinWidth="150">
+                                <MenuItem Header="{x:Static localization:Strings.Copy}"
+                                          Command="{Binding CopyDataToClipboardCommand}"
+                                          CommandParameter="{Binding Result.Total}"
+                                          Style="{StaticResource CopyMenuItem}" />
+                            </ContextMenu>
+                        </TextBox.ContextMenu>
+                    </TextBox>
+                </HeaderedContentControl>
+                <HeaderedContentControl Header="{x:Static localization:Strings.SubnetMask}" Style="{StaticResource ListDataGridDetailsRow}">
+                    <TextBox Text="{Binding Result.Netmask, Converter={StaticResource IPAddressToStringConverter}, Mode=OneWay}"
+                             Style="{StaticResource ListDataGridDetailsValueTextBox}" FontFamily="{StaticResource Fonts.Family.Mono}" />
+                </HeaderedContentControl>
+                <HeaderedContentControl Header="{x:Static localization:Strings.CIDR}" Style="{StaticResource ListDataGridDetailsRow}">
+                    <TextBox Text="{Binding Result.Cidr, StringFormat='/{0}', Mode=OneWay}"
+                             Style="{StaticResource ListDataGridDetailsValueTextBox}" FontFamily="{StaticResource Fonts.Family.Mono}" />
+                </HeaderedContentControl>
+                <HeaderedContentControl Header="{x:Static localization:Strings.FirstUsableIPAddress}" Style="{StaticResource ListDataGridDetailsRow}">
+                    <TextBox Text="{Binding Result.FirstUsable, Converter={StaticResource IPAddressToStringConverter}, Mode=OneWay}"
+                             Style="{StaticResource ListDataGridDetailsValueTextBox}" FontFamily="{StaticResource Fonts.Family.Mono}" />
+                </HeaderedContentControl>
+                <HeaderedContentControl Header="{x:Static localization:Strings.LastUsableIPAddress}" Style="{StaticResource ListDataGridDetailsRow}">
+                    <TextBox Text="{Binding Result.LastUsable, Converter={StaticResource IPAddressToStringConverter}, Mode=OneWay}"
+                             Style="{StaticResource ListDataGridDetailsValueTextBox}" FontFamily="{StaticResource Fonts.Family.Mono}" />
+                </HeaderedContentControl>
+                <HeaderedContentControl Header="{x:Static localization:Strings.Hosts}" Style="{StaticResource ListDataGridDetailsRow}">
+                    <!-- Grouped digits, copied without them -->
+                    <TextBox Text="{Binding Result.Usable, StringFormat={}{0:N0}, Mode=OneWay}"
+                             Style="{StaticResource ListDataGridDetailsValueTextBox}">
+                        <TextBox.ContextMenu>
+                            <ContextMenu Style="{StaticResource DefaultContextMenu}" MinWidth="150">
+                                <MenuItem Header="{x:Static localization:Strings.Copy}"
+                                          Command="{Binding CopyDataToClipboardCommand}"
+                                          CommandParameter="{Binding Result.Usable}"
+                                          Style="{StaticResource CopyMenuItem}" />
+                            </ContextMenu>
+                        </TextBox.ContextMenu>
+                    </TextBox>
+                </HeaderedContentControl>
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+</UserControl>
