@@ -27,7 +27,7 @@ Release date: **xx.xx.2026**
 
 **Subnet Calculator**
 
-- **Wide Subnet** is now named **Supernetting**. The input history is kept, the names in the settings changed from `SubnetCalculator_WideSubnet_*` to `SubnetCalculator_Supernetting_*`.
+- **Wide Subnet** is now named **Supernetting**. The input history is kept, the names in the settings changed from `SubnetCalculator_WideSubnet_*` to `SubnetCalculator_Supernetting_*`. [#3849](https://github.com/BornToBeRoot/NETworkManager/pull/3849)
 
 **Terminal** (previously **PowerShell**)
 
@@ -119,9 +119,9 @@ Release date: **xx.xx.2026**
 
 **Subnet Calculator**
 
-- Several calculations can be open in tabs. Select the mode (**Calculator**, **Subnetting** or **Supernetting**) next to the input. The run command opens a new tab and shows the mode that follows from the input. See [Subnet Calculator](../application/subnet-calculator.md).
-- New design of the results, with the number of subnets in **Subnetting** and **Export...** in the actions menu (⋮), now also in **Calculator** and **Supernetting**. **Copy** works for several subnets.
-- **Supernetting** supports IPv6, also in the run command. See [Supernetting](../application/subnet-calculator.md#supernetting).
+- Several calculations can be open in tabs. Select the mode (**Calculator**, **Subnetting** or **Supernetting**) next to the input. The run command opens a new tab and shows the mode that follows from the input. See [Subnet Calculator](../application/subnet-calculator.md). [#3849](https://github.com/BornToBeRoot/NETworkManager/pull/3849)
+- New design of the results, with the number of subnets in **Subnetting** and **Export...** in the actions menu (⋮), now also in **Calculator** and **Supernetting**. **Copy** works for several subnets. [#3849](https://github.com/BornToBeRoot/NETworkManager/pull/3849)
+- **Supernetting** supports IPv6, also in the run command. See [Supernetting](../application/subnet-calculator.md#supernetting). [#3849](https://github.com/BornToBeRoot/NETworkManager/pull/3849)
 
 **Terminal** (previously **PowerShell**)
 
@@ -144,7 +144,7 @@ Release date: **xx.xx.2026**
 - Closing a dragged-out tab window with an open dialog no longer blocks buttons in the main window (e.g. **Scan**). [#3819](https://github.com/BornToBeRoot/NETworkManager/pull/3819)
 - Dialogs always focus the first input when opened (e.g. **Connect as...** of Remote Desktop, or PuTTY with a serial line), with the cursor after a pre-filled host. [#3820](https://github.com/BornToBeRoot/NETworkManager/pull/3820)
 - Dialogs and the run command are no longer hidden behind an embedded window (e.g. Remote Desktop, PuTTY) when the tool is switched or a session is opened while they are open. [#3839](https://github.com/BornToBeRoot/NETworkManager/pull/3839)
-- **Copy** in the context menu of a value (e.g. Subnet Calculator, IP Geolocation or the details in a list) works without selecting it first.
+- **Copy** in the context menu of a value (e.g. Subnet Calculator, IP Geolocation or the details in a list) works without selecting it first. [#3849](https://github.com/BornToBeRoot/NETworkManager/pull/3849)
 - The profile panel expands to the width it was last resized to, also after it was collapsed by dragging the splitter.
 
 **Setup**
@@ -258,7 +258,7 @@ Release date: **xx.xx.2026**
 - **Wake on LAN** uses the broadcast address of the network of the host. Before, the magic packet could be sent to another network. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
 - The MAC address `00:00:00:00:00:00` (e.g. of Samba servers) is no longer shown. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
 - Usernames with a space (e.g. `John Doe`) can be used for the Windows credentials. [#3839](https://github.com/BornToBeRoot/NETworkManager/pull/3839)
-- Leading zeros in an IP range or subnet are decimal (e.g. `010.0.0.0/24` is `10.0.0.0/24`). Before, another network was scanned, or the application crashed for `08` and `09`.
+- Leading zeros in an IP range or subnet are decimal (e.g. `010.0.0.0/24` is `10.0.0.0/24`). Before, another network was scanned, or the application crashed for `08` and `09`. [#3849](https://github.com/BornToBeRoot/NETworkManager/pull/3849)
 
 **LLDP / CDP Capture**
 
@@ -272,13 +272,13 @@ Release date: **xx.xx.2026**
 - Invalid ports (e.g. `80 81`, in port profiles also `1-2-3`) are no longer accepted. Before, other ports were scanned. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
 - A space in a host (e.g. `server1 server2`) is shown as invalid. Before, it was removed and another host was scanned. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
 - The saved ports of a host are also restored if it is selected from the history with `Up` / `Down` or the mouse wheel. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
-- Leading zeros in an IP range or subnet are decimal (e.g. `010.0.0.0/24` is `10.0.0.0/24`). Before, another network was scanned, or the application crashed for `08` and `09`.
+- Leading zeros in an IP range or subnet are decimal (e.g. `010.0.0.0/24` is `10.0.0.0/24`). Before, another network was scanned, or the application crashed for `08` and `09`. [#3849](https://github.com/BornToBeRoot/NETworkManager/pull/3849)
 
 **Ping Monitor**
 
 - A space in a host (e.g. `server1 server2`) is shown as invalid. Before, it was removed and another host was pinged. [#3825](https://github.com/BornToBeRoot/NETworkManager/pull/3825)
 - The saved protocol and port of a host are also restored if it is selected from the history with `Up` / `Down` or the mouse wheel. [#3833](https://github.com/BornToBeRoot/NETworkManager/pull/3833)
-- Leading zeros in an IP range or subnet are decimal (e.g. `010.0.0.0/24` is `10.0.0.0/24`). Before, another network was pinged, or the application crashed for `08` and `09`.
+- Leading zeros in an IP range or subnet are decimal (e.g. `010.0.0.0/24` is `10.0.0.0/24`). Before, another network was pinged, or the application crashed for `08` and `09`. [#3849](https://github.com/BornToBeRoot/NETworkManager/pull/3849)
 
 **Traceroute**
 
@@ -292,16 +292,16 @@ Release date: **xx.xx.2026**
 
 **Subnet Calculator**
 
-- Leading zeros in a subnet are decimal (e.g. `010.0.0.0/24` is `10.0.0.0/24`), also in the run command. Before, another subnet was calculated, or the application crashed for `08` and `09`.
-- `0.0.0.0/0` can be calculated.
-- **Subnetting** no longer freezes the application: many subnets are added at once, and more than `262,144` are refused. The previous result is kept until the new one is ready.
-- Addresses are sorted by value, also IPv6 and above `128.0.0.0`.
-- The result can be scrolled in a small window.
-- **Subnetting** shows why a new subnet mask is invalid. Before, the button was disabled, or a subnet mask was used for IPv6.
+- Leading zeros in a subnet are decimal (e.g. `010.0.0.0/24` is `10.0.0.0/24`), also in the run command. Before, another subnet was calculated, or the application crashed for `08` and `09`. [#3849](https://github.com/BornToBeRoot/NETworkManager/pull/3849)
+- `0.0.0.0/0` can be calculated. [#3849](https://github.com/BornToBeRoot/NETworkManager/pull/3849)
+- **Subnetting** no longer freezes the application: many subnets are added at once, and more than `262,144` are refused. The previous result is kept until the new one is ready. [#3849](https://github.com/BornToBeRoot/NETworkManager/pull/3849)
+- Addresses are sorted by value, also IPv6 and above `128.0.0.0`. [#3849](https://github.com/BornToBeRoot/NETworkManager/pull/3849)
+- The result can be scrolled in a small window. [#3849](https://github.com/BornToBeRoot/NETworkManager/pull/3849)
+- **Subnetting** shows why a new subnet mask is invalid. Before, the button was disabled, or a subnet mask was used for IPv6. [#3849](https://github.com/BornToBeRoot/NETworkManager/pull/3849)
 
 **Bit Calculator**
 
-- The result can be scrolled in a small window.
+- The result can be scrolled in a small window. [#3849](https://github.com/BornToBeRoot/NETworkManager/pull/3849)
 
 **Remote Desktop**
 
