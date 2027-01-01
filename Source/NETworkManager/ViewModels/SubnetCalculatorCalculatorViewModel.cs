@@ -32,19 +32,6 @@ public class SubnetCalculatorCalculatorViewModel : SubnetCalculatorViewModelBase
 
     private static readonly ILog Log = LogManager.GetLogger(typeof(SubnetCalculatorCalculatorViewModel));
 
-    public string Subnet
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-            field = value;
-            OnPropertyChanged();
-        }
-    }
-
     public ICollectionView SubnetHistoryView { get; }
 
     public IPNetworkInfo Result

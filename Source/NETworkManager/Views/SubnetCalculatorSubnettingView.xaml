@@ -59,7 +59,7 @@
                           mah:TextBoxHelper.Watermark="{x:Static localization:StaticStrings.ExampleIPv4IPv6Subnet}" FontFamily="{StaticResource Fonts.Family.Mono}"
                           Style="{StaticResource HistoryComboBox}">
                     <ComboBox.Text>
-                        <Binding Path="Subnet" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                        <Binding Path="Subnet" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" NotifyOnValidationError="True">
                             <Binding.ValidationRules>
                                 <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
                                 <validators:IPv4IPv6SubnetValidator ValidatesOnTargetUpdated="True" />

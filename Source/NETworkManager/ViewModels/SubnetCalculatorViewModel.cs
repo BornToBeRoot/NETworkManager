@@ -46,10 +46,10 @@ public class SubnetCalculatorViewModel : ViewModelBase
                 SettingsManager.Current.SubnetCalculator_Mode = value;
 
                 // Keep the subnet, e.g. to split the calculated one
-                var subnet = GetSubnet(field);
+                var previous = GetViewModel(field);
 
-                if (!string.IsNullOrEmpty(subnet))
-                    SetSubnet(value, subnet);
+                if (!previous.HasInputError && !string.IsNullOrEmpty(previous.Subnet))
+                    GetViewModel(value).ReplaceSubnet(previous.Subnet);
             }
 
             field = value;
@@ -102,7 +102,7 @@ public class SubnetCalculatorViewModel : ViewModelBase
                 Mode = SubnetCalculatorMode.Calculator;
             }
 
-            SetSubnet(Mode, request.Target);
+            GetViewModel(Mode).Subnet = request.Target;
 
             _startCalculation = request.Start;
         }
@@ -145,30 +145,14 @@ public class SubnetCalculatorViewModel : ViewModelBase
         }
     }
 
-    private string GetSubnet(SubnetCalculatorMode mode)
+    private SubnetCalculatorViewModelBase GetViewModel(SubnetCalculatorMode mode)
     {
         return mode switch
         {
-            SubnetCalculatorMode.Subnetting => Subnetting.Subnet,
-            SubnetCalculatorMode.Supernetting => Supernetting.Subnet1,
-            _ => Calculator.Subnet
+            SubnetCalculatorMode.Subnetting => Subnetting,
+            SubnetCalculatorMode.Supernetting => Supernetting,
+            _ => Calculator
         };
-    }
-
-    private void SetSubnet(SubnetCalculatorMode mode, string subnet)
-    {
-        switch (mode)
-        {
-            case SubnetCalculatorMode.Subnetting:
-                Subnetting.Subnet = subnet;
-                break;
-            case SubnetCalculatorMode.Supernetting:
-                Supernetting.Subnet1 = subnet;
-                break;
-            default:
-                Calculator.Subnet = subnet;
-                break;
-        }
     }
 
     /// <summary>
@@ -176,14 +160,7 @@ public class SubnetCalculatorViewModel : ViewModelBase
     /// </summary>
     private void UpdateTabHeader()
     {
-        SubnetCalculatorViewModelBase viewModel = Mode switch
-        {
-            SubnetCalculatorMode.Subnetting => Subnetting,
-            SubnetCalculatorMode.Supernetting => Supernetting,
-            _ => Calculator
-        };
-
-        DragablzTabItem.SetTabHeader(_tabId, viewModel.TabHeader ?? Strings.NewTab);
+        DragablzTabItem.SetTabHeader(_tabId, GetViewModel(Mode).TabHeader ?? Strings.NewTab);
     }
 
     public void OnClose()

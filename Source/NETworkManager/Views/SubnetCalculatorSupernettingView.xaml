@@ -56,7 +56,7 @@
                           Style="{StaticResource HistoryComboBox}"
                           Height="{Binding ElementName=ComboBoxSubnet2, Path=ActualHeight}">
                     <ComboBox.Text>
-                        <Binding Path="Subnet1" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                        <Binding Path="Subnet" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" NotifyOnValidationError="True">
                             <Binding.ValidationRules>
                                 <validators:EmptyValidator ValidatesOnTargetUpdated="True" />
                                 <validators:IPv4IPv6SubnetValidator ValidatesOnTargetUpdated="True" />

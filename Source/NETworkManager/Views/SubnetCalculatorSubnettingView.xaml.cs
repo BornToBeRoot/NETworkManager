@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Net;
 using System.Windows.Controls;
 using System.Windows.Data;
+using NETworkManager.Controls;
 using NETworkManager.Models.Network;
 using NETworkManager.Utilities;
 using NETworkManager.ViewModels;
@@ -15,6 +16,9 @@ public partial class SubnetCalculatorSubnettingView
     public SubnetCalculatorSubnettingView()
     {
         InitializeComponent();
+
+        // Invalid subnet: it is not kept when the mode is changed
+        InputErrorTracker.Track(this);
     }
 
     private void DataGrid_OnSorting(object sender, DataGridSortingEventArgs e)

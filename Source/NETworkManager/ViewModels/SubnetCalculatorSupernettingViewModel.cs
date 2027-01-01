@@ -36,19 +36,6 @@ public class SubnetCalculatorSupernettingViewModel : SubnetCalculatorViewModelBa
 
     private static readonly ILog Log = LogManager.GetLogger(typeof(SubnetCalculatorSupernettingViewModel));
 
-    public string Subnet1
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-            field = value;
-            OnPropertyChanged();
-        }
-    }
-
     public ICollectionView Subnet1HistoryView { get; }
 
     public string Subnet2
@@ -192,7 +179,7 @@ public class SubnetCalculatorSupernettingViewModel : SubnetCalculatorViewModelBa
     {
         IsStatusMessageDisplayed = false;
 
-        if (!IPAddressHelper.TryParseSubnet(Subnet1, out var ipNetwork1) ||
+        if (!IPAddressHelper.TryParseSubnet(Subnet, out var ipNetwork1) ||
             !IPAddressHelper.TryParseSubnet(Subnet2, out var ipNetwork2))
             return;
 
@@ -207,7 +194,7 @@ public class SubnetCalculatorSupernettingViewModel : SubnetCalculatorViewModelBa
 
         IsRunning = true;
 
-        var subnet1 = Subnet1.Trim();
+        var subnet1 = Subnet.Trim();
         var subnet2 = Subnet2.Trim();
 
         Result = new IPNetworkInfo(IPNetwork2.WideSubnet([ipNetwork1, ipNetwork2]));

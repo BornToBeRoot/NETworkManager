@@ -40,19 +40,6 @@ public class SubnetCalculatorSubnettingViewModel : SubnetCalculatorViewModelBase
     #region Variables
     private static readonly ILog Log = LogManager.GetLogger(typeof(SubnetCalculatorSubnettingViewModel));
 
-    public string Subnet
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-            field = value;
-            OnPropertyChanged();
-        }
-    }
-
     public ICollectionView SubnetHistoryView { get; }
 
     public string NewSubnetmask
