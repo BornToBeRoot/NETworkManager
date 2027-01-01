@@ -240,8 +240,6 @@
                                     SortMemberPath="Broadcast"
                                     MinWidth="150" />
                 <DataGridTextColumn Header="{x:Static localization:Strings.IPAddresses}"
-                                    HeaderStyle="{StaticResource ListDataGridNumberColumnHeader}"
-                                    ElementStyle="{StaticResource ListDataGridNumberTextBlock}"
                                     Binding="{Binding (network:IPNetworkInfo.Total), StringFormat={}{0:N0}}"
                                     ClipboardContentBinding="{Binding (network:IPNetworkInfo.Total), Converter={StaticResource BigIntegerToStringConverter}}"
                                     SortMemberPath="Total"
@@ -263,8 +261,6 @@
                                     SortMemberPath="LastUsable"
                                     MinWidth="150" />
                 <DataGridTextColumn Header="{x:Static localization:Strings.Hosts}"
-                                    HeaderStyle="{StaticResource ListDataGridNumberColumnHeader}"
-                                    ElementStyle="{StaticResource ListDataGridNumberTextBlock}"
                                     Binding="{Binding (network:IPNetworkInfo.Usable), StringFormat={}{0:N0}}"
                                     ClipboardContentBinding="{Binding (network:IPNetworkInfo.Usable), Converter={StaticResource BigIntegerToStringConverter}}"
                                     SortMemberPath="Usable"
