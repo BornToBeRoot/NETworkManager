@@ -1078,9 +1078,6 @@
   <data name="TheFollowingParametersCanNotBeProcesses" xml:space="preserve">
     <value>Не вдалося обробити такі параметри:</value>
   </data>
-  <data name="TheProcessCanTakeUpSomeTimeAndResources" xml:space="preserve">
-    <value>Цей процес може зайняти певний час і ресурси (CPU / RAM).</value>
-  </data>
   <data name="TimeoutOnSNMPQuery" xml:space="preserve">
     <value>Час очікування запиту SNMP минув. Можливо, хост недоступний або community / пароль неправильні.</value>
   </data>
@@ -1705,12 +1702,6 @@
   </data>
   <data name="Design" xml:space="preserve">
     <value>Оформлення</value>
-  </data>
-  <data name="EnterSubnetsToCreateAWideSubnet" xml:space="preserve">
-    <value>Введіть підмережі, щоб створити широку підмережу...</value>
-  </data>
-  <data name="WideSubnet" xml:space="preserve">
-    <value>Широка підмережа</value>
   </data>
   <data name="AddIPv4AddressDots" xml:space="preserve">
     <value>Додати IPv4-адресу...</value>
@@ -2617,9 +2608,6 @@ URL: https://api.github.com/</value>
   </data>
   <data name="Library_Octokit_Description" xml:space="preserve">
     <value>Клієнтська бібліотека GitHub API для .NET</value>
-  </data>
-  <data name="Library_PSDicoveryProtocol_Description" xml:space="preserve">
-    <value>Захоплення та аналіз пакетів CDP і LLDP на локальних або віддалених комп'ютерах</value>
   </data>
   <data name="Library_SharpSNMP_Description" xml:space="preserve">
     <value>Sharp SNMP Library - SNMP з відкритим кодом для .NET і Mono</value>
@@ -5979,5 +5967,40 @@ URL: http://ip-api.com/</value>
   </data>
   <data name="NoMissingConsolesFound" xml:space="preserve">
     <value>Усі встановлені консолі вже є у списку.</value>
+  </data>
+  <data name="SubnettingManySubnetsMessage" xml:space="preserve">
+    <value>Буде створено підмереж: {0}. Це може тривати деякий час і потребує багато пам'яті.
+
+Створити їх?</value>
+  </data>
+  <data name="SubnettingTooManySubnetsMessage" xml:space="preserve">
+    <value>Неможливо створити стільки підмереж за один раз: {0} (максимум: {1}). Введіть CIDR, ближчий до CIDR підмережі.</value>
+  </data>
+  <data name="EnterSubnetsToCreateASupernetDots" xml:space="preserve">
+    <value>Введіть підмережі, щоб створити супермережу...</value>
+  </data>
+  <data name="Supernetting" xml:space="preserve">
+    <value>Об'єднання в супермережу</value>
+  </data>
+  <data name="XSubnets" xml:space="preserve">
+    <value>Підмереж: {0}</value>
+  </data>
+  <data name="SubnetsMustBeBothIPv4OrBothIPv6" xml:space="preserve">
+    <value>Обидві підмережі мають бути IPv4 або обидві мають бути IPv6.</value>
+  </data>
+  <data name="AddATabToCalculateSplitOrCombineSubnets" xml:space="preserve">
+    <value>Додайте вкладку, щоб обчислити, розділити або об'єднати підмережі...</value>
+  </data>
+  <data name="NoConnectedWiredNetworkAdapterFound" xml:space="preserve">
+    <value>Не знайдено підключеного дротового мережевого адаптера!</value>
+  </data>
+  <data name="PacketMonitorInUseMessage" xml:space="preserve">
+    <value>Packet Monitor у Windows (pktmon) уже використовується. Зупиніть його командою "pktmon stop", видаліть його фільтри командою "pktmon filter remove" і спробуйте ще раз.</value>
+  </data>
+  <data name="LastCaptureAtX" xml:space="preserve">
+    <value>Останнє захоплення: {0}</value>
+  </data>
+  <data name="XNeighbors" xml:space="preserve">
+    <value>Сусідів: {0}</value>
   </data>
 </root>
