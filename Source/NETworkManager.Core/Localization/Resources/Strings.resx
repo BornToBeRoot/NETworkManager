@@ -5991,4 +5991,7 @@ Do you want to create them?</value>
   <data name="SubnetsMustBeBothIPv4OrBothIPv6" xml:space="preserve">
     <value>Both subnets must be IPv4 or both must be IPv6.</value>
   </data>
+  <data name="AddATabToCalculateSplitOrCombineSubnets" xml:space="preserve">
+    <value>Add a tab to calculate, split or combine subnets...</value>
+  </data>
 </root>

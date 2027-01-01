@@ -3,19 +3,113 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:views="clr-namespace:NETworkManager.Views"
-             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
+             xmlns:dragablz="clr-namespace:Dragablz;assembly=Dragablz"
+             xmlns:dockablz="clr-namespace:Dragablz.Dockablz;assembly=Dragablz"
+             xmlns:icons="clr-namespace:NETworkManager.Controls;assembly=NETworkManager.UI"
+             xmlns:converters="clr-namespace:NETworkManager.Converters;assembly=NETworkManager.UI"
              xmlns:viewModels="clr-namespace:NETworkManager.ViewModels"
+             xmlns:localization="clr-namespace:NETworkManager.Localization.Resources;assembly=NETworkManager.Core"
+             xmlns:settings="clr-namespace:NETworkManager.Settings;assembly=NETworkManager.Core"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance viewModels:SubnetCalculatorHostViewModel}">
-    <TabControl Style="{StaticResource ResourceKey=DefaultTabControl}">
-        <TabItem x:Name="TabItemCalculator" Header="{x:Static Member=localization:Strings.Calculator}">
-            <views:SubnetCalculatorCalculatorView x:Name="CalculatorView" Margin="10" />
-        </TabItem>
-        <TabItem x:Name="TabItemSubnetting" Header="{x:Static Member=localization:Strings.Subnetting}">
-            <views:SubnetCalculatorSubnettingView x:Name="SubnettingView" Margin="10" />
-        </TabItem>
-        <TabItem x:Name="TabItemSupernetting" Header="{x:Static Member=localization:Strings.Supernetting}">
-            <views:SubnetCalculatorSupernettingView x:Name="SupernettingView" Margin="10" />
-        </TabItem>
-    </TabControl>
+    <UserControl.Resources>
+        <converters:IntZeroToVisibilityCollapsedConverter x:Key="IntZeroToVisibilityCollapsedConverter" />
+    </UserControl.Resources>
+    <UserControl.InputBindings>
+        <KeyBinding Key="T" Modifiers="Ctrl" Command="{Binding AddTabCommand}" />
+    </UserControl.InputBindings>
+    <Grid>
+        <dockablz:Layout Grid.Column="0" Grid.Row="0"
+                         Partition="{Binding InterTabPartition}">
+            <dockablz:Layout.BranchTemplate>
+                <DataTemplate>
+                    <dragablz:TabablzControl DataContext="{Binding}" ClosingItemCallback="{Binding CloseItemCommand}">
+                        <dragablz:TabablzControl.InterTabController>
+                            <dragablz:InterTabController DataContext="{Binding}"
+                                                         InterTabClient="{Binding InterTabClient}"
+                                                         Partition="{Binding InterTabPartition}" />
+                        </dragablz:TabablzControl.InterTabController>
+                    </dragablz:TabablzControl>
+                </DataTemplate>
+            </dockablz:Layout.BranchTemplate>
+            <dragablz:TabablzControl ClosingItemCallback="{Binding CloseItemCommand}"
+                                     ItemsSource="{Binding TabItems}"
+                                     SelectedIndex="{Binding SelectedTabIndex}"
+                                     DisableBranchConsolidation="True">
+                <dragablz:TabablzControl.InterTabController>
+                    <dragablz:InterTabController InterTabClient="{Binding InterTabClient}"
+                                                 Partition="{Binding InterTabPartition}"
+                                                 MoveWindowWithSolitaryTabs="False" />
+                </dragablz:TabablzControl.InterTabController>
+                <dragablz:TabablzControl.HeaderSuffixContent>
+                    <Grid HorizontalAlignment="Right" Width="32" Height="36">
+                        <Button Style="{StaticResource CleanButton}" Command="{Binding AddTabCommand}"
+                                ToolTip="{x:Static localization:Strings.NewTab}">
+                            <Rectangle Width="16" Height="16">
+                                <Rectangle.OpacityMask>
+                                    <VisualBrush Stretch="Fill" Visual="{icons:Lucide Kind=Plus}" />
+                                </Rectangle.OpacityMask>
+                                <Rectangle.Style>
+                                    <Style TargetType="{x:Type Rectangle}">
+                                        <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray3}" />
+                                        <Style.Triggers>
+                                            <DataTrigger
+                                                Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsMouseOver}"
+                                                Value="True">
+                                                <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Rectangle.Style>
+                            </Rectangle>
+                        </Button>
+                    </Grid>
+                </dragablz:TabablzControl.HeaderSuffixContent>
+            </dragablz:TabablzControl>
+        </dockablz:Layout>
+        <Grid Grid.Column="0" Grid.Row="0"
+              VerticalAlignment="Center"
+              Visibility="{Binding Source={x:Static settings:ConfigurationManager.Current}, Path=SubnetCalculatorTabCount, Converter={StaticResource IntZeroToVisibilityCollapsedConverter}}">
+            <Button HorizontalAlignment="Center" Command="{Binding AddTabCommand}" Style="{StaticResource CleanButton}">
+                <Button.Content>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Rectangle Width="20" Height="20">
+                            <Rectangle.OpacityMask>
+                                <VisualBrush Stretch="Fill" Visual="{icons:Lucide Kind=Plus}" />
+                            </Rectangle.OpacityMask>
+                            <Rectangle.Style>
+                                <Style TargetType="{x:Type Rectangle}">
+                                    <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray3}" />
+                                    <Style.Triggers>
+                                        <DataTrigger
+                                            Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsMouseOver}"
+                                            Value="True">
+                                            <Setter Property="Fill" Value="{DynamicResource MahApps.Brushes.Gray5}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Rectangle.Style>
+                        </Rectangle>
+                        <TextBlock Grid.Column="1" Text="{x:Static localization:Strings.AddATabToCalculateSplitOrCombineSubnets}">
+                            <TextBlock.Style>
+                                <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource MessageTextBlock}">
+                                    <Style.Triggers>
+                                        <DataTrigger
+                                            Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}, Path=IsMouseOver}"
+                                            Value="True">
+                                            <Setter Property="Foreground"
+                                                    Value="{DynamicResource MahApps.Brushes.Gray5}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                </Button.Content>
+            </Button>
+        </Grid>
+    </Grid>
 </UserControl>

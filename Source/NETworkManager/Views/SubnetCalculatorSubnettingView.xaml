@@ -23,18 +23,21 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <TextBlock Grid.Row="0" Style="{StaticResource HeaderTextBlock}" Text="{x:Static localization:Strings.Subnet}" />
-        <Grid Grid.Row="1" Margin="0,0,0,20">
+        <Grid Grid.Row="0" Margin="0,0,0,20">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
             <Grid Grid.Row="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" SharedSizeGroup="SubnetCalculatorInput" />
+                </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
+                    <!-- Mode, see SubnetCalculatorView -->
+                    <ColumnDefinition Width="Auto" SharedSizeGroup="SubnetCalculatorMode" />
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="10" />
                     <ColumnDefinition Width="2*" />
@@ -45,10 +48,10 @@
                     <ColumnDefinition Width="10" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <TextBlock Grid.Column="0" Grid.Row="0"
+                <TextBlock Grid.Column="1" Grid.Row="0"
                            Style="{StaticResource CenterTextBlock}"
                            Text="{x:Static localization:Strings.Subnet}" />
-                <ComboBox Grid.Column="2" Grid.Row="0"
+                <ComboBox Grid.Column="3" Grid.Row="0"
                           x:Name="ComboBoxSubnet"
                           Height="{Binding ElementName=ComboBoxNewSubnetmask, Path=ActualHeight}"
                           ItemsSource="{Binding SubnetHistoryView}"
@@ -64,10 +67,10 @@
                         </Binding>
                     </ComboBox.Text>
                 </ComboBox>
-                <TextBlock Grid.Column="4" Grid.Row="0"
+                <TextBlock Grid.Column="5" Grid.Row="0"
                            Style="{StaticResource CenterTextBlock}"
                            Text="{x:Static localization:Strings.NewSubnetMask}" />
-                <ComboBox Grid.Column="6" Grid.Row="0"
+                <ComboBox Grid.Column="7" Grid.Row="0"
                           x:Name="ComboBoxNewSubnetmask"
                           ItemsSource="{Binding NewSubnetmaskHistoryView}"
                           IsReadOnly="{Binding IsRunning}"
@@ -82,7 +85,7 @@
                         </Binding>
                     </ComboBox.Text>
                 </ComboBox>
-                <Button Grid.Column="8" Grid.Row="0"
+                <Button Grid.Column="9" Grid.Row="0"
                         Command="{Binding CalculateCommand}"
                         IsDefault="True"
                         HorizontalAlignment="Right">
@@ -138,7 +141,7 @@
                                      Margin="0,10,0,0" />
         </Grid>
         <!-- Header of the result: number of subnets and actions -->
-        <icons:ResultHeaderPanel Grid.Row="2" Margin="0,0,0,10">
+        <icons:ResultHeaderPanel Grid.Row="1" Margin="0,0,0,10">
             <TextBlock icons:ResultHeaderPanel.Slot="Title"
                        Style="{StaticResource HeaderTextBlock}"
                        Text="{x:Static localization:Strings.Result}"
@@ -175,7 +178,7 @@
             </Button>
         </icons:ResultHeaderPanel>
         <icons:MultiSelectDataGrid x:Name="DataGridResults"
-                                   Grid.Row="3"
+                                   Grid.Row="2"
                                    Style="{StaticResource ListDataGrid}"
                                    CanUserSortColumns="True"
                                    VirtualizingPanel.ScrollUnit="Pixel"
@@ -267,7 +270,7 @@
                                     MinWidth="80" />
             </icons:MultiSelectDataGrid.Columns>
         </icons:MultiSelectDataGrid>
-        <icons:EmptyStateMessage Grid.Row="3" Icon="Calculator" Text="{x:Static localization:Strings.EnterSubnetAndANewSubnetmaskToCreateSubnets}"
+        <icons:EmptyStateMessage Grid.Row="2" Icon="Calculator" Text="{x:Static localization:Strings.EnterSubnetAndANewSubnetmaskToCreateSubnets}"
                                  Visibility="{Binding IsResultVisible, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}" />
     </Grid>
 </UserControl>

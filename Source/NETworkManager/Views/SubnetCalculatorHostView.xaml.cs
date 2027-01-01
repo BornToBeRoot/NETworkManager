@@ -15,23 +15,7 @@ public partial class SubnetCalculatorHostView : IApplicationRequestHandler
 
     public void Open(ApplicationRequest request)
     {
-        var subnetCalculatorRequest = request as SubnetCalculatorRequest;
-
-        if (subnetCalculatorRequest?.NewSubnetmask != null)
-        {
-            TabItemSubnetting.IsSelected = true;
-            SubnettingView.Calculate(request.Target, subnetCalculatorRequest.NewSubnetmask, request.Start);
-        }
-        else if (subnetCalculatorRequest?.Subnet2 != null)
-        {
-            TabItemSupernetting.IsSelected = true;
-            SupernettingView.Calculate(request.Target, subnetCalculatorRequest.Subnet2, request.Start);
-        }
-        else
-        {
-            TabItemCalculator.IsSelected = true;
-            CalculatorView.Calculate(request.Target, request.Start);
-        }
+        _viewModel.AddTab(request);
     }
 
     public void OnViewHide()

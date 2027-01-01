@@ -13,13 +13,12 @@ using System.Collections;
 using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Windows;
 using System.Windows.Data;
 using System.Windows.Input;
 
 namespace NETworkManager.ViewModels;
 
-public class SubnetCalculatorSubnettingViewModel : ViewModelBase
+public class SubnetCalculatorSubnettingViewModel : SubnetCalculatorViewModelBase
 {
     #region Constructor, load settings
 
@@ -70,33 +69,6 @@ public class SubnetCalculatorSubnettingViewModel : ViewModelBase
     }
 
     public ICollectionView NewSubnetmaskHistoryView { get; }
-
-    public bool IsRunning
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-            field = value;
-            OnPropertyChanged();
-        }
-    }
-
-    public bool IsResultVisible
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-
-            field = value;
-            OnPropertyChanged();
-        }
-    }
 
     public ObservableRangeCollection<IPNetworkInfo> Results { get; } = [];
 
@@ -224,6 +196,8 @@ public class SubnetCalculatorSubnettingViewModel : ViewModelBase
 
     private Task ExportAction()
     {
+        var window = DialogHelper.GetActiveWindow();
+
         var childWindow = new ExportChildWindow();
 
         var childWindowViewModel = new ExportViewModel(async instance =>
@@ -242,7 +216,7 @@ public class SubnetCalculatorSubnettingViewModel : ViewModelBase
             {
                 Log.Error("Error while exporting data as " + instance.FileType, ex);
 
-                await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error,
+                await DialogHelper.ShowMessageAsync(window, Strings.Error,
                    Strings.AnErrorOccurredWhileExportingTheData + Environment.NewLine +
                    Environment.NewLine + ex.Message, ChildWindowIcon.Error);
             }
@@ -261,7 +235,7 @@ public class SubnetCalculatorSubnettingViewModel : ViewModelBase
 
         childWindow.DataContext = childWindowViewModel;
 
-        return Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
+        return window.ShowChildWindowAsync(childWindow);
     }
 
     #endregion
@@ -269,28 +243,9 @@ public class SubnetCalculatorSubnettingViewModel : ViewModelBase
     #region Methods
 
     /// <summary>
-    ///     Splits the subnet into subnets (e.g. from the run command).
+    ///     Splits the subnet into subnets with the new subnet mask.
     /// </summary>
-    /// <param name="subnet">Subnet (e.g. 10.0.0.0/16).</param>
-    /// <param name="newSubnetmask">New subnet mask or CIDR (e.g. /24).</param>
-    /// <param name="start">Calculates the subnets. If false, the values are only filled in.</param>
-    public Task Calculate(string subnet, string newSubnetmask, bool start = true)
-    {
-        // Like the calculate button, not while a calculation is running (the results would be mixed).
-        if (IsRunning)
-            return Task.CompletedTask;
-
-        Subnet = subnet;
-        NewSubnetmask = newSubnetmask;
-
-        // Also for the same value: an invalid text in the input is replaced (it never reached the property)
-        OnPropertyChanged(nameof(Subnet));
-        OnPropertyChanged(nameof(NewSubnetmask));
-
-        return start ? Calculate() : Task.CompletedTask;
-    }
-
-    private async Task Calculate()
+    public async Task Calculate()
     {
         IsStatusMessageDisplayed = false;
 
@@ -326,7 +281,7 @@ public class SubnetCalculatorSubnettingViewModel : ViewModelBase
         try
         {
             if (subnetCount > GlobalStaticConfiguration.SubnetCalculator_ConfirmSubnetCount &&
-                !await DialogHelper.ShowConfirmationMessageAsync(Application.Current.MainWindow, Strings.Subnetting,
+                !await DialogHelper.ShowConfirmationMessageAsync(DialogHelper.GetActiveWindow(), Strings.Subnetting,
                     string.Format(Strings.SubnettingManySubnetsMessage, subnetCount.ToString("N0")),
                     ChildWindowIcon.Warn, Strings.Calculate))
                 return;
@@ -336,6 +291,7 @@ public class SubnetCalculatorSubnettingViewModel : ViewModelBase
                 network.Subnet((byte)newCidr).Select(x => new IPNetworkInfo(x)).ToList()));
 
             IsResultVisible = true;
+            TabHeader = $"{Subnet.Trim()} → /{newCidr}";
 
             ListHelper.Modify(SettingsManager.Current.SubnetCalculator_Subnetting_SubnetHistory, Subnet.Trim(),
                 SettingsManager.Current.General_HistoryListEntries);

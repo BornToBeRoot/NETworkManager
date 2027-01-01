@@ -12,17 +12,9 @@ namespace NETworkManager.Views;
 
 public partial class SubnetCalculatorSubnettingView
 {
-    private readonly SubnetCalculatorSubnettingViewModel _viewModel = new();
-
     public SubnetCalculatorSubnettingView()
     {
         InitializeComponent();
-        DataContext = _viewModel;
-    }
-
-    public void Calculate(string subnet, string newSubnetmask, bool start)
-    {
-        _ = _viewModel.Calculate(subnet, newSubnetmask, start);
     }
 
     private void DataGrid_OnSorting(object sender, DataGridSortingEventArgs e)
@@ -58,7 +50,9 @@ public partial class SubnetCalculatorSubnettingView
         column.SortDirection = direction;
 
         // Sort the view by the IP address (an IPAddress can't be compared by the built-in sort)
-        ((ListCollectionView)_viewModel.ResultsView).CustomSort = Comparer<IPNetworkInfo>.Create((x, y) =>
+        var viewModel = (SubnetCalculatorSubnettingViewModel)DataContext;
+
+        ((ListCollectionView)viewModel.ResultsView).CustomSort = Comparer<IPNetworkInfo>.Create((x, y) =>
             direction == ListSortDirection.Ascending
                 ? IPAddressHelper.CompareIPAddresses(selector(x), selector(y))
                 : IPAddressHelper.CompareIPAddresses(selector(y), selector(x)));

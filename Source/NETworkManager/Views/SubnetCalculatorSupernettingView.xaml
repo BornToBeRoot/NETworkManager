@@ -20,18 +20,21 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <TextBlock Grid.Row="0" Style="{StaticResource HeaderTextBlock}" Text="{x:Static localization:Strings.Subnet}" />
-        <Grid Grid.Row="1" Margin="0,0,0,20">
+        <Grid Grid.Row="0" Margin="0,0,0,20">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
             <Grid Grid.Row="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" SharedSizeGroup="SubnetCalculatorInput" />
+                </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
+                    <!-- Mode, see SubnetCalculatorView -->
+                    <ColumnDefinition Width="Auto" SharedSizeGroup="SubnetCalculatorMode" />
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="10" />
                     <ColumnDefinition Width="*" />
@@ -42,10 +45,10 @@
                     <ColumnDefinition Width="10" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <TextBlock Grid.Column="0" Grid.Row="0"
+                <TextBlock Grid.Column="1" Grid.Row="0"
                            Style="{StaticResource CenterTextBlock}"
                            Text="{x:Static localization:Strings.Subnet1}" />
-                <ComboBox Grid.Column="2" Grid.Row="0"
+                <ComboBox Grid.Column="3" Grid.Row="0"
                           x:Name="ComboBoxSubnet1"
                           ItemsSource="{Binding Subnet1HistoryView}"
                           IsReadOnly="{Binding IsRunning}"
@@ -61,10 +64,10 @@
                         </Binding>
                     </ComboBox.Text>
                 </ComboBox>
-                <TextBlock Grid.Column="4" Grid.Row="0"
+                <TextBlock Grid.Column="5" Grid.Row="0"
                            Style="{StaticResource CenterTextBlock}"
                            Text="{x:Static localization:Strings.Subnet2}" />
-                <ComboBox Grid.Column="6" Grid.Row="0"
+                <ComboBox Grid.Column="7" Grid.Row="0"
                           x:Name="ComboBoxSubnet2"
                           ItemsSource="{Binding Subnet2HistoryView}"
                           IsReadOnly="{Binding IsRunning}"
@@ -79,7 +82,7 @@
                         </Binding>
                     </ComboBox.Text>
                 </ComboBox>
-                <Button Grid.Column="8" Grid.Row="0" IsDefault="True"
+                <Button Grid.Column="9" Grid.Row="0" IsDefault="True"
                         Command="{Binding CalculateCommand}"
                         HorizontalAlignment="Right">
                     <Button.Style>
@@ -137,7 +140,7 @@
                                      Margin="0,10,0,0" />
         </Grid>
         <!-- Header of the result with the actions -->
-        <icons:ResultHeaderPanel Grid.Row="2" Margin="0,0,0,10">
+        <icons:ResultHeaderPanel Grid.Row="1" Margin="0,0,0,10">
             <TextBlock icons:ResultHeaderPanel.Slot="Title"
                        Style="{StaticResource HeaderTextBlock}"
                        Text="{x:Static localization:Strings.Result}"
@@ -167,9 +170,9 @@
                 </Button.ContextMenu>
             </Button>
         </icons:ResultHeaderPanel>
-        <views:SubnetCalculatorResultView Grid.Row="3"
+        <views:SubnetCalculatorResultView Grid.Row="2"
                                           Visibility="{Binding IsResultVisible, Converter={StaticResource BooleanToVisibilityCollapsedConverter}}" />
-        <icons:EmptyStateMessage Grid.Row="3" Icon="Calculator" Text="{x:Static localization:Strings.EnterSubnetsToCreateASupernetDots}"
+        <icons:EmptyStateMessage Grid.Row="2" Icon="Calculator" Text="{x:Static localization:Strings.EnterSubnetsToCreateASupernetDots}"
                                  Visibility="{Binding IsResultVisible, Converter={StaticResource BooleanReverseToVisibilityCollapsedConverter}}" />
     </Grid>
 </UserControl>

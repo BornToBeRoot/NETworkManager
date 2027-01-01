@@ -529,6 +529,15 @@ namespace NETworkManager.Localization.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add a tab to calculate, split or combine subnets....
+        /// </summary>
+        public static string AddATabToCalculateSplitOrCombineSubnets {
+            get {
+                return ResourceManager.GetString("AddATabToCalculateSplitOrCombineSubnets", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add a tab to perform a DNS lookup....
         /// </summary>
         public static string AddATabToPerformADNSLookup {

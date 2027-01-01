@@ -12,13 +12,12 @@ using System;
 using System.ComponentModel;
 using System.Net;
 using System.Threading.Tasks;
-using System.Windows;
 using System.Windows.Data;
 using System.Windows.Input;
 
 namespace NETworkManager.ViewModels;
 
-public class SubnetCalculatorSupernettingViewModel : ViewModelBase
+public class SubnetCalculatorSupernettingViewModel : SubnetCalculatorViewModelBase
 {
     #region Constructor, load settings
 
@@ -66,32 +65,6 @@ public class SubnetCalculatorSupernettingViewModel : ViewModelBase
     }
 
     public ICollectionView Subnet2HistoryView { get; }
-
-    public bool IsRunning
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-            field = value;
-            OnPropertyChanged();
-        }
-    }
-
-    public bool IsResultVisible
-    {
-        get;
-        set
-        {
-            if (value == field)
-                return;
-
-            field = value;
-            OnPropertyChanged();
-        }
-    }
 
     public IPNetworkInfo Result
     {
@@ -170,6 +143,8 @@ public class SubnetCalculatorSupernettingViewModel : ViewModelBase
 
     private Task ExportAction()
     {
+        var window = DialogHelper.GetActiveWindow();
+
         var childWindow = new ExportChildWindow();
 
         var childWindowViewModel = new ExportViewModel(async instance =>
@@ -184,7 +159,7 @@ public class SubnetCalculatorSupernettingViewModel : ViewModelBase
             {
                 Log.Error("Error while exporting data as " + instance.FileType, ex);
 
-                await DialogHelper.ShowMessageAsync(Application.Current.MainWindow, Strings.Error,
+                await DialogHelper.ShowMessageAsync(window, Strings.Error,
                     Strings.AnErrorOccurredWhileExportingTheData + Environment.NewLine +
                     Environment.NewLine + ex.Message, ChildWindowIcon.Error);
             }
@@ -203,7 +178,7 @@ public class SubnetCalculatorSupernettingViewModel : ViewModelBase
 
         childWindow.DataContext = childWindowViewModel;
 
-        return Application.Current.MainWindow.ShowChildWindowAsync(childWindow);
+        return window.ShowChildWindowAsync(childWindow);
     }
 
     #endregion
@@ -211,25 +186,9 @@ public class SubnetCalculatorSupernettingViewModel : ViewModelBase
     #region Methods
 
     /// <summary>
-    ///     Calculates the supernet of two subnets (e.g. from the run command).
+    ///     Calculates the supernet of both subnets.
     /// </summary>
-    /// <param name="subnet1">First subnet (e.g. 10.0.0.0/24).</param>
-    /// <param name="subnet2">Second subnet (e.g. 10.0.1.0/24).</param>
-    /// <param name="start">Calculates the supernet. If false, the subnets are only filled in.</param>
-    public void Calculate(string subnet1, string subnet2, bool start = true)
-    {
-        Subnet1 = subnet1;
-        Subnet2 = subnet2;
-
-        // Also for the same value: an invalid text in the input is replaced (it never reached the property)
-        OnPropertyChanged(nameof(Subnet1));
-        OnPropertyChanged(nameof(Subnet2));
-
-        if (start)
-            Calculate();
-    }
-
-    private void Calculate()
+    public void Calculate()
     {
         IsStatusMessageDisplayed = false;
 
@@ -254,6 +213,7 @@ public class SubnetCalculatorSupernettingViewModel : ViewModelBase
         Result = new IPNetworkInfo(IPNetwork2.WideSubnet([ipNetwork1, ipNetwork2]));
 
         IsResultVisible = true;
+        TabHeader = $"{subnet1} + {subnet2}";
 
         ListHelper.Modify(SettingsManager.Current.SubnetCalculator_Supernetting_Subnet1, subnet1,
             SettingsManager.Current.General_HistoryListEntries);

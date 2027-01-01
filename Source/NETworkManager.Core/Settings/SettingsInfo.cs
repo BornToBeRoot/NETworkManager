@@ -4992,6 +4992,19 @@ public class SettingsInfo : INotifyPropertyChanged
 
     #region Subnet Calculator
 
+    public SubnetCalculatorMode SubnetCalculator_Mode
+    {
+        get;
+        set
+        {
+            if (value == field)
+                return;
+
+            field = value;
+            OnPropertyChanged();
+        }
+    } = GlobalStaticConfiguration.SubnetCalculator_Mode;
+
     #region Calculator
 
     public ObservableCollection<string> SubnetCalculator_Calculator_SubnetHistory
