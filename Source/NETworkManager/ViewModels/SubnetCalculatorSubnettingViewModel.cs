@@ -251,6 +251,10 @@ public class SubnetCalculatorSubnettingViewModel : ViewModelBase
         Subnet = subnet;
         NewSubnetmask = newSubnetmask;
 
+        // Also for the same value: an invalid text in the input is replaced (it never reached the property)
+        OnPropertyChanged(nameof(Subnet));
+        OnPropertyChanged(nameof(NewSubnetmask));
+
         return start ? Calculate() : Task.CompletedTask;
     }
 

@@ -130,6 +130,10 @@ public class SubnetCalculatorWideSubnetViewModel : ViewModelBase
         Subnet1 = subnet1;
         Subnet2 = subnet2;
 
+        // Also for the same value: an invalid text in the input is replaced (it never reached the property)
+        OnPropertyChanged(nameof(Subnet1));
+        OnPropertyChanged(nameof(Subnet2));
+
         if (start)
             Calculate();
     }

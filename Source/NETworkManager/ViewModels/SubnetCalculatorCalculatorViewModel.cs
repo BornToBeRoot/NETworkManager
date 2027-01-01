@@ -110,6 +110,9 @@ public class SubnetCalculatorCalculatorViewModel : ViewModelBase
     {
         Subnet = subnet;
 
+        // Also for the same value: an invalid text in the input is replaced (it never reached the property)
+        OnPropertyChanged(nameof(Subnet));
+
         if (start)
             Calculate();
     }
