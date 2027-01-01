@@ -1078,9 +1078,6 @@
   <data name="TheFollowingParametersCanNotBeProcesses" xml:space="preserve">
     <value>処理できないパラメーター :</value>
   </data>
-  <data name="TheProcessCanTakeUpSomeTimeAndResources" xml:space="preserve">
-    <value>このプロセスには時間とリソース (CPU / RAM) がかかる場合があります。</value>
-  </data>
   <data name="TimeoutOnSNMPQuery" xml:space="preserve">
     <value>SNMPクエリがタイムアウトしました。ホストにアクセスできないか、コミュニティ/パスワードが間違っている可能性があります。</value>
   </data>
@@ -1705,12 +1702,6 @@
   </data>
   <data name="Design" xml:space="preserve">
     <value>デザイン</value>
-  </data>
-  <data name="EnterSubnetsToCreateAWideSubnet" xml:space="preserve">
-    <value>サブネットを入力してワイドサブネットを作成...</value>
-  </data>
-  <data name="WideSubnet" xml:space="preserve">
-    <value>ワイドサブネット</value>
   </data>
   <data name="AddIPv4AddressDots" xml:space="preserve">
     <value>IPv4 アドレスの追加...</value>
@@ -2617,9 +2608,6 @@ ping とパブリック IP アドレスの確認が無効の場合は、Windows 
   </data>
   <data name="Library_Octokit_Description" xml:space="preserve">
     <value>.NET 用の GitHub API クライアント ライブラリ</value>
-  </data>
-  <data name="Library_PSDicoveryProtocol_Description" xml:space="preserve">
-    <value>ローカルまたはリモート コンピューター上の CDP および LLDP パケットをキャプチャして解析します</value>
   </data>
   <data name="Library_SharpSNMP_Description" xml:space="preserve">
     <value>Sharp SNMP ライブラリ - .NET および Mono 用のオープンソース SNMP</value>
@@ -5979,5 +5967,40 @@ Windows の設定 &gt; プライバシーとセキュリティ &gt; 位置情報
   </data>
   <data name="NoMissingConsolesFound" xml:space="preserve">
     <value>インストールされているコンソールはすべて一覧に登録済みです。</value>
+  </data>
+  <data name="SubnettingManySubnetsMessage" xml:space="preserve">
+    <value>{0} 個のサブネットが作成されます。これには時間がかかる場合があり、大量のメモリを必要とします。
+
+作成しますか？</value>
+  </data>
+  <data name="SubnettingTooManySubnetsMessage" xml:space="preserve">
+    <value>{0} 個のサブネットを一度に作成することはできません (最大 {1} 個)。サブネットの CIDR により近い CIDR を入力してください。</value>
+  </data>
+  <data name="EnterSubnetsToCreateASupernetDots" xml:space="preserve">
+    <value>サブネットを入力してスーパーネットを作成...</value>
+  </data>
+  <data name="Supernetting" xml:space="preserve">
+    <value>スーパーネット化</value>
+  </data>
+  <data name="XSubnets" xml:space="preserve">
+    <value>{0} 個のサブネット</value>
+  </data>
+  <data name="SubnetsMustBeBothIPv4OrBothIPv6" xml:space="preserve">
+    <value>両方のサブネットが IPv4 であるか、両方が IPv6 である必要があります。</value>
+  </data>
+  <data name="AddATabToCalculateSplitOrCombineSubnets" xml:space="preserve">
+    <value>サブネットを計算、分割、または結合するためのタブを追加...</value>
+  </data>
+  <data name="NoConnectedWiredNetworkAdapterFound" xml:space="preserve">
+    <value>接続されている有線ネットワーク アダプターが見つかりません!</value>
+  </data>
+  <data name="PacketMonitorInUseMessage" xml:space="preserve">
+    <value>Windows の Packet Monitor (pktmon) は既に使用されています。「pktmon stop」で停止し、「pktmon filter remove」でフィルターを削除してから、もう一度試してください。</value>
+  </data>
+  <data name="LastCaptureAtX" xml:space="preserve">
+    <value>最終キャプチャ : {0}</value>
+  </data>
+  <data name="XNeighbors" xml:space="preserve">
+    <value>{0} 件の近隣</value>
   </data>
 </root>
