@@ -1078,9 +1078,6 @@ Pliki profili nie zostały naruszone!</value>
   <data name="TheFollowingParametersCanNotBeProcesses" xml:space="preserve">
     <value>Następujące parametry nie mogą zostać przetworzone:</value>
   </data>
-  <data name="TheProcessCanTakeUpSomeTimeAndResources" xml:space="preserve">
-    <value>Operacja może zająć trochę czasu i zasobów komputera (CPU / RAM).</value>
-  </data>
   <data name="TimeoutOnSNMPQuery" xml:space="preserve">
     <value>Upłynął limit czasu zapytania SNMP. Host może być niedostępny lub społeczność / hasło są nieprawidłowe.</value>
   </data>
@@ -1705,12 +1702,6 @@ Pliki profili nie zostały naruszone!</value>
   </data>
   <data name="Design" xml:space="preserve">
     <value>Wygląd</value>
-  </data>
-  <data name="EnterSubnetsToCreateAWideSubnet" xml:space="preserve">
-    <value>Wprowadź podsieci, aby stworzyć podsieć łączącą...</value>
-  </data>
-  <data name="WideSubnet" xml:space="preserve">
-    <value>Łączenie podsieci</value>
   </data>
   <data name="AddIPv4AddressDots" xml:space="preserve">
     <value>Dodaj adres IPv4...</value>
@@ -2617,9 +2608,6 @@ Komunikat o błędzie:
   </data>
   <data name="Library_Octokit_Description" xml:space="preserve">
     <value>Biblioteka klienta API GitHub dla .NET</value>
-  </data>
-  <data name="Library_PSDicoveryProtocol_Description" xml:space="preserve">
-    <value>Przechwytywanie i analizowanie pakietów CDP i LLDP na komputerach lokalnych lub zdalnych</value>
   </data>
   <data name="Library_SharpSNMP_Description" xml:space="preserve">
     <value>Sharp SNMP Library - SNMP open source dla .NET i Mono</value>
@@ -5979,5 +5967,40 @@ Jeśli opcja zostanie ponownie wyłączona, wartości nie będą już modyfikowa
   </data>
   <data name="NoMissingConsolesFound" xml:space="preserve">
     <value>Wszystkie zainstalowane konsole są już na liście.</value>
+  </data>
+  <data name="SubnettingManySubnetsMessage" xml:space="preserve">
+    <value>Liczba podsieci do utworzenia: {0}. Może to trochę potrwać i wymagać dużo pamięci.
+
+Czy chcesz je utworzyć?</value>
+  </data>
+  <data name="SubnettingTooManySubnetsMessage" xml:space="preserve">
+    <value>Nie można utworzyć tylu podsieci naraz: {0} (maksimum: {1}). Wprowadź CIDR bliższy CIDR podsieci.</value>
+  </data>
+  <data name="EnterSubnetsToCreateASupernetDots" xml:space="preserve">
+    <value>Wprowadź podsieci, aby utworzyć supersieć...</value>
+  </data>
+  <data name="Supernetting" xml:space="preserve">
+    <value>Łączenie w supersieć</value>
+  </data>
+  <data name="XSubnets" xml:space="preserve">
+    <value>Podsieci: {0}</value>
+  </data>
+  <data name="SubnetsMustBeBothIPv4OrBothIPv6" xml:space="preserve">
+    <value>Obie podsieci muszą być IPv4 albo obie muszą być IPv6.</value>
+  </data>
+  <data name="AddATabToCalculateSplitOrCombineSubnets" xml:space="preserve">
+    <value>Dodaj kartę, aby obliczać, dzielić lub łączyć podsieci...</value>
+  </data>
+  <data name="NoConnectedWiredNetworkAdapterFound" xml:space="preserve">
+    <value>Nie znaleziono podłączonej przewodowej karty sieciowej!</value>
+  </data>
+  <data name="PacketMonitorInUseMessage" xml:space="preserve">
+    <value>Packet Monitor systemu Windows (pktmon) jest już używany. Zatrzymaj go poleceniem "pktmon stop", usuń jego filtry poleceniem "pktmon filter remove" i spróbuj ponownie.</value>
+  </data>
+  <data name="LastCaptureAtX" xml:space="preserve">
+    <value>Ostatnie przechwytywanie: {0}</value>
+  </data>
+  <data name="XNeighbors" xml:space="preserve">
+    <value>Sąsiedzi: {0}</value>
   </data>
 </root>
