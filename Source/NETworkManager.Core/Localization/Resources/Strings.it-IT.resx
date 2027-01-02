@@ -2214,7 +2214,7 @@ Se il ping e il controllo dell'indirizzo IP pubblico sono disabilitati, verrà u
     <value>Nessun pacchetto LLDP o CDP ricevuto!</value>
   </data>
   <data name="CapturingNetworkPackagesDots" xml:space="preserve">
-    <value>Cattura dei pacchetti di rete in corso...</value>
+    <value>Cattura pacchetti di rete...</value>
   </data>
   <data name="LLDPCDPCapture" xml:space="preserve">
     <value>Cattura LLDP / CDP</value>
@@ -5969,9 +5969,9 @@ Se l'opzione viene nuovamente disabilitata, i valori non verranno più modificat
     <value>Tutte le console installate sono già nell'elenco.</value>
   </data>
   <data name="SubnettingManySubnetsMessage" xml:space="preserve">
-    <value>Verranno create {0} sottoreti. Questo può richiedere del tempo e ha bisogno di molta memoria.
+    <value>Verranno create {0} sottoreti. Questo potrebbe richiedere del tempo e ha bisogno di molta memoria.
 
-Vuoi crearle?</value>
+Vuoi creare le sottoreti?</value>
   </data>
   <data name="SubnettingTooManySubnetsMessage" xml:space="preserve">
     <value>Non è possibile creare {0} sottoreti in una sola volta (massimo {1}). Inserisci un CIDR più vicino a quello della sottorete.</value>
@@ -5986,7 +5986,7 @@ Vuoi crearle?</value>
     <value>{0} sottoreti</value>
   </data>
   <data name="SubnetsMustBeBothIPv4OrBothIPv6" xml:space="preserve">
-    <value>Entrambe le sottoreti devono essere IPv4 o entrambe devono essere IPv6.</value>
+    <value>Le sottoreti devono essere Ientrambe IPv4 o IPv6.</value>
   </data>
   <data name="AddATabToCalculateSplitOrCombineSubnets" xml:space="preserve">
     <value>Per calcolare, dividere o combinare sottoreti aggiungi una scheda...</value>
@@ -5995,7 +5995,7 @@ Vuoi crearle?</value>
     <value>Non è stata trovata alcuna scheda di rete cablata connessa!</value>
   </data>
   <data name="PacketMonitorInUseMessage" xml:space="preserve">
-    <value>Il Packet Monitor di Windows (pktmon) è già in uso. Arrestalo con "pktmon stop", rimuovi i suoi filtri con "pktmon filter remove" e riprova.</value>
+    <value>Il Packet Monitor di Windows (pktmon) è già in uso. Arrestalo con "pktmon stop", rimuovi i relativi filtri con "pktmon filter remove" e riprova.</value>
   </data>
   <data name="LastCaptureAtX" xml:space="preserve">
     <value>Ultima cattura: {0}</value>
